@@ -218,9 +218,10 @@ const RESOURCES = [
     title: 'Drawing and file requirements',
     slug: 'drawing-and-file-requirements',
     date: '2026-05-04',
-    format: 'PDF',
+    format: 'On request',
     specSummary: 'How to supply drawings, models and revisions so a quotation can start without a round of questions: the file types we work from, what the title block needs to say, and how to mark the features that matter most.',
-    file: { type: 'url', target: 'https://example.com/files/drawing-and-file-requirements.pdf' },
+    // No file yet: the owner attaches their own; until then the record offers the quotation request.
+    file: NO_LINK,
     body: [
       'This note sets out what we need to quote and to make from your drawing. It is the same list we use ourselves when we check a drawing before we cut.',
       '## Files',
@@ -237,9 +238,10 @@ const RESOURCES = [
     title: 'Materials and finishes we work with',
     slug: 'materials-and-finishes',
     date: '2026-05-05',
-    format: 'PDF',
+    format: 'On request',
     specSummary: 'The material families we machine and fabricate, the finishes we arrange with partners, and what to put on a drawing when you need one of them.',
-    file: { type: 'url', target: 'https://example.com/files/materials-and-finishes.pdf' },
+    // No file yet: the owner attaches their own; until then the record offers the quotation request.
+    file: NO_LINK,
     body: [
       'A list of the materials and finishes we run most often, and how to call them out so there is no doubt what you want.',
       '## Materials',
@@ -254,12 +256,12 @@ const RESOURCES = [
     title: 'Inspection report: what it contains',
     slug: 'inspection-report-contents',
     date: '2026-05-06',
-    format: 'PDF',
-    specSummary: 'What an inspection report from us records: the drawing and revision, the features measured, what was found, and who signed it off. A sample report is not attached yet.',
+    format: 'On request',
+    specSummary: 'What an inspection report from us records: the drawing and revision, the features measured, what was found, and who signed it off.',
     // No file: the record shows its "no file attached yet" state and offers the quotation request instead.
     file: NO_LINK,
     body: [
-      'This note describes the report that can accompany a batch. A sample page is not attached to this record yet; ask for the current one with a quotation request.',
+      'This note describes the report that can accompany a batch.',
       '## What the report records',
       'The drawing number and revision, the features measured and the method, what was found against the drawing, and the date and the person who signed it off.',
       '## First-article and repeat orders',
@@ -307,7 +309,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
 
         return [
           b.place('hero.split', {
-            eyebrow: 'Stonebridge Engineering',
+            eyebrow: 'Contract machining and fabrication',
             heading: 'Machined and fabricated parts, made to your drawings',
             lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, from a single prototype to repeat orders. Send a drawing and the quantity you need, and we reply with a quotation by email.',
             primaryLabel: 'Request a quotation',
@@ -323,13 +325,17 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { label: 'Order pattern', value: 'One-off prototypes through to repeat orders' },
               { label: 'We quote from', value: 'A PDF drawing, with a STEP model or DXF where you have one' }
             ]
-          }),
+          }, { variant: { tone: 'inverse' } }),
           rows,
           b.place(
             'logos.strip',
             {
               heading: 'Sectors we make parts for',
-              logos: [{ name: 'Industrial machinery' }, { name: 'Test and measurement equipment' }, { name: 'Food and packaging equipment' }]
+              logos: [
+                { name: 'Industrial machinery', detail: 'Frames, guards, brackets and machined spares' },
+                { name: 'Test and measurement equipment', detail: 'Manifolds, housings and fixture plates' },
+                { name: 'Food and packaging equipment', detail: 'Stainless parts, guarding and change parts' }
+              ]
             },
             muted
           ),
@@ -347,11 +353,11 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           b.place(
             'content.media',
             {
-              eyebrow: 'A selected project',
+              eyebrow: 'An example project',
               heading: 'A pump manifold, reworked for the machine rather than the drawing',
               body: [
                 'An instrument maker needed a fluid manifold block that was taking several set-ups to machine. We read the drawing with their designer, kept every sealing face as drawn, and changed only what did not seal.',
-                'The reworked drawing was accepted as a new revision. The part is now easier to repeat, and every batch ships with the same inspection record.'
+                'We proposed the change as a new revision for their designer to approve, so the part could be set up once, repeated, and shipped with the same inspection record every batch.'
               ],
               points: [{ text: 'Sector: test and measurement equipment' }, { text: 'Capabilities: CNC machining, inspection and finishing' }, { text: 'Scope: a prototype batch, then repeat orders' }],
               image: sampleImage('precision-parts'),
@@ -373,7 +379,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               secondaryLabel: 'About the shop',
               secondaryLink: pageLink('about')
             },
-            { variant: { tone: 'inverse', layout: 'start' } }
+            { variant: { tone: 'brand' } }
           )
         ];
       }),
@@ -424,14 +430,13 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             eyebrow: 'At a glance',
             heading: 'What each sector usually sends us',
             lead: 'A summary of the work, not a limit on it. If your parts are not described here, ask.',
-            caption: 'Typical parts, materials and ways of ordering, by sector',
+            caption: '',
             rowHeaders: true,
             table: {
               columns: [
                 { id: 'col_sector', label: 'Sector' },
                 { id: 'col_parts', label: 'Typical parts' },
-                { id: 'col_materials', label: 'Common materials' },
-                { id: 'col_orders', label: 'How it is ordered' }
+                { id: 'col_materials', label: 'Common materials' }
               ],
               rows: [
                 {
@@ -439,8 +444,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
                   cells: {
                     col_sector: [{ text: 'Industrial machinery' }],
                     col_parts: [{ text: 'Brackets, shafts, housings, fixtures, guards' }],
-                    col_materials: [{ text: 'Carbon and stainless steel, aluminum' }],
-                    col_orders: [{ text: 'Prototypes, then repeat orders' }]
+                    col_materials: [{ text: 'Carbon and stainless steel, aluminum' }]
                   }
                 },
                 {
@@ -448,8 +452,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
                   cells: {
                     col_sector: [{ text: 'Test and measurement equipment' }],
                     col_parts: [{ text: 'Manifolds, enclosures, mounting plates' }],
-                    col_materials: [{ text: 'Aluminum alloys, stainless steel, plastics' }],
-                    col_orders: [{ text: 'Small runs, with an inspection record' }]
+                    col_materials: [{ text: 'Aluminum alloys, stainless steel, plastics' }]
                   }
                 },
                 {
@@ -457,8 +460,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
                   cells: {
                     col_sector: [{ text: 'Food and packaging equipment' }],
                     col_parts: [{ text: 'Guards, frames, covers, kits' }],
-                    col_materials: [{ text: 'Stainless steel, aluminum' }],
-                    col_orders: [{ text: 'Kits for each line section' }]
+                    col_materials: [{ text: 'Stainless steel, aluminum' }]
                   }
                 }
               ]
@@ -466,7 +468,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           },
           muted
         ),
-        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Not sure which sector you fit?', lead: 'Describe the part and what it goes into. We will tell you whether we are the right shop for it.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'inverse', layout: 'start' } })
+        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Not sure which sector you fit?', lead: 'Describe the part and what it goes into. We will tell you whether we are the right shop for it.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The shop, the way we work with drawings and revisions, and the people who answer your quotation request.' }, (b) => [
@@ -516,7 +518,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             { portrait: sampleImage('p-lena-fischer', 'Portrait of Lena Fischer'), name: 'Lena Fischer', role: 'Quality lead', specialism: 'Inspection and reports', bio: 'Agrees the inspection plan with you at quotation and signs off the report that goes with the batch.', link: NO_LINK }
           ]
         }),
-        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Have a part in mind?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'inverse', layout: 'start' } })
+        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Have a part in mind?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
       ]),
 
       kitPage({ key: 'quote', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell us the part, the material, the quantity and when you need it. We reply by email.', inMenu: false }, (b) => [

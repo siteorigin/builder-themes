@@ -164,7 +164,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.tabs--tone-inverse) .tabs__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.tabs__heading {
 		max-width: 22em;

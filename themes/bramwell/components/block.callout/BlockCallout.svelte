@@ -96,7 +96,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 	:where(.callout--tone-inverse) .callout__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 
 	/* One line of the heading tall, so the icon sits level with its first line. */

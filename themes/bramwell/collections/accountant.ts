@@ -6,6 +6,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { railAndText } from './consultant';
 
 type Extra = { when?: unknown; listSources?: unknown };
 
@@ -28,7 +29,7 @@ const ENQUIRY = (b: ContentBuilder, heading: string, lead: string) =>
   b.place(
     'cta.banner',
     { eyebrow: '', heading, lead, primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' },
-    { variant: { tone: 'muted' } }
+    { variant: { tone: 'brand' } }
   );
 
 export const ACCOUNTANT_SERVICE_ENTRY = collectionLayout(
@@ -45,7 +46,7 @@ export const ACCOUNTANT_SERVICE_ENTRY = collectionLayout(
     const facts = put(b, 'block.facts', { heading: 'At a glance', items: { $entry: 'field.facts', fields: { label: 'label', value: 'value' } } }, { name: 'At a glance' }, { when: { $entry: 'field.facts' } });
     return [
       put(b, 'intro.page', { eyebrow: 'Service', heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true }, { name: 'Title' }),
-      b.place('layout.split', {}, { slots: { primary: [body], secondary: [facts] }, name: 'Description and facts' }),
+      railAndText(b, 'description', 'Description and facts', facts, [body]),
       put(
         b,
         'features.grid',

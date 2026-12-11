@@ -56,48 +56,20 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} recruits for finance and operations, technology, engineering and healthcare administration. Employers register a vacancy; candidates send their details.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Specialist recruitment',
-          heading: 'The right person for the role, and the right role for the person',
-          lead: '{siteName} fills permanent and contract roles in finance and operations, technology, engineering and healthcare administration. Tell us which side of the hire you are on.',
+          eyebrow: 'Permanent, contract and interim',
+          heading: 'Specialist recruitment for finance, technology, engineering and healthcare',
+          lead: 'Employers and candidates want different things from a recruiter, so each side has its own page, form and consultant. Choose yours.',
           primaryLabel: 'Register a vacancy',
-          primaryLink: pageLink('employers'),
-          secondaryLabel: 'Send your details',
-          secondaryLink: pageLink('candidates'),
-          factsHeading: 'Where we recruit',
+          primaryLink: EMPLOYERS_ROUTE,
+          secondaryLabel: 'Browse open roles',
+          secondaryLink: collectionLink('opportunities'),
+          factsHeading: 'Which side of the hire are you on?',
+          // Routes, not facts: each row is a link to that visitor's own page.
           facts: [
-            { label: 'Sectors', value: 'Finance and operations, technology, engineering, healthcare administration' },
-            { label: 'Hiring types', value: 'Permanent, contract and interim cover' },
-            { label: 'For employers', value: 'A briefing, a shortlist with notes, help through to the offer' },
-            { label: 'For candidates', value: 'A conversation first, introductions only with your agreement' }
+            { label: 'I am hiring', value: 'Brief us on the role and we send a shortlist with our notes', link: pageLink('employers') },
+            { label: 'I am looking', value: 'Send your details; we introduce you only with your agreement', link: pageLink('candidates') }
           ]
-        }),
-        b.place(
-          'features.grid',
-          {
-            eyebrow: 'Two routes in',
-            heading: 'Which side of the hire are you on?',
-            lead: 'Employers and candidates want different things from a recruiter, so each has a page, a form and a consultant of its own.',
-            items: [
-              {
-                icon: 'building-2',
-                title: 'I am hiring',
-                tag: 'Employers',
-                description: 'Brief us on the role and the team around it. We search, screen and send a shortlist with our notes on each person, then stay with you until the offer is accepted.',
-                linkLabel: 'How we work with employers',
-                link: pageLink('employers')
-              },
-              {
-                icon: 'user',
-                title: 'I am looking',
-                tag: 'Candidates',
-                description: 'Send your details and what you want next. A consultant talks it through with you, tells you honestly what the market looks like and introduces you only with your agreement.',
-                linkLabel: 'How we work with candidates',
-                link: pageLink('candidates')
-              }
-            ]
-          },
-          { variant: { layout: 'index', tone: 'muted' } }
-        ),
+        }, { variant: { panel: 'open' } }),
         b.place(
           'blog.posts',
           {
@@ -114,7 +86,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             readMoreLabel: 'See the specialism',
             columns: '2'
           },
-          { variant: { layout: 'grid' } }
+          { variant: { layout: 'grid', tone: 'muted' } }
         ),
         b.place(
           'content.steps',
@@ -158,19 +130,19 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             lead: 'You deal with the same named consultant from the first call to the offer.',
             people: [
               {
-                portrait: sampleImage('p-helen-marsh', 'Helen Marsh'),
-                name: 'Helen Marsh',
+                portrait: sampleImage('p-anita-sharma', 'Anita Sharma'),
+                name: 'Anita Sharma',
                 role: 'Managing consultant',
                 specialism: 'Finance and operations, healthcare administration',
-                bio: 'Helen leads the finance and operations desk and the healthcare administration work.',
+                bio: 'Anita leads the finance and operations desk and the healthcare administration work.',
                 link: pageLink('about')
               },
               {
-                portrait: sampleImage('p-oluwaseun-bello', 'Oluwaseun Bello'),
-                name: 'Oluwaseun Bello',
+                portrait: sampleImage('p-yusuf-kaya', 'Yusuf Kaya'),
+                name: 'Yusuf Kaya',
                 role: 'Senior consultant',
                 specialism: 'Technology, engineering',
-                bio: 'Oluwaseun recruits for technology teams and for engineering and operations roles.',
+                bio: 'Yusuf recruits for technology teams and for engineering and operations roles.',
                 link: pageLink('about')
               }
             ]
@@ -189,7 +161,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'Send your details',
             secondaryLink: CANDIDATES_ROUTE
           },
-          { variant: { tone: 'inverse', layout: 'start' } }
+          { variant: { tone: 'brand' } }
         )
       ]),
 
@@ -256,7 +228,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'Our specialisms',
             secondaryLink: collectionLink('specialisms')
           },
-          { variant: { tone: 'inverse', layout: 'start' } }
+          { variant: { tone: 'brand' } }
         )
       ]),
 
@@ -321,7 +293,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'All opportunities',
             secondaryLink: collectionLink('opportunities')
           },
-          { variant: { tone: 'inverse', layout: 'start' } }
+          { variant: { tone: 'brand' } }
         )
       ]),
 
@@ -355,19 +327,19 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             lead: 'Each employer and each candidate deals with one named consultant.',
             people: [
               {
-                portrait: sampleImage('p-helen-marsh', 'Helen Marsh'),
-                name: 'Helen Marsh',
+                portrait: sampleImage('p-anita-sharma', 'Anita Sharma'),
+                name: 'Anita Sharma',
                 role: 'Managing consultant',
                 specialism: 'Finance and operations, healthcare administration',
-                bio: 'Helen leads the finance and operations desk and the healthcare administration work. She recruits for finance teams, practice and clinic management and the roles that keep both running.',
+                bio: 'Anita leads the finance and operations desk and the healthcare administration work. She recruits for finance teams, practice and clinic management and the roles that keep both running.',
                 link: EMPLOYERS_ROUTE
               },
               {
-                portrait: sampleImage('p-oluwaseun-bello', 'Oluwaseun Bello'),
-                name: 'Oluwaseun Bello',
+                portrait: sampleImage('p-yusuf-kaya', 'Yusuf Kaya'),
+                name: 'Yusuf Kaya',
                 role: 'Senior consultant',
                 specialism: 'Technology, engineering',
-                bio: 'Oluwaseun recruits for software, platform and data teams, and for engineering and operations roles in manufacturing and utilities.',
+                bio: 'Yusuf recruits for software, platform and data teams, and for engineering and operations roles in manufacturing and utilities.',
                 link: EMPLOYERS_ROUTE
               }
             ]
@@ -386,7 +358,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             secondaryLabel: 'Send your details',
             secondaryLink: CANDIDATES_ROUTE
           },
-          { variant: { tone: 'inverse', layout: 'start' } }
+          { variant: { tone: 'brand' } }
         )
       ]),
 

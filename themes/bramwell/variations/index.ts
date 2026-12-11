@@ -27,41 +27,46 @@ const VARIATIONS: StyleVariation[] = [
       'color.brand-strong': '#113C35',
       'color.accent': '#CDA968',
       'color.inverse': '#172A3A',
-      'color.border': '#CDD2CF'
+      'color.border': '#C4CAC6'
     }
   }),
   styleVariation({
     id: 'slate',
     name: 'Slate',
-    description: 'A cool near-white canvas, deep navy ink and a clear blue action colour: crisp, technical and calm.',
+    description: 'A cool near-white canvas, deep navy ink and a steel-blue action colour: crisp, technical and calm.',
     tags: ['cool', 'blue', 'navy', 'technical'],
     tokens: {
       'color.background': '#F5F8FB',
       'color.surface-alt': '#E8EEF4',
       'color.text': '#14263A',
       'color.muted': '#4F6074',
-      'color.brand': '#1F4FA3',
-      'color.brand-strong': '#173B7A',
+      // A deep steel blue, lower in chroma than a software blue, so Slate stays a sibling of Paper's green.
+      'color.brand': '#1D3F6E',
+      'color.brand-strong': '#153054',
       'color.accent': '#C9A25E',
       'color.inverse': '#13263B',
-      'color.border': '#CBD5DF'
+      'color.border': '#C3CDD8'
     }
   }),
   styleVariation({
     id: 'charcoal',
     name: 'Charcoal',
-    description: 'A white canvas, charcoal ink and a restrained dark-neutral action colour: formal and quiet, with the gold kept for small marks.',
+    description: 'A pale stone canvas with white cards, charcoal ink and a restrained dark-neutral action colour: formal and quiet, with the gold kept for small marks.',
     tags: ['neutral', 'charcoal', 'formal', 'monochrome'],
     tokens: {
-      'color.background': '#FFFFFF',
-      'color.surface-alt': '#F1F1EF',
+      // A neutral stone canvas under white cards and panels (a card reads as a card, not white on white), warmer than
+      // Slate's cool grey so the two variations stay apart.
+      'color.background': '#F4F3F0',
+      'color.surface-alt': '#E8E7E3',
       'color.text': '#1E2226',
       'color.muted': '#565D64',
-      'color.brand': '#2B3138',
-      'color.brand-strong': '#14181C',
+      // A mid charcoal for actions and the closing band, a step lighter than the near-black footer under it.
+      'color.brand': '#3A434D',
+      'color.brand-strong': '#1C2228',
       'color.accent': '#B8944F',
-      'color.inverse': '#1E2226',
-      'color.border': '#D6D8DA'
+      'color.inverse': '#16191D',
+      // Firm enough to rule rows on the alternate ground as well as the canvas.
+      'color.border': '#C4C5C2'
     }
   })
 ];

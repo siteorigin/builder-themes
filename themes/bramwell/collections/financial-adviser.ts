@@ -21,7 +21,8 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
       { field: 'firstStep', label: 'First step' }
     ],
     contactLabel: 'Arrange an introduction',
-    note: GENERAL_NOTE
+    note: GENERAL_NOTE,
+    back: { label: 'All services', collection: 'services' }
   }),
   recordArchiveLayout({
     id: 'financial-adviser-service-archive',

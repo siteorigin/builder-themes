@@ -127,7 +127,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.gallery--tone-inverse) .gallery__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.gallery__heading {
 		max-width: 20ch;

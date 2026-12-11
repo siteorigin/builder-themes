@@ -138,7 +138,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.media--tone-inverse) .media__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.media__heading {
 		max-width: 20ch;

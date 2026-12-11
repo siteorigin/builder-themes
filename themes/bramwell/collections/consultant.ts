@@ -7,6 +7,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 
 type Extra = { when?: unknown; listSources?: unknown };
 
@@ -25,6 +26,30 @@ const entriesOfThisCollection = (fields: Record<string, string>, direction: 'asc
 const SERVICE_ROWS = { title: 'title', description: 'excerpt', link: 'entryLink' };
 const CASE_ROWS = { title: 'title', tag: 'field.sector', description: 'excerpt', link: 'entryLink' };
 
+/**
+ * The facts in a start rail and the account beside it at reading measure, as the theme's other record pages have it: the
+ * prose takes two thirds of the column rather than half, and stacks under the facts on a phone.
+ */
+export function railAndText(b: ContentBuilder, id: string, name: string, rail: string, text: string[]): string {
+  return b.el(id, 'section', { name, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el(
+      `${id}-row`,
+      'div',
+      {
+        name: 'Rail and text',
+        styles: {
+          base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' },
+          desktop: { layout: 'grid', gridTemplate: '1fr 2fr', columnGap: tok('space.3xl'), align: 'start' }
+        }
+      },
+      [
+        b.el(`${id}-rail`, 'aside', { name: 'Rail' }, [rail]),
+        b.el(`${id}-text`, 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xl'), maxWidth: tok('container.reading') } } }, text)
+      ]
+    )
+  ]);
+}
+
 export const CONSULTANT_SERVICE_ENTRY = collectionLayout(
   {
     id: 'consultant-service-entry',
@@ -39,7 +64,7 @@ export const CONSULTANT_SERVICE_ENTRY = collectionLayout(
     const facts = put(b, 'block.facts', { heading: 'At a glance', items: { $entry: 'field.facts', fields: { label: 'label', value: 'value' } } }, { name: 'At a glance' }, { when: { $entry: 'field.facts' } });
     return [
       put(b, 'intro.page', { eyebrow: 'Service', heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true }, { name: 'Title' }),
-      b.place('layout.split', {}, { slots: { primary: [body], secondary: [facts] }, name: 'Description and facts' }),
+      railAndText(b, 'description', 'Description and facts', facts, [body]),
       put(
         b,
         'features.grid',
@@ -62,7 +87,7 @@ export const CONSULTANT_SERVICE_ENTRY = collectionLayout(
         primaryLink: pageLink('contact'),
         secondaryLabel: '',
       note: 'We reply by email.'
-    }, { variant: { tone: 'muted' } })
+    }, { variant: { tone: 'brand' } })
     ];
   }
 );
@@ -92,7 +117,7 @@ export const CONSULTANT_SERVICE_ARCHIVE = collectionLayout(
       primaryLink: pageLink('contact'),
       secondaryLabel: '',
       note: 'We reply by email.'
-    }, { variant: { tone: 'muted' } })
+    }, { variant: { tone: 'brand' } })
   ]
 );
 
@@ -106,12 +131,13 @@ export const CONSULTANT_CASE_ENTRY = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const picture = b.image('picture', { $entry: 'featuredImage' }, { name: 'Lead picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover' } });
+    const picture = b.image('picture', { $entry: 'featuredImage' }, { name: 'Lead picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } });
     const body = b.rich('body', { $entry: 'body' }, { name: 'Account', when: { $entry: 'body' } });
     const facts = put(b, 'block.facts', { heading: 'The engagement', items: { $entry: 'field.facts', fields: { label: 'label', value: 'value' } } }, { name: 'The engagement' }, { when: { $entry: 'field.facts' } });
     return [
-      put(b, 'intro.page', { eyebrow: { $entry: 'field.sector' }, heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true }, { name: 'Title' }),
-      b.place('layout.split', {}, { slots: { primary: [picture, body], secondary: [facts] }, name: 'Account and facts' }),
+      // An example engagement, said so above the title, so no owner publishes it as their own result by accident.
+      put(b, 'intro.page', { eyebrow: 'Example engagement', heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true }, { name: 'Title' }),
+      railAndText(b, 'account', 'Account and facts', facts, [picture, body]),
       put(
         b,
         'features.grid',
@@ -127,7 +153,7 @@ export const CONSULTANT_CASE_ENTRY = collectionLayout(
         primaryLink: pageLink('contact'),
         secondaryLabel: '',
       note: 'We reply by email.'
-    }, { variant: { tone: 'muted' } })
+    }, { variant: { tone: 'brand' } })
     ];
   }
 );
@@ -157,7 +183,7 @@ export const CONSULTANT_CASE_ARCHIVE = collectionLayout(
       primaryLink: pageLink('contact'),
       secondaryLabel: '',
       note: 'We reply by email.'
-    }, { variant: { tone: 'muted' } })
+    }, { variant: { tone: 'brand' } })
   ]
 );
 

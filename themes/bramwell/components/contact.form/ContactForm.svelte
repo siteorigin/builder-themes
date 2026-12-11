@@ -516,6 +516,8 @@
 				{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
+				<!-- A form that cannot send yet says so before anyone fills it in, not after. -->
+				{#if noticeKind === 'setup' && notice}<p class={['so-form__status', 'so-form__status--setup', 'so-form__setup']}>{@render mark('setup')}<span>{notice}</span></p>{/if}
 				{#each fields as field, i (field.id)}
 					{#if field.type === 'choice' || field.type === 'checkboxes'}
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
@@ -609,7 +611,7 @@
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 			     yet or how sending goes, and an error. Empty, they take no room. -->
 			<div class="so-form__messages">
-				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{#if notice}{#if noticeKind === 'setup' || noticeKind === 'sent'}{@render mark(noticeKind)}{/if}<span>{notice}</span>{/if}</p>
+				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{#if notice && noticeKind !== 'setup'}{#if noticeKind === 'sent'}{@render mark(noticeKind)}{/if}<span>{notice}</span>{/if}</p>
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{@render mark('error')}<span>{errorMessage || text().formFailed}</span>{/if}</p>
 			</div>
 		</div>
@@ -626,7 +628,7 @@
 		--so-form-muted: var(--so-color-muted);
 		--so-form-field: var(--so-color-surface);
 		/* A control's edge, not a hairline: 3:1 against the field and the section (WCAG 1.4.11). */
-		--so-form-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 85%, transparent);
 		/* One step raised: a field that is read-only while its message sends. */
 		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
@@ -707,7 +709,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.so-form__heading {
 		font-family: var(--so-text-h2-family);
@@ -1137,6 +1140,11 @@
 	}
 	.so-form__status:where(:not(:empty)) {
 		margin-block-start: var(--so-space-md);
+	}
+	/* It spans the field grid, a line of its own above the first field. */
+	.so-form__status:where(.so-form__setup) {
+		grid-column: 1 / -1;
+		margin-block: 0;
 	}
 	.so-form__status:where(.so-form__status--setup, .so-form__status--sending) {
 		font-family: var(--so-text-small-family);

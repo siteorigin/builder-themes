@@ -3,7 +3,8 @@
 	 * The closing ask: start-aligned copy, one primary action, a direct line (a phone or email link) beside it and a
 	 * line of microcopy saying what happens next. Beside layout, the actions hang from a hairline in their own
 	 * columns; stacked, they sit under the copy. The soft and default tones are a flat white panel in a hairline; the
-	 * dark tone is the navy band itself, its content ruled from the top.
+	 * dark tone is the navy band itself, its content ruled from the top, and the green tone is the same band on the
+	 * brand colour: the page's closing ask, set apart from a navy footer below it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -85,6 +86,10 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.cta:where(.cta--tone-brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
 
 	.cta__inner {
 		width: 100%;
@@ -108,12 +113,12 @@
 		color: var(--so-color-text);
 		text-align: start;
 	}
-	/* The dark tone is the band itself: no box, one hairline ruling the content from the top. */
-	:where(.cta--tone-inverse) .cta__panel {
+	/* The dark and green tones are the band itself: no box, one hairline ruling the content from the top. */
+	:where(.cta--tone-inverse, .cta--tone-brand) .cta__panel {
 		padding-inline: 0;
-		padding-block: var(--so-space-lg) 0;
+		padding-block: var(--so-space-md) 0;
 		border-width: 1px 0 0;
-		border-color: color-mix(in srgb, currentColor 28%, transparent);
+		border-color: color-mix(in srgb, currentColor 45%, transparent);
 		border-radius: 0;
 		background: none;
 		color: inherit;
@@ -145,7 +150,12 @@
 		background: var(--so-color-accent);
 	}
 	:where(.cta--tone-inverse) .cta__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
+	}
+	/* Gold words would be faint on the green, so the label takes the band's own ink and the gold stays the square. */
+	:where(.cta--tone-brand) .cta__eyebrow {
+		color: var(--so-color-on-brand);
 	}
 
 	.cta__heading {
@@ -170,6 +180,9 @@
 	}
 	:where(.cta--tone-inverse) .cta__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	:where(.cta--tone-brand) .cta__lead {
+		color: color-mix(in srgb, var(--so-color-on-brand) 86%, var(--so-color-brand));
 	}
 
 	/* The button, the direct line and the microcopy: stacked and full width on a phone. */
@@ -201,13 +214,16 @@
 	:where(.cta--tone-inverse) .cta__note {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
 	}
+	:where(.cta--tone-brand) .cta__note {
+		color: color-mix(in srgb, var(--so-color-on-brand) 82%, var(--so-color-brand));
+	}
 
 	@media (min-width: 768px) {
 		.cta__panel {
 			padding-block: var(--so-space-2xl);
 			padding-inline: var(--so-space-2xl);
 		}
-		:where(.cta--tone-inverse) .cta__panel {
+		:where(.cta--tone-inverse, .cta--tone-brand) .cta__panel {
 			padding-inline: 0;
 			padding-block: var(--so-space-xl) 0;
 		}
@@ -242,7 +258,7 @@
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: 1px solid var(--so-color-border);
 		}
-		:where(.cta--layout-default.cta--tone-inverse) .cta__actions {
+		:where(.cta--layout-default:is(.cta--tone-inverse, .cta--tone-brand)) .cta__actions {
 			border-inline-start-color: color-mix(in srgb, currentColor 28%, transparent);
 		}
 		/* With no copy beside it, the actions keep the first columns. */

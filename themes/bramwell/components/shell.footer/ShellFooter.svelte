@@ -146,14 +146,15 @@
 
 <style>
 	/* The navy band. What is drawn straight on it (focus rings, links, the sign-up's buttons) takes the dark ground's
-	   own ink; the label colour is the gold decoration, a colour for small caps on navy and never for body text. */
+	   own ink. The column labels name where their links go, so they are set in that ink too; gold stays a mark (the
+	   short rule where the top rule starts), never words. */
 	.footer {
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-		--footer-label: var(--so-color-accent);
+		--footer-label: var(--so-color-on-inverse);
 		--footer-quiet: color-mix(in srgb, currentColor 78%, transparent);
 		--footer-hair: color-mix(in srgb, currentColor 18%, transparent);
 		padding-block: var(--so-space-2xl) var(--so-space-lg);

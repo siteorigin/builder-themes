@@ -9,7 +9,7 @@
  *   /services/<slug>/      collection `services` (5 entries)
  *   /industries/           page `industries`     the three sectors served
  *   /support/              page `support`        the support approach, qualitative expectations only, six questions
- *   /projects/             collection `projects` (index)   three projects described as they happened
+ *   /projects/             collection `projects` (index)   three example projects
  *   /projects/<slug>/      collection `projects` (3 entries)
  *   /about/                page `about`          the firm and its three people
  *   /contact/              page `contact`        the quote form
@@ -27,6 +27,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { connect } from './law-firm';
 
 const PROJECTS = '@collection:projects';
 
@@ -53,39 +54,42 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides managed IT support, network and cloud projects and technology planning for growing businesses.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Managed IT and technology projects',
-          heading: 'IT support and projects for businesses that depend on their technology',
-          lead: '{siteName} looks after the devices, accounts, networks and backups a business runs on, and plans and delivers the bigger changes: a move to the cloud, a new office network, a system that is past its best.',
+          heading: 'Managed IT for businesses without an IT team of their own',
+          lead: 'Or with one or two people who have other jobs too. {siteName} looks after the devices, accounts, networks and backups you run on, and plans the bigger changes: a move to the cloud, a new office network, a system past its best.',
           primaryLabel: 'Discuss your business needs',
           primaryLink: CONTACT,
           secondaryLabel: 'See our services',
           secondaryLink: SERVICES_INDEX,
+          image: sampleImage('support-desk'),
           factsHeading: 'How we work',
           facts: [
             { label: 'Delivered as', value: 'Ongoing support, or a defined project' },
-            { label: 'Suits', value: 'Businesses with no IT team, or a small one' },
-            { label: 'Starts with', value: 'A conversation about what is happening, then a written proposal' },
             { label: 'You get', value: 'A named team that has your setup written down' }
           ]
         }),
-        b.place(
-          'features.grid',
-          {
-            eyebrow: 'Services',
-            heading: 'Five services, from daily support to a written plan',
-            lead: 'Some are recurring, some are projects, and most businesses use more than one.',
-            items: [
-              { icon: 'headset', title: 'Managed IT support', tag: 'Recurring', description: 'Day-to-day help for your staff, devices and accounts, from a team that already knows how your business is set up.', linkLabel: 'Read about it', link: SERVICES_INDEX },
-              { icon: 'wifi', title: 'Network and infrastructure', tag: 'Project or recurring', description: 'Office networks, Wi-Fi, servers and cabling, designed around how the building is used.', linkLabel: 'Read about it', link: SERVICES_INDEX },
-              { icon: 'cloud', title: 'Cloud and workplace migration', tag: 'Project', description: 'Moving email, files and shared tools to the cloud without losing anything or stopping the day’s work.', linkLabel: 'Read about it', link: SERVICES_INDEX },
-              { icon: 'database', title: 'Backup and recovery planning', tag: 'Project or recurring', description: 'Working out what must be recoverable and setting up backups that are tested, not just switched on.', linkLabel: 'Read about it', link: SERVICES_INDEX },
-              { icon: 'clipboard-list', title: 'Technology planning', tag: 'Project', description: 'A written view of what you have, what is ageing and what to do next, in an order we can argue for.', linkLabel: 'Read about it', link: SERVICES_INDEX }
-            ]
-          },
-          { variant: { layout: 'index', tone: 'muted' } }
+        // The rows are the services collection's entries, each linking to its own page.
+        connect(
+          b,
+          b.place(
+            'features.grid',
+            {
+              eyebrow: 'Services',
+              heading: 'Five services, from daily support to a written plan',
+              lead: 'Some are recurring, some are projects, and most businesses use more than one.'
+            },
+            { variant: { layout: 'index', tone: 'muted' } }
+          ),
+          'items',
+          'services',
+          { title: 'title', tag: 'field.delivery', description: 'excerpt', link: 'entryLink' }
         ),
         b.place('logos.strip', {
           heading: 'Sectors we support',
-          logos: [{ name: 'Professional services' }, { name: 'Healthcare practices' }, { name: 'Light manufacturing and distribution' }]
+          logos: [
+            { name: 'Professional services', detail: 'Accountants, solicitors and consultancies' },
+            { name: 'Healthcare practices', detail: 'Clinics, dental and physiotherapy practices' },
+            { name: 'Light manufacturing and distribution', detail: 'Offices, warehouses and the floor between them' }
+          ]
         }),
         b.place(
           'content.steps',
@@ -107,9 +111,9 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         b.place(
           'blog.posts',
           {
-            eyebrow: 'Projects',
-            heading: 'Recent projects, described as they happened',
-            lead: 'The situation, what we did and what changed, without numbers we cannot stand behind.',
+            eyebrow: 'Example projects',
+            heading: 'Three kinds of project, and how each one usually goes',
+            lead: 'A practice moving premises, a firm moving to the cloud, a business replacing its devices: the situation, the work and what it changes.',
             collection: PROJECTS,
             count: 3,
             columns: '3',
@@ -149,7 +153,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             secondaryLabel: 'See how support works',
             secondaryLink: pageLink('support')
           },
-          { variant: { tone: 'inverse', layout: 'start' } }
+          { variant: { tone: 'brand' } }
         )
       ]),
 
@@ -202,7 +206,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             primaryLink: CONTACT,
             secondaryLabel: ''
           },
-          { variant: { tone: 'inverse', layout: 'start' } }
+          { variant: { tone: 'brand' } }
         )
       ]),
 
@@ -267,7 +271,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             primaryLink: CONTACT,
             secondaryLabel: ''
           },
-          { variant: { tone: 'inverse', layout: 'start' } }
+          { variant: { tone: 'brand' } }
         )
       ]),
 
@@ -318,7 +322,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             primaryLink: CONTACT,
             secondaryLabel: ''
           },
-          { variant: { tone: 'inverse', layout: 'start' } }
+          { variant: { tone: 'brand' } }
         )
       ]),
 
@@ -337,7 +341,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           accessKey: '',
           submitLabel: 'Send your request',
           successMessage: 'Thank you. We will read your request and reply by email.',
-          privacyNotice: ['What happens next: we read your request, reply by email with a question or two and suggest a call if it would help. Please do not send passwords or confidential details through this form.'],
+          privacyNotice: ['Please do not send passwords or confidential details through this form.'],
+          whatNext: 'What happens next: we read your request, reply by email with a question or two and suggest a call if it would help.',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true },
             { label: 'Work email', name: 'email', type: 'email', required: true },
@@ -494,7 +499,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/projects/',
           kind: 'structured',
-          description: 'Examples of the work Northpoint Technology does, described as it happened: the situation, the approach and what changed.',
+          description: 'Examples of the work Northpoint Technology does: the situation, the approach and what it changes.',
           taxonomies: {
             categories: {
               label: 'Sector',
@@ -544,7 +549,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             publishedAt: '2026-10-28',
             draft: false,
             featuredImage: sampleRef('open-office'),
-            excerpt: 'An accountancy with files on an office server and email on old hosting moved both, in stages, without a day lost.',
+            excerpt: 'An accountancy with files on an office server and email on old hosting moved both, in stages, while the office kept working.',
             values: { client: 'A small accountancy with partners and staff working between office and home', work: 'Inventory, migration plan, staged move, access review, staff guidance', engagement: 'Project' },
             body: [
               '## The situation',

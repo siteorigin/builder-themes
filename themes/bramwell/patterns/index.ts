@@ -8,7 +8,8 @@ import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { defaultItems, teamWithPortraits } from '../defaults';
 
 const muted = { variant: { tone: 'muted' } };
-const darkStart = { variant: { tone: 'inverse', layout: 'start' } };
+/** The page's closing ask: the green band, set apart from the navy footer under it. */
+const closingBand = { variant: { tone: 'brand' as const } };
 
 const ctaLinks = { note: '', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: 'See our services', secondaryLink: pageLink('services') };
 
@@ -22,7 +23,7 @@ export const BRAMWELL_PATTERNS: Pattern[] = [
   // Content.
   pattern({ id: 'service-index', name: 'Service index', description: 'The services as numbered, ruled rows beside their heading, then a banner for the next step.', category: 'content', tags: ['services', 'index', 'rows', 'practice areas'] }, (b) => [
     b.place('features.grid', { items: defaultItems('features.grid', 'items', (_item, i) => (i === 0 ? { linkLabel: 'How an engagement runs', link: pageLink('services') } : {})) }),
-    b.place('cta.banner', ctaLinks, muted)
+    b.place('cta.banner', ctaLinks, closingBand)
   ]),
   pattern({ id: 'approach-steps', name: 'Approach in four steps', description: 'How the work runs as four numbered steps beside their heading, with a button to start.', category: 'content', tags: ['approach', 'process', 'steps', 'how we work'] }, (b) => [
     b.place('content.steps', { actionLabel: 'Start with a conversation', actionLink: pageLink('contact') }, { variant: { layout: 'split' } })
@@ -32,18 +33,18 @@ export const BRAMWELL_PATTERNS: Pattern[] = [
   ]),
   pattern({ id: 'faq-and-enquiry', name: 'Questions and an enquiry banner', description: 'The questions clients ask, then a banner for the ones that are left.', category: 'content', tags: ['faq', 'questions', 'cta'] }, (b) => [
     b.place('faq.list'),
-    b.place('cta.banner', ctaLinks, darkStart)
+    b.place('cta.banner', ctaLinks, closingBand)
   ]),
 
   // Proof, without invented proof.
   pattern({ id: 'sectors-strip', name: 'Sectors strip', description: 'The sectors the firm works in, as plain names on a soft band: no logos, no claims.', category: 'social-proof', tags: ['sectors', 'industries', 'strip', 'who we serve'] }, (b) => [b.place('logos.strip', { heading: 'Sectors we work with' }, muted)]),
   pattern({ id: 'people-directory', name: 'People directory', description: 'The people, each with a role, a specialism and a short biography, then a banner to start a conversation.', category: 'social-proof', tags: ['team', 'people', 'directory', 'profiles'] }, (b) => [
     b.place('team.grid', { people: teamWithPortraits() }),
-    b.place('cta.banner', ctaLinks, muted)
+    b.place('cta.banner', ctaLinks, closingBand)
   ]),
 
   // Conversion.
-  pattern({ id: 'enquiry-invitation', name: 'Enquiry invitation', description: 'A closing banner on the navy band that invites a considered first conversation.', category: 'conversion', tags: ['cta', 'enquiry', 'banner', 'closing'] }, (b) => [b.place('cta.banner', ctaLinks, darkStart)]),
+  pattern({ id: 'enquiry-invitation', name: 'Enquiry invitation', description: 'A closing banner on the green band that invites a considered first conversation.', category: 'conversion', tags: ['cta', 'enquiry', 'banner', 'closing'] }, (b) => [b.place('cta.banner', ctaLinks, closingBand)]),
   pattern({ id: 'contact-and-form', name: 'Contact details and enquiry form', description: 'The ways to get in touch, then an enquiry form on a soft background.', category: 'conversion', tags: ['contact', 'form', 'enquiry'] }, (b) => [
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.

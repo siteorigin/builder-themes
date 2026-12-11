@@ -53,13 +53,13 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', people.length <= 4 && 'team__grid--few', so_o?.grid]} style:--team-cols={across}>
+			<ul class={['team__grid', people.length <= 4 && 'team__grid--few', people.length <= 2 && 'team__grid--pair', so_o?.grid]} style:--team-cols={across}>
 				{#each people as person (person.id)}
 					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
 							<SoImage
 								image={person.portrait}
-								sizes="(min-width: 1024px) 272px, (min-width: 600px) 33vw, 96px"
+								sizes={people.length <= 2 ? "(min-width: 1024px) 160px, (min-width: 600px) 136px, 96px" : "(min-width: 1024px) 272px, (min-width: 600px) 33vw, 96px"}
 								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
 							/>
 						{:else}
@@ -151,7 +151,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.team--tone-inverse) .team__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.team__heading {
 		max-width: 16em;
@@ -289,6 +290,14 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--team-quiet);
 	}
+	/* The bio is what someone reads to choose who to talk to: reading size, quiet. */
+	.team__bio {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
 
 	/* From 600px the portraits stand above their names, across as many columns as the team fills. */
 	@media (min-width: 600px) {
@@ -302,6 +311,29 @@
 			display: flex;
 			flex-direction: column;
 			gap: var(--so-space-md);
+		}
+		/* One or two people are entries in a directory rather than a gallery: each a ruled row across the wide column,
+		   the portrait at its start and the words beside it. */
+		.team__grid:where(.team__grid--pair) {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-xl);
+		}
+		:where(.team__grid--pair) .team__member {
+			display: grid;
+			grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+			column-gap: var(--so-space-lg);
+		}
+		:where(.team__grid--pair) .team__text {
+			max-width: 34em;
+		}
+		:where(.team__grid--pair) .team__bio {
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.team__grid--pair) .team__member {
+			grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
 		}
 	}
 	/* On a touch screen a linked name is a fingertip tall, whatever the width (the entry's own link covers all of it). */

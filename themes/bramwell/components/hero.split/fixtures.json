@@ -474,5 +474,58 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"open-ledger-routes": {
+		"props": {
+			"eyebrow": "Specialist recruitment",
+			"heading": "Permanent and contract hires in finance, technology and engineering",
+			"primaryLabel": "Register a vacancy",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/employers"
+			},
+			"secondaryLabel": "See open roles",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/roles"
+			},
+			"factsHeading": "Two routes in",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Employers",
+					"value": "Brief us on a role and the team around it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/employers"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Candidates",
+					"value": "Tell us what you want next",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/candidates"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "open"
+		}
+	},
+	"open-ledger-soft": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"panel": "open",
+			"tone": "muted"
+		}
 	}
 }

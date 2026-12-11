@@ -77,7 +77,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           'hero.split',
           {
             eyebrow: 'Operations and strategy advisory',
-            heading: 'Practical advice for owner-led businesses that have outgrown how they work',
+            heading: 'Operations advice for owner-run businesses that have outgrown the way they work',
             lead: 'We help owners and leadership teams look hard at how the business runs, decide what to change, and put the change in place with their own people.',
             primaryLabel: 'Discuss your needs',
             primaryLink: pageLink('contact'),
@@ -107,23 +107,10 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'wrap' } }
         ),
-        b.place('content.steps', {
-          eyebrow: 'Our approach',
-          heading: 'Four steps from first call to handover',
-          lead: 'The same shape every time, whatever the problem.',
-          steps: [
-            { title: 'Introductory conversation', description: 'We listen to the problem as you see it, ask what has been tried, and agree whether there is a useful engagement to scope.' },
-            { title: 'Scope and brief', description: 'A short written brief sets the questions, the people involved, the timetable and what you will receive. You approve it before work starts.' },
-            { title: 'Working together', description: 'We work alongside your team, share findings as we go, and check what we hear with the people who described it.' },
-            { title: 'Handover', description: 'You receive a written report and plan, a readout with your leadership team and the working papers. Further support is agreed separately.' }
-          ],
-          actionLabel: 'How an engagement runs',
-          actionLink: pageLink('approach')
-        }, { variant: { tone: 'inverse' } }),
         b.place(
           'content.media',
           {
-            eyebrow: 'Selected case study',
+            eyebrow: 'An example engagement',
             heading: 'Rebuilding the quoting process for a regional installer',
             body: [
               'Quotes were taking longer than customers expected, and the owner approved most of them himself because he did not trust the numbers. We followed recent enquiries from first contact to sent quote, drew the process as it really ran, and redesigned it with the estimators.',
@@ -137,6 +124,19 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'media-end', ratio: 'three-two' } }
         ),
+        b.place('content.steps', {
+          eyebrow: 'Our approach',
+          heading: 'Four steps from first call to handover',
+          lead: 'The same shape every time, whatever the problem.',
+          steps: [
+            { icon: 'message-square', title: 'Introductory conversation', description: 'We listen to the problem as you see it, ask what has been tried, and agree whether there is a useful engagement to scope.' },
+            { icon: 'clipboard-list', title: 'Scope and brief', description: 'A short written brief sets the questions, the people involved, the timetable and what you will receive. You approve it before work starts.' },
+            { icon: 'users', title: 'Working together', description: 'We work alongside your team, share findings as we go, and check what we hear with the people who described it.' },
+            { icon: 'badge-check', title: 'Handover', description: 'You receive a written report and plan, a readout with your leadership team and the working papers. Further support is agreed separately.' }
+          ],
+          actionLabel: 'How an engagement runs',
+          actionLink: pageLink('approach')
+        }, { variant: { tone: 'inverse' } }),
         b.place(
           'team.grid',
           {
@@ -173,7 +173,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             secondaryLabel: '',
             note: 'We reply by email.'
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'brand' } }
         )
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Northline engagement runs, from the first conversation to the handover.' }, (b) => [
@@ -183,10 +183,10 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           heading: 'Four steps',
           lead: '',
           steps: [
-            { title: 'Introductory conversation', description: 'An hour, usually by video. You describe the problem and what has been tried. We ask questions, and say whether we think an engagement would help. If it would not, we say that too.' },
-            { title: 'Scope and brief', description: 'We write a short brief: the questions to answer, who we will talk to, how long it will take, what you will receive and what is outside the scope. Nothing starts until you have approved it.' },
-            { title: 'Working together', description: 'We interview people at every level, observe the work as it is done and read the documents people actually use. Findings are shared as we go and checked with the people who described them, so the report holds no surprises.' },
-            { title: 'Handover', description: 'A written report and plan, a readout session with your leadership team, and all the working papers. If you want help carrying out the changes, we agree that as a separate piece of work.' }
+            { icon: 'message-square', title: 'Introductory conversation', description: 'An hour, usually by video. You describe the problem and what has been tried. We ask questions, and say whether we think an engagement would help. If it would not, we say that too.' },
+            { icon: 'clipboard-list', title: 'Scope and brief', description: 'We write a short brief: the questions to answer, who we will talk to, how long it will take, what you will receive and what is outside the scope. Nothing starts until you have approved it.' },
+            { icon: 'users', title: 'Working together', description: 'We interview people at every level, observe the work as it is done and read the documents people actually use. Findings are shared as we go and checked with the people who described them, so the report holds no surprises.' },
+            { icon: 'badge-check', title: 'Handover', description: 'A written report and plan, a readout session with your leadership team, and all the working papers. If you want help carrying out the changes, we agree that as a separate piece of work.' }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
@@ -200,7 +200,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             '**We say when we cannot help.** Some problems need a lawyer, an accountant or a technical specialist. If that is what you need, we will tell you and leave the appointment to you.'
           ]
         }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Ready to talk it through?', lead: 'Tell us what is going on and roughly when you would like help.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'muted' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Ready to talk it through?', lead: 'Tell us what is going on and roughly when you would like help.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The two advisers behind {siteName}, and why the practice works the way it does.' }, (b) => [
         b.place('intro.page', { eyebrow: 'About', heading: 'A small practice, by design', lead: '{siteName} is two advisers who prefer to do the work themselves rather than hand it down.' }),
@@ -233,7 +233,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'default' } }
         ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Start with a conversation', lead: 'Tell us about the business and what is getting in its way.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'muted' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Start with a conversation', lead: 'Tell us about the business and what is getting in its way.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Tell {siteName} what you need help with and roughly when.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Discuss your needs', lead: 'Tell us what is going on and roughly when you would like help.' }),
@@ -432,7 +432,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           hasBody: true,
           pageSize: 24,
           fields: CASE_FIELDS as never,
-          description: 'Examples of the work Northline does: the situation, what we did and what changed.'
+          description: 'Example engagements of the kind Northline takes on: the situation, what we did and what changed.'
         },
         entryLayout: 'consultant-case-entry',
         archiveLayout: 'consultant-case-archive',
@@ -448,7 +448,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             values: {
               sector: 'Construction and trades',
               facts: [
-                { label: 'Client', value: 'A regional heating and ventilation installer' },
+                { label: 'Example client', value: 'A regional heating and ventilation installer' },
                 { label: 'Service', value: 'Process and systems improvement' },
                 { label: 'Length', value: 'Ten weeks' },
                 { label: 'Worked with', value: 'The owner, the estimating team and the office administrator' }
@@ -460,9 +460,9 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               '## What we did',
               'We spent the first two weeks shadowing the estimators and the office administrator, following recent enquiries from first contact to sent quote. The map we drew showed three places where information was retyped, and one approval step that existed only because a quote had once been lost.',
               'With the team we then redesigned the process in working sessions. We agreed one set of pricing assumptions, a short checklist for site-visit notes, and clear rules for which quotes the owner needs to see. We trialled the new process on live enquiries for three weeks, and changed the checklist twice after estimators pointed out what it missed.',
-              '## What changed',
-              'Enquiries now go to one place and are assigned the same day. Estimators price from a shared set of assumptions, and the owner reviews only the jobs that fall outside agreed limits. The administrator, who used to chase missing information, now receives it in a consistent form.',
-              'Nothing in the new process required new software. The firm later chose a quoting tool with the process already written down, so the tool could be set up to match it.',
+              '## What the work produced',
+              'One place for enquiries, with a rule that each is assigned the same day. A shared set of pricing assumptions for the estimators, and limits outside which the owner reviews a quote. A checklist for site-visit notes, so the administrator receives information in one consistent form.',
+              'Nothing in the process needs new software. If the firm chooses a quoting tool later, the process is written down for the tool to be set up to match.',
               '## What stayed the same',
               'The estimators still make the commercial judgments, and the owner still decides the unusual jobs. We changed the route the information travels, not who is trusted to decide.',
               '## What the team keeps doing',
@@ -479,7 +479,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             values: {
               sector: 'Creative and design agencies',
               facts: [
-                { label: 'Client', value: 'A design agency' },
+                { label: 'Example client', value: 'A design agency' },
                 { label: 'Service', value: 'Operating model review' },
                 { label: 'Length', value: 'Six weeks' }
               ]
@@ -489,8 +489,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               'The agency had grown from a founding pair into a team with several project leads. The founders were still deciding most things, and projects waited on their calendars. The project leads were unsure how far their own authority went.',
               '## What we did',
               'We interviewed everyone in the leadership team and several project leads, and sat in on a week of project reviews. We then ran two working sessions with the leadership team to set out which decisions belong to whom, and which need two people to agree.',
-              '## What changed',
-              'The team now has a one-page statement of who decides what, and a weekly review that replaces most of the one-to-one approvals. The founders handle the decisions only they can make.'
+              '## What the work produced',
+              'A one-page statement of who decides what, and a weekly review to replace most of the one-to-one approvals, so the founders keep only the decisions only they can make.'
             ].join('\n\n')
           },
           {
@@ -503,7 +503,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             values: {
               sector: 'Wholesale and distribution',
               facts: [
-                { label: 'Client', value: 'A family-owned distributor' },
+                { label: 'Example client', value: 'A family-owned distributor' },
                 { label: 'Service', value: 'Growth planning' },
                 { label: 'Length', value: 'Eight weeks' }
               ]
@@ -513,8 +513,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               'The owners had been approached by customers asking for three different things: a wider range, a faster delivery service and a small own-brand line. Each was plausible, and the warehouse team could realistically take on one of them.',
               '## What we did',
               'We worked from the firm’s own records and from conversations with its larger customers. In four working sessions we set out what each direction would ask of staff, stock and cash, and what the firm would have to stop doing to make room.',
-              '## What changed',
-              'The owners chose one direction and deferred the other two, with written reasons and dates to revisit them. The plan became the basis for conversations with the bank and with the warehouse team.'
+              '## What the work produced',
+              'A written comparison of the three directions, a recommendation for one, and reasons and dates to revisit the other two, in a form the owners can take to the bank and to the warehouse team.'
             ].join('\n\n')
           }
         ]

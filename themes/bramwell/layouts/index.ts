@@ -17,7 +17,8 @@ import { defaultItems, teamWithPortraits } from '../defaults';
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
 
 const muted = { variant: { tone: 'muted' } };
-const darkStart = { variant: { tone: 'inverse', layout: 'start' } };
+/** The page's closing ask: the green band, set apart from the navy footer under it. */
+const closingBand = { variant: { tone: 'brand' as const } };
 
 /**
  * The sections' buttons. A component starts with none (a button needs a destination, which only the site knows), so
@@ -65,7 +66,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
       b.place('content.steps', { actionLabel: 'Start with a conversation', actionLink: pageLink('contact') }, { variant: { tone: 'muted', layout: 'split' } }),
       b.place('team.grid', { people: teamWithPortraits() }),
       b.place('faq.list', {}, muted),
-      b.place('cta.banner', ctaLinks, darkStart)
+      b.place('cta.banner', ctaLinks, closingBand)
     ]
   ),
 
@@ -81,7 +82,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
         b.place('content.steps', { eyebrow: 'How it runs' }, { variant: { tone: 'muted', layout: 'split' } }),
         b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } }),
         b.place('faq.list', { heading: 'Questions about this service' }, muted),
-        b.place('cta.banner', ctaLinks, darkStart)
+        b.place('cta.banner', ctaLinks, closingBand)
       ];
     }
   ),
@@ -94,7 +95,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
       b.place('content.steps', { eyebrow: 'The approach', actionLabel: 'Start with a conversation', actionLink: pageLink('contact') }, { variant: { layout: 'split' } }),
       b.place('content.steps-media', { eyebrow: 'Along the way', heading: 'What you will see at each stage' }, muted),
       b.place('content.text', { eyebrow: 'What we ask of you', heading: 'A little preparation, early' }),
-      b.place('cta.banner', ctaLinks, darkStart)
+      b.place('cta.banner', ctaLinks, closingBand)
     ]
   ),
 
@@ -102,7 +103,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
     intro(b),
     b.place('team.grid', { eyebrow: '', people: teamWithPortraits() }),
     b.place('content.text', {}, muted),
-    b.place('cta.banner', ctaLinks, darkStart)
+    b.place('cta.banner', ctaLinks, closingBand)
   ]),
 
   // One piece of work, told as the situation, the work and what changed: no figures, no named client.
@@ -130,7 +131,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
         intro(b, { eyebrow: 'Case study' }),
         b.place('content.media', { eyebrow: 'Summary', image: sampleImage('strategy-desk'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end', ratio: 'three-two' } }),
         b.place('layout.split', {}, { slots: { primary: [account], secondary: [facts] } }),
-        b.place('cta.banner', { ...ctaLinks, secondaryLabel: 'See more work', secondaryLink: pageLink('case-studies') }, darkStart)
+        b.place('cta.banner', { ...ctaLinks, secondaryLabel: 'See more work', secondaryLink: pageLink('case-studies') }, closingBand)
       ];
     }
   ),
@@ -148,7 +149,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
         ]
       }),
       b.place('block.download', {}, muted),
-      b.place('cta.banner', { ...ctaLinks, heading: 'Cannot find what you need?', lead: 'Tell us what you are looking for and we will point you to it, or write it.', secondaryLabel: '' }, darkStart)
+      b.place('cta.banner', { ...ctaLinks, heading: 'Cannot find what you need?', lead: 'Tell us what you are looking for and we will point you to it, or write it.', secondaryLabel: '' }, closingBand)
     ]
   ),
 

@@ -127,7 +127,7 @@
 		{#if items.length}
 			<div class="logos__viewport" bind:this={viewport}>
 				<div class="logos__track">
-					<ul class={['logos__row', so_o?.row]} bind:this={row}>
+					<ul class={['logos__row', so_o?.row]} bind:this={row} style:--logos-across={Math.min(Math.max(items.length, 1), items.length === 6 ? 3 : 4)}>
 						{#each items as logo (logo.id)}
 							<li class="logos__item">
 								<div class="logos__label">
@@ -231,11 +231,11 @@
 		min-width: 0;
 	}
 
-	/* The ruled grid: two columns on a phone, three from tablet. One strong rule on top, a hairline under every row,
-	   and a small tabular index over each name. */
+	/* The ruled grid: one column on a phone, so no name is left alone half a row wide, two from 480px and three from
+	   tablet. One strong rule on top, a hairline under every row, and a small tabular index over each name. */
 	.logos__row {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-space-lg);
 		border-block-start: 1px solid currentColor;
 		counter-reset: logos;
@@ -308,6 +308,23 @@
 		display: none;
 	}
 
+	/* On a phone a short list stays short: the index sits beside the name on one line, and the rows are closer. */
+	@media (max-width: 479.98px) {
+		:where(.logos:not(.logos--live)) .logos__item {
+			display: grid;
+			grid-template-columns: 2.25em minmax(0, 1fr);
+			align-items: baseline;
+			padding-block: var(--so-space-sm);
+		}
+		:where(.logos:not(.logos--live)) .logos__item::before {
+			margin-block-end: 0;
+		}
+	}
+	@media (min-width: 480px) {
+		.logos__row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
 	@media (min-width: 768px) {
 		.logos__row {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -325,17 +342,21 @@
 			row-gap: var(--so-space-md);
 			align-items: start;
 		}
+		/* The label is a line over the register, not a rail beside it: a short label alone in four columns would leave
+		   the rail empty under it. The items take the whole width, as many across as there are, up to four. */
 		.logos__heading {
-			grid-column: 1 / span 4;
+			grid-column: 1 / -1;
 			grid-row: 1;
-			padding-block-start: var(--so-space-md);
 		}
 		.logos__viewport {
-			grid-column: 5 / -1;
-			grid-row: 1;
+			grid-column: 1 / -1;
+			grid-row: 2;
 		}
 		.logos__toggle {
-			grid-column: 5 / -1;
+			grid-column: 1 / -1;
+		}
+		:where(.logos:not(.logos--live)) .logos__row {
+			grid-template-columns: repeat(var(--logos-across, 3), minmax(0, 1fr));
 		}
 		/* With no label, the items take the whole width. */
 		.logos__viewport:where(:first-child) {

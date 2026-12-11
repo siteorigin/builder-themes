@@ -90,7 +90,8 @@
 	.intro:where(.intro--tone-inverse) {
 		--intro-hair: color-mix(in srgb, currentColor 24%, transparent);
 		--intro-quiet: color-mix(in srgb, currentColor 78%, transparent);
-		--intro-label: var(--so-color-accent);
+		/* On a dark ground the label takes the ground's own ink; gold stays the square's alone. */
+		--intro-label: currentColor;
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}

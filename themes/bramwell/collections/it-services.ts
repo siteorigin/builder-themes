@@ -12,6 +12,7 @@ import type { ResponsiveStyles } from '@shared/types';
 import type { CollectionLayout } from '@catalogue/content';
 import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
+import { EYEBROW_MARK } from './law-firm';
 
 type B = ContentBuilder;
 
@@ -69,7 +70,7 @@ function closing(b: B, heading: string, lead: string): string {
   return b.place(
     'cta.banner',
     { note: 'We reply by email.', eyebrow: 'Talk to us', heading, lead, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact'), secondaryLabel: '' },
-    { variant: { tone: 'inverse', layout: 'start' } }
+    { variant: { tone: 'brand' } }
   );
 }
 
@@ -78,6 +79,8 @@ interface Entry {
   name: string;
   description: string;
   tags: string[];
+  /** The small label over the title: what kind of record this is. */
+  kicker: string;
   crumb: string;
   crumbTo: string;
   facts: Facts;
@@ -95,7 +98,8 @@ function recordEntry(o: Entry): CollectionLayout {
       'header',
       'Header band',
       [
-        b.link('crumb', collectionLink(o.crumbTo), o.crumb, 'text', { name: 'Back to the index', styles: { customCss: TAP_TARGET } }),
+        b.link('crumb', collectionLink(o.crumbTo), o.crumb, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: TAP_TARGET } }),
+        b.text('kicker', 'p', o.kicker, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: EYEBROW_MARK } }),
         b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: tok('container.reading') } }),
         b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
       ],
@@ -172,6 +176,7 @@ export const IT_SERVICE_ENTRY = recordEntry({
   name: 'Service',
   description: 'A service page: a header band, a ruled rail with how it is delivered and who it suits beside the text, and the enquiry route at the end.',
   tags: ['service', 'it', 'managed services'],
+  kicker: 'Service',
   crumb: 'All services',
   crumbTo: 'services',
   facts: {
@@ -202,12 +207,13 @@ export const IT_PROJECT_ENTRY = recordEntry({
   name: 'Project',
   description: 'A project page: a header band, a ruled rail with who it was for and what we did beside the text, a lead picture at 3:2 when there is one, and the enquiry route at the end.',
   tags: ['project', 'case study', 'it'],
+  kicker: 'Example project',
   crumb: 'All projects',
   crumbTo: 'projects',
   facts: {
     heading: 'The project at a glance',
     rows: [
-      { id: 'fact-client', label: 'Client', field: 'field.client' },
+      { id: 'fact-client', label: 'Example client', field: 'field.client' },
       { id: 'fact-sector', label: 'Sector', field: 'categories' },
       { id: 'fact-work', label: 'The work', field: 'field.work' },
       { id: 'fact-engagement', label: 'Engagement', field: 'field.engagement' }

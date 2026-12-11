@@ -160,7 +160,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.steps--tone-inverse) .steps__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.steps__heading {
 		max-width: 20em;
@@ -254,8 +255,11 @@
 	.steps__meta-label {
 		color: var(--steps-quiet);
 	}
+	/* The action follows the steps it closes: the last step's own foot padding is the gap, not that plus the
+	   container's section gap, which left it stranded. */
 	:where(.steps__inner) :global(.steps__action) {
 		align-self: flex-start;
+		margin-block-start: calc(var(--so-space-sm) - var(--so-space-2xl));
 	}
 
 	@media (min-width: 768px) {

@@ -28,7 +28,7 @@ not product-software, not cold corporate blue.
   Fonts offered beside it in Site styles: Inter, Plus Jakarta Sans, Space Grotesk, Lora, Playfair Display.
 - **Colour (Paper, the default).** Paper `#F7F4EE`, white panels, quiet grey-green alternate `#ECEEE9`, navy ink
   `#172A3A`, muted `#526271`, deep green action `#174E46` (strong `#113C35`), muted gold `#CDA968` for small marks only
-  (never essential text), navy dark band `#172A3A`, hairline `#CDD2CF`, focus blue `#2255BB`, error `#A62D32`
+  (never essential text), navy dark band `#172A3A`, hairline `#C4CAC6`, focus blue `#2255BB`, error `#A62D32`
   (`#FF9C96` on the dark band). Variations: **Paper**, **Slate** (cool near-white, navy ink, blue brand) and
   **Charcoal** (white canvas, charcoal text, dark neutral action colour; a light variation, not a dark mode).
 - **Shape.** 4px buttons and fields, 6px panels, 10px for framed media at most. 1px hairlines in `border.default`;

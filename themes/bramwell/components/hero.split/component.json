@@ -141,7 +141,7 @@
 			"type": "list",
 			"label": "Facts",
 			"itemLabel": "Fact",
-			"description": "Label and value rows set in a ruled panel beside the copy, such as who you work with or how a first conversation goes. Add only facts you can stand behind: with no rows the panel is left out.",
+			"description": "Label and value rows set in a ruled panel beside the copy, such as who you work with or how a first conversation goes, or, each with a link, the routes in for different visitors. Add only facts you can stand behind: with no rows the panel is left out.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -154,6 +154,15 @@
 					"label": "Value",
 					"default": "Value",
 					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "When set, the whole row is a link to this page, with an arrow after its value: a route for one kind of visitor, such as employers or candidates."
 				}
 			},
 			"default": [
@@ -582,6 +591,19 @@
 				},
 				"media-start": {
 					"label": "Picture and panel first on wide screens"
+				}
+			}
+		},
+		"panel": {
+			"label": "Facts panel",
+			"prop": "variant_panel",
+			"default": "ruled",
+			"options": {
+				"ruled": {
+					"label": "Ruled panel"
+				},
+				"open": {
+					"label": "Open ledger"
 				}
 			}
 		}

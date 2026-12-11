@@ -125,7 +125,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.faq--tone-inverse) .faq__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.faq__heading {
 		max-width: 16em;
@@ -147,31 +148,22 @@
 		color: var(--faq-quiet);
 	}
 
-	/* The list hangs from one ink rule; each row below it is a hairline, numbered by CSS so the markup stays a plain list. */
+	/* The list hangs from one ink rule; each row below it is a hairline. Questions are not a sequence, so they carry no
+	   numbers: the plus says each one opens. */
 	.faq__list {
-		counter-reset: faq;
 		min-width: 0;
 		border-block-start: 1px solid currentColor;
 	}
 	.faq__item {
-		counter-increment: faq;
 		border-block-end: 1px solid var(--faq-hairline);
 	}
 	.faq__summary {
 		display: grid;
-		grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: baseline;
 		min-height: 44px;
 		padding-block: var(--so-space-md);
 		cursor: pointer;
-	}
-	.faq__summary::before {
-		content: counter(faq, decimal-leading-zero);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-variant-numeric: tabular-nums;
-		color: var(--faq-quiet);
 	}
 	.faq__question {
 		font-family: var(--so-text-lead-family);
@@ -212,7 +204,7 @@
 	.faq__answer {
 		max-width: 34em;
 		padding-block-end: var(--so-space-lg);
-		padding-inline-start: 2.5rem;
+		padding-inline-start: 0;
 		padding-inline-end: var(--so-space-lg);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);

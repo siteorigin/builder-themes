@@ -45,6 +45,8 @@
 	 * portrait, a wordmark) stands as a mark of one height in every cell.
 	 */
 	const wide = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
+	/** A row goes somewhere when its link has a destination, with or without words of its own (a collection's rows have none). */
+	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -66,7 +68,8 @@
 		{#if has(items)}
 			<ul class={['features__grid', !index && !split && (columns === 2 ? 'features__grid--columns-2' : 'features__grid--columns-3'), hasPictures && 'features__grid--pictures', so_o?.grid]}>
 				{#each items as item, i (item.id)}
-					{@const linked = has(item.linkLabel)}
+					{@const labelled = has(item.linkLabel)}
+					{@const linked = labelled || goes(item.link)}
 					<li class={['features__card', linked && 'features__card--linked', has(item.image) && wide(item.image) && 'features__card--wide', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if index}
 							<span class="features__num" aria-hidden="true">{pad(i + 1)}</span>
@@ -86,12 +89,12 @@
 								{/if}
 							</div>
 						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if linked && !labelled}<SoLink link={item.link} appearance="plain" class="features__link features__link--title">{item.title}</SoLink>{:else}{item.title}{/if}</svelte:element>
 						{#if has(item.tag)}<p data-so-text={so_text?.('items.tag', item.id)} class={['features__tag', so_o?.cardTag, so_oi?.[item.id]?.cardTag]}>{item.tag}</p>{/if}
-						{#if has(item.description) || linked}
+						{#if has(item.description) || labelled}
 							<div class="features__more">
 								{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-								{#if linked}
+								{#if labelled}
 									<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance={index ? 'plain' : 'text'} class="features__link">{item.linkLabel}</SoLink>
 								{/if}
 							</div>
@@ -172,7 +175,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.features--tone-inverse) .features__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.features__heading {
 		max-width: 20em;
@@ -224,9 +228,10 @@
 		font-variant-numeric: tabular-nums;
 		color: var(--features-quiet);
 	}
+	/* What a row says is what a reader decides on, so it reads near the ink, not in the quiet colour of tags and dates. */
 	.features__text {
 		max-width: 34em;
-		color: var(--features-quiet);
+		color: color-mix(in srgb, currentColor 86%, transparent);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -302,6 +307,29 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-button-weight);
 		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	/* A row with no link words of its own is linked by its title, which keeps the title's type. */
+	:where(.features__card--linked) :global(.features__link--title) {
+		display: inline;
+		min-width: 0;
+		padding: 0;
+		margin: 0;
+		font: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+		text-decoration: inherit;
+	}
+	:where(.features__card--linked) :global(.features__link--title)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	:where(.features__card--linked) :global(.features__link--title:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.features__card--linked) :global(.features__link--title:where(:focus-visible))::after {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: -2px;
 	}
 	:where(.features--layout-index .features__card--linked) :global(.features__link)::after {
 		content: '';
@@ -475,7 +503,8 @@
 		:where(.features--layout-index, .features--layout-sticky-split) .features__grid:where(:only-child) {
 			grid-column: 1 / -1;
 		}
-		:where(.features--layout-sticky-split) .features__intro {
+		/* The heading rides down its rail beside a long index or sticky split, so the rail is never a label over empty space. */
+		:where(.features--layout-index, .features--layout-sticky-split) .features__intro {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
 		}

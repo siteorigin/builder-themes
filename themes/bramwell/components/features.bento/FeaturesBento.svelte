@@ -149,7 +149,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.bento--tone-inverse) .bento__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.bento__heading {
 		max-width: 22em;

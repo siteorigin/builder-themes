@@ -53,27 +53,31 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: financial planning for retirement, family changes and owner-managed businesses, explained in plain words.' }, (b) => {
         const hero = b.place('hero.split', {
-          eyebrow: '{siteName}',
+          eyebrow: 'Financial planning and advice',
           heading: 'Financial planning for the big decisions in family, work and retirement',
           lead: '{siteName} helps people and owner-managed businesses understand where they stand, weigh their options and make a plan they can keep to. We start by listening, and we explain the reason for every recommendation.',
           primaryLabel: 'Arrange an introduction',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How we help',
           secondaryLink: pageLink('how-we-help'),
-          factsHeading: 'At a glance',
+          image: sampleImage('consultation-room'),
+          factsHeading: 'How it begins',
           facts: [
-            { label: 'Who we help', value: 'Individuals, families and owner-managed businesses' },
-            { label: 'How it begins', value: 'An introductory conversation, then a written summary of what we heard' },
-            { label: 'What we do', value: 'Planning, advice and regular reviews, in plain words' },
-            { label: 'What we ask first', value: 'Your goals and circumstances, before any product is discussed' }
+            { label: 'First', value: 'An introductory conversation about your goals and circumstances' },
+            { label: 'Then', value: 'A written summary of what we heard, before any product is discussed' }
           ]
-        });
-        const heading = b.text('situations-heading', 'h2', 'Where people usually are when they get in touch', { name: 'Heading', styles: { textStyle: { token: 'text.h2' } } });
-        const eyebrow = b.text('situations-eyebrow', 'p', 'Situations', { name: 'Eyebrow', styles: { textStyle: { token: 'text.eyebrow' }, color: { token: 'color.brand' } } });
-        const lead = b.text('situations-lead', 'p', 'Four starting points. Yours may be a mix, or none of them. The introduction is for working that out.', { name: 'Lead', styles: { textStyle: { token: 'text.lead' }, color: { token: 'color.muted' } } });
-        const intro = b.el('situations-intro', 'div', { name: 'Introduction', styles: { base: { layout: 'stack', gap: { token: 'space.md' } } } }, [eyebrow, heading, lead]);
-        const facts = b.place('block.facts', { heading: 'Four common situations', items: SITUATIONS }, { variant: { layout: 'stacked' } });
-        const situations = b.place('layout.split', {}, { variant: { tone: 'muted' }, slots: { primary: [intro], secondary: [facts] } });
+        }, { variant: { layout: 'media-start' } });
+        // Four starting points, each a way into the page that says how that situation is usually approached.
+        const situations = b.place(
+          'content.pages',
+          {
+            eyebrow: 'Situations',
+            heading: 'Where people usually are when they get in touch',
+            lead: 'Four starting points. Yours may be a mix, or none of them. The introduction is for working that out.',
+            items: SITUATIONS.map((x) => ({ pageLink: pageLink('how-we-help'), title: x.label, description: x.value, meta: '' }))
+          },
+          { variant: { tone: 'muted', layout: 'two-columns' } }
+        );
         const scope = connect(
           b,
           b.place(
@@ -123,7 +127,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           primaryLabel: 'Arrange an introduction',
           primaryLink: pageLink('contact'),
           secondaryLabel: '', note: 'We reply by email.'
-        });
+        }, { variant: { tone: 'brand' } });
         return [hero, situations, scope, process, team, resources, cta];
       }),
       kitPage({ key: 'how-we-help', title: 'How we help', route: '/how-we-help/', description: 'The situations {siteName} helps with and what is in and out of scope.' }, (b) => [
@@ -167,7 +171,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           );
           return connect(b, id, 'items', 'services', { title: 'title', description: 'excerpt', link: 'entryLink' });
         })(),
-        b.place('cta.banner', { eyebrow: '', heading: 'Not sure which applies?', lead: 'That is a normal place to start. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'inverse', layout: 'start' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Not sure which applies?', lead: 'That is a normal place to start. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'our-process', title: 'Our process', route: '/our-process/', description: 'How an engagement with {siteName} works, from the first conversation to regular reviews.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Our process', heading: 'What happens, and in what order', lead: 'A planning engagement is a sequence of conversations. This is what each one is for.', showBreadcrumbs: true }),
@@ -258,7 +262,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Meet us before you decide', lead: 'An introduction is a conversation about your situation and how we work. Nothing more.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'inverse', layout: 'start' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Meet us before you decide', lead: 'An introduction is a conversation about your situation and how we work. Nothing more.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange an introduction with {siteName}: tell us what you would like to talk about.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Arrange an introduction', lead: 'Tell us what you would like to talk about and how to reach you. We reply by email.' }),
@@ -526,7 +530,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             'The value of investments can fall as well as rise, and you may get back less than you put in. Tax treatment depends on individual circumstances and can change.'
           ]
         },
-        { variant: { tone: 'muted', layout: 'stacked' }, name: 'Disclosures' }
+        { variant: { tone: 'inverse' }, name: 'Disclosures' }
       ),
       b.place('shell.footer', {
         siteName: '{siteName}',

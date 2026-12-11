@@ -179,7 +179,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.page-list--tone-inverse) .page-list__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.page-list__heading {
 		max-width: 20ch;
@@ -256,6 +257,18 @@
 	}
 	:where(.page-list--tone-inverse) .page-list__card::before {
 		color: var(--so-color-accent);
+	}
+	/* Two columns are choices side by side (who you are, where you are), not a sequence: no figure, the title at the
+	   row's start edge. */
+	:where(.page-list--layout-two-columns) .page-list__card {
+		grid-template-columns: minmax(0, 1fr) 1.5rem;
+		grid-template-areas:
+			'body arrow'
+			'meta arrow'
+			'thumb .';
+	}
+	:where(.page-list--layout-two-columns) .page-list__card::before {
+		content: none;
 	}
 	.page-list__body {
 		grid-area: body;
@@ -397,17 +410,17 @@
 			column-gap: var(--so-space-2xl);
 		}
 		:where(.page-list--layout-two-columns) .page-list__card {
-			grid-template-columns: 2.5rem minmax(0, 1fr) 1.5rem;
+			grid-template-columns: minmax(0, 1fr) 1.5rem;
 			grid-template-areas:
-				'num body arrow'
-				'. meta arrow';
+				'body arrow'
+				'meta arrow';
 			column-gap: var(--so-space-md);
 		}
 		:where(.page-list--layout-two-columns .page-list__grid--image) .page-list__card {
-			grid-template-columns: 2.5rem minmax(0, 1fr) 6.5rem 1.5rem;
+			grid-template-columns: minmax(0, 1fr) 6.5rem 1.5rem;
 			grid-template-areas:
-				'num body thumb arrow'
-				'. meta thumb arrow';
+				'body thumb arrow'
+				'meta thumb arrow';
 		}
 	}
 

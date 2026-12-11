@@ -58,7 +58,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         const hero = b.place(
           'hero.split',
           {
-            eyebrow: '{siteName}',
+            eyebrow: 'Solicitors for people and owner-run businesses',
             heading: 'Legal advice on property, work, estates and business, in plain words',
             lead: '{siteName} is a small firm. We act for individuals, families and owner-run businesses, explain each step before we take it, and tell you early whether we are the right firm for your matter.',
             primaryLabel: 'Contact the firm',
@@ -72,7 +72,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               { label: 'First step', value: 'A short conversation to see whether we can help' },
               { label: 'Before work starts', value: 'What we will do and how it is charged, agreed in writing' }
             ]
-          }
+          },
+          { variant: { tone: 'muted', panel: 'open' } }
         );
         const areas = connect(
           b,
@@ -198,7 +199,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.', primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'inverse', layout: 'start' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.', primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: choose a practice area and tell us briefly what the matter is about.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Contact the firm', lead: 'Choose the practice area that fits and tell us briefly what is going on. We reply by email.' }),

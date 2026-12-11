@@ -554,7 +554,7 @@
 		text-underline-offset: 0.28em;
 	}
 
-	@media (pointer: coarse) {
+	@media (pointer: coarse), (max-width: 47.99em) {
 		:global(.so-header__notice-link) {
 			min-height: 44px;
 		}
@@ -669,7 +669,8 @@
 		gap: var(--so-space-xs);
 		min-height: 44px;
 		padding-inline: var(--so-space-sm);
-		border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+		/* The same edge as a secondary button, so the control's boundary clears 3:1 on every ground. */
+		border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
 		border-radius: var(--so-radius-sm);
 		color: inherit;
 		font-family: var(--so-text-button-family);

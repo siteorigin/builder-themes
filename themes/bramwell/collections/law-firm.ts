@@ -6,10 +6,12 @@
  * entry lacks makes its element disappear, so no empty wrapper or label is left behind.
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, type ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
 
 /** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it. */
+/** The theme's gold square before a hand-built eyebrow, drawn as a background so it needs no extra element. */
+export const EYEBROW_MARK = 'padding-inline-start: calc(7px + var(--so-space-xs)); background-image: linear-gradient(var(--so-color-accent), var(--so-color-accent)); background-repeat: no-repeat; background-position: 0 50%; background-size: 7px 7px';
 const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
 
 /** One fact an entry shows in its "at a glance" panel, read from a custom field. */
@@ -37,7 +39,7 @@ const reading = (extra: Record<string, unknown> = {}) => ({
 });
 
 /** A header band: a tinted ground with a kicker, the title and a lead, in the page's width. */
-function header(b: ContentBuilder, kicker: string, extra: string[] = []): string {
+function header(b: ContentBuilder, kicker: string, extra: string[] = [], back?: { label: string; collection: string }): string {
   return b.el(
     'header',
     'header',
@@ -56,8 +58,10 @@ function header(b: ContentBuilder, kicker: string, extra: string[] = []): string
     },
     [
       b.el('header-column', 'div', { name: 'Header column', styles: { base: page({ gap: tok('space.md') }) } }, [
+        // The way back to the index, as every record page in the theme opens.
+        ...(back ? [b.link('back', collectionLink(back.collection), back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: TAP_TARGET } })] : []),
         ...(kicker
-          ? [b.text('kicker', 'p', kicker, { name: 'Kicker', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } })]
+          ? [b.text('kicker', 'p', kicker, { name: 'Kicker', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: EYEBROW_MARK } })]
           : []),
         b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: tok('container.reading') } }),
         b.text('excerpt', 'p', { $entry: 'excerpt' }, {
@@ -151,11 +155,12 @@ export function recordEntryLayout(o: {
   facts: EntryFact[];
   contactLabel: string;
   note: string;
+  back?: { label: string; collection: string };
 }): CollectionLayout {
   return collectionLayout(
     { id: o.id, name: o.name, description: o.description, tags: ['service', 'practice area', 'detail', 'professional services'], target: 'entry', kind: 'structured' },
     (b) => {
-      const body = b.el('body-column', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexGrow: 1, minWidth: '0' } } }, [
+      const body = b.el('body-column', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexGrow: 1, minWidth: '0', maxWidth: tok('container.reading') } } }, [
         b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
         contactAction(b, o.contactLabel),
         note(b, 'note', o.note)
@@ -173,7 +178,7 @@ export function recordEntryLayout(o: {
         },
         [body, factsPanel(b, o.panelHeading, o.facts)]
       );
-      return [b.el('record', 'article', { name: o.name }, [header(b, o.kicker), section(b, 'content', 'Content', [row])])];
+      return [b.el('record', 'article', { name: o.name }, [header(b, o.kicker, [], o.back), section(b, 'content', 'Content', [row])])];
     }
   );
 }
@@ -194,7 +199,7 @@ export function personEntryLayout(o: {
     { id: o.id, name: o.name, description: o.description, tags: ['person', 'team', 'profile', 'professional services'], target: 'entry', kind: 'structured' },
     (b) => {
       const text = b.el('header-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0' } } }, [
-        b.text('kicker', 'p', o.kicker, { name: 'Kicker', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+        b.text('kicker', 'p', o.kicker, { name: 'Kicker', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: EYEBROW_MARK } }),
         b.text('title', 'h1', { $entry: 'title' }, { name: 'Name', styles: { textStyle: tok('text.h1') } }),
         b.text('role', 'p', { $entry: `field.${o.roleField}` }, { name: 'Role', when: { $entry: `field.${o.roleField}` }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
         b.el('focus', 'p', { name: 'Focus', collapseEmpty: true, when: { $entry: `field.${o.focusField}` }, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), color: tok('color.muted') } } }, [
@@ -349,15 +354,18 @@ export function recordArchiveLayout(o: { id: string; name: string; description: 
 }
 
 /** The index of a people collection: a grid of portraits with the name, role and a line about each person. */
-export function peopleArchiveLayout(o: { id: string; name: string; description: string; roleField: string }): CollectionLayout {
+export function peopleArchiveLayout(o: { id: string; name: string; description: string; roleField: string; lead: string; closing: { heading: string; lead: string; label: string } }): CollectionLayout {
   return collectionLayout(
     { id: o.id, name: o.name, description: o.description, tags: ['index', 'people', 'team', 'list'], target: 'archive', kind: 'structured' },
     (b) => {
-      const card = b.el('entry', 'article', { name: 'Person', styles: { base: { layout: 'stack', gap: tok('space.sm'), borderBlockStart: tok('border.default'), paddingBlockStart: tok('space.md') } } }, [
+      // The whole entry opens the profile, as the home page's team entries do: hung from an ink rule, the name in ink with
+      // no resting underline, the role in the weight of a title's small print, and a cue that says where it goes.
+      const card = b.el('entry', 'div', { name: 'Person', link: { $item: 'entryLink' }, styles: { base: { layout: 'stack', gap: tok('space.sm'), borderBlockStart: tok('border.strong'), paddingBlockStart: tok('space.md'), color: tok('color.text'), textDecorationLine: 'none' } } }, [
         b.image('portrait', { $item: 'cardImage' }, { name: 'Portrait', when: { $item: 'cardImage' }, styles: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.md') } }),
-        linkedText(b, 'title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Name', styles: { textStyle: tok('text.h3') } }),
-        b.text('role', 'p', { $item: `field.${o.roleField}` }, { name: 'Role', when: { $item: `field.${o.roleField}` }, styles: { color: tok('color.muted') } }),
-        b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.small') } })
+        b.text('title', 'h2', { $item: 'title' }, { name: 'Name', styles: { textStyle: tok('text.h3') } }),
+        b.text('role', 'p', { $item: `field.${o.roleField}` }, { name: 'Role', when: { $item: `field.${o.roleField}` }, styles: { textStyle: tok('text.small'), fontWeight: '600' } }),
+        b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted') } }),
+        b.text('cue', 'span', 'View profile →', { name: 'Cue', styles: { textStyle: tok('text.small'), fontWeight: '600', color: tok('color.brand') } })
       ]);
       const grid = b.el(
         'entries',
@@ -365,7 +373,23 @@ export function peopleArchiveLayout(o: { id: string; name: string; description: 
         { name: 'Entries list', styles: { base: page({ layout: 'grid', columns: 3, gap: tok('space.xl') }), tablet: { columns: 2 }, phone: { columns: 1 } } },
         [archiveLoop(b, 'People on this page', card)]
       );
-      return [b.el('index', 'section', { name: 'People', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [grid])];
+      // The lead sits close under the page heading the Builder draws, then the people, then the way to reach them.
+      const lead = b.el('intro', 'div', { name: 'Introduction', styles: { base: page() } }, [
+        b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
+      ]);
+      const close = b.place('cta.banner', {
+        eyebrow: '',
+        heading: o.closing.heading,
+        lead: o.closing.lead,
+        primaryLabel: o.closing.label,
+        primaryLink: { type: 'page', target: '@page:contact' },
+        secondaryLabel: '',
+        note: 'We reply by email.'
+      }, { variant: { tone: 'brand' } });
+      return [
+        b.el('index', 'section', { name: 'People', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlockStart: '0', paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [lead, grid]),
+        close
+      ];
     }
   );
 }
@@ -419,7 +443,8 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
       { field: 'firstStep', label: 'First step' }
     ],
     contactLabel: 'Contact the firm about this area',
-    note: GENERAL_NOTE
+    note: GENERAL_NOTE,
+    back: { label: 'All practice areas', collection: 'practice-areas' }
   }),
   recordArchiveLayout({
     id: 'law-firm-practice-archive',
@@ -441,8 +466,10 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   peopleArchiveLayout({
     id: 'law-firm-people-archive',
     name: 'Law firm: people index',
-    description: 'People as a grid of portraits with the name, role and a line about each.',
-    roleField: 'role'
+    description: 'A sentence on who you will deal with, the people as a grid of portraits with the name, role and a line about each, and a closing band to contact the firm.',
+    roleField: 'role',
+    lead: 'The people who will handle your matter. Each profile says what they work on and how they usually start.',
+    closing: { heading: 'Not sure who to ask for?', lead: 'Describe the matter in your message and the firm will pass it to the right person.', label: 'Contact the firm' }
   }),
   articleEntryLayout({
     id: 'law-firm-insight-entry',

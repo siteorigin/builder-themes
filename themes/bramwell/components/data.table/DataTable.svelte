@@ -136,7 +136,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.data-table--tone-inverse) .data-table__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.data-table__heading {
 		max-width: 16em;
@@ -167,6 +168,12 @@
 		border-block-start: 1px solid currentColor;
 		font-variant-numeric: tabular-nums;
 	}
+	/* On a phone the cells sit closer, so more of a short table fits before it has to scroll. */
+	@media (max-width: 639.98px) {
+		.data-table__body {
+			--so-table-cell-padding-inline: var(--so-space-xs);
+		}
+	}
 	/* The runtime sets a heavier rule under the column names, a minimum column width and a row-heading weight of its own,
 	   each at the weight of two classes; the table's parts are the way to restyle them, so each rule here is one class
 	   heavier than the runtime's. */
@@ -181,9 +188,15 @@
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
 	}
-	/* design-lint-allow selector-weight: outweighs the runtime Table's own minimum column width, so three columns fit a phone */
-	.data-table__body :global(.data-table__cell) {
+	/* design-lint-allow selector-weight: outweighs the runtime Table's own minimum column width (on every cell, headings too), so three columns fit a phone */
+	.data-table__body :global(:is(.data-table__cell, .data-table__column-head, .data-table__row-head)) {
 		min-width: 6.5em;
+	}
+	/* design-lint-allow selector-weight: the same minimum, narrower on a phone so a three-column table fits without scrolling */
+	@media (max-width: 639.98px) {
+		.data-table__body :global(:is(.data-table__cell, .data-table__column-head, .data-table__row-head)) {
+			min-width: 5.5em;
+		}
 	}
 	/* design-lint-allow selector-weight: outweighs the runtime Table's own row-heading rule */
 	.data-table__body :global(.data-table__row-head) {

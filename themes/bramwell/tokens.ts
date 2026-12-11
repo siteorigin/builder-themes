@@ -21,7 +21,7 @@ export const BRAMWELL_TOKENS: TokenDef[] = [
   { id: 'color.accent', label: 'Accent', group: 'color', value: '#CDA968' },
   { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#172A3A' },
   { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#FFFFFF' },
-  { id: 'color.border', label: 'Border', group: 'color', value: '#CDD2CF' },
+  { id: 'color.border', label: 'Border', group: 'color', value: '#C4CAC6' },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#2255BB' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#A62D32' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#FF9C96' },
@@ -47,7 +47,7 @@ export const BRAMWELL_TOKENS: TokenDef[] = [
   { id: 'font.display', label: 'Display font', group: 'font', value: "'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" },
 
   // Text styles
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.35rem, 1.55rem + 3.2vw, 3.85rem)', lineHeight: '1.06', weight: 600, tracking: '-0.028em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.2rem, 1.55rem + 2.6vw, 3.45rem)', lineHeight: '1.06', weight: 600, tracking: '-0.028em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2rem, 1.4rem + 2.4vw, 3.1rem)', lineHeight: '1.12', weight: 600, tracking: '-0.024em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.6rem, 1.25rem + 1.3vw, 2.2rem)', lineHeight: '1.2', weight: 600, tracking: '-0.02em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: body, size: 'clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem)', lineHeight: '1.25', weight: 600, tracking: '-0.015em' } },

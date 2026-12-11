@@ -15,11 +15,13 @@
  * rows hung from one hairline, never cards.
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 
 /** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it. */
+/** The theme's gold square before a hand-built eyebrow, drawn as a background so it needs no extra element. */
+import { EYEBROW_MARK } from './law-firm';
 const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
 
 type Styles = Record<string, unknown>;
@@ -30,15 +32,16 @@ const column = (extra: Styles = {}): Styles => ({ layout: 'stack', width: 'fill'
 const field = (name: string) => ({ $entry: `field.${name}` });
 const rowField = (name: string) => ({ $item: name.includes('.') || ['title', 'excerpt', 'entryLink', 'featuredImage'].includes(name) ? name : `field.${name}` });
 
-/** The header band: a small label, the entry's title, and its excerpt as the lead. */
-function band(b: ContentBuilder, label: string): string {
+/** The header band: the way back to the index, a small label, the entry's title, and its excerpt as the lead. */
+function band(b: ContentBuilder, label: string, back: { label: string; collection: string }): string {
   return b.el(
     'header',
     'header',
     { name: 'Header band', styles: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text'), borderBlockEnd: tok('border.default') } },
     [
       b.el('header-column', 'div', { name: 'Header column', styles: column({ gap: tok('space.md') }) }, [
-        b.text('label', 'p', label, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+        b.link('back', collectionLink(back.collection), back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: TAP_TARGET } }),
+        b.text('label', 'p', label, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: EYEBROW_MARK } }),
         b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: tok('container.reading') } }),
         b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
       ])
@@ -94,7 +97,7 @@ function neighbours(b: ContentBuilder): string {
 
 /** The quotation banner each entry page ends with. */
 const quotation = (b: ContentBuilder, heading: string, lead: string) =>
-  b.place('cta.banner', { eyebrow: '', note: '', heading, lead, primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'inverse', layout: 'start' } });
+  b.place('cta.banner', { eyebrow: '', note: '', heading, lead, primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } });
 
 /** A repeat over the entries the archive page lists. The content builder has no helper for it, so the node is written out. */
 function loop(b: ContentBuilder, id: string, children: string[]): string {
@@ -137,7 +140,7 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     },
     (b) => [
       b.el('article', 'article', { name: 'Capability' }, [
-        band(b, 'Capability'),
+        band(b, 'Capability', { label: 'All capabilities', collection: 'capabilities' }),
         frame(
           b,
           [
@@ -150,8 +153,8 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
           ],
           [picture(b), text(b)]
         ),
-        quotation(b, 'Have a drawing or a part to quote?', 'Send the quantity, the material and when you need it. We reply by email.'),
-        neighbours(b)
+        neighbours(b),
+        quotation(b, 'Have a drawing or a part to quote?', 'Send the quantity, the material and when you need it. We reply by email.')
       ])
     ]
   ),
@@ -186,7 +189,7 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     },
     (b) => [
       b.el('article', 'article', { name: 'Project' }, [
-        band(b, 'Project'),
+        band(b, 'Project', { label: 'All projects', collection: 'projects' }),
         frame(
           b,
           [
@@ -198,8 +201,8 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
           ],
           [picture(b), text(b)]
         ),
-        quotation(b, 'A similar part or assembly?', 'Describe it in the quotation request. If it is under a confidentiality agreement, say so and we will start from there.'),
-        neighbours(b)
+        neighbours(b),
+        quotation(b, 'A similar part or assembly?', 'Describe it in the quotation request. If it is under a confidentiality agreement, say so and we will start from there.')
       ])
     ]
   ),
@@ -237,7 +240,7 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     },
     (b) => [
       b.el('article', 'article', { name: 'Technical resource' }, [
-        band(b, 'Technical resource'),
+        band(b, 'Technical resource', { label: 'All resources', collection: 'resources' }),
         frame(
           b,
           [
@@ -254,7 +257,8 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
           ],
           [picture(b), text(b)]
         ),
-        neighbours(b)
+        neighbours(b),
+        quotation(b, 'Need a document like this with your parts?', 'Say which report or record you need in the quotation request, and in what format. We reply by email.')
       ])
     ]
   ),

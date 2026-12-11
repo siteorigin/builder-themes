@@ -200,7 +200,8 @@
 		background: var(--so-color-accent);
 	}
 	:where(.posts--tone-inverse) .posts__eyebrow {
-		color: var(--so-color-accent);
+		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		color: inherit;
 	}
 	.posts__heading {
 		max-width: 16em;
@@ -234,9 +235,15 @@
 	:where(.posts--rows) .posts__item {
 		border-block-end: 1px solid var(--posts-hairline);
 	}
+	/* Stacked in one column on a phone, the cards' own padding is the gap between them; side by side, the rows breathe. */
 	:where(.posts--columns) .posts__list {
 		column-gap: var(--so-space-lg);
-		row-gap: var(--so-space-xl);
+		row-gap: 0;
+	}
+	@media (min-width: 768px) {
+		:where(.posts--columns) .posts__list {
+			row-gap: var(--so-space-xl);
+		}
 	}
 	:where(.posts--columns) .posts__item {
 		min-width: 0;
@@ -281,8 +288,9 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	/* On a dark ground the category takes the ground's own ink; gold stays the eyebrow square's alone. */
 	:where(.posts--tone-inverse) .posts__category {
-		color: var(--so-color-accent);
+		color: inherit;
 	}
 	:where(.posts__body) :global(.posts__title) {
 		font-family: var(--so-text-h3-family);
@@ -321,13 +329,14 @@
 		content: '·';
 		margin-inline-end: var(--so-space-xs);
 	}
+	/* The summary is what a reader decides on, so it is set at reading size; quiet, but not small print. */
 	.posts__text {
-		max-width: 34em;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
+		max-width: 40em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
 		color: var(--posts-quiet);
 	}
 	.posts__more {

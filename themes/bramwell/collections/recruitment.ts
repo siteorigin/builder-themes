@@ -15,6 +15,7 @@ import type { ResponsiveStyles } from '@shared/types';
 import type { CollectionLayout } from '@catalogue/content';
 import { eq, item, tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
+import { EYEBROW_MARK } from './law-firm';
 
 type B = ContentBuilder;
 
@@ -34,7 +35,7 @@ const RAIL: ResponsiveStyles = {
 };
 
 /** A full-width band whose content hangs in the 1200px column. */
-function band(b: B, id: string, name: string, kids: string[], opts: { background?: string; rule?: boolean; tag?: 'section' | 'header' } = {}): string {
+function band(b: B, id: string, name: string, kids: string[], opts: { background?: string; rule?: boolean; tag?: 'section' | 'header'; tight?: boolean } = {}): string {
   return b.el(
     id,
     opts.tag ?? 'section',
@@ -43,6 +44,8 @@ function band(b: B, id: string, name: string, kids: string[], opts: { background
       styles: {
         base: {
           paddingBlock: tok('space.2xl'),
+          // An archive's list follows its lead closely: one reading sequence from the page heading to the first row.
+          ...(opts.tight ? { paddingBlockStart: tok('space.md') } : {}),
           paddingInline: tok('container.gutter'),
           ...(opts.background ? { background: tok(opts.background) } : {}),
           ...(opts.rule ? { borderBlockStart: tok('border.default') } : {})
@@ -77,15 +80,17 @@ function fact(b: B, id: string, label: string, field: string): string {
 }
 
 /** The header band every record page opens with: a way back, the title and the one-line excerpt. */
-function recordHeader(b: B, crumb: string, crumbLink: ReturnType<typeof collectionLink>, showExcerpt = true): string {
+function recordHeader(b: B, kicker: string, crumb: string, crumbLink: ReturnType<typeof collectionLink>, showExcerpt = true, after: string[] = []): string {
   return band(
     b,
     'header',
     'Header band',
     [
-      b.link('crumb', crumbLink, crumb, 'text', { name: 'Back to the index', styles: { customCss: TAP_TARGET } }),
+      b.link('crumb', crumbLink, crumb, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: TAP_TARGET } }),
+      b.text('kicker', 'p', kicker, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: EYEBROW_MARK } }),
       b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: tok('container.reading') } }),
-      ...(showExcerpt ? [b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })] : [])
+      ...(showExcerpt ? [b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })] : []),
+      ...after
     ],
     { background: 'color.surface-alt', tag: 'header' }
   );
@@ -99,18 +104,23 @@ function textColumn(b: B, lead?: string): string {
   ]);
 }
 
-/** The closing band of a record page: both enquiry routes, one each. */
-function closing(b: B): string {
+/** The closing band of a record page: both enquiry routes, one each. A role's page is read by candidates, so theirs leads there. */
+function closing(b: B, candidatesFirst = false): string {
+  const employers = { label: 'Register a vacancy', link: EMPLOYERS_ROUTE };
+  const candidates = { label: 'Send your details', link: CANDIDATES_ROUTE };
+  const [first, second] = candidatesFirst ? [candidates, employers] : [employers, candidates];
   return b.place('cta.banner', {
     note: 'We reply by email.',
     eyebrow: 'Talk to us',
-    heading: 'Hiring, or looking for the next role?',
-    lead: 'Employers brief us on a vacancy; candidates send us their details. Either way, a consultant reads it and replies by email.',
-    primaryLabel: 'Register a vacancy',
-    primaryLink: EMPLOYERS_ROUTE,
-    secondaryLabel: 'Send your details',
-    secondaryLink: CANDIDATES_ROUTE
-  }, { variant: { tone: 'inverse', layout: 'start' } });
+    heading: candidatesFirst ? 'Looking for your next role?' : 'Hiring, or looking for the next role?',
+    lead: candidatesFirst
+      ? 'Send your details and what you want next. A consultant reads every one and replies by email; employers can brief us the same way.'
+      : 'Employers brief us on a vacancy; candidates send us their details. Either way, a consultant reads it and replies by email.',
+    primaryLabel: first.label,
+    primaryLink: first.link,
+    secondaryLabel: second.label,
+    secondaryLink: second.link
+  }, { variant: { tone: 'brand' } });
 }
 
 const ROW_STYLES: ResponsiveStyles = {
@@ -118,7 +128,6 @@ const ROW_STYLES: ResponsiveStyles = {
     layout: 'stack',
     gap: tok('space.xs'),
     paddingBlock: tok('space.lg'),
-    paddingInline: tok('space.sm'),
     borderBlockStart: tok('border.default'),
     color: tok('color.text'),
     textDecorationLine: 'none'
@@ -131,10 +140,12 @@ const ROW_STYLES: ResponsiveStyles = {
  * The index's opening: the Builder already puts the collection's name above an index layout as the page's one h1, so
  * this is a plain section with the sentence that says what the list is.
  */
-function indexHeader(b: B, heading: string, lead: string): string {
-  return band(b, 'intro', 'Introduction', [
-    b.text('heading', 'h2', heading, { name: 'Heading', styles: { textStyle: tok('text.h2'), maxWidth: tok('container.reading') } }),
-    b.text('lead', 'p', lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
+/** The index's introduction: the page's own heading is the archive's (the Builder draws it), so this is the lead alone, close under it. */
+function indexHeader(b: B, lead: string): string {
+  return b.el('intro', 'section', { name: 'Introduction', styles: { base: { paddingBlockStart: '0', paddingBlockEnd: tok('space.sm'), paddingInline: tok('container.gutter') } } }, [
+    b.el('intro-column', 'div', { name: 'Introduction column', styles: { base: column() } }, [
+      b.text('lead', 'p', lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
+    ])
   ]);
 }
 
@@ -161,7 +172,7 @@ export const RECRUITMENT_SPECIALISM_ENTRY = collectionLayout(
       ])
     ]);
     const main = band(b, 'main', 'Content', [b.el('layout', 'div', { name: 'Rail and text', styles: RAIL }, [rail, textColumn(b)])]);
-    return [b.el('specialism', 'article', { name: 'Specialism' }, [recordHeader(b, 'All specialisms', collectionLink('specialisms')), main, closing(b)])];
+    return [b.el('specialism', 'article', { name: 'Specialism' }, [recordHeader(b, 'Specialism', 'All specialisms', collectionLink('specialisms')), main, closing(b)])];
   }
 );
 
@@ -190,10 +201,10 @@ export const RECRUITMENT_SPECIALISM_ARCHIVE = collectionLayout(
     );
     const list = band(b, 'list', 'Specialisms', [
       b.el('rows', 'div', { name: 'Rows', styles: { base: { layout: 'stack', borderBlockEnd: tok('border.default') } } }, [loop(b, 'each', { $archive: true }, [row])])
-    ]);
+    ], { tight: true });
     return [
       b.el('index', 'div', { name: 'Specialisms' }, [
-        indexHeader(b, 'Four sectors, recruited by people who work in them', 'Each consultant keeps to one or two sectors, so the conversation starts from the work and the people, not from a job title.'),
+        indexHeader(b, 'Each consultant keeps to one or two sectors, so the conversation starts from the work and the people, not from a job title.'),
         list,
         closing(b)
       ])
@@ -239,7 +250,13 @@ export const RECRUITMENT_OPPORTUNITY_ENTRY = collectionLayout(
       actions
     ]);
     const main = band(b, 'main', 'Content', [b.el('layout', 'div', { name: 'Rail and text', styles: RAIL }, [rail, textColumn(b, 'field.summary')])]);
-    return [b.el('opportunity', 'article', { name: 'Opportunity' }, [recordHeader(b, 'All opportunities', collectionLink('opportunities'), false), main, closing(b)])];
+    // A closed role says so under its title, before anyone reads the role.
+    const closedFlag = b.text('closed-flag', 'p', 'Closed: no longer taking applications', {
+      name: 'Closed notice',
+      when: closed,
+      styles: { textStyle: tok('text.eyebrow'), color: tok('color.text'), paddingBlock: tok('space.2xs'), paddingInline: tok('space.sm'), border: tok('border.default'), alignSelf: 'start' }
+    });
+    return [b.el('opportunity', 'article', { name: 'Opportunity' }, [recordHeader(b, 'Opportunity', 'All opportunities', collectionLink('opportunities'), false, [closedFlag]), main, closing(b, true)])];
   }
 );
 
@@ -266,7 +283,9 @@ export const RECRUITMENT_OPPORTUNITY_ARCHIVE = collectionLayout(
       ]),
       b.el('row-text', 'div', { name: 'About', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
         meta,
-        b.text('row-summary', 'p', item('field.summary'), { when: item('field.summary'), styles: { textStyle: tok('text.body') } })
+        b.text('row-summary', 'p', item('field.summary'), { when: item('field.summary'), styles: { textStyle: tok('text.body') } }),
+        // The whole row opens the role; this says so at rest, where there is no hover to show it.
+        b.text('row-cue', 'span', 'See the role →', { name: 'Cue', styles: { textStyle: tok('text.small'), fontWeight: '600', color: tok('color.brand') } })
       ])
     ]);
     const list = band(b, 'list', 'Open roles', [
@@ -286,7 +305,7 @@ export const RECRUITMENT_OPPORTUNITY_ARCHIVE = collectionLayout(
         )
       ]),
       b.text('note', 'p', 'Only open roles are listed here. A role that has closed keeps its own page but takes no more applications.', { styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
-    ]);
+    ], { tight: true });
     const contact = b.place('cta.banner', {
     note: 'We reply by email.',
       eyebrow: 'Not seeing the right role?',
@@ -296,10 +315,10 @@ export const RECRUITMENT_OPPORTUNITY_ARCHIVE = collectionLayout(
       primaryLink: CANDIDATES_ROUTE,
       secondaryLabel: 'Register a vacancy',
       secondaryLink: EMPLOYERS_ROUTE
-    }, { variant: { tone: 'inverse', layout: 'start' } });
+    }, { variant: { tone: 'brand' } });
     return [
       b.el('index', 'div', { name: 'Opportunities' }, [
-        indexHeader(b, 'Roles we are recruiting for now', 'A few of the roles on our desks, with where they are, how they are worked and how to apply. Each one says plainly whether it is still open.'),
+        indexHeader(b, 'A few of the roles on our desks, with where they are, how they are worked and how to apply. Each one says plainly whether it is still open.'),
         list,
         contact
       ])

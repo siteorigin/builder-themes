@@ -78,7 +78,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Accounting and bookkeeping',
-          heading: 'Accounting support for growing independent businesses',
+          heading: 'Accounting\u00a0support for growing independent businesses',
           lead: 'We keep your books, run your payroll, prepare your accounts and tax returns, and explain what the numbers mean, so you can get on with running the business.',
           primaryLabel: 'Request a consultation',
           primaryLink: pageLink('contact'),
@@ -104,19 +104,19 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             { pageLink: clientLink('owner-managed'), title: 'Owner-managed businesses with staff', description: 'Monthly books, payroll, year-end accounts and a regular look at the numbers.', meta: 'Bookkeeping, payroll, accounts, reports' },
             { pageLink: clientLink('new-businesses'), title: 'New and first-year businesses', description: 'Setting up your records properly from the start, and knowing what the first year asks of you.', meta: 'Set-up, bookkeeping, first accounts' }
           ]
-        }),
+        }, { variant: { layout: 'two-columns' } }),
         b.place('content.steps', {
           eyebrow: 'Getting started',
           heading: 'Three stages from first call to a regular routine',
           lead: '',
           steps: [
-            { title: 'A first conversation', description: 'About half an hour. We ask how the business runs and what you need, and you ask us anything.' },
-            { title: 'An agreement in writing', description: 'What we will do, how often, who does what, and what it will cost. You read it and decide.' },
-            { title: 'Setting up and settling in', description: 'We set up software and routines, take on the first month’s records, and check that everything works for you.' }
+            { icon: 'message-square', title: 'A first conversation', description: 'About half an hour. We ask how the business runs and what you need, and you ask us anything.' },
+            { icon: 'file-text', title: 'An agreement in writing', description: 'What we will do, how often, who does what, and what it will cost. You read it and decide.' },
+            { icon: 'calendar-check', title: 'Setting up and settling in', description: 'We set up software and routines, take on the first month’s records, and check that everything works for you.' }
           ],
           actionLabel: 'How getting started works',
           actionLink: pageLink('getting-started')
-        }, { variant: { tone: 'inverse' } }),
+        }, { variant: { tone: 'inverse', layout: 'split' } }),
         b.place('team.grid', {
           eyebrow: 'The team',
           heading: 'The people who will look after your books',
@@ -138,7 +138,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           secondaryLabel: 'Read all the questions',
           secondaryLink: pageLink('faqs'),
           note: 'We reply by email.'
-        })
+        }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'who-we-help', title: 'Who we help', route: '/who-we-help/', description: 'The kinds of business {siteName} works with: freelancers, owner-managed businesses with staff, and new businesses.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Who we help', heading: 'Three kinds of business we work with', lead: 'Most of our clients fit one of these. If yours does not, ask: we will say whether we are the right firm.' }),
@@ -189,9 +189,9 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           heading: 'Three stages',
           lead: '',
           steps: [
-            { title: 'A first conversation', description: 'We talk for about half an hour, by phone or video. We ask how the business runs, how you keep your records now and what is worrying you. If we can help, we say what we would do. If we are not the right firm, we say that too.' },
-            { title: 'An agreement in writing', description: 'We send you a short agreement: the work we will do, how often, who does what, and what it will cost. Take your time. Nothing starts until you have said yes.' },
-            { title: 'Setting up and settling in', description: 'We set up the software and agree how records reach us. We take on the first month together and check that the routine suits you. After that, you hear from us on the dates we agreed.' }
+            { icon: 'message-square', title: 'A first conversation', description: 'We talk for about half an hour, by phone or video. We ask how the business runs, how you keep your records now and what is worrying you. If we can help, we say what we would do. If we are not the right firm, we say that too.' },
+            { icon: 'file-text', title: 'An agreement in writing', description: 'We send you a short agreement: the work we will do, how often, who does what, and what it will cost. Take your time. Nothing starts until you have said yes.' },
+            { icon: 'calendar-check', title: 'Setting up and settling in', description: 'We set up the software and agree how records reach us. We take on the first month together and check that the routine suits you. After that, you hear from us on the dates we agreed.' }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
@@ -238,12 +238,12 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             'We explain what we are doing and why, in plain words, and we tell you early if something looks wrong.'
           ]
         }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Meet us for a conversation', lead: 'Request a consultation and tell us about the business.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' })
+        b.place('cta.banner', { eyebrow: '', heading: 'Meet us for a conversation', lead: 'Request a consultation and tell us about the business.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Practical questions about working with {siteName}: who we help, how the first conversation works, pricing and documents.' }, (b) => [
         b.place('intro.page', { eyebrow: 'FAQs', heading: 'Practical questions', lead: 'What people usually ask before they get in touch.' }),
         b.place('faq.list', { eyebrow: '', heading: 'Working with us', lead: '', items: QUESTIONS }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Ask it when you request a consultation, or tell us in the form.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'muted' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Ask it when you request a consultation, or tell us in the form.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request a consultation with {siteName}: tell us which service you need and how big the business is.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Request a consultation', lead: 'Tell us which service you are interested in and a little about the business.' }),
