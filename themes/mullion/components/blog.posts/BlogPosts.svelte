@@ -68,16 +68,19 @@
 	const authored = (item) => showAuthor && has(item.byline);
 	const sorted = (item) => showCategories && has(item.category);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	// Each entry's title is a heading a level under the section's (or at the section's own level when it shows no
-	// heading), so a visitor can move from work to work by heading.
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	// Each entry's title is a heading a level under the section's (Heading 6 at most, in the Builder's own form), so a
+	// visitor can move from work to work by heading.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	const sizes = $derived(
 		variant_layout === 'standard'
 			? '(min-width: 768px) 704px, 100vw'
 			: variant_layout === 'sequence'
 				? '(min-width: 1320px) 1010px, (min-width: 1024px) 80vw, 100vw'
-			: variant_layout === 'grid' || variant_layout === 'masonry' || variant_layout === 'featured'
+			: variant_layout === 'masonry'
+				? // A contact sheet's entry can be as wide as 2:1 at 20rem high; a row of columns is narrower.
+					'(min-width: 768px) 40rem, 100vw'
+			: variant_layout === 'grid' || variant_layout === 'featured'
 				? `(min-width: 1024px) ${Math.round(100 / Number(columns))}vw, (min-width: 768px) 50vw, 100vw`
 				: '(min-width: 1024px) 58vw, 100vw'
 	);
@@ -109,10 +112,10 @@
 		{/if}
 		{#if entries.length > 0}
 			<ul class={['posts__list', so_o?.list]} style:--posts-sheet={sheet || undefined} style:--posts-sheet-gaps={sheet ? entries.length - 1 : undefined} style:--posts-sheet-columns={sheetColumns || undefined}>
-				{#each entries as item (item.id)}
+				{#each entries as item, i (item.id)}
 					<li class="posts__item">
 						<article class={['posts__card', so_o?.card]}>
-							{#if pictured && has(item.image)}<SoImage image={item.image} {sizes} class={['posts__image', so_o?.cardImage]} />{/if}
+							{#if pictured && has(item.image)}<SoImage image={item.image} sizes={variant_layout === 'featured' && i === 0 ? '(min-width: 1024px) 66vw, 100vw' : sizes} class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								<svelte:element this={itemHeading} class="posts__name"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
 								{#if sorted(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
@@ -498,12 +501,16 @@
 		:where(.posts--layout-text) .posts__meta {
 			grid-column: 11 / -1;
 		}
-		:where(.posts--layout-text .posts__body > .posts__meta:first-of-type) {
+		:where(.posts--layout-text .posts__body) > .posts__meta:where(:first-of-type) {
 			grid-column: 8 / -1;
 		}
 		:where(.posts--layout-text) .posts__text {
 			grid-column: 1 / span 5;
 			grid-row: 2;
+		}
+		:where(.posts--layout-text .posts__body) :global(.posts__more) {
+			grid-column: 1 / span 7;
+			justify-self: start;
 		}
 	}
 	/* Text only on a tablet: a column more for the date, so a long one stays on one line. Sequence on a tablet: the
@@ -521,7 +528,7 @@
 		:where(.posts--layout-text) .posts__meta {
 			grid-column: 10 / -1;
 		}
-		:where(.posts--layout-text .posts__body > .posts__meta:first-of-type) {
+		:where(.posts--layout-text .posts__body) > .posts__meta:where(:first-of-type) {
 			grid-column: 7 / -1;
 		}
 	}
@@ -644,7 +651,14 @@
 		:where(.posts--layout-masonry.posts--columns-2 .posts__list:not(:has(> :nth-child(3)))) :global(.posts__image),
 		:where(.posts--layout-masonry.posts--columns-3 .posts__list:not(:has(> :nth-child(4)))) :global(.posts__image),
 		:where(.posts--layout-masonry.posts--columns-4 .posts__list:not(:has(> :nth-child(5)))) :global(.posts__image) {
-			max-height: var(--posts-sheet-height);
+			max-height: min(20rem, var(--posts-sheet-height));
+		}
+	}
+	/* An entry with no picture in a layout that sets the picture beside its words (rows, or the featured opener)
+	   gives its words the whole row rather than leaving the picture's columns empty. Last, so it wins at every width. */
+	@media (min-width: 768px) {
+		:where(.posts--layout-image-left .posts__card:not(:has(:global(.posts__image))), .posts--layout-image-right .posts__card:not(:has(:global(.posts__image))), .posts--layout-alternating .posts__card:not(:has(:global(.posts__image))), .posts--layout-featured .posts__item:first-child .posts__card:not(:has(:global(.posts__image)))) .posts__body {
+			grid-column: 1 / -1;
 		}
 	}
 	/* Stacked on a phone, a masonry preview keeps its own proportions and is held to 32rem high: an upright 2:3
@@ -672,6 +686,9 @@
 			width: auto;
 			max-width: 100%;
 			max-height: 8.5rem;
+		}
+		/* Whole, unless the owner chose a shape. */
+		:where(.posts--phone-rows.posts--shape-auto .posts__card) :global(.posts__image) {
 			aspect-ratio: auto;
 		}
 	}

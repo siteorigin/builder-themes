@@ -48,7 +48,7 @@ function field(b: ContentBuilder, id: string, binding: string): string {
       base: {
         width: `${DOT_SIZE}em`,
         height: `${DOT_SIZE}em`,
-        borderRadius: tok('radius.pill'),
+        radius: tok('radius.pill'),
         alignSelf: 'center',
         customCss: `flex-shrink: 0; margin-inline: ${((DOT - DOT_SIZE) / 2).toFixed(2)}em; background-color: currentColor`
       }

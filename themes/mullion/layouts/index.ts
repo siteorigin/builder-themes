@@ -54,7 +54,7 @@ export const MULLION_LAYOUTS: PageLayout[] = [
   // Home pages.
   pageLayout({ id: 'home-work', name: 'Home: work first', description: 'A featured project opening the page, the latest work from a collection of projects in a grid, a short note about you and a way to enquire.', category: 'home', tags: ['home', 'portfolio', 'work', 'projects', 'photography', 'architecture'] }, (b) => [
     b.place('hero.split', { primaryLabel: 'Enquire', primaryLink: pageLink('contact'), secondaryLabel: 'See the work', secondaryLink: pageLink('work'), image: sampleImage('ph-estuary-1') }),
-    b.place('blog.posts', { eyebrow: '', heading: 'Recent work', lead: '', count: 6, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
+    b.place('blog.posts', { eyebrow: '', heading: 'Recent work', lead: '', collection: '@collection:projects', count: 6, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
     b.place('content.media', { eyebrow: 'About', actionLabel: 'About', actionLink: pageLink('about'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('cta.banner', enquire)
   ]),
@@ -67,7 +67,7 @@ export const MULLION_LAYOUTS: PageLayout[] = [
   // Other kinds of page.
   pageLayout({ id: 'work', name: 'Work', description: 'An introduction and the projects from a collection as a captioned grid. A site whose projects have an index of their own links to it instead.', category: 'portfolio', tags: ['work', 'portfolio', 'projects', 'index'] }, (b) => [
     intro(b, { heading: 'Work' }),
-    b.place('blog.posts', { eyebrow: '', heading: '', lead: '', count: 12, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
+    b.place('blog.posts', { eyebrow: '', heading: '', lead: '', collection: '@collection:projects', count: 12, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
     b.place('cta.banner', enquire, muted)
   ]),
   pageLayout({ id: 'project', name: 'Project', description: 'One project as a page: its title and one line, a sequence of pictures with captions, the text beside its facts, and a way to enquire. Used by hand where a project has no collection entry.', category: 'portfolio', tags: ['project', 'case study', 'portfolio', 'photography', 'architecture'] }, (b) => {

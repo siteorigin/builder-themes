@@ -87,10 +87,10 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           steps: [
-            { id: 'st-1', icon: 'message-circle', title: 'Listen', description: 'A visit and a long conversation about how the room is used, and what you would happily leave behind.' },
-            { id: 'st-2', icon: 'palette', title: 'Choose materials', description: 'A table of samples and a short palette, so decisions are made with the real thing in your hand.' },
-            { id: 'st-3', icon: 'ruler', title: 'Design the room', description: 'Plans, elevations and a schedule of finishes, with lighting and storage settled on paper.' },
-            { id: 'st-4', icon: 'sofa', title: 'Make it', description: 'We brief the trades, source the pieces and visit during the work, until the room is handed over.' }
+            { id: 'st-1', title: 'Listen', description: 'A visit and a long conversation about how the room is used, and what you would happily leave behind.' },
+            { id: 'st-2', title: 'Choose materials', description: 'A table of samples and a short palette, so decisions are made with the real thing in your hand.' },
+            { id: 'st-3', title: 'Design the room', description: 'Plans, elevations and a schedule of finishes, with lighting and storage settled on paper.' },
+            { id: 'st-4', title: 'Make it', description: 'We brief the trades, source the pieces and visit during the work, until the room is handed over.' }
           ],
           actionLabel: '',
           actionLink: NO_LINK

@@ -28,7 +28,7 @@ export const MULLION_PATTERNS: Pattern[] = [
 
   // Work.
   pattern({ id: 'selected-work', name: 'Selected work', description: 'The latest projects from a collection as a captioned grid.', category: 'blog', tags: ['work', 'projects', 'portfolio', 'grid'] }, (b) => [
-    b.place('blog.posts', { eyebrow: '', heading: 'Selected work', lead: '', count: 6, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } })
+    b.place('blog.posts', { eyebrow: '', heading: 'Selected work', lead: '', collection: '@collection:projects', count: 6, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } })
   ]),
   pattern({ id: 'project-sequence', name: 'Project sequence', description: 'One large picture to a row, each with its caption, for a project told in order.', category: 'media', tags: ['gallery', 'sequence', 'project', 'photography'] }, (b) => [
     b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: PICTURES.slice(0, 3) }, { variant: { layout: 'sequence' } })

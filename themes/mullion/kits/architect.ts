@@ -142,10 +142,10 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           steps: [
-            { id: 'st-1', icon: 'compass', title: 'Brief', description: 'We visit the site, listen, and write down what the building has to do. You receive a short brief and a range for cost and time.' },
-            { id: 'st-2', icon: 'box', title: 'Concept', description: 'A study model and sketches test two or three ideas. You choose one to develop.' },
-            { id: 'st-3', icon: 'ruler', title: 'Design development', description: 'Plans, sections and a materials palette are resolved and agreed, and the application is prepared.' },
-            { id: 'st-4', icon: 'hammer', title: 'Delivery', description: 'Drawings for the builder, then regular visits to see the work built as drawn.' }
+            { id: 'st-1', title: 'Brief', description: 'We visit the site, listen, and write down what the building has to do. You receive a short brief and a range for cost and time.' },
+            { id: 'st-2', title: 'Concept', description: 'A study model and sketches test two or three ideas. You choose one to develop.' },
+            { id: 'st-3', title: 'Design development', description: 'Plans, sections and a materials palette are resolved and agreed, and the application is prepared.' },
+            { id: 'st-4', title: 'Delivery', description: 'Drawings for the builder, then regular visits to see the work built as drawn.' }
           ],
           actionLabel: '',
           actionLink: NO_LINK

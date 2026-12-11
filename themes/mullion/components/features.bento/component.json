@@ -420,7 +420,6 @@
 			"nodeId": "grid",
 			"label": "Card grid",
 			"styleControls": [
-				"columns",
 				"gridAutoFlow",
 				"gap"
 			]

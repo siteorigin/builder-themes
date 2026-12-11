@@ -47,17 +47,19 @@
 </div>
 
 <style>
+	/* On the page's ground it takes the ground's ink (a dark section's too), its quieter text and rules mixed from it;
+	   a tone with a ground of its own sets its own. */
 	.download {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
 		width: 100%;
-		--download-quiet: var(--so-color-muted);
-		--download-line: var(--so-color-border);
-		--download-rule: var(--so-color-text);
-		color: var(--so-color-text);
+		--download-quiet: color-mix(in srgb, currentColor 70%, transparent);
+		--download-line: color-mix(in srgb, currentColor 14%, transparent);
+		--download-rule: currentColor;
 	}
 	.download:where(.download--tone-muted) {
+		color: var(--so-color-text);
 		padding: var(--so-space-lg);
 		background: var(--so-color-surface-alt);
 	}

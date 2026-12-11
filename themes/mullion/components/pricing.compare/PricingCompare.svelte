@@ -94,9 +94,9 @@
 									<span class="compare__cell-plan" aria-hidden="true">{plan.name}</span>
 									<span class="compare__value">
 										{#if value === 'included'}
-											<SoIcon name="check" label={has(includedLabel) ? includedLabel : undefined} class="compare__yes" />
+											<SoIcon name="check" label={has(includedLabel) ? includedLabel : 'Included'} class="compare__yes" />
 										{:else if value === 'excluded'}
-											<SoIcon name="minus" label={has(excludedLabel) ? excludedLabel : undefined} class="compare__no" />
+											<SoIcon name="minus" label={has(excludedLabel) ? excludedLabel : 'Not included'} class="compare__no" />
 										{/if}
 										{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}
 									</span>

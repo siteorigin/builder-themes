@@ -119,10 +119,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           steps: [
-            { id: 'st-1', icon: 'message-circle', title: 'Tell me what you have in mind', description: 'A subject, a size, and where it will hang. A few lines is enough.' },
-            { id: 'st-2', icon: 'pencil', title: 'A sketch and a quote', description: 'I reply with a small sketch, a price and a time. You decide whether to go on.' },
-            { id: 'st-3', icon: 'brush', title: 'Making', description: 'The piece is carved, printed and painted, with a photograph sent along the way.' },
-            { id: 'st-4', icon: 'package', title: 'Delivery', description: 'Framed or unframed, packed flat and sent with a signed note about the piece.' }
+            { id: 'st-1', title: 'Tell me what you have in mind', description: 'A subject, a size, and where it will hang. A few lines is enough.' },
+            { id: 'st-2', title: 'A sketch and a quote', description: 'I reply with a small sketch, a price and a time. You decide whether to go on.' },
+            { id: 'st-3', title: 'Making', description: 'The piece is carved, printed and painted, with a photograph sent along the way.' },
+            { id: 'st-4', title: 'Delivery', description: 'Framed or unframed, packed flat and sent with a signed note about the piece.' }
           ],
           actionLabel: '',
           actionLink: NO_LINK

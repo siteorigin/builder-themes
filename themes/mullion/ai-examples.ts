@@ -84,22 +84,6 @@ export const MULLION_EXAMPLES: AiExample[] = [
     }
   },
   {
-    id: 'facts-project',
-    componentId: 'block.facts',
-    keywords: ['facts', 'details', 'project', 'place', 'year', 'status', 'credits', 'medium', 'dimensions'],
-    description: 'A project\'s facts as ruled rows: place, type, year, status and role',
-    props: {
-      heading: 'Details',
-      headingLevel: 'h2',
-      items: [
-        { id: 'fact-1', label: 'Place', value: 'A bakery on the north coast', link: NO_LINK },
-        { id: 'fact-2', label: 'Type', value: 'Portrait, working environment', link: NO_LINK },
-        { id: 'fact-3', label: 'Year', value: '2026', link: NO_LINK },
-        { id: 'fact-4', label: 'Status', value: 'Complete', link: NO_LINK }
-      ]
-    }
-  },
-  {
     id: 'steps-process',
     componentId: 'content.steps',
     keywords: ['process', 'steps', 'how', 'work', 'approach', 'commission', 'stages'],
@@ -109,10 +93,10 @@ export const MULLION_EXAMPLES: AiExample[] = [
       heading: 'Process',
       lead: '',
       steps: [
-        { id: 'step-1', icon: 'message-circle', title: 'Brief', description: 'A visit and a conversation, then a short written brief.' },
-        { id: 'step-2', icon: 'ruler', title: 'Concept', description: 'Sketches and a study model to choose between.' },
-        { id: 'step-3', icon: 'file-text', title: 'Design', description: 'Drawings and a schedule of materials.' },
-        { id: 'step-4', icon: 'hammer', title: 'Delivery', description: 'Visits during the work, until handover.' }
+        { id: 'step-1', title: 'Brief', description: 'A visit and a conversation, then a short written brief.' },
+        { id: 'step-2', title: 'Concept', description: 'Sketches and a study model to choose between.' },
+        { id: 'step-3', title: 'Design', description: 'Drawings and a schedule of materials.' },
+        { id: 'step-4', title: 'Delivery', description: 'Visits during the work, until handover.' }
       ],
       actionLabel: '',
       actionLink: NO_LINK

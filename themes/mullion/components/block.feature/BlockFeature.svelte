@@ -51,15 +51,17 @@
 </div>
 
 <style>
+	/* On the page's ground it takes the ground's ink (a dark section's too), its quieter text and rules mixed from it;
+	   a tone with a ground of its own sets its own. */
 	.feature {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		width: 100%;
-		--feature-quiet: var(--so-color-muted);
-		color: var(--so-color-text);
+		--feature-quiet: color-mix(in srgb, currentColor 70%, transparent);
 	}
 	.feature:where(.feature--tone-muted) {
+		color: var(--so-color-text);
 		padding: var(--so-space-lg);
 		background: var(--so-color-surface-alt);
 	}

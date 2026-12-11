@@ -217,9 +217,10 @@
 		:where(.intro__content:not(:has(.intro__eyebrow))) .intro__lead {
 			grid-row: 1;
 		}
-		/* A description with no title beside it takes the whole width. */
+		/* A description with no title beside it takes the whole width, under its eyebrow. */
 		:where(.intro__content:not(:has(.intro__heading))) .intro__lead {
 			grid-column: 1 / -1;
+			grid-row: auto;
 		}
 	}
 </style>

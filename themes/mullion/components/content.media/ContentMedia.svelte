@@ -137,8 +137,7 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--so-color-muted);
 	}
-	:where(.media--tone-inverse) .media__caption,
-	:where(.media--tone-inverse) .media__eyebrow {
+	:where(.media--tone-inverse) .media__caption {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
@@ -163,6 +162,11 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		color: var(--so-color-muted);
+	}
+	/* After the eyebrow's own colour, which weighs the same, so the dark tone's wins. */
+	:where(.media--tone-inverse) .media__eyebrow {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
 	}
 	.media__heading {
 		font-family: var(--so-text-h2-family);

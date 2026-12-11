@@ -71,7 +71,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Portrait sessions, commercial days and photographs for places, with the questions people ask.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, each priced so you know where you stand before the first email.' }, OVER_RULED_LIST),
+        b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working: two with a starting price, and longer projects quoted after a first conversation.' }, OVER_RULED_LIST),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: '',
@@ -157,9 +157,9 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           heading: 'How a session works',
           lead: '',
           steps: [
-            { id: 'step-1', icon: 'message-circle', title: 'A conversation', description: 'A call or a coffee to talk about what the pictures are for and where they will live.' },
-            { id: 'step-2', icon: 'camera', title: 'The session', description: 'Unhurried, in natural light, with time to repeat anything that did not feel right.' },
-            { id: 'step-3', icon: 'image', title: 'The gallery', description: 'A private gallery within two weeks, then prints or files as agreed.' }
+            { id: 'step-1', title: 'A conversation', description: 'A call or a coffee to talk about what the pictures are for and where they will live.' },
+            { id: 'step-2', title: 'The session', description: 'Unhurried, in natural light, with time to repeat anything that did not feel right.' },
+            { id: 'step-3', title: 'The gallery', description: 'A private gallery within two weeks, then prints or files as agreed.' }
           ],
           actionLabel: '',
           actionLink: NO_LINK
@@ -257,13 +257,13 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             terms: { categories: ['commercial'] },
             publishedAt: '2026-05-12',
             draft: false,
-            excerpt: 'Stoneware for a small pottery’s new website, photographed as still life.',
+            excerpt: 'A sample product study: stoneware from a small pottery, photographed as still life.',
             featuredImage: sampleRef('ph-ceramics-1'),
             values: {
               place: 'The potter’s studio',
               year: '2026',
               status: statusValue('Complete'),
-              facts: facts([['Place', 'The potter’s studio'], ['Type', 'Commercial, product'], ['Year', '2026'], ['Licensed for', 'Website and print'], ['Credits', 'Photography and editing: Mira Field']]),
+              facts: facts([['Place', 'The potter’s studio'], ['Type', 'Commercial, product'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-ceramics-1', 'Bowls in oatmeal and charcoal glaze.'],
                 ['ph-ceramics-2', 'A single vase against plaster, raking light.']

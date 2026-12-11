@@ -260,11 +260,11 @@
 	:where(.gallery--layout-sequence .gallery__item--plate.gallery__item--tall) .gallery__figure {
 		align-items: center;
 	}
-	/* The link or button around such a picture is as wide as the picture, so its badge sits on the picture's corner. */
+	/* The link or button around such a picture is as wide as the picture (a long caption wraps inside it), so its
+	   badge sits on the picture's corner. */
 	:where(.gallery--layout-sequence .gallery__item--plate.gallery__item--tall) > :global(.so-action--image) {
 		display: block;
-		width: fit-content;
-		max-width: 100%;
+		width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 1)));
 		margin-inline: auto;
 	}
 	:where(.gallery--fit-contain.gallery--tone-muted .gallery__figure) :global(.gallery__image) {
@@ -381,8 +381,11 @@
 		:where(.gallery--layout-sequence) .gallery__item {
 			flex: 0 0 100%;
 		}
+		/* A pair's bases leave 8rem of the row over, and each grows and shrinks by its share, so the two divide
+		   whatever the gap leaves exactly in proportion (one height, none cropped) for any gap the owner sets up to
+		   8rem, while the next picture never fits on their line. */
 		:where(.gallery--layout-sequence) .gallery__item:where(.gallery__item--pair) {
-			flex-basis: calc((100% - var(--so-grid-gutter)) * var(--gallery-share, 0.5));
+			flex: var(--gallery-share, 0.5) 1 calc((100% - 8rem) * var(--gallery-share, 0.5));
 		}
 	}
 </style>

@@ -42,6 +42,8 @@
 </div>
 
 <style>
+	/* On the page's ground it takes the ground's ink (a dark section's too), its quieter text and rules mixed from it;
+	   a tone with a ground of its own sets its own. */
 	.stat {
 		display: flex;
 		flex-direction: column;
@@ -49,12 +51,12 @@
 		width: 100%;
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--stat-rule);
-		--stat-quiet: var(--so-color-muted);
-		--stat-rule: var(--so-color-text);
-		color: var(--so-color-text);
+		--stat-quiet: color-mix(in srgb, currentColor 70%, transparent);
+		--stat-rule: currentColor;
 	}
 	/* A ground of its own gets room inside it; on the page's ground the figure hangs from its rule alone. */
 	.stat:where(.stat--tone-muted) {
+		color: var(--so-color-text);
 		padding: var(--so-space-lg);
 		border-block-start: 0;
 		background: var(--so-color-surface-alt);

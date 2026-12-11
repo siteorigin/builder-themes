@@ -54,19 +54,21 @@
 </div>
 {/if}
 <style>
+	/* On the page's ground it takes the ground's ink (a dark section's too), its quieter text and rules mixed from it;
+	   a tone with a ground of its own sets its own. */
 	.facts {
 		container: facts / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
 		width: 100%;
-		--facts-quiet: var(--so-color-muted);
-		--facts-line: var(--so-color-border);
-		--facts-rule: var(--so-color-text);
-		color: var(--so-color-text);
+		--facts-quiet: color-mix(in srgb, currentColor 70%, transparent);
+		--facts-line: color-mix(in srgb, currentColor 14%, transparent);
+		--facts-rule: currentColor;
 	}
 	/* A ground of its own gets room inside it; on the page's ground the facts hang from the rule alone. */
 	.facts:where(.facts--tone-muted) {
+		color: var(--so-color-text);
 		padding: var(--so-space-lg);
 		background: var(--so-color-surface-alt);
 	}

@@ -48,6 +48,8 @@
 </div>
 
 <style>
+	/* On the page's ground it takes the ground's ink (a dark section's too), its quieter text and rules mixed from it;
+	   a tone with a ground of its own sets its own. */
 	.callout {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
@@ -56,11 +58,11 @@
 		width: 100%;
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--callout-rule);
-		--callout-quiet: var(--so-color-muted);
-		--callout-rule: var(--so-color-text);
-		color: var(--so-color-text);
+		--callout-quiet: color-mix(in srgb, currentColor 70%, transparent);
+		--callout-rule: currentColor;
 	}
 	.callout:where(.callout--tone-muted) {
+		color: var(--so-color-text);
 		padding: var(--so-space-lg);
 		border-block-start: 0;
 		background: var(--so-color-surface-alt);
