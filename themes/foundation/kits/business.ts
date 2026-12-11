@@ -13,9 +13,10 @@ export const BUSINESS_KIT: SiteKit = siteKit(
   {
     id: 'business',
     name: 'Business',
-    description: 'Home, About and Contact pages with shared navigation, ready to make your own.',
+    description:
+      'For a small service business, written as an interior design studio: Home leads with a split hero, services and a gallery of recent projects, About introduces the team, and Contact gives contact details and an FAQ.',
     siteTypes: ['business'],
-    tags: ['business', 'studio', 'services', 'small business'],
+    tags: ['small business', 'services', 'interior design', 'architect', 'home renovation', 'decorator', 'consultancy', 'local business', 'agency', 'team'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

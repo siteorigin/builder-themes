@@ -17,7 +17,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'night',
     name: 'Night',
-    description: 'Light text on deep green-black grounds, with a soft mint brand colour.',
+    description: 'Dark: light text on deep green-black grounds, a soft mint brand colour and an amber accent, keeping the Fraunces serif headings.',
     tags: ['dark', 'night', 'moody'],
     tokens: {
       'color.background': '#111614',
@@ -40,7 +40,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'terracotta',
     name: 'Terracotta',
-    description: 'Warm cream grounds, a burnt-orange brand colour and an ochre accent.',
+    description: 'Light: warm cream grounds, a burnt-orange brand colour and an ochre accent, keeping the Fraunces serif headings.',
     tags: ['warm', 'earthy', 'orange'],
     tokens: {
       'color.background': '#fbf6ef',
@@ -56,7 +56,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'mono',
     name: 'Monochrome',
-    description: 'Black, white and greys, with sans-serif headings: quiet enough for photography to lead.',
+    description: 'Light: monochrome white, black and greys, with Inter sans-serif headings in place of the serif, quiet enough for photography to lead.',
     tags: ['black and white', 'minimal', 'grey', 'sans-serif'],
     tokens: {
       'color.background': '#ffffff',
@@ -74,7 +74,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'harbour',
     name: 'Harbour',
-    description: 'Cool blue-grey grounds, a deep navy brand colour, a saffron accent and a softer serif for headings.',
+    description: 'Light: cool blue-grey grounds, a deep navy brand colour and a saffron accent, with Lora, a softer serif, for headings.',
     tags: ['blue', 'navy', 'cool', 'coastal'],
     tokens: {
       'color.background': '#f7f9fb',

@@ -251,7 +251,7 @@ describe("the Builder's release checks", () => {
   it('name a site kit that names no site type', async () => {
     const theme = { ...FOUNDATION_PACK, siteKits: FOUNDATION_PACK.siteKits!.map((k) => (k.id === 'studio' ? { ...k, siteTypes: undefined } : k)) };
     expect(await releaseProblems(theme, process.cwd())).toEqual(['The Studio site kit (studio) names no site type: give it one or more of SITE_TYPES.']);
-    expect(FOUNDATION_PACK.siteKits!.map((k) => [k.id, k.siteTypes])).toEqual([['business', ['business']], ['studio', ['portfolio']], ['journal', ['publication']]]);
+    expect(FOUNDATION_PACK.siteKits!.map((k) => [k.id, k.siteTypes])).toEqual([['business', ['business']], ['studio', ['portfolio', 'business']], ['journal', ['publication', 'personal']]]);
   });
 
   it('name a component whose code reads a property its manifest does not declare', async () => {

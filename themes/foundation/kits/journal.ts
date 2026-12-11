@@ -11,9 +11,10 @@ export const JOURNAL_KIT: SiteKit = siteKit(
   {
     id: 'journal',
     name: 'Journal',
-    description: 'A blog-led site: the latest posts on Home, a journal of articles, and About and Contact pages.',
-    siteTypes: ['publication'],
-    tags: ['blog', 'journal', 'news', 'writing', 'magazine'],
+    description:
+      'A blog-led site for a writer, studio or small publication: Home leads with the latest posts and a newsletter signup, the journal is a collection of articles with categories and tags, and About and Contact round it off.',
+    siteTypes: ['publication', 'personal'],
+    tags: ['blog', 'journal', 'newsletter', 'articles', 'writer', 'personal blog', 'magazine', 'editorial', 'news'],
     siteDescription: '{siteName}: notes on making calm, practical homes, from the people who design them.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

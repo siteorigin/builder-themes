@@ -10,9 +10,10 @@ export const STUDIO_KIT: SiteKit = siteKit(
   {
     id: 'studio',
     name: 'Studio',
-    description: 'A portfolio for a design practice: the work first, then how you work, who you are and how to reach you.',
-    siteTypes: ['portfolio'],
-    tags: ['portfolio', 'studio', 'design', 'architecture', 'photography'],
+    description:
+      'A portfolio for a design or architecture practice: Home leads with the work, then a Work gallery of projects, a step-by-step Process page, About with the team, and Contact with a consultation enquiry form.',
+    siteTypes: ['portfolio', 'business'],
+    tags: ['portfolio', 'design studio', 'interior design', 'architect', 'architecture', 'photography', 'creative agency', 'project gallery', 'case studies', 'consultation'],
     siteDescription: '{siteName} is a design studio. See the work, how we go about it, and how to start a project.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', layout: 'home-studio' }),
