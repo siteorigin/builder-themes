@@ -27,6 +27,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -36,6 +37,8 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// The featured picture is optional: with none, the violet field holds its statement alone (Edit keeps the slot to fill).
+	const showFeaturedImage = $derived(has(featured?.image) || so_editing === true);
 	/**
 	 * Each card's title sits one level below the section's heading (Heading 6 at most); with no heading shown, they
 	 * take the level it would have had, so the page's outline skips none.
@@ -71,7 +74,7 @@
 						<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 					{/if}
 				</div>
-				<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1280px) 793px, (min-width: 1024px) 62vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				{#if showFeaturedImage}<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1280px) 793px, (min-width: 1024px) 62vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />{/if}
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
@@ -129,7 +132,7 @@
 	/* The marker: a square in the brand colour and a mono label. */
 	.bento__eyebrow {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -144,6 +147,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.bento--tone-inverse) .bento__eyebrow::before {
@@ -357,6 +361,11 @@
 		.bento__card {
 			min-height: 16rem;
 		}
+		/* An odd card out at the end takes the whole row, so the ruled grid never closes on an empty cell. (The featured
+		   field is the list's first child, so the cards count from 2.) */
+		.bento__card:where(:last-child:nth-child(even)) {
+			grid-column: 1 / -1;
+		}
 		.bento__body {
 			padding-block-end: var(--so-space-xl);
 			padding-inline: var(--so-space-xl);
@@ -383,6 +392,20 @@
 		:where(.bento--layout-featured-end) .bento__featured {
 			grid-column: 2 / span 2;
 			grid-row: 1 / span 2;
+		}
+		/* Beside the featured block two cards stack; past it they run three to a row. A last row of one or two cards
+		   spans what is left, and a lone card beside the featured block takes both of its rows, so no cell stands empty. */
+		.bento__card:where(:last-child:nth-child(even)) {
+			grid-column: auto;
+		}
+		.bento__card:where(:last-child:nth-child(2)) {
+			grid-row: span 2 / span 2;
+		}
+		.bento__card:where(:last-child:nth-child(3n + 1)) {
+			grid-column: 1 / -1;
+		}
+		.bento__card:where(:last-child:nth-child(3n + 2):nth-child(n + 5)) {
+			grid-column: span 2 / span 2;
 		}
 		:where(.bento__featured) .bento__title {
 			font-family: var(--so-text-h2-family);

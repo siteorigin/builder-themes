@@ -31,6 +31,12 @@
 
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
+	/**
+	 * A heading past about ninety characters, or with a run of more than sixteen it cannot break (an address, a long
+	 * compound), steps down to the Heading 1 size: still the page's statement, without nine lines of display type or a
+	 * word split across lines.
+	 */
+	const longHeading = $derived([...String(heading ?? '')].length > 90 || String(heading ?? '').split(/\s+/).some((part) => [...part].length > 16));
 </script>
 
 <section
@@ -46,7 +52,7 @@
 					<svelte:element
 						data-so-text={so_text?.('heading')}
 						this={headingLevel}
-						class={['hero__heading', so_o?.heading]}
+						class={['hero__heading', longHeading && 'hero__heading--long', so_o?.heading]}
 						data-appear={headingEntrance === 'words' ? 'words' : undefined}
 					>{heading}</svelte:element>
 				{/if}
@@ -115,7 +121,7 @@
 	/* The marker: a square in the brand colour (lime on dark and brand fields) and a mono label. */
 	.hero__eyebrow {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -130,6 +136,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.hero--tone-inverse, .hero--tone-brand) .hero__eyebrow::before {
@@ -146,6 +153,13 @@
 		text-wrap: pretty;
 		overflow-wrap: anywhere;
 		max-width: 100%;
+	}
+	.hero__heading:where(.hero__heading--long) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 	}
 	/* On a phone the lines are a few words each, so they are balanced, as the other heroes' are. */
 	@media (max-width: 767.98px) {

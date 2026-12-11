@@ -125,6 +125,9 @@
 		max-width: 52rem;
 	}
 	.features__eyebrow {
+		display: inline-flex;
+		align-items: start;
+		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -135,10 +138,10 @@
 	}
 	.features__eyebrow::before {
 		content: '';
-		display: inline-block;
+		flex: none;
 		width: 0.85em;
 		height: 0.85em;
-		margin-inline-end: 0.75em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.features--tone-inverse) .features__eyebrow::before {
@@ -403,6 +406,22 @@
 		}
 		:where(.features--layout-sticky-split) .features__title {
 			font-size: var(--so-text-h3-size);
+		}
+	}
+
+	/* On a tablet the rows have about two thirds of a desktop's width: four tracks there leave the statement and its
+	   description a few words a line each. So the description drops under the statement, the index hanging beside
+	   both, as the rows sit beside a pinned heading; from desktop they share the line again. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.features__card:where(.features--layout-default *) {
+			grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+			grid-template-areas:
+				'idx title mark'
+				'idx text text'
+				'idx link link';
+		}
+		.features__card:where(.features--layout-default .features__grid:has(:global(.features__image--wide)) > *) {
+			grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 12rem);
 		}
 	}
 

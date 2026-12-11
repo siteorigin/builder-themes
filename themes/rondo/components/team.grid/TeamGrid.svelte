@@ -22,6 +22,7 @@
 		variant_tone = 'default',
 		variant_opening = 'stepped',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -69,16 +70,20 @@
 								sizes={pair ? '(min-width: 1280px) 280px, (min-width: 1024px) 22vw, (min-width: 768px) 42vw, 112px' : '(min-width: 1280px) 400px, (min-width: 768px) 33vw, 112px'}
 								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
 							/>
-						{:else if has(initials(person.name))}
+						{:else if has(initials(person.name)) || !unpictured}
+							<!-- With no name to take initials from, a pictured roster still keeps the tile, marker only, so the row stays in step. -->
 							<div class={['team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
 						{/if}
-						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-							{#if has(person.link)}
-								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
-							{:else}
-								<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
-							{/if}
-						</svelte:element>
+						<!-- No name, no heading: an empty one would sit in the page's outline. Edit keeps it to type into. -->
+						{#if has(person.name) || so_editing === true}
+							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+								{#if has(person.link)}
+									<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+								{/if}
+							</svelte:element>
+						{/if}
 						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
 						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
 					</li>
@@ -121,7 +126,7 @@
 	}
 	.team__eyebrow {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -136,6 +141,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.team--tone-inverse) .team__eyebrow::before {
@@ -354,6 +360,12 @@
 	@media (min-width: 1024px) {
 		.team__member:where(:nth-child(even)) {
 			margin-block-start: var(--so-space-3xl);
+		}
+	}
+	/* A roster of small initial squares sits level: stepped, tiles that size read as scattered rather than composed. */
+	@media (min-width: 768px) {
+		.team__member:where(.team__grid--bare:not(.team__grid--pair) > *) {
+			margin-block-start: 0;
 		}
 	}
 

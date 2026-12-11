@@ -113,7 +113,7 @@
 	/* The marker: a square and a mono label. */
 	.gallery__eyebrow {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -128,6 +128,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.gallery--tone-inverse) .gallery__eyebrow::before {

@@ -45,6 +45,7 @@
 						class={[
 							'testimonials__card',
 							item.featured && 'testimonials__card--featured',
+							item.featured && [...String(item.quote ?? '')].length > 160 && 'testimonials__card--long',
 							item.featured ? so_o?.featuredCard : so_o?.card,
 							item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
 						]}
@@ -101,7 +102,7 @@
 	}
 	.testimonials__eyebrow {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -116,6 +117,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.testimonials--tone-inverse) .testimonials__eyebrow::before {
@@ -201,6 +203,14 @@
 		font-size: calc(var(--so-text-h1-size) * 0.8);
 		line-height: 1.04;
 		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* A long featured quote (past about 160 characters) steps down to the second heading's size and a reading leading,
+	   on a wider measure, so the person it came from stays close to it instead of several display lines below. */
+	:where(.testimonials__card--long) .testimonials__quote {
+		max-width: 28em;
+		font-size: var(--so-text-h2-size);
+		line-height: 1.15;
+		letter-spacing: var(--so-text-h2-tracking);
 	}
 
 	.testimonials__person {

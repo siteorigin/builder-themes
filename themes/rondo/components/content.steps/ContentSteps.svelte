@@ -114,6 +114,9 @@
 		max-width: 760px;
 	}
 	.steps__eyebrow {
+		display: inline-flex;
+		align-items: start;
+		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -124,10 +127,10 @@
 	}
 	.steps__eyebrow::before {
 		content: '';
-		display: inline-block;
+		flex: none;
 		width: 0.85em;
 		height: 0.85em;
-		margin-inline-end: 0.75em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.steps--tone-inverse) .steps__eyebrow::before {

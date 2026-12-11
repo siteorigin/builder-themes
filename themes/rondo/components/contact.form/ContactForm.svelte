@@ -583,8 +583,6 @@
 	<div class={['so-form__inner', rail && 'so-form__inner--split', so_o?.container]}>
 		{#if rail}
 			<div class={['so-form__rail', setup && direct && 'so-form__rail--setup', so_o?.rail]}>
-			<!-- While the form cannot send, the way that can comes first: before the form's own heading and instructions. -->
-			{#if direct && setup}{@render directField()}{/if}
 			{#if intro}
 			<div class="so-form__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -601,7 +599,8 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 			{/if}
-			{#if direct && !setup}{@render directField()}{/if}
+			<!-- The section's opening first, at every width and in every state: then the way that can send, then the form. -->
+			{#if direct}{@render directField()}{/if}
 			</div>
 		{/if}
 		<div class="so-form__body">
@@ -780,14 +779,10 @@
 	}
 	/* Until the rail and the form sit side by side, each keeps about the reading measure, so a stacked form's fields
 	   and the direct route are never stretched across a wide tablet (a little over it, so on a narrow one they still
-	   reach the rule above them). When the direct route leads the stacked rail, the form's heading
-	   takes a step more space above it, so it opens the form below rather than captioning the panel above. */
+	   reach the rule above them). */
 	@media (max-width: 1023.98px) {
 		:where(.so-form__inner--split) > * {
 			max-width: max(var(--so-container-reading), 45rem);
-		}
-		:where(.so-form__rail--setup) > .so-form__intro {
-			margin-block-start: var(--so-space-xl);
 		}
 	}
 	/* From desktop the rail takes the site's first five columns of twelve, the sixth is left clear, and the form starts
@@ -814,11 +809,6 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		/* Beside the form the rail keeps its opening on top in every state; only a phone, where the form follows, needs
-		   the way that can send first. Nothing in the opening takes focus, so the order of focus is the same. */
-		:where(.so-form__rail--setup) > .so-form__intro {
-			order: -1;
-		}
 		.so-form__body:where(.so-form__inner--split > *) {
 			grid-column: var(--so-form-step) / -1;
 			margin-block-start: var(--so-space-xl);
@@ -852,7 +842,7 @@
 	}
 	.so-form__direct-heading {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -866,6 +856,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-accent);
 	}
 	.so-form__routes {
@@ -1005,7 +996,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 	}
 	.so-form__eyebrow::before {
@@ -1013,6 +1004,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow::before {

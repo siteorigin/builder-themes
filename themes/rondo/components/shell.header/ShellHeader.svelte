@@ -1350,7 +1350,8 @@
 		:where(.so-header__item) > .so-header__link::after {
 			position: static;
 			flex: none;
-			margin-inline-start: var(--so-space-xs);
+			/* The current-page square keeps close to its label: the link's gap less a step, so it reads as the label's mark. */
+			margin-inline-start: calc(var(--so-space-xs) - var(--so-space-md));
 		}
 		.so-header__group {
 			display: flex;
@@ -1481,7 +1482,8 @@
 	:where(.so-header--compact .so-header__item) > .so-header__link::after {
 		position: static;
 		flex: none;
-		margin-inline-start: var(--so-space-xs);
+		/* The current-page square keeps close to its label: the link's gap less a step, so it reads as the label's mark. */
+		margin-inline-start: calc(var(--so-space-xs) - var(--so-space-md));
 	}
 	:where(.so-header--compact) .so-header__group {
 		display: flex;

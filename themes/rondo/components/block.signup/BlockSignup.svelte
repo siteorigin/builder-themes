@@ -682,7 +682,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: inherit;
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 	}
 	.so-form__eyebrow::before {
@@ -690,6 +690,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where([class*='--tone-inverse'], [class*='--tone-brand']) .so-form__eyebrow::before {

@@ -265,8 +265,8 @@ const CASE_LAYOUT = collectionLayout(
 
     // The story beside the people who did the work: the credits in a rail at the start edge, held in view while the
     // text beside it scrolls; on a tablet or phone they come first, over the text.
-    const credits = b.el('credits', 'aside', { name: 'Who did what', when: entry('field.owner'), styles: { base: { ...at(1, 4), layout: 'stack', gap: tok('space.sm'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.strong'), position: 'sticky', top: 'calc(var(--so-header-offset, 4.5rem) + 1.5rem)', alignSelf: 'start' }, tablet: { columnStart: '1', columnSpan: '1', position: 'static' }, phone: { columnStart: '1', columnSpan: '1', position: 'static' } } }, [
-      b.text('credits-label', 'h2', 'Who did what', { name: 'Who did what label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+    const credits = b.el('credits', 'aside', { name: 'Who did what', when: entry('field.owner'), styles: { base: { ...at(1, 4), layout: 'stack', gap: tok('space.sm'), ...OPENING_RULE, paddingBlockStart: tok('space.md'), position: 'sticky', top: 'calc(var(--so-header-offset, 4.5rem) + 1.5rem)', alignSelf: 'start' }, tablet: { columnStart: '1', columnSpan: '1', position: 'static' }, phone: { columnStart: '1', columnSpan: '1', position: 'static' } } }, [
+      b.text('credits-label', 'h2', 'Who did what', { name: 'Who did what label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
       b.text('credits-value', 'p', entry('field.owner'), { name: 'Who did what', styles: { textStyle: tok('text.body') } })
     ]);
     const story = b.el('story', 'div', { name: 'Story', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [

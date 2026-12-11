@@ -88,7 +88,7 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 	}
 	.callout__eyebrow::before {
@@ -96,6 +96,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where([class*='--tone-inverse'], [class*='--tone-brand']) .callout__eyebrow::before {

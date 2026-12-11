@@ -46,6 +46,12 @@
 	// The picture, its field and its caption: drawn when there is a picture, and in the editor's Edit view so an empty one
 	// can be chosen. A published hero with no picture shows no empty frame and no caption about a picture that is not there.
 	const showFigure = $derived(has(image) || so_editing === true);
+	/**
+	 * A heading past about ninety characters, or with a run of more than sixteen it cannot break (an address, a long
+	 * compound), steps down to the Heading 1 size: still the page's statement, without nine lines of display type or a
+	 * word split across lines.
+	 */
+	const longHeading = $derived([...String(heading ?? '')].length > 90 || String(heading ?? '').split(/\s+/).some((part) => [...part].length > 16));
 </script>
 
 <section
@@ -71,14 +77,14 @@
 							<svelte:element
 								data-so-text={so_text?.('heading')}
 								this={headingLevel}
-								class={['hero__heading', so_o?.heading]}
+								class={['hero__heading', longHeading && 'hero__heading--long', so_o?.heading]}
 								data-appear={headingEntrance === 'words' ? 'words' : undefined}
 							>{heading}</svelte:element>
 						{/if}
 					</div>
 				{/if}
 				{#if hasCopy}
-					<div class={['hero__copy', so_o?.copy]}>
+					<div class={['hero__copy', !has(lead) && 'hero__copy--actions', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
@@ -205,6 +211,13 @@
 		/* Pretty rather than balanced: the lines run long across the span and only a lone last word is avoided. */
 		text-wrap: pretty;
 		overflow-wrap: anywhere;
+	}
+	.hero__heading:where(.hero__heading--long) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 	}
 	/* On a phone the lines are a few words each, so they are balanced, as hero.split's are. */
 	@media (max-width: 767.98px) {
@@ -422,6 +435,10 @@
 		:where(.hero--layout-centered) .hero__board {
 			grid-column: 1 / -1;
 		}
+		/* Actions with no lead have nothing to step beside: they sit on the title's edge. */
+		.hero__copy:where(.hero__copy--actions) {
+			grid-column: 1 / -1;
+		}
 	}
 
 	/* From desktop the introduction lays out on the site's columns too: the title across all of them but the last, on a
@@ -464,6 +481,9 @@
 		:where(.hero--layout-centered) .hero__copy,
 		:where(.hero--layout-centered) .hero__board {
 			grid-column: 1 / calc(var(--hero-columns) - var(--hero-span) + 1);
+		}
+		.hero__copy:where(.hero__copy--actions) {
+			grid-column: 1 / -1;
 		}
 		/* Under copy that runs flush, the square steps off the bar's end. */
 		:where(.hero--layout-centered) .hero__board::after {

@@ -43,6 +43,12 @@
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 	// The picture slot: drawn when there is a picture, and in the editor's Edit view so an empty one can be selected.
 	const showFigure = $derived(has(image) || so_editing === true);
+	/**
+	 * A heading past about ninety characters, or with a run of more than sixteen it cannot break (an address, a long
+	 * compound), steps down to the Heading 1 size: still the page's statement, without nine lines of display type or a
+	 * word split across lines.
+	 */
+	const longHeading = $derived([...String(heading ?? '')].length > 90 || String(heading ?? '').split(/\s+/).some((part) => [...part].length > 16));
 </script>
 
 <section
@@ -65,7 +71,7 @@
 					<svelte:element
 						data-so-text={so_text?.('heading')}
 						this={headingLevel}
-						class={['hero__heading', so_o?.heading]}
+						class={['hero__heading', longHeading && 'hero__heading--long', so_o?.heading]}
 						data-appear={headingEntrance === 'words' ? 'words' : undefined}
 					>{heading}</svelte:element>
 				{/if}
@@ -175,6 +181,13 @@
 		/* Pretty, not balanced: the lines run long across the span, as the signature line should. */
 		text-wrap: pretty;
 		overflow-wrap: break-word;
+	}
+	.hero__heading:where(.hero__heading--long) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 	}
 	/* On a phone the display line runs three to five short lines, where pretty still leaves one word alone on the
 	   last; balanced, every line carries its share. */
@@ -343,6 +356,14 @@
 		}
 		.hero__figure:where(:only-child) {
 			grid-row: 1;
+		}
+		/* The default layout keeps the desktop's sides on a tablet too: the copy hangs from the start edge, seven columns
+		   wide, and the picture below it steps in from the end, so the two layouts no longer open the same way. */
+		.hero__copy:where(.hero--layout-default:not(.hero--bare) *) {
+			grid-column: 1 / calc(var(--hero-tablet-step) + 2);
+		}
+		.hero__figure:where(.hero--layout-default *) {
+			grid-column: 1 / -2;
 		}
 		/* Under the copy, from its line. */
 		.hero__board {

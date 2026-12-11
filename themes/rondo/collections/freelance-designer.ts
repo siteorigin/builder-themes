@@ -42,7 +42,7 @@ export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
       {
         name: 'Opening',
         styles: {
-          base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter'), background: tok('color.background'), color: tok('color.text') }
+          base: { paddingBlockStart: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.background'), color: tok('color.text') }
         }
       },
       [
@@ -88,7 +88,8 @@ export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
       ]
     );
 
-    const picture = b.el('picture', 'div', { name: 'Cover', collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter') } } }, [
+    // The gap above the cover belongs to the cover, so with no cover the narrative follows the facts at one step.
+    const picture = b.el('picture', 'div', { name: 'Cover', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('picture-column', 'div', { name: 'Cover column', collapseEmpty: true, styles: { base: wide() } }, [
         b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover' } })
       ])

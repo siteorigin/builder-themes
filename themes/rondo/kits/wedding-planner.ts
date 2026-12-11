@@ -23,6 +23,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 import { toRichText } from '@shared/richtext';
 
 const CELEBRATIONS = '@collection:celebrations';
@@ -168,6 +169,12 @@ const ENQUIRY_SERVICES = [
   'Not sure yet'
 ].map((label, i) => ({ id: `choice-${i + 1}`, label, value: label }));
 
+/** A secondary section (planner, process, questions, the quick enquiry): its head a step down, so the celebrations and
+ * packages stay the page's lead, as on the other kits' homes. */
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+/** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
+const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
+
 export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
   {
     id: 'wedding-planner',
@@ -198,13 +205,15 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           collection: CELEBRATIONS,
           count: 3,
           columns: '3',
-          imageShape: '4/3',
+          imageShape: '3/2',
           showExcerpt: true,
           showDate: false,
           showAuthor: false,
           showCategories: true,
           showReadMore: false
-        }, { variant: { layout: 'grid' }, anchor: 'celebrations' }),
+        // The newest celebration large and the two before it beside it, on the wider crop a venue needs: the planner's
+        // home leads with one day told properly, where the branding studio's leads with an even row of projects.
+        }, { variant: { layout: 'featured', opening: 'split' }, anchor: 'celebrations' }),
         b.place('features.grid', {
           eyebrow: 'Packages',
           heading: 'Three ways to work together',
@@ -250,7 +259,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           actionLink: pageLink('about'),
           linkLabel: '',
           link: { type: 'none', target: '' }
-        }, { variant: { layout: 'default' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
+        }, { variant: { layout: 'default' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } }, media: { base: { objectPosition: '50% 15%' } } } }),
         b.place('content.steps', {
           eyebrow: 'The process',
           heading: 'What happens at each stage',
@@ -263,13 +272,13 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'The full process',
           actionLink: pageLink('process')
-        }, { variant: { tone: 'inverse' } }),
+        }, { variant: { tone: 'inverse' }, overrides: SECONDARY_SECTION }),
         b.place('faq.list', {
           eyebrow: 'Practical questions',
           heading: 'What couples ask before they write',
           lead: 'Something missing? Put it in your enquiry and we will answer it on the first call.',
           items: FAQ
-        }, { variant: { opening: 'inset' } }),
+        }, { variant: { opening: 'inset' }, overrides: SECONDARY_SECTION }),
         b.place('contact.form', {
           eyebrow: 'Your date',
           heading: 'Tell us the date and the place. Or that you do not have either yet.',
@@ -290,7 +299,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           submitLabel: 'Send my date',
           successMessage: 'Thank you. We have your details and will reply within three working days.',
           errorMessage: `That did not send. Please try again, or email ${EMAIL}.`
-        }, { variant: { tone: 'muted' } })
+        }, { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION })
       ]),
 
       kitPage({ key: 'services', title: 'Packages', route: '/services/', description: 'The packages {siteName} offers, what each includes, what moves the price and how pricing works.' }, (b) => [

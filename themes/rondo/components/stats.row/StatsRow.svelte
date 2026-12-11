@@ -27,6 +27,8 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** The longest run of characters the figure cannot break inside: what its size has to fit in the column. */
+	const longestRun = (value) => Math.max(4, ...String(value ?? '').split(/\s+/).map((part) => [...part].length));
 </script>
 
 <section
@@ -54,7 +56,7 @@
 									{#if has(item.label)}<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>{/if}
 									{#if has(item.value)}
 										<dd class="stats__value-row">
-											<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+											<span data-so-text={so_text?.('items.value', item.id)} style:--stats-run={longestRun(item.value)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
 											{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
 										</dd>
 									{/if}
@@ -105,7 +107,7 @@
 	/* The marker: a square in the brand colour and a mono label. */
 	.stats__eyebrow {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -120,6 +122,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.stats--tone-inverse) .stats__eyebrow::before {
@@ -208,12 +211,14 @@
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 	}
-	/* A word breaks only where it cannot fit its figure at all, and never with a hyphen the author did not type. */
+	/* A figure is sized to keep its longest unbroken run on one line: "1,240,000" steps down where four sit across
+	   rather than leaving a digit on a line of its own (a figure glyph is about 0.62em wide). Only a run too long for
+	   any size breaks, and never with a hyphen the author did not type. */
 	.stats__value {
 		min-width: 0;
 		max-width: 100%;
 		font-family: var(--so-text-stat-family);
-		font-size: min(var(--so-text-stat-size), 25cqi);
+		font-size: min(var(--so-text-stat-size), 25cqi, 100cqi / (var(--stats-run, 4) * 0.62));
 		line-height: var(--so-text-stat-line-height);
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);

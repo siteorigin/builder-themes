@@ -117,7 +117,7 @@
 	}
 	.pricing__eyebrow {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -132,6 +132,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.pricing--tone-inverse) .pricing__eyebrow::before {
@@ -375,6 +376,10 @@
 	@media (min-width: 1024px) {
 		.pricing__grid {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		}
+		/* One plan keeps half the row, the width it has beside a second, rather than stretching its rules across it. */
+		.pricing__grid:where(:has(> :only-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.pricing__plan {
 			grid-row: span 4;
