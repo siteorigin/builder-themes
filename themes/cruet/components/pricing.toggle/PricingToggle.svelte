@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Pricing with billing switch, plain: an eyebrow, a heading and supporting copy, a Monthly and Annual switch, then a
-	 * list of plans, each with its name, a badge, a description, a monthly and an annual price with their billing notes,
-	 * what it includes and an action. The plan with a badge is the recommended one: it takes a modifier class and the
-	 * primary button. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Set menus and packages with a switch between two ways of reading the price (per guest, or for a whole party). The
+	 * plans are set like Pricing's: columns hung from a masthead rule that share their rows, the recommended one on a paper
+	 * panel. The switch is one near-square track of two choices, the one that is on filled in the brand colour.
 	 *
 	 * The switch is a pair of toggle buttons (aria-pressed) in a named group. The prices of the period not chosen stay
 	 * in the page with `so-choice-off`, which the theme hides while scripts run: without them every price shows with
@@ -14,13 +13,13 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Catering',
+		heading = 'Set menus, priced two ways',
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
-		monthlyLabel = 'Monthly',
-		annualLabel = 'Annual',
-		switchLabel = 'Billing period',
+		monthlyLabel = 'Per guest',
+		annualLabel = 'For 20 guests',
+		switchLabel = 'Show prices',
 		plans,
 		variant_tone = 'default',
 		so_text,
@@ -110,12 +109,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	.billing {
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts read, set at no weight so each tone below can restate them. */
+	:where(.billing) {
+		--billing-rule: color-mix(in srgb, currentColor 38%, transparent);
+		--billing-quiet: var(--so-color-muted);
+		--billing-label: var(--so-color-brand);
+		--billing-mark: var(--so-color-olive, var(--so-color-muted));
+		--billing-panel: var(--so-color-surface);
+	}
 	:where(.billing--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -125,7 +129,207 @@
 		color: var(--so-color-text);
 	}
 	:where(.billing--tone-inverse) {
+		--billing-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--billing-label: var(--so-color-accent);
+		--billing-mark: var(--so-color-accent);
+		--billing-panel: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.billing__inner {
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	.billing__intro {
+		display: grid;
+		justify-items: start;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.billing__eyebrow {
+		margin: 0 0 var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--billing-label);
+	}
+	.billing__heading {
+		margin: 0;
+		max-inline-size: 22em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.billing__lead {
+		margin: var(--so-space-sm) 0 0;
+		max-inline-size: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		color: var(--billing-quiet);
+	}
+
+	/* The switch: one near-square track holding two choices; the one that is on is filled in the brand colour. */
+	.billing__switch {
+		display: inline-flex;
+		align-items: stretch;
+		margin-block-end: var(--so-space-xl);
+		padding: var(--so-space-2xs);
+		border: 1px solid var(--billing-rule);
+		border-radius: var(--so-radius-md);
+		background-color: var(--billing-panel);
+	}
+	.billing__switch:where([hidden]) {
+		display: none;
+	}
+	:where(.billing__switch) :global(.billing__option) {
+		min-block-size: 44px;
+		border-radius: var(--so-radius-sm);
+	}
+
+	/* The plans: columns that share their rows, so every price and action sits level. */
+	.billing__plans {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter, var(--so-space-lg));
+		row-gap: 0;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	@media (min-width: 768px) {
+		.billing__plans {
+			grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+		}
+	}
+	/* Seven rows: the badge, the name, the description, the price for each way of reading it (only one shows while scripts run), the inclusions and the action. */
+	.billing__plan {
+		display: grid;
+		grid-row: span 7;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		align-content: start;
+		margin-block-end: var(--so-space-2xl);
+		padding-block: var(--so-space-lg) var(--so-space-xl);
+		/* The masthead rule: a heavy line over a light one. */
+		border-block-start: 2px solid currentColor;
+		background: linear-gradient(var(--billing-rule), var(--billing-rule)) 0 5px / 100% 1px no-repeat;
+	}
+	/* The recommended plan: a paper panel reaching a little into the gutters, so its text keeps the other columns' edges. */
+	.billing__plan--featured {
+		margin-inline: calc(-1 * var(--so-space-md));
+		padding-inline: var(--so-space-md);
+		background-color: var(--billing-panel);
+		border-inline: 1px solid var(--billing-rule);
+		border-block-end: 1px solid var(--billing-rule);
+		border-start-start-radius: var(--so-radius-sm);
+		border-start-end-radius: var(--so-radius-sm);
+		border-end-start-radius: var(--so-radius-md);
+		border-end-end-radius: var(--so-radius-md);
+	}
+
+	.billing__badge {
+		grid-row: 1;
+		justify-self: start;
+		align-self: start;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		margin: 0 0 var(--so-space-sm);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--billing-label);
+	}
+	.billing__badge::before {
+		content: '';
+		flex: none;
+		inline-size: 5px;
+		block-size: 5px;
+		background-color: var(--billing-mark);
+	}
+	.billing__name {
+		grid-row: 2;
+		margin: 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.billing__description {
+		grid-row: 3;
+		margin: var(--so-space-xs) 0 var(--so-space-lg);
+		max-inline-size: 26em;
+		color: var(--billing-quiet);
+	}
+
+	/* The price: the display face, tabular figures, the words around it small. */
+	.billing__price-row {
+		grid-row: 4 / span 1;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-xs);
+		align-content: start;
+		margin: 0;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px dotted var(--billing-rule);
+	}
+	.billing__price {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+	.billing__price-note {
+		color: var(--billing-quiet);
+	}
+	:where(.billing__price-row) + .billing__price-row {
+		grid-row: 5;
+	}
+
+	/* What is included: a short ruled list, like the lines of a menu. */
+	:where(.billing__plan) :global(.billing__features) {
+		grid-row: 6;
+		align-self: start;
+	}
+	:where(.billing__plan) :global(.billing__features li) {
+		padding-block: var(--so-space-xs);
+		border-block-start: 1px dotted var(--billing-rule);
+	}
+	:where(.billing__plan) :global(.billing__features li::before),
+	:where(.billing__plan) :global(.billing__features li::after) {
+		translate: 0 var(--so-space-xs);
+	}
+	:where(.billing__plan) :global(.billing__features > *) {
+		margin-block-start: 0;
+	}
+	:where(.billing__plan) :global(.billing__action) {
+		grid-row: 7;
+		justify-self: start;
+		align-self: end;
+		margin-block-start: var(--so-space-lg);
+	}
+	@media (max-width: 767px) {
+		:where(.billing__plan) :global(.billing__action) {
+			justify-self: stretch;
+		}
 	}
 </style>

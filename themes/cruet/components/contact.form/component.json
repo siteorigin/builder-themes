@@ -21,13 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Catering and private dining",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Send us a message",
+			"default": "Tell us about your event",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what to include in a message and how soon you reply.",
+			"default": "Tell us the date, the number of guests and what you have in mind. We reply within two working days with a written quote.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -87,6 +88,12 @@
 					"label": "Field name",
 					"default": "",
 					"description": "The name this answer is sent under. Changing the label keeps it; clear it to make a new one from the label."
+				},
+				"group": {
+					"type": "string",
+					"label": "Group heading",
+					"default": "",
+					"description": "A small heading over this field and the fields after it, such as Your event or About you. It starts a new group wherever it changes; leave it empty to keep a field in the group above."
 				},
 				"type": {
 					"type": "enum",
@@ -214,35 +221,92 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "Name",
+					"label": "Date of the event",
+					"name": "event-date",
+					"group": "Your event",
+					"type": "date",
+					"required": true,
+					"placeholder": "",
+					"hint": "We like at least two weeks' notice."
+				},
+				{
+					"id": "item-2",
+					"label": "Number of guests",
+					"name": "guests",
+					"group": "",
+					"type": "number",
+					"required": true,
+					"placeholder": "",
+					"minNumber": "1"
+				},
+				{
+					"id": "item-3",
+					"label": "Kind of event",
+					"name": "event-type",
+					"group": "",
+					"type": "select",
+					"required": false,
+					"placeholder": "Choose one",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Office lunch",
+							"value": "Office lunch"
+						},
+						{
+							"id": "choice-2",
+							"label": "Birthday or celebration",
+							"value": "Birthday or celebration"
+						},
+						{
+							"id": "choice-3",
+							"label": "Wedding",
+							"value": "Wedding"
+						},
+						{
+							"id": "choice-4",
+							"label": "Something else",
+							"value": "Something else"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "What would you like to serve?",
+					"name": "message",
+					"group": "",
+					"type": "textarea",
+					"required": false,
+					"placeholder": "",
+					"hint": "Tell us about the food you like, and any allergies we should plan around."
+				},
+				{
+					"id": "item-5",
+					"label": "Your name",
 					"name": "name",
+					"group": "About you",
 					"type": "text",
 					"required": true,
 					"placeholder": ""
 				},
 				{
-					"id": "item-2",
+					"id": "item-6",
 					"label": "Email",
 					"name": "email",
+					"group": "",
 					"type": "email",
 					"required": true,
 					"placeholder": ""
 				},
 				{
-					"id": "item-3",
+					"id": "item-7",
 					"label": "Phone",
 					"name": "phone",
+					"group": "",
 					"type": "tel",
 					"required": false,
-					"placeholder": ""
-				},
-				{
-					"id": "item-4",
-					"label": "Message",
-					"name": "message",
-					"type": "textarea",
-					"required": true,
-					"placeholder": ""
+					"placeholder": "",
+					"hint": "Only if you would like a call back."
 				}
 			],
 			"max": 12,
@@ -392,7 +456,7 @@
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"label": {

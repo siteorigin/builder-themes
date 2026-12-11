@@ -1,13 +1,48 @@
 {
-	"long-copy": {
+	"picture-first-inverse": {
+		"props": {},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse"
+		}
+	},
+	"picture-first-muted": {
+		"props": {},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
+	},
+	"wide-picture": {
+		"props": {},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"wide-steps": {
+		"props": {},
+		"variants": {
+			"layout": "media-first"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		}
+	},
+	"two-steps": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"title": "Mixed the evening before",
+					"description": "The dough is mixed late in the day and left to rise slowly overnight, so the flavour has time to build before the oven is lit.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -15,62 +50,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Fifth step",
-					"description": "A sentence or two about the fifth step.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"title": "Sixth step",
-					"description": "A sentence or two about the sixth step.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-7",
-					"title": "Seventh step",
-					"description": "A sentence or two about the seventh step.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-8",
-					"title": "Eighth step",
-					"description": "A sentence or two about the eighth step.",
+					"title": "Shaped at first light",
+					"description": "Each loaf is shaped by hand while the oven comes up to heat. No two look exactly alike, which is how you can tell.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -79,19 +60,155 @@
 			]
 		}
 	},
-	"one-item": {
+	"six-steps": {
 		"props": {
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "Mixed the evening before",
+					"description": "The dough is mixed late in the day and left to rise slowly overnight, so the flavour has time to build before the oven is lit.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Shaped at first light",
+					"description": "Each loaf is shaped by hand while the oven comes up to heat. No two look exactly alike, which is how you can tell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Out of the oven by seven",
+					"description": "The first loaves reach the counter still warm. The rest follow through the morning until the shelves are bare.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Mixed the evening before",
+					"description": "The dough is mixed late in the day and left to rise slowly overnight, so the flavour has time to build before the oven is lit.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Shaped at first light",
+					"description": "Each loaf is shaped by hand while the oven comes up to heat. No two look exactly alike, which is how you can tell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Out of the oven by seven",
+					"description": "The first loaves reach the counter still warm. The rest follow through the morning until the shelves are bare.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					}
 				}
 			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A very long eyebrow naming the whole season and every stage of the baking day",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer step title that runs over two or three lines on a phone, to show how a step holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Shaped at first light",
+					"description": "Each loaf is shaped by hand while the oven comes up to heat. No two look exactly alike, which is how you can tell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Out of the oven by seven",
+					"description": "The first loaves reach the counter still warm. The rest follow through the morning until the shelves are bare.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"step-without-description": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Mixed the evening before",
+					"description": "The dough is mixed late in the day and left to rise slowly overnight, so the flavour has time to build before the oven is lit.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Shaped at first light",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Out of the oven by seven",
+					"description": "The first loaves reach the counter still warm. The rest follow through the morning until the shelves are bare.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-step": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Mixed the evening before",
+					"description": "The dough is mixed late in the day and left to rise slowly overnight, so the flavour has time to build before the oven is lit.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
 		}
 	},
 	"empty": {

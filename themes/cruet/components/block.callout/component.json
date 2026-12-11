@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
+			"default": "A note from the kitchen",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "The soup follows the market, so ask what is simmering today. If something does not suit you, tell us and we will talk it through.",
 			"multiline": true,
 			"sampleDefault": true
 		},

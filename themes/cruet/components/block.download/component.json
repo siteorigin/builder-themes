@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Downloads"
+			"default": "Menus to download"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -97,10 +97,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First file",
+					"title": "Dinner menu",
 					"format": "PDF",
 					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"description": "The full evening menu, as we print it.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -108,10 +108,10 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second file",
+					"title": "Catering guide",
 					"format": "DOCX",
 					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
+					"description": "Packages, notice periods and how to enquire.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -119,7 +119,7 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third file",
+					"title": "Allergen notes",
 					"format": "PDF",
 					"size": "2.4 MB",
 					"description": "",

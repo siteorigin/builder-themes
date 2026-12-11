@@ -2,36 +2,36 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. Logos without an image show the name as a wordmark.",
+	"description": "A ruled strip of the suppliers, makers or places the kitchen works with, under a short label between two dotted hairlines. Names without a picture are set as wordmarks; with none at all the strip is not drawn.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
-		"clients",
+		"suppliers",
 		"partners",
-		"brands",
-		"trusted by",
-		"press",
 		"stockists",
-		"ticker",
-		"marquee"
+		"farms",
+		"as seen with",
+		"names",
+		"ruled"
 	],
 	"icon": "gallery-horizontal",
 	"properties": {
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Names we work with",
-			"sampleDefault": true
+			"default": "Suppliers we cook with",
+			"sampleDefault": true,
+			"description": "A short label in small capitals, such as \"Suppliers we cook with\" or \"As seen with\". Leave it empty to show the names alone."
 		},
 		"logos": {
 			"type": "list",
-			"label": "Logos",
-			"itemLabel": "Logo",
+			"label": "Names",
+			"itemLabel": "Name",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Company",
+					"default": "Supplier",
 					"sampleDefault": true
 				},
 				"logo": {
@@ -40,13 +40,14 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "An optional logo picture. Without one the name is set as a wordmark."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Hollis Farm",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -54,7 +55,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "North Fork Dairy",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -62,7 +63,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Tern Bakery",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -70,7 +71,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Marlow Orchard",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -78,7 +79,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Quay Street Fish",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -88,36 +89,6 @@
 			"max": 12,
 			"titleField": "name",
 			"sampleDefault": true
-		},
-		"speed": {
-			"type": "enum",
-			"label": "Ticker speed",
-			"default": "standard",
-			"options": [
-				{
-					"value": "slow",
-					"label": "Slow"
-				},
-				{
-					"value": "standard",
-					"label": "Standard"
-				}
-			]
-		},
-		"direction": {
-			"type": "enum",
-			"label": "Ticker direction",
-			"default": "start",
-			"options": [
-				{
-					"value": "start",
-					"label": "Toward the start"
-				},
-				{
-					"value": "end",
-					"label": "Toward the end"
-				}
-			]
 		}
 	},
 	"copyFields": [
@@ -188,7 +159,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -203,7 +174,7 @@
 		},
 		"row": {
 			"nodeId": "row",
-			"label": "Logo row",
+			"label": "Names",
 			"styleControls": [
 				"gap",
 				"justify"
@@ -211,7 +182,7 @@
 		},
 		"logo": {
 			"nodeId": "logo",
-			"label": "Logo",
+			"label": "Logo picture",
 			"styleControls": [
 				"height",
 				"maxWidth"
@@ -239,23 +210,10 @@
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Tan background"
 				},
 				"inverse": {
 					"label": "Dark"
-				}
-			}
-		},
-		"layout": {
-			"label": "Layout",
-			"prop": "variant_layout",
-			"default": "wrap",
-			"options": {
-				"wrap": {
-					"label": "Wrapping row"
-				},
-				"ticker": {
-					"label": "Ticker"
 				}
 			}
 		}

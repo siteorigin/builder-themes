@@ -1,115 +1,238 @@
 {
-	"long-copy": {
+	"three-columns": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"items": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"value": "6:30",
+					"unit": "am",
+					"label": "First coffee",
+					"context": "Tuesday to Saturday"
 				},
 				{
 					"id": "item-2",
-					"value": "2",
+					"value": "32",
 					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"label": "Seats in the dining room",
+					"context": "Plus eight at the counter"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
-					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
-				},
-				{
-					"id": "item-4",
 					"value": "4",
 					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
-				},
-				{
-					"id": "item-5",
-					"value": "5",
-					"unit": "",
-					"label": "Fifth figure",
-					"context": "When or how it was measured"
-				},
-				{
-					"id": "item-6",
-					"value": "6",
-					"unit": "",
-					"label": "Sixth figure",
-					"context": "When or how it was measured"
-				},
-				{
-					"id": "item-7",
-					"value": "7",
-					"unit": "",
-					"label": "Seventh figure",
-					"context": "When or how it was measured"
-				},
-				{
-					"id": "item-8",
-					"value": "8",
-					"unit": "",
-					"label": "Eighth figure",
-					"context": "When or how it was measured"
-				}
-			]
-		}
-	},
-	"one-item": {
-		"props": {
-			"items": [
-				{
-					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
-				}
-			]
-		}
-	},
-	"units-and-context": {
-		"props": {
-			"lead": "A sentence that introduces the figures and says what they describe.",
-			"items": [
-				{
-					"id": "item-1",
-					"value": "1,250",
-					"unit": "units",
-					"label": "A figure with a unit after it",
-					"context": "A line on when or how it was measured"
-				},
-				{
-					"id": "item-2",
-					"value": "48",
-					"unit": "hours",
-					"label": "A figure in hours",
-					"context": "A line on when or how it was measured"
-				},
-				{
-					"id": "item-3",
-					"value": "4.5",
-					"unit": "%",
-					"label": "A figure in per cent",
-					"context": ""
+					"label": "Loaves in the daily bake",
+					"context": "Sourdough, rye, seeded and a white tin loaf"
 				}
 			]
 		},
 		"variants": {
+			"layout": "three-columns"
+		}
+	},
+	"split": {
+		"props": {},
+		"variants": {
 			"layout": "split"
+		}
+	},
+	"split-inverse": {
+		"props": {},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"muted": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"two-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "6:30",
+					"unit": "am",
+					"label": "First coffee",
+					"context": "Tuesday to Saturday"
+				},
+				{
+					"id": "item-2",
+					"value": "32",
+					"unit": "",
+					"label": "Seats in the dining room",
+					"context": "Plus eight at the counter"
+				}
+			]
+		}
+	},
+	"one-figure": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "6:30",
+					"unit": "am",
+					"label": "First coffee",
+					"context": "Tuesday to Saturday"
+				}
+			],
+			"note": ""
+		}
+	},
+	"eight-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "6:30",
+					"unit": "am",
+					"label": "First coffee",
+					"context": "Tuesday to Saturday"
+				},
+				{
+					"id": "item-2",
+					"value": "32",
+					"unit": "",
+					"label": "Seats in the dining room",
+					"context": "Plus eight at the counter"
+				},
+				{
+					"id": "item-3",
+					"value": "4",
+					"unit": "",
+					"label": "Loaves in the daily bake",
+					"context": "Sourdough, rye, seeded and a white tin loaf"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "hours",
+					"label": "Notice for large orders",
+					"context": "Smaller orders can often be done the same day"
+				},
+				{
+					"id": "item-5",
+					"value": "6:30",
+					"unit": "am",
+					"label": "First coffee",
+					"context": "Tuesday to Saturday"
+				},
+				{
+					"id": "item-6",
+					"value": "32",
+					"unit": "",
+					"label": "Seats in the dining room",
+					"context": "Plus eight at the counter"
+				},
+				{
+					"id": "item-7",
+					"value": "4",
+					"unit": "",
+					"label": "Loaves in the daily bake",
+					"context": "Sourdough, rye, seeded and a white tin loaf"
+				},
+				{
+					"id": "item-8",
+					"value": "48",
+					"unit": "hours",
+					"label": "Notice for large orders",
+					"context": "Smaller orders can often be done the same day"
+				}
+			]
+		}
+	},
+	"no-units-or-context": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "6:30",
+					"unit": "",
+					"label": "First coffee",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "32",
+					"unit": "",
+					"label": "Seats in the dining room",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "4",
+					"unit": "",
+					"label": "Loaves in the daily bake",
+					"context": ""
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "",
+					"label": "Notice for large orders",
+					"context": ""
+				}
+			],
+			"note": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A very long eyebrow naming every figure worth knowing",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250",
+					"unit": "loaves a week",
+					"label": "A much longer label that runs over two or three lines on a phone",
+					"context": "A longer line of context that runs to two sentences, to show how a figure holds more words than its defaults give."
+				},
+				{
+					"id": "item-2",
+					"value": "32",
+					"unit": "",
+					"label": "Seats in the dining room",
+					"context": "Plus eight at the counter"
+				},
+				{
+					"id": "item-3",
+					"value": "4",
+					"unit": "",
+					"label": "Loaves in the daily bake",
+					"context": "Sourdough, rye, seeded and a white tin loaf"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "hours",
+					"label": "Notice for large orders",
+					"context": "Smaller orders can often be done the same day"
+				}
+			],
+			"note": "A longer note on where these figures come from and what they leave out, running to two or three lines so that it wraps on a phone."
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
 		}
 	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
+			"lead": "",
 			"items": [],
 			"note": ""
 		}

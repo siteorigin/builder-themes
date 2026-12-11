@@ -1,23 +1,23 @@
 <script>
 	/**
-	 * Centered hero, plain: an eyebrow, a heading, supporting copy, up to two actions and a short note under them, with
-	 * no picture. Its layout (centred or start-aligned) is a modifier class for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Centered hero, Cruet's menu head: the name of the day's offer set between two rules like the top of a printed menu,
+	 * with a short italic note under the buttons for the practical detail (hours, last orders, who to tell about an
+	 * allergy). Centred by default; Start-aligned hangs the same block from the start edge.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Open today, 11 to 3',
+		heading = 'Lunch at Juniper Table',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'Two soups, a market salad and a sandwich on our own bread. Come as you are; the long table is first come, first served.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'A short note under the buttons, such as when you open or what the first step costs.',
+		note = 'Tell us about allergies when you order, and the kitchen will talk you through each plate.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -69,25 +69,160 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Each tone paints its ground and the ink of the rules: the text's own colour on the light tones, the ground's text on
+	 * the dark and brand ones, with a hairline mixed from it.
 	 */
 	:where(.hero--tone-default) {
+		--hero-ink: var(--so-color-text);
+		--hero-edge: var(--so-color-border);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.hero--tone-muted) {
+		--hero-ink: var(--so-color-text);
+		--hero-edge: var(--so-color-border);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	:where(.hero--tone-inverse) {
+		--hero-ink: var(--so-color-on-inverse);
+		--hero-edge: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 	:where(.hero--tone-brand) {
+		--hero-ink: var(--so-color-on-brand);
+		--hero-edge: color-mix(in srgb, var(--so-color-on-brand) 40%, transparent);
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+
+	.hero {
+		padding-block: var(--so-space-section);
+	}
+	.hero__container {
+		position: relative;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The block between its two rules: a heavy line over a hairline above, the same turned over below. */
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		max-width: var(--so-container-reading);
+		margin-inline: auto;
+		text-align: center;
+	}
+	:where(.hero--layout-start) .hero__content {
+		align-items: flex-start;
+		max-width: var(--so-container-menu, var(--so-container-content));
+		margin-inline: 0;
+		text-align: start;
+	}
+	.hero__content::before,
+	.hero__content::after {
+		content: '';
+		align-self: stretch;
+		block-size: 4px;
+	}
+	.hero__content::before {
+		margin-block-end: var(--so-space-xl);
+		border-block-start: 2px solid var(--hero-ink);
+		border-block-end: 1px solid var(--hero-edge);
+	}
+	.hero__content::after {
+		margin-block-start: var(--so-space-xl);
+		border-block-start: 1px solid var(--hero-edge);
+		border-block-end: 2px solid var(--hero-ink);
+	}
+
+	.hero__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--so-color-brand);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
+	}
+	:where(.hero--tone-brand) .hero__eyebrow {
+		color: var(--so-color-on-brand);
+	}
+
+	.hero__heading {
+		max-width: 14em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	:where(.hero--layout-start) .hero__heading {
+		max-width: 16em;
+	}
+
+	.hero__lead {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	:where(.hero--tone-inverse) .hero__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+	}
+	:where(.hero--tone-brand) .hero__lead {
+		color: var(--so-color-on-brand);
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--so-space-sm);
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.hero--layout-start) .hero__actions {
+		justify-content: flex-start;
+	}
+
+	/* The note: a line of the display face in italic, the way a menu sets its small print about the kitchen. */
+	.hero__note {
+		max-width: 34em;
+		margin-block-start: var(--so-space-lg);
+		color: var(--so-color-muted);
+		font-family: var(--so-font-display);
+		font-style: italic;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+	}
+	:where(.hero--tone-inverse) .hero__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+	}
+	:where(.hero--tone-brand) .hero__note {
+		color: var(--so-color-on-brand);
+	}
+
+	@media (max-width: 767.98px) {
+		.hero__actions {
+			align-self: stretch;
+			flex-direction: column;
+		}
+		:where(.hero__actions) :global(.hero__action) {
+			width: 100%;
+		}
 	}
 </style>

@@ -20,5 +20,12 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"eyebrow-and-lead": {
+		"props": {
+			"eyebrow": "This week",
+			"heading": "From the kitchen",
+			"lead": "Sample copy: one note from the kitchen, newest first."
+		}
 	}
 }

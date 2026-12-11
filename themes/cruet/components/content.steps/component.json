@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "A short process in order: numbered steps joined by a dotted line, each with a title and a few lines of description and an optional closing button. Use it for how an order, an event booking or a catering enquiry works. Every step is always in view; for a tour with a picture per step use Steps with pictures.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -19,13 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "From first message to the last plate",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Four steps, and a real person at each one",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -65,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Tell us about the day and we handle the rest, from the first menu draft to the washing up.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -75,11 +76,6 @@
 			"label": "Steps",
 			"itemLabel": "Step",
 			"fields": {
-				"icon": {
-					"type": "icon",
-					"label": "Icon",
-					"default": "circle-check"
-				},
 				"title": {
 					"type": "string",
 					"label": "Title",
@@ -89,7 +85,7 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the client gets from it.",
+					"default": "Say what happens at this step and what the guest or client gets from it.",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -97,27 +93,23 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"title": "Tell us about the day",
+					"description": "Send the date, the number of guests and anything we should know, such as allergies or a venue with no kitchen."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"title": "We write you a menu",
+					"description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"title": "Taste and adjust",
+					"description": "Change a dish, swap a side, or tell us the budget. We keep going until the menu feels right for your guests."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"title": "We cook and set up",
+					"description": "We arrive early, set the tables, serve and clear. You enjoy the day."
 				}
 			],
 			"max": 6,

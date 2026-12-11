@@ -474,6 +474,9 @@ h1, h2, h3, h4, h5, h6 { font-optical-sizing: auto; }
 :focus-visible { border-radius: 2px; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 18%, transparent); }
 .so-btn { padding-inline: 1.25em; }
+.so-btn--text { padding-inline: 0; }
+.so-filter__pill { border-radius: var(--so-radius-md); }
+.so-carousel__step { border-radius: var(--so-radius-md); }
 .so-btn--secondary { padding-inline: max(0px, calc(1.25em - var(--so-btn-edge-give))); }
 .so-rich blockquote {
   padding-inline-start: 1.1em; border-inline-start: 2px solid var(--so-color-olive, currentColor);

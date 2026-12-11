@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"description": "A ledger of plain facts the owner supplies: each figure a quiet display numeral with an optional unit, a label and a line of context, on a dotted rule, with a note on where the figures come from. Use it for opening times, seats, notice periods or how a day runs; leave it out until there are real figures to show.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "The kitchen in figures",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
+			"default": "A few plain facts",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,7 +72,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
+					"default": "0",
 					"sampleDefault": true
 				},
 				"unit": {
@@ -95,31 +95,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"value": "6:30",
+					"unit": "am",
+					"label": "First coffee",
+					"context": "Tuesday to Saturday"
 				},
 				{
 					"id": "item-2",
-					"value": "2",
+					"value": "32",
 					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"label": "Seats in the dining room",
+					"context": "Plus eight at the counter"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
+					"value": "4",
 					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"label": "Loaves in the daily bake",
+					"context": "Sourdough, rye, seeded and a white tin loaf"
 				},
 				{
 					"id": "item-4",
-					"value": "4",
-					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"value": "48",
+					"unit": "hours",
+					"label": "Notice for large orders",
+					"context": "Smaller orders can often be done the same day"
 				}
 			],
 			"max": 8,
@@ -129,7 +129,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "Figures describe the kitchen as it is today. Hours change on public holidays.",
 			"multiline": true,
 			"sampleDefault": true
 		}

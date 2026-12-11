@@ -1,16 +1,291 @@
 {
 	"componentId": "visit.strip",
 	"contractVersion": 1,
-	"name": "Strip",
-	"description": "Strip: describe what this section is for, in a sentence an author choosing it would read.",
+	"name": "Visit strip",
+	"description": "The practical facts of a visit in one band: the address with a directions link, the opening hours as a list (closed days written out), a line of notes and one next step, such as reserving or calling. It states hours in words and never claims to be open now. Put it directly under a hero, or on its own as the Visit page's opening.",
 	"category": "content",
-	"tags": [],
-	"icon": "type",
+	"tags": [
+		"visit",
+		"hours",
+		"opening hours",
+		"address",
+		"directions",
+		"location",
+		"find us",
+		"reserve",
+		"restaurant",
+		"cafe",
+		"contact strip"
+	],
+	"icon": "map-pin",
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"addressHeading",
+		"address",
+		"addressNote",
+		"addressLabel",
+		"hoursHeading",
+		"hours.days",
+		"hours.time",
+		"hoursNote",
+		"contactHeading",
+		"contactText",
+		"phone",
+		"primaryLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "head",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "where",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "address-heading",
+											"tag": "h3",
+											"text": {
+												"$prop": "addressHeading"
+											},
+											"when": {
+												"$prop": "addressHeading"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "address",
+											"tag": "address",
+											"when": {
+												"$prop": "address"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "address-text",
+													"tag": "span",
+													"text": {
+														"$prop": "address"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "address-note",
+											"tag": "p",
+											"text": {
+												"$prop": "addressNote"
+											},
+											"when": {
+												"$prop": "addressNote"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "address-link",
+											"link": {
+												"$prop": "addressLink"
+											},
+											"label": {
+												"$prop": "addressLabel"
+											},
+											"appearance": "link",
+											"when": {
+												"$prop": "addressLink"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "when",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "hours-heading",
+											"tag": "h3",
+											"text": {
+												"$prop": "hoursHeading"
+											},
+											"when": {
+												"$prop": "hoursHeading"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "hours",
+											"tag": "dl",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "hours-items",
+													"list": "hours",
+													"children": [
+														{
+															"kind": "element",
+															"id": "hours-row",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "hours-days",
+																	"tag": "dt",
+																	"text": {
+																		"$item": "days"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "hours-time",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "time"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "hours-note",
+											"tag": "p",
+											"text": {
+												"$prop": "hoursNote"
+											},
+											"when": {
+												"$prop": "hoursNote"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "next",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "contact-heading",
+											"tag": "h3",
+											"text": {
+												"$prop": "contactHeading"
+											},
+											"when": {
+												"$prop": "contactHeading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "contact-text",
+											"tag": "p",
+											"text": {
+												"$prop": "contactText"
+											},
+											"when": {
+												"$prop": "contactText"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "phone-link",
+											"link": {
+												"$prop": "phoneLink"
+											},
+											"label": {
+												"$prop": "phone"
+											},
+											"appearance": "link",
+											"when": {
+												"$prop": "phoneLink"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLink"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Visit us",
+			"group": "Text",
+			"sampleDefault": true
+		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Strip"
+			"default": "Come in, or ring ahead",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -44,11 +319,157 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
-		"body": {
-			"type": "richtext",
-			"label": "Text",
-			"default": [],
-			"codeForm": "blocks"
+		"addressHeading": {
+			"type": "string",
+			"label": "Address heading",
+			"default": "Find us",
+			"group": "Address",
+			"sampleDefault": true
+		},
+		"address": {
+			"type": "string",
+			"label": "Address",
+			"default": "14 Juniper Lane, Harbour Quarter",
+			"multiline": true,
+			"group": "Address",
+			"sampleDefault": true,
+			"description": "Street address as it would be written on an envelope. One line per line of the address."
+		},
+		"addressNote": {
+			"type": "string",
+			"label": "Address note",
+			"default": "Entrance on the side street, opposite the bakery.",
+			"group": "Address",
+			"sampleDefault": true,
+			"description": "Optional: how to find the door, parking or step-free access."
+		},
+		"addressLabel": {
+			"type": "string",
+			"label": "Directions label",
+			"default": "",
+			"group": "Address",
+			"description": "The directions link's words, such as Get directions. A label needs a link."
+		},
+		"addressLink": {
+			"type": "link",
+			"label": "Directions link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where directions go, usually a map link.",
+			"group": "Address"
+		},
+		"hoursHeading": {
+			"type": "string",
+			"label": "Hours heading",
+			"default": "Opening hours",
+			"group": "Hours",
+			"sampleDefault": true
+		},
+		"hours": {
+			"type": "list",
+			"label": "Hours",
+			"itemLabel": "Day",
+			"titleField": "days",
+			"min": 0,
+			"max": 10,
+			"sampleDefault": true,
+			"group": "Hours",
+			"fields": {
+				"days": {
+					"type": "string",
+					"label": "Days",
+					"default": "Tuesday to Thursday",
+					"required": true,
+					"sampleDefault": true
+				},
+				"time": {
+					"type": "string",
+					"label": "Hours",
+					"default": "5 pm to 10 pm",
+					"sampleDefault": true,
+					"description": "Write Closed on a day you are not open."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"days": "Tuesday to Thursday",
+					"time": "5 pm to 10 pm"
+				},
+				{
+					"id": "item-2",
+					"days": "Friday and Saturday",
+					"time": "5 pm to 11 pm"
+				},
+				{
+					"id": "item-3",
+					"days": "Sunday",
+					"time": "12 pm to 8 pm"
+				},
+				{
+					"id": "item-4",
+					"days": "Monday",
+					"time": "Closed"
+				}
+			]
+		},
+		"hoursNote": {
+			"type": "string",
+			"label": "Hours note",
+			"default": "Times are local. Holiday hours are posted a week ahead.",
+			"group": "Hours",
+			"sampleDefault": true,
+			"description": "A timezone, holiday or last-seating note. The page cannot say whether you are open right now, so say it here in words."
+		},
+		"contactHeading": {
+			"type": "string",
+			"label": "Next step heading",
+			"default": "Reserve a table",
+			"group": "Next step",
+			"sampleDefault": true
+		},
+		"contactText": {
+			"type": "string",
+			"label": "Next step text",
+			"default": "Walk-ins welcome; tables are held for 15 minutes.",
+			"multiline": true,
+			"group": "Next step",
+			"sampleDefault": true
+		},
+		"phone": {
+			"type": "string",
+			"label": "Phone",
+			"default": "",
+			"group": "Next step",
+			"description": "Shown as written; give it a link below to make it dial."
+		},
+		"phoneLink": {
+			"type": "link",
+			"label": "Phone link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "A telephone link, so the number dials on a phone.",
+			"group": "Next step"
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Next step"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the button goes. A label needs a link.",
+			"group": "Next step"
 		}
 	},
 	"parts": {
@@ -60,6 +481,29 @@
 				"background"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"paddingInline"
+			]
+		},
+		"head": {
+			"nodeId": "head",
+			"label": "Heading row",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -68,13 +512,61 @@
 				"color"
 			]
 		},
-		"body": {
-			"nodeId": "body",
-			"label": "Text",
+		"grid": {
+			"nodeId": "grid",
+			"label": "Columns",
+			"styleControls": [
+				"gap",
+				"gridTemplate"
+			]
+		},
+		"where": {
+			"nodeId": "where",
+			"label": "Address column",
+			"styleControls": [
+				"paddingInline",
+				"border"
+			]
+		},
+		"when": {
+			"nodeId": "when",
+			"label": "Hours column",
+			"styleControls": [
+				"paddingInline",
+				"border"
+			]
+		},
+		"next": {
+			"nodeId": "next",
+			"label": "Next step column",
+			"styleControls": [
+				"paddingInline",
+				"border"
+			]
+		},
+		"address": {
+			"nodeId": "address",
+			"label": "Address",
 			"styleControls": [
 				"textStyle",
-				"color",
-				"maxWidth"
+				"color"
+			]
+		},
+		"hours-row": {
+			"nodeId": "hours-row",
+			"label": "Hours row",
+			"styleControls": [
+				"paddingBlock",
+				"border"
+			],
+			"list": "hours"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"background",
+				"color"
 			]
 		}
 	},
@@ -92,6 +584,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Three columns"
+				},
+				"stop": {
+					"label": "Next stop (date and place first)"
 				}
 			}
 		}

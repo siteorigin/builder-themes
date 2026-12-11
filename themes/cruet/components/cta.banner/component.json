@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "A closing panel in the look of a printed ticket: a heading, a short line of copy, one button and an optional text link, on rust, paper or dark brown.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -19,14 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Private dining",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A closing line that asks for the next step",
+			"default": "Book the long table for your next dinner",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what happens when someone gets in touch.",
+			"default": "Birthdays, rehearsal dinners and office suppers: tell us the date and how many are coming, and we will reply with a menu.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -159,7 +159,7 @@
 							"label": {
 								"$prop": "primaryLabel"
 							},
-							"appearance": "light",
+							"appearance": "primary",
 							"when": {
 								"$prop": "primaryLabel"
 							}
@@ -287,10 +287,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Brand panel"
+					"label": "Rust panel"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Paper panel"
 				},
 				"inverse": {
 					"label": "Dark panel"
@@ -300,13 +300,13 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "default",
+			"default": "start",
 			"options": {
-				"default": {
-					"label": "Centred"
-				},
 				"start": {
 					"label": "Start-aligned"
+				},
+				"centered": {
+					"label": "Centred"
 				}
 			}
 		}

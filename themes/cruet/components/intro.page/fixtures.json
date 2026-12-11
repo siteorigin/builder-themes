@@ -1,13 +1,34 @@
 {
+	"no-eyebrow": {
+		"props": {
+			"eyebrow": ""
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Find us",
+			"lead": ""
+		}
+	},
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"eyebrow": "Private dining, banquets and the long table downstairs",
+			"heading": "Slow-braised short rib with horseradish gremolata, charred leeks and the last of the autumn squash",
+			"lead": "We cook one long menu each Sunday from what the farms bring in that week and serve it family style at shared tables, so the dishes change, the plates go round and nobody leaves hungry. Dietary needs are easy to meet when you tell us the day before. Come early for a drink at the bar."
 		}
 	},
 	"empty": {
 		"props": {
+			"eyebrow": "",
 			"lead": ""
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "メニュー",
+			"heading": "今週のお料理",
+			"lead": "市場の食材に合わせて毎週変わる、小さなメニューです。食べられないものがあれば、事前にお知らせください。"
 		}
 	}
 }

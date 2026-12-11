@@ -1,24 +1,23 @@
 <script>
 	/**
-	 * Call to action, plain: a closing panel with an eyebrow, a heading, a line of copy, one button and an optional text
-	 * link. Its tone colours the panel rather than the band; tone and layout (centred or start-aligned) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Call to action, Cruet's printed card: a closing panel (rust, paper or the dark brown) with a keyline drawn inside its
+	 * edge like a printed ticket, the copy hung from the start edge and the one action at its end beside it (below it on
+	 * a phone, and centred under Centred). Its tone colours the panel rather than the band, so the band stays the page.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A closing line that asks for the next step',
+		eyebrow = 'Private dining',
+		heading = 'Book the long table for your next dinner',
 		headingLevel = 'h2',
-		lead = 'A sentence on what happens when someone gets in touch.',
+		lead = 'Birthdays, rehearsal dinners and office suppers: tell us the date and how many are coming, and we will reply with a menu.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		variant_tone = 'default',
-		variant_layout = 'default',
+		variant_layout = 'start',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -64,21 +63,172 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * The tone paints the panel, not the band. Each sets the panel's own ground and the colours drawn on it (the base
+	 * stylesheet only knows the section's own tone classes, which here belong to the band), so buttons and links take
+	 * the ink of the panel they sit on: the light paper on rust and on the dark brown, the brand colour on paper.
 	 */
 	:where(.cta--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+		--cta-edge: color-mix(in srgb, var(--so-color-on-brand) 42%, transparent);
+		--cta-eyebrow: var(--so-color-on-brand);
+		--cta-muted: var(--so-color-on-brand);
+		--cta-ground: var(--so-color-brand);
+		--cta-text: var(--so-color-on-brand);
+		--so-surface-ink: var(--so-color-on-brand);
+		--so-surface-ink-text: var(--so-color-brand-strong);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
 	:where(.cta--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+		--cta-edge: var(--so-color-border);
+		--cta-eyebrow: var(--so-color-brand);
+		--cta-muted: var(--so-color-muted);
+		--cta-ground: var(--so-color-surface);
+		--cta-text: var(--so-color-text);
 	}
 	:where(.cta--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--cta-edge: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--cta-eyebrow: var(--so-color-accent);
+		--cta-muted: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+		--cta-ground: var(--so-color-inverse);
+		--cta-text: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+
+	.cta {
+		padding-block: var(--so-space-section);
+	}
+	.cta__inner {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The panel: its ground, and a keyline inside its edge (a hairline one gutter in) like a printed ticket's. */
+	.cta__panel {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-lg);
+		padding: var(--so-space-xl) var(--so-space-lg);
+		border: 1px solid var(--cta-edge);
+		border-radius: var(--so-radius-md);
+		background: var(--cta-ground);
+		color: var(--cta-text);
+	}
+	:where(.cta--tone-default, .cta--tone-inverse) .cta__panel {
+		border-color: transparent;
+	}
+	.cta__panel::before {
+		content: '';
+		position: absolute;
+		inset: var(--so-space-xs);
+		border: 1px solid var(--cta-edge);
+		border-radius: var(--so-radius-sm);
+		pointer-events: none;
+	}
+	:where(.cta--tone-muted) .cta__panel::before {
+		border-style: dotted;
+	}
+	.cta__copy,
+	.cta__actions {
+		position: relative;
+	}
+	.cta__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+	/* The text link is a 44 px target: the base's text button has none of its own. */
+	:where(.cta__actions) :global(.cta__link) {
+		min-height: 44px;
+		padding-block: var(--so-space-sm);
+		padding-inline: 0;
+	}
+
+	.cta__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--cta-eyebrow);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.cta__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.cta__lead {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		color: var(--cta-muted);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.cta__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-sm) var(--so-space-lg);
+	}
+
+	/* Centred: the same panel with its copy and action on one centre line. */
+	:where(.cta--layout-centered) .cta__panel {
+		align-items: center;
+		text-align: center;
+	}
+	:where(.cta--layout-centered) .cta__copy {
+		align-items: center;
+	}
+	:where(.cta--layout-centered) .cta__actions {
+		justify-content: center;
+	}
+
+	@media (max-width: 767.98px) {
+		:where(.cta__actions) :global(.cta__action) {
+			width: 100%;
+		}
+		.cta__actions {
+			align-self: stretch;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.cta__panel {
+			padding: var(--so-space-2xl) var(--so-space-xl);
+		}
+		/* Start-aligned: the copy at the start edge, the action at the end, on the copy's last line. */
+		:where(.cta--layout-start) .cta__panel {
+			flex-flow: row wrap;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: var(--so-space-xl);
+		}
+		:where(.cta--layout-start) .cta__copy {
+			flex: 1 1 24em;
+		}
+		:where(.cta--layout-start) .cta__actions {
+			flex: 0 1 auto;
+			min-width: 0;
+			justify-content: flex-end;
+		}
 	}
 </style>

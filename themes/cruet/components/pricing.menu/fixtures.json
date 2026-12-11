@@ -1,103 +1,308 @@
 {
-	"long-copy": {
+	"long-names-and-prices": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Weekend brunch, 9 am to 2 pm",
+			"heading": "Brunch, and everything that goes with it when the kitchen has time to make it properly",
+			"lead": "A longer note on how the menu is set: the eggs come from a farm twenty minutes up the road, the bread is baked here before we open, and the kitchen changes a plate or two every week.",
+			"note": "Brunch is not served on public holidays. Please tell us about any allergy when you order; the kitchen handles nuts, gluten, dairy and shellfish every day.",
 			"items": [
 				{
-					"id": "item-1",
+					"id": "a1",
 					"category": "",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"price": "$1,250",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"tags": "First badge, Second badge, A longer third badge, 45 min"
-				},
-				{
-					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "From $85",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
-				},
-				{
-					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$12–$15",
-					"description": "A sentence or two about the third item.",
-					"tags": ""
-				},
-				{
-					"id": "item-4",
-					"category": "A category with a much longer name than the others",
-					"name": "Fourth item",
-					"price": "By quote",
-					"description": "A sentence or two about the fourth item.",
-					"tags": "45 min"
-				},
-				{
-					"id": "item-5",
-					"category": "A category with a much longer name than the others",
-					"name": "Fifth item",
-					"price": "",
-					"description": "A sentence or two about the fifth item.",
-					"tags": ""
-				},
-				{
-					"id": "item-6",
-					"category": "first group ",
-					"name": "Sixth item",
-					"price": "$60",
+					"name": "Coffee, tea or hot chocolate, refills included with any plate",
+					"price": "$4",
 					"description": "",
 					"tags": ""
 				},
 				{
-					"id": "item-7",
-					"category": "Third group",
-					"name": "Seventh item",
-					"price": "$70",
-					"description": "A sentence or two about the seventh item.",
+					"id": "a2",
+					"category": "Eggs and toast",
+					"name": "Soft scrambled eggs on thick sourdough toast with whipped butter, chives and a spoonful of tomato jam",
+					"price": "$14–$18",
+					"description": "Add smoked salmon, a slice of ham or roasted mushrooms to any plate.",
+					"tags": "Seasonal, Shareable, Made without nuts"
+				},
+				{
+					"id": "a3",
+					"category": "Eggs and toast",
+					"name": "Eggs your way",
+					"price": "$12",
+					"description": "Poached, fried or soft-boiled, two on toast.",
 					"tags": ""
 				},
 				{
-					"id": "item-8",
-					"category": "Third group",
-					"name": "Eighth item",
-					"price": "$80",
-					"description": "A sentence or two about the eighth item.",
-					"tags": "Online, 45 min"
+					"id": "a4",
+					"category": "Eggs and toast",
+					"name": "Chef's omelette of the day",
+					"price": "Market price, ask your server",
+					"description": "Fillings change with what the market had on Friday and Saturday; ask which today.",
+					"tags": "Seasonal"
+				},
+				{
+					"id": "a5",
+					"category": "A category with a much longer name than the others, to see how it wraps",
+					"name": "Buttermilk pancakes with warm stewed fruit and a jug of maple syrup to pour yourself",
+					"price": "$13.50",
+					"description": "Three tall pancakes, stewed fruit from the week, whipped cream and a jug of syrup.",
+					"tags": "Shareable"
+				},
+				{
+					"id": "a6",
+					"category": "A category with a much longer name than the others, to see how it wraps",
+					"name": "Fruit bowl",
+					"price": "$9",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "a7",
+					"category": "Eggs and toast",
+					"name": "Hash",
+					"price": "$16",
+					"description": "Crisp potato, onion and herbs under two eggs. Hot sauce on the side.",
+					"tags": "Spicy"
+				}
+			]
+		}
+	},
+	"one-long-category": {
+		"props": {
+			"eyebrow": "All day",
+			"heading": "Drinks",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"id": "m0",
+					"category": "Coffee and tea",
+					"name": "Flat white",
+					"price": "$4.50",
+					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"tags": "Oat milk available"
+				},
+				{
+					"id": "m1",
+					"category": "Coffee and tea",
+					"name": "Long black",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m2",
+					"category": "Coffee and tea",
+					"name": "Cortado",
+					"price": "$4.50",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m3",
+					"category": "Coffee and tea",
+					"name": "Cappuccino",
+					"price": "$5",
+					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"tags": ""
+				},
+				{
+					"id": "m4",
+					"category": "Coffee and tea",
+					"name": "Mocha",
+					"price": "$5.50",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m5",
+					"category": "Coffee and tea",
+					"name": "Hot chocolate",
+					"price": "$5",
+					"description": "",
+					"tags": "Oat milk available"
+				},
+				{
+					"id": "m6",
+					"category": "Coffee and tea",
+					"name": "Chai latte",
+					"price": "$5",
+					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"tags": ""
+				},
+				{
+					"id": "m7",
+					"category": "Coffee and tea",
+					"name": "Matcha latte",
+					"price": "$5.50",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m8",
+					"category": "Coffee and tea",
+					"name": "Pot of tea",
+					"price": "$4.50",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m9",
+					"category": "Coffee and tea",
+					"name": "Cold brew",
+					"price": "$5",
+					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"tags": ""
+				},
+				{
+					"id": "m10",
+					"category": "Coffee and tea",
+					"name": "Iced latte",
+					"price": "$5.50",
+					"description": "",
+					"tags": "Oat milk available"
+				},
+				{
+					"id": "m11",
+					"category": "Coffee and tea",
+					"name": "Fresh orange juice",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m12",
+					"category": "Coffee and tea",
+					"name": "Sparkling water",
+					"price": "$3",
+					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"tags": ""
+				},
+				{
+					"id": "m13",
+					"category": "Coffee and tea",
+					"name": "Filter coffee, bottomless",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"four-categories": {
+		"props": {
+			"heading": "Lunch menu",
+			"items": [
+				{
+					"id": "l1",
+					"category": "Soup",
+					"name": "Tomato and basil",
+					"price": "$8",
+					"description": "Served with a heel of bread.",
+					"tags": ""
+				},
+				{
+					"id": "l2",
+					"category": "Soup",
+					"name": "Soup of the day",
+					"price": "$9",
+					"description": "Ask what is on today.",
+					"tags": "Seasonal"
+				},
+				{
+					"id": "l3",
+					"category": "Sandwiches",
+					"name": "Roast chicken, aioli, watercress",
+					"price": "$13",
+					"description": "On sourdough, with pickles.",
+					"tags": ""
+				},
+				{
+					"id": "l4",
+					"category": "Sandwiches",
+					"name": "Grilled cheese and chutney",
+					"price": "$11",
+					"description": "Two cheeses and our own chutney.",
+					"tags": ""
+				},
+				{
+					"id": "l5",
+					"category": "Sandwiches",
+					"name": "Roasted vegetable and hummus",
+					"price": "$12",
+					"description": "On a seeded roll.",
+					"tags": ""
+				},
+				{
+					"id": "l6",
+					"category": "Salads",
+					"name": "Beet, orange and walnut",
+					"price": "$12",
+					"description": "Dressed with sherry vinegar.",
+					"tags": ""
+				},
+				{
+					"id": "l7",
+					"category": "Salads",
+					"name": "Farro and herb",
+					"price": "$13",
+					"description": "Lemon, olive oil and a boiled egg.",
+					"tags": ""
+				},
+				{
+					"id": "l8",
+					"category": "Sides",
+					"name": "Chips and aioli",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "l9",
+					"category": "Sides",
+					"name": "Dressed leaves",
+					"price": "$5",
+					"description": "",
+					"tags": ""
 				}
 			]
 		}
 	},
 	"without-categories": {
 		"props": {
+			"showNav": true,
+			"heading": "Today's bakes",
+			"lead": "",
+			"eyebrow": "Out of the oven by 7 am",
 			"items": [
 				{
-					"id": "item-1",
+					"id": "w1",
 					"category": "",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"name": "Sourdough loaf",
+					"price": "$7",
+					"description": "Long-fermented, baked until the crust sings.",
+					"tags": "Seasonal"
 				},
 				{
-					"id": "item-2",
+					"id": "w2",
 					"category": "",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
+					"name": "Cardamom bun",
+					"price": "$4.50",
+					"description": "Sticky, spiced and best warm.",
 					"tags": ""
 				},
 				{
-					"id": "item-3",
+					"id": "w3",
 					"category": "",
-					"name": "Third item",
+					"name": "Croissant",
+					"price": "$4",
+					"description": "Butter, patience and three days.",
+					"tags": ""
+				},
+				{
+					"id": "w4",
+					"category": "",
+					"name": "Custom celebration cake",
 					"price": "By quote",
-					"description": "A sentence or two about the third item.",
+					"description": "Tell us the date and the number of guests.",
 					"tags": ""
 				}
 			]
@@ -105,13 +310,62 @@
 	},
 	"one-item": {
 		"props": {
+			"heading": "The one thing we do",
+			"lead": "",
 			"items": [
 				{
-					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
+					"id": "o1",
+					"category": "Sunday only",
+					"name": "Slow-roast lunch for the table",
+					"price": "$38 a person",
+					"description": "A roast, three sides, gravy and a pudding to share.",
+					"tags": "Shareable"
+				}
+			]
+		}
+	},
+	"no-links": {
+		"props": {
+			"showNav": false
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "قائمة العشاء",
+			"eyebrow": "من الخامسة مساءً",
+			"lead": "نطبخ على دفعات صغيرة ونغيّر الأطباق مع السوق.",
+			"note": "",
+			"items": [
+				{
+					"id": "r1",
+					"category": "مقبلات",
+					"name": "زيتون دافئ بقشر البرتقال",
+					"price": "$6",
+					"description": "زيتون أخضر وأسود مع الزعتر.",
+					"tags": "موسمي"
+				},
+				{
+					"id": "r2",
+					"category": "مقبلات",
+					"name": "جبنة ريكوتا مخفوقة على خبز مشوي",
+					"price": "$11",
+					"description": "عسل محلي وفلفل أسود.",
+					"tags": ""
+				},
+				{
+					"id": "r3",
+					"category": "أطباق رئيسية",
+					"name": "لحم مطهو ببطء",
+					"price": "$28",
+					"description": "بولينتا ناعمة وصلصة الطبخ.",
+					"tags": ""
+				},
+				{
+					"id": "r4",
+					"category": "أطباق رئيسية",
+					"name": "سمك اليوم",
+					"price": "سعر السوق، اسأل النادل",
+					"description": "ما وصل هذا الصباح.",
 					"tags": ""
 				}
 			]
@@ -120,6 +374,7 @@
 	"empty": {
 		"props": {
 			"eyebrow": "",
+			"heading": "",
 			"lead": "",
 			"items": [],
 			"note": ""

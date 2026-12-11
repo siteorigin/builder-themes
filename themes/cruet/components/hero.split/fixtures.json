@@ -1,24 +1,102 @@
 {
-	"long-copy": {
+	"with-actions": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"primaryLabel": "See tonight's menu",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/menu"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Find us",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/secondary"
+				"target": "https://example.com/visit"
 			}
+		}
+	},
+	"one-action": {
+		"props": {
+			"eyebrow": "Saturday brunch",
+			"heading": "Eggs, toast and a long table",
+			"lead": "",
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A Sunday supper club for the whole neighbourhood, every other week",
+			"heading": "Slow-braised short rib with horseradish gremolata, charred leeks and the last of the autumn squash",
+			"lead": "We cook one long menu each Sunday from what the farms bring in that week, and we serve it family style at shared tables, so the dishes change, the plates go round, and nobody leaves hungry. Dietary needs are easy to meet when you tell us the day before. Come early for a drink at the bar.",
+			"primaryLabel": "Reserve a place at the Sunday supper table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Read how the supper club works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/supper"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Open for lunch",
+			"lead": ""
 		}
 	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
 			"lead": ""
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"primaryLabel": "See tonight's menu",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"primaryLabel": "See tonight's menu",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "夜の営業",
+			"heading": "市場の食材で仕立てる季節のお料理",
+			"lead": "毎日の仕入れに合わせて、小さなメニューを作っています。窓辺の長いテーブルで、厨房を眺めながらどうぞ。",
+			"primaryLabel": "今夜のメニューを見る",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
 		}
 	}
 }

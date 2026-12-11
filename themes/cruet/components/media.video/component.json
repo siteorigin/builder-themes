@@ -2,7 +2,7 @@
 	"componentId": "media.video",
 	"contractVersion": 1,
 	"name": "Video",
-	"description": "One video in a widescreen frame that fits every screen, under an optional heading: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a studio tour, a product demo or a talk.",
+	"description": "One video in a widescreen paper mat under an optional heading: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a kitchen tour, a cooking demonstration or a short film about the room.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -26,12 +26,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Behind the counter",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "A morning in the kitchen",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,15 +70,17 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Watch the first bake of the day, from the dough bench to the cooling rack. It takes about two minutes.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"title": {
 			"type": "string",
 			"label": "Video title",
-			"default": "",
+			"default": "The first bake of the day",
 			"maxLength": 200,
-			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it."
+			"description": "What the video is, in a few words. Screen readers announce it, and the Play button shows it.",
+			"sampleDefault": true
 		},
 		"url": {
 			"type": "video",

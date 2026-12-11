@@ -36,7 +36,7 @@
 					},
 					{
 						"id": "col_when",
-						"label": "When"
+						"label": "Served"
 					},
 					{
 						"id": "col_price",
@@ -50,17 +50,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "First item"
+									"text": "Soup of the day"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Mondays"
+									"text": "Weekdays"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$10"
+									"text": "$8.00"
 								}
 							]
 						}
@@ -70,17 +70,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Second item"
+									"text": "Sourdough loaf"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Wednesdays"
+									"text": "Wednesdays and Saturdays"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$20"
+									"text": "$7.50"
 								}
 							]
 						}
@@ -90,7 +90,7 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Third item"
+									"text": "Seasonal tart"
 								}
 							],
 							"col_when": [
@@ -100,7 +100,7 @@
 							],
 							"col_price": [
 								{
-									"text": "$40"
+									"text": "$38.00"
 								}
 							]
 						}

@@ -1,33 +1,32 @@
 {
 	"componentId": "features.alternating",
 	"contractVersion": 1,
-	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text with a large picture, each row saying which side its picture takes.",
+	"name": "Alternating spreads",
+	"description": "Rows that alternate sides like the spreads of a menu: a numeral, a short label, a title and text on one side and a 4:3 picture on a paper mat on the other, with a dotted rule between rows. Use for how a kitchen works, the story behind a menu, or what each kind of event includes.",
 	"category": "content",
 	"tags": [
-		"features",
 		"alternating",
-		"zigzag",
-		"tour",
-		"services",
-		"image",
-		"photo",
 		"rows",
-		"how it works",
-		"split"
+		"story",
+		"process",
+		"menu",
+		"features",
+		"services",
+		"spreads"
 	],
 	"icon": "arrow-left-right",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "How we cook",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From the market to the pass",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Three habits that shape every plate we send out.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -80,19 +79,19 @@
 				"eyebrow": {
 					"type": "string",
 					"label": "Eyebrow",
-					"default": ""
+					"default": "Label"
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "Title",
 					"required": true,
 					"sampleDefault": true
 				},
 				"text": {
 					"type": "string",
 					"label": "Text",
-					"default": "Say what this is and why it matters, in two or three sentences.",
+					"default": "Say what this is and what makes it ours, in a sentence or two.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -137,9 +136,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "First row",
-					"text": "A sentence or two about the first row.",
+					"eyebrow": "Morning",
+					"title": "We shop before we open",
+					"text": "Most of what we cook arrives by hand from two farms and a fish stall within a few miles. If it is not good, it is not on the menu that day.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -153,9 +152,9 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Short label",
-					"title": "Second row",
-					"text": "A sentence or two about the second row.",
+					"eyebrow": "Afternoon",
+					"title": "Bread and stocks take their time",
+					"text": "Dough is shaped the day before and stocks simmer through the afternoon. Nothing here is hurried, and you can taste the difference.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -169,9 +168,9 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Short label",
-					"title": "Third row",
-					"text": "A sentence or two about the third row.",
+					"eyebrow": "Evening",
+					"title": "Plates leave the pass warm",
+					"text": "Short menu, cooked to order, sent out as soon as it is ready. Ask us anything about what is in a dish.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -353,7 +352,7 @@
 					"css": "--alternating-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns each row's copy takes beside its picture, from desktop up; the picture takes the rest.",
+					"description": "How many of twelve columns each row's copy takes beside its picture, from tablet up; the picture takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -417,7 +416,7 @@
 		},
 		"rowImage": {
 			"nodeId": "rowImage",
-			"label": "Row image",
+			"label": "Row picture",
 			"styleControls": [
 				"objectPosition",
 				"aspectRatio"
@@ -448,13 +447,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Landscape"
+					"label": "Landscape (4:3)"
 				},
 				"square": {
 					"label": "Square"
 				},
 				"wide": {
-					"label": "Wide"
+					"label": "Wide (3:2)"
 				}
 			}
 		}

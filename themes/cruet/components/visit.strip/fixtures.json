@@ -1,1 +1,44 @@
-{}
+{
+	"restaurant": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": { "type": "url", "target": "https://example.com/reserve" },
+			"phone": "+1 555 0142",
+			"phoneLink": { "type": "tel", "target": "+15550142" },
+			"addressLabel": "Get directions",
+			"addressLink": { "type": "url", "target": "https://example.com/map" }
+		}
+	},
+	"soft": { "props": { "primaryLabel": "Book now", "primaryLink": { "type": "url", "target": "https://example.com/reserve" } }, "variants": { "tone": "muted" } },
+	"dark": { "props": { "primaryLabel": "Book now", "primaryLink": { "type": "url", "target": "https://example.com/reserve" }, "phone": "+1 555 0142", "phoneLink": { "type": "tel", "target": "+15550142" } }, "variants": { "tone": "inverse" } },
+	"next-stop": {
+		"props": {
+			"eyebrow": "Next stop",
+			"heading": "Saturday, Pier Market, 11 am to 3 pm",
+			"addressHeading": "Where",
+			"address": "Pier Market, Quay Street car park",
+			"addressNote": "By the east gate. Weather permitting; any change is posted here first.",
+			"hoursHeading": "Serving",
+			"hours": [{ "id": "a", "days": "Saturday", "time": "11 am to 3 pm" }, { "id": "b", "days": "Last orders", "time": "2:30 pm" }],
+			"hoursNote": "Sells out most weeks, so come early.",
+			"contactHeading": "Hire us",
+			"contactText": "Weddings, markets and works lunches.",
+			"primaryLabel": "Ask about an event",
+			"primaryLink": { "type": "url", "target": "https://example.com/events" }
+		},
+		"variants": { "layout": "stop" }
+	},
+	"sparse": { "props": { "eyebrow": "", "heading": "", "addressNote": "", "hours": [], "hoursNote": "", "contactText": "", "contactHeading": "" } },
+	"long": {
+		"props": {
+			"heading": "Open for lunch and dinner, with a long garden terrace at the back",
+			"address": "The Old Corn Exchange and Wine Merchants, 114 Upper Marketplace Row, Northgate Quarter",
+			"hours": [
+				{ "id": "1", "days": "Monday to Thursday, lunch", "time": "12 noon to 2:30 pm" },
+				{ "id": "2", "days": "Monday to Thursday, dinner", "time": "5:30 pm to 10 pm" },
+				{ "id": "3", "days": "Friday and Saturday, all day", "time": "12 noon to 11 pm" },
+				{ "id": "4", "days": "Sunday", "time": "Closed" }
+			]
+		}
+	}
+}

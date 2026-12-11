@@ -2,13 +2,13 @@
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"lead": "A longer note that runs to three or four sentences, to show how the section holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"quote": "A longer note that runs to three or four sentences, to show how the section holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
 					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"role": "Their role, organisation",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -18,9 +18,9 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Second client",
-					"role": "Their role, organisation",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -30,9 +30,9 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Third client",
-					"role": "Their role, organisation",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -42,9 +42,9 @@
 				},
 				{
 					"id": "item-4",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fourth client",
-					"role": "Their role, organisation",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -54,9 +54,9 @@
 				},
 				{
 					"id": "item-5",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fifth client",
-					"role": "Their role, organisation",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -66,9 +66,9 @@
 				},
 				{
 					"id": "item-6",
-					"quote": "A short quote from a client, in their own words.",
+					"quote": "Add a note from a guest here, in their own words.",
 					"name": "Sixth client",
-					"role": "Their role, organisation",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -78,9 +78,9 @@
 				},
 				{
 					"id": "item-7",
-					"quote": "A short quote from a client, in their own words.",
+					"quote": "Add a note from a guest here, in their own words.",
 					"name": "Seventh client",
-					"role": "Their role, organisation",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -90,9 +90,9 @@
 				},
 				{
 					"id": "item-8",
-					"quote": "A short quote from a client, in their own words.",
+					"quote": "Add a note from a guest here, in their own words.",
 					"name": "Eighth client",
-					"role": "Their role, organisation",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -108,9 +108,9 @@
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "First client",
-					"role": "Their role, organisation",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -126,9 +126,9 @@
 			"items": [
 				{
 					"id": "item-1",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "First client",
-					"role": "Their role, organisation",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "Where and when it was given",
 					"portrait": {
 						"assetId": null,
@@ -138,8 +138,8 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Second client",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
 					"role": "",
 					"source": "Where and when it was given",
 					"portrait": {
@@ -150,9 +150,9 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Third client",
-					"role": "Their role, organisation",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -167,6 +167,140 @@
 		"props": {
 			"lead": "",
 			"items": []
+		}
+	},
+	"many-notes": {
+		"props": {
+			"heading": "Notes from our guest book",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Sample note: the soup was exactly what a cold Tuesday needed.",
+					"name": "Sample guest",
+					"role": "Regular, weekday lunch",
+					"source": "Guest book, sample",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "Sample note: the table by the window, and a very patient host.",
+					"name": "Sample guest",
+					"role": "Birthday dinner",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Sample note: pastries still warm at the counter.",
+					"name": "Sample guest",
+					"role": "Counter",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "Sample note: catering for forty arrived on time and neatly labelled.",
+					"name": "Sample guest",
+					"role": "Office lunch",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "Sample note: we found the truck by following the smell of woodsmoke.",
+					"name": "Sample guest",
+					"role": "Street stop",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-6",
+					"quote": "Sample note: a quiet corner for a long conversation.",
+					"name": "Sample guest",
+					"role": "Dinner for two",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-7",
+					"quote": "Sample note: they remembered how I take my coffee.",
+					"name": "Sample guest",
+					"role": "Morning regular",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-8",
+					"quote": "Sample note: the menu was easy to read on my phone in the queue.",
+					"name": "Sample guest",
+					"role": "First visit",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"name-only": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Sample note with a name and nothing else.",
+					"name": "Sample guest",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "Sample note with no name at all.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
 		}
 	}
 }

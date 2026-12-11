@@ -9,7 +9,7 @@
 		"props": {
 			"url": "https://example.com/embed",
 			"title": "A short title for the embedded content",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"caption": "A longer passage that runs to three or four sentences, to show how the caption holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 		}
 	},
 	"fixed-height": {
@@ -18,6 +18,26 @@
 			"title": "A short title for the embedded content",
 			"size": "fixed",
 			"height": 320
+		}
+	},
+	"card-with-caption": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"caption": "Where to find the stall on market day."
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"inverse-with-caption": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"caption": "Where to find the stall on market day."
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

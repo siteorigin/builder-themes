@@ -2,7 +2,7 @@
 	"componentId": "hero.centered",
 	"contractVersion": 1,
 	"name": "Centered hero",
-	"description": "A type-only opening for a page: an eyebrow, a large heading, supporting copy, up to two actions and an optional note under them.",
+	"description": "A type-only opening set like the head of a printed menu: an eyebrow, a large heading, supporting text, up to two actions and an italic note, between a pair of rules.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -17,14 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Open today, 11 to 3",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Lunch at Juniper Table",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -81,7 +81,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "Two soups, a market salad and a sandwich on our own bread. Come as you are; the long table is first come, first served.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -119,8 +119,8 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "A short note under the buttons, such as when you open or what the first step costs.",
-			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
+			"default": "Tell us about allergies when you order, and the kitchen will talk you through each plate.",
+			"description": "A short line in italic under the buttons with the practical detail a visitor wants: last orders, hours, who to tell about an allergy. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
 		}
@@ -145,76 +145,83 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "actions",
+							"id": "content",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "primaryLink"
-									},
-									"label": {
-										"$prop": "primaryLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "primaryLabel"
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
-									"label": {
-										"$prop": "secondaryLabel"
+									"text": {
+										"$prop": "heading"
 									},
-									"appearance": "secondary",
 									"when": {
-										"$prop": "secondaryLabel"
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
 									}
 								}
 							]
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							}
 						}
 					]
 				}

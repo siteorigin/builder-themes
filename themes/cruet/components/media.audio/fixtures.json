@@ -1,17 +1,20 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
+			"eyebrow": "From the bakery",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"artist": "A longer line about the recording, such as the name of the series it belongs to",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more words than its defaults give. The loaf, the oven and the first bake of the morning all wrap as they should.",
+			"title": "A much longer title for the recording, with the name of the show, the guest and the season all in it",
+			"artist": "A longer line about the recording, such as the name of the series it belongs to and the week",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
 						}
 					]
 				},
@@ -50,15 +53,16 @@
 						]
 					]
 				}
-			]
+			],
+			"showDownload": true
 		}
 	},
 	"recording": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A title for the recording",
-			"artist": "Who made it",
+			"heading": "Listen",
+			"lead": "A short note from the baker.",
+			"title": "The loaf of the week",
+			"artist": "A note from the baker, read aloud",
 			"audio": {
 				"url": "https://example.com/recording.mp3"
 			},
@@ -67,24 +71,117 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A sentence or two of what is said in the recording."
+							"text": "Add the words of the recording here."
 						}
 					]
 				}
 			],
-			"showDownload": true
+			"showDownload": true,
+			"eyebrow": ""
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "Listen",
+			"title": "The loaf of the week",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"transcript-only": {
+		"props": {
+			"heading": "Read",
+			"title": "A note from the baker",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"title": "The loaf of the week",
+			"artist": "A note from the baker",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A line of the transcript."
+						}
+					]
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
 		}
 	},
 	"no-recording": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"heading": "Listen",
+			"lead": "The recording is not ready yet.",
 			"title": "",
 			"artist": "",
 			"audio": {
 				"url": ""
 			},
-			"transcript": []
+			"transcript": [],
+			"eyebrow": ""
 		}
 	}
 }

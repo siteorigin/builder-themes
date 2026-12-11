@@ -24,7 +24,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Visit us",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
@@ -66,8 +67,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "We are on the corner of Orchard Row and Mill Lane, under the green awning, a short walk from the market square.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"provider": {
 			"type": "enum",
@@ -88,30 +90,34 @@
 		"address": {
 			"type": "string",
 			"label": "Address",
-			"default": "",
+			"default": "28 Orchard Row, Millbrook",
 			"maxLength": 300,
-			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it."
+			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it.",
+			"sampleDefault": true
 		},
 		"latitude": {
 			"type": "string",
 			"label": "Latitude",
-			"default": "",
+			"default": "51.5",
 			"maxLength": 24,
-			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps."
+			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps.",
+			"sampleDefault": true
 		},
 		"longitude": {
 			"type": "string",
 			"label": "Longitude",
-			"default": "",
+			"default": "-0.12",
 			"maxLength": 24,
-			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude."
+			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude.",
+			"sampleDefault": true
 		},
 		"title": {
 			"type": "string",
 			"label": "Map title",
-			"default": "",
+			"default": "Map showing the restaurant",
 			"maxLength": 200,
-			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [

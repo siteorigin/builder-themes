@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Variant selector, plain: the options of the product in the Product details section around it, one group per
-	 * option, as buttons, dropdowns or swatches (the Options as choice, also a modifier class for the theme to design).
-	 * Sold-out and unavailable values say so. Outside that section it tells the editor where it belongs and shows
-	 * visitors nothing. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Variant selector, Cruet's option rows: the options of the product in the Product details section around it, one group
+	 * per option, as ruled rectangular buttons, dropdowns or square swatches (the Options as choice, also a modifier
+	 * class), each group headed by a small tracked caption. Sold-out and unavailable values say so. Outside that section
+	 * it tells the editor where it belongs and shows visitors nothing.
 	 */
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import ShopOptions from '../runtime/ShopOptions.svelte';
@@ -26,3 +26,29 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	/* The runtime's rules weigh two classes, so these repeat the class to match them, inside the block's own :where(). */
+	/* design-lint-allow selector-weight: the runtime options' rules weigh two classes, so these repeat the class to match */
+	:where(.variant-selector) :global(.shop-options__legend.shop-options__legend) {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	/* design-lint-allow selector-weight: matches the runtime options' weight */
+	:where(.variant-selector) :global(.shop-options__chosen.shop-options__chosen) {
+		text-transform: none;
+		letter-spacing: 0;
+	}
+	/* design-lint-allow selector-weight: matches the runtime options' weight */
+	:where(.variant-selector) :global(.shop-options__value.shop-options__value), :where(.variant-selector) :global(.shop-options__select.shop-options__select) {
+		border-radius: var(--so-radius-sm);
+	}
+	/* design-lint-allow selector-weight: matches the runtime options' weight */
+	:where(.variant-selector) :global(.shop-options__swatch.shop-options__swatch) {
+		border-radius: var(--so-radius-sm);
+	}
+</style>

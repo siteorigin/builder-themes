@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "A compact printed title for the top of inner pages: an eyebrow, the title, a double rule beneath it and a standfirst under that, with an optional breadcrumb that leads back up to Home.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -18,12 +18,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "The menu",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A title for this page",
+			"default": "What we are cooking this week",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +62,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence that says what this page covers.",
+			"default": "A short menu that changes with the market, written out the way we write it in the kitchen. Tell us about anything you cannot eat and we will plan around it.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -69,7 +70,7 @@
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Links back up to Home above the eyebrow (Home / Menus / Dinner), from the pages this one sits under. Nothing shows on Home."
 		}
 	},
 	"copyFields": [

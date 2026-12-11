@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "A printed column of text: an eyebrow and heading in a ruled rail beside a reading column of rich text, or stacked above it. Use it for a story, a policy, notes on how you cook or anything that is mostly words.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -19,13 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Our kitchen",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A small kitchen with one long table",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "We cook for the neighbourhood: soup that follows the market, bread baked each morning, and a handful of dishes that never leave the menu."
 						}
 					]
 				},
@@ -76,7 +76,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Everything is made in the kitchen you can see from the door. If you want to know what is in a dish, ask at the counter and someone will tell you plainly."
 						}
 					]
 				}

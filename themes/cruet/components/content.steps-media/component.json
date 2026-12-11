@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"description": "A numbered list of steps beside one picture on a paper mat: choosing a step opens its description and shows its own picture. Use it for how something is made or how an order works, one picture per step.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "The bake, start to finish",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "How a loaf gets to the counter",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Three stages, none of them rushed. Choose a step to see it.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -85,7 +86,7 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "Describe what happens at this step.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -101,8 +102,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "Mixed the evening before",
+					"description": "The dough is mixed late in the day and left to rise slowly overnight, so the flavour has time to build before the oven is lit.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -110,8 +111,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "Shaped at first light",
+					"description": "Each loaf is shaped by hand while the oven comes up to heat. No two look exactly alike, which is how you can tell.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -119,8 +120,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "Out of the oven by seven",
+					"description": "The first loaves reach the counter still warm. The rest follow through the morning until the shelves are bare.",
 					"image": {
 						"assetId": null,
 						"alt": ""

@@ -594,5 +594,239 @@
 				"rows": []
 			}
 		}
+	},
+	"price-list": {
+		"props": {
+			"eyebrow": "Catering",
+			"heading": "Packages at a glance",
+			"caption": "Prices are per guest and before tax",
+			"lead": "",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Package"
+					},
+					{
+						"id": "b",
+						"label": "Guests"
+					},
+					{
+						"id": "c",
+						"label": "Service"
+					},
+					{
+						"id": "d",
+						"label": "Delivery"
+					},
+					{
+						"id": "e",
+						"label": "From",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"a": [
+								{
+									"text": "Lunch boxes"
+								}
+							],
+							"b": [
+								{
+									"text": "10 or more"
+								}
+							],
+							"c": [
+								{
+									"text": "Packed"
+								}
+							],
+							"d": [
+								{
+									"text": "Within 15 miles"
+								}
+							],
+							"e": [
+								{
+									"text": "$16"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"a": [
+								{
+									"text": "Buffet"
+								}
+							],
+							"b": [
+								{
+									"text": "25 or more"
+								}
+							],
+							"c": [
+								{
+									"text": "Staffed on request"
+								}
+							],
+							"d": [
+								{
+									"text": "Within 15 miles"
+								}
+							],
+							"e": [
+								{
+									"text": "$32"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"a": [
+								{
+									"text": "Seated dinner"
+								}
+							],
+							"b": [
+								{
+									"text": "8 or more"
+								}
+							],
+							"c": [
+								{
+									"text": "Servers and table setting"
+								}
+							],
+							"d": [
+								{
+									"text": "Within 15 miles"
+								}
+							],
+							"e": [
+								{
+									"text": "$48"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"a": [
+								{
+									"text": "Weddings and large events, planned with you one to one"
+								}
+							],
+							"b": [
+								{
+									"text": "100 or more"
+								}
+							],
+							"c": [
+								{
+									"text": "Full service"
+								}
+							],
+							"d": [
+								{
+									"text": "By arrangement"
+								}
+							],
+							"e": [
+								{
+									"text": "By quote"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"hours-closed-days": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "d",
+						"label": "Day"
+					},
+					{
+						"id": "h",
+						"label": "Hours",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"d": [
+								{
+									"text": "Monday"
+								}
+							],
+							"h": [
+								{
+									"text": "Closed"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"d": [
+								{
+									"text": "Tuesday"
+								}
+							],
+							"h": [
+								{
+									"text": "8 am to 3 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"d": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"h": [
+								{
+									"text": "8 am to 3 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"d": [
+								{
+									"text": "Thursday"
+								}
+							],
+							"h": [
+								{
+									"text": "Closed for stocktake"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
 	}
 }

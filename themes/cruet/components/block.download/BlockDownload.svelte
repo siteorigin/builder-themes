@@ -1,16 +1,15 @@
 <script>
 	/**
-	 * Downloads, plain: a heading, then a list of files, each with its name, its format, its size and a line about it.
-	 * A file with a document behind it is one link that downloads it under its own file name, through the site's
-	 * runtime Link. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
-	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Downloads, Cruet's printed index: a paper panel whose heading sits over a ruled list. Each file is one row (the whole
+	 * row is the link): a small ruled tile with its format, then the name and its line, and the size at the far end, rows
+	 * divided by dotted hairlines. A file with a document behind it downloads under its own file name, through the site's
+	 * runtime Link. Its tone is a modifier class (paper, soft band or the dark brown).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Downloads',
+		heading = 'Menus to download',
 		headingLevel = 'h3',
 		files,
 		variant_tone = 'default',
@@ -49,22 +48,139 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.download--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	/* The tone's colours, at no weight, so each option below replaces them. */
+	:where(.download) {
+		--download-ground: var(--so-color-surface);
+		--download-ink: var(--so-color-text);
+		--download-quiet: var(--so-color-muted);
+		--download-edge: var(--so-color-border);
+		--download-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
+		--download-mark: var(--so-color-olive, var(--so-color-muted));
 	}
 	:where(.download--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+		--download-ground: var(--so-color-surface-alt);
 	}
 	:where(.download--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--download-ground: var(--so-color-inverse);
+		--download-ink: var(--so-color-on-inverse);
+		--download-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--download-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+		--download-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
+		--download-mark: var(--so-color-accent);
+	}
+	.download {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		padding: var(--so-space-lg);
+		border: 1px solid var(--download-edge);
+		border-block-start: 3px double var(--download-ink);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--download-ground);
+		color: var(--download-ink);
+	}
+	.download__heading {
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+	.download__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.download__item {
+		border-block-end: 1px dotted var(--download-rule);
+	}
+	.download__item:where(:last-child) {
+		border-block-end: 0;
+	}
+	/* One row is one target: the format tile, the words, the size. */
+	:where(.download__item) :global(.download__row) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		grid-template-areas: 'tile title size' 'tile description size';
+		column-gap: 0;
+		row-gap: var(--so-space-2xs);
+		align-items: center;
+		min-block-size: 44px;
+		padding-block: var(--so-space-sm);
+		color: inherit;
+		text-decoration: none;
+	}
+	.download__title {
+		grid-area: title;
+		margin: 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-body-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-body-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-body-line-height));
+		font-weight: var(--so-text-menu-item-weight, 600);
+		overflow-wrap: anywhere;
+	}
+	.download__tile {
+		grid-area: tile;
+		display: grid;
+		place-items: center;
+		box-sizing: border-box;
+		min-inline-size: 3.25rem;
+		min-block-size: 3.25rem;
+		margin: 0;
+		margin-inline-end: var(--so-space-md);
+		padding: var(--so-space-2xs);
+		border: 1px solid var(--download-rule);
+		border-radius: var(--so-radius-sm);
+		color: var(--download-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: uppercase;
+		text-align: center;
+		overflow-wrap: anywhere;
+	}
+	.download__size {
+		grid-area: size;
+		margin: 0;
+		margin-inline-start: var(--so-space-md);
+		color: var(--download-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-variant-numeric: lining-nums tabular-nums;
+		white-space: nowrap;
+	}
+	.download__description {
+		grid-area: description;
+		margin: 0;
+		color: var(--download-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		:where(.download__item:hover) .download__title {
+			text-decoration: underline;
+			text-decoration-thickness: max(1px, 0.0625em);
+			text-underline-offset: 0.2em;
+		}
+	}
+	@media (max-width: 479px) {
+		:where(.download__item) :global(.download__row) {
+			grid-template-columns: auto minmax(0, 1fr);
+			grid-template-areas: 'tile title' 'tile size' 'tile description';
+			align-items: start;
+		}
+		.download__size {
+			margin-inline-start: 0;
+		}
 	}
 </style>

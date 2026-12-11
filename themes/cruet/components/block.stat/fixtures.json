@@ -2,18 +2,24 @@
 	"long-copy": {
 		"props": {
 			"value": "1,250",
-			"unit": "units",
+			"unit": "loaves a week, give or take a few on a holiday weekend",
 			"label": "A longer label for what this figure measures, running onto a second line",
-			"footnote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"footnote": "A longer passage that runs to three or four sentences, to show how the card holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 		}
 	},
 	"range": {
 		"props": {
 			"value": "10–20",
-			"unit": "units"
+			"unit": "guests"
 		}
 	},
-	"empty": {
+	"no-unit": {
+		"props": {
+			"unit": "",
+			"value": "12:30"
+		}
+	},
+	"no-label": {
 		"props": {
 			"label": "",
 			"footnote": ""

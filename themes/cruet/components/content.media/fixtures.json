@@ -1,6 +1,7 @@
 {
 	"long-copy": {
 		"props": {
+			"eyebrow": "A longer eyebrow for the section",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"body": [
 				{
@@ -12,47 +13,21 @@
 					]
 				},
 				{
-					"type": "h3",
+					"type": "p",
 					"spans": [
 						{
-							"text": "A subheading inside the text"
+							"text": "A second paragraph, so the column has to hold two."
 						}
-					]
-				},
-				{
-					"type": "ul",
-					"items": [
-						[
-							{
-								"text": "A first point in a list"
-							}
-						],
-						[
-							{
-								"text": "A second point, a little longer than the first"
-							}
-						],
-						[
-							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
-							}
-						]
 					]
 				}
 			],
-			"actionLabel": "An action",
+			"note": "A longer italic note that runs over a couple of lines on a phone, to see how it sits under the text.",
+			"actionLabel": "See the lunch menu",
 			"actionLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/link"
 			},
-			"linkLabel": "A text link",
+			"linkLabel": "Read about our bakers",
 			"link": {
 				"type": "url",
 				"target": "https://example.com/link"
@@ -60,43 +35,86 @@
 			"points": [
 				{
 					"id": "item-1",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"text": "A longer point that runs over two lines on a phone, to show how a row of the list holds it"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Short"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
-				},
-				{
-					"id": "item-4",
-					"text": "Fourth point worth checking off"
-				},
-				{
-					"id": "item-5",
-					"text": "Fifth point worth checking off"
-				},
-				{
-					"id": "item-6",
-					"text": "Sixth point worth checking off"
+					"text": "Another point of a middling length"
 				}
 			]
 		}
 	},
-	"one-item": {
+	"one-point-no-note": {
 		"props": {
+			"note": "",
 			"points": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "Flour milled two hours north"
 				}
-			]
+			],
+			"actionLabel": "See the lunch menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"no-points-no-actions": {
+		"props": {
+			"points": []
+		}
+	},
+	"picture-last-actions": {
+		"props": {
+			"actionLabel": "Book a table",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Find us",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	},
+	"muted-picture-last": {
+		"props": {},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"text-only": {
+		"props": {
+			"note": "",
+			"points": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Just a paragraph."
+						}
+					]
+				}
+			],
+			"heading": "Short"
 		}
 	},
 	"empty": {
 		"props": {
+			"heading": "",
+			"body": [],
+			"note": "",
 			"points": []
 		}
 	}

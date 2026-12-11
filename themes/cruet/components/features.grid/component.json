@@ -1,29 +1,32 @@
 {
 	"componentId": "features.grid",
 	"contractVersion": 1,
-	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"name": "Signature columns",
+	"description": "Open columns on dotted rules for signature dishes, products or event types: each with an optional 4:3 picture on a paper mat (without one, a numbered typographic entry with a quiet icon), a display-face title, a short description and an optional link.",
 	"category": "content",
 	"tags": [
-		"services",
+		"dishes",
+		"signature",
+		"menu",
+		"products",
+		"event types",
 		"features",
-		"cards",
-		"grid",
-		"benefits",
-		"offerings",
-		"what we do"
+		"services",
+		"columns",
+		"what we serve"
 	],
 	"icon": "layout-grid",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Signature plates",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From the kitchen this week",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,19 +64,19 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A few plates we cook every week, from whatever the market has that morning.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Entries",
+			"itemLabel": "Entry",
 			"fields": {
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "sparkles"
+					"default": "utensils"
 				},
 				"image": {
 					"type": "image",
@@ -82,18 +85,18 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "A 4:3 detail picture shown on a paper mat. Without one the entry is numbered and shows its icon."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Service",
+					"default": "Dish",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what this service includes and who it is for.",
+					"default": "Say what is in it and how it is made, in a sentence.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -114,13 +117,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "soup",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Saffron fish stew",
+					"description": "Hake, fennel and saffron broth with grilled bread rubbed with garlic.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -129,13 +132,13 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "salad",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Roasted squash salad",
+					"description": "Squash, pickled shallot, toasted seeds and a sharp yoghurt dressing.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -144,13 +147,13 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "utensils",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Red wine short rib",
+					"description": "Eight slow hours in the oven, served over soft polenta.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -159,13 +162,13 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "croissant",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Morning bakes",
+					"description": "Seeded sourdough, cardamom buns and a laminated loaf of the day.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -174,13 +177,13 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "sparkles",
+					"icon": "leaf",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Charred greens",
+					"description": "Whatever is green and good, charred and finished with lemon oil.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -189,13 +192,13 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "sparkles",
+					"icon": "cake",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
+					"title": "Burnt honey tart",
+					"description": "A thin crust, a dark custard and a pinch of salt.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -329,7 +332,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the entries in the sticky-split layout, from desktop up; the entries take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -378,7 +381,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Entry grid",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -389,7 +392,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Entry",
 			"styleControls": [
 				"background",
 				"border",
@@ -408,7 +411,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Entry title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -417,7 +420,7 @@
 		},
 		"cardText": {
 			"nodeId": "cardText",
-			"label": "Card text",
+			"label": "Entry text",
 			"styleControls": [
 				"color",
 				"maxWidth"
@@ -426,7 +429,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Entry picture",
 			"styleControls": [
 				"height"
 			],
@@ -434,7 +437,7 @@
 		},
 		"cardIcon": {
 			"nodeId": "cardIcon",
-			"label": "Card icon",
+			"label": "Entry icon",
 			"styleControls": [
 				"color",
 				"background",
@@ -489,7 +492,7 @@
 					"label": "Four columns"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside cards",
+					"label": "Heading pinned beside entries",
 					"fullListingOnly": true
 				}
 			}

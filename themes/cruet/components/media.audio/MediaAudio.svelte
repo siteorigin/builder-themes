@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Audio player, plain: an eyebrow, a heading and supporting copy, then one recording in the browser's own player,
-	 * with its title, an artist or subtitle, a transcript to open and a download link. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * Audio player, a listing on a paper panel: a masthead-ruled introduction, then the recording set like a menu entry
+	 * (its title in the menu-item face, its artist or subtitle as an italic note) over the browser's own player, with the
+	 * transcript to open and the download link on a dotted rule beneath.
 	 *
 	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"). A library
 	 * recording is a file of the site, under its base path; an https:// address plays from where it is; with nothing to
@@ -66,6 +66,8 @@
 				{#if src}
 					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 				{/if}
+				{#if has(transcript) || download}
+				<div class="audio__aside">
 				{#if has(transcript)}
 					<details class="audio__transcript">
 						<summary data-so-text={so_text?.('transcriptLabel')} class="audio__summary">{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
@@ -75,18 +77,14 @@
 				{#if download}
 					<SoLink link={download} class="audio__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
 				{/if}
+				</div>
+				{/if}
 			</figure>
 		{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.audio--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -98,5 +96,161 @@
 	:where(.audio--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.audio {
+		padding-block: var(--so-space-section);
+	}
+	.audio__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The masthead rule: a 2px ink line over a hairline, like the head of a printed menu. */
+	.audio__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+	}
+	.audio__intro::before {
+		content: '';
+		display: block;
+		block-size: 5px;
+		margin-block-end: var(--so-space-lg);
+		border-block-start: 2px solid currentColor;
+		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+	}
+	.audio__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.audio__heading {
+		max-inline-size: 22em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.audio__lead {
+		max-inline-size: 34em;
+		color: var(--so-color-muted);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+	}
+	:where(.audio--tone-inverse) .audio__lead {
+		color: color-mix(in srgb, currentColor 82%, transparent);
+	}
+
+	/* The recording: one paper panel, as wide as a reading column and a half. */
+	.audio__recording {
+		display: grid;
+		gap: var(--so-space-md);
+		max-inline-size: 46rem;
+		margin: 0;
+		padding: var(--so-space-lg);
+		background: var(--so-color-surface);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-md);
+	}
+	:where(.audio--tone-inverse) .audio__recording {
+		background: color-mix(in srgb, currentColor 6%, transparent);
+		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+	.audio__caption {
+		display: grid;
+		gap: var(--so-space-xs);
+	}
+	.audio__title {
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
+	}
+	/* Who made it, or a line about it: the one italic note on the panel, as a menu sets an origin. */
+	.audio__artist {
+		color: var(--so-color-muted);
+		font-family: var(--so-font-display);
+		font-style: italic;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:where(.audio--tone-inverse) .audio__artist {
+		color: color-mix(in srgb, currentColor 82%, transparent);
+	}
+	.audio__player {
+		inline-size: 100%;
+		min-block-size: 3rem;
+	}
+	/* Transcript and download: below a dotted rule, the way a menu sets its footnotes. */
+	.audio__aside {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--so-space-xs) var(--so-space-lg);
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px dotted color-mix(in srgb, currentColor 40%, transparent);
+	}
+	.audio__transcript {
+		flex: 1 1 14rem;
+		min-inline-size: 0;
+	}
+	.audio__summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+		min-block-size: 2.75rem;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		font-weight: var(--so-text-button-weight);
+	}
+	.audio__summary::after {
+		content: '+';
+		content: '+' / '';
+		flex: none;
+		inline-size: 1.25em;
+		text-align: center;
+	}
+	:where(.audio__transcript[open]) .audio__summary::after {
+		content: '\2212';
+		content: '\2212' / '';
+	}
+	:where(.audio__transcript) :global(.audio__transcript-text) {
+		max-inline-size: 36em;
+		padding-block: var(--so-space-xs) var(--so-space-xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:where(.audio__aside) :global(.audio__download) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		font-weight: var(--so-text-button-weight);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.audio__summary {
+			transition: color 160ms ease;
+		}
+	}
+	@media (hover: hover) {
+		.audio__summary:where(:hover) {
+			color: var(--so-surface-ink, var(--so-color-brand-strong));
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
 	}
 </style>

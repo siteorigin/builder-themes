@@ -1,19 +1,21 @@
 <script>
 	/**
-	 * Split hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large image (before them
-	 * with Image first). The copy takes the share of twelve columns its split sets beside the picture. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Split hero, Cruet's masthead card: the opening of a page as a printed menu's masthead. The copy (eyebrow, heading,
+	 * supporting text and up to two actions) sits on a paper card hung from a double rule, beside a 3:2 picture on a thin
+	 * paper mat (Image first puts the picture at the start). The copy takes the share of twelve site-grid columns its
+	 * split sets, from desktop up; below that the picture comes first and the card overlaps its foot. With no picture the
+	 * picture's side is a quiet paper panel with a printer's ornament, and on a phone it is left out.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Dinner, Tuesday to Sunday',
+		heading = 'Seasonal plates from an open kitchen',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'A short menu that follows the market, a long table by the window and a kitchen you can watch. Walk in, or hold a table for the evening.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
@@ -33,8 +35,12 @@
 </script>
 
 {#snippet picture()}
-	<figure class={['hero__figure', so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+	<figure class={['hero__figure', !image?.src && 'hero__figure--empty', so_o?.figure]}>
+		{#if image?.src}
+			<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		{:else}
+			<span class="hero__panel" aria-hidden="true"><span class="hero__ornament"></span></span>
+		{/if}
 	</figure>
 {/snippet}
 
@@ -44,6 +50,7 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
+		image?.src && 'hero--picture',
 		so_o?.root,
 		className
 	]}
@@ -81,42 +88,236 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * Each tone paints its ground and three paper values the card, the mat and the empty panel read: on the light tones
+	 * the card and mat are the paper-white panel colour, on the dark tone they are the ground tinted by its own text.
 	 */
 	:where(.hero--tone-default) {
+		--hero-card: var(--so-color-surface);
+		--hero-panel: var(--so-color-surface-alt);
+		--hero-edge: var(--so-color-border);
+		--hero-ink: var(--so-color-text);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.hero--tone-muted) {
+		--hero-card: var(--so-color-surface);
+		--hero-panel: color-mix(in srgb, var(--so-color-border) 30%, var(--so-color-surface-alt));
+		--hero-edge: var(--so-color-border);
+		--hero-ink: var(--so-color-text);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	:where(.hero--tone-inverse) {
+		--hero-card: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+		--hero-panel: color-mix(in srgb, var(--so-color-on-inverse) 4%, var(--so-color-inverse));
+		--hero-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+		--hero-ink: var(--so-color-on-inverse);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+
+	.hero {
+		padding-block: var(--so-space-section);
+	}
+
 	/*
-	 * The Container's split: how many of twelve columns the copy takes beside the picture. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
+	 * The Container's split: how many of twelve columns the copy takes beside the picture, from desktop up. Stacked
+	 * below that, with the picture above and the card laid over its foot.
 	 */
-	:where(.hero__container) {
+	.hero__container {
 		--hero-split: 5;
+		display: grid;
+		row-gap: var(--so-space-xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
+
+	/* The card: paper, a hairline and the masthead rule (a heavy ink line over a hairline) above its first line. */
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+		padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xl);
+		border: 1px solid var(--hero-edge);
+		border-radius: var(--so-radius-md);
+		background: var(--hero-card);
+	}
+	.hero__content::before {
+		content: '';
+		align-self: stretch;
+		block-size: 4px;
+		margin-block-end: var(--so-space-lg);
+		border-block-start: 2px solid var(--hero-ink);
+		border-block-end: 1px solid var(--hero-edge);
+	}
+
+	.hero__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--so-color-brand);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.hero__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform);
+	}
+
+	.hero__lead {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	:where(.hero--tone-inverse) .hero__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm);
+		margin-block-start: var(--so-space-lg);
+		align-self: stretch;
+	}
+
+	/* The picture on its mat: a paper margin, a hairline, and a second hairline inside the picture's own edge. */
+	.hero__figure {
+		display: flex;
+		align-self: stretch;
+		justify-self: stretch;
+		min-width: 0;
+		aspect-ratio: 3 / 2;
+		padding: var(--so-space-sm);
+		border: 1px solid var(--hero-edge);
+		border-radius: var(--so-radius-md);
+		background: var(--hero-card);
+	}
+	.hero__media {
+		flex: 1 1 auto;
+		width: 100%;
+		min-width: 0;
+		height: 100%;
+		aspect-ratio: inherit;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+		outline: 1px solid color-mix(in srgb, var(--hero-ink) 16%, transparent);
+		outline-offset: -1px;
+	}
+
+	/* No picture: a tinted panel on the same mat, with two hairlines and an olive diamond between them. */
+	.hero__figure--empty {
+		display: none;
+	}
+	.hero__panel {
+		position: relative;
+		display: grid;
+		flex: 1 1 auto;
+		place-items: center;
+		border-radius: var(--so-radius-sm);
+		background: var(--hero-panel);
+		outline: 1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent);
+		outline-offset: -1px;
+	}
+	.hero__panel::before {
+		content: '';
+		position: absolute;
+		inset: var(--so-space-md);
+		border: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent);
+		border-radius: var(--so-radius-sm);
+	}
+	.hero__ornament {
+		position: relative;
+		inline-size: min(12rem, 50%);
+		block-size: var(--so-space-md);
+		border-block: 1px solid color-mix(in srgb, var(--hero-ink) 36%, transparent);
+	}
+	.hero__ornament::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 50%;
+		inline-size: var(--so-space-xs);
+		block-size: var(--so-space-xs);
+		transform: translate(-50%, -50%) rotate(45deg);
+		background: var(--so-color-olive, var(--so-color-muted));
+	}
+	:where(.hero--tone-inverse) .hero__ornament::before {
+		background: var(--so-color-accent);
+	}
+
+	/* Below desktop the picture comes first and the card lies over its foot. */
+	.hero__figure {
+		order: -1;
+	}
+	:where(.hero--picture) .hero__container {
+		row-gap: 0;
+	}
+	:where(.hero--picture) .hero__content {
+		position: relative;
+		margin-block-start: calc(var(--so-space-xl) * -1);
+		margin-inline: var(--so-space-md);
+	}
+
 	@media (min-width: 768px) {
-		:where(.hero__container) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-		}
-		:where(.hero__container > .hero__content) {
-			grid-column: span var(--hero-split);
-			min-width: 0;
-		}
-		:where(.hero__container > .hero__figure) {
-			grid-column: span calc(12 - var(--hero-split));
-			min-width: 0;
+		.hero__content {
+			padding: var(--so-space-xl) var(--so-space-xl) var(--so-space-xl);
 		}
 	}
+
+	@media (min-width: 1024px) {
+		.hero__figure--empty {
+			display: flex;
+		}
+		.hero__container {
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			--hero-line: calc(var(--hero-span) + 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: stretch;
+		}
+		.hero__content {
+			grid-row: 1;
+			grid-column: 1 / var(--hero-line);
+			align-self: center;
+			margin: 0;
+			padding: var(--so-space-xl);
+		}
+		.hero__figure {
+			order: 0;
+			grid-row: 1;
+			grid-column: var(--hero-line) / -1;
+		}
+		/* The picture first: the copy keeps its columns, at the end. */
+		:where(.hero--layout-media-start) .hero__container {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+		}
+		:where(.hero--layout-media-start) .hero__content {
+			grid-column: var(--hero-line) / -1;
+		}
+		:where(.hero--layout-media-start) .hero__figure {
+			grid-column: 1 / var(--hero-line);
+		}
+	}
+
 </style>

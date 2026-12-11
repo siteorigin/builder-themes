@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "The newest entry of a collection (or one you pin) set as the front-page note of a menu: its picture on a paper mat beside or above a short article with category, title as the link, date, author and excerpt. Use for a seasonal note, a news item or the latest event.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -21,7 +21,9 @@
 		"featured post",
 		"hero",
 		"lead story",
-		"highlight"
+		"highlight",
+		"seasonal note",
+		"from the kitchen"
 	],
 	"icon": "star",
 	"properties": {
@@ -33,7 +35,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "From the kitchen"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -443,10 +445,10 @@
 			"default": "image-left",
 			"options": {
 				"image-left": {
-					"label": "Image left"
+					"label": "Picture beside the text"
 				},
 				"standard": {
-					"label": "Standard"
+					"label": "Picture above the text"
 				}
 			}
 		}

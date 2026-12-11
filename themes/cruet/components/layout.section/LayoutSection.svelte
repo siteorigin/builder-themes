@@ -1,8 +1,10 @@
 <script>
 	/**
-	 * Section, plain: an empty band with one content area for an author's own headings, text, pictures and components.
-	 * Its options (tone, spacing, width, height and where the content sits) are modifier classes on the section for
-	 * the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Section, Cruet's paper band: an empty band with one content area for an author's own headings, text, pictures and
+	 * components. The tones are paper stocks (the page's cream, the tan alternate, the dark warm brown, rust); the content
+	 * area stacks what is placed in it on the space scale and takes one of four measures: the page's, a reading column,
+	 * the menu's own narrower one, or the full width. Spacing, height and where the content sits in a taller band are
+	 * options on the section.
 	 */
 	let {
 		variant_tone = 'default',
@@ -42,12 +44,7 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground; the base stylesheet gives buttons and links the colours of that ground. */
 	:where(.section--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -63,5 +60,60 @@
 	:where(.section--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+
+	/* The band: its rhythm is the section's, its content placed at the top, the middle or the foot of a taller band. */
+	.section {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		padding-block: var(--so-space-section);
+	}
+	.section--position-center {
+		justify-content: center;
+	}
+	.section--position-end {
+		justify-content: flex-end;
+	}
+	.section--spacing-compact {
+		padding-block: var(--so-space-2xl);
+	}
+	.section--spacing-spacious {
+		padding-block: calc(var(--so-space-section) * 1.5);
+	}
+	.section--spacing-none {
+		padding-block: 0;
+	}
+	.section--height-medium {
+		min-height: 50vh;
+	}
+	.section--height-tall {
+		min-height: 75vh;
+	}
+	.section--height-screen {
+		min-height: 100vh;
+		min-height: 100svh;
+	}
+
+	/* The content area: what is placed in it stacks on the space scale, at the measure the Width option names. */
+	.section__container {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	:where(.section--width-reading) .section__container {
+		max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter));
+	}
+	:where(.section--width-menu) .section__container {
+		max-width: calc(var(--so-container-menu, var(--so-container-content)) + 2 * var(--so-container-gutter));
+	}
+	:where(.section--width-full) .section__container {
+		max-width: none;
 	}
 </style>

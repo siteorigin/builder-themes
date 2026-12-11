@@ -1,16 +1,33 @@
 {
-	"titled-empty": {
-		"props": {
-			"title": "A short title for the map",
-			"caption": "A caption that says what the map shows."
-		}
-	},
-	"address": {
+	"long-address": {
 		"props": {
 			"provider": "google",
-			"address": "1 Example Street, Example Town",
+			"address": "Unit 4, The Old Brewery Courtyard, 128 Long Orchard Row, Millbrook Upon Severn, Gloucestershire, AB1 2CD",
 			"title": "A short title for the map",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"caption": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"no-caption": {
+		"props": {
+			"caption": ""
+		}
+	},
+	"coordinates-only": {
+		"props": {
+			"address": "",
+			"latitude": "51.5",
+			"longitude": "-0.12",
+			"title": "Map showing the food truck's usual spot",
+			"caption": "Look for the red awning by the bandstand."
+		}
+	},
+	"no-place": {
+		"props": {
+			"address": "",
+			"latitude": "",
+			"longitude": "",
+			"title": "",
+			"caption": "A caption that says what the map shows."
 		}
 	}
 }

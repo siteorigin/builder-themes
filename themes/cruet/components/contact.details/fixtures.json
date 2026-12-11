@@ -1,139 +1,43 @@
 {
 	"long-values": {
 		"props": {
-			"eyebrow": "A short label that runs longer than most",
+			"eyebrow": "Visit the restaurant, the bakery or the market stall",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"actionLabel": "An action with a longer label",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, and a second clause all wrap as they should.",
+			"actionLabel": "Get directions to the restaurant by car, bike or on foot",
 			"actionLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/directions"
 			},
 			"items": [
 				{
-					"id": "item-1",
-					"icon": "mail",
-					"label": "Email for general questions and anything else",
-					"value": "a.long.mailbox.name@a-much-longer-domain-name.example.com",
-					"link": {
-						"type": "email",
-						"target": "a.long.mailbox.name@a-much-longer-domain-name.example.com"
-					}
-				},
-				{
-					"id": "item-2",
-					"icon": "phone",
-					"label": "Phone",
-					"value": "+1 555 0134 extension 2025",
-					"link": {
-						"type": "tel",
-						"target": "+15550134"
-					}
-				},
-				{
-					"id": "item-3",
+					"id": "a",
 					"icon": "map-pin",
 					"label": "Address",
-					"value": "Second floor, a building with a long name, a street with a long name, a town, a region and a postcode",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/map"
-					}
-				},
-				{
-					"id": "item-4",
-					"icon": "clock",
-					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm, and the first weekend of each month by arrangement",
+					"value": "Unit 4, The Old Brewery Courtyard, 128 Long Orchard Row, Millbrook Upon Severn, Gloucestershire",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
-				}
-			]
-		}
-	},
-	"full-list": {
-		"props": {
-			"items": [
+				},
 				{
-					"id": "item-1",
+					"id": "b",
+					"icon": "clock",
+					"label": "Opening hours over the winter holidays",
+					"value": "Tuesday to Thursday, 5 pm to 9:30 pm; Friday and Saturday, 5 pm to 10:30 pm; Sunday lunch, 12 to 4 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
 					"icon": "mail",
 					"label": "Email",
-					"value": "hello@example.com",
+					"value": "catering-and-private-dining-enquiries@juniper-table.example.com",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-2",
-					"icon": "phone",
-					"label": "Phone",
-					"value": "+1 555 0134",
-					"link": {
-						"type": "tel",
-						"target": "+15550134"
-					}
-				},
-				{
-					"id": "item-3",
-					"icon": "phone",
-					"label": "Second phone",
-					"value": "+1 555 0178",
-					"link": {
-						"type": "tel",
-						"target": "+15550178"
-					}
-				},
-				{
-					"id": "item-4",
-					"icon": "map-pin",
-					"label": "Address",
-					"value": "Street address, Town",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"icon": "map-pin",
-					"label": "Second address",
-					"value": "Another street, Another town",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"icon": "clock",
-					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-7",
-					"icon": "mail",
-					"label": "Second email",
-					"value": "info@example.com",
-					"link": {
-						"type": "email",
-						"target": "info@example.com"
-					}
-				},
-				{
-					"id": "item-8",
-					"icon": "link",
-					"label": "Website",
-					"value": "example.com",
-					"link": {
-						"type": "url",
-						"target": "https://example.com"
+						"target": "catering-and-private-dining-enquiries@juniper-table.example.com"
 					}
 				}
 			]
@@ -141,15 +45,16 @@
 	},
 	"one-item": {
 		"props": {
+			"actionLabel": "",
 			"items": [
 				{
-					"id": "item-1",
-					"icon": "mail",
-					"label": "Email",
-					"value": "hello@example.com",
+					"id": "a",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
 					"link": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "tel",
+						"target": "+15550134"
 					}
 				}
 			]
@@ -159,17 +64,52 @@
 		"props": {
 			"eyebrow": "",
 			"heading": "",
-			"lead": ""
+			"lead": "",
+			"actionLabel": ""
 		}
 	},
-	"no-methods": {
+	"no-list": {
 		"props": {
-			"actionLabel": "An action",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/action"
-			},
 			"items": []
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "",
+			"items": []
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "زورونا أو اتصلوا بنا",
+			"eyebrow": "",
+			"lead": "",
+			"actionLabel": "الاتجاهات",
+			"items": [
+				{
+					"id": "a",
+					"icon": "map-pin",
+					"label": "العنوان",
+					"value": "28 شارع الحديقة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			]
 		}
 	}
 }

@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
-	"name": "Pricing comparison",
-	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"name": "Package comparison",
+	"description": "A ruled table comparing set menus or catering packages: a column for each with its name and price, a row for each inclusion marked with a check, a dash or a short note, and the recommended package on a paper panel.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -21,13 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Catering",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What each package includes",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what every plan has in common.",
+			"default": "Every package is priced per guest. Here is what comes with each.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -79,19 +80,19 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan one",
+					"default": "Lunch boxes",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$20",
+					"default": "$16",
 					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
+					"default": "per guest",
 					"sampleDefault": true
 				},
 				"actionLabel": {
@@ -109,9 +110,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan one",
-				"price": "$20",
-				"period": "per month",
+				"name": "Lunch boxes",
+				"price": "$16",
+				"period": "per guest",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -128,19 +129,19 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan two",
+					"default": "Seated dinner",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$40",
+					"default": "$48",
 					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month"
+					"default": "per guest"
 				},
 				"actionLabel": {
 					"type": "string",
@@ -157,9 +158,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan two",
-				"price": "$40",
-				"period": "per month",
+				"name": "Seated dinner",
+				"price": "$48",
+				"period": "per guest",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -176,18 +177,18 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan three",
+					"default": "Buffet",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom"
+					"default": "$32"
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
+					"default": "per guest",
 					"sampleDefault": true
 				},
 				"actionLabel": {
@@ -205,9 +206,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan three",
-				"price": "Custom",
-				"period": "per month",
+				"name": "Buffet",
+				"price": "$32",
+				"period": "per guest",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -387,21 +388,21 @@
 			"default": [
 				{
 					"id": "item-1",
-					"feature": "First feature",
-					"detail": "A short line on what this feature covers",
-					"one": "included",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"feature": "Menu",
+					"detail": "Written up and sent to you before you commit",
+					"one": "text",
+					"oneNote": "Set menu",
+					"two": "text",
+					"twoNote": "Three courses",
+					"three": "text",
+					"threeNote": "Two mains, three sides",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-2",
-					"feature": "Second feature",
-					"detail": "",
+					"feature": "Delivery and set-up",
+					"detail": "Within 15 miles of the kitchen",
 					"one": "included",
 					"oneNote": "",
 					"two": "included",
@@ -413,46 +414,46 @@
 				},
 				{
 					"id": "item-3",
-					"feature": "Third feature",
+					"feature": "Servers",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "included",
 					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"three": "text",
+					"threeNote": "On request",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-4",
-					"feature": "Fourth feature",
+					"feature": "Table setting and linens",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "included",
 					"twoNote": "",
-					"three": "included",
+					"three": "excluded",
 					"threeNote": "",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-5",
-					"feature": "Fifth feature",
+					"feature": "Tasting visit",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "text",
-					"twoNote": "A note",
-					"three": "text",
-					"threeNote": "A note",
+					"twoNote": "20 guests or more",
+					"three": "excluded",
+					"threeNote": "",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-6",
-					"feature": "Sixth feature",
+					"feature": "Clean-up",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -465,27 +466,14 @@
 				},
 				{
 					"id": "item-7",
-					"feature": "Seventh feature",
+					"feature": "Smallest group",
 					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "A note",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-8",
-					"feature": "Eighth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"one": "text",
+					"oneNote": "10 guests",
+					"two": "text",
+					"twoNote": "8 guests",
+					"three": "text",
+					"threeNote": "25 guests",
 					"four": "text",
 					"fourNote": ""
 				}
@@ -511,7 +499,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "A short note on what the prices leave out.",
+			"default": "Prices are per guest and before tax. Delivery beyond 15 miles is quoted separately.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",

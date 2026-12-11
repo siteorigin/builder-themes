@@ -1,40 +1,67 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
+			"eyebrow": "Behind the counter",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more words than its defaults give. The dough bench, the oven, the pass and the first loaves of the morning all wrap as they should.",
+			"title": "A much longer title for the video, with the name of the kitchen, the dish and the season all in it",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			}
+		}
+	},
+	"youtube": {
+		"props": {
+			"eyebrow": "Behind the counter",
+			"heading": "A morning in the kitchen",
+			"lead": "Watch the first bake of the day, from the dough bench to the cooling rack.",
+			"title": "The first bake of the day",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			}
 		}
 	},
 	"video-file": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A short video",
+			"heading": "A morning in the kitchen",
+			"lead": "A short film from the dough bench.",
+			"title": "The first bake of the day",
 			"url": {
 				"url": "https://example.com/video.mp4"
-			}
+			},
+			"eyebrow": ""
 		}
 	},
 	"muted-loop": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A short video",
+			"heading": "Steam off the loaves",
+			"lead": "A short clip that plays silently on repeat.",
+			"title": "Loaves leaving the oven",
 			"url": {
 				"url": "https://example.com/video.mp4"
 			},
-			"playback": "loop"
+			"playback": "loop",
+			"eyebrow": ""
+		}
+	},
+	"no-heading": {
+		"props": {
+			"title": "The first bake of the day",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"eyebrow": "",
+			"lead": ""
 		}
 	},
 	"no-video": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"heading": "A morning in the kitchen",
+			"lead": "The film is not ready yet.",
 			"url": {
 				"url": ""
-			}
+			},
+			"eyebrow": ""
 		}
 	}
 }

@@ -53,5 +53,48 @@
 			"heading": "",
 			"items": []
 		}
+	},
+	"dish-details": {
+		"props": {
+			"heading": "About this dish",
+			"items": [
+				{
+					"id": "a",
+					"label": "Serves",
+					"value": "Two to three, to share",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "Origin",
+					"value": "Flour from the mill at Tern Bridge",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/x"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Ready in",
+					"value": "20 minutes",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"label": "Contains",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

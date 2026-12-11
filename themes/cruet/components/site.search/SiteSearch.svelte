@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Site search, plain: an eyebrow, a heading and supporting copy, then a search form (its label, the box, a button
-	 * that clears it while something is typed, and the submit button), a status line that says what the search found,
-	 * and the pages it found, each a link with a passage, the searched words marked. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * Site search, Cruet's index search: the heading hangs from the masthead's double rule, and the box, the clear button and
+	 * the Search button are one joined hairline rectangle. Results are a list of entries on dotted rules, each title set
+	 * as a menu line with its passage beneath and the searched words marked in a pale rust tint.
 	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),
@@ -244,12 +243,30 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The tone's colours, at no weight, so each option below replaces them. */
+	:where(.site-search) {
+		--site-search-ink: var(--so-color-text);
+		--site-search-quiet: var(--so-color-muted);
+		--site-search-edge: var(--so-color-border);
+		--site-search-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
+		--site-search-ground: var(--so-color-surface);
+		--site-search-field: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+	}
+	:where(.site-search--tone-muted) {
+		--site-search-ground: var(--so-color-surface);
+	}
+	:where(.site-search--tone-inverse) {
+		--site-search-ink: var(--so-color-on-inverse);
+		--site-search-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--site-search-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+		--site-search-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
+		--site-search-ground: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--site-search-field: color-mix(in srgb, var(--so-color-on-inverse) 60%, transparent);
+	}
+	/* The band: the tone's ground, the section's room, and an inner column kept to the page's width. */
+	.site-search {
+		padding-block: var(--so-space-section);
+	}
 	:where(.site-search--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -261,5 +278,194 @@
 	:where(.site-search--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.site-search__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		inline-size: min(100% - 2 * var(--so-container-gutter), var(--so-container-menu, var(--so-container-content)));
+		margin-inline: auto;
+	}
+	/* The section head hangs from the masthead's double rule: eyebrow, heading and a line of lead. */
+	.site-search__eyebrow {
+		margin: 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 3px double var(--site-search-ink);
+		color: var(--site-search-quiet);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.site-search__heading {
+		margin: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	:where(.site-search__eyebrow) + .site-search__heading {
+		margin-block-start: calc(-1 * var(--so-space-xs));
+	}
+	.site-search__heading:where(:first-child) {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 3px double var(--site-search-ink);
+	}
+	.site-search__lead {
+		margin: 0;
+		max-inline-size: 60ch;
+		color: var(--site-search-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		overflow-wrap: anywhere;
+	}
+	.site-search__unavailable {
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border: 1px dashed var(--site-search-field);
+		border-radius: var(--so-radius-sm);
+		color: var(--site-search-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.site-search__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		margin: 0;
+	}
+	.site-search__label {
+		color: var(--site-search-quiet);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	/* One object: the box, the clear button and the Search button share one edge. */
+	.site-search__field {
+		display: flex;
+		align-items: stretch;
+		min-block-size: 3.25rem;
+		border: 1px solid var(--site-search-field);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--site-search-ground);
+	}
+	.site-search__field:where(:focus-within) {
+		border-color: var(--site-search-ink);
+	}
+	.site-search__input {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border: 0;
+		background: transparent;
+		color: var(--site-search-ink);
+		font: inherit;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.site-search__input:where(:focus-visible) {
+		outline: none;
+	}
+	.site-search__input::placeholder {
+		color: var(--site-search-quiet);
+		opacity: 1;
+	}
+	.site-search__clear {
+		flex: none;
+		min-inline-size: 2.75rem;
+		padding: 0 var(--so-space-sm);
+		border: 0;
+		background: transparent;
+		color: var(--site-search-quiet);
+		font: inherit;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	@media (hover: hover) {
+		.site-search__clear:where(:hover) {
+			color: var(--site-search-ink);
+		}
+	}
+	/* The Search button closes the row: square on the box's side, the box's corner on the other. */
+	.site-search__button {
+		flex: none;
+		min-block-size: 0;
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+		border-start-end-radius: calc(var(--so-radius-sm) - 1px);
+		border-end-end-radius: calc(var(--so-radius-sm) - 1px);
+		box-shadow: none;
+	}
+	.site-search__status {
+		margin: 0;
+		min-block-size: 1.5em;
+		color: var(--site-search-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.site-search__status:where(:empty) {
+		min-block-size: 0;
+	}
+	.site-search__results {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--site-search-rule);
+	}
+	.site-search__result {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px dotted var(--site-search-rule);
+	}
+	.site-search__link {
+		color: inherit;
+		font-family: var(--so-text-menu-item-family, var(--so-text-body-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-body-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-body-line-height));
+		font-weight: var(--so-text-menu-item-weight, 600);
+		text-decoration: none;
+	}
+	@media (hover: hover) {
+		.site-search__link:where(:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+	.site-search__excerpt {
+		margin: 0;
+		max-inline-size: 70ch;
+		color: var(--site-search-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	/* The searched words: a pale rust tint under the same ink, never colour alone (they are also the words themselves). */
+	.site-search__link mark,
+	.site-search__excerpt mark {
+		background-color: color-mix(in srgb, var(--so-color-brand) 18%, transparent);
+		color: inherit;
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.site-search--tone-inverse) .site-search__link mark,
+	:where(.site-search--tone-inverse) .site-search__excerpt mark {
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 	}
 </style>

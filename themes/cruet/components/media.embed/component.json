@@ -2,7 +2,7 @@
 	"componentId": "media.embed",
 	"contractVersion": 1,
 	"name": "Embed",
-	"description": "Content from another site in a sandboxed frame under an optional heading: a booking calendar (Cal.com, Calendly, Acuity, OpenTable), an audio player (Spotify, Bandcamp, Apple Podcasts) or a newsletter form. Paste its HTTPS address or embed code. Visitors see a Show button naming the content and its site; the content loads only when they press it, unless the placement loads it at once.",
+	"description": "Content from another site in a sandboxed frame, set on a paper mat under an optional heading: a booking calendar (Cal.com, Calendly, Acuity, OpenTable), an audio player (Spotify, Bandcamp, Apple Podcasts) or a newsletter form. Paste its HTTPS address or embed code. Visitors see a Show button naming the content and its site; the content loads only when they press it, unless the placement loads it at once. Use for a reservation calendar, a catering enquiry form or a playlist.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -32,12 +32,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Reservations",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "Reserve a table",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -74,8 +76,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Pick a night and a party size. The booking calendar loads when you press Show.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"url": {
 			"type": "string",
@@ -87,9 +90,10 @@
 		"title": {
 			"type": "string",
 			"label": "Embed title",
-			"default": "",
+			"default": "Reserve a table",
 			"maxLength": 200,
-			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it."
+			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it.",
+			"sampleDefault": true
 		},
 		"size": {
 			"type": "enum",

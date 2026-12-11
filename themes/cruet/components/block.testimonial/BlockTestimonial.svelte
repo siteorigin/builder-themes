@@ -1,24 +1,23 @@
 <script>
 	/**
-	 * Testimonial, plain: a figure holding the quote, then a caption with who said it (a portrait, or their initials when
-	 * there is none, their name and what they had done), an optional link to where the quote first appeared and a
-	 * disclosure. Its size and tone are modifier classes for the theme to design, and it has nothing around it for the
-	 * column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Testimonial, as one note on a paper card: a short olive tick, the words at an ordinary reading size in the display
+	 * face, then who said it (a small square portrait, or their initials in a ruled monogram when there is none), their
+	 * name and what they had done, a link to where it first appeared and, under a dotted rule, the disclosure. The
+	 * featured size takes a little more room and the next step of type, never a pull-quote. Optional lines collapse.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		quote = 'A short quote from a client, in their own words.',
-		name = 'Client name',
-		role = 'What they had done',
+		quote = 'Add a note from a guest here, in their own words.',
+		name = 'Guest name',
+		role = 'Their role or occasion',
 		portrait = { src: null, alt: '' },
-		initials = 'CN',
+		initials = 'GN',
 		sourceLabel = '',
 		sourceLink = null,
-		disclosure = 'A sample quote: replace it with a client’s own words, used with their permission.',
+		disclosure = 'A sample note: replace it with a guest’s own words, used with their permission.',
 		variant_size = 'default',
 		variant_tone = 'default',
 		so_text,
@@ -41,7 +40,7 @@
 		</blockquote>
 	{/if}
 	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
-		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
+		<figcaption class={['testimonial__attribution', (has(portrait) || has(initials)) && 'testimonial__attribution--marked', so_o?.attribution]}>
 			{#if has(portrait)}
 				<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
 			{:else if has(initials)}
@@ -58,22 +57,141 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its card from the core tokens, at no specificity; the default is a paper card on the page. */
 	:where(.testimonial--tone-default) {
-		background-color: var(--so-color-background);
+		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
+		border-color: var(--so-color-border);
 	}
 	:where(.testimonial--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		border-color: color-mix(in srgb, var(--so-color-text) 22%, transparent);
 	}
 	:where(.testimonial--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+
+	.testimonial {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		margin: 0;
+		padding: var(--so-space-lg);
+		border-width: 1px;
+		border-style: solid;
+		border-radius: var(--so-radius-md);
+	}
+	@media (min-width: 720px) {
+		.testimonial {
+			padding: var(--so-space-xl);
+		}
+	}
+
+	/* The note: a short olive tick, then the words in the display face at an ordinary reading size. */
+	.testimonial__body {
+		margin: 0;
+	}
+	.testimonial__body::before {
+		content: '';
+		display: block;
+		inline-size: var(--so-space-xl);
+		margin-block-end: var(--so-space-md);
+		border-block-start: 2px solid var(--so-color-olive, var(--so-color-muted));
+	}
+	:where(.testimonial--tone-inverse) .testimonial__body::before {
+		border-block-start-color: var(--so-color-accent);
+	}
+	.testimonial__quote {
+		font-family: var(--so-font-display);
+		font-style: italic;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+	}
+	:where(.testimonial--size-featured) .testimonial__quote {
+		font-size: var(--so-text-h3-size);
+		line-height: 1.4;
+	}
+	:where(.testimonial--size-featured) {
+		max-inline-size: 42rem;
+		padding-block: var(--so-space-xl);
+	}
+
+	/* Who said it: a portrait or a monogram beside the name and what they had done. */
+	.testimonial__attribution {
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr);
+		align-items: center;
+		column-gap: var(--so-space-sm);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.testimonial) :global(.testimonial__portrait),
+	.testimonial__initials {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		inline-size: 3rem;
+		block-size: 3rem;
+		border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.testimonial) :global(.testimonial__portrait) {
+		object-fit: cover;
+	}
+	.testimonial__initials {
+		display: grid;
+		place-items: center;
+		font-family: var(--so-font-display);
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		font-weight: var(--so-text-h3-weight);
+		color: var(--so-color-muted);
+	}
+	:where(.testimonial--tone-inverse) .testimonial__initials {
+		color: var(--so-color-accent);
+	}
+	.testimonial__name,
+	.testimonial__role {
+		grid-column: 2;
+	}
+	.testimonial__name {
+		align-self: end;
+		font-weight: var(--so-text-h3-weight);
+	}
+	.testimonial__role {
+		align-self: start;
+		color: var(--so-color-muted);
+	}
+	:where(.testimonial--tone-inverse) .testimonial__role,
+	:where(.testimonial--tone-muted) .testimonial__role {
+		color: color-mix(in srgb, currentColor 78%, transparent);
+	}
+	/* Without a portrait or initials, the lines start at the edge. */
+	:where(.testimonial__attribution:not(.testimonial__attribution--marked)) :is(.testimonial__name, .testimonial__role) {
+		grid-column: 1 / -1;
+	}
+	:where(.testimonial) :global(.testimonial__source),
+	.testimonial__disclosure {
+		grid-column: 1 / -1;
+	}
+	:where(.testimonial) :global(.testimonial__source) {
+		justify-self: start;
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		padding-inline: 0;
+	}
+	.testimonial__disclosure {
+		margin-block-start: var(--so-space-md);
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px dotted color-mix(in srgb, currentColor 40%, transparent);
+		font-size: var(--so-text-small-size);
+		color: var(--so-color-muted);
+	}
+	:where(.testimonial--tone-inverse) .testimonial__disclosure,
+	:where(.testimonial--tone-muted) .testimonial__disclosure {
+		color: color-mix(in srgb, currentColor 78%, transparent);
 	}
 </style>

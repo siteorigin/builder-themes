@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Featured post, plain: an eyebrow, a heading and supporting copy, then one entry of a collection shown on its own:
-	 * its featured image, category, title as the link, date, author and excerpt. Its options (tone, and the image beside
-	 * the text or above it) are modifier classes for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Featured post, as the front-page note of a menu: the masthead rule over the section, then one entry of a collection
+	 * shown on its own, its picture on a paper mat (3:2) beside or above the text, and the text set as a short article
+	 * (category in small capitals, the title as the link in the display face, a date in tabular figures with the author,
+	 * the excerpt). With no featured picture the text stands alone on the same ruled ground.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it, and nothing when there is none.
@@ -14,7 +14,7 @@
 
 	let {
 		eyebrow = '',
-		heading = '',
+		heading = 'From the kitchen',
 		headingLevel = 'h2',
 		lead = '',
 		collection = '',
@@ -67,12 +67,7 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	/* Each tone paints its ground from the core tokens, at no specificity. */
 	:where(.featured-post--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -85,24 +80,134 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Card's split, in the image-left layout: how many of twelve columns the picture takes beside the text.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
+
+	.featured-post {
+		padding-block: var(--so-space-section);
+	}
+	/* The masthead rule over the section: a heavy line over a hairline. */
+	.featured-post__inner {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.featured-post__inner::before {
+		content: '';
+		display: block;
+		block-size: 5px;
+		margin-block-end: var(--so-space-lg);
+		border-block-start: 2px solid currentColor;
+		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+	}
+	.featured-post__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		margin-block-end: var(--so-space-xs);
+	}
+	.featured-post__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.featured-post__lead {
+		max-inline-size: 34em;
+		margin-block-start: var(--so-space-xs);
+		color: var(--so-color-muted);
+	}
+	:where(.featured-post--tone-inverse) .featured-post__lead {
+		color: color-mix(in srgb, currentColor 78%, transparent);
+	}
+
+	/* The entry: the picture above the text, and beside it from tablet up in the image-left layout. */
 	:where(.featured-post__card) {
 		--featured-split: 6;
 	}
+	:where(.featured-post__card) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+	}
+	:where(.featured-post__eyebrow, .featured-post__heading, .featured-post__lead) ~ .featured-post__card {
+		margin-block-start: var(--so-space-2xl);
+	}
+	:where(.featured-post) :global(.featured-post__image) {
+		inline-size: 100%;
+		aspect-ratio: 3 / 2;
+		padding: var(--so-space-xs);
+		background: var(--so-color-surface);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-sm);
+		object-fit: cover;
+	}
+	:where(.featured-post--tone-inverse) :global(.featured-post__image) {
+		background: color-mix(in srgb, currentColor 6%, transparent);
+		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
 	@media (min-width: 768px) {
 		:where(.featured-post--layout-image-left .featured-post__card) {
-			display: flex;
+			flex-direction: row;
+			align-items: center;
+			gap: var(--so-space-2xl);
 		}
 		:where(.featured-post--layout-image-left .featured-post__card) :global(:where(.featured-post__image)) {
-			flex: 0 0 calc(100% * var(--featured-split) / 12);
+			flex: 0 0 calc((100% - var(--so-space-2xl)) * var(--featured-split) / 12);
 			min-width: 0;
 		}
 		:where(.featured-post--layout-image-left .featured-post__card > .featured-post__body) {
 			flex: 1 1 0;
 			min-width: 0;
 		}
+	}
+
+	.featured-post__body {
+		display: grid;
+		justify-items: start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	.featured-post__category {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.featured-post) :global(.featured-post__title) {
+		display: block;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.featured-post__meta {
+		display: flex;
+		flex-wrap: wrap;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-color-muted);
+	}
+	:where(.featured-post--tone-inverse) .featured-post__meta {
+		color: color-mix(in srgb, currentColor 78%, transparent);
+	}
+	:where(.featured-post__meta > * + *)::before {
+		content: '\00b7' / '';
+		margin-inline: var(--so-space-xs);
+	}
+	.featured-post__text {
+		max-inline-size: 34em;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px dotted color-mix(in srgb, currentColor 40%, transparent);
 	}
 </style>

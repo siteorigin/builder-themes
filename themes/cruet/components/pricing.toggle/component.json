@@ -1,33 +1,37 @@
 {
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
-	"name": "Pricing with billing switch",
-	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan marked. There is no checkout.",
+	"name": "Set menus with a price switch",
+	"description": "Set menus or catering packages with a switch between two ways of reading the price, such as per guest or for a whole party, that changes every package's price and note; the recommended one on a paper panel. There is no checkout.",
 	"category": "conversion",
 	"tags": [
-		"pricing",
-		"plans",
-		"subscription",
-		"monthly",
 		"annual",
-		"yearly",
 		"billing",
-		"toggle",
+		"catering",
+		"membership",
+		"monthly",
+		"per guest",
+		"plans",
+		"pricing",
+		"set menu",
+		"subscription",
 		"switch",
-		"membership"
+		"toggle",
+		"yearly"
 	],
 	"icon": "toggle-right",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Catering",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Set menus, priced two ways",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +71,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Choose how you would like to see the price: for each guest, or for a party of twenty. Larger parties are quoted by the guest.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -75,19 +79,21 @@
 		"monthlyLabel": {
 			"type": "string",
 			"label": "Monthly button",
-			"default": "Monthly",
-			"group": "Billing switch"
+			"default": "Per guest",
+			"group": "Billing switch",
+			"sampleDefault": true
 		},
 		"annualLabel": {
 			"type": "string",
 			"label": "Annual button",
-			"default": "Annual",
-			"group": "Billing switch"
+			"default": "For 20 guests",
+			"group": "Billing switch",
+			"sampleDefault": true
 		},
 		"switchLabel": {
 			"type": "string",
 			"label": "Switch name",
-			"default": "Billing period",
+			"default": "Show prices",
 			"description": "What screen readers call the pair of buttons.",
 			"group": "Billing switch"
 		},
@@ -99,7 +105,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
+					"default": "Package",
 					"sampleDefault": true
 				},
 				"description": {
@@ -122,7 +128,7 @@
 				"monthlyNote": {
 					"type": "string",
 					"label": "Monthly billing note",
-					"default": "per month"
+					"default": "per guest"
 				},
 				"annualPrice": {
 					"type": "string",
@@ -132,7 +138,7 @@
 				"annualNote": {
 					"type": "string",
 					"label": "Annual billing note",
-					"default": "per year"
+					"default": "for 20 guests"
 				},
 				"features": {
 					"type": "richtext",
@@ -170,36 +176,36 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
+					"name": "Lunch boxes",
+					"description": "A sandwich or salad, a side and something sweet, packed and delivered for a working lunch.",
 					"badge": "",
-					"monthlyPrice": "$10",
-					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year",
+					"monthlyPrice": "$16",
+					"monthlyNote": "per guest",
+					"annualPrice": "$320",
+					"annualNote": "for 20 guests",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Choice of two mains"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Individually packed"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Delivery within 15 miles"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about lunch boxes",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -207,41 +213,36 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
+					"name": "Seated dinner",
+					"description": "Three courses from the seasonal menu, served at the table by our own staff.",
 					"badge": "Recommended",
-					"monthlyPrice": "$20",
-					"monthlyNote": "per month",
-					"annualPrice": "$200",
-					"annualNote": "per year",
+					"monthlyPrice": "$48",
+					"monthlyNote": "per guest",
+					"annualPrice": "$960",
+					"annualNote": "for 20 guests",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A starter, a main and a sweet"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Servers and table setting included"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "One tasting visit"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about a seated dinner",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -249,36 +250,36 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"name": "Buffet",
+					"description": "Two mains and three sides laid out for guests to help themselves.",
 					"badge": "",
-					"monthlyPrice": "$40",
-					"monthlyNote": "per month",
-					"annualPrice": "$400",
-					"annualNote": "per year",
+					"monthlyPrice": "$32",
+					"monthlyNote": "per guest",
+					"annualPrice": "$640",
+					"annualNote": "for 20 guests",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Two mains, three sides"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Serving staff on request"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Clean-up included"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about a buffet",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

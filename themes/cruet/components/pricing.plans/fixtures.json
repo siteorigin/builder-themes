@@ -1,115 +1,90 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Catering for every kind of day",
+			"heading": "Set menus and packages for offices, birthdays, weddings and everything between them",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, so the dishes change a little with every booking, and a tasting is always offered first.",
 			"plans": [
 				{
-					"id": "item-1",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"id": "a",
+					"name": "Buffet for a very large office party with a longer name than the others",
 					"pricePrefix": "From",
-					"price": "$20",
-					"period": "per month",
-					"priceNote": "plus tax",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"price": "$1,250",
+					"period": "per event",
+					"priceNote": "plus tax and delivery within the city, quoted on the day",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, so the dishes change a little with every booking, and a tasting is always offered first.",
 					"badge": "",
 					"features": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, so the dishes change a little with every booking, and a tasting is always offered first."
 								}
 							]
 						},
 						{
-							"type": "h3",
-							"spans": [
-								{
-									"text": "A subheading inside the text"
-								}
-							]
-						},
-						{
-							"type": "ul",
+							"type": "check",
 							"items": [
 								[
 									{
-										"text": "A first point in a list"
+										"text": "A longer inclusion that runs over two or three lines on a phone, to show how the list holds it"
 									}
 								],
 								[
 									{
-										"text": "A second point, a little longer than the first"
-									}
-								],
-								[
-									{
-										"text": "A third point with "
-									},
-									{
-										"text": "a link",
-										"link": {
-											"type": "url",
-											"target": "https://example.com/"
-										}
+										"text": "A short one"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about this package",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
 					}
 				},
 				{
-					"id": "item-2",
-					"name": "Second plan",
+					"id": "b",
+					"name": "Seated dinner",
 					"pricePrefix": "",
-					"price": "$40",
-					"period": "per month",
+					"price": "$48",
+					"period": "per guest",
 					"priceNote": "",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
+					"description": "Three courses.",
+					"badge": "Recommended for parties of twenty or more",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A starter, a main and a sweet"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Servers included"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about this package",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
 					}
 				},
 				{
-					"id": "item-3",
-					"name": "Third plan",
+					"id": "c",
+					"name": "Canapés",
 					"pricePrefix": "",
 					"price": "By quote",
 					"period": "",
 					"priceNote": "",
-					"description": "A sentence or two about the third plan.",
+					"description": "",
 					"badge": "",
 					"features": [
 						{
@@ -117,134 +92,13 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Six pieces a guest"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-4",
-					"name": "Fourth plan",
-					"pricePrefix": "",
-					"price": "$80",
-					"period": "per month",
-					"priceNote": "",
-					"description": "A sentence or two about the fourth plan.",
-					"badge": "",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-5",
-					"name": "Fifth plan",
-					"pricePrefix": "",
-					"price": "$100",
-					"period": "per month",
-					"priceNote": "",
-					"description": "A sentence or two about the fifth plan.",
-					"badge": "",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-6",
-					"name": "Sixth plan",
-					"pricePrefix": "",
-					"price": "$120",
-					"period": "per month",
-					"priceNote": "",
-					"description": "A sentence or two about the sixth plan.",
-					"badge": "",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -257,13 +111,13 @@
 		"props": {
 			"plans": [
 				{
-					"id": "item-1",
-					"name": "First plan",
-					"pricePrefix": "",
-					"price": "$20",
-					"period": "per month",
+					"id": "a",
+					"name": "Seated dinner",
+					"pricePrefix": "From",
+					"price": "$48",
+					"period": "per guest",
 					"priceNote": "",
-					"description": "A sentence or two about the first plan.",
+					"description": "Three courses from the seasonal menu.",
 					"badge": "",
 					"features": [
 						{
@@ -271,23 +125,237 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A starter, a main and a sweet"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Servers included"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"two-packages": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Lunch boxes",
+					"pricePrefix": "From",
+					"price": "$16",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "A sandwich or salad, a side and something sweet.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Choice of two mains"
+									}
+								],
+								[
+									{
+										"text": "Individually packed"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Seated dinner",
+					"pricePrefix": "From",
+					"price": "$48",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "Three courses from the seasonal menu.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A starter, a main and a sweet"
+									}
+								],
+								[
+									{
+										"text": "Servers included"
+									}
+								],
+								[
+									{
+										"text": "One tasting visit"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"four-packages-no-badge": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Breakfast trays",
+					"pricePrefix": "From",
+					"price": "$9",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "Pastries, fruit and coffee for a morning meeting.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Delivered hot"
+									}
+								],
+								[
+									{
+										"text": "Coffee included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Lunch boxes",
+					"pricePrefix": "From",
+					"price": "$16",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "A sandwich or salad, a side and something sweet.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Choice of two mains"
+									}
+								],
+								[
+									{
+										"text": "Individually packed"
+									}
+								],
+								[
+									{
+										"text": "Delivery within 15 miles"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Seated dinner",
+					"pricePrefix": "From",
+					"price": "$48",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "Three courses from the seasonal menu.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A starter, a main and a sweet"
+									}
+								],
+								[
+									{
+										"text": "Servers included"
+									}
+								],
+								[
+									{
+										"text": "One tasting visit"
+									}
+								],
+								[
+									{
+										"text": "Dietary needs planned in advance"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "d",
+					"name": "Large events",
+					"pricePrefix": "",
+					"price": "By quote",
+					"period": "",
+					"priceNote": "",
+					"description": "Weddings and parties of a hundred or more.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A tasting for two"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

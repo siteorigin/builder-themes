@@ -1,20 +1,21 @@
 {
 	"long-copy": {
 		"props": {
+			"eyebrow": "A longer eyebrow for the section",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
 			"items": [
 				{
 					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"eyebrow": "A very long label that goes on",
+					"title": "A much longer row title that runs over two or three lines on a phone, to show how the row holds it",
+					"text": "A longer passage that runs to three or four sentences, to show how a row holds more text than its default gives. Long words and short ones all wrap as they should. Nothing here is about any one business, and nothing in it is a promise.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
 					"side": "end",
-					"linkLabel": "A text link",
+					"linkLabel": "Read the full story",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -22,79 +23,37 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Short label",
-					"title": "Second row",
-					"text": "A sentence or two about the second row.",
+					"eyebrow": "Short",
+					"title": "Title",
+					"text": "Short.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
 					"side": "start",
-					"linkLabel": "A text link",
+					"linkLabel": "",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
+						"type": "none",
+						"target": ""
 					}
-				},
+				}
+			]
+		}
+	},
+	"one-row": {
+		"props": {
+			"items": [
 				{
-					"id": "item-3",
-					"eyebrow": "Short label",
-					"title": "Third row",
-					"text": "A sentence or two about the third row.",
+					"id": "item-1",
+					"eyebrow": "Morning",
+					"title": "We shop before we open",
+					"text": "Most of what we cook arrives by hand from two farms and a fish stall within a few miles.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
 					"side": "end",
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-4",
-					"eyebrow": "Short label",
-					"title": "Fourth row",
-					"text": "A sentence or two about the fourth row.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"side": "end",
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-5",
-					"eyebrow": "Short label",
-					"title": "Fifth row",
-					"text": "A sentence or two about the fifth row.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"side": "start",
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-6",
-					"eyebrow": "Short label",
-					"title": "Sixth row",
-					"text": "A sentence or two about the sixth row.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"side": "end",
-					"linkLabel": "A text link",
+					"linkLabel": "See this week's menu",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -103,14 +62,30 @@
 			]
 		}
 	},
-	"one-item": {
+	"no-label-no-text": {
 		"props": {
 			"items": [
 				{
 					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "First row",
-					"text": "A sentence or two about the first row.",
+					"eyebrow": "",
+					"title": "A row with only a title",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "",
+					"title": "Another",
+					"text": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -123,6 +98,124 @@
 					}
 				}
 			]
+		}
+	},
+	"four-rows-start": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Label 1",
+					"title": "Row 1",
+					"text": "A sentence or two about this row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Label 2",
+					"title": "Row 2",
+					"text": "A sentence or two about this row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Label 3",
+					"title": "Row 3",
+					"text": "A sentence or two about this row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Label 4",
+					"title": "Row 4",
+					"text": "A sentence or two about this row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"shape-square-links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Weekdays",
+					"title": "Boxed lunches for the office",
+					"text": "Order by ten the day before and we bring it to you at noon.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Ask about lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Weekends",
+					"title": "Long tables and shared plates",
+					"text": "We set up, cook on site and clear away.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Tell us about your event",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "square"
+		}
+	},
+	"shape-wide-tone-muted": {
+		"props": {},
+		"variants": {
+			"shape": "wide",
+			"tone": "muted"
 		}
 	},
 	"empty": {

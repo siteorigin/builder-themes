@@ -1,4 +1,86 @@
-/** Cruet's style variations: none yet (docs/CONTENT.md). */
+/**
+ * Cruet's style variations: other values for some of its tokens, the same design in another look, chosen in Site
+ * styles. Each sets only Cruet's own tokens, and every pair in contrast.ts still reads in each of them.
+ *
+ * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what
+ * the first set and the second leaves out. Each variation is therefore completed below with Cruet's own value for
+ * every token any of them sets.
+ */
 import type { StyleVariation } from '@catalogue/content';
+import { styleVariation } from '@catalogue/content-dsl';
+import { CRUET_TOKENS } from '../tokens';
 
-export const CRUET_VARIATIONS: StyleVariation[] = [];
+const VARIATIONS: StyleVariation[] = [
+  styleVariation({
+    id: 'terracotta-kitchen',
+    name: 'Terracotta Kitchen',
+    description: 'Warm menu paper, espresso ink and rust actions: the look Cruet is designed in.',
+    tags: ['warm', 'terracotta', 'cream', 'restaurant'],
+    tokens: {
+      'color.background': '#FBF3E6',
+      'color.surface': '#FFFCF5',
+      'color.surface-alt': '#EFE1CE',
+      'color.text': '#3E2B23',
+      'color.muted': '#74584A',
+      'color.brand': '#9E3D24',
+      'color.brand-strong': '#7F2E19',
+      'color.on-brand': '#FFFFFF',
+      'color.accent': '#B8C48E',
+      'color.inverse': '#2B1C16',
+      'color.on-inverse': '#F6EBDB',
+      'color.border': '#D5BEA3',
+      'color.olive': '#62744B'
+    }
+  }),
+  styleVariation({
+    id: 'evening-service',
+    name: 'Evening Service',
+    description: 'A warm brown dining room after dark: ivory text on deep espresso, with a lit terracotta for actions.',
+    tags: ['dark', 'evening', 'dinner', 'moody', 'warm'],
+    tokens: {
+      'color.background': '#241813',
+      'color.surface': '#2F211A',
+      'color.surface-alt': '#1D130F',
+      'color.text': '#F3E6D3',
+      'color.muted': '#C9B29B',
+      'color.brand': '#E08A5F',
+      'color.brand-strong': '#F0A27B',
+      'color.on-brand': '#1F120C',
+      'color.accent': '#B8C48E',
+      'color.inverse': '#140C09',
+      'color.on-inverse': '#F3E6D3',
+      'color.border': '#4A362B',
+      'color.focus': '#8FB4FF',
+      'color.error': '#FF9C8F',
+      'color.olive': '#B8C48E'
+    }
+  }),
+  styleVariation({
+    id: 'neighbourhood-bakery',
+    name: 'Neighbourhood Bakery',
+    description: 'Lighter, creamier paper with muted olive actions and sandy accents: a morning counter.',
+    tags: ['light', 'bakery', 'cafe', 'olive', 'morning'],
+    tokens: {
+      'color.background': '#FFF9EE',
+      'color.surface': '#FFFDF8',
+      'color.surface-alt': '#F4EAD6',
+      'color.text': '#35291F',
+      'color.muted': '#6B5B4B',
+      'color.brand': '#556B3B',
+      'color.brand-strong': '#43552E',
+      'color.on-brand': '#FFFFFF',
+      'color.accent': '#E3C48F',
+      'color.inverse': '#2B2A1E',
+      'color.on-inverse': '#F6F0DF',
+      'color.border': '#DCCDB0',
+      'color.olive': '#5C6E45'
+    }
+  })
+];
+
+/** Every token any variation sets, at Cruet's own value: what a variation that leaves one out goes back to. */
+const RESET = Object.fromEntries(
+  [...new Set(VARIATIONS.flatMap((v) => Object.keys(v.tokens)))].map((id) => [id, CRUET_TOKENS.find((t) => t.id === id)!.value])
+);
+
+export const CRUET_VARIATIONS: StyleVariation[] = VARIATIONS.map((v) => ({ ...v, tokens: { ...RESET, ...v.tokens } }));

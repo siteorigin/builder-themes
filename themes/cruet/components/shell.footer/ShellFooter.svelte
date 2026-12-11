@@ -1,20 +1,17 @@
 <script>
 	/**
-	 * Footer, plain: the site's name, its tagline and social links, then up to four columns of page links, each under
-	 * its heading (a link shows in the column its Column names), and the contact details under theirs, then the
-	 * copyright and the policy links. With One row, every page link is in one list, in list order, with no column
-	 * headings or contact details. A Signup form in the Newsletter sign-up slot comes before the small print. A link to
-	 * the page being shown is marked as the current page. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
+	 * Footer, Cruet's dark band: the site's name, its tagline and social links, then up to four columns of page links, each
+	 * under its heading (a link shows in the column its Column names), and the contact details (address, phone, hours) under
+	 * theirs, then the copyright and the policy links. The columns hang from the same double rule as the header's masthead
+	 * (a heavy line over a hairline), and the small print sits under a dotted one. With One row, every page link is in one
+	 * list, in list order, with no column headings or contact details. A Signup form in the Newsletter sign-up slot comes
+	 * before the small print. A link to the page being shown is marked as the current page.
 	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
 	 *
-	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
-	 *
-	 * Its Dark tone (the default) sits on the page's ground until the theme paints it: the base stylesheet gives the
-	 * default tone the light ground's link and button colours, so a footer that paints it dark also sets the dark
-	 * ground's (the --so-surface-ink properties), as Foundation's does.
+	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore). Its Dark tone
+	 * (the default) sets the dark ground's own link and button colours (the --so-surface-ink properties).
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -23,19 +20,19 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		siteName = 'Site name',
+		siteName = 'Juniper Table',
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
-		tagline = 'A line about what this site is for.',
+		tagline = 'Seasonal plates, a long table and a short wine list, cooked in the open kitchen on Alder Lane.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
 		links4Heading = '',
 		links = [],
-		contactHeading = 'Contact',
+		contactHeading = 'Find us',
 		contact,
-		copyright = `© ${new Date().getFullYear()} Site name. All rights reserved.`,
+		copyright = `© ${new Date().getFullYear()} Juniper Table. All rights reserved.`,
 		legal = [],
 		social = [],
 		slot_newsletter = undefined,
@@ -72,27 +69,32 @@
 	});
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
+	const contactShown = $derived(has(contact) && !oneRow);
+	// How many columns hang beside the name on a wide screen: the link columns and the contact column.
+	const count = $derived(Math.max(1, columns.length + (contactShown ? 1 : 0)));
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore style:--footer-count={count}>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
-			{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-			<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-			{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
-			{#if has(social)}
-				<ul class="footer__social">
-					{#each social as item (item.id)}
-						{#if has(item.link)}
-							<li>
-								<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-									<SoIcon name={item.icon} />
-								</SoLink>
-							</li>
-						{/if}
-					{/each}
-				</ul>
-			{/if}
+			<div class="footer__about">
+				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
+				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(social)}
+					<ul class="footer__social">
+						{#each social as item (item.id)}
+							{#if has(item.link)}
+								<li>
+									<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+										<SoIcon name={item.icon} />
+									</SoLink>
+								</li>
+							{/if}
+						{/each}
+					</ul>
+				{/if}
+			</div>
 			{#each columns as column (column.key)}
 				<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
 					{#if has(column.heading) && !oneRow}
@@ -108,40 +110,262 @@
 					</ul>
 				</nav>
 			{/each}
-			{#if has(contact) && !oneRow}
-				{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-				<ul class="footer__contact">
-					{#each contact as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+			{#if contactShown}
+				<div class="footer__column footer__column--contact">
+					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+					<ul class="footer__contact">
+						{#each contact as item (item.id)}
+							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+						{/each}
+					</ul>
+				</div>
+			{/if}
+		</div>
+		{#if slot_newsletter}<div class="footer__newsletter">{@render slot_newsletter()}</div>{/if}
+		<div class="footer__print">
+			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
+			{#if has(legal)}
+				<ul class="footer__legal">
+					{#each legal as item (item.id)}
+						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
 				</ul>
 			{/if}
 		</div>
-		{@render slot_newsletter?.()}
-		<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-		{#if has(legal)}
-			<ul class="footer__legal">
-				{#each legal as item (item.id)}
-					<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-				{/each}
-			</ul>
-		{/if}
 	</div>
 </footer>
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Each tone paints its ground and the colours drawn on it. The dark tone (the default) is the deep warm brown with ivory
+	 * text, so it sets the ink the base stylesheet would otherwise take from a tone class of its own (buttons, links,
+	 * focus); the light one is the tan alternate paper with the page's own colours.
 	 */
 	:where(.footer--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+		--footer-ink: var(--so-color-on-inverse);
+		--footer-edge: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--footer-label: var(--so-color-accent);
+		--footer-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	:where(.footer--tone-light) {
+		--footer-ink: var(--so-color-text);
+		--footer-edge: var(--so-color-border);
+		--footer-label: var(--so-color-brand);
+		--footer-quiet: var(--so-color-muted);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+	}
+
+	.footer {
+		padding-block: var(--so-space-3xl);
+	}
+	.footer__inner {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The double rule the columns hang from: a heavy line over a hairline, as under the header's masthead. */
+	.footer__inner::before {
+		content: '';
+		display: block;
+		block-size: 4px;
+		margin-block-end: var(--so-space-xl);
+		border-block-start: 2px solid var(--footer-ink);
+		border-block-end: 1px solid var(--footer-edge);
+	}
+
+	/* The columns: the name and tagline first, then one column for each list of links and one for the contact details. */
+	.footer__columns {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-lg);
+	}
+	.footer__about {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+	.footer__column--contact {
+		grid-column: 1 / -1;
+	}
+	.footer__logo {
+		width: auto;
+		max-width: 10rem;
+		height: auto;
+		max-height: var(--so-space-2xl);
+		margin-block-end: var(--so-space-sm);
+		object-fit: contain;
+	}
+	.footer__name {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.footer__tagline {
+		max-width: 24em;
+		margin-block-start: var(--so-space-sm);
+		color: var(--footer-quiet);
+	}
+	.footer__social {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs);
+		margin-block-start: var(--so-space-md);
+	}
+	:where(.footer__social) :global(.footer__social-link) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 44px;
+		block-size: 44px;
+		border: 1px solid var(--footer-edge);
+		border-radius: var(--so-radius-sm);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* A column's heading: the label of a printed menu's section, in small capitals over a dotted hairline. */
+	.footer__heading {
+		padding-block-end: var(--so-space-xs);
+		margin-block-end: var(--so-space-xs);
+		border-block-end: 1px dotted var(--footer-edge);
+		color: var(--footer-label);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.footer__list,
+	.footer__contact {
+		display: flex;
+		flex-direction: column;
+	}
+	.footer__column {
+		min-width: 0;
+	}
+	/* Each link is a 44 px row; the contact details read as plain lines (a detail without a destination is text). */
+	:where(.footer__column, .footer__legal) :global(.footer__link) {
+		display: inline-flex;
+		align-items: center;
+		min-width: 44px;
+		min-height: 44px;
+		color: inherit;
+	}
+	:where(.footer__contact) :global(.footer__link) {
+		min-height: 0;
+		padding-block: var(--so-space-2xs);
+	}
+	:where(.footer__contact) :global(a.footer__link) {
+		min-height: 44px;
+		padding-block: 0;
+	}
+
+	/* The small print: the copyright and the policy links on one row, under a dotted hairline. */
+	.footer__newsletter {
+		margin-block-start: var(--so-space-2xl);
+	}
+	.footer__print {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0 var(--so-space-lg);
+		margin-block-start: var(--so-space-2xl);
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px dotted var(--footer-edge);
+	}
+	.footer__copyright {
+		color: var(--footer-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+	}
+	.footer__legal {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-lg);
+		color: var(--footer-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/* One row: the name and tagline at the start, every link in one wrapping list beside them. */
+	:where(.footer--layout-minimal) .footer__columns {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--so-space-lg) var(--so-space-2xl);
+	}
+	:where(.footer--layout-minimal) .footer__about {
+		flex: 0 1 22rem;
+	}
+	:where(.footer--layout-minimal) .footer__column {
+		flex: 1 1 24rem;
+	}
+	:where(.footer--layout-minimal) .footer__list {
+		flex-flow: row wrap;
+		column-gap: var(--so-space-lg);
+	}
+	@media (min-width: 1024px) {
+		:where(.footer--layout-minimal) .footer__list {
+			justify-content: flex-end;
+		}
+	}
+
+	@media (hover: hover) {
+		:where(.footer__column, .footer__legal) :global(a.footer__link):where(:hover) {
+			color: var(--so-color-accent);
+		}
+		:where(.footer--tone-light .footer__column, .footer--tone-light .footer__legal) :global(a.footer__link):where(:hover) {
+			color: var(--so-color-brand);
+		}
+		:where(.footer__social) :global(.footer__social-link):where(:hover) {
+			border-color: currentColor;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.footer__column, .footer__legal) :global(.footer__link),
+		:where(.footer__social) :global(.footer__social-link) {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+
+	@media (min-width: 768px) {
+		.footer__columns {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.footer__column--contact {
+			grid-column: auto;
+		}
+	}
+	@media (min-width: 1024px) {
+		.footer__columns {
+			grid-template-columns: minmax(0, 1.6fr) repeat(var(--footer-count), minmax(0, 1fr));
+			gap: var(--so-space-xl);
+			column-gap: var(--so-grid-gutter);
+		}
+		.footer__about {
+			grid-column: auto;
+		}
+		:where(.footer--layout-minimal) .footer__columns {
+			display: flex;
+		}
 	}
 </style>

@@ -1,113 +1,83 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"monthlyLabel": "Pay every month",
-			"annualLabel": "Pay once a year",
+			"eyebrow": "Catering for every kind of day",
+			"heading": "Set menus for offices, birthdays, weddings and everything between, priced two ways",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, and a tasting is always offered first.",
+			"monthlyLabel": "Per guest, before tax",
+			"annualLabel": "For the whole party of twenty",
 			"plans": [
 				{
-					"id": "item-1",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"id": "a",
+					"name": "Buffet for a very large office party with a longer name than the others",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, and a tasting is always offered first.",
 					"badge": "",
-					"monthlyPrice": "$10",
-					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year, paid in one payment at the start of the year",
+					"monthlyPrice": "$1,250",
+					"monthlyNote": "per event, plus delivery within the city, quoted on the day",
+					"annualPrice": "$25,000",
+					"annualNote": "for 20 events",
 					"features": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, and a tasting is always offered first."
 								}
 							]
 						},
 						{
-							"type": "h3",
-							"spans": [
-								{
-									"text": "A subheading inside the text"
-								}
-							]
-						},
-						{
-							"type": "ul",
+							"type": "check",
 							"items": [
 								[
 									{
-										"text": "A first point in a list"
+										"text": "A longer inclusion that runs over two or three lines on a phone"
 									}
 								],
 								[
 									{
-										"text": "A second point, a little longer than the first"
-									}
-								],
-								[
-									{
-										"text": "A third point with "
-									},
-									{
-										"text": "a link",
-										"link": {
-											"type": "url",
-											"target": "https://example.com/"
-										}
+										"text": "A short one"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about this package",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
 					}
 				},
 				{
-					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"monthlyPrice": "$20",
-					"monthlyNote": "per month",
-					"annualPrice": "$200",
-					"annualNote": "per year",
+					"id": "b",
+					"name": "Seated dinner",
+					"description": "",
+					"badge": "Recommended for parties of twenty or more",
+					"monthlyPrice": "$48",
+					"monthlyNote": "per guest",
+					"annualPrice": "$960",
+					"annualNote": "for 20 guests",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "One thing"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about this package",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
 					}
 				},
 				{
-					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"id": "c",
+					"name": "Canapés",
+					"description": "",
 					"badge": "",
 					"monthlyPrice": "By quote",
 					"monthlyNote": "",
@@ -119,134 +89,13 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "One thing"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-4",
-					"name": "Fourth plan",
-					"description": "A sentence or two about the fourth plan.",
-					"badge": "",
-					"monthlyPrice": "$40",
-					"monthlyNote": "per month",
-					"annualPrice": "$400",
-					"annualNote": "per year",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-5",
-					"name": "Fifth plan",
-					"description": "A sentence or two about the fifth plan.",
-					"badge": "",
-					"monthlyPrice": "$50",
-					"monthlyNote": "per month",
-					"annualPrice": "$500",
-					"annualNote": "per year",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-6",
-					"name": "Sixth plan",
-					"description": "A sentence or two about the sixth plan.",
-					"badge": "",
-					"monthlyPrice": "$60",
-					"monthlyNote": "per month",
-					"annualPrice": "$600",
-					"annualNote": "per year",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -259,37 +108,97 @@
 		"props": {
 			"plans": [
 				{
-					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
+					"id": "a",
+					"name": "Seated dinner",
+					"description": "Three courses from the seasonal menu.",
 					"badge": "",
-					"monthlyPrice": "$10",
-					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year",
+					"monthlyPrice": "$48",
+					"monthlyNote": "per guest",
+					"annualPrice": "$960",
+					"annualNote": "for 20 guests",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A starter, a main and a sweet"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Servers included"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"no-badge-two-packages": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Lunch boxes",
+					"description": "A sandwich or salad, a side and something sweet.",
+					"badge": "",
+					"monthlyPrice": "$16",
+					"monthlyNote": "per guest",
+					"annualPrice": "$320",
+					"annualNote": "for 20 guests",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Choice of two mains"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Buffet",
+					"description": "Two mains and three sides.",
+					"badge": "",
+					"monthlyPrice": "$32",
+					"monthlyNote": "per guest",
+					"annualPrice": "$640",
+					"annualNote": "for 20 guests",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two mains, three sides"
+									}
+								],
+								[
+									{
+										"text": "Clean-up included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

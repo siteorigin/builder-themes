@@ -2,7 +2,7 @@
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"lead": "A longer passage that runs to three or four sentences, to show how the roll holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
 			"people": [
 				{
 					"id": "item-1",
@@ -10,9 +10,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"role": "Their role",
-					"bio": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "A much longer name that runs over two or three lines on a phone, to show how the roll holds it",
+					"role": "A longer role that runs onto a second line",
+					"bio": "A longer passage that runs to three or four sentences, to show how the roll holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -24,9 +24,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Tomas Ferreira",
+					"role": "Bread and pastry",
+					"bio": "Add a sentence about what they bake.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -38,9 +38,77 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Wren Okafor",
+					"role": "Front of house",
+					"bio": "Add a sentence about the room.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-person": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Inés Calloway",
+					"role": "Head chef",
+					"bio": "Add a sentence about their cooking.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"many-people": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Inés Calloway",
+					"role": "Head chef",
+					"bio": "Add a sentence about their cooking.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Ferreira",
+					"role": "Bread and pastry",
+					"bio": "Add a sentence about what they bake.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Wren Okafor",
+					"role": "Front of house",
+					"bio": "Add a sentence about the room.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -52,9 +120,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Fourth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the fourth person.",
+					"name": "Priya Anand-Whitcombe",
+					"role": "Events and catering",
+					"bio": "Add a sentence about the events they plan.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -66,9 +134,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Fifth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the fifth person.",
+					"name": "Jo",
+					"role": "Dishwasher and keeper of the keys",
+					"bio": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -80,9 +148,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Sixth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the sixth person.",
+					"name": "Mateus de Albuquerque Santos",
+					"role": "Sous chef",
+					"bio": "Add a sentence about their section.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -94,9 +162,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Seventh person",
-					"role": "Their role",
-					"bio": "A sentence or two about the seventh person.",
+					"name": "Lena Hartmann",
+					"role": "Coffee",
+					"bio": "Add a sentence about the coffee.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -108,29 +176,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Eighth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the eighth person.",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
-		}
-	},
-	"one-item": {
-		"props": {
-			"people": [
-				{
-					"id": "item-1",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Ola Brandt",
+					"role": "Barista",
+					"bio": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -148,12 +196,12 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Inés Calloway",
+					"role": "Head chef",
+					"bio": "Add a sentence about their cooking.",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/first-person"
+						"target": "https://example.com/profile"
 					}
 				},
 				{
@@ -162,12 +210,12 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "",
-					"bio": "",
+					"name": "Tomas Ferreira",
+					"role": "Bread and pastry",
+					"bio": "Add a sentence about what they bake.",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/second-person"
+						"target": "https://example.com/profile"
 					}
 				},
 				{
@@ -176,9 +224,57 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Wren Okafor",
+					"role": "Front of house",
+					"bio": "Add a sentence about the room.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					}
+				}
+			]
+		}
+	},
+	"name-only": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Name only",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Name and role",
+					"role": "Role only",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Name and bio",
+					"role": "",
+					"bio": "Add a sentence about their work.",
 					"link": {
 						"type": "none",
 						"target": ""

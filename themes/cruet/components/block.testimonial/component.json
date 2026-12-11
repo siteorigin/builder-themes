@@ -2,14 +2,14 @@
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
 	"name": "Testimonial card",
-	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One note from a guest, regular or client on a paper card: the words at a reading size, their name and occasion, a portrait or monogram, and an optional link to where it first appeared with a disclosure. Set as a card or a roomier featured note. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
+		"guest note",
 		"quote",
 		"review",
-		"client",
-		"feedback",
+		"guest book",
 		"card",
 		"block"
 	],
@@ -18,20 +18,20 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "A short quote from a client, in their own words.",
+			"default": "Add a note from a guest here, in their own words.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Client name",
+			"default": "Guest name",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "What they had done",
+			"default": "Their role or occasion",
 			"sampleDefault": true
 		},
 		"portrait": {
@@ -45,7 +45,7 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "CN",
+			"default": "GN",
 			"description": "Shown in place of the portrait when there is none.",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quote: replace it with a client’s own words, used with their permission.",
+			"default": "A sample note: replace it with a guest’s own words, used with their permission.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -214,7 +214,7 @@
 					"label": "Card"
 				},
 				"featured": {
-					"label": "Featured quote"
+					"label": "Roomier note"
 				}
 			}
 		},
@@ -224,10 +224,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Paper card"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Tan card"
 				},
 				"inverse": {
 					"label": "Dark"

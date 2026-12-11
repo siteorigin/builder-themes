@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s footer on every page: its name, tagline and social links, up to four titled columns of page links and one of contact details, and the small print with the copyright and policy links. Each link’s Column says which column shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
+	"description": "The site’s footer on every page, in a dark warm band: its name, tagline and social links, up to four titled columns of page links and one of contact details (address, phone, hours), and the small print with the copyright and policy links, the columns hanging from a double rule. Each link’s Column says which column shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -20,7 +20,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "Juniper Table",
 			"sampleDefault": true
 		},
 		"showLogo": {
@@ -47,7 +47,7 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "A line about what this site is for.",
+			"default": "Seasonal plates, a long table and a short wine list, cooked in the open kitchen on Alder Lane.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -123,7 +123,7 @@
 		"contactHeading": {
 			"type": "string",
 			"label": "Contact heading",
-			"default": "Contact"
+			"default": "Find us"
 		},
 		"contact": {
 			"type": "list",
@@ -147,15 +147,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "hello@example.com",
+					"label": "14 Alder Lane, Millbrook",
 					"link": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"label": "+1 555 0134",
+					"label": "(555) 0134",
 					"link": {
 						"type": "tel",
 						"target": "+15550134"
@@ -163,7 +163,15 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Street address, Town",
+					"label": "hello@junipertable.example",
+					"link": {
+						"type": "email",
+						"target": "hello@junipertable.example"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Tuesday to Sunday, 5 to 10",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -172,12 +180,13 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Address, phone, email and hours, one line each. A line with no destination is plain text, so hours and closed days can be written out."
 		},
 		"copyright": {
 			"type": "string",
 			"label": "Copyright",
-			"default": "© {year} Site name. All rights reserved.",
+			"default": "© {year} Juniper Table. All rights reserved.",
 			"description": "{year} after the © shows the year the site is built in.",
 			"sampleDefault": true
 		},
@@ -321,7 +330,9 @@
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},
@@ -335,7 +346,7 @@
 					"label": "Dark"
 				},
 				"light": {
-					"label": "Light"
+					"label": "Light (tan paper)"
 				}
 			}
 		},

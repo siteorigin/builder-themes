@@ -101,6 +101,14 @@ owner has not supplied.
 | `gather-catering` | Gather Catering (caterer) | event and corporate caterers | `/` Home; `/events/` (the event types collection's archive, one detail page each); `/menus/`; `/gallery/`; `/process/`; `/quote/` Request a quote |
 | `rolling-ember` | Rolling Ember (food truck) | mobile food businesses | `/` Home; `/menu/`; `/find-us/`; `/event-catering/`; `/about/`; `/contact/` |
 
+Every kit also seeds: Juniper Table, two menus (a four-category dinner menu and a weekend lunch) of 16 dishes, one with a
+very long name, one at a market price, one signature dish with no picture, 7 opening days and 6 questions; Morning Crumb,
+4 menu categories of 14 items, one location, 2 seasonal notes (a collection at `/notes/` with its own pages) and 5
+questions; Gather Catering, 4 event types (a structured collection listed at `/events/`), 3 sample menus, 3 service
+formats, 3 gallery sets, 4 process steps and 6 questions; Rolling Ember, 10 menu items in 3 categories, 5 stops, 3 event
+services, 5 pictures and 5 questions. `visit.strip` gives a food truck its next stop (`stop` layout), and
+`content.schedule` says "Schedule to be announced" when it has no stops.
+
 Every route is either a static kit page or a collection route, never both. No kit simulates a booking, order or
 confirmation: reservations and orders go to a real destination the owner connects; the forms are enquiries.
 
@@ -110,8 +118,43 @@ Terracotta Kitchen (default look), Evening Service (a warm deep-brown inverse fo
 content), Neighbourhood Bakery (lighter cream, olive actions, smaller warm accents). Each keeps the same hierarchy and
 fonts and passes every contrast pair.
 
+## Trends package (research overlay, December 2026)
+
+Each recommendation of `.tmp/trends/theme-brief.md` and `cross-theme-trends.md`, classified for Cruet. The spec and the
+one-way overlap contract still win where they conflict.
+
+| Recommendation | Class | What Cruet does |
+| --- | --- | --- |
+| A complete culinary identity (masthead, rules, small marks) across the site | Adopt | The masthead rule, dotted hairlines, paper mats and small olive marks are one system; nothing decorative sits inside editable menu text or prices, and removing a mat or mark leaves a composed page. |
+| An ingredient illustration or stamped label slot | Defer | Needs a new asset type and licensed art; the olive diamonds and rules carry the personality for now. |
+| Text menus as designed content (long names, wrapping prices, owner dietary labels, no image viewer) | Adopt | `pricing.menu` with anchored category links, badges as words, a market-price row and a 90-character dish name in the kit seed and fixtures. |
+| Experience cards with facts that change a decision, booking beside the choice | Adopt | Private dining, advance orders, event types and truck hire each carry a facts list (seats, service, notice, price basis, what we need) beside an honest enquiry; no "Reserve" where no provider flow exists. |
+| A mobile practical action bar | Experiment, in-flow chosen | The visit strip and the header action stay in flow; a fixed bar was not adopted (it would need safe-area, focus-obscured and form-visibility handling, and no provider flow exists). |
+| A culture-specific editorial voice, no invented provenance | Adopt | Kit copy is specific to the food; the assistant guidance asks for the owner's own details and forbids invented awards, histories and sourcing. |
+| Sites organised around occasions and service modes | Adopt | Dining in, private events, advance orders, catering and truck hire are separate routes with plain labels; no mega-menu, no instant-quote slider, no shop hierarchy. |
+| A dated, plain-text schedule as the main content for the truck | Adopt, adapted | The next stop opens the home page and the week is plain text with place and directions. The demo shows a usual week by weekday, since a fixed date would read as stale; an owner types dates in the day field. Empty weeks say "Schedule to be announced". No "today", "open now" or live location. |
+| Editable hours and closures | Adopt | Hours are a list the owner edits; closed days are written out; the visit strip has a holiday and timezone note. |
+| A static page cannot be live | Reject-for-this-theme as a claim, adopt as a limit | The `archiveDates` filter runs at build time; the owner's routine is to edit the stops, then rebuild and publish (also in `.tmp/handoff/builder-gaps.md`). |
+| A typographic masthead with one small animated accent | Defer | Behind menu, schedule and form quality; motion stays at 140 to 200 ms colour and fade changes. |
+| A no-image state for each starter | Adopt | Every kit builds without sample pictures (checked by `tests/content.test.ts`), and a dish without a picture becomes a numbered typographic entry. |
+| Menu and schedule at desktop and phone widths with long content, closed days and an empty week | Adopt | Fixtures for `pricing.menu`, `content.schedule`, `visit.strip` and `block.facts` cover them; captures at 360, 768 and 1280. |
+
+## Components Cruet adds or changes in contract
+
+- New: `visit.strip` (address, hours, one next step; `default` and `stop` layouts).
+- `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`.
+- `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText`.
+- `contact.form`: a per-field `group` heading.
+- `content.media`: a `note` property. `content.steps`: no icon. `logos.strip`: no ticker.
+- `hero.screenshot`: layouts `centered` and `split`. `layout.section`: a `menu` width.
+- Re-voiced as catering: `pricing.plans`, `pricing.compare`, `pricing.toggle`.
+
 ## Progress
 
 - Gate A1 (brief): approved by the supplied specification, 2026-12-11.
 - Gate A2 (foundations): approved by the supplied specification, 2026-12-11; sheet in `.tmp/foundations/cruet/`.
 - Gate B (showcase and kits): pre-authorised, 2026-12-11.
+- Foundations committed 2026-12-11 (`feat(themes): scaffold Cruet with warm menu-paper foundations and brief`).
+- Components, content, media and kits built 2026-12-11: 63 components, 20 page layouts, 17 patterns, 4 kits, 3 variations
+  (Evening Service ships: all contrast pairs pass and the kit pages read in it), 27 original sample pictures
+  (`media/NOTICE.md`).

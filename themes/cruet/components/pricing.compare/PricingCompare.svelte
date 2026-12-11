@@ -1,10 +1,10 @@
 <script>
 	/**
-	 * Pricing comparison, plain: an eyebrow, a heading and supporting copy, then a table with a column for each plan
-	 * (its name, price and period, the recommended plan's label above them) and a row for each feature, each cell a
-	 * check, a dash or a short note, the plans' actions under them and a note after the table. Its options (tone and
-	 * which plan is recommended) are modifier classes for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * What each package includes, as a ruled table: a column for each package hung from a masthead rule (its name and
+	 * price, the recommended one's label above them) and a row for each inclusion on a dotted hairline, each cell a
+	 * check, a dash or a short note, the actions under the columns and a note after the table. The recommended column
+	 * is a paper panel. On a phone the table keeps its columns and scrolls sideways inside its own region, the
+	 * inclusions pinned at the start, so a row never loses the column it belongs to.
 	 *
 	 * The third and fourth plans each show only while they have a name. A check or a dash is an icon named for screen readers with the
 	 * Included and Not included labels.
@@ -14,8 +14,8 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Catering',
+		heading = 'What each package includes',
 		headingLevel = 'h2',
 		lead = 'A sentence on what every plan has in common.',
 		planOne = { name: 'Plan one', price: '$20', period: 'per month', actionLabel: '', actionLink: null },
@@ -49,6 +49,7 @@
 	);
 	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const uid = $props.id();
 </script>
 
 <section
@@ -60,28 +61,29 @@
 			<div class={['compare__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element this={headingLevel} id={`${uid}-heading`} data-so-text={so_text?.('heading')} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<table class="compare__table">
+		<!-- A wide table scrolls inside this region, which a keyboard can reach and a screen reader can name. -->
+		<div class="compare__scroll" role="region" tabindex="0" aria-labelledby={has(heading) ? `${uid}-heading` : undefined} aria-label={has(heading) ? undefined : 'Comparison'}>
+		<table class="compare__table" style:--compare-count={plans.length}>
 			<thead>
 				<tr class={['compare__plans', so_o?.plans]}>
-					<td></td>
+					<td class="compare__corner"></td>
 					{#each plans as plan (plan.key)}
-						<th scope="col" class={['compare__plan', so_o?.plan]}>
+						<th scope="col" class={['compare__plan', plan.key === variant_highlight && 'compare__lit', so_o?.plan]}>
 							{#if plan.key === variant_highlight && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
 							{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
-							{#if has(plan.price)}<p class={['compare__price', so_o?.price]}>{plan.price}</p>{/if}
-							{#if has(plan.period)}<p class="compare__period">{plan.period}</p>{/if}
+							{#if has(plan.price)}<p class={['compare__price', so_o?.price]}><span>{plan.price}</span>{#if has(plan.period)}<span class="compare__period">{plan.period}</span>{/if}</p>{/if}
 						</th>
 					{/each}
 				</tr>
 			</thead>
 			{#if has(features)}
 				<tbody>
-					{#each features as row (row.id)}
+					{#each features as row, r (row.id)}
 						<tr class="compare__row">
 							<th scope="row" class="compare__feature">
 								<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>
@@ -90,7 +92,7 @@
 							{#each plans as plan (plan.key)}
 								{@const value = row[plan.key]}
 								{@const valueNote = row[`${plan.key}Note`]}
-								<td class={['compare__cell', so_o?.cell]}>
+								<td class={['compare__cell', plan.key === variant_highlight && 'compare__lit', plan.key === variant_highlight && !actions && r === features.length - 1 && 'compare__lit--end', so_o?.cell]}>
 									{#if value === 'included'}
 										<SoIcon name="check" label={has(includedLabel) ? includedLabel : 'Included'} class="compare__yes" />
 									{:else if value === 'excluded'}
@@ -106,9 +108,9 @@
 			{#if actions}
 				<tfoot>
 					<tr class="compare__actions">
-						<td></td>
+						<td class="compare__corner"></td>
 						{#each plans as plan (plan.key)}
-							<td class="compare__action-cell">
+							<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__lit']}>
 								{#if has(plan.actionLabel)}
 									<SoLink link={plan.actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
 								{/if}
@@ -118,27 +120,252 @@
 				</tfoot>
 			{/if}
 		</table>
+		</div>
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	.compare {
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts read, set at no weight so each tone below can restate them. */
+	:where(.compare) {
+		--compare-ground: var(--so-color-background);
+		--compare-panel: var(--so-color-surface);
+		--compare-rule: color-mix(in srgb, currentColor 38%, transparent);
+		--compare-quiet: var(--so-color-muted);
+		--compare-label: var(--so-color-brand);
+		--compare-mark: var(--so-color-olive, var(--so-color-muted));
+		--compare-yes: var(--so-color-brand);
+	}
 	:where(.compare--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.compare--tone-muted) {
+		--compare-ground: var(--so-color-surface-alt);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	:where(.compare--tone-inverse) {
+		--compare-ground: var(--so-color-inverse);
+		--compare-panel: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--compare-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--compare-label: var(--so-color-accent);
+		--compare-mark: var(--so-color-accent);
+		--compare-yes: var(--so-color-accent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.compare__inner {
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.compare__intro {
+		display: grid;
+		justify-items: start;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.compare__eyebrow {
+		margin: 0 0 var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--compare-label);
+	}
+	.compare__heading {
+		margin: 0;
+		max-inline-size: 22em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.compare__lead {
+		margin: var(--so-space-sm) 0 0;
+		max-inline-size: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		color: var(--compare-quiet);
+	}
+
+	/* The scrolling region: it holds still on a wide screen and slides on a narrow one. */
+	.compare__scroll {
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+	}
+	.compare__table {
+		inline-size: 100%;
+		/* On a phone each package keeps a readable column, the inclusions seven rem: the rest scrolls. */
+		min-inline-size: calc(7rem + var(--compare-count) * 10rem);
+		border-collapse: separate;
+		border-spacing: 0;
+		table-layout: fixed;
+	}
+	@media (min-width: 768px) {
+		.compare__table {
+			min-inline-size: 0;
+		}
+	}
+	/* The inclusions column stays at the start while the packages slide under it. */
+	.compare__corner,
+	.compare__feature {
+		position: sticky;
+		inset-inline-start: 0;
+		z-index: 1;
+		inline-size: 7rem;
+		background-color: var(--compare-ground);
+		text-align: start;
+	}
+	@media (min-width: 768px) {
+		.compare__corner,
+		.compare__feature {
+			inline-size: 30%;
+		}
+	}
+	.compare__plans > :where(th, td) {
+		border-block-start: 2px solid currentColor;
+		padding-block: var(--so-space-md) var(--so-space-sm);
+	}
+	.compare__plan {
+		padding-inline: var(--so-space-sm);
+		text-align: start;
+		vertical-align: top;
+		font-weight: inherit;
+	}
+	.compare__flag {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		margin: 0 0 var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--compare-label);
+		white-space: nowrap;
+	}
+	.compare__flag::before {
+		content: '';
+		flex: none;
+		inline-size: 5px;
+		block-size: 5px;
+		background-color: var(--compare-mark);
+	}
+	.compare__plan-name {
+		margin: 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		text-wrap: balance;
+	}
+	.compare__price {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--so-space-xs);
+		margin: var(--so-space-2xs) 0 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-body-weight);
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+	.compare__period {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		color: var(--compare-quiet);
+	}
+
+	/* Each inclusion is a row on a dotted hairline: its name and detail, then a mark or a note under each package. */
+	.compare__feature,
+	.compare__cell,
+	.compare__action-cell {
+		border-block-start: 1px dotted var(--compare-rule);
+		padding-block: var(--so-space-sm);
+		vertical-align: top;
+	}
+	.compare__feature {
+		padding-inline-end: var(--so-space-sm);
+		font-weight: inherit;
+	}
+	.compare__feature-name {
+		margin: 0;
+	}
+	.compare__detail {
+		margin: var(--so-space-2xs) 0 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--compare-quiet);
+	}
+	.compare__cell {
+		padding-inline: var(--so-space-sm);
+		text-align: start;
+		font-variant-numeric: tabular-nums;
+	}
+	:where(.compare__cell) :global(.compare__yes) {
+		color: var(--compare-yes);
+	}
+	:where(.compare__cell) :global(.compare__no) {
+		color: var(--compare-quiet);
+	}
+	.compare__value-note {
+		color: var(--compare-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	.compare__action-cell {
+		padding: var(--so-space-md) var(--so-space-sm) var(--so-space-lg);
+	}
+	:where(.compare__action-cell) :global(.compare__action) {
+		inline-size: 100%;
+		padding-inline: var(--so-space-sm);
+		text-align: center;
+	}
+	:where(.compare__actions) > .compare__corner {
+		border-block-start: 1px dotted var(--compare-rule);
+	}
+
+	/* The recommended package: a paper panel down the whole column, edged on both sides. */
+	.compare__lit {
+		background-color: var(--compare-panel);
+		border-inline: 1px solid var(--compare-rule);
+	}
+	.compare__action-cell:where(.compare__lit),
+	.compare__lit--end {
+		border-block-end: 1px solid var(--compare-rule);
+		border-end-start-radius: var(--so-radius-md);
+		border-end-end-radius: var(--so-radius-md);
+	}
+
+	@media (min-width: 768px) {
+		.compare__plan,
+		.compare__cell {
+			padding-inline: var(--so-space-md);
+		}
+		.compare__action-cell {
+			padding-inline: var(--so-space-md);
+		}
+	}
+
+	.compare__note {
+		margin: var(--so-space-lg) 0 0;
+		max-inline-size: 38em;
+		color: var(--compare-quiet);
 	}
 </style>

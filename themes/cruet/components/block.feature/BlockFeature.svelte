@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Feature card, plain: a picture, or an icon when there is none, then a title with an optional badge, a short
-	 * description and an optional link. Its tone is a modifier class for the theme to design, and it has nothing around
-	 * it for the column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Feature, Cruet's plated dish: a hairline rectangle holding a 4:3 picture on a paper mat (or a small olive-ruled icon
+	 * when there is no picture), the title in the display face with its badge set beneath it as plain words in a ruled
+	 * label, a short description, and a text link. Its tone is a modifier class (paper, soft band or the dark brown).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -13,10 +12,10 @@
 	let {
 		icon = 'sparkles',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'Brown butter tart',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = 'Weekends',
+		description = 'Set with a short, crisp crust and baked in the morning. The filling follows whatever fruit is best that week.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
@@ -52,22 +51,106 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.feature--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	/* The tone's colours, at no weight, so each option below replaces them. */
+	:where(.feature) {
+		--feature-ground: var(--so-color-surface);
+		--feature-ink: var(--so-color-text);
+		--feature-quiet: var(--so-color-muted);
+		--feature-edge: var(--so-color-border);
+		--feature-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
+		--feature-mark: var(--so-color-olive, var(--so-color-muted));
 	}
 	:where(.feature--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+		--feature-ground: var(--so-color-surface-alt);
 	}
 	:where(.feature--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--feature-ground: var(--so-color-inverse);
+		--feature-ink: var(--so-color-on-inverse);
+		--feature-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--feature-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+		--feature-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
+		--feature-mark: var(--so-color-accent);
+	}
+	.feature {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		padding: var(--so-space-md);
+		border: 1px solid var(--feature-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--feature-ground);
+		color: var(--feature-ink);
+	}
+	/* The picture: 4:3 with a thin paper mat (padding and a hairline) rather than a frame. */
+	:where(.feature) :global(.feature__image) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		box-sizing: border-box;
+		margin-block-end: var(--so-space-xs);
+		padding: var(--so-space-2xs);
+		border: 1px solid var(--feature-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--so-color-background);
+	}
+	:where(.feature--tone-inverse) :global(.feature__image) {
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+	}
+	/* With no picture, an icon in a small ruled square keeps the card from being only words. */
+	:where(.feature) :global(.feature__icon) {
+		box-sizing: content-box;
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
+		padding: var(--so-space-xs);
+		border: 1px solid var(--feature-edge);
+		border-radius: var(--so-radius-sm);
+		color: var(--feature-mark);
+	}
+	.feature__title {
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		overflow-wrap: anywhere;
+		text-wrap: balance;
+	}
+	/* The badge is words in a ruled rectangle, never colour alone and never a pill. */
+	.feature__badge {
+		margin: 0;
+		padding: var(--so-space-2xs) var(--so-space-xs);
+		border: 1px solid var(--feature-rule);
+		border-radius: var(--so-radius-sm);
+		color: var(--feature-quiet);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		overflow-wrap: anywhere;
+	}
+	.feature__description {
+		margin: 0;
+		color: var(--feature-quiet);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		overflow-wrap: anywhere;
+	}
+	:where(.feature--tone-default) .feature__description {
+		color: var(--feature-ink);
+	}
+	/* The text link hangs flush with the words above it. */
+	:where(.feature) :global(.feature__link) {
+		margin-block-start: auto;
+		padding-inline: 0;
+		min-block-size: 2.75rem;
+		display: inline-flex;
+		align-items: center;
 	}
 </style>

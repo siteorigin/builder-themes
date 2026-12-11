@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "The site’s header on every page, set as a culinary masthead: the site name or logo, the navigation links (a link can hold a submenu), one action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone. A double rule runs beneath it.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -19,8 +19,9 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
-			"sampleDefault": true
+			"default": "Juniper Table",
+			"sampleDefault": true,
+			"description": "Set in the display face at the start of the masthead. With a logo, it can be turned off below."
 		},
 		"logo": {
 			"type": "image",

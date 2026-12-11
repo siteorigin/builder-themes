@@ -1,18 +1,19 @@
 <script>
 	/**
-	 * Contact details, plain: an eyebrow, a heading, supporting copy and an optional action, then the ways to get in
-	 * touch, each with its icon, a label and its value, the value a link where it has one (an email address, a phone
-	 * number, a map). It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Ways to reach us, set as a plain list. The heading, a line of copy and the one action sit in a rail at the start;
+	 * beside it the list hangs from a masthead rule, each way (address, hours, phone, email) a row on a dotted hairline
+	 * with a small label over the value, set in the menu's display face so it scans like a line of the menu. A value
+	 * that is a link (a phone number, an email address, a map) takes the brand colour; one that is not stays ink.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'Contact details',
+		eyebrow = 'Visit us',
+		heading = 'Find us, call us, or write',
 		headingLevel = 'h2',
-		lead = 'A sentence on the best way to reach you and how soon you reply.',
+		lead = 'Call for a table, or send a note about a private dinner. We answer within a day.',
 		items,
 		actionLabel = '',
 		actionLink = null,
@@ -63,12 +64,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	.contact {
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts read, set at no weight so each tone below can restate them. */
+	:where(.contact) {
+		--contact-rule: color-mix(in srgb, currentColor 38%, transparent);
+		--contact-quiet: var(--so-color-muted);
+		--contact-label: var(--so-color-brand);
+		--contact-mark: var(--so-color-olive, var(--so-color-muted));
+		--contact-link: var(--so-color-brand);
+	}
 	:where(.contact--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -78,7 +84,142 @@
 		color: var(--so-color-text);
 	}
 	:where(.contact--tone-inverse) {
+		--contact-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--contact-label: var(--so-color-accent);
+		--contact-mark: var(--so-color-accent);
+		--contact-link: var(--so-color-accent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.contact__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* From desktop the words and the action sit in a rail beside the list. */
+	@media (min-width: 1024px) {
+		.contact__inner {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter, var(--so-space-lg));
+			align-items: start;
+		}
+		.contact__content {
+			grid-column: 1 / span 5;
+		}
+		.contact__list {
+			grid-column: 6 / -1;
+		}
+	}
+	.contact__content {
+		display: grid;
+		justify-items: start;
+		gap: var(--so-space-xl);
+	}
+	.contact__intro {
+		display: grid;
+		justify-items: start;
+	}
+	.contact__eyebrow {
+		margin: 0 0 var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--contact-label);
+	}
+	.contact__heading {
+		margin: 0;
+		max-inline-size: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.contact__lead {
+		margin: var(--so-space-sm) 0 0;
+		max-inline-size: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		color: var(--contact-quiet);
+	}
+
+	/* The list: hung from a masthead rule, a row for each way to reach us. */
+	.contact__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		list-style: none;
+		margin: 0;
+		padding: var(--so-space-sm) 0 0;
+		border-block-start: 2px solid currentColor;
+		background: linear-gradient(var(--contact-rule), var(--contact-rule)) 0 5px / 100% 1px no-repeat;
+	}
+	.contact__method {
+		display: grid;
+		grid-template-columns: var(--so-space-lg) minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: start;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px dotted var(--contact-rule);
+	}
+	.contact__method:where(:first-child) {
+		border-block-start: 0;
+	}
+	.contact__icon {
+		grid-row: 1 / span 2;
+		display: grid;
+		place-items: center;
+		min-block-size: 1lh;
+		color: var(--contact-mark);
+	}
+	.contact__label {
+		grid-column: 2;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--contact-quiet);
+	}
+	:where(.contact__method) :global(.contact__value) {
+		grid-column: 2;
+		display: block;
+		min-block-size: 44px;
+		align-content: center;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		font-variant-numeric: lining-nums;
+	}
+	/* A value that goes somewhere is a link in the brand colour; one that does not stays ink. */
+	:where(.contact__method) :global(:where(a).contact__value) {
+		color: var(--contact-link);
+	}
+	@media (min-width: 768px) {
+		.contact__method {
+			grid-template-columns: var(--so-space-lg) 9rem minmax(0, 1fr);
+			align-items: center;
+		}
+		.contact__icon {
+			grid-row: 1;
+		}
+		.contact__label {
+			grid-column: 2;
+		}
+		:where(.contact__method) :global(.contact__value) {
+			grid-column: 3;
+		}
 	}
 </style>

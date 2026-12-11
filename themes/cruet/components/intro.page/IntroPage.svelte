@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Page introduction, plain: an inner page's title with an eyebrow and a line of copy, and with Breadcrumbs on, the
-	 * trail from Home to the page above them. It keeps the contract and carries no design: redesign it in the theme's
-	 * own language.
+	 * Page introduction, Cruet's printed title: an inner page's title set like the head of a printed menu (an eyebrow, the
+	 * title, then a double rule: a heavy ink line over a hairline) with the page's one-line description under the rule as
+	 * its standfirst, and with Breadcrumbs on, the trail from Home to the page above them.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -10,10 +10,10 @@
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
-		eyebrow = '',
-		heading = 'A title for this page',
+		eyebrow = 'The menu',
+		heading = 'What we are cooking this week',
 		headingLevel = 'h1',
-		lead = 'A sentence that says what this page covers.',
+		lead = 'A short menu that changes with the market, written out the way we write it in the kitchen. Tell us about anything you cannot eat and we will plan around it.',
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
 		so_text,
@@ -68,22 +68,140 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground and the ink of the title rule: the text's own colour, or the ground's text on dark. */
 	:where(.intro--tone-default) {
+		--intro-ink: var(--so-color-text);
+		--intro-edge: var(--so-color-border);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.intro--tone-muted) {
+		--intro-ink: var(--so-color-text);
+		--intro-edge: var(--so-color-border);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	:where(.intro--tone-inverse) {
+		--intro-ink: var(--so-color-on-inverse);
+		--intro-edge: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* A compact band: a page introduction is the one section that sets less room than the standard (DESIGN 3.3). */
+	.intro {
+		padding-block: var(--so-space-2xl);
+	}
+	.intro__inner {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.intro__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	/* The breadcrumb: the trail in small muted type, parted by slashes, each link a 44 px target. */
+	.intro__breadcrumb {
+		margin-block-end: var(--so-space-xs);
+	}
+	.intro__crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.intro--tone-inverse) .intro__crumbs {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+	}
+	.intro__crumb {
+		display: flex;
+		align-items: center;
+	}
+	:where(.intro__crumb + .intro__crumb)::before {
+		content: '/';
+		margin-inline: var(--so-space-xs);
+		color: color-mix(in srgb, currentColor 55%, transparent);
+	}
+	.intro__crumb-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		text-decoration: none;
+	}
+	:where(.intro__crumb) [aria-current='page'] {
+		color: var(--so-color-text);
+	}
+	:where(.intro--tone-inverse .intro__crumb) [aria-current='page'] {
+		color: var(--so-color-on-inverse);
+	}
+
+	.intro__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--so-color-brand);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.intro--tone-inverse) .intro__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.intro__heading {
+		align-self: stretch;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform);
+	}
+	/* The double rule beneath the title: a heavy ink line over a hairline, as under a printed masthead. */
+	.intro__heading::after {
+		content: '';
+		display: block;
+		block-size: 4px;
+		margin-block-start: var(--so-space-lg);
+		border-block-start: 2px solid var(--intro-ink);
+		border-block-end: 1px solid var(--intro-edge);
+	}
+
+	.intro__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	:where(.intro--tone-inverse) .intro__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+	}
+
+	@media (hover: hover) {
+		.intro__crumb-link:where(:hover) {
+			color: var(--so-color-text);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+		:where(.intro--tone-inverse) .intro__crumb-link:where(:hover) {
+			color: var(--so-color-on-inverse);
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.intro__crumb-link {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
 	}
 </style>

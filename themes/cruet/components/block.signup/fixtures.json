@@ -8,9 +8,29 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Name", "name": "name", "type": "text", "required": false, "placeholder": "" },
-				{ "id": "field-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
-				{ "id": "field-3", "label": "A checkbox the visitor may tick", "name": "optional-checkbox", "type": "checkbox", "required": false }
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
 			]
 		}
 	},
@@ -18,7 +38,14 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
 				{
 					"id": "field-2",
 					"label": "Any number of choices",
@@ -26,8 +53,16 @@
 					"type": "checkboxes",
 					"required": false,
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
 					]
 				},
 				{
@@ -38,11 +73,25 @@
 					"required": true,
 					"placeholder": "",
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "The first choice",
+							"value": "first"
+						},
+						{
+							"id": "choice-2",
+							"label": "The second choice",
+							"value": "second"
+						}
 					]
 				},
-				{ "id": "field-4", "label": "Page", "name": "page", "type": "hidden", "value": "" }
+				{
+					"id": "field-4",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
 			]
 		}
 	},
@@ -53,9 +102,19 @@
 				{
 					"type": "p",
 					"spans": [
-						{ "text": "A line on how the address is used, with a link to the " },
-						{ "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
-						{ "text": "." }
+						{
+							"text": "A line on how the address is used, with a link to the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
 					]
 				}
 			],
@@ -69,7 +128,14 @@
 			"lead": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "The email address the updates should go to, written in full", "name": "email", "type": "email", "required": true, "placeholder": "A placeholder long enough to run past the end of the field" }
+				{
+					"id": "field-1",
+					"label": "The email address the updates should go to, written in full",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "A placeholder long enough to run past the end of the field"
+				}
 			],
 			"submitLabel": "A send button with a much longer label"
 		}
@@ -86,9 +152,171 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
-				{ "id": "field-2", "label": "A question with nothing to choose", "name": "question", "type": "choice", "required": false, "options": [] }
+				{
+					"id": "field-1",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "A question with nothing to choose",
+					"name": "question",
+					"type": "choice",
+					"required": false,
+					"options": []
+				}
 			]
+		}
+	},
+	"notes-list": {
+		"props": {
+			"eyebrow": "The seasonal notes",
+			"heading": "What is coming out of the oven next",
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your address only to send the notes. Read how in the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "First name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Which notes would you like?",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{
+							"id": "c1",
+							"label": "Menu changes",
+							"value": "menu"
+						},
+						{
+							"id": "c2",
+							"label": "Pop-ups and tastings",
+							"value": "events"
+						},
+						{
+							"id": "c3",
+							"label": "Holiday orders and opening hours",
+							"value": "orders"
+						}
+					]
+				}
+			],
+			"submitLabel": "Send me the notes"
+		}
+	},
+	"notes-list-inverse": {
+		"props": {
+			"eyebrow": "The seasonal notes",
+			"heading": "What is coming out of the oven next",
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your address only to send the notes. Read how in the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "First name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Which notes would you like?",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{
+							"id": "c1",
+							"label": "Menu changes",
+							"value": "menu"
+						},
+						{
+							"id": "c2",
+							"label": "Pop-ups and tastings",
+							"value": "events"
+						},
+						{
+							"id": "c3",
+							"label": "Holiday orders and opening hours",
+							"value": "orders"
+						}
+					]
+				}
+			],
+			"submitLabel": "Send me the notes"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"not-connected": {
+		"props": {
+			"eyebrow": "The seasonal notes"
 		}
 	}
 }

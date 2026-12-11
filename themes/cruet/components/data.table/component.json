@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"description": "A ruled table with named columns: opening hours, timetables, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -23,12 +23,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Opening hours",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A table with named columns",
+			"default": "When we are open",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,9 +73,8 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "What the table lists",
-			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
-			"sampleDefault": true
+			"default": "",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area."
 		},
 		"table": {
 			"type": "table",
@@ -83,16 +83,17 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_day",
+						"label": "Day"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_kitchen",
+						"label": "Kitchen",
+						"align": "end"
 					},
 					{
-						"id": "col_price",
-						"label": "Price",
+						"id": "col_bar",
+						"label": "Bar",
 						"align": "end"
 					}
 				],
@@ -100,19 +101,19 @@
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_day": [
 								{
-									"text": "First item"
+									"text": "Monday"
 								}
 							],
-							"col_when": [
+							"col_kitchen": [
 								{
-									"text": "Mondays"
+									"text": "Closed"
 								}
 							],
-							"col_price": [
+							"col_bar": [
 								{
-									"text": "$10"
+									"text": "Closed"
 								}
 							]
 						}
@@ -120,19 +121,19 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_day": [
 								{
-									"text": "Second item"
+									"text": "Tuesday"
 								}
 							],
-							"col_when": [
+							"col_kitchen": [
 								{
-									"text": "Wednesdays"
+									"text": "5 pm to 9 pm"
 								}
 							],
-							"col_price": [
+							"col_bar": [
 								{
-									"text": "$20"
+									"text": "5 pm to 11 pm"
 								}
 							]
 						}
@@ -140,19 +141,99 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_day": [
 								{
-									"text": "Third item"
+									"text": "Wednesday"
 								}
 							],
-							"col_when": [
+							"col_kitchen": [
 								{
-									"text": "Saturdays"
+									"text": "5 pm to 9 pm"
 								}
 							],
-							"col_price": [
+							"col_bar": [
 								{
-									"text": "$40"
+									"text": "5 pm to 11 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Thursday"
+								}
+							],
+							"col_kitchen": [
+								{
+									"text": "5 pm to 9:30 pm"
+								}
+							],
+							"col_bar": [
+								{
+									"text": "5 pm to 11 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Friday"
+								}
+							],
+							"col_kitchen": [
+								{
+									"text": "5 pm to 10 pm"
+								}
+							],
+							"col_bar": [
+								{
+									"text": "5 pm to midnight"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"col_kitchen": [
+								{
+									"text": "12 pm to 10 pm"
+								}
+							],
+							"col_bar": [
+								{
+									"text": "12 pm to midnight"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_7",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Sunday"
+								}
+							],
+							"col_kitchen": [
+								{
+									"text": "12 pm to 8 pm"
+								}
+							],
+							"col_bar": [
+								{
+									"text": "12 pm to 10 pm"
 								}
 							]
 						}
@@ -164,7 +245,7 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": true
 		}
 	},
 	"parts": {

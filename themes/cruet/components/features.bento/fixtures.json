@@ -1,18 +1,32 @@
 {
 	"long-copy": {
 		"props": {
+			"eyebrow": "A longer eyebrow for the section",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"featured": {
+				"title": "A long, long name for the featured dish that keeps going over several lines on a phone",
+				"description": "A longer description that runs to three or four sentences, to show how the feature holds more text than its default gives. Braised for a long time, finished at the pass, served with something sharp and something soft, and a spoon for the last of it.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "Read how we cook it",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/link"
+				}
+			},
 			"items": [
 				{
 					"id": "item-1",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"title": "A very long entry name that keeps going to see where the line breaks on a phone",
+					"description": "A longer description that runs to three or four sentences, to show how an entry holds more text than its default gives. Nothing here is about any one business.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "A text link",
+					"linkLabel": "See the details",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -20,116 +34,33 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Soup",
+					"description": "Short.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "A text link",
+					"linkLabel": "",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Pistachio and orange blossom cake",
+					"description": "Almond flour, orange zest and a pale syrup.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-6",
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-7",
-					"title": "Seventh card",
-					"description": "A sentence or two about the seventh card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/link"
-					}
-				},
-				{
-					"id": "item-8",
-					"title": "Eighth card",
-					"description": "A sentence or two about the eighth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "A text link",
+					"linkLabel": "Order for a party",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
 					}
 				}
-			],
-			"featured": {
-				"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-				"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "A text link",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/link"
-				}
-			}
+			]
 		}
 	},
 	"one-item": {
@@ -137,8 +68,8 @@
 			"items": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Charred leeks",
+					"description": "Hazelnut, a little mustard, a lot of black pepper.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -152,10 +83,186 @@
 			]
 		}
 	},
+	"no-items": {
+		"props": {
+			"items": []
+		}
+	},
+	"eight-entries": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand-rolled pappardelle",
+					"description": "Slow tomato and fennel sauce.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Roast squash",
+					"description": "Browned butter and seeds.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Anchovy toast",
+					"description": "Cultured butter.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Plum and almond tart",
+					"description": "Served warm with cream.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Charred leeks",
+					"description": "Hazelnut and mustard.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Burnt honey ice cream",
+					"description": "A pinch of salt.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Pickled things",
+					"description": "Cucumber, carrot, red onion.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Bread and oil",
+					"description": "Baked an hour before.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"feature-only-title": {
+		"props": {
+			"featured": {
+				"title": "Tonight's special",
+				"description": "",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
 	"empty": {
 		"props": {
 			"lead": "",
-			"items": []
+			"heading": "",
+			"items": [],
+			"featured": {
+				"title": "",
+				"description": "",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		}
+	},
+	"layout-featured-end-links": {
+		"props": {
+			"featured": {
+				"title": "Wood-fired whole fish",
+				"description": "Sea bream roasted over oak, carved at the table.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "Book a table",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/link"
+				}
+			}
+		},
+		"variants": {
+			"layout": "featured-end"
 		}
 	}
 }

@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Product price, plain: the price of the options chosen in the Product details section around it, with the regular
-	 * price struck through beside it while they are on sale (unless that is turned off). Outside that section it tells
-	 * the editor where it belongs and shows visitors nothing. It keeps the contract and carries no design: redesign it in
-	 * the theme's own language.
+	 * Product price, Cruet's figure: the price of the options chosen in the Product details section around it, in the menu-item
+	 * face with tabular lining numerals, and the regular price struck through beside it while they are on sale (unless
+	 * that is turned off). Outside that section it tells the editor where it belongs and shows visitors nothing.
 	 */
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import ShopPrice from '../runtime/ShopPrice.svelte';
@@ -26,3 +25,13 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	/* design-lint-allow selector-weight: the runtime price's rules weigh two classes, so this repeats the class to match */
+	:where(.product-price) :global(.shop-price.shop-price) {
+		font-family: var(--so-text-menu-item-family, var(--so-text-body-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-body-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-body-line-height));
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+</style>

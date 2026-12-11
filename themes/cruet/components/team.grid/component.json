@@ -2,15 +2,16 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "A ruled roll of the people behind the food: a small portrait on a paper mat (or a monogram when there is no picture), name, role, a short bio and an optional profile link.",
 	"category": "social-proof",
 	"tags": [
 		"team",
-		"people",
 		"staff",
-		"about",
-		"founders",
-		"employees"
+		"people",
+		"chefs",
+		"bakers",
+		"about us",
+		"who we are"
 	],
 	"icon": "users",
 	"properties": {
@@ -22,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "The people behind the counter",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Sample copy: introduce the people guests meet, in a sentence or two.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -112,9 +113,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Inés Calloway",
+					"role": "Head chef",
+					"bio": "Add a sentence about their cooking and where it comes from.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +127,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Tomas Ferreira",
+					"role": "Bread and pastry",
+					"bio": "Add a sentence about what they bake and when it comes out.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +141,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Wren Okafor",
+					"role": "Front of house",
+					"bio": "Add a sentence about how they look after the room.",
 					"link": {
 						"type": "none",
 						"target": ""

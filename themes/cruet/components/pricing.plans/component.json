@@ -1,28 +1,32 @@
 {
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
-	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"name": "Set menus and packages",
+	"description": "Set menus and catering packages side by side, each hung from a rule with its price, what it includes and an action; the recommended one on a paper panel. There is no checkout.",
 	"category": "conversion",
 	"tags": [
-		"pricing",
-		"plans",
-		"packages",
-		"rates",
+		"catering",
+		"cost",
 		"fees",
-		"cost"
+		"packages",
+		"per guest",
+		"plans",
+		"pricing",
+		"rates",
+		"set menu"
 	],
 	"icon": "tag",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Catering",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Set menus and packages",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Priced per guest. Tell us the date and the numbers and we will send a written quote within two working days.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -72,7 +76,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
+					"default": "Package",
 					"sampleDefault": true
 				},
 				"pricePrefix": {
@@ -109,7 +113,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label such as Recommended. The plan with one is the recommended one, set on a paper panel with the primary button: give it to one plan."
 				},
 				"features": {
 					"type": "richtext",
@@ -147,10 +151,12 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "Lunch boxes",
+					"pricePrefix": "From",
+					"price": "$16",
+					"period": "per guest",
+					"priceNote": "Ten guests or more",
+					"description": "A sandwich or salad, a side and something sweet, packed and delivered for a working lunch.",
 					"badge": "",
 					"features": [
 						{
@@ -158,23 +164,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Choice of two mains"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Individually packed"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Delivery within 15 miles"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about lunch boxes",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -182,10 +188,12 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
+					"name": "Seated dinner",
+					"pricePrefix": "From",
+					"price": "$48",
+					"period": "per guest",
+					"priceNote": "Eight guests or more",
+					"description": "Three courses from the seasonal menu, served at the table by our own staff.",
 					"badge": "Recommended",
 					"features": [
 						{
@@ -193,28 +201,28 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A starter, a main and a sweet"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Servers and table setting included"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "One tasting visit for 20 guests or more"
 									}
 								],
 								[
 									{
-										"text": "Fourth feature"
+										"text": "Dietary needs planned with you in advance"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Ask about a seated dinner",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -222,10 +230,12 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
+					"name": "Weddings and large events",
+					"pricePrefix": "",
 					"price": "By quote",
 					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"priceNote": "",
+					"description": "A menu written around your day, the place and your guests.",
 					"badge": "",
 					"features": [
 						{
@@ -233,23 +243,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A tasting for two"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Staff, rentals and clean-up"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "One person to plan with from start to finish"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Tell us about your event",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

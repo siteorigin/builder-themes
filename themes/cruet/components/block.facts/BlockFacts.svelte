@@ -1,15 +1,15 @@
 <script>
 	/**
-	 * Key facts, plain: a heading, then a description list of labels and their values, a value linking somewhere when it
-	 * has a link and showing a dash when it is empty. Its tone and layout (labels beside, above or in a grid) are
-	 * modifier classes for the theme to design, and it has nothing around it for the column, slot or design it is placed
-	 * in. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Hours and facts as a printed list: a heading over a short masthead rule, then a description list whose rows sit on
+	 * dotted hairlines, each a small label and its value in tabular figures. A value links somewhere when it has a link and
+	 * shows a dash when it is empty; "Closed" is simply a value. Labels sit beside the values, above them, or the pairs
+	 * run in a grid. A block: nothing around it but its own panel (the Card tone) for the column or slot it is placed in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Key facts',
+		heading = 'Opening hours',
 		headingLevel = 'h3',
 		items,
 		variant_tone = 'default',
@@ -39,7 +39,7 @@
 						{#if !has(item.value)}
 							—
 						{:else if has(item.link)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto" class="facts__link">{item.value}</SoLink>
 						{:else}
 							<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
 						{/if}
@@ -51,22 +51,105 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The block sits in a column of any width, so its own width (not the screen's) decides the labels' place. */
+	.facts {
+		container-type: inline-size;
+		padding: var(--so-space-lg);
+	}
+	/* The colours the parts read, set at no weight so each tone below can restate them. */
+	:where(.facts) {
+		--facts-rule: color-mix(in srgb, currentColor 38%, transparent);
+		--facts-quiet: var(--so-color-muted);
+	}
 	:where(.facts--tone-default) {
-		background-color: var(--so-color-background);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
 	:where(.facts--tone-muted) {
+		border-radius: var(--so-radius-md);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	:where(.facts--tone-inverse) {
+		--facts-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		border-radius: var(--so-radius-md);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.facts__heading {
+		margin: 0 0 var(--so-space-md);
+		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-category-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-category-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-menu-category-tracking, var(--so-text-h3-tracking));
+		text-wrap: balance;
+	}
+	/* The short masthead rule under the heading, like the one under a menu category. */
+	.facts__heading::after {
+		content: '';
+		display: block;
+		inline-size: var(--so-space-2xl);
+		block-size: 5px;
+		margin-block-start: var(--so-space-sm);
+		border-block-start: 2px solid currentColor;
+		border-block-end: 1px solid currentColor;
+	}
+	.facts__list {
+		margin: 0;
+	}
+	.facts__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px dotted var(--facts-rule);
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+	.facts__row:where(:last-child) {
+		border-block-end: 0;
+	}
+	.facts__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--facts-quiet);
+	}
+	.facts__value {
+		margin: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+
+	/* A linked value is a target of its own, at least 44 px tall. */
+	:where(.facts__value) :global(.facts__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+	}
+
+	/* Labels beside their values, from tablet up and where the block is wide enough; above them on a phone. */
+	@container (min-width: 22rem) {
+		:where(.facts--layout-default) .facts__row {
+			grid-template-columns: 9rem minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			align-items: baseline;
+		}
+	}
+	/* A grid of pairs: each fact its own small cell, label over value. */
+	:where(.facts--layout-grid) .facts__list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		column-gap: var(--so-space-lg);
+	}
+	:where(.facts--layout-grid) .facts__row:where(:last-child) {
+		border-block-end: 1px dotted var(--facts-rule);
 	}
 </style>

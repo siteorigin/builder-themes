@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Map, plain: one place on a map and an optional caption, in a figure with nothing around it for the column, slot or
-	 * design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * A map for a column or a slot: one place in a thin paper mat, the address and the way there as text beneath it (always
+	 * shown, with the map or without it) and an optional caption. The Plain tone is the mat alone, Card sets the whole
+	 * figure on a paper panel, Dark is the warm brown. Nothing is drawn around it beyond that.
 	 *
 	 * The site's runtime MapFrame does the mapping: it loads the OpenStreetMap or Google Maps frame only once a visitor
 	 * presses Show map, and gives the address and a directions link before then too. With no place named, nothing
@@ -14,11 +14,11 @@
 
 	let {
 		provider = 'openstreetmap',
-		address = '',
-		latitude = '',
-		longitude = '',
-		title = '',
-		caption = '',
+		address = '28 Orchard Row, Millbrook',
+		latitude = '51.5',
+		longitude = '-0.12',
+		title = 'Map showing the restaurant',
+		caption = 'On the corner of Orchard Row and Mill Lane, under the green awning.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -38,27 +38,110 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* design-lint-allow-component selector-weight: a runtime part (the table, the map frame) carries its own scoping class, so its rules weigh two; these rules restyle it from the section and need the same weight to lead it. */
+	/* The colours the parts read, set at no weight so each tone below can restate them. */
+	:where(.map-block) {
+		--map-rule: color-mix(in srgb, currentColor 38%, transparent);
+		--map-quiet: var(--so-color-muted);
+		--map-link: var(--so-color-brand);
+		--map-pin: var(--so-color-brand);
+		--map-pin-ink: var(--so-color-on-brand);
+		--map-mat: var(--so-color-surface);
+	}
 	:where(.map-block--tone-default) {
-		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.map-block--tone-card) {
+		padding: var(--so-space-md);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-md);
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
 	:where(.map-block--tone-inverse) {
+		--map-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--map-link: var(--so-color-accent);
+		--map-pin: var(--so-color-accent);
+		--map-pin-ink: var(--so-color-inverse);
+		--map-mat: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		padding: var(--so-space-md);
+		border-radius: var(--so-radius-md);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.map-block {
+		margin: 0;
+		container-type: inline-size;
+	}
+	.map-block__caption {
+		margin: var(--so-space-sm) 0 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--map-quiet);
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */
 	:global(:where(html:not([data-so-editing]))) .map-block--empty {
 		display: none !important;
+	}
+
+	/*
+	 * The runtime's map frame draws the placeholder, the Show map button, the address and the directions link; these rules
+	 * set its look from the block. They are a step heavier than the runtime's own (which carries its scoping class), so
+	 * this design leads, and a part's styles set in the Inspector still lead it.
+	 */
+	.map-block :global(.so-map) {
+		gap: var(--so-space-sm);
+	}
+	/* The Plain tone's paper mat: the map and its address on a panel with a hairline edge, like the margin of a print. */
+	.map-block--tone-default :global(.so-map) {
+		box-sizing: border-box;
+		padding: var(--so-space-xs) var(--so-space-xs) var(--so-space-sm);
+		border: 1px solid var(--map-rule);
+		border-radius: var(--so-radius-md);
+		background-color: var(--map-mat);
+	}
+	.map-block :global(.so-map__frame) {
+		border: 1px solid var(--map-rule);
+		border-radius: var(--so-radius-sm);
+		background-color: color-mix(in srgb, currentColor 4%, transparent);
+	}
+	.map-block :global(.so-map__frame)::before {
+		aspect-ratio: 3 / 2;
+	}
+	.map-block :global(.so-map__icon) {
+		border-radius: var(--so-radius-sm);
+		background: var(--map-pin);
+		color: var(--map-pin-ink);
+	}
+	.map-block :global(.so-map__label) {
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+	}
+	.map-block :global(.so-map__note) {
+		opacity: 1;
+		color: var(--map-quiet);
+	}
+	/* The address is always text under the map, with the way there beside it. */
+	.map-block :global(.so-map__links) {
+		align-items: center;
+		padding-inline: var(--so-space-xs);
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px dotted var(--map-rule);
+	}
+	.map-block--tone-card :global(.so-map__links),
+	.map-block--tone-inverse :global(.so-map__links) {
+		padding-inline: 0;
+	}
+	.map-block :global(.so-map__address) {
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+	}
+	.map-block :global(.so-map__directions) {
+		color: var(--map-link);
 	}
 </style>

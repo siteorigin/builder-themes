@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Labels and their values as a printed list, such as opening hours, a dish's details or what a package includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component's slot.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -21,7 +21,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key facts"
+			"default": "Opening hours",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -87,8 +88,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "Tuesday to Thursday",
+					"value": "5 pm to 9:30 pm",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,8 +97,8 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"label": "Friday and Saturday",
+					"value": "5 pm to 10:30 pm",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,8 +106,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"label": "Sunday",
+					"value": "12 pm to 8 pm",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,11 +115,20 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"label": "Monday",
+					"value": "Closed",
 					"link": {
 						"type": "none",
 						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Holidays",
+					"value": "See our holiday hours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/holidays"
 					}
 				}
 			],
@@ -304,7 +314,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Panel"
 				},
 				"muted": {
 					"label": "Soft background"

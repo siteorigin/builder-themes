@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "Ways to reach a business as a plain, scannable list: address, hours, phone and email, each with a label and a value that links where it can, beside an introduction and one action. There is no form.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -18,13 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Visit us",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Contact details",
+			"default": "Find us, call us, or write",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -63,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on the best way to reach you and how soon you reply.",
+			"default": "Call for a table, or send a note about a private dinner. We answer within a day.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -100,16 +101,26 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "mail",
-					"label": "Email",
-					"value": "hello@example.com",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "28 Orchard Row, Millbrook",
 					"link": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Tuesday to Sunday, 5 pm to 10 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
 					"icon": "phone",
 					"label": "Phone",
 					"value": "+1 555 0134",
@@ -119,23 +130,13 @@
 					}
 				},
 				{
-					"id": "item-3",
-					"icon": "map-pin",
-					"label": "Address",
-					"value": "Street address, Town",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
 					"id": "item-4",
-					"icon": "clock",
-					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "hello@example.com"
 					}
 				}
 			],
@@ -146,15 +147,15 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
-			"default": "",
+			"default": "Get directions",
 			"group": "Action"
 		},
 		"actionLink": {
 			"type": "link",
 			"label": "Action link",
 			"default": {
-				"type": "none",
-				"target": ""
+				"type": "url",
+				"target": "https://example.com/directions"
 			},
 			"group": "Action"
 		}

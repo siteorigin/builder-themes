@@ -1,27 +1,19 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
+			"eyebrow": "Good to know before you come to the restaurant",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
 			"items": [
 				{
-					"id": "item-1",
-					"question": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"id": "a",
+					"question": "A much longer question that runs over two or three lines on a phone, to show how a row holds it and keeps its plus where it was?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-								}
-							]
-						},
-						{
-							"type": "h3",
-							"spans": [
-								{
-									"text": "A subheading inside the text"
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
 								}
 							]
 						},
@@ -37,116 +29,20 @@
 									{
 										"text": "A second point, a little longer than the first"
 									}
-								],
-								[
-									{
-										"text": "A third point with "
-									},
-									{
-										"text": "a link",
-										"link": {
-											"type": "url",
-											"target": "https://example.com/"
-										}
-									}
 								]
 							]
 						}
 					]
 				},
 				{
-					"id": "item-2",
-					"question": "Second question?",
+					"id": "b",
+					"question": "A short one?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-3",
-					"question": "Third question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the third question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-4",
-					"question": "Fourth question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the fourth question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-5",
-					"question": "Fifth question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the fifth question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-6",
-					"question": "Sixth question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the sixth question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-7",
-					"question": "Seventh question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the seventh question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-8",
-					"question": "Eighth question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the eighth question."
+									"text": "A short answer."
 								}
 							]
 						}
@@ -157,120 +53,34 @@
 	},
 	"not-questions": {
 		"props": {
-			"structuredData": false,
+			"eyebrow": "Weekend brunch",
+			"heading": "What is on, and when",
+			"lead": "",
 			"items": [
 				{
-					"id": "item-1",
-					"question": "First part",
+					"id": "a",
+					"question": "Saturday",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two on what the first part covers."
+									"text": "Pancakes, eggs and the long coffee list, 9 am to 2 pm."
 								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point"
-									}
-								],
-								[
-									{
-										"text": "A second point"
-									}
-								]
 							]
 						}
 					]
 				},
 				{
-					"id": "item-2",
-					"question": "Second part",
+					"id": "b",
+					"question": "Sunday",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two on what the second part covers."
+									"text": "The roast, from noon, until it is gone."
 								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point"
-									}
-								],
-								[
-									{
-										"text": "A second point"
-									}
-								]
-							]
-						}
-					]
-				},
-				{
-					"id": "item-3",
-					"question": "Third part",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two on what the third part covers."
-								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point"
-									}
-								],
-								[
-									{
-										"text": "A second point"
-									}
-								]
-							]
-						}
-					]
-				},
-				{
-					"id": "item-4",
-					"question": "Fourth part",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two on what the fourth part covers."
-								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point"
-									}
-								],
-								[
-									{
-										"text": "A second point"
-									}
-								]
 							]
 						}
 					]
@@ -282,14 +92,14 @@
 		"props": {
 			"items": [
 				{
-					"id": "item-1",
-					"question": "First question?",
+					"id": "a",
+					"question": "Do I need to book a table?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Walk-ins are always welcome."
 								}
 							]
 						}
@@ -298,9 +108,22 @@
 			]
 		}
 	},
+	"heading-only": {
+		"props": {
+			"items": []
+		}
+	},
+	"list-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
+			"heading": "",
 			"lead": "",
 			"items": []
 		}

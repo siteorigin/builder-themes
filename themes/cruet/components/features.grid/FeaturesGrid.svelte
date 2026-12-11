@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Services grid, plain: an eyebrow, a heading and supporting copy, then a list of cards, each with its own picture
-	 * or an icon, a title, a description and an optional link. Its layout options (two, three or four columns, or the
-	 * heading beside the cards) are modifier classes for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Signature dishes, products or event types: open columns on dotted vertical rules, no cards. Each entry has an
+	 * optional 4:3 picture on a paper mat (without one it is a numbered typographic entry with a quiet icon), a
+	 * display-face title, a short description and an optional link. The heading sits in a masthead: two rules above.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -56,9 +55,14 @@
 				{#each items as item (item.id)}
 					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							<div class="features__figure">
+								<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							</div>
 						{:else}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+							<div class="features__mark" aria-hidden="true">
+								<span class="features__number"></span>
+								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+							</div>
 						{/if}
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
@@ -73,12 +77,7 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	/* Each tone paints its ground; hairlines are mixed from the text colour so they read on every one. */
 	:where(.features--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -91,25 +90,228 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Container's split, in the sticky-split layout: how many of twelve columns the heading takes beside the
-	 * cards. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.features__inner) {
-		--features-split: 5;
+	.features {
+		padding-block: var(--so-space-section);
 	}
-	@media (min-width: 768px) {
-		:where(.features--layout-sticky-split .features__inner) {
+	.features__inner {
+		--features-split: 5;
+		--features-rule: color-mix(in srgb, currentColor 40%, transparent);
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The masthead: two rules over the heading, then the heading and its note. */
+	.features__intro {
+		display: grid;
+		row-gap: var(--so-space-xs);
+		margin-block-end: var(--so-space-2xl);
+	}
+	.features__intro::before {
+		content: '';
+		display: block;
+		block-size: 5px;
+		margin-block-end: var(--so-space-lg);
+		border-block-start: 2px solid currentColor;
+		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+	}
+	.features__eyebrow {
+		margin: 0;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.features__heading {
+		max-inline-size: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.features__lead {
+		max-inline-size: 32em;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		color: color-mix(in srgb, currentColor 82%, transparent);
+	}
+	:where(.features--tone-default, .features--tone-muted) .features__lead {
+		color: var(--so-color-muted);
+	}
+	@media (min-width: 1024px) {
+		:where(.features:not(.features--layout-sticky-split) .features__intro:has(.features__lead)) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.features:not(.features--layout-sticky-split)) .features__intro::before {
+			grid-column: 1 / -1;
+		}
+		:where(.features:not(.features--layout-sticky-split)) .features__lead {
+			grid-column: 2;
+			grid-row: 2 / span 2;
+			align-self: end;
+			margin-block-start: 0;
+		}
+	}
+
+	/* The entries: open columns, a dotted rule above each and a dotted vertical rule in every gap. */
+	.features__grid {
+		--features-gap: var(--so-space-xl);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl) var(--features-gap);
+		counter-reset: dish;
+		/* The first column's rule falls outside the list and is clipped; a little room is kept for focus rings. */
+		overflow-x: clip;
+		overflow-clip-margin: 6px;
+	}
+	@media (min-width: 640px) {
+		.features__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
+		.features__grid {
+			--features-gap: var(--so-space-2xl);
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.features--layout-two-columns) .features__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.features--layout-four-columns) .features__grid {
+			--features-gap: var(--so-space-xl);
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		:where(.features--layout-sticky-split) .features__grid {
+			--features-gap: var(--so-space-xl);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.features__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-inline-size: 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px dotted var(--features-rule);
+		counter-increment: dish;
+	}
+	.features__card::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: calc(var(--features-gap) / -2);
+		border-inline-start: 1px dotted var(--features-rule);
+		pointer-events: none;
+	}
+	@media (max-width: 639.98px) {
+		.features__card::before {
+			display: none;
+		}
+	}
+
+	/* Without a picture: a numeral and a quiet icon on one line. */
+	.features__mark {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		inline-size: 100%;
+		margin-block-end: var(--so-space-md);
+		color: var(--so-color-olive, var(--so-color-muted));
+	}
+	:where(.features--tone-inverse) .features__mark {
+		color: var(--so-color-accent);
+	}
+	.features__number {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: 1;
+		font-weight: var(--so-text-h2-weight);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.features__number::before {
+		content: counter(dish, decimal-leading-zero);
+		content: counter(dish, decimal-leading-zero) / '';
+	}
+	.features__icon {
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
+		opacity: 0.8;
+	}
+
+	/* With one: 4:3 on a paper mat. */
+	.features__figure {
+		inline-size: 100%;
+		margin-block-end: var(--so-space-md);
+		padding: var(--so-space-xs);
+		background: var(--so-color-surface);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.features--tone-inverse) .features__figure {
+		background: color-mix(in srgb, currentColor 6%, transparent);
+		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+	:where(.features__figure) :global(.features__image) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 0;
+	}
+
+	.features__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.features__text {
+		max-inline-size: 30em;
+		margin-block-start: var(--so-space-xs);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		color: color-mix(in srgb, currentColor 84%, transparent);
+	}
+	:where(.features--tone-default, .features--tone-muted) .features__text {
+		color: var(--so-color-muted);
+	}
+	:where(.features__card) > :global(.features__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		padding-inline: 0;
+	}
+
+	/* Heading pinned beside the entries: the Container's split, on the site grid from desktop up. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-sticky-split) .features__inner {
+			--features-columns: max(2, var(--so-grid-columns));
+			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
+			--features-line: calc(var(--features-span) + 1);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
 		}
-		:where(.features--layout-sticky-split .features__inner > .features__intro) {
-			grid-column: span var(--features-split);
-			min-width: 0;
+		:where(.features--layout-sticky-split .features__inner) > .features__intro {
+			grid-column: 1 / var(--features-line);
+			margin-block-end: 0;
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
-		:where(.features--layout-sticky-split .features__inner > .features__grid) {
-			grid-column: span calc(12 - var(--features-split));
-			min-width: 0;
+		:where(.features--layout-sticky-split .features__inner) > .features__grid {
+			grid-column: var(--features-line) / -1;
 		}
 	}
 </style>

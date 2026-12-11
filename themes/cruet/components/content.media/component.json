@@ -1,32 +1,32 @@
 {
 	"componentId": "content.media",
 	"contractVersion": 1,
-	"name": "Content with image",
-	"description": "A large image with a heading, text, an optional list of check-marked points and up to two actions, the image placed first or last.",
+	"name": "Story with picture",
+	"description": "A story block: a 3:2 picture on a paper mat beside the copy, a short italic note, an optional ruled list of points and up to two actions. Use it for where the food comes from, how it is made or the room it is served in. The picture can be placed first or last.",
 	"category": "content",
 	"tags": [
+		"story",
+		"about",
+		"origin",
+		"kitchen",
+		"space",
 		"image",
 		"text",
-		"about",
-		"story",
-		"media",
-		"split",
-		"feature",
-		"spotlight",
-		"checklist"
+		"picture"
 	],
 	"icon": "panel-left",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Our bread",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Baked every morning before we open",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,7 +71,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "The dough is mixed the afternoon before and left alone overnight, so by five the next morning it is ready to shape. We bake in small batches in a deck oven, and what is not sold by closing goes to a neighbour's soup kitchen."
 						}
 					]
 				},
@@ -79,13 +79,20 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "The flour comes from a mill two hours north, and the loaves are only as good as it is."
 						}
 					]
 				}
 			],
 			"group": "Text",
 			"codeForm": "blocks",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Italic note",
+			"default": "Cooked on the day, sold until it is gone.",
+			"description": "A short note shown in italics below the text, in the voice of a line pencilled on a menu.",
 			"sampleDefault": true
 		},
 		"points": {
@@ -103,15 +110,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "Flour milled two hours north"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Mixed the day before, shaped at dawn"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "Out of the oven by seven"
 				}
 			],
 			"max": 6,
@@ -163,6 +170,7 @@
 		"eyebrow",
 		"heading",
 		"body",
+		"note",
 		"image",
 		"points.text",
 		"actionLabel",
@@ -205,6 +213,14 @@
 							"id": "body",
 							"text": {
 								"$prop": "body"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
 							}
 						},
 						{
@@ -352,7 +368,7 @@
 		},
 		"mark": {
 			"nodeId": "mark",
-			"label": "Check mark",
+			"label": "Point mark",
 			"styleControls": [
 				"color"
 			],
@@ -367,7 +383,7 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Image frame",
+			"label": "Picture mat",
 			"styleControls": [
 				"background",
 				"border",
@@ -415,6 +431,15 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Italic note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -454,10 +479,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Image first"
+					"label": "Picture first"
 				},
 				"media-end": {
-					"label": "Image last"
+					"label": "Picture last"
 				}
 			}
 		}

@@ -41,5 +41,50 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"text-with-read-more": {
+		"variants": {
+			"layout": "text"
+		},
+		"props": {
+			"showReadMore": true,
+			"count": 5
+		}
+	},
+	"alternating-portrait": {
+		"variants": {
+			"layout": "alternating"
+		},
+		"props": {
+			"imageShape": "3/4",
+			"count": 4
+		}
+	},
+	"grid-two-wide": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"columns": "2",
+			"imageShape": "16/9",
+			"showReadMore": true
+		}
+	},
+	"featured-first-four": {
+		"variants": {
+			"layout": "featured"
+		},
+		"props": {
+			"columns": "4",
+			"count": 5
+		}
+	},
+	"title-only": {
+		"props": {
+			"showExcerpt": false,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"description": "Pictures with optional captions in a strip that scrolls sideways a slide at a time, by swiping or with the visible Previous and Next buttons. Nothing moves by itself. Each slide is a 3:2 picture on a thin paper mat with its caption beneath, and can link to a page. Shows three, two or one slide at once on a desktop. Use for the dishes of a season, the rooms of a venue or the photos of one event.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -23,12 +23,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "A week in the kitchen",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "What came out of the oven",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,8 +67,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Slide along for the loaves, the room and the long table. Swipe, or use the arrows.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"slides": {
 			"type": "list",
@@ -95,9 +98,71 @@
 					}
 				}
 			},
-			"default": [],
+			"default": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Brown butter loaf, out of the oven at seven",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The corner table by the window",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday market tomatoes, sliced thick",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Rye starter, fed twice a day",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "An oat milk cortado, poured slowly",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
 			"max": 24,
-			"titleField": "caption"
+			"titleField": "caption",
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [

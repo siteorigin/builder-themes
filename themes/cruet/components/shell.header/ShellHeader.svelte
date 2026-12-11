@@ -1,14 +1,15 @@
 <script>
 	/**
-	 * Header, plain: an optional notice with its link, then the brand (the logo, the site name or both) leading home,
-	 * an optional link to the site's search page, the button that opens the phone menu, and the navigation: the site's
-	 * links, each link marked to show under the one above in the submenu of the nearest top-level link, and one
-	 * action. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Header, Cruet's culinary masthead: an optional notice with its link, then the brand (the logo, the site name in the
+	 * display face, or both) leading home at the start, the navigation (the site's links, each link marked to show under
+	 * the one above in the submenu of the nearest top-level link, and one rust action), an optional link to the site's
+	 * search page and, below desktop, the Menu button that opens the navigation as a list of menu rows. The masthead rule
+	 * (a heavy ink line over a hairline) runs beneath the whole header.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
-	 * it. With no styles of its own the header shows its navigation at every width, so the disclosure is hidden: a theme
-	 * that folds the navigation into it on a narrow screen shows it there and hides the navigation while it is closed.
+	 * it. From desktop width the navigation shows in the row and the disclosure is hidden; below it the disclosure shows and
+	 * the navigation is hidden while it is closed.
 	 * Each submenu opens from the button beside its link, as the disclosure navigation pattern does, and lies open (its
 	 * button hidden) until the script starts. The current page's link is marked, Cmd+K or Ctrl+K follows the search
 	 * link, and a header that stays at the top publishes how far down it reaches (--so-header-offset), so links to a
@@ -26,7 +27,7 @@
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
-		siteName = 'Site name',
+		siteName = 'Juniper Table',
 		logo = { src: null, alt: '' },
 		showSiteName = true,
 		logoSize = 'medium',
@@ -398,7 +399,7 @@
 										onkeydown={(e) => onSubToggleKeydown(e, item.id)}
 									>
 										<!-- The link's own name keeps the page's language; the words around it may be English. -->
-										{#each fillParts(text().submenu, { link: item.label }) as part}{#if part.name || !textLang('submenu')}{part.text}{:else}<span lang={textLang('submenu')}>{part.text}</span>{/if}{/each}
+										<span class="so-visually-hidden">{#each fillParts(text().submenu, { link: item.label }) as part}{#if part.name || !textLang('submenu')}{part.text}{:else}<span lang={textLang('submenu')}>{part.text}</span>{/if}{/each}</span>
 									</button>
 									<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
 										{#each children as child (child.id)}
@@ -442,3 +443,391 @@
 		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink
 	>
 {/snippet}
+
+<style>
+	/*
+	 * The header's ground and the colours drawn on it, one set for each Background option. The dark one sets the dark
+	 * ground's own button, link and focus colours (the --so-surface-ink properties), which the base stylesheet gives only
+	 * to a section's tone classes.
+	 */
+	:where(.so-header--surface-background) {
+		--header-ground: var(--so-color-background);
+		--header-ink: var(--so-color-text);
+		--header-quiet: var(--so-color-muted);
+		--header-edge: var(--so-color-border);
+		--header-hover: var(--so-color-brand);
+	}
+	:where(.so-header--surface-surface) {
+		--header-ground: var(--so-color-surface);
+		--header-ink: var(--so-color-text);
+		--header-quiet: var(--so-color-muted);
+		--header-edge: var(--so-color-border);
+		--header-hover: var(--so-color-brand);
+	}
+	:where(.so-header--surface-subtle) {
+		--header-ground: var(--so-color-surface-alt);
+		--header-ink: var(--so-color-text);
+		--header-quiet: var(--so-color-muted);
+		--header-edge: var(--so-color-border);
+		--header-hover: var(--so-color-brand);
+	}
+	:where(.so-header--surface-inverse) {
+		--header-ground: var(--so-color-inverse);
+		--header-ink: var(--so-color-on-inverse);
+		--header-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+		--header-edge: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--header-hover: var(--so-color-accent);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+
+	.so-header {
+		position: relative;
+		z-index: 20;
+		background: var(--header-ground);
+		color: var(--header-ink);
+	}
+	/* Stuck to the top, the notice (measured as --so-header-notice) scrolls away and the row stays. */
+	.so-header--sticky {
+		position: sticky;
+		inset-block-start: calc(var(--so-header-notice, 0px) * -1);
+	}
+	/* The masthead rule: a heavy ink line over a hairline, under the whole header. */
+	.so-header::after {
+		content: '';
+		display: block;
+		block-size: 4px;
+		border-block-start: 2px solid var(--header-ink);
+		border-block-end: 1px solid var(--header-edge);
+	}
+
+	/* The notice: a slim bar above the row, in the dark brown, centred. */
+	.so-header__notice {
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-container-gutter);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
+	:where(.so-header--surface-inverse) .so-header__notice {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
+	}
+	:where(.so-header__notice) :global(.so-header__notice-link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-inline-start: var(--so-space-xs);
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	/* The row: the brand at the start, everything else toward the end. */
+	.so-header__inner {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-height: var(--so-space-3xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		padding-block: var(--so-space-xs);
+	}
+	.so-header__brand {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		min-height: 44px;
+		margin-inline-end: auto;
+		color: inherit;
+		text-decoration: none;
+	}
+	.so-header__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform);
+	}
+	:where(.so-header__brand) :global(.so-header__logo) {
+		width: auto;
+		height: calc(var(--so-space-xl) + var(--so-space-xs));
+		max-width: 12rem;
+		object-fit: contain;
+	}
+	:where(.so-header__brand--small) :global(.so-header__logo) {
+		height: calc(var(--so-space-lg) + var(--so-space-2xs));
+	}
+	:where(.so-header__brand--large) :global(.so-header__logo) {
+		height: calc(var(--so-space-2xl) + var(--so-space-xs));
+	}
+
+	.so-header__search {
+		display: inline-flex;
+		align-items: center;
+		min-width: 44px;
+		min-height: 44px;
+		padding-inline: var(--so-space-xs);
+		color: inherit;
+		font-size: var(--so-text-small-size);
+		text-decoration: none;
+	}
+	:where(.so-header__search)[aria-current='page'] {
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.4em;
+	}
+
+	/* The menu button: a hairline rectangle with a chevron, shown below desktop where the navigation folds into it. */
+	.so-header__menu {
+		display: none;
+	}
+	.so-header__toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-height: 44px;
+		padding-inline: var(--so-space-md);
+		border: 1px solid var(--header-edge);
+		border-radius: var(--so-radius-button);
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
+		font-weight: var(--so-text-button-weight);
+		cursor: pointer;
+		user-select: none;
+	}
+	.so-header__toggle::after {
+		content: '';
+		inline-size: 0.5em;
+		block-size: 0.5em;
+		margin-block-end: 0.2em;
+		border-inline-end: 2px solid currentColor;
+		border-block-end: 2px solid currentColor;
+		transform: rotate(45deg);
+	}
+	:where(.so-header__menu[open]) .so-header__toggle::after {
+		margin-block-end: -0.2em;
+		transform: rotate(-135deg);
+	}
+
+	/* The navigation: its links in the eyebrow's small capitals, the current page marked by a heavy underline. */
+	.so-header__list {
+		display: flex;
+		flex-direction: column;
+	}
+	.so-header__item {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+	:where(.so-header__item) > :global(.so-header__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		text-decoration: none;
+	}
+	:where(.so-header__item--current) > :global(.so-header__link),
+	:where(.so-header__item) > :global([aria-current='page']) {
+		text-decoration: underline;
+		text-decoration-color: var(--header-hover);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.5em;
+	}
+	.so-header__sub-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 44px;
+		block-size: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+	:where(.so-header__sub-toggle)[hidden] {
+		display: none;
+	}
+	.so-header__sub-toggle::before {
+		content: '';
+		inline-size: 0.45em;
+		block-size: 0.45em;
+		margin-block-end: 0.2em;
+		border-inline-end: 2px solid currentColor;
+		border-block-end: 2px solid currentColor;
+		transform: rotate(45deg);
+	}
+	:where(.so-header__sub-toggle)[aria-expanded='true']::before {
+		margin-block-end: -0.2em;
+		transform: rotate(-135deg);
+	}
+	.so-header__sub {
+		flex: 1 0 100%;
+		padding-inline-start: var(--so-space-md);
+	}
+	.so-header__sub li + li {
+		border-block-start: 1px dotted var(--header-edge);
+	}
+	:where(.so-header__sub) :global(.so-header__link) {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		text-decoration: none;
+	}
+	:where(.so-header__sub) :global([aria-current='page']) {
+		text-decoration: underline;
+		text-decoration-color: var(--header-hover);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.4em;
+	}
+
+	@media (hover: hover) {
+		:where(.so-header__item) > :global(.so-header__link):where(:hover),
+		:where(.so-header__sub) :global(.so-header__link):where(:hover),
+		.so-header__search:where(:hover),
+		.so-header__sub-toggle:where(:hover) {
+			color: var(--header-hover);
+		}
+		.so-header__toggle:where(:hover) {
+			border-color: currentColor;
+		}
+		:where(.so-header__notice) :global(.so-header__notice-link):where(:hover) {
+			text-decoration-thickness: 2px;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.so-header__item) > :global(.so-header__link),
+		:where(.so-header__sub) :global(.so-header__link),
+		.so-header__search,
+		.so-header__sub-toggle,
+		.so-header__toggle {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-header__toggle::after,
+		.so-header__sub-toggle::before {
+			transition: transform 180ms cubic-bezier(0.2, 0, 0, 1), margin 180ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+
+	/* Below desktop: the menu button shows, and the navigation opens beneath the masthead as a list of menu rows. */
+	@media (max-width: 1023.98px) {
+		.so-header__menu {
+			display: block;
+		}
+		.so-header__nav {
+			position: absolute;
+			inset-inline: 0;
+			inset-block-start: 100%;
+			max-height: calc(100dvh - var(--so-header-offset, 4.5rem));
+			overflow-y: auto;
+			padding: var(--so-space-xs) var(--so-container-gutter) var(--so-space-lg);
+			border-block-end: 1px solid var(--header-edge);
+			background: var(--header-ground);
+			box-shadow: var(--so-shadow-md);
+		}
+		:where(.so-header__menu:not([open])) ~ .so-header__nav {
+			display: none;
+		}
+		.so-header__item {
+			border-block-end: 1px dotted var(--header-edge);
+		}
+		:where(.so-header__item) > :global(.so-header__link) {
+			flex: 1 1 0;
+			min-height: 56px;
+			font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+			font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+			line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+			font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+			letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
+		}
+		.so-header__sub {
+			padding-block-end: var(--so-space-xs);
+		}
+		:where(.so-header__sub) .so-header__item {
+			border-block-end: 0;
+		}
+		:where(.so-header__sub) :global(.so-header__link) {
+			font-size: var(--so-text-body-size);
+		}
+		:where(.so-header__nav) :global(.so-header__cta) {
+			width: 100%;
+			margin-block-start: var(--so-space-lg);
+		}
+	}
+
+	/* Desktop: the navigation sits in the row, the links in the eyebrow's small capitals, one action at the end. */
+	@media (min-width: 1024px) {
+		.so-header__nav {
+			display: flex;
+			align-items: center;
+			gap: var(--so-space-md);
+		}
+		.so-header__list {
+			flex-direction: row;
+			align-items: center;
+			gap: var(--so-space-xs);
+		}
+		.so-header__search {
+			order: 2;
+		}
+		.so-header__nav {
+			order: 1;
+		}
+		.so-header__nav {
+			flex: 0 1 auto;
+		}
+		.so-header__brand {
+			flex: 1 1 10rem;
+		}
+		/* A link breaks between words, never inside one, however long the row is. */
+		:where(.so-header__item) > :global(.so-header__link) {
+			overflow-wrap: normal;
+		}
+		:where(.so-header__item) > :global(.so-header__link) {
+			padding-inline: var(--so-space-xs);
+			font-family: var(--so-text-eyebrow-family);
+			font-size: var(--so-text-eyebrow-size);
+			line-height: var(--so-text-eyebrow-line-height);
+			font-weight: var(--so-text-eyebrow-weight);
+			letter-spacing: var(--so-text-eyebrow-tracking);
+			text-transform: var(--so-text-eyebrow-transform);
+		}
+		.so-header__sub-toggle {
+			margin-inline-start: calc(var(--so-space-xs) * -1);
+		}
+		/* A submenu is the one floating surface: a paper panel on the shadow token under its link. Without the script
+		   (its toggle still hidden) it lies open in the flow instead. */
+		:where(.so-header__group:not(:has(> :where(.so-header__sub-toggle)[hidden]))) .so-header__sub {
+			position: absolute;
+			inset-inline-start: 0;
+			inset-block-start: 100%;
+			z-index: 30;
+			min-width: 15rem;
+			padding: var(--so-space-2xs) var(--so-space-sm);
+			border: 1px solid var(--header-edge);
+			border-radius: var(--so-radius-md);
+			background: var(--header-ground);
+			box-shadow: var(--so-shadow-md);
+		}
+		:where(.so-header__sub) :global(.so-header__link) {
+			font-family: var(--so-text-small-family);
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+		}
+		:where(.so-header__nav) :global(.so-header__cta) {
+			margin-inline-start: var(--so-space-xs);
+		}
+	}
+</style>

@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "A responsive grid of images with optional captions. Each image can do nothing when clicked, open full size, or link to a page such as a case study, and the images can settle in as they scroll into view.",
+	"description": "A quiet contact sheet of pictures on one 3:2 ratio, each on a thin paper mat with its caption beneath it: three columns on a desktop, two on a tablet, one on a phone. Each picture can do nothing when clicked, open full size, or link to a page, and the pictures can settle in as they scroll into view. Use for the room, the kitchen, the dishes or an event.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -17,12 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Around the kitchen",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "A look inside",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -59,8 +61,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "The room, the bench and the first loaves of the morning, as we found them this week.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"images": {
 			"type": "list",
@@ -108,9 +111,89 @@
 					}
 				}
 			},
-			"default": [],
+			"default": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Brown butter loaf, out of the oven at seven",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The corner table by the window",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday market tomatoes, sliced thick",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Rye starter, fed twice a day",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "An oat milk cortado, poured slowly",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Evening prep in the kitchen",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
 			"max": 24,
-			"titleField": "caption"
+			"titleField": "caption",
+			"sampleDefault": true
 		},
 		"imageEntrance": {
 			"type": "enum",

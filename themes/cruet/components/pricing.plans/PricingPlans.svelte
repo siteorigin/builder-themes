@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Pricing, plain: an eyebrow, a heading and supporting copy, then a list of plans, each with its name, a badge, a
-	 * description, its price (with the words before and after it), what it includes and an action. The plan with a badge
-	 * is the recommended one: it takes a modifier class and the primary button. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Set menus and packages. Each plan hangs from a masthead rule (a heavy line over a light one) as a column of
+	 * its own, no card: its name, a short description, the price set in the display face with the words around it, the
+	 * inclusions as a ruled list and one action. The rows are shared between the plans (subgrid), so the prices and the
+	 * actions sit on one line however long the descriptions are. The plan with a badge is the recommended one: it is
+	 * set on a paper panel with the primary button, and lifts nothing.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -75,12 +76,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	.pricing {
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts read, set at no weight so each tone below can restate them. */
+	:where(.pricing) {
+		--pricing-rule: color-mix(in srgb, currentColor 38%, transparent);
+		--pricing-quiet: var(--so-color-muted);
+		--pricing-label: var(--so-color-brand);
+		--pricing-mark: var(--so-color-olive, var(--so-color-muted));
+		--pricing-panel: var(--so-color-surface);
+	}
 	:where(.pricing--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -90,7 +96,192 @@
 		color: var(--so-color-text);
 	}
 	:where(.pricing--tone-inverse) {
+		--pricing-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--pricing-label: var(--so-color-accent);
+		--pricing-mark: var(--so-color-accent);
+		--pricing-panel: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.pricing__inner {
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	.pricing__intro {
+		display: grid;
+		justify-items: start;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.pricing__eyebrow {
+		margin: 0 0 var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--pricing-label);
+	}
+	.pricing__heading {
+		margin: 0;
+		max-inline-size: 22em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.pricing__lead {
+		margin: var(--so-space-sm) 0 0;
+		max-inline-size: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		color: var(--pricing-quiet);
+	}
+
+	/* The plans: columns that share their rows, so every price and action sits level. */
+	.pricing__plans {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter, var(--so-space-lg));
+		row-gap: 0;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	@media (min-width: 768px) {
+		.pricing__plans {
+			grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+		}
+	}
+	/* Six rows: the badge, the name, the description, the price, the inclusions and the action. */
+	.pricing__plan {
+		display: grid;
+		grid-row: span 6;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		align-content: start;
+		margin-block-end: var(--so-space-2xl);
+		padding-block: var(--so-space-lg) var(--so-space-xl);
+		/* The masthead rule: a heavy line over a light one. */
+		border-block-start: 2px solid currentColor;
+		background: linear-gradient(var(--pricing-rule), var(--pricing-rule)) 0 5px / 100% 1px no-repeat;
+	}
+	/* The recommended plan: a paper panel reaching a little into the gutters, so its text keeps the other columns' edges. */
+	.pricing__plan--featured {
+		margin-inline: calc(-1 * var(--so-space-md));
+		padding-inline: var(--so-space-md);
+		background-color: var(--pricing-panel);
+		border-inline: 1px solid var(--pricing-rule);
+		border-block-end: 1px solid var(--pricing-rule);
+		border-start-start-radius: var(--so-radius-sm);
+		border-start-end-radius: var(--so-radius-sm);
+		border-end-start-radius: var(--so-radius-md);
+		border-end-end-radius: var(--so-radius-md);
+	}
+
+	.pricing__badge {
+		grid-row: 1;
+		justify-self: start;
+		align-self: start;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		margin: 0 0 var(--so-space-sm);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--pricing-label);
+	}
+	.pricing__badge::before {
+		content: '';
+		flex: none;
+		inline-size: 5px;
+		block-size: 5px;
+		background-color: var(--pricing-mark);
+	}
+	.pricing__name {
+		grid-row: 2;
+		margin: 0;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.pricing__description {
+		grid-row: 3;
+		margin: var(--so-space-xs) 0 var(--so-space-lg);
+		max-inline-size: 26em;
+		color: var(--pricing-quiet);
+	}
+
+	/* The price: the display face, tabular figures, the words around it small. */
+	.pricing__price-row {
+		grid-row: 4;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-xs);
+		align-content: start;
+		margin: 0;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px dotted var(--pricing-rule);
+	}
+	.pricing__price {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+	.pricing__prefix,
+	.pricing__period,
+	.pricing__price-note {
+		color: var(--pricing-quiet);
+	}
+	.pricing__price-note {
+		flex-basis: 100%;
+		font-size: var(--so-text-small-size);
+	}
+
+	/* What is included: a short ruled list, like the lines of a menu. */
+	:where(.pricing__plan) :global(.pricing__features) {
+		grid-row: 5;
+		align-self: start;
+	}
+	:where(.pricing__plan) :global(.pricing__features li) {
+		padding-block: var(--so-space-xs);
+		border-block-start: 1px dotted var(--pricing-rule);
+	}
+	:where(.pricing__plan) :global(.pricing__features li::before),
+	:where(.pricing__plan) :global(.pricing__features li::after) {
+		translate: 0 var(--so-space-xs);
+	}
+	:where(.pricing__plan) :global(.pricing__features > *) {
+		margin-block-start: 0;
+	}
+	:where(.pricing__plan) :global(.pricing__action) {
+		grid-row: 6;
+		justify-self: start;
+		align-self: end;
+		margin-block-start: var(--so-space-lg);
+	}
+	@media (max-width: 767px) {
+		:where(.pricing__plan) :global(.pricing__action) {
+			justify-self: stretch;
+		}
 	}
 </style>

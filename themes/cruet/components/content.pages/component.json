@@ -1,21 +1,18 @@
 {
 	"componentId": "content.pages",
 	"contractVersion": 1,
-	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"name": "Page index",
+	"description": "A ruled index of pages of this site in the order you choose, like the contents of a menu: each entry shows its page's title, description and a small picture unless you give it its own, and the whole row is the link. Use for a menu of menus, event types, a directory of services or a set of notes.",
 	"category": "content",
 	"tags": [
-		"portfolio",
-		"projects",
-		"case study",
-		"case studies",
-		"directory",
-		"index",
-		"page list",
 		"pages",
-		"work",
-		"teasers",
-		"listing"
+		"index",
+		"contents",
+		"menu",
+		"directory",
+		"list",
+		"links",
+		"events"
 	],
 	"icon": "layout-list",
 	"properties": {
@@ -259,38 +256,23 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Index",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"columnGap"
 			]
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Entry",
 			"styleControls": [
-				"background",
-				"border",
-				"radius",
-				"shadow",
 				"paddingBlock",
-				"paddingInline",
-				"gap",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"gap"
 			]
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card image",
+			"label": "Entry picture",
 			"styleControls": [
 				"aspectRatio",
 				"radius",
@@ -303,7 +285,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Entry title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -311,7 +293,7 @@
 		},
 		"cardText": {
 			"nodeId": "cardText",
-			"label": "Card description",
+			"label": "Entry description",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -341,7 +323,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "One list"
 				},
 				"two-columns": {
 					"label": "Two columns"

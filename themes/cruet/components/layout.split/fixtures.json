@@ -2,121 +2,106 @@
 	"text-and-callout": {
 		"slots": {
 			"primary": [
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "A heading for the wider column"
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A paragraph or two of the main content goes here, written by the author for this page."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A second paragraph, to show how the column holds more than one."
-				}
+				{ "kind": "text", "tag": "p", "text": "Portions are made for sharing, and anything you cannot finish goes home in a box. Order two or three plates each and let them arrive when they are ready." },
+				{ "kind": "text", "tag": "p", "text": "Tell us about anything you cannot eat when you sit down and we will plan around it." }
 			],
 			"secondary": [
-				{
-					"component": "block.callout"
-				}
+				{ "component": "block.callout" }
 			]
 		},
-		"overrides": {
-			"container": {
-				"base": {
-					"var:primaryShare": 8
-				}
-			}
-		}
+		"overrides": { "container": { "base": { "var:primaryShare": 8 } } }
 	},
-	"pinned-divider": {
-		"variants": {
-			"divider": "line",
-			"sticky": "pin-secondary"
-		},
+	"line-divider-facts": {
 		"slots": {
 			"primary": [
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				}
+				{ "kind": "text", "tag": "p", "text": "We cook for the neighbourhood: soup that follows the market, bread baked each morning and a handful of dishes that never leave the menu." },
+				{ "kind": "text", "tag": "p", "text": "Everything is made in the kitchen you can see from the door." }
 			],
 			"secondary": [
-				{
-					"component": "block.facts"
-				}
+				{ "component": "block.facts" }
 			]
 		},
-		"overrides": {
-			"container": {
-				"base": {
-					"var:primaryShare": 7
-				}
-			}
-		}
+		"variants": { "divider": "line" }
+	},
+	"line-divider-end-muted": {
+		"slots": {
+			"primary": [
+				{ "kind": "text", "tag": "p", "text": "Primary sits second on wide screens and first on a phone." }
+			],
+			"secondary": [
+				{ "component": "block.facts" }
+			]
+		},
+		"variants": { "divider": "line", "side": "end", "tone": "muted" }
+	},
+	"inverse-line": {
+		"slots": {
+			"primary": [
+				{ "kind": "text", "tag": "p", "text": "Dinner is served from five, Tuesday to Sunday, and the bar stays open until the last table leaves." }
+			],
+			"secondary": [
+				{ "component": "block.callout" }
+			]
+		},
+		"variants": { "divider": "line", "tone": "inverse" }
+	},
+	"pinned-divider": {
+		"variants": { "divider": "line", "sticky": "pin-secondary" },
+		"slots": {
+			"primary": [
+				{ "kind": "text", "tag": "p", "text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business." },
+				{ "kind": "text", "tag": "p", "text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business." },
+				{ "kind": "text", "tag": "p", "text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business." },
+				{ "kind": "text", "tag": "p", "text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business." }
+			],
+			"secondary": [
+				{ "component": "block.facts" }
+			]
+		},
+		"overrides": { "container": { "base": { "var:primaryShare": 7 } } }
 	},
 	"long-copy": {
 		"slots": {
 			"primary": [
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				}
+				{ "kind": "text", "tag": "p", "text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business." },
+				{ "kind": "text", "tag": "p", "text": "Supercalifragilisticexpialidocious-sounding-menu-descriptions-with-unbreakable-hyphenated-compounds-must-wrap." }
 			],
 			"secondary": [
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "A heading for the second column"
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				}
+				{ "kind": "text", "tag": "p", "text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should." }
 			]
 		}
+	},
+	"narrow-primary": {
+		"slots": {
+			"primary": [
+				{ "kind": "text", "tag": "p", "text": "The narrowest Primary: three of twelve columns." }
+			],
+			"secondary": [
+				{ "component": "block.facts" }
+			]
+		},
+		"variants": { "divider": "line" },
+		"overrides": { "container": { "base": { "var:primaryShare": 3 } } }
+	},
+	"wide-primary-end": {
+		"slots": {
+			"primary": [
+				{ "kind": "text", "tag": "p", "text": "The widest Primary: nine of twelve columns, on the second side." }
+			],
+			"secondary": [
+				{ "component": "block.callout" }
+			]
+		},
+		"variants": { "side": "end", "divider": "line" },
+		"overrides": { "container": { "base": { "var:primaryShare": 9 } } }
 	},
 	"one-side": {
 		"slots": {
 			"primary": [
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "Only the first column has content"
-				}
+				{ "kind": "text", "tag": "p", "text": "Only the first column has content." }
 			],
 			"secondary": []
-		}
+		},
+		"variants": { "divider": "line" }
 	}
 }

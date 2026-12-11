@@ -2,15 +2,16 @@
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
 	"name": "Testimonials",
-	"description": "Quotes from clients with attribution, where the quote came from, and an optional portrait. One quote can be featured.",
+	"description": "Notes from guests, regulars or clients with a name, where they were and an optional portrait, set on one ruled paper panel at an ordinary reading size. One note can be set large.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
+		"guest book",
+		"notes",
 		"reviews",
 		"quotes",
-		"clients",
-		"feedback",
-		"social proof"
+		"guests",
+		"feedback"
 	],
 	"icon": "quote",
 	"properties": {
@@ -22,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Notes from our guest book",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample quotes: replace them with your clients’ own words, used with their permission.",
+			"default": "Sample notes: replace them with your guests’ own words, used with their permission.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -72,7 +73,7 @@
 				"quote": {
 					"type": "string",
 					"label": "Quote",
-					"default": "A short quote from a client, in their own words.",
+					"default": "Add a note from a guest here, in their own words.",
 					"multiline": true,
 					"required": true,
 					"sampleDefault": true
@@ -80,7 +81,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Client name",
+					"default": "Guest name",
 					"sampleDefault": true
 				},
 				"role": {
@@ -112,9 +113,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "First client",
-					"role": "Their role, organisation",
+					"quote": "Add a note from a regular here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -124,9 +125,9 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Second client",
-					"role": "Their role, organisation",
+					"quote": "Add a note about a birthday, a private dinner or a catered event here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -136,9 +137,9 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Third client",
-					"role": "Their role, organisation",
+					"quote": "Add a note about the takeaway or the counter here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -148,9 +149,9 @@
 				},
 				{
 					"id": "item-4",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fourth client",
-					"role": "Their role, organisation",
+					"quote": "Add a note about the menu or the way you were looked after here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -160,9 +161,9 @@
 				},
 				{
 					"id": "item-5",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fifth client",
-					"role": "Their role, organisation",
+					"quote": "Add a note about the room, the coffee or the first visit here.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -399,8 +400,7 @@
 			"label": "Grid",
 			"styleControls": [
 				"gridTemplate",
-				"gridAutoFlow",
-				"columnGap"
+				"gridAutoFlow"
 			]
 		},
 		"card": {

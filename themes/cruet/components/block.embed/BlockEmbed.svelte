@@ -1,12 +1,8 @@
 <script>
 	/**
-	 * Embed, plain: content from another site and an optional caption, in a figure with nothing around it for the
-	 * column, slot or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
-	 *
-	 * The site's runtime EmbedFrame does the framing: it accepts only an HTTPS address, sandboxes the content at the
-	 * chosen size and, unless the placement turns click-to-load off, loads it only once a visitor presses Show. With no
-	 * address it can use, nothing shows.
+	 * Embed, Cruet's widescreen on a mat: the embedded content (a map, a menu, a booking page) in its frame, sitting in a paper
+	 * mat (a thin padded hairline in the card and dark tones; bare when plain), with the caption beneath it on a dotted
+	 * rule. The load button is a square paper rust mark, not a circle. Its tone is a modifier class.
 	 */
 	import { has } from '../runtime/util.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
@@ -38,23 +34,64 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.embed-block--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	/* The tone's colours, at no weight, so each option below replaces them. */
+	:where(.embed-block) {
+		--embed-block-ink: var(--so-color-text);
+		--embed-block-quiet: var(--so-color-muted);
+		--embed-block-edge: var(--so-color-border);
+		--embed-block-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
+		--embed-block-mat: transparent;
+		--embed-block-pad: 0px;
 	}
 	:where(.embed-block--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
+		--embed-block-mat: var(--so-color-surface);
+		--embed-block-pad: var(--so-space-xs);
 	}
 	:where(.embed-block--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--embed-block-mat: var(--so-color-inverse);
+		--embed-block-pad: var(--so-space-xs);
+		--embed-block-ink: var(--so-color-on-inverse);
+		--embed-block-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--embed-block-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+		--embed-block-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
+	}
+	/* The figure is a paper mat around the picture (in the card and dark tones); plain, it is only the picture. */
+	.embed-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		margin: 0;
+		padding: var(--embed-block-pad);
+		border: 1px solid var(--embed-block-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--embed-block-mat);
+		color: var(--embed-block-ink);
+	}
+	:where(.embed-block--tone-default) {
+		border-color: transparent;
+	}
+	.embed-block__caption {
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-space-2xs) var(--so-space-2xs);
+		border-block-start: 1px dotted var(--embed-block-rule);
+		color: var(--embed-block-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+	:where(.embed-block--tone-default) .embed-block__caption {
+		padding-inline: 0;
+	}
+	/* design-lint-allow selector-weight: the runtime frame's rules weigh two classes, so these double the class to match */
+	:where(.embed-block) :global(.so-embed__frame.so-embed__frame) {
+		border-radius: var(--so-radius-sm);
+		border-color: var(--embed-block-edge);
+		background: var(--so-color-surface-alt);
+	}
+	/* design-lint-allow selector-weight: matches the runtime frame's weight */
+	:where(.embed-block) :global(.so-embed__icon.so-embed__icon) {
+		border-radius: var(--so-radius-sm);
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */

@@ -1,9 +1,9 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Around the kitchen",
+			"heading": "A long look inside the dining room, the pass and the back bench, set out for the whole neighbourhood to see",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more words than its defaults give. The long table, the walk-in, the window seats and the first loaves of the morning all wrap as they should.",
 			"images": [
 				{
 					"id": "item-1",
@@ -11,7 +11,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"caption": "Saturday's long table for twenty-two, set the night before with the good linen, candles lit at six and the first bread on the board by quarter past",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -37,7 +37,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the third picture",
+					"caption": "The pastry case",
 					"action": "none",
 					"link": {
 						"type": "none",
@@ -63,7 +63,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the fifth picture",
+					"caption": "Fennel and orange, shaved thin",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -76,33 +76,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the sixth picture",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-7",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "",
-					"action": "image",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-8",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"caption": "A caption for the eighth picture",
+					"caption": "Dinner service, a quarter to seven",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -112,10 +86,9 @@
 			]
 		}
 	},
-	"settle-in": {
+	"many-items": {
 		"props": {
-			"heading": "A heading for this section",
-			"imageEntrance": "settle",
+			"heading": "Twelve pictures from the spring",
 			"images": [
 				{
 					"id": "item-1",
@@ -123,7 +96,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the first picture",
+					"caption": "Brown butter loaf, out of the oven at seven",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -136,7 +109,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the second picture",
+					"caption": "The corner table by the window",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -149,7 +122,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the third picture",
+					"caption": "Saturday market tomatoes, sliced thick",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -162,7 +135,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the fourth picture",
+					"caption": "Rye starter, fed twice a day",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -175,7 +148,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the fifth picture",
+					"caption": "An oat milk cortado, poured slowly",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -188,20 +161,99 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the sixth picture",
+					"caption": "Evening prep in the kitchen",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Cardamom buns",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The back garden",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Pickles, a week in",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Opening day",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Lunch counter",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Flour, by the sack",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
-			]
+			],
+			"eyebrow": "",
+			"lead": ""
 		}
 	},
-	"one-item": {
+	"no-captions": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"heading": "Pictures without captions",
 			"images": [
 				{
 					"id": "item-1",
@@ -209,21 +261,220 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "A caption for the first picture",
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
 					"action": "image",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
-			]
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"settle-in": {
+		"props": {
+			"heading": "Settle in",
+			"imageEntrance": "settle",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Brown butter loaf, out of the oven at seven",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The corner table by the window",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday market tomatoes, sliced thick",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Rye starter, fed twice a day",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "One picture",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The corner table by the window",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-heading": {
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Brown butter loaf, out of the oven at seven",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The corner table by the window",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday market tomatoes, sliced thick",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"lead": ""
 		}
 	},
 	"empty": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"images": []
+			"heading": "Nothing here yet",
+			"images": [],
+			"eyebrow": "",
+			"lead": ""
 		}
 	}
 }

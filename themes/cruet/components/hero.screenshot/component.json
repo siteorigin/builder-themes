@@ -2,34 +2,31 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "An opening for a page that shows the product: a heading, supporting copy and up to two actions with a large framed picture, such as a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"description": "An opening for a page built on one wide picture: a centred masthead (a double rule, an eyebrow, a heading, supporting text and up to two actions) over a photograph of the table or the room, on a paper mat with a plate line (Window) or bare (Plain), with a caption under it.",
 	"category": "hero",
 	"tags": [
 		"hero",
 		"banner",
 		"screenshot",
-		"product",
-		"app",
-		"software",
-		"dashboard",
 		"preview",
-		"demo",
 		"intro",
-		"landing"
+		"landing",
+		"photo",
+		"restaurant"
 	],
 	"icon": "app-window",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "From the kitchen",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"default": "A long table, set for supper",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +83,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "Share plates and a short wine list in a room that smells of bread, Tuesday to Sunday from five. Come with friends or come alone; there is always a seat at the long table.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -128,22 +125,22 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A wide natural-light photograph of the table, the room or the counter. It shows at 2:1 on wide screens and taller on a phone, around its Image focus. Left empty, a quiet paper panel takes its place.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
-			"label": "Window title",
-			"default": "Window title",
-			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
+			"label": "Plate line",
+			"default": "The long table, Friday at seven",
+			"description": "Shown above the picture on its mat when the frame is the Window, such as the room or the occasion. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
-			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
+			"default": "The long table by the window, laid for Friday supper.",
+			"description": "A short line under the picture, such as when the photograph was taken or which dish it shows.",
 			"group": "Picture",
 			"sampleDefault": true
 		}
@@ -282,7 +279,7 @@
 		},
 		"content": {
 			"nodeId": "content",
-			"label": "Introduction",
+			"label": "Masthead",
 			"styleControls": [
 				"maxWidth",
 				"rowGap",
@@ -408,7 +405,7 @@
 		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Screenshot",
+			"label": "Picture",
 			"styleControls": [
 				"width",
 				"maxWidth",
@@ -418,7 +415,7 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Frame",
+			"label": "Mat",
 			"styleControls": [
 				"radius",
 				"shadow",
@@ -477,13 +474,13 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "default",
+			"default": "centered",
 			"options": {
-				"default": {
-					"label": "Split introduction"
-				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Centred masthead"
+				},
+				"split": {
+					"label": "Heading beside text"
 				}
 			}
 		},
@@ -493,7 +490,7 @@
 			"default": "window",
 			"options": {
 				"window": {
-					"label": "Window"
+					"label": "Mat with plate line"
 				},
 				"plain": {
 					"label": "Plain"

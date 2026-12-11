@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Signup form, plain: a block for a column, a grid cell or a slot, with an eyebrow, a heading and supporting copy,
-	 * then the form's fields (an email address to start with), an optional privacy notice and the send button, with the
-	 * form's own messages under it. It is the contact form's code in a block, and its tone options are modifier classes
-	 * for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Signup form, Cruet's seasonal notes list: a ruled paper panel (the masthead's double rule across its top) with the
+	 * eyebrow, heading and a line on what people receive set at its start, and the form beside it (stacked below), each
+	 * field a labelled hairline rectangle, with the form's honest messages under the button. It is the contact form's code
+	 * in a block, and its tone options are modifier classes (paper, soft band or the dark brown).
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -29,7 +29,7 @@
 		eyebrow = '',
 		heading = 'Get our newsletter',
 		headingLevel = 'h3',
-		lead = 'A sentence on what people receive when they sign up, and how often.',
+		lead = 'Seasonal notes: a short email when the menu changes, about once a month. Reply to any of them and we will read it.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -421,6 +421,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
+		<div class="so-form__body">
 		<form
 			class="so-form__form"
 			method="POST"
@@ -522,26 +523,319 @@
 			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
+		</div>
 	</div>
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.so-form--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	/* The tone's colours, at no weight, so each option below replaces them. */
+	:where(.so-form) {
+		--signup-ground: var(--so-color-surface);
+		--signup-ink: var(--so-color-text);
+		--signup-quiet: var(--so-color-muted);
+		--signup-edge: var(--so-color-border);
+		--signup-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
+		--signup-mark: var(--so-color-olive, var(--so-color-muted));
 	}
 	:where(.so-form--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+		--signup-ground: var(--so-color-surface-alt);
 	}
 	:where(.so-form--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--signup-ground: var(--so-color-inverse);
+		--signup-ink: var(--so-color-on-inverse);
+		--signup-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--signup-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+		--signup-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
+		--signup-mark: var(--so-color-accent);
+	}
+	.so-form {
+		padding: var(--so-space-lg);
+		border: 1px solid var(--signup-edge);
+		border-block-start: 3px double var(--signup-ink);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--signup-ground);
+		color: var(--signup-ink);
+	}
+	:where(.so-form) {
+		--signup-field-edge: color-mix(in srgb, var(--signup-ink) 52%, transparent);
+		--signup-field-ground: var(--so-color-background);
+		--signup-error: var(--so-color-error);
+	}
+	:where(.so-form--tone-muted) {
+		--signup-field-ground: var(--so-color-surface);
+	}
+	:where(.so-form--tone-inverse) {
+		--signup-field-ground: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--signup-error: var(--so-color-error-on-inverse);
+	}
+	@media (min-width: 600px) {
+		.so-form {
+			padding: var(--so-space-xl);
+		}
+	}
+	/* The intro and the form side by side while they fit; stacked, the intro first. */
+	.so-form__inner {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+		gap: var(--so-space-lg) var(--so-space-xl);
+		align-items: start;
+	}
+	.so-form__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-inline-size: 0;
+	}
+	.so-form__eyebrow {
+		margin: 0;
+		color: var(--signup-quiet);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.so-form__heading {
+		margin: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	.so-form__lead {
+		margin: 0;
+		max-inline-size: 46ch;
+		color: var(--signup-quiet);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		overflow-wrap: anywhere;
+	}
+	:where(.so-form--tone-default, .so-form--tone-muted) .so-form__lead {
+		color: var(--signup-ink);
+	}
+	.so-form__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-inline-size: 0;
+	}
+	.so-form__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		margin: 0;
+	}
+	.so-form__field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	.so-form__label {
+		padding: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h2-weight);
+		overflow-wrap: anywhere;
+	}
+	.so-form__required {
+		margin-inline-start: 0.2em;
+		color: var(--signup-quiet);
+	}
+	/* The controls: near-square hairline rectangles on a field ground, with an edge dark enough to see. */
+	.so-form__control {
+		box-sizing: border-box;
+		inline-size: 100%;
+		min-block-size: 3rem;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border: 1px solid var(--signup-field-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--signup-field-ground);
+		color: var(--signup-ink);
+		font: inherit;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	textarea.so-form__control {
+		min-block-size: 7rem;
+		resize: vertical;
+	}
+	.so-form__control::placeholder {
+		color: var(--signup-quiet);
+		opacity: 1;
+	}
+	.so-form__control:where([aria-invalid='true']) {
+		border-color: var(--signup-error);
+		border-width: 2px;
+	}
+	.so-form__control:where([readonly]) {
+		color: var(--signup-quiet);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.so-form__control {
+			transition: border-color 160ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	@media (hover: hover) {
+		.so-form__control:where(:hover) {
+			border-color: var(--signup-ink);
+		}
+	}
+	.so-form__control:where(:focus) {
+		border-color: var(--signup-ink);
+	}
+	/* Choices: each a 44px row with a square tick box, as plain words (never colour alone). */
+	.so-form__choices {
+		min-inline-size: 0;
+	}
+	.so-form__option {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-block-size: 2.75rem;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.so-form__option-text {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+	/* The tick box is a 44px target that draws a 1.25rem square (a circle for a single choice) with a tick when set. */
+	.so-form__toggle {
+		position: relative;
+		flex: none;
+		display: grid;
+		place-items: center;
+		inline-size: 2.75rem;
+		block-size: 2.75rem;
+		margin: 0;
+		margin-inline: -0.75rem calc(-1 * var(--so-space-xs));
+		padding: 0;
+		appearance: none;
+		background: none;
+		cursor: pointer;
+	}
+	.so-form__toggle::before {
+		content: '';
+		box-sizing: border-box;
+		inline-size: 1.25rem;
+		block-size: 1.25rem;
+		border: 1px solid var(--signup-field-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--signup-field-ground);
+	}
+	.so-form__toggle:where([type='radio'])::before {
+		border-radius: var(--so-radius-pill);
+	}
+	.so-form__toggle:where(:checked)::before {
+		border-color: var(--so-surface-ink, var(--so-color-brand));
+		background-color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.so-form__toggle::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 50%;
+		inline-size: 0.35rem;
+		block-size: 0.65rem;
+		border: solid var(--so-surface-ink-text, var(--so-color-on-brand));
+		border-width: 0;
+		border-inline-end-width: 2px;
+		border-block-end-width: 2px;
+		transform: translate(-50%, -62%) rotate(45deg);
+		opacity: 0;
+	}
+	.so-form__toggle:where(:checked)::after {
+		opacity: 1;
+	}
+	.so-form__toggle:where([type='radio'])::after {
+		inline-size: 0.5rem;
+		block-size: 0.5rem;
+		border: 0;
+		border-radius: var(--so-radius-pill);
+		background-color: var(--so-surface-ink-text, var(--so-color-on-brand));
+		transform: translate(-50%, -50%);
+	}
+	/* The spam trap holds a field no person sees: no size, so it is never a target. */
+	:where(.so-form__trap) input {
+		inline-size: 0;
+		block-size: 0;
+		padding: 0;
+		border: 0;
+	}
+	.so-form__hint {
+		margin: 0;
+		color: var(--signup-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	/* What is wrong is said in words under the field, in the error colour for its ground. */
+	.so-form__error {
+		margin: 0;
+		color: var(--signup-error);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h2-weight);
+	}
+	:where(.so-form__form) :global(.so-form__privacy) {
+		color: var(--signup-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.so-form__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm);
+	}
+	.so-form__send:where([aria-disabled='true']) {
+		cursor: progress;
+	}
+	/* The messages under the button stay in the page for screen readers and show only when they say something. */
+	.so-form__messages {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.so-form__status {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+	.so-form__status:where(:empty) {
+		display: none;
+	}
+	/* Not yet connected: a plainly marked, dashed note, so it never reads as a working form's message. */
+	.so-form__status--setup {
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border: 1px dashed var(--signup-field-edge);
+		border-radius: var(--so-radius-sm);
+		color: var(--signup-quiet);
+	}
+	.so-form__status--sending {
+		color: var(--signup-quiet);
+	}
+	.so-form__status--sent {
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px dotted var(--signup-rule);
+		font-weight: var(--so-text-h2-weight);
+	}
+	.so-form__status--error {
+		color: var(--signup-error);
+		font-weight: var(--so-text-h2-weight);
 	}
 </style>

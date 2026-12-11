@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "An opening for a page with a large image: an eyebrow, a heading, supporting copy and up to two actions, the image placed first or last.",
+	"description": "The opening of a page as a printed menu's masthead: an eyebrow, a heading, supporting text and up to two actions on a paper card hung from a double rule, beside a 3:2 picture on a paper mat, the picture placed first or last. Without a picture the picture's side is a quiet paper panel.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -18,14 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Dinner, Tuesday to Sunday",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Seasonal plates from an open kitchen",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,7 +82,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "A short menu that follows the market, a long table by the window and a kitchen you can watch. Walk in, or hold a table for the evening.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -124,7 +124,8 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "A natural-light photograph of the food or the room, about 3:2. It sits on a thin paper mat. Left empty, a quiet paper panel takes its place on wide screens."
 		}
 	},
 	"copyFields": [
@@ -274,10 +275,15 @@
 		},
 		"content": {
 			"nodeId": "content",
-			"label": "Copy",
+			"label": "Masthead card",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -355,7 +361,7 @@
 		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Image container",
+			"label": "Picture mat",
 			"styleControls": [
 				"aspectRatio"
 			]
@@ -409,10 +415,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Image last on wide screens"
+					"label": "Picture last on wide screens"
 				},
 				"media-start": {
-					"label": "Image first on wide screens"
+					"label": "Picture first on wide screens"
 				}
 			}
 		}

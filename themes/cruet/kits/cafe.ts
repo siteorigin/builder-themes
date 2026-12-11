@@ -1,0 +1,284 @@
+/**
+ * The Morning Crumb kit: a neighbourhood café and bakery. Home opens on the name and what is baked, then the address
+ * and hours, signature products, a short menu, the story, how to visit and the advance-order enquiry. Seasonal notes
+ * are an editorial collection with two sample entries. Pages: Home `/`, Menu `/menu/`, Our story `/our-story/`,
+ * Locations and hours `/visit/`, Catering and orders `/orders/`, and the notes collection at `/notes/` (an index and
+ * a page for each note). Every address is a kit page or the collection, never both.
+ */
+import type { SiteKit } from '@catalogue/content';
+import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { choices, dark, faqs, field, hours, inSection, intro, muted } from './shared';
+
+const NOTES = '@collection:notes';
+const PHONE = { phone: '+1 555 0177', phoneLink: { type: 'tel', target: '+15550177' } };
+
+const WEEK = hours(['Monday', 'Closed'], ['Tuesday to Friday', '7 am to 3 pm'], ['Saturday', '8 am to 3 pm'], ['Sunday', '8 am to 2 pm']);
+const HOURS_NOTE = 'Times are local. The cabinet fills from 7 am and the sourdough is usually gone by noon.';
+
+const MENU = [
+  { category: 'Coffee and tea', name: 'Flat white', price: '$4.50', description: 'Two shots of our house espresso with steamed milk.', tags: '' },
+  { category: 'Coffee and tea', name: 'Filter coffee', price: '$3.50', description: 'Brewed to order; ask what is in the pot.', tags: '' },
+  { category: 'Coffee and tea', name: 'Cardamom latte', price: '$5.50', description: 'Espresso, steamed milk and a pinch of ground cardamom.', tags: 'Seasonal' },
+  { category: 'Coffee and tea', name: 'Loose-leaf tea', price: '$4', description: 'By the pot, with a second water.', tags: '' },
+  { category: 'Bakes', name: 'Butter croissant', price: '$4', description: 'Folded over two days. Baked from 6 am.', tags: '' },
+  { category: 'Bakes', name: 'Cardamom bun', price: '$4.50', description: 'Glazed and warm from the oven on Saturdays and Sundays.', tags: 'Seasonal' },
+  { category: 'Bakes', name: 'Almond croissant', price: '$5', description: 'Filled with almond cream and baked twice.', tags: '' },
+  { category: 'Bakes', name: 'Sourdough loaf', price: '$9', description: 'The long-fermented house loaf; order a day ahead to be sure.', tags: '' },
+  { category: 'Savoury', name: 'Cheese and chive scone', price: '$4.50', description: 'Best eaten warm.', tags: 'Vegetarian' },
+  { category: 'Savoury', name: 'Toast with ricotta and honey', price: '$8', description: 'Thick slices of sourdough, whipped ricotta and local honey.', tags: 'Vegetarian' },
+  { category: 'Savoury', name: 'Ham and gruyère toastie', price: '$10', description: 'On sourdough, with a small pickle.', tags: '' },
+  { category: 'Cold', name: 'Fresh orange juice', price: '$5', description: 'Squeezed to order.', tags: '' },
+  { category: 'Cold', name: 'Iced coffee', price: '$4.50', description: 'Poured over ice, with milk on the side if you like.', tags: '' },
+  { category: 'Cold', name: 'Sparkling water', price: '$3', description: '', tags: '' }
+];
+
+export const CAFE_KIT: SiteKit = siteKit(
+  {
+    id: 'morning-crumb',
+    name: 'Morning Crumb',
+    description: 'A neighbourhood café and bakery: what is baked today, the hours and address up front, a short menu and an advance-order enquiry.',
+    siteTypes: ['hospitality', 'shop'],
+    tags: ['cafe', 'bakery', 'coffee', 'breakfast', 'pastry', 'advance orders'],
+    siteDescription: '{siteName} is a neighbourhood bakery and café. See what is baked, find us and order ahead.',
+    variation: 'neighbourhood-bakery',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: bread, buns and coffee from a neighbourhood bakery.' }, (b) => [
+        // 1. The name and what is baked.
+        b.place('hero.split', {
+          eyebrow: 'Bakery and café, open from 7 am',
+          heading: 'Bread, buns and coffee, baked here every morning',
+          lead: 'Sourdough from a long ferment, butter pastries folded over two days and coffee to go with them.',
+          primaryLabel: 'See the menu',
+          primaryLink: pageLink('menu'),
+          secondaryLabel: 'Order ahead',
+          secondaryLink: pageLink('orders'),
+          image: sampleImage('bakery-counter', 'A glass counter of croissants, buns and sourdough loaves in morning light')
+        }, { variant: { layout: 'media-start' } }),
+        // 2. Address and the week's hours.
+        b.place('visit.strip', {
+          eyebrow: 'Come by',
+          heading: 'On Cooper Street, from 7 am',
+          address: '9 Cooper Street\nOld Market',
+          addressNote: 'Next to the flower stall. Step-free entrance.',
+          addressLabel: 'Hours and directions',
+          addressLink: pageLink('visit'),
+          hours: WEEK,
+          hoursNote: HOURS_NOTE,
+          contactHeading: 'Ordering a cake or loaves?',
+          contactText: 'Tell us the day and what you need; we reply to confirm.',
+          ...PHONE,
+          primaryLabel: 'Order ahead',
+          primaryLink: pageLink('orders')
+        }),
+        // 3. Signature products.
+        b.place('features.grid', {
+          eyebrow: 'Baked today',
+          heading: 'What the counter is known for',
+          lead: 'What is in the cabinet changes by the day. These are the ones we bake most mornings.',
+          items: [
+            { image: sampleImage('sourdough', 'A sourdough loaf cut open to show its crumb'), title: 'Long-ferment sourdough', description: 'A slow, open-crumbed loaf with a dark crust.', linkLabel: '', link: { type: 'none', target: '' } },
+            { image: sampleImage('buns', 'A tray of glazed cardamom buns'), title: 'Cardamom buns', description: 'Glazed, warm and gone by noon at the weekend.', linkLabel: '', link: { type: 'none', target: '' } },
+            { image: sampleImage('coffee-croissant', 'A flat white and a croissant on a marble table'), title: 'Butter croissants', description: 'Folded over two days, baked from 6 am.', linkLabel: '', link: { type: 'none', target: '' } },
+            { image: sampleImage('pastry-case', 'Fruit tarts and almond croissants in the pastry case'), title: 'Tarts and almond croissants', description: 'Seasonal fruit, almond cream and a crisp case.', linkLabel: '', link: { type: 'none', target: '' } }
+          ]
+        }, { variant: { layout: 'four-columns' } }),
+        // 4. The menu in brief.
+        b.place('pricing.menu', {
+          eyebrow: 'The short menu',
+          heading: 'Coffee, bakes and a little lunch',
+          lead: 'The full list, in categories, with prices.',
+          items: MENU.slice(0, 11),
+          note: 'Please tell us about any allergy before you order. Seasonal items change through the year.'
+        }, muted),
+        // 5. The story.
+        b.place('content.media', {
+          eyebrow: 'Our story',
+          heading: 'Baked before the street is awake',
+          note: 'Cooked on the day, sold until it is gone.',
+          body: ['The first bakers are in at four. By seven the cabinet is full and the first coffee is going out. What is left at closing goes to a neighbour’s freezer, not the bin.'],
+          points: [{ text: 'Long-fermented sourdough' }, { text: 'Butter pastry, folded by hand' }, { text: 'Small batches, baked through the morning' }],
+          image: sampleImage('dough-hands', 'Hands shaping dough on a floured wooden bench'),
+          actionLabel: 'Read our story',
+          actionLink: pageLink('our-story'),
+          linkLabel: '',
+          link: { type: 'none', target: '' }
+        }, { variant: { layout: 'media-end' } }),
+        // 6. Seasonal notes, from the collection.
+        b.place('blog.posts', { collection: NOTES, eyebrow: 'Seasonal notes', heading: 'This season at the counter', lead: '', count: 2, columns: '2', showAuthor: false, showCategories: false, showReadMore: true, readMoreLabel: 'Read the note' }, { variant: { layout: 'grid' } }),
+        // 7. Visit information.
+        b.place('contact.details', {
+          eyebrow: 'Visit',
+          heading: 'Come in, or ring ahead',
+          lead: 'We are a counter and eight seats. Dogs welcome on the pavement benches.',
+          items: [
+            { icon: 'map-pin', label: 'Address', value: '9 Cooper Street, Old Market', link: { type: 'page', target: '@page:visit' } },
+            { icon: 'clock', label: 'Hours', value: 'Tuesday to Sunday, from 7 am (Saturday and Sunday from 8 am)', link: { type: 'page', target: '@page:visit' } },
+            { icon: 'phone', label: 'Phone', value: '+1 555 0177', link: { type: 'tel', target: '+15550177' } }
+          ]
+        }, muted),
+        // 8. The enquiry.
+        b.place('cta.banner', {
+          eyebrow: 'Advance orders',
+          heading: 'Birthday cake, loaves for a party, a box for the office',
+          lead: 'Tell us what you need and the day you need it. We reply to confirm, and we ask for a day or two of notice.',
+          primaryLabel: 'Order ahead',
+          primaryLink: pageLink('orders'),
+          secondaryLabel: ''
+        }, dark)
+      ]),
+      kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu at {siteName}: coffee, bakes, savoury and cold drinks, with prices.' }, (b) => [
+        intro(b, { eyebrow: 'The menu', lead: 'Coffee from 7 am, the cabinet from the oven, and a little lunch until we close.' }),
+        b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', items: MENU, note: 'Please tell us about any allergy before you order. Seasonal items change through the year; the sourdough sells out, so order ahead if you need a loaf.' }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Need a loaf or a cake for a day?', lead: 'Order ahead with a day or two of notice.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: '' }, muted)
+      ]),
+      kitPage({ key: 'our-story', title: 'Our story', route: '/our-story/', description: 'How {siteName} bakes and why.' }, (b) => [
+        intro(b, { eyebrow: 'Our story', lead: 'A small bakery that wanted to be the one on the corner.' }),
+        b.place('content.media', {
+          eyebrow: 'The bakery',
+          heading: 'Slow dough, short list',
+          note: 'Made here, every morning.',
+          body: ['The bakery is a long room with a big oven and a counter at the front. We mix the sourdough the afternoon before and let it rise overnight, and the pastry is folded by hand across two days.', 'We keep the list short so that everything on it is good: a few breads, a few pastries, coffee and a little lunch.'],
+          points: [{ text: 'Sourdough mixed the day before' }, { text: 'Pastry folded over two days' }, { text: 'Coffee roasted by a small roaster nearby' }],
+          image: sampleImage('dough-hands', 'Hands shaping dough on a floured wooden bench'),
+          actionLabel: '',
+          linkLabel: ''
+        }, { variant: { layout: 'media-end' } }),
+        b.place('media.gallery', {
+          eyebrow: 'The room',
+          heading: 'A morning in pictures',
+          lead: 'The oven, the counter and the room before it fills.',
+          images: [
+            { image: sampleImage('cafe-interior', 'A small café with window seating and a long counter'), caption: 'The room, just after opening', action: 'image' },
+            { image: sampleImage('buns', 'A tray of glazed cardamom buns'), caption: 'Cardamom buns out of the oven', action: 'image' },
+            { image: sampleImage('sourdough', 'A sourdough loaf cut open'), caption: 'Sourdough, cut open', action: 'image' }
+          ]
+        }, muted),
+        b.place('cta.banner', { eyebrow: '', heading: 'Come by for breakfast', lead: 'Open Tuesday to Sunday from 7 am.', primaryLabel: 'Hours and directions', primaryLink: pageLink('visit'), secondaryLabel: '' })
+      ]),
+      kitPage({ key: 'visit', title: 'Locations and hours', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
+        intro(b, { eyebrow: 'Visit', lead: 'One counter, eight seats and a bench outside.' }),
+        b.place('visit.strip', {
+          eyebrow: '',
+          heading: '',
+          addressHeading: 'Our location',
+          address: '9 Cooper Street\nOld Market',
+          addressNote: 'Next to the flower stall. Step-free entrance and a low counter at one end.',
+          hours: WEEK,
+          hoursNote: HOURS_NOTE,
+          contactHeading: 'Call or order ahead',
+          contactText: 'Ring during opening hours, or use the order page.',
+          ...PHONE,
+          primaryLabel: 'Order ahead',
+          primaryLink: pageLink('orders')
+        }),
+        b.place('media.map', { eyebrow: '', heading: 'On the map', address: '9 Cooper Street, Old Market' }, muted),
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'Before you come',
+          items: faqs(
+            ['Do you take reservations?', 'No. We are a counter with a few tables, so it is first come, first served. For a group, order food ahead and we will have it ready.'],
+            ['Can I bring my dog?', 'Dogs are welcome at the benches on the pavement. Water bowls are by the door.'],
+            ['Do you have oat or other plant milks?', 'We stock oat milk. Ask at the counter if you need something else.'],
+            ['Is there step-free access?', 'Yes. The door is level with the pavement, and one end of the counter is lower.'],
+            ['Can I pay by card?', 'Yes, by card or cash.']
+          )
+        })
+      ]),
+      kitPage({ key: 'orders', title: 'Catering and orders', route: '/orders/', description: 'Order cakes, loaves and boxes ahead from {siteName}.' }, (b) => [
+        intro(b, { eyebrow: 'Advance orders', lead: 'Order ahead for loaves, cakes and boxes. We ask for at least two days of notice and reply to confirm.' }),
+        // What to know before asking: notice, collection and what is confirmed.
+        inSection(b, b.place('block.facts', {
+          heading: 'Before you order',
+          items: [
+            { label: 'Notice', value: 'Two days for loaves and boxes; a week for a celebration cake' },
+            { label: 'Collection', value: 'From the counter at 9 Cooper Street, in our opening hours' },
+            { label: 'Confirmation', value: 'We reply to confirm what we can bake and the price; nothing is ordered until then' },
+            { label: 'Allergies', value: 'Tell us in the enquiry; we cannot promise a kitchen free of any allergen' }
+          ]
+        })),
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Order enquiry',
+          lead: 'Start with the day you would like to collect. This is an enquiry: nothing is ordered until we confirm it with you.',
+          fields: [
+            field('Day you would like to collect', 'date', 'date', { required: true, group: 'Your order' }),
+            field('What you need', 'order', 'textarea', { required: true, placeholder: 'For example: one carrot cake for 10, and four sourdough loaves' }),
+            field('Number of people', 'people', 'number', { minNumber: '1' }),
+            field('Collect or deliver', 'fulfilment', 'select', { options: choices('Collect from the bakery', 'Ask about delivery') }),
+            field('Your name', 'name', 'text', { required: true, group: 'About you' }),
+            field('Email', 'email', 'email', { required: true }),
+            field('Phone', 'phone', 'tel'),
+            field('Allergies or dietary needs', 'dietary', 'textarea', { group: 'Anything else' })
+          ],
+          endpoint: '',
+          accessKey: '',
+          submitLabel: 'Send enquiry'
+        }),
+        b.place('content.steps', {
+          eyebrow: 'How it works',
+          heading: 'From your message to the box',
+          lead: 'Two days of notice is usually enough; for a big order or a celebration cake, give us a week.',
+          steps: [
+            { title: 'Tell us what you need', description: 'The day, what and how many, and anything you cannot eat.' },
+            { title: 'We reply to confirm', description: 'We confirm what we can bake, the price and when to collect.' },
+            { title: 'Collect it at the counter', description: 'Your order is boxed and labelled with your name.' }
+          ],
+          actionLabel: '',
+          actionLink: { type: 'none', target: '' }
+        }, muted)
+      ])
+    ],
+    collections: [
+      {
+        key: 'notes',
+        settings: {
+          name: 'Seasonal notes',
+          singularName: 'Note',
+          route: '/notes/',
+          kind: 'editorial',
+          taxonomies: { categories: { label: 'Categories', terms: { seasonal: { label: 'Seasonal' }, bakery: { label: 'In the bakery' } } } }
+        },
+        entryLayout: 'article',
+        entries: [
+          {
+            title: 'Cardamom buns are back for the cold months',
+            terms: { categories: ['seasonal'] },
+            publishedAt: '2026-10-05',
+            draft: false,
+            authors: [{ credit: 'The bakery' }],
+            excerpt: 'From this weekend, glazed cardamom buns on Saturdays and Sundays, until the weather turns.',
+            featuredImage: sampleRef('buns'),
+            body: ['Cardamom buns come out of the oven at eight on Saturdays and Sundays through the cold months.', 'They sell out early, so come before noon, or add some to an advance order.'].join('\n\n')
+          },
+          {
+            title: 'A small change to our Sunday hours',
+            terms: { categories: ['bakery'] },
+            publishedAt: '2026-09-14',
+            draft: false,
+            authors: [{ credit: 'The bakery' }],
+            excerpt: 'Sundays now run from 8 am to 2 pm, so the ovens can rest in the afternoon.',
+            featuredImage: sampleRef('cafe-interior'),
+            body: 'We are open 8 am to 2 pm on Sundays. The hours on this site always show the current times.'
+          }
+        ]
+      }
+    ]
+  },
+  {
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Order ahead', ctaLink: pageLink('orders') })],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: 'Bread, buns and coffee, baked here every morning.',
+        contactHeading: 'Find us',
+        contact: [
+          { label: '9 Cooper Street, Old Market', link: { type: 'page', target: '@page:visit' } },
+          { label: '+1 555 0177', link: { type: 'tel', target: '+15550177' } },
+          { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
+        ],
+        copyright: '© {year} {siteName}.'
+      })
+    ]
+  }
+);
+

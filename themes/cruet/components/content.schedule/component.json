@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time, a title, optional details and place, grouped under day headings, in the order the author sets.",
+	"description": "A text schedule of dated rows, such as a food truck's stops or dated opening hours: each with its time, a title, optional details, the place and a directions link, grouped under their day. On a phone the rows become small cards.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -25,13 +25,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Food truck",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Schedule",
+			"default": "Find us this week",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -70,7 +71,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what the schedule covers and where it happens.",
+			"default": "Stops can change with the weather. When one does, we post the change here first.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -112,53 +113,87 @@
 					"label": "Place",
 					"default": "",
 					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "Words for a link at the place, such as Get directions. It shows only once it has a link."
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"day": "First day",
-					"time": "9:00",
-					"title": "First item",
-					"details": "A sentence or two about the first item.",
-					"place": "First place"
+					"day": "Thursday, 12 June",
+					"time": "11:30–14:00",
+					"title": "Harbour market",
+					"details": "Lunch window: tacos, rice bowls and cold brew.",
+					"place": "Quay Street, by the fish stalls",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
-					"time": "10:00–11:00",
-					"title": "Second item",
-					"details": "A sentence or two about the second item.",
-					"place": ""
+					"day": "Thursday, 12 June",
+					"time": "17:30–21:00",
+					"title": "Brewhouse yard",
+					"details": "Dinner service. The window closes when the food runs out.",
+					"place": "14 Mill Lane",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
 				},
 				{
 					"id": "item-3",
-					"day": "First day",
-					"time": "11:30",
-					"title": "Third item",
-					"details": "",
-					"place": ""
+					"day": "Friday, 13 June",
+					"time": "12:00–15:00",
+					"title": "Riverside park",
+					"details": "Picnic boxes to take down to the water.",
+					"place": "Bridge entrance, near the bandstand",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
 				},
 				{
 					"id": "item-4",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Fourth item",
-					"details": "A sentence or two about the fourth item.",
-					"place": "Second place"
-				},
-				{
-					"id": "item-5",
-					"day": "Second day",
-					"time": "10:00–11:00",
-					"title": "Fifth item",
-					"details": "",
-					"place": ""
+					"day": "Saturday, 14 June",
+					"time": "09:00–13:00",
+					"title": "Saturday farmers market",
+					"details": "Breakfast burritos and the last of the blood orange sodas.",
+					"place": "Next to the clock tower",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 80,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"emptyText": {
+			"type": "string",
+			"label": "Text when there are no stops",
+			"default": "Schedule to be announced. The next stops are not set yet.",
+			"multiline": true,
+			"group": "Text",
+			"description": "Shown in place of the list while it has no items, so an empty week says so instead of showing nothing."
 		},
 		"actionLabel": {
 			"type": "string",
@@ -184,7 +219,8 @@
 		"items.title",
 		"items.details",
 		"items.place",
-		"actionLabel"
+		"actionLabel",
+		"emptyText"
 	],
 	"outline": {
 		"buttonsOnly": true,
@@ -203,6 +239,27 @@
 							"id": "md-body",
 							"tag": "div",
 							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-directions",
+											"link": {
+												"$item": "actionLink"
+											},
+											"label": {
+												"$item": "actionLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "actionLabel"
+											}
+										}
+									]
+								},
 								{
 									"kind": "link",
 									"id": "action",

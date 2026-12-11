@@ -1,20 +1,106 @@
 {
-	"long-copy": {
+	"with-actions": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"frameTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"primaryLabel": "Reserve a table",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/reserve"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "See the menu",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/secondary"
+				"target": "https://example.com/menu"
 			}
+		}
+	},
+	"split-with-actions": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"plain-frame": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"inverse-plain": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"frame": "plain"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A Sunday supper club for the whole neighbourhood, every other week",
+			"heading": "Slow-braised short rib with horseradish gremolata, charred leeks and the last of the autumn squash",
+			"lead": "We cook one long menu each Sunday from what the farms bring in that week and serve it family style at shared tables, so the dishes change, the plates go round and nobody leaves hungry. Come early for a drink at the bar.",
+			"frameTitle": "The long table at the Sunday supper club, set for forty guests and a few dogs under it",
+			"caption": "A longer caption for the picture that says which table it is, when it was taken, and which of the dishes on it will be on the menu this week, in case anyone asks.",
+			"primaryLabel": "Reserve a place at the Sunday supper table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "Read how the supper club works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/supper"
+			}
+		}
+	},
+	"long-copy-split": {
+		"props": {
+			"heading": "Slow-braised short rib with horseradish gremolata, charred leeks and the last of the autumn squash",
+			"lead": "We cook one long menu each Sunday from what the farms bring in that week and serve it family style at shared tables, so the dishes change, the plates go round and nobody leaves hungry.",
+			"primaryLabel": "Reserve a place",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"no-frame-title-no-caption": {
+		"props": {
+			"frameTitle": "",
+			"caption": ""
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Open for supper",
+			"lead": "",
+			"frameTitle": "",
+			"caption": ""
 		}
 	},
 	"empty": {
@@ -22,6 +108,39 @@
 			"eyebrow": "",
 			"lead": "",
 			"caption": ""
+		}
+	},
+	"split-share": {
+		"props": {
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "厨房から",
+			"heading": "夕食のために整えた長いテーブル",
+			"lead": "分け合える小皿と短いワインリスト。火曜日から日曜日の午後五時から、一人でも友人とでもどうぞ。",
+			"frameTitle": "金曜日の七時、長いテーブル",
+			"caption": "金曜日の夕食のために整えた、窓辺の長いテーブル。",
+			"primaryLabel": "席を予約する",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
 		}
 	}
 }

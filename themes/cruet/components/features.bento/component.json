@@ -1,32 +1,32 @@
 {
 	"componentId": "features.bento",
 	"contractVersion": 1,
-	"name": "Feature bento",
-	"description": "A featured card with a large picture and smaller cards around it, each with a title, a description and an optional picture and link.",
+	"name": "Table spread",
+	"description": "One large 3:2 feature on a paper mat beside a ruled list of smaller entries, all on one plane like the two pages of an open menu: a signature dish, a seasonal special or a main service with the rest of the offer around it. Each entry has a title, a description and an optional small picture and link.",
 	"category": "content",
 	"tags": [
-		"bento",
-		"features",
+		"spread",
+		"featured",
+		"menu",
+		"dishes",
+		"specials",
 		"services",
-		"grid",
-		"mosaic",
-		"highlights",
-		"what we offer",
-		"facilities",
-		"asymmetric"
+		"features",
+		"highlights"
 	],
 	"icon": "layout-grid",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "This season",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "At the table this month",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "One dish we are proud of, and the rest of what is coming out of the kitchen.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -78,13 +78,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "The featured item",
+					"default": "Wood-fired whole fish",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
+					"default": "Sea bream roasted over oak with lemon, capers and charred greens, carved at the table and shared between two. Order it when you book.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -94,7 +94,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A 3:2 picture shown on a paper mat. Without one, a quiet paper panel holds its place."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -111,8 +112,8 @@
 				}
 			},
 			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
+				"title": "Wood-fired whole fish",
+				"description": "Sea bream roasted over oak with lemon, capers and charred greens, carved at the table and shared between two. Order it when you book.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -127,19 +128,19 @@
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Entries",
+			"itemLabel": "Entry",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "Dish",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this is and who it is for, in a sentence or two.",
+					"default": "Say what is in it and how it is made, in a sentence.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -149,7 +150,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A small 4:3 picture shown at the end of the entry."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -168,8 +170,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Hand-rolled pappardelle",
+					"description": "Slow tomato and fennel sauce, finished with sheep's cheese.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -182,8 +184,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Roast squash and sage",
+					"description": "Browned butter, toasted seeds and a spoon of whipped ricotta.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -196,8 +198,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Anchovy toast",
+					"description": "Grilled sourdough, cultured butter, one very good anchovy.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -210,8 +212,8 @@
 				},
 				{
 					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Plum and almond tart",
+					"description": "Served warm with cream, only while the plums last.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -224,8 +226,8 @@
 				},
 				{
 					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Charred leeks",
+					"description": "Hazelnut, a little mustard, a lot of black pepper.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -400,7 +402,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -431,16 +433,15 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Spread",
 			"styleControls": [
 				"columns",
-				"gridAutoFlow",
-				"gap"
+				"columnGap"
 			]
 		},
 		"featured": {
 			"nodeId": "featured",
-			"label": "Featured card",
+			"label": "Feature",
 			"styleControls": [
 				"background",
 				"border",
@@ -456,7 +457,7 @@
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
-			"label": "Featured card text",
+			"label": "Feature text",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -464,7 +465,7 @@
 		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
-			"label": "Featured picture",
+			"label": "Feature picture",
 			"styleControls": [
 				"objectPosition",
 				"scale",
@@ -475,9 +476,8 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Entry",
 			"styleControls": [
-				"rowSpan",
 				"background",
 				"border",
 				"radius",
@@ -493,7 +493,7 @@
 		},
 		"cardBody": {
 			"nodeId": "cardBody",
-			"label": "Card text",
+			"label": "Entry text",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -502,7 +502,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Entry title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -511,7 +511,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Entry picture",
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition",
@@ -546,10 +546,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Featured card first"
+					"label": "Feature first"
 				},
 				"featured-end": {
-					"label": "Featured card on the end side"
+					"label": "Feature on the end side"
 				}
 			}
 		}

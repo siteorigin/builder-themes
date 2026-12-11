@@ -1,12 +1,12 @@
 <script>
 	/**
-	 * Product search, plain: a heading and supporting copy, then a search box that searches the store as a visitor
-	 * types, and what it finds: products as the runtime's cards, or with Suggestions as you type, plain links to products
-	 * and collections after the box, so Tab reaches them. Escape clears the search, a search that is no longer the one
-	 * typed is cancelled, and coming back from a product brings the search back. While the store is read, or when
-	 * nothing is found or it cannot be reached, it says so, with a button to try again, and how many were found is
-	 * announced. Its options (tone, and results or suggestions) are modifier classes for the theme to design. It keeps
-	 * the contract and carries no design: redesign it in the theme's own language.
+	 * Product search, Cruet's counter search: the heading hangs from the masthead's double rule over one hairline search box,
+	 * and what it finds: products as the runtime's cards (a 4:3 picture on a paper mat, the name, the price after it), or
+	 * with Suggestions as you type, a plain ruled list of links to products and collections after the box, so Tab
+	 * reaches them. Escape clears the search, a search that is no longer the one typed is cancelled, and coming back from
+	 * a product brings the search back. While the store is read, or when nothing is found or it cannot be reached, it says
+	 * so, with a button to try again, and how many were found is announced. Its options (tone, and results or
+	 * suggestions) are modifier classes.
 	 */
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
@@ -129,12 +129,30 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The tone's colours, at no weight, so each option below replaces them. */
+	:where(.shop-search) {
+		--shop-search-ink: var(--so-color-text);
+		--shop-search-quiet: var(--so-color-muted);
+		--shop-search-edge: var(--so-color-border);
+		--shop-search-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
+		--shop-search-ground: var(--so-color-surface);
+		--shop-search-field: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+	}
+	:where(.shop-search--tone-muted) {
+		--shop-search-ground: var(--so-color-surface);
+	}
+	:where(.shop-search--tone-inverse) {
+		--shop-search-ink: var(--so-color-on-inverse);
+		--shop-search-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--shop-search-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+		--shop-search-rule: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
+		--shop-search-ground: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--shop-search-field: color-mix(in srgb, var(--so-color-on-inverse) 60%, transparent);
+	}
+	/* The band: the tone's ground, the section's room, and an inner column kept to the page's width. */
+	.shop-search {
+		padding-block: var(--so-space-section);
+	}
 	:where(.shop-search--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -146,5 +164,181 @@
 	:where(.shop-search--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.shop-search__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		inline-size: min(100% - 2 * var(--so-container-gutter), var(--so-container-menu, var(--so-container-content)));
+		margin-inline: auto;
+	}
+	/* The section head hangs from the masthead's double rule: eyebrow, heading and a line of lead. */
+	.shop-search__eyebrow {
+		margin: 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 3px double var(--shop-search-ink);
+		color: var(--shop-search-quiet);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.shop-search__heading {
+		margin: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	:where(.shop-search__eyebrow) + .shop-search__heading {
+		margin-block-start: calc(-1 * var(--so-space-xs));
+	}
+	.shop-search__heading:where(:first-child) {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 3px double var(--shop-search-ink);
+	}
+	.shop-search__lead {
+		margin: 0;
+		max-inline-size: 60ch;
+		color: var(--shop-search-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		overflow-wrap: anywhere;
+	}
+	.shop-search__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		margin: 0;
+	}
+	.shop-search__label {
+		color: var(--shop-search-quiet);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.shop-search__field {
+		box-sizing: border-box;
+		inline-size: 100%;
+		min-block-size: 3.25rem;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border: 1px solid var(--shop-search-field);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--shop-search-ground);
+		color: var(--shop-search-ink);
+		font: inherit;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.shop-search__field::placeholder {
+		color: var(--shop-search-quiet);
+		opacity: 1;
+	}
+	.shop-search__field:where(:focus) {
+		border-color: var(--shop-search-ink);
+	}
+	.shop-search__found {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+	}
+	/* Suggestions: a ruled list of plain links, each a 44px line. */
+	.shop-search__suggestions {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--shop-search-rule);
+	}
+	:where(.shop-search__suggestions) li {
+		border-block-end: 1px dotted var(--shop-search-rule);
+	}
+	:where(.shop-search__suggestions) a {
+		display: flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		color: inherit;
+		font-family: var(--so-text-menu-item-family, var(--so-text-body-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-body-size));
+		font-weight: var(--so-text-menu-item-weight, 600);
+		text-decoration: none;
+	}
+	@media (hover: hover) {
+		:where(.shop-search__suggestions) a:hover {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+	.shop-search__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl) var(--so-space-lg);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 520px) {
+		.shop-search__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 900px) {
+		.shop-search__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	/* The cards: one 4:3 picture on a thin paper mat, the badge a ruled rectangle, the name in the menu-item face. The
+	   runtime card's rules weigh two classes, so these repeat the class to match them, inside the section's own :where(). */
+	/* design-lint-allow selector-weight: the runtime card's rules weigh two classes, so these repeat the class to match */
+	:where(.shop-search) :global(.shop-card__image.shop-card__image) {
+		aspect-ratio: 4 / 3;
+		padding: var(--so-space-2xs);
+		border: 1px solid var(--shop-search-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--shop-search-ground);
+	}
+	/* design-lint-allow selector-weight: matches the runtime card's weight */
+	:where(.shop-search) :global(.shop-card__badge.shop-card__badge) {
+		inset-block-start: calc(var(--so-space-2xs) + var(--so-space-xs));
+		inset-inline-start: calc(var(--so-space-2xs) + var(--so-space-xs));
+		padding: var(--so-space-2xs) var(--so-space-xs);
+		border: 1px solid var(--so-color-text);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	/* design-lint-allow selector-weight: matches the runtime card's weight */
+	:where(.shop-search) :global(.shop-card__vendor.shop-card__vendor) {
+		color: var(--shop-search-quiet);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	/* The runtime card reads these for its title, so the name is a menu line and the price follows it directly. */
+	.shop-search {
+		--so-text-card-title-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		--so-text-card-title-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		--so-text-card-title-line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		--so-text-card-title-weight: var(--so-text-menu-item-weight, 600);
+		--so-text-card-title-tracking: var(--so-text-menu-item-tracking, normal);
 	}
 </style>
