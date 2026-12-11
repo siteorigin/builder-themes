@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site's footer on every page, in ruled rows: one conversion prompt with its action, then a single row with the studio's name, tagline and social links, up to four titled columns of page links and the contact details, and the small print with the copyright and policy links. Each link's Column says which column shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
+	"description": "The site's footer on every page, in ruled rows: one conversion prompt with its action (left out on the page the action leads to), then a single row with the studio's name, tagline and social links, up to four titled columns of page links and the contact details, and the small print with the copyright and policy links. Each link's Column says which column shows it. With One row, the studio, every link and the contact details share one line with no headings. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -72,6 +72,7 @@
 				"type": "none",
 				"target": ""
 			},
+			"description": "On the page this leads to, the prompt row is left out.",
 			"group": "Prompt"
 		},
 		"linksHeading": {

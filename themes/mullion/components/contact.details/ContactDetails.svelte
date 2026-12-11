@@ -1,8 +1,9 @@
 <script>
 	/**
 	 * Contact details as a ruled list of ways to get in touch: the heading, a line and one action in a rail at the start
-	 * from desktop up, beside rows on hairlines, each with a small icon, a label and its value, which is the link where
-	 * the method has one. No cards, no boxes around the icons.
+	 * once the section is wide enough, beside rows on hairlines, each with a small icon, a label and its value, which is
+	 * the link where the method has one. No cards, no boxes around the icons. It lays itself out by its own width, so in
+	 * a narrow column of a split (beside an enquiry form) it stacks: the heading, then each label over its value.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -78,8 +79,10 @@
 		/* The hairline and the muted ink, retoned for a dark ground below. */
 		--contact-rule: var(--so-color-border);
 		--contact-muted: var(--so-color-muted);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		/* In a column of Mullion's split the split owns the band, and sets --nested-band to 0 so this section adds none. */
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
+		container: contact / inline-size;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
@@ -95,10 +98,11 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* Stacked, the heading sits close over its rows (a column of a split, a phone); the rail beside them is wider. */
 	.contact__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-lg);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -126,13 +130,15 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--contact-muted);
 	}
+	/* Stacked (a column of a split, a phone) the heading is a step quieter, a label for the rows under it; beside them
+	   in the rail it is a section heading. */
 	.contact__heading {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 	}
 	.contact__lead {
 		max-width: 24em;
@@ -182,18 +188,35 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--contact-muted);
 	}
-	/* The value is the link: padded so its target is a fingertip tall. */
+	/* The value is the link where the method has one: padded so its target is a fingertip tall, and underlined at rest
+	   with a fine line, so an address reads as something to press. A value with nowhere to go (a place) keeps to its
+	   text when stacked, so the rows stay close. */
 	:where(.contact__text) :global(.contact__value) {
 		min-width: 0;
-		padding-block: calc((2.75rem - 1lh) / 2);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
+	:where(.contact__text) :global(.contact__value:where(a)) {
+		padding-block: calc((2.75rem - 1lh) / 2);
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+		text-underline-offset: 0.25em;
+	}
+	@media (hover: hover) {
+		:where(.contact__text) :global(.contact__value:where(a:hover)) {
+			text-decoration-color: currentColor;
+		}
+	}
 
-	@media (min-width: 768px) {
+	@container contact (min-width: 36rem) {
+		/* Side by side, every value takes a target's height, so the rows keep one rhythm. */
+		:where(.contact__text) :global(.contact__value) {
+			padding-block: calc((2.75rem - 1lh) / 2);
+		}
 		/* Label and value share a baseline, so the icon drops to the value's line. */
 		.contact__icon {
 			margin-block-start: calc((2.75rem - 1lh) / 2);
@@ -206,8 +229,16 @@
 		}
 	}
 
-	/* From desktop the rail takes five of twelve columns and the rows the later seven. */
-	@media (min-width: 1024px) {
+	/* Wide enough, the rail takes four of twelve columns and the rows the later seven. */
+	@container contact (min-width: 56rem) {
+		.contact__heading {
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h2-tracking);
+			text-transform: var(--so-text-h2-transform, none);
+		}
 		.contact__inner {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));

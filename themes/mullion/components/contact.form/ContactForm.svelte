@@ -464,6 +464,9 @@
 			</div>
 		{/if}
 		<div class="so-form__body">
+			<!-- Why the form cannot send yet, before the first field rather than after the last, so nobody fills it in first.
+			     The form names it as its description. -->
+			{#if !ready && notice}<p class="so-form__setup" id={uid + '-setup'}>{notice}</p>{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -474,6 +477,7 @@
 				data-netlify={provider === 'netlify' ? 'true' : undefined}
 				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+				aria-describedby={!ready && notice ? uid + '-setup' : undefined}
 				aria-busy={status === 'sending'}
 				novalidate={live || undefined}
 				data-keep-draft
@@ -565,7 +569,7 @@
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 			     yet or how sending goes, and an error. Empty, they show nothing. -->
 			<div class="so-form__messages">
-				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{ready ? notice : ''}</p>
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 			</div>
 		</div>
@@ -590,8 +594,10 @@
 		--so-form-tick: var(--so-color-brand);
 		--so-form-on-tick: var(--so-color-on-brand);
 		--so-form-error: var(--so-color-error);
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		/* In a column of Mullion's split the split owns the band, and sets --nested-band to 0 so this section adds none. */
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
+		container: so-form / inline-size;
 		background: var(--so-color-background);
 		color: var(--so-form-ink);
 		/* With a minimum height taller than the content, the content sits in the middle. */
@@ -617,10 +623,11 @@
 		color-scheme: dark;
 	}
 
+	/* Stacked, the heading sits close over the form (a column of a split, a phone), so the first field comes up sooner. */
 	.so-form__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-lg);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -641,13 +648,15 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-form-muted);
 	}
+	/* Stacked over the form (a column of a split, a phone) the heading is a step quieter; in the rail beside the form it
+	   is a section heading. */
 	.so-form__heading {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 	}
 	.so-form__lead {
 		max-width: 24em;
@@ -717,15 +726,16 @@
 	/* A dropdown draws its own chevron in the muted ink, at the end the page's text runs to. */
 	.so-form__control:where(select) {
 		appearance: none;
-		padding-inline-end: calc(var(--so-space-md) * 2 + 10px);
-		background-image: linear-gradient(45deg, transparent 50%, var(--so-form-muted) 50%), linear-gradient(135deg, var(--so-form-muted) 50%, transparent 50%);
-		background-position: calc(100% - var(--so-space-md) - 5px) 50%, calc(100% - var(--so-space-md)) 50%;
-		background-size: 5px 5px;
+		padding-inline-end: calc(var(--so-space-md) * 2 + 12px);
+		/* One wedge from one gradient, so it has no seam down its middle: twelve pixels wide, six deep. */
+		background-image: conic-gradient(from -45deg at 50% 100%, var(--so-form-muted) 90deg, transparent 0);
+		background-position: calc(100% - var(--so-space-md)) 50%;
+		background-size: 12px 6px;
 		background-repeat: no-repeat;
 		opacity: 1;
 	}
 	.so-form__control:where(select:dir(rtl)) {
-		background-position: calc(var(--so-space-md)) 50%, calc(var(--so-space-md) + 5px) 50%;
+		background-position: var(--so-space-md) 50%;
 	}
 	@media (forced-colors: active) {
 		.so-form__control:where(select) {
@@ -785,7 +795,9 @@
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 	}
+	/* A hint keeps to a reading measure, however wide the field it explains. */
 	.so-form__hint {
+		max-width: 30em;
 		color: var(--so-form-muted);
 	}
 	.so-form__error {
@@ -938,6 +950,16 @@
 		display: flex;
 		flex-direction: column;
 	}
+	/* Not connected yet: one quiet line over a hairline at the top of the form, where it is read before any typing. */
+	.so-form__setup {
+		margin-block-end: var(--so-space-lg);
+		padding-block-end: var(--so-space-md);
+		border-block-end: 1px solid var(--so-form-rule);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-form-muted);
+	}
 	.so-form__status {
 		max-width: 38em;
 		margin: 0;
@@ -967,8 +989,17 @@
 		}
 	}
 
-	/* From desktop the heading takes the first columns and the form the later ones. */
-	@media (min-width: 1024px) {
+	/* Wide enough, the heading takes the first columns and the form the later ones. In a column of a split it stays one
+	   stack: the heading over the form. */
+	@container so-form (min-width: 56rem) {
+		.so-form__heading {
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h2-tracking);
+			text-transform: var(--so-text-h2-transform, none);
+		}
 		.so-form__inner {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));

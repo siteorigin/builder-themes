@@ -8,6 +8,7 @@
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { enquiry } from '../kits/common';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
@@ -38,11 +39,10 @@ export const MULLION_LAYOUTS: PageLayout[] = [
     b.place('content.media', { eyebrow: '', actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('team.grid', {}, muted)
   ]),
-  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, an enquiry form that asks what is wanted and when, and the ways to write directly.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
+  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, then the ways to write directly beside an enquiry form that asks what is wanted and when.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
     intro(b),
-    // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }),
-    b.place('contact.details', { eyebrow: '' }, muted)
+    // The form is not connected to any form service until the author connects it.
+    enquiry(b, { heading: 'Write directly' }, { heading: 'Tell us what you have in mind' })
   ]),
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, services with their prices on ruled rows, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'rates', 'fees', 'prices'] }, (b) => [
     intro(b),

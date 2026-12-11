@@ -73,11 +73,17 @@
 		--intro-muted: var(--so-color-muted);
 		/* Compact: a title block, not a hero. The closing hairline sits inside the container, so the section's own
 		   bottom padding is the room under it. */
-		padding-block: var(--nested-band, var(--so-space-3xl)) var(--nested-band, var(--so-space-2xl));
+		padding-block: var(--nested-band, var(--so-space-2xl)) var(--nested-band, var(--so-space-lg));
 		padding-inline: var(--nested-band, var(--so-container-gutter));
 		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	/* On a phone the page's own content starts on the first screen; from tablet the title block takes more room. */
+	@media (min-width: 768px) {
+		.intro {
+			padding-block: var(--nested-band, var(--so-space-3xl)) var(--nested-band, var(--so-space-2xl));
+		}
 	}
 	.intro:where(.intro--tone-muted) {
 		background: var(--so-color-surface-alt);

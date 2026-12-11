@@ -4,6 +4,7 @@
  */
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
+import { enquiry } from '../kits/common';
 
 const muted = { variant: { tone: 'muted' } };
 
@@ -52,8 +53,7 @@ export const MULLION_PATTERNS: Pattern[] = [
 
   // Conversion.
   pattern({ id: 'enquiry-band', name: 'Enquiry band', description: 'One line, one sentence and one action to close a page.', category: 'conversion', tags: ['cta', 'enquiry', 'contact'] }, (b) => [b.place('cta.banner', enquire)]),
-  pattern({ id: 'contact-and-form', name: 'Contact details and form', description: 'An enquiry form that asks what is wanted and when, then the ways to write directly.', category: 'conversion', tags: ['contact', 'form', 'enquiry'] }, (b) => [
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }),
-    b.place('contact.details', { eyebrow: '' }, muted)
+  pattern({ id: 'contact-and-form', name: 'Contact details and form', description: 'The ways to write directly beside an enquiry form that asks what is wanted and when.', category: 'conversion', tags: ['contact', 'form', 'enquiry'] }, (b) => [
+    enquiry(b, { heading: 'Write directly' }, { heading: 'Tell us what you have in mind' })
   ])
 ];

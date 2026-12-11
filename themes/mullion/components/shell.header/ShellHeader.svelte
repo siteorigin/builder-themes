@@ -2,7 +2,8 @@
 	/**
 	 * Header, Mullion's masthead: one quiet line on the page's ground over a hairline, the brand (the logo, the site name
 	 * or both) at the start, then a flat list of the site's links, an optional Search link and the single action as a
-	 * plain text link at the end. No hamburger on desktop: the links are always there. On a phone the list folds into a
+	 * plain text link at the end, left out on the page it leads to (that page's own link is already marked current). No
+	 * hamburger on desktop: the links are always there. On a phone the list folds into a
 	 * Menu button that opens the navigation as a full-screen sheet of large, ruled rows. An optional notice above it is a
 	 * slim soft band with its link.
 	 *
@@ -93,7 +94,8 @@
 	// The notice's words show it, so clearing them removes it; its link follows once it has a label and somewhere to go.
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
-	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
+	// The action is left out on the page it leads to: a visitor already there is not asked to go there.
+	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href && !isCurrent(ctaLink));
 	// A plain text link by default; a filled or outlined button where the owner chooses one.
 	const ctaAppearance = $derived(ctaStyle === 'primary' ? 'primary' : ctaStyle === 'secondary' ? 'secondary' : 'text');
 	// Only a header with links or an action has a menu: a button that opens nothing is left out.

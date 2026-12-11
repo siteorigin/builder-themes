@@ -300,6 +300,9 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    (resetting --so-btn-bg-hover), so the hover state follows the colour actually shown. */
 /* Pressed is a tone change only: Mullion never moves a control. */
 :is(a, button).so-btn:active { transition-duration: 80ms; }
+/* A filled button pressed goes a step further than its hover, in the hover's direction, so the press is seen without
+   anything moving. A disabled one does not answer. */
+:is(a, button).so-btn--primary:active:not(:disabled, [aria-disabled='true']) { background: color-mix(in srgb, var(--so-btn-bg-hover, var(--so-btn-bg)) 88%, #000); }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: none;

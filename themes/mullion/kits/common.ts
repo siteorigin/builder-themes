@@ -61,7 +61,8 @@ export type NavLink = [label: string, link: { type: string; target: string }];
 
 /**
  * A kit's header and footer: the same few links in the same order, one text action in the header that names the
- * enquiry, and the footer's prompt with that action, so every page ends on the way to start a conversation.
+ * enquiry, and the footer's prompt with that action, so every page ends on the way to start a conversation. The footer
+ * is the one-row colophon: the studio, the links and the email on one ruled line.
  */
 export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type: string; target: string }; tagline: string; prompt: string; email: string }): {
   header: (b: ContentBuilder) => string[];
@@ -80,7 +81,17 @@ export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type
         links: links.map((l) => ({ ...l, column: '1' })),
         contact: [{ id: 'footer-mail', label: o.email, link: { type: 'email', target: o.email } }],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { layout: 'minimal' } })
     ]
   };
+}
+
+/**
+ * A Contact page's one piece: the ways to write directly in a narrow column beside the enquiry form, which has a
+ * heading of its own (five and seven of twelve columns from tablet up; on a phone the email first, then the form).
+ */
+export function enquiry(b: ContentBuilder, details: Record<string, unknown>, form: Record<string, unknown>): string {
+  const ways = b.place('contact.details', { eyebrow: '', lead: '', actionLabel: '', actionLink: NO_LINK, ...details });
+  const sheet = b.place('contact.form', { eyebrow: '', lead: '', endpoint: '', accessKey: '', ...form });
+  return b.place('layout.split', {}, { name: 'Enquiry', slots: { primary: [ways], secondary: [sheet] }, variant: { side: 'start', divider: 'none' }, overrides: { container: { base: { 'var:primaryShare': 5 } } } });
 }

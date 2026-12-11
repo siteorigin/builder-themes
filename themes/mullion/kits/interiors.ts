@@ -5,14 +5,14 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
 
 const CONCEPT = statusValue('Concept interior');
 
 const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Services', pageLink('services')], ['Approach', pageLink('approach')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
-const SHELL = shellFor({ nav: NAV, action: 'Arrange a consultation', actionLink: pageLink('contact'), tagline: 'Interior design for homes and small workplaces. Projects shown are concept interiors.', prompt: 'A room that needs rethinking? Tell us about it and we will suggest a first step.', email: 'hello@stillform.example' });
+const SHELL = shellFor({ nav: NAV, action: 'Arrange a consultation', actionLink: pageLink('contact'), tagline: 'Interior design for homes and small workplaces. Projects shown are concept interiors.', prompt: 'A room that needs rethinking? Tell us about it.', email: 'hello@stillform.example' });
 
 export const INTERIORS_KIT: SiteKit = siteKit(
   {
@@ -115,34 +115,28 @@ export const INTERIORS_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a consultation with Stillform Interiors.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Arrange a consultation', lead: 'Tell us about the room and what you would like to change. We reply within three working days.' }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Write directly',
-          lead: '',
-          items: [
-            { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@stillform.example', link: { type: 'email', target: 'hello@stillform.example' } },
-            { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Consultations at your home or by video', link: NO_LINK }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'muted' } }),
-        b.place('contact.form', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          fields: [
-            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { id: 'f-service', label: 'Which service interests you?', name: 'service', type: 'select', required: true, options: choices('Full interior design\nSingle-room design\nConsultation and sourcing\nNot sure yet'), placeholder: '' },
-            { id: 'f-rooms', label: 'Which rooms?', name: 'rooms', type: 'text', required: false, placeholder: '' },
-            { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('As soon as possible\nIn the next six months\nWithin a year\nJust exploring'), placeholder: '' },
-            { id: 'f-budget', label: 'Budget, if you have one in mind', name: 'budget', type: 'text', required: false, placeholder: '' },
-            { id: 'f-message', label: 'Anything else', name: 'message', type: 'textarea', required: false, placeholder: '' }
-          ],
-          endpoint: '',
-          accessKey: '',
-          submitLabel: 'Send enquiry'
-        })
+        enquiry(
+          b,
+          {
+            heading: 'Write directly',
+            items: [
+              { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@stillform.example', link: { type: 'email', target: 'hello@stillform.example' } },
+              { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Consultations at your home or by video', link: NO_LINK }
+            ]
+          },
+          {
+            heading: 'Tell us about the room',
+            fields: [
+              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { id: 'f-service', label: 'Which service interests you?', name: 'service', type: 'select', required: true, options: choices('Full interior design\nSingle-room design\nConsultation and sourcing\nNot sure yet'), placeholder: '' },
+              { id: 'f-message', label: 'Which rooms, and what would you like to change?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'How the room is used now, what does not work, and the town or area it is in is enough to start.' },
+              { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('Within three months\nIn three to twelve months\nMore than a year away\nJust exploring'), placeholder: '' },
+              { id: 'f-budget', label: 'Budget, if you have one in mind', name: 'budget', type: 'text', required: false, placeholder: '', hint: 'A rough range helps us suggest the right way to work.' }
+            ],
+            submitLabel: 'Send enquiry'
+          }
+        )
       ])
     ],
     collections: [

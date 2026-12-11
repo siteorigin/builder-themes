@@ -3,9 +3,11 @@
 	 * Footer, Mullion's ruled footer: three rows hung from hairlines on the page's ground. First the one conversion
 	 * prompt (a line and its action, which shows once it has a label and somewhere to go), then a single row holding
 	 * the studio (name, tagline, social links), up to four columns of page links, each under its heading (a link shows
-	 * in the column its Column names) and the contact details; then the small print. With One row, the studio and
-	 * every page link sit in one row, in list order, with no column headings or contact details. A Signup form in the
-	 * Newsletter sign-up slot comes before the small print. A link to the page being shown is marked as the current page.
+	 * in the column its Column names) and the contact details; then the small print. With One row, the studio, every
+	 * page link in list order and then the contact details sit in one ruled row, with no headings: the colophon of a
+	 * printed catalogue. A Signup form in the Newsletter sign-up slot comes before the small print. A link to the page
+	 * being shown is marked as the current page, and the prompt is left out on the page its action leads to: a visitor
+	 * already there is not asked to go there.
 	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
@@ -71,8 +73,10 @@
 	});
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
-	// The prompt's words show while there are any; its action follows once it has a label and somewhere to go.
-	const promptShown = $derived(has(prompt) || (has(promptLabel) && has(promptLink)));
+	// The prompt's words show while there are any; its action follows once it has a label and somewhere to go. On the
+	// page the action leads to, the whole row is left out.
+	const promptHere = $derived(has(promptLabel) && isCurrent(promptLink));
+	const promptShown = $derived(!promptHere && (has(prompt) || (has(promptLabel) && has(promptLink))));
 	const actionShown = $derived(has(promptLabel) && has(promptLink));
 </script>
 
@@ -105,35 +109,38 @@
 					</ul>
 				{/if}
 			</div>
-			{#if columns.length}
-				<div class="footer__links">
-					{#each columns as column (column.key)}
-						<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
-							{#if has(column.heading) && !oneRow}
-								{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-								{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-								{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-								{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
-							{/if}
-							<ul class="footer__list">
-								{#each column.items as item (item.id)}
-									<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-								{/each}
-							</ul>
-						</nav>
-					{/each}
-				</div>
-			{/if}
-			{#if has(contact) && !oneRow}
-				<div class="footer__contact">
-					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-					<ul class="footer__list">
-						{#each contact as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+			<!-- The links and the contact details as one group, which only One row draws as a box of its own. -->
+			<div class="footer__end">
+				{#if columns.length}
+					<div class="footer__links">
+						{#each columns as column (column.key)}
+							<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
+								{#if has(column.heading) && !oneRow}
+									{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+									{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+									{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+									{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+								{/if}
+								<ul class="footer__list">
+									{#each column.items as item (item.id)}
+										<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+									{/each}
+								</ul>
+							</nav>
 						{/each}
-					</ul>
-				</div>
-			{/if}
+					</div>
+				{/if}
+				{#if has(contact)}
+					<div class="footer__contact">
+						{#if has(contactHeading) && !oneRow}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+						<ul class="footer__list">
+							{#each contact as item (item.id)}
+								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
+			</div>
 		</div>
 		{#if slot_newsletter}<div class="footer__newsletter">{@render slot_newsletter()}</div>{/if}
 		<div class="footer__small">
@@ -193,10 +200,17 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-lg) var(--so-space-xl);
-		padding-block: var(--so-space-2xl);
+		padding-block: var(--so-space-xl);
 	}
+	@media (min-width: 768px) {
+		.footer__prompt {
+			padding-block: var(--so-space-2xl);
+		}
+	}
+	/* Wide enough to keep a one-sentence prompt on one line beside its action. */
 	.footer__prompt-text {
-		max-width: 20em;
+		max-width: 36em;
+		text-wrap: balance;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -256,6 +270,10 @@
 		}
 	}
 
+	/* Outside One row the group draws nothing: the links and the contact details are the row's own columns. */
+	.footer__end {
+		display: contents;
+	}
 	.footer__links {
 		display: flex;
 		flex-wrap: wrap;
@@ -348,18 +366,11 @@
 		.footer__contact {
 			grid-column: calc(var(--footer-studio) + var(--footer-nav) + 1) / -1;
 		}
-		/* One row: the studio and the links on a single line, as far apart as the row allows. */
-		:where(.footer--layout-minimal) .footer__columns {
-			display: flex;
-			flex-direction: row;
-			flex-wrap: wrap;
-			align-items: center;
-			justify-content: space-between;
-			gap: var(--so-space-lg) var(--so-space-xl);
-		}
-		:where(.footer--layout-minimal) .footer__studio {
-			flex: 0 1 28em;
-		}
+	}
+	/* One row: the studio, the links and the contact details on a single ruled line, the studio at the start and the
+	   rest at the end; on a phone they stack close, the links wrapping as a line of words rather than a list of rows. */
+	:where(.footer--layout-minimal) .footer__columns {
+		gap: var(--so-space-md);
 	}
 	:where(.footer--layout-minimal) .footer__links {
 		gap: 0 var(--so-space-lg);
@@ -368,5 +379,38 @@
 		display: flex;
 		flex-wrap: wrap;
 		column-gap: var(--so-space-lg);
+	}
+	@media (min-width: 768px) {
+		:where(.footer--layout-minimal) .footer__columns {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: var(--so-space-xs) var(--so-space-xl);
+		}
+		:where(.footer--layout-minimal) .footer__studio {
+			flex: 1 1 18em;
+		}
+		/* The links and the email together at the end of the row; when it runs out, the email wraps under the links,
+		   on their start edge. */
+		:where(.footer--layout-minimal) .footer__end {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			gap: 0 var(--so-space-lg);
+			min-width: 0;
+		}
+		/* Tablet: the links a little closer, so a longer menu and its email still share the line. */
+		:where(.footer--layout-minimal) .footer__list {
+			column-gap: var(--so-space-md);
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.footer--layout-minimal) .footer__end {
+			column-gap: var(--so-space-xl);
+		}
+		:where(.footer--layout-minimal) .footer__list {
+			column-gap: var(--so-space-lg);
+		}
 	}
 </style>

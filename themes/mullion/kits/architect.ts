@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is a small architecture practice designing houses, extensions and small public buildings. The projects shown are concept studies.';
 
@@ -137,35 +137,28 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Discuss a project with Fieldline Architecture.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Discuss your project', lead: 'A few lines about the site and what you would like to change are enough. We reply within three working days.' }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Write directly',
-          lead: '',
-          items: [
-            { id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@fieldline.example', link: { type: 'email', target: 'studio@fieldline.example' } },
-            { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Visits by appointment', link: NO_LINK }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'muted' } }),
-        b.place('contact.form', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          fields: [
-            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { id: 'f-type', label: 'Type of project', name: 'type', type: 'select', required: true, options: choices('New house\nExtension or alteration\nSmall public or commercial building\nAdvice only'), placeholder: '' },
-            { id: 'f-site', label: 'Where is the site?', name: 'site', type: 'text', required: false, placeholder: '' },
-            { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('As soon as possible\nIn the next six months\nWithin a year\nJust exploring'), placeholder: '' },
-            { id: 'f-budget', label: 'Budget, if you have one in mind', name: 'budget', type: 'text', required: false, placeholder: '', hint: 'A rough range helps us say honestly whether the project is possible.' },
-            { id: 'f-project', label: 'A project from this site you were looking at', name: 'project', type: 'text', required: false, placeholder: '' },
-            { id: 'f-message', label: 'Anything else', name: 'message', type: 'textarea', required: false, placeholder: '' }
-          ],
-          endpoint: '',
-          accessKey: '',
-          submitLabel: 'Send enquiry'
-        })
+        enquiry(
+          b,
+          {
+            heading: 'Write directly',
+            items: [
+              { id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@fieldline.example', link: { type: 'email', target: 'studio@fieldline.example' } },
+              { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Visits by appointment', link: NO_LINK }
+            ]
+          },
+          {
+            heading: 'Tell us about the project',
+            fields: [
+              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { id: 'f-type', label: 'Type of project', name: 'type', type: 'select', required: true, options: choices('New house\nExtension or alteration\nSmall public or commercial building\nAdvice only'), placeholder: '' },
+              { id: 'f-message', label: 'What would you like to build or change?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines about the site and the brief, and a rough budget if you have one. If a project on this site is close, name it.' },
+              { id: 'f-site', label: 'Where is the site?', name: 'site', type: 'text', required: false, placeholder: '' },
+              { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('Within three months\nIn three to twelve months\nMore than a year away\nJust exploring'), placeholder: '' }
+            ],
+            submitLabel: 'Send enquiry'
+          }
+        )
       ])
     ],
     collections: [

@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, PICTURES, choices, facts, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, PICTURES, choices, facts, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an illustrator and printmaker making layered gouache and linocut work about shorelines, gardens and weather.';
 
@@ -177,30 +177,23 @@ export const ARTIST_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a commission or a work.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Ask about a commission', lead: 'Or about a work you have seen. I reply within a week.' }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Write directly',
-          lead: '',
-          items: [{ id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@rowanvale.example', link: { type: 'email', target: 'studio@rowanvale.example' } }],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'muted' } }),
-        b.place('contact.form', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          fields: [
-            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { id: 'f-about', label: 'What are you asking about?', name: 'about', type: 'select', required: true, options: choices('A commission\nA work that is available\nA work that is enquiry only\nSomething else'), placeholder: '' },
-            { id: 'f-work', label: 'Which work, if any?', name: 'work', type: 'text', required: false, placeholder: '' },
-            { id: 'f-size', label: 'Roughly what size?', name: 'size', type: 'text', required: false, placeholder: '' },
-            { id: 'f-message', label: 'Tell me more', name: 'message', type: 'textarea', required: false, placeholder: '' }
-          ],
-          endpoint: '',
-          accessKey: '',
-          submitLabel: 'Send message'
-        })
+        enquiry(
+          b,
+          {
+            heading: 'Write directly',
+            items: [{ id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@rowanvale.example', link: { type: 'email', target: 'studio@rowanvale.example' } }]
+          },
+          {
+            heading: 'Tell me what you have in mind',
+            fields: [
+              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { id: 'f-about', label: 'What are you asking about?', name: 'about', type: 'select', required: true, options: choices('A commission\nA work that is available\nA work that is enquiry only\nSomething else'), placeholder: '' },
+              { id: 'f-message', label: 'Tell me more', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'For a work: its title from the Work page. For a commission: the subject, roughly what size, where it will hang, and any date it is needed by.' }
+            ],
+            submitLabel: 'Send message'
+          }
+        )
       ])
     ],
     collections: [

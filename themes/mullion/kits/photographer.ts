@@ -6,14 +6,14 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an independent portrait and commercial photographer working in natural light, for people and small businesses.';
 
 const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
 
 const NAV: NavLink[] = [['Work', collectionLink('work')], ['Services', pageLink('services')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
-const SHELL = shellFor({ nav: NAV, action: 'Enquire about a session', actionLink: pageLink('contact'), tagline: 'Portrait and commercial photography, in natural light.', prompt: 'Planning a session? Tell Mira who or what needs photographing, and when.', email: 'hello@mirafield.example' });
+const SHELL = shellFor({ nav: NAV, action: 'Enquire about a session', actionLink: pageLink('contact'), tagline: 'Portrait and commercial photography, in natural light.', prompt: 'Planning a session? Tell Mira who or what to photograph, and when.', email: 'hello@mirafield.example' });
 
 export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
   {
@@ -162,34 +162,28 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Enquire about a session with Mira Field Photography.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Enquire about a session', lead: 'A few details are enough. Mira replies within two working days.' }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Write directly',
-          lead: '',
-          items: [
-            { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@mirafield.example', link: { type: 'email', target: 'hello@mirafield.example' } },
-            { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'By appointment, on the north coast', link: NO_LINK }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'muted' } }),
-        b.place('contact.form', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          fields: [
-            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { id: 'f-service', label: 'What are you asking about?', name: 'service', type: 'select', required: true, options: choices('Portrait session\nCommercial day\nPlaces and landscape\nA project I have seen in the work'), placeholder: '' },
-            { id: 'f-project', label: 'Project or page you were looking at', name: 'project', type: 'text', required: false, placeholder: '', hint: 'Optional: the name of a project from the Work page.' },
-            { id: 'f-place', label: 'Where would the session be?', name: 'place', type: 'text', required: false, placeholder: '' },
-            { id: 'f-date', label: 'Roughly when?', name: 'when', type: 'date', required: false, placeholder: '' },
-            { id: 'f-message', label: 'Anything else Mira should know', name: 'message', type: 'textarea', required: false, placeholder: '' }
-          ],
-          endpoint: '',
-          accessKey: '',
-          submitLabel: 'Send enquiry'
-        })
+        enquiry(
+          b,
+          {
+            heading: 'Write directly',
+            items: [
+              { id: 'c-mail', icon: 'mail', label: 'Email', value: 'hello@mirafield.example', link: { type: 'email', target: 'hello@mirafield.example' } },
+              { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'By appointment, on the north coast', link: NO_LINK }
+            ]
+          },
+          {
+            heading: 'Tell Mira about the session',
+            fields: [
+              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { id: 'f-service', label: 'What are you asking about?', name: 'service', type: 'select', required: true, options: choices('Portrait session\nCommercial day\nPlaces and landscape\nSomething else'), placeholder: '' },
+              { id: 'f-message', label: 'Who or what needs photographing?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines are enough. If a project from the Work page is close to what you want, name it.' },
+              { id: 'f-place', label: 'Where would the session be?', name: 'place', type: 'text', required: false, placeholder: '' },
+              { id: 'f-when', label: 'Roughly when?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'A month or a season is enough.' }
+            ],
+            submitLabel: 'Send enquiry'
+          }
+        )
       ])
     ],
     collections: [
