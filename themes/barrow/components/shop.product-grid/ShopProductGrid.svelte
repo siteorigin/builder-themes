@@ -5,13 +5,16 @@
 	 * A link at the end of the heading's row leads to the rest of the shop. As a preview (a home page's few products) it
 	 * shows one page with no Show more, the heading's link leading on, in full rows at every width, leaving out the
 	 * products a last row would strand.
+	 * With filters, Barrow's listing is a toolbar over the whole width, then a line that says how many products match;
+	 * when the filters match nothing, that line says so and holds the way back, Clear all, in the same place.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { productGrid } from '../runtime/shop.svelte.js';
-	import { visitorText } from '../runtime/visitor-text.js';
+	import { tick } from 'svelte';
+	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
 		heading = 'Shop our products',
@@ -50,6 +53,23 @@
 	// A preview: one page, no Show more, whole rows, and only while the heading's link leads on to the rest; with no
 	// link, or with filters (a catalogue), it pages as usual, so the products are never out of reach.
 	const preview = $derived(fullRows && !slot_filters && has(linkLabel) && has(link));
+	// The listing with filters: how many match, said and announced once the list has settled; with more to show, the
+	// number shown would be less than the number that match, so the line waits for the last page.
+	const filtered = $derived(!!slot_filters && grid.canSort);
+	const narrowed = $derived(filtered && grid.view.filters.length > 0);
+	const settled = $derived(filtered && grid.status === 'ready' && !grid.unreached);
+	const count = $derived(grid.products.length);
+	const summary = $derived(!settled ? '' : count === 0 ? (narrowed ? emptyMessage || text().browseNone : '') : count === 1 && !grid.hasMore ? text().browseOne : fill(text().browseMany, { count: grid.hasMore ? `${count}+` : count }));
+	let body;
+	/** Clear all through the filters' own button, which also forgets a price range it refused. */
+	async function clearFilters() {
+		const own = body?.querySelector('.collection-filters__runtime-clear');
+		if (own) own.click();
+		else grid.clear();
+		await tick();
+		const usable = [...(body?.querySelectorAll('.shop-filters input:not([disabled]), .shop-filters select:not([disabled]), .collection-filters__toggle') ?? [])];
+		(usable.find((el) => el.getClientRects().length > 0) ?? body?.querySelector('.collection-filters'))?.focus();
+	}
 	const cardLevel = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
 </script>
 
@@ -66,10 +86,16 @@
 				{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class="product-grid__link">{linkLabel}</SoLink>{/if}
 			</div>
 		{/if}
-		<div class={['product-grid__body', slot_filters && grid.canSort && 'product-grid__body--filtered']}>
-			{#if slot_filters && grid.canSort}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
+		<div class={['product-grid__body', filtered && 'product-grid__body--filtered']} bind:this={body}>
+			{#if filtered}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
 			<div class="product-grid__main">
-				<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+				{#if filtered}
+					<div class={['product-grid__summary', settled && count === 0 && narrowed && 'product-grid__summary--none']}>
+						<p class="product-grid__count" role="status">{summary}</p>
+						{#if settled && count === 0 && narrowed}<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__reset', so_o?.reset]} onclick={clearFilters}>{text().browseClear}</button>{/if}
+					</div>
+				{/if}
+				<ShopNote status={grid.status} empty={!grid.products.length && !narrowed} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if grid.products.length}
 					<ul class={['product-grid__grid', preview && 'product-grid__grid--full-rows', so_o?.grid]} aria-busy={grid.status === 'loading'}>
 						{#each grid.products as product (product.id)}
@@ -204,10 +230,6 @@
 		:where(.product-grid--layout-two-columns) .product-grid__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		/* Beside the filters the grid has three columns' room, not four. */
-		:where(.product-grid__body--filtered) .product-grid__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
 	}
 	.product-grid__main {
 		display: flex;
@@ -222,35 +244,49 @@
 		margin: 0;
 		text-align: center;
 	}
+	/* Barrow's listing: the filters lie in a toolbar across the whole width, closed by a hairline, so the grid keeps its
+	   four columns and a small collection fills its first row. The count sits on the products, not on the controls. */
 	.product-grid__body {
-		display: grid;
-		gap: var(--so-space-xl);
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
 	}
-	@media (min-width: 1024px) {
-		.product-grid__body:where(.product-grid__body--filtered) {
-			grid-template-columns: 14rem minmax(0, 1fr);
-			gap: var(--so-space-2xl);
-		}
+	.product-grid__filters {
+		padding-block-end: var(--so-space-md);
+		border-block-end: 1px solid var(--so-color-border);
 	}
-
-	/* Barrow's listing: the filters take a narrow rail, so from a wide screen the grid beside them keeps four columns
-	   and a small collection fills its first row instead of stranding a card on the second. Above the grid on smaller
-	   screens the filters lie in a row (base.css.ts) and sit close to the products they filter. */
-	@media (max-width: 1023.98px) {
-		.product-grid__body {
-			gap: var(--so-space-lg);
-		}
+	:where(.product-grid--tone-inverse) .product-grid__filters {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
 	}
-	@media (min-width: 1024px) {
-		.product-grid__body:where(.product-grid__body--filtered) {
-			grid-template-columns: 12rem minmax(0, 1fr);
-			gap: var(--so-space-xl);
-		}
+	/* A silent notice keeps its place for what it will announce, but adds no gap. */
+	:where(.product-grid__main) > :global(.shop-note--silent) {
+		margin-block-end: calc(-1 * var(--so-space-lg));
 	}
-	@media (min-width: 1200px) {
-		:where(.product-grid__body--filtered) .product-grid__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-			column-gap: var(--so-space-md);
-		}
+	.product-grid__summary {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-sm) var(--so-space-md);
+	}
+	.product-grid__summary:where(:not(.product-grid__summary--none)) {
+		margin-block-start: calc(-1 * var(--so-space-sm));
+	}
+	.product-grid__count {
+		margin: 0;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		font-variant-numeric: tabular-nums;
+	}
+	/* Nothing matches: the line is the result, so it takes the body's size and ink, with the way back beside it. */
+	:where(.product-grid__summary--none) .product-grid__count {
+		color: inherit;
+		font-size: var(--so-text-body-size);
+		font-weight: 500;
+	}
+	:where(.product-grid__summary) :global(.product-grid__reset) {
+		min-height: 44px;
+	}
+	:where(.product-grid--tone-inverse) .product-grid__count {
+		color: var(--so-color-on-inverse);
 	}
 </style>

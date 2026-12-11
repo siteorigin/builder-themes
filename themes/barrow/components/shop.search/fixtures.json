@@ -24,6 +24,7 @@
 		"props": {
 			"loadingMessage": "A loading message of your own",
 			"emptyMessage": "A message for when nothing is found",
+			"narrowMessage": "A hint for when more are found than shown",
 			"errorMessage": "A message for when the store cannot be reached",
 			"retryLabel": "Try once more"
 		}

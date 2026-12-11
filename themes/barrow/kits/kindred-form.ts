@@ -100,7 +100,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every product at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Skin care, body care and lips.' }),
         b.place('shop.collection-grid', { heading: '', lead: '' }),
-        b.place('shop.product-grid', { heading: 'All products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
+        b.place('shop.product-grid', { heading: 'Products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
       ]),
       collectionKitPage('cleanse-and-tone', 'Cleanse and tone', 'A gel cleanser and a water-based toner for every day, and a clay mask for once a week.', 'Cleansers, toners and masks from {siteName}.'),
       collectionKitPage('treat-and-moisturise', 'Treat and moisturise', 'A daily serum and a daily cream, after cleansing, morning and evening.', 'Serums and moisturisers from {siteName}.'),
@@ -245,7 +245,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
       shopFooter(b, {
         tagline: 'Simple skin and body care, with every ingredient listed.',
         shop: [
-          { label: 'All products', link: SHOP_LINK },
+          { label: 'Shop', link: SHOP_LINK },
           { label: 'Cleanse and tone', link: collectionRoute('cleanse-and-tone') },
           { label: 'Treat and moisturise', link: collectionRoute('treat-and-moisturise') },
           { label: 'Body and lips', link: collectionRoute('body-and-lips') }

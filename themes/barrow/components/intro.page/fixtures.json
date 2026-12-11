@@ -9,5 +9,11 @@
 		"props": {
 			"lead": ""
 		}
+	},
+	"listing": {
+		"props": {},
+		"variants": {
+			"size": "listing"
+		}
 	}
 }

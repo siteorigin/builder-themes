@@ -2,7 +2,10 @@
 	/**
 	 * Collection grid: Barrow's category directory. The collections chosen, or the store’s own list, as a ruled index of
 	 * routes into the shop: a small picture, the collection’s name and what the merchant says is in it, each one link.
+	 * As Category links, it is the row of categories under a collection's title: each name a link, the collection the
+	 * page shows marked as the current page, so a shopper moves to the next category without the menu.
 	 */
+	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
@@ -19,6 +22,7 @@
 		retryLabel = '',
 		navLabel = 'Shop categories',
 		variant_tone = 'default',
+		variant_layout = 'directory',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -36,9 +40,12 @@
 	const described = $derived(collections_.some((item) => typeof item.description === 'string' && item.description.trim()));
 	// When some routes have a picture, one without keeps their measure with a quiet square holding its initial.
 	const pictured = $derived(collections_.some((item) => picture(item.image, '64px')));
+	// The collection this page shows: the storefront's /collections/[handle] template names it in its parameters, a
+	// collection's own page in its address.
+	const here = $derived(page.params?.handle ?? /\/collections\/([^/[\]]+)\/?$/.exec(page.route?.id ?? '')?.[1]);
 </script>
 
-<section class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['collection-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
 			<div class="collection-grid__intro">
@@ -47,7 +54,15 @@
 			</div>
 		{/if}
 		<ShopNote status={list.status} empty={!collections_.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if collections_.length}
+		{#if collections_.length && variant_layout === 'links'}
+			<nav aria-labelledby={has(heading) ? `${uid}-heading` : undefined} aria-label={has(heading) ? undefined : has(navLabel) ? navLabel : 'Shop categories'}>
+				<ul role="list" class={['collection-grid__links', so_o?.grid]}>
+					{#each collections_ as item (item.id)}
+						<li class={['collection-grid__link-item', so_o?.card]}><a class={['collection-grid__link', so_o?.cardTitle]} href={collectionHref(item.handle)} aria-current={item.handle === here ? 'page' : undefined}>{item.title}</a></li>
+					{/each}
+				</ul>
+			</nav>
+		{:else if collections_.length}
 			<!-- A named landmark, so a screen reader can jump to the categories: the heading names it, or navLabel without
 			     one. role="list" keeps list semantics in Safari, which drops them from a list drawn without bullets. -->
 			<nav aria-labelledby={has(heading) ? `${uid}-heading` : undefined} aria-label={has(heading) ? undefined : has(navLabel) ? navLabel : 'Shop categories'}>
@@ -301,14 +316,18 @@
 		}
 	}
 
-	/* On a phone each route is a centred row. */
+	/* On a phone each route is a centred row, its picture smaller, so the directory leaves room for what follows it. */
 	@media (max-width: 767.98px) {
 		.collection-grid__card {
 			align-items: center;
-			padding-block: var(--so-space-sm);
+			padding-block: var(--so-space-xs);
 		}
 		.collection-grid__text {
 			min-height: 44px;
+		}
+		.collection-grid__image {
+			width: 48px;
+			height: 48px;
 		}
 	}
 
@@ -349,5 +368,51 @@
 		:where(.collection-grid__grid--columns-4) .collection-grid__card:where(:nth-child(n + 5)) {
 			border-block-start: 1px solid var(--collection-grid-rule);
 		}
+	}
+
+	/* Category links: the categories as one wrapping row of names, each a 44 px target, the current one in ink with a
+	   2 px rule under it, as the header marks its current item. The row sits close under a collection's title. */
+	.collection-grid:where(.collection-grid--layout-links) {
+		padding-block: 0 var(--so-space-lg);
+	}
+	.collection-grid__links {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-lg);
+		row-gap: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.collection-grid__link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-body-size);
+		font-weight: 500;
+		text-decoration: none;
+		box-shadow: inset 0 -2px 0 transparent;
+		transition: color 150ms ease, box-shadow 150ms ease;
+	}
+	.collection-grid__link:where([aria-current='page']) {
+		color: var(--so-color-text);
+		box-shadow: inset 0 -2px 0 currentColor;
+	}
+	@media (hover: hover) {
+		.collection-grid__link:where(:hover) {
+			color: var(--so-color-text);
+			box-shadow: inset 0 -1px 0 currentColor;
+		}
+		.collection-grid__link:where([aria-current='page']:hover) {
+			box-shadow: inset 0 -2px 0 currentColor;
+		}
+	}
+	.collection-grid__link:where(:focus-visible) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	:where(.collection-grid--tone-inverse) .collection-grid__link {
+		color: var(--so-color-on-inverse);
 	}
 </style>

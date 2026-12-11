@@ -197,6 +197,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"size": {
+			"label": "Size",
+			"prop": "variant_size",
+			"default": "page",
+			"options": {
+				"page": {
+					"label": "Page"
+				},
+				"listing": {
+					"label": "Listing"
+				}
+			}
 		}
 	}
 }

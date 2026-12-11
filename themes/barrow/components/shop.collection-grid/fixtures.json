@@ -23,5 +23,16 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"category-links": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"navLabel": "Categories"
+		},
+		"variants": {
+			"layout": "links",
+			"tone": "muted"
+		}
 	}
 }

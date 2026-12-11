@@ -8,5 +8,10 @@
 		"props": {
 			"showSort": false
 		}
+	},
+	"own-filters-button": {
+		"props": {
+			"toggleLabel": "A filters button label"
+		}
 	}
 }

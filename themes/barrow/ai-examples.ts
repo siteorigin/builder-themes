@@ -25,6 +25,14 @@ export const BARROW_EXAMPLES: AiExample[] = [
     props: { heading: 'Shop by category', lead: '' }
   },
   {
+    id: 'collection-category-links',
+    componentId: 'shop.collection-grid',
+    keywords: ['category links', 'sibling categories', 'other categories', 'collection page', 'category page', 'subnav'],
+    description: 'Under a category page’s title, on the same soft ground: every category as a link, the one shown marked as current',
+    variants: { layout: 'links', tone: 'muted' },
+    props: { heading: '', lead: '', navLabel: 'Categories' }
+  },
+  {
     id: 'products-new-in',
     componentId: 'shop.product-grid',
     keywords: ['products', 'new in', 'latest', 'featured', 'bestsellers', 'grid', 'shop'],
@@ -35,7 +43,7 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'collection-page-products',
     componentId: 'shop.product-grid',
     keywords: ['collection', 'category', 'filters', 'sort', 'catalogue', 'all products'],
-    description: 'A category page body: products with sorting and filters beside them',
+    description: 'A category page body: sorting and filters in a toolbar above the products, the applied filters and a count under it',
     props: { heading: '', lead: '', pageSize: 12, showBadge: true }
   },
   {

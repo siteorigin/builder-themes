@@ -2,6 +2,8 @@
 	/**
 	 * Product search: searches the store as a visitor types. A search that is no longer the one typed is canceled. Suggestions are
 	 * plain links after the box, so Tab reaches them and Escape clears the search.
+	 * Barrow's search is a labelled box with its Search button beside it; under it, one line says how many products
+	 * match, or that nothing does and what to try, and is what a screen reader hears. Results use the catalogue's grid.
 	 */
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
@@ -23,6 +25,7 @@
 		quickAdd = false,
 		quickAddLabel = '',
 		emptyMessage = '',
+		narrowMessage = 'Add a word to narrow the search.',
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
@@ -43,13 +46,23 @@
 	const found = $derived(variant_layout === 'suggestions' ? search.suggestions : search.results);
 	const products = $derived(found.value?.products ?? found.value?.nodes ?? []);
 	const links = $derived(found.value?.collections ?? []);
+	const searched = $derived(search.query.length >= 2);
+	const settled = $derived(searched && found.status === 'ready' && !found.unreached);
+	// How many match. When the store finds more than the page shows, the line says both: "12 of 37 matches".
+	const shown = $derived(products.length + links.length);
+	const total = $derived(Math.max(shown, Number(found.value?.totalCount) || 0));
+	const counted = $derived(total > shown && text().imageCount ? fill(text().imageCount, { index: shown, count: total }) : total);
+	// A search of one character is not run; submitted, it says why instead of doing nothing.
+	let short = $state(false);
+	const outcome = $derived(short ? text().searchShort : !settled ? '' : total === 0 ? emptyMessage || text().browseNone : total === 1 ? text().browseOne : fill(text().browseMany, { count: counted }));
 
 	// Back from a product brings the search back, with what it found.
 	onMount(() => rememberSearch(input, search.history));
 
 	function submit(event) {
 		event.preventDefault();
-		search.submit();
+		short = search.typed.trim().length < 2;
+		if (!short) search.submit();
 	}
 	function keydown(event) {
 		// Escape while an input method is composing belongs to the input method.
@@ -68,12 +81,20 @@
 			</div>
 		{/if}
 		<form class="shop-search__form" role="search" onsubmit={submit}>
-			<label class="so-visually-hidden" for="{uid}-q">{label || text().searchLabel}</label>
-			<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} onkeydown={keydown} aria-controls="{uid}-found" />
+			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
+			<div class="shop-search__row">
+				<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} oninput={() => (short = false)} onkeydown={keydown} aria-controls="{uid}-found" />
+				<button type="submit" class="so-btn so-btn--primary shop-search__submit">{text().searchButton}</button>
+			</div>
 		</form>
 		<div class="shop-search__found" id="{uid}-found">
-			{#if search.query.length >= 2}
-				<ShopNote status={found.status} empty={!products.length && !links.length} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+			<div class={['shop-search__outcome', settled && total === 0 && 'shop-search__outcome--none']}>
+				<p class="shop-search__count" role="status">{outcome}</p>
+				{#if settled && total === 0}<p class="shop-search__advice">{text().searchAdvice}</p>
+				{:else if settled && total > shown && narrowMessage}<p class="shop-search__advice">{narrowMessage}</p>{/if}
+			</div>
+			{#if searched}
+				<ShopNote status={found.status} empty={false} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if variant_layout === 'suggestions' && (products.length || links.length)}
 					<ul class={['shop-search__suggestions', so_o?.suggestions]}>
 						{#each products as item (item.id)}<li><a class="shop-search__link" href={productHref(item.handle)}>{item.title}</a></li>{/each}
@@ -84,7 +105,6 @@
 						{#each products as product (product.id)}<li><ShopCard {product} sample={found.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>{/each}
 					</ul>
 				{/if}
-				<p class="so-visually-hidden" role="status">{found.status === 'ready' && products.length + links.length ? fill(products.length + links.length === 1 ? text().browseOne : text().browseMany, { count: products.length + links.length }) : ''}</p>
 			{/if}
 		</div>
 	</div>
@@ -155,8 +175,87 @@
 			column-gap: var(--so-space-lg);
 		}
 	}
+	/* The catalogue's columns: two on a phone, three on a tablet, four wide, so a product is the same size wherever it is
+	   listed and a short result keeps its cards at that size. */
+	.shop-search__grid {
+		gap: var(--so-space-lg) var(--so-space-sm);
+	}
+	@media (min-width: 768px) {
+		.shop-search__grid {
+			column-gap: var(--so-space-md);
+			row-gap: var(--so-space-xl);
+		}
+	}
+	@media (min-width: 1100px) {
+		.shop-search__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+	}
 	.shop-search__form {
-		max-width: 36rem;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+	}
+	.shop-search__label {
+		font-size: var(--so-text-small-size);
+		font-weight: 600;
+	}
+	/* The box and its button on one row; the button keeps its label's width and the box takes the rest. */
+	.shop-search__row {
+		display: flex;
+		gap: var(--so-space-xs);
+	}
+	:where(.shop-search__row) .shop-search__field {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	:where(.shop-search__row) :global(.shop-search__submit) {
+		flex: none;
+		min-height: 48px;
+	}
+	/* The results sit closer to the box than the box to the heading. Before a search they take no room at all, so the
+	   next section follows the box; the line that announces the outcome stays in the page, empty, so it is heard when
+	   it fills. */
+	.shop-search__found {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
+	}
+	.shop-search__found:where(:not(:has(.shop-search__count:not(:empty), .shop-search__grid, .shop-search__suggestions, .shop-note:not(.shop-note--silent), .shop-note__retry))) {
+		margin-block-start: calc(-1 * var(--so-space-xl));
+	}
+	/* A silent notice keeps its place for what it will announce, but adds no gap. */
+	:where(.shop-search__found) > :global(.shop-note--silent) {
+		margin-block-end: calc(-1 * var(--so-space-lg));
+	}
+	.shop-search__outcome {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+	}
+	.shop-search__count {
+		margin: 0;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		font-variant-numeric: tabular-nums;
+	}
+	.shop-search__advice {
+		margin: 0;
+		color: var(--so-color-muted);
+	}
+	/* Nothing found: the line is the result, at the body's size and ink, with what to try under it. */
+	:where(.shop-search__outcome--none) .shop-search__count {
+		color: inherit;
+		font-size: var(--so-text-body-size);
+		font-weight: 500;
+	}
+	:where(.shop-search--tone-inverse) .shop-search__count,
+	:where(.shop-search--tone-inverse) .shop-search__advice {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
 	}
 	.shop-search__field {
 		box-sizing: border-box;

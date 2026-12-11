@@ -111,6 +111,13 @@
 			"group": "Messages",
 			"description": "Empty: the site’s own wording."
 		},
+		"narrowMessage": {
+			"type": "string",
+			"label": "More found than shown",
+			"default": "Add a word to narrow the search.",
+			"description": "Under the count when the store finds more products than the page shows.",
+			"group": "Messages"
+		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",

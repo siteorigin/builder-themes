@@ -257,6 +257,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "directory",
+			"options": {
+				"directory": {
+					"label": "Directory"
+				},
+				"links": {
+					"label": "Category links"
+				}
+			}
 		}
 	}
 }

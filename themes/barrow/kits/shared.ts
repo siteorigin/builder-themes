@@ -109,11 +109,15 @@ export function contactPage(b: ContentBuilder, spec: ContactSpec): string[] {
   ];
 }
 
-/** The page of a collection: its heading and the filtered grid, which reads the collection from the page's address. */
+/**
+ * The page of a collection: its heading with the shop's categories under it on the same ground, the current one marked,
+ * then the filtered grid, which reads the collection from the page's address.
+ */
 export function collectionBody(b: ContentBuilder, what: { eyebrow: string; title: string; lead: string; pageSize?: number }): string[] {
   const filters = b.place('shop.collection-filters');
   return [
-    b.place('intro.page', { eyebrow: what.eyebrow, heading: what.title, lead: what.lead, showBreadcrumbs: true }),
+    b.place('intro.page', { eyebrow: what.eyebrow, heading: what.title, lead: what.lead, showBreadcrumbs: true }, { variant: { size: 'listing' } }),
+    b.place('shop.collection-grid', { heading: '', lead: '', navLabel: 'Categories' }, { variant: { layout: 'links', tone: 'muted' } }),
     b.place('shop.product-grid', { heading: '', lead: '', pageSize: what.pageSize ?? 12, showBadge: true }, { slots: { filters: [filters] } })
   ];
 }
@@ -183,6 +187,6 @@ export function collectionKitPage(handle: string, title: string, lead: string, d
 /** The product search page, at the storefront's own address for it. */
 export const searchKitPage = (description: string): KitPage =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description, inMenu: false }, (b) => [
-    b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1', lead: 'Search by a product’s name, or by what you need it for.', pageSize: 12, showBadge: true }),
+    b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1', lead: 'Search the catalogue by a product’s name.', pageSize: 12, showBadge: true }),
     b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: { tone: 'muted' } })
   ]);

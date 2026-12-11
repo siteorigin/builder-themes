@@ -108,7 +108,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Workwear, knitwear and accessories.' }),
         b.place('shop.collection-grid', { heading: '', lead: '' }),
-        b.place('shop.product-grid', { heading: 'All products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
+        b.place('shop.product-grid', { heading: 'Products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
       ]),
       collectionKitPage('workwear', 'Workwear', 'Shirts, trousers and tees for working in. Cotton and linen, cut with room to move.', 'Workwear from {siteName}.'),
       collectionKitPage('knitwear', 'Knitwear', 'Merino and lambswool, knitted to layer and made to be worn for years.', 'Knitwear from {siteName}.'),
@@ -213,7 +213,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
       shopFooter(b, {
         tagline: 'Everyday clothes in natural fibres.',
         shop: [
-          { label: 'All products', link: SHOP_LINK },
+          { label: 'Shop', link: SHOP_LINK },
           { label: 'Workwear', link: collectionRoute('workwear') },
           { label: 'Knitwear', link: collectionRoute('knitwear') },
           { label: 'Accessories', link: collectionRoute('accessories') }

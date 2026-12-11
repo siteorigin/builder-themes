@@ -25,6 +25,12 @@
 			"type": "boolean",
 			"label": "Show filters",
 			"default": true
+		},
+		"toggleLabel": {
+			"type": "string",
+			"label": "Filters button",
+			"default": "Filters",
+			"description": "On a phone, a store with more than a few filter values folds them behind this button; the sort and the applied filters stay in view."
 		}
 	},
 	"parts": {
@@ -77,6 +83,26 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"toggle": {
+			"nodeId": "toggle",
+			"label": "Filters button (phone)",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"minHeight"
+			]
+		},
+		"applied": {
+			"nodeId": "applied",
+			"label": "Applied filters",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
 			]
 		},
 		"clear": {

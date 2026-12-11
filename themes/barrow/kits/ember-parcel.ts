@@ -115,7 +115,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Single origins, blends and brewing gear.' }),
         b.place('shop.collection-grid', { heading: '', lead: '' }),
-        b.place('shop.product-grid', { heading: 'All products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
+        b.place('shop.product-grid', { heading: 'Products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
       ]),
       collectionKitPage('single-origin', 'Single origin', 'One farm or region, roasted to show it. Origin, process and notes are on every page.', 'Single-origin coffee from {siteName}.'),
       collectionKitPage('blends-and-decaf', 'Blends and decaf', 'Everyday coffees for the espresso machine and the filter, and one for the evening.', 'Blends and decaf from {siteName}.'),
@@ -263,7 +263,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       shopFooter(b, {
         tagline: 'Small-batch coffee, roasted to order and described plainly.',
         shop: [
-          { label: 'All products', link: SHOP_LINK },
+          { label: 'Shop', link: SHOP_LINK },
           { label: 'Single origin', link: collectionRoute('single-origin') },
           { label: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
           { label: 'Brewing gear', link: collectionRoute('brewing-gear') }

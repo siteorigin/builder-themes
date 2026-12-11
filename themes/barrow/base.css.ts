@@ -478,16 +478,21 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
  */
 const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card.shop-card.shop-card { position: relative; gap: var(--so-space-xs); }
-.shop-card__body.shop-card__body.shop-card__body { gap: var(--so-space-2xs); }
+.shop-card__body.shop-card__body.shop-card__body { flex: 1 1 auto; gap: var(--so-space-2xs); }
+/* In a row of cards the prices share a line: a card fills its grid cell and its title takes the room a longer
+   neighbour's needs, so a name that wraps never pushes its price below the others. */
+.shop-card.shop-card.shop-card:where(li > .shop-card) { height: 100%; }
+.shop-card__title.shop-card__title.shop-card__title { margin-block-end: auto; }
 .shop-card__image.shop-card__image.shop-card__image { border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
 .shop-card__link.shop-card__link.shop-card__link::after { content: ''; position: absolute; inset: 0; }
 .shop-card__link.shop-card__link.shop-card__link { display: inline-block; margin-block: -0.65em; padding-block: 0.65em; text-decoration: none; }
 @media (hover: hover) { .shop-card__link.shop-card__link.shop-card__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
 .shop-card__link.shop-card__link.shop-card__link:focus-visible { outline: none; }
-.shop-card:has(.shop-card__link:focus-visible) .shop-card__image { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }
+.shop-card:has(.shop-card__link:focus-visible) .shop-card__image { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
 .shop-card__vendor.shop-card__vendor.shop-card__vendor { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
 .shop-card__status.shop-card__status.shop-card__status { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
-.shop-card .shop-price { font-size: var(--so-text-body-size); font-weight: 600; }
+/* A card's price a step above its name, in the theme's price style. */
+.shop-card .shop-price { font-family: var(--so-text-price-family, inherit); font-size: var(--so-text-price-size, var(--so-text-body-size)); line-height: var(--so-text-price-line-height, 1.3); font-weight: var(--so-text-price-weight, 600); letter-spacing: var(--so-text-price-tracking, normal); }
 /* Prices line up figure under figure wherever they are drawn: in a grid, on a product page, in the cart. */
 .shop-price.shop-price.shop-price { font-variant-numeric: tabular-nums; }
 .shop-card .shop-price__now { font-weight: 600; }
@@ -533,27 +538,32 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-color-text); outline-offset: -2px; }
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail:focus-visible { box-shadow: 0 0 0 2px var(--so-color-background), 0 0 0 4px var(--so-color-focus); }
 
-/* Filters: a quiet column of labelled groups, each set off by a hairline, with counts beside every value. */
-.shop-filters__group.shop-filters__group.shop-filters__group { padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-color-border); }
-/* The legend floats, so it lies in the group under the rule instead of on the fieldset's border, which would strike
-   it through. The sort's label matches it. */
+/* Filters: a toolbar above the grid at every width, so the products keep the whole width. Each group is a labelled row
+   of values drawn as pills, each holding its checkbox, name and count; the sort closes the row at the end. A chosen
+   value is edged in ink and heavier, a value no product has is dashed and quiet, so neither relies on colour. */
+.shop-filters.shop-filters.shop-filters { flex-direction: row; flex-wrap: wrap; align-items: flex-end; column-gap: var(--so-space-lg); row-gap: var(--so-space-md); width: auto; }
+.shop-filters__group.shop-filters__group.shop-filters__group { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--so-space-xs); width: auto; }
+/* The legend floats, so it lies above the values instead of on the fieldset's border. The sort's label matches it. */
 .shop-filters__legend.shop-filters__legend.shop-filters__legend { float: left; width: 100%; margin-block-end: var(--so-space-2xs); font-size: var(--so-text-small-size); font-weight: 600; }
+.shop-filters__sort.shop-filters__sort.shop-filters__sort { width: auto; gap: var(--so-space-2xs); }
+/* On a phone the sort is one row, its label beside the select, so it costs one line above the products. */
+@media (max-width: 767.98px) { .shop-filters__sort.shop-filters__sort.shop-filters__sort { flex-direction: row; align-items: center; gap: var(--so-space-xs); } .shop-filters__sort.shop-filters__sort.shop-filters__sort select { flex: 0 1 12rem; width: auto; min-width: 0; } }
 .shop-filters__sort.shop-filters__sort.shop-filters__sort label { font-size: var(--so-text-small-size); font-weight: 600; }
-.shop-filters__option.shop-filters__option.shop-filters__option { min-height: 36px; font-size: var(--so-text-small-size); }
-/* A value no product has is greyed by the runtime; its label greys with it. */
-.shop-filters__option.shop-filters__option.shop-filters__option:has(input:disabled) { color: var(--so-color-muted); }
-/* On a phone and tablet the filters sit above the grid, so they lie in a row (sort, then each group's values side by
-   side) and the products start sooner; every value keeps a full touch target. */
-@media (max-width: 1023.98px) {
-  .shop-filters.shop-filters.shop-filters { flex-direction: row; flex-wrap: wrap; align-items: flex-end; column-gap: var(--so-space-lg); row-gap: var(--so-space-sm); }
-  .shop-filters__sort.shop-filters__sort.shop-filters__sort { width: auto; }
-  .shop-filters__group.shop-filters__group.shop-filters__group { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--so-space-md); row-gap: 0; width: auto; padding-block-start: 0; border-block-start: 0; }
-  .shop-filters__legend.shop-filters__legend.shop-filters__legend { float: left; flex-basis: 100%; margin-block-end: 0; }
-  .shop-filters__option.shop-filters__option.shop-filters__option { min-height: 44px; }
+.shop-filters__option.shop-filters__option.shop-filters__option {
+  gap: var(--so-space-xs); min-height: 44px; padding-inline: var(--so-space-sm); border: 1px solid var(--so-surface-ink-secondary-edge, var(--so-color-border)); border-radius: var(--so-radius-sm);
+  background: transparent; color: inherit; font-size: var(--so-text-small-size); cursor: pointer; transition: border-color 150ms ease;
 }
-.shop-filters__option input { accent-color: var(--so-color-brand); width: 1.1rem; height: 1.1rem; }
-.shop-filters__count.shop-filters__count.shop-filters__count { color: var(--so-color-muted); font-variant-numeric: tabular-nums; }
-.shop-filters__price.shop-filters__price.shop-filters__price input, .shop-filters__sort.shop-filters__sort.shop-filters__sort select { border-radius: var(--so-radius-sm); border-color: var(--so-color-muted); }
+@media (hover: hover) { .shop-filters__option.shop-filters__option.shop-filters__option:hover { border-color: currentColor; } }
+.shop-filters__option.shop-filters__option.shop-filters__option:has(input:checked) { border-color: currentColor; font-weight: 600; }
+.shop-filters__option.shop-filters__option.shop-filters__option:has(input:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+.shop-filters__option input:focus-visible { outline: none; }
+/* A value no product has is greyed by the runtime; its pill stands down with it. */
+.shop-filters__option.shop-filters__option.shop-filters__option:has(input:disabled) { border-style: dashed; color: var(--so-color-muted); cursor: default; }
+/* A long value's name wraps inside its pill rather than pushing the row past the screen. */
+.shop-filters__option.shop-filters__option.shop-filters__option { max-width: 100%; overflow-wrap: anywhere; }
+.shop-filters__option input { flex: none; margin: 0; accent-color: var(--so-color-brand); width: 1rem; height: 1rem; }
+.shop-filters__count.shop-filters__count.shop-filters__count { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-variant-numeric: tabular-nums; }
+.shop-filters__price.shop-filters__price.shop-filters__price input, .shop-filters__sort.shop-filters__sort.shop-filters__sort select { border-radius: var(--so-radius-sm); border-color: var(--so-surface-ink-secondary-edge, var(--so-color-muted)); }
 `;
 
 /** Barrow base stylesheet: reset, document defaults, shared primitive styles and the shop skin. */

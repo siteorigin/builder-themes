@@ -2,6 +2,8 @@
 	/**
 	 * Page introduction: the title of an inner page with an eyebrow and a line of copy, set against the start edge on a
 	 * soft band, shorter than a hero, with an optional breadcrumb above it that leads back up to Home.
+	 * The Listing size heads a category page: a smaller title and a shorter band, so the products start sooner and the
+	 * category links under it read as part of the same heading.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -14,6 +16,7 @@
 		headingLevel = 'h1',
 		lead = 'A sentence that says what this page covers.',
 		variant_tone = 'muted',
+		variant_size = 'page',
 		showBreadcrumbs = false,
 		so_text,
 		so_o = undefined,
@@ -34,7 +37,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--size-${variant_size}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		<div class={['intro__content', so_o?.content]}>
 			{#if steps.length}
@@ -115,7 +118,10 @@
 		min-width: 0;
 		overflow-wrap: anywhere;
 	}
+	/* Each step is at least 24 px tall at every width (WCAG 2.5.8), 44 px on a phone (below). */
 	.intro__crumb-link {
+		min-height: 24px;
+		align-content: center;
 		color: var(--so-color-muted);
 		text-decoration: underline;
 		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
@@ -186,5 +192,31 @@
 		.intro__lead {
 			margin-block-start: var(--so-space-md);
 		}
+	}
+
+	/* Listing: the band of a category page, with the title at the h2 scale and the bottom kept short for the category
+	   links that follow on the same ground. */
+	.intro:where(.intro--size-listing) {
+		padding-block: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem) var(--so-space-sm);
+	}
+	:where(.intro--size-listing) .intro__breadcrumb {
+		margin-block-end: var(--so-space-xs);
+	}
+	:where(.intro--size-listing) .intro__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	:where(.intro--size-listing) .intro__lead {
+		margin-block-start: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: none;
 	}
 </style>

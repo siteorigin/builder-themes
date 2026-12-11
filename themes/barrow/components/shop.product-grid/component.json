@@ -363,6 +363,20 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"reset": {
+			"nodeId": "reset",
+			"label": "Clear all button (no matches)",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		}
 	},
 	"slots": {

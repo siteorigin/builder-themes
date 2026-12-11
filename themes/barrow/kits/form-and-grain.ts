@@ -122,7 +122,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Furniture, decor and textiles.' }),
         b.place('shop.collection-grid', { heading: '', lead: '' }),
-        b.place('shop.product-grid', { heading: 'All pieces', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
+        b.place('shop.product-grid', { heading: 'Pieces', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
       ]),
       collectionKitPage('furniture', 'Furniture', 'Tables, stools, shelving and lamps in solid oak, with the dimensions on every page.', 'Furniture from {siteName}.'),
       collectionKitPage('decor', 'Decor', 'Stoneware, mirrors and trays: the pieces that finish a shelf or a table.', 'Decor from {siteName}.'),
@@ -265,7 +265,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       shopFooter(b, {
         tagline: 'Furniture, ceramics and textiles for the home.',
         shop: [
-          { label: 'All pieces', link: SHOP_LINK },
+          { label: 'Shop', link: SHOP_LINK },
           { label: 'Furniture', link: collectionRoute('furniture') },
           { label: 'Decor', link: collectionRoute('decor') },
           { label: 'Textiles', link: collectionRoute('textiles') }
