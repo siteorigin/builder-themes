@@ -279,8 +279,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   line-height: var(--so-text-button-line-height); letter-spacing: var(--so-text-button-tracking); text-transform: var(--so-text-button-transform);
   text-align: center; text-decoration: none; cursor: pointer;
   background: var(--so-btn-bg, transparent); color: var(--so-btn-fg, currentColor);
-  /* Tone changes settle quickly and decelerate; a press (below) is quicker still. */
-  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+  /* A button answers by tone alone, settling quickly: nothing moves. */
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 /* A button is as wide as its label and padding. Left to stretch, a button placed straight into a stack, a section or a
    grid fills the whole row. Only the width is set, so a parent's centring or end alignment still places it. Zero
@@ -289,9 +289,6 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :where(.so-btn:not(.so-header__cta)) { width: fit-content; }
 /* Colours come from --so-btn-bg / --so-btn-fg, which the generator sets wherever a button's colours are styled
    (resetting --so-btn-bg-hover), so the hover state follows the colour actually shown. */
-:is(a, button).so-btn:active { transform: scale(0.98); transition-duration: 80ms; }
-/* Pressing still answers with its colour, without the movement. */
-@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
@@ -301,7 +298,6 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    have, its label a step quieter than the text around it (still well above 4.5:1), and no hover or press, because no
    click lands. */
 button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: color-mix(in srgb, currentColor 78%, transparent); border-style: dashed; border-color: color-mix(in srgb, currentColor 45%, transparent); }
-button.so-btn:disabled:active { transform: none; }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
    colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
@@ -476,13 +472,20 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 .so-archive .so-archive__inner > .so-archive__header { gap: var(--so-space-xs); padding-block-start: var(--so-space-sm); border-block-start: 1px solid currentColor; }
 .so-archive .so-archive__header .so-archive__eyebrow { display: flex; flex-wrap: wrap; align-items: center; }
 .so-archive .so-archive__header .so-archive__eyebrow a { margin-block: calc((1lh - 2.75rem) / 2); }
+/* The archive switches to its rail where every band does: at 56rem of content, measured inside the gutters. */
+.so-archive { container-type: inline-size; }
 /* On a phone or tablet the first entry follows the heading closely, as an index's first line does. */
-@media (max-width: 1023.98px) {
+@container (max-width: 55.99rem) {
   .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) { row-gap: var(--so-space-lg); }
 }
-@media (min-width: 1024px) {
+@container (min-width: 56rem) {
   .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) {
-    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--so-space-xl); row-gap: var(--so-space-xl); align-items: start;
+    /* The rail is the section grid's own (three of twelve columns and their gutters), so the list starts on the column-4
+       seam under the masthead's first route. */
+    --archive-cols: max(2, var(--so-grid-columns));
+    --archive-span: round(max(1, min(var(--archive-cols) - 1, var(--archive-cols) * 3 / 12)), 1);
+    display: grid; grid-template-columns: calc((100% - (var(--archive-cols) - 1) * var(--so-grid-gutter)) / var(--archive-cols) * var(--archive-span) + (var(--archive-span) - 1) * var(--so-grid-gutter)) minmax(0, 1fr);
+    column-gap: var(--so-grid-gutter); row-gap: var(--so-space-xl); align-items: start;
   }
   .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) > * { grid-column: 2; }
   /* The heading takes the first row beside the list; page links, when there are any, make the only row after it. */

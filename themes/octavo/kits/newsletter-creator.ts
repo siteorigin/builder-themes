@@ -11,13 +11,19 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
 import { NEWSLETTER_COLLECTIONS } from './newsletter-data';
-import { colophon, masthead, navLink } from './helpers';
+import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
 
 const EDITIONS = '@collection:editions';
 
 /** The signup, not connected to any form service until its owner connects one: it says so rather than claiming success. */
 const signup = { endpoint: '', accessKey: '' };
+
+// The archive's two topics: under Archive in the masthead and in the colophon.
+const editionTopics = [
+  navLink('topic-tools', 'Everyday tools', termLink('editions', 'categories', 'everyday-tools')),
+  navLink('topic-money', 'Small money', termLink('editions', 'categories', 'small-money'))
+];
 
 export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
   {
@@ -105,11 +111,18 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
     collections: NEWSLETTER_COLLECTIONS
   },
   {
-    header: (b) => masthead(b, { links: [navLink('n1', 'Archive', collectionLink('editions')), navLink('n2', 'About', pageLink('about')), navLink('n3', 'Subscribe', pageLink('subscribe'))] }),
-    footer: (b) => colophon(b, { tagline: 'A short weekly note of small, useful things.', linksHeading: 'Read', links2Heading: '', links: [
-      { id: 'f1', label: 'Archive', link: collectionLink('editions'), column: '1' },
-      { id: 'f2', label: 'About', link: pageLink('about'), column: '1' },
-      { id: 'f3', label: 'Subscribe', link: pageLink('subscribe'), column: '1' }
+    header: (b) => masthead(b, {
+      tagline: 'Everyday tools and small money, every Friday.',
+      links: [navLink('n1', 'Archive', collectionLink('editions')), ...underAbove(editionTopics), navLink('n2', 'About', pageLink('about'))],
+      ctaLabel: 'Subscribe',
+      ctaLink: pageLink('subscribe'),
+      ctaStyle: 'secondary'
+    }),
+    footer: (b) => colophon(b, { tagline: 'A short weekly note of small, useful things.', linksHeading: 'Editions', links2Heading: 'The newsletter', links: [
+      { id: 'f1', label: 'Every edition', link: collectionLink('editions'), column: '1' },
+      ...editionTopics.map((t) => ({ ...t, id: `f-${t.id}`, column: '1' })),
+      { id: 'f2', label: 'About', link: pageLink('about'), column: '2' },
+      { id: 'f3', label: 'Subscribe', link: pageLink('subscribe'), column: '2' }
     ], contactHeading: '', contact: [], legal: [] })
   }
 );

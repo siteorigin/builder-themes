@@ -9,7 +9,13 @@ export const termLink = (collectionKey: string, taxonomy: string, id: string): L
 /** One link of a navigation list, with an id as the Builder's lists keep them. */
 export const navLink = (id: string, label: string, link: LinkValue) => ({ id, label, link });
 
-/** The compact masthead each kit starts from: the site's name, its routes on one line and one optional action. */
+/** The same links, each shown in the masthead's submenu under the link above them (a collection's topics under it). */
+export const underAbove = (links: ReturnType<typeof navLink>[]) => links.map((l) => ({ ...l, id: `nav-${l.id}`, sub: true }));
+
+/** A link to a section of the home page, from any page (the home signup, for a masthead's Subscribe). */
+export const homeSection = (anchor: string): LinkValue => ({ type: 'page', target: '@page:home', anchor });
+
+/** The compact masthead each kit starts from: the site's name and strapline, its routes and the one action the kit asks for. */
 export const masthead = (b: ContentBuilder, props: Record<string, unknown>) => [b.place('shell.header', { siteName: '{siteName}', sticky: false, ...props })];
 
 /** The colophon each kit ends with. */

@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The publication’s masthead on every page: a wordmark or logo, the primary routes on one ruled line beneath it (a link can hold a submenu), an optional subscribe action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice bar, and a Menu button that opens an opaque panel on a phone.",
+	"description": "The publication’s masthead on every page: a wordmark or logo with an optional strapline, the primary routes beside the strapline on the page’s grid (a link can hold a submenu), one optional action (Subscribe, Listen) that stays visible on a phone, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice bar, and a Menu button that opens an opaque panel on a phone.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -21,6 +21,13 @@
 			"label": "Site name",
 			"default": "Field Notes Quarterly",
 			"sampleDefault": true
+		},
+		"tagline": {
+			"type": "string",
+			"label": "Strapline",
+			"default": "",
+			"maxLength": 120,
+			"description": "What the publication is, in a line: shown under the name, beside the routes. Leave it empty for none."
 		},
 		"logo": {
 			"type": "image",
@@ -300,6 +307,16 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"strap": {
+			"nodeId": "strap",
+			"label": "Strapline",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"color"
 			]
 		}
 	},

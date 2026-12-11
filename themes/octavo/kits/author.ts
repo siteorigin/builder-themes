@@ -11,10 +11,17 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { AUTHOR_COLLECTIONS } from './author-data';
-import { colophon, masthead, navLink } from './helpers';
+import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
 
 const signup = { endpoint: '', accessKey: '' };
+
+// The journal's topics: under Journal in the masthead and in the colophon.
+const journalTopics = [
+  navLink('topic-writing', 'Writing', termLink('journal', 'categories', 'writing')),
+  navLink('topic-reading', 'Reading', termLink('journal', 'categories', 'reading')),
+  navLink('topic-places', 'Places', termLink('journal', 'categories', 'places'))
+];
 
 export const AUTHOR_KIT: SiteKit = siteKit(
   {
@@ -110,12 +117,19 @@ export const AUTHOR_KIT: SiteKit = siteKit(
     collections: AUTHOR_COLLECTIONS
   },
   {
-    header: (b) => masthead(b, { links: [navLink('n1', 'Books', collectionLink('books')), navLink('n2', 'About', pageLink('about')), navLink('n3', 'Events', collectionLink('events')), navLink('n4', 'Journal', collectionLink('journal')), navLink('n5', 'Contact', pageLink('contact'))] }),
-    footer: (b) => colophon(b, { tagline: 'Novels and essays by Mara Linden. A fictional author for this sample kit.', linksHeading: 'Explore', links2Heading: '', links: [
+    header: (b) => masthead(b, {
+      tagline: 'Novels, readings and a journal of short pieces.',
+      links: [navLink('n2', 'About', pageLink('about')), navLink('n3', 'Events', collectionLink('events')), navLink('n4', 'Journal', collectionLink('journal')), ...underAbove(journalTopics), navLink('n5', 'Contact', pageLink('contact'))],
+      ctaLabel: 'The books',
+      ctaLink: collectionLink('books'),
+      ctaStyle: 'secondary'
+    }),
+    footer: (b) => colophon(b, { tagline: 'Novels and essays by Mara Linden. A fictional author for this sample kit.', linksHeading: 'Books and writing', links2Heading: 'The journal', links: [
       { id: 'f1', label: 'Books', link: collectionLink('books'), column: '1' },
       { id: 'f2', label: 'Events', link: collectionLink('events'), column: '1' },
-      { id: 'f3', label: 'Journal', link: collectionLink('journal'), column: '1' },
-      { id: 'f4', label: 'About', link: pageLink('about'), column: '1' }
+      { id: 'f4', label: 'About', link: pageLink('about'), column: '1' },
+      { id: 'f3', label: 'Every piece', link: collectionLink('journal'), column: '2' },
+      ...journalTopics.map((t) => ({ ...t, id: `f-${t.id}`, column: '2' }))
     ], contactHeading: 'Write', contact: [{ id: 'c1', label: 'Get in touch', link: pageLink('contact') }], legal: [] })
   }
 );

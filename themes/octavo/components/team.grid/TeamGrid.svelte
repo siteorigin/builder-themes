@@ -189,7 +189,7 @@
 		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
 	}
 	/* The whole cell is the target, so the keyboard's ring goes round the cell. */
-	:where(.team__member) :global(.team__link):where(:focus-visible) {
+	:where(.team__member) :global(.team__link:where(:focus-visible)) {
 		outline: none;
 	}
 	.team__member:where(:has(:global(.team__link:focus-visible))) {

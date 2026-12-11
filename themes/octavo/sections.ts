@@ -5,7 +5,7 @@
  */
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
-export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, tone: 'default' | 'muted' | 'inverse' = 'default'): string => {
+export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, tone: 'default' | 'muted' | 'inverse' = 'default', anchor?: string): string => {
   const signup = b.place('block.signup', { headingLevel: 'h2', ...props }, { variant: { tone, frame: 'band' } });
-  return b.place('layout.section', {}, { slots: { content: [signup] }, variant: { tone } });
+  return b.place('layout.section', {}, { slots: { content: [signup] }, variant: { tone }, ...(anchor ? { anchor } : {}) });
 };

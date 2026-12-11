@@ -325,6 +325,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"rule": {
+			"label": "Rule below",
+			"prop": "variant_rule",
+			"default": "hairline",
+			"options": {
+				"hairline": {
+					"label": "Hairline"
+				},
+				"none": {
+					"label": "None (the band below is ruled)"
+				}
+			}
 		}
 	},
 	"examples": [

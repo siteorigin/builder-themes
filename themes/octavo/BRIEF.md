@@ -93,8 +93,13 @@ changed Octavo's ownership against Foundation, Bramwell, Mullion or Cruet.
 
 ## Moves by family
 
-- `shell`: a compact masthead (wordmark 30 to 42 px, weight 700) with its primary routes on one line under a strong
-  rule, one optional subscribe action; a colophon footer hung from a strong rule with topic and publication columns.
+- `shell`: a compact masthead on the page's grid, closed by its one strong rule: the wordmark (30 to 42 px, weight 700)
+  with search and the kit's one action (Subscribe, The books, Show notes) at the end of its line, then a Lora
+  strapline in the 3/12 start rail with the routes starting on the column-4 seam, a collection's topics in a submenu
+  under it. The action stays outside the phone Menu; a section's parent link is underlined on its pages, and only the
+  exact page carries `aria-current`. The `nav.topics` strip and the colophon (identity in the rail, link columns from
+  the seam, the small print split the same way) keep that seam, and a topic strip above a band that opens with a rule
+  leaves its own hairline off, so every join is one line. Buttons answer by tone alone: nothing scales or moves.
 - `hero`: there is no hero. Where a page opens with one it is an opening statement: a left-aligned sans headline over a
   serif deck, hung from a top rule (`hero.centered` is start-aligned despite its id; `hero.split` pairs it with a 3:2
   cover; `hero.screenshot` is a framed figure under the statement).

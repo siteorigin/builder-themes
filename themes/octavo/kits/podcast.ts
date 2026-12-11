@@ -12,7 +12,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { PODCAST_COLLECTIONS } from './podcast-data';
-import { colophon, masthead, navLink, termLink } from './helpers';
+import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
 
 const signup = { endpoint: '', accessKey: '' };
@@ -35,6 +35,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         // The show's premise heads its newest episode: one opening section, the episode its largest headline.
+        b.place('nav.topics', { label: 'Browse by topic', links: topics, allLabel: 'All episodes', allLink: collectionLink('episodes') }, { variant: { rule: 'none' } }),
         b.place('blog.featured', {
           collection: '@collection:episodes',
           eyebrow: 'A podcast',
@@ -43,7 +44,6 @@ export const PODCAST_KIT: SiteKit = siteKit(
           lead: '',
           readMoreLabel: 'Read the episode notes'
         }, { variant: { layout: 'image-left', picture: 'square' } }),
-        b.place('nav.topics', { label: 'Browse by topic', links: topics, allLabel: 'All episodes', allLink: collectionLink('episodes') }),
         b.place('blog.posts', { collection: '@collection:episodes', heading: 'Earlier episodes', eyebrow: '', count: 5, skip: 1, showAuthor: false }, { variant: { layout: 'rows', tone: 'muted', thumbnail: 'square' } }),
         b.place('content.media', {
           eyebrow: 'Your host',
@@ -112,12 +112,19 @@ export const PODCAST_KIT: SiteKit = siteKit(
     collections: PODCAST_COLLECTIONS
   },
   {
-    header: (b) => masthead(b, { links: [navLink('n1', 'Episodes', collectionLink('episodes')), navLink('n2', 'Guests', collectionLink('guests')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Listen', pageLink('listen')), navLink('n5', 'Contact', pageLink('contact'))] }),
-    footer: (b) => colophon(b, { tagline: 'Conversations about how people keep their notes. A fictional show for this sample kit.', linksHeading: 'The show', links2Heading: '', links: [
+    header: (b) => masthead(b, {
+      tagline: 'An interview podcast about how people keep their notes.',
+      links: [navLink('n1', 'Episodes', collectionLink('episodes')), ...underAbove(topics), navLink('n2', 'Guests', collectionLink('guests')), navLink('n3', 'About', pageLink('about')), navLink('n5', 'Contact', pageLink('contact'))],
+      // The Listen page offers notes and transcripts, not audio, so the action says what it leads to.
+      ctaLabel: 'Show notes',
+      ctaLink: pageLink('listen')
+    }),
+    footer: (b) => colophon(b, { tagline: 'Conversations about how people keep their notes. A fictional show for this sample kit.', linksHeading: 'The show', links2Heading: 'Topics', links: [
       { id: 'f1', label: 'Episodes', link: collectionLink('episodes'), column: '1' },
       { id: 'f2', label: 'Guests', link: collectionLink('guests'), column: '1' },
-      { id: 'f3', label: 'Listen', link: pageLink('listen'), column: '1' },
-      { id: 'f4', label: 'About', link: pageLink('about'), column: '1' }
+      { id: 'f3', label: 'Notes and transcripts', link: pageLink('listen'), column: '1' },
+      { id: 'f4', label: 'About', link: pageLink('about'), column: '1' },
+      ...topics.map((t) => ({ ...t, id: `f-${t.id}`, column: '2' }))
     ], contactHeading: 'Write', contact: [{ id: 'c1', label: 'Contact the show', link: pageLink('contact') }], legal: [] })
   }
 );

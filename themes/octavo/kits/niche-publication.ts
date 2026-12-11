@@ -12,7 +12,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
 import { PUBLICATION_COLLECTIONS } from './publication-data';
-import { colophon, masthead, navLink, termLink } from './helpers';
+import { colophon, homeSection, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
 import { sampleImage } from '@catalogue/content-dsl';
 
@@ -43,14 +43,14 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
     siteDescription: '{siteName}: short, careful writing about everyday design and the places we share.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place('nav.topics', { label: 'Everyday design, by topic', links: topics, allLabel: 'All stories', allLink: collectionLink('articles') }),
+        b.place('nav.topics', { label: 'Everyday design, by topic', links: topics, allLabel: 'All stories', allLink: collectionLink('articles') }, { variant: { rule: 'none' } }),
         b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', railLabel: 'Latest', count: 6 }, { variant: { layout: 'lead' } }),
         // Topic sections pass over the stories the front page already shows (its lead group and Latest rail), so a
         // reader meets each story once.
         b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 2, heading: 'Streets', eyebrow: 'Topic', count: 4 }, { variant: { layout: 'rows', tone: 'muted' } }),
         b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: 'Topic', count: 3, showExcerpt: true }, { variant: { layout: 'ledger' } }),
         b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
-        signupSection(b, { eyebrow: 'Stay in touch', heading: 'New issue updates', lead: 'Add your address and we will write when a new issue is out, and at no other time.', endpoint: '', accessKey: '' })
+        signupSection(b, { eyebrow: 'Stay in touch', heading: 'New issue updates', lead: 'Add your address and we will write when a new issue is out, and at no other time.', endpoint: '', accessKey: '' }, 'default', 'subscribe')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is and who writes it.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'About', lead: 'A small magazine about everyday design: the objects, streets and rooms people use without noticing.' }),
@@ -76,13 +76,20 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
     collections: PUBLICATION_COLLECTIONS
   },
   {
-    header: (b) => masthead(b, { links: [navLink('n1', 'Articles', collectionLink('articles')), navLink('n2', 'Contributors', collectionLink('contributors')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Contact', pageLink('contact'))] }),
+    header: (b) => masthead(b, {
+      tagline: 'Everyday design and the places we share, in short, careful pieces.',
+      links: [navLink('n1', 'Articles', collectionLink('articles')), ...underAbove(topics), navLink('n2', 'Contributors', collectionLink('contributors')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Contact', pageLink('contact'))],
+      ctaLabel: 'Subscribe',
+      ctaLink: homeSection('subscribe')
+    }),
     footer: (b) => colophon(b, { tagline: 'Short, careful writing about everyday design and the places we share.', linksHeading: 'Topics', links2Heading: 'The publication', links: [
       { id: 'f1', label: 'Objects', link: termLink('articles', 'categories', 'objects'), column: '1' },
       { id: 'f2', label: 'Streets', link: termLink('articles', 'categories', 'streets'), column: '1' },
       { id: 'f3', label: 'Rooms', link: termLink('articles', 'categories', 'rooms'), column: '1' },
+      { id: 'f6', label: 'All stories', link: collectionLink('articles'), column: '1' },
       { id: 'f4', label: 'Contributors', link: collectionLink('contributors'), column: '2' },
-      { id: 'f5', label: 'About', link: pageLink('about'), column: '2' }
+      { id: 'f5', label: 'About', link: pageLink('about'), column: '2' },
+      { id: 'f7', label: 'Subscribe', link: homeSection('subscribe'), column: '2' }
     ], contactHeading: 'Write to us', contact: [{ id: 'c1', label: 'Contact the editors', link: pageLink('contact') }], legal: [] })
   }
 );

@@ -6,9 +6,10 @@
 	 * order, with no column headings or contact details. A Signup form in the Newsletter sign-up slot comes before the
 	 * small print. A link to the page being shown is marked as the current page.
 	 *
-	 * The strong move: the footer hangs from the masthead's own strong rule. It is a colophon, not a sitemap: square,
-	 * ruled, in the page's colours, with the name first, the topic, publication and contact lists beside it, and the
-	 * small print on one hairline row. Nothing in it is decorated.
+	 * The strong move: the footer hangs from the masthead's own strong rule and sits on the page's grid. It is a
+	 * colophon, not a sitemap: square, ruled, in the page's colours. The name and tagline hang in the same start rail
+	 * as every headed band's heading, and the lists begin on the column-4 seam, each on a column line, so the end of a
+	 * long article and its colophon share one edge. The small print follows the same split. Nothing in it is decorated.
 	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
@@ -19,6 +20,7 @@
 	 * stylesheet's light-ground link and button colours are the right ones for both.
 	 */
 	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -49,10 +51,29 @@
 		class: className = ''
 	} = $props();
 
-	// Route IDs ("/about") do not depend on the base path the site is published under.
-	const current = $derived(page.route.id);
-	/** Whether a link goes to the page being shown. */
-	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
+	// Where the visitor is, as the address bar spells it without a trailing slash (the root keeps its own), so a topic's
+	// archive is matched by its own address and not only by the route it shares with every other topic.
+	// The page's path as the address bar spells it, without a trailing slash (except the root itself). A link is resolved
+	// and then read against the page's own address, since resolve() gives a relative path while a page is prerendered.
+	const trim = (path) => (path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path);
+	const here = $derived(trim(page.url.pathname));
+	/** A site path as the address bar spells it: resolved, then read against the page's own address. */
+	const absolute = (path) => trim(new URL(resolve(path), page.url).pathname);
+	const search = $derived(page.url.search);
+	/** Whether a link leads to the page being shown: a site page, the same path, and the same query where it names one. */
+	const leadsHere = (link) => {
+		const href = link?.href;
+		if (typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//') || href.includes('#')) return false;
+		const [path, query = ''] = href.split('?');
+		return absolute(path) === here && (!query || `?${query}` === search);
+	};
+	/** The one row in the colophon that carries aria-current: the first that leads here, preferring one naming the query. */
+	const currentKey = $derived.by(() => {
+		const rows = Object.entries({ links, contact, legal }).flatMap(([list, items]) => (Array.isArray(items) ? items : []).map((item) => ({ key: `${list}:${item?.id}`, link: item?.link }))).filter(({ link }) => leadsHere(link));
+		return (rows.find(({ link }) => link.href.includes('?')) ?? rows[0])?.key ?? null;
+	});
+	/** Whether the row with this key (its list and item ID) is the one that carries aria-current. */
+	const isCurrent = (list, item) => currentKey !== null && `${list}:${item?.id}` === currentKey;
 
 	const oneRow = $derived(variant_layout === 'minimal');
 	/**
@@ -81,7 +102,7 @@
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
-		<div class={['footer__columns', so_o?.columns]} style={count ? `--footer-columns: ${count}` : undefined}>
+		<div class={['footer__columns', so_o?.columns]} style={count ? `--footer-columns: ${count}; --footer-tracks: ${Math.max(3, count)}` : undefined}>
 			<div class="footer__identity">
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
@@ -110,7 +131,7 @@
 					{/if}
 					<ul class="footer__list">
 						{#each column.items as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent('links', item) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent('links', item) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				</nav>
@@ -120,7 +141,7 @@
 					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 					<ul class="footer__list footer__contact">
 						{#each contact as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent('contact', item) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent('contact', item) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				</div>
@@ -132,7 +153,7 @@
 			{#if has(legal)}
 				<ul class="footer__legal">
 					{#each legal as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent('legal', item) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent('legal', item) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
 				</ul>
 			{/if}
@@ -143,6 +164,7 @@
 <style>
 	/* Both tones are light and sit on the page's own ground or the soft one; the strong rule above them is the masthead's. */
 	.footer {
+		container-type: inline-size;
 		padding-block: var(--so-space-xl) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		border-block-start: var(--so-border-strong);
@@ -161,7 +183,7 @@
 		margin-inline: auto;
 	}
 
-	/* The colophon grid: the name and tagline first, then a column for each list. */
+	/* The colophon grid: the name and tagline first, then a column for each list, two to a row on a phone. */
 	.footer__columns {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -178,28 +200,27 @@
 	.footer__column {
 		min-width: 0;
 	}
-	.footer__column--contact {
-		grid-column: 1 / -1;
-	}
 	@media (min-width: 768px) {
 		.footer__columns {
 			grid-template-columns: repeat(var(--footer-columns, 3), minmax(0, 1fr));
 		}
-		.footer__identity {
-			grid-column: 1 / -1;
-		}
-		.footer__column--contact {
-			grid-column: auto;
-		}
 	}
-	@media (min-width: 1024px) {
+	/*
+	 * Wide enough for the page's grid: the name and tagline hang in the start rail (three of twelve columns), as every
+	 * headed band's heading does, and the lists begin on the column-4 seam. The lists divide what is left into at least
+	 * three equal tracks, so one, two or three lists each start on a column line (the 4th, 7th and 10th of twelve) and
+	 * a short colophon keeps its columns rather than stretching one list across the page.
+	 */
+	@container (min-width: 56rem) {
 		.footer__columns {
-			grid-template-columns: minmax(0, 1.5fr) repeat(var(--footer-columns, 3), minmax(0, 1fr));
+			--footer-cols: max(2, var(--so-grid-columns));
+			--footer-rail-span: round(max(1, min(var(--footer-cols) - 1, var(--footer-cols) * 3 / 12)), 1);
+			--footer-rail: calc((100% - (var(--footer-cols) - 1) * var(--so-grid-gutter)) / var(--footer-cols) * var(--footer-rail-span) + (var(--footer-rail-span) - 1) * var(--so-grid-gutter));
+			grid-template-columns: var(--footer-rail) repeat(var(--footer-tracks, 3), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.footer__identity {
-			grid-column: auto;
-			padding-inline-end: var(--so-space-lg);
+			grid-column: 1;
 		}
 	}
 
@@ -242,10 +263,11 @@
 		border-block-end-color: color-mix(in srgb, var(--so-color-text) 22%, transparent);
 	}
 
+	/* The icons' 44px targets reach past the text edge, so the glyphs themselves start on it. */
 	.footer__social {
 		display: flex;
 		flex-wrap: wrap;
-		margin-inline-start: calc(-1 * var(--so-space-xs));
+		margin-inline-start: calc((1.25rem - 44px) / 2);
 	}
 	:where(.footer__social) :global(.footer__social-link) {
 		display: inline-flex;
@@ -260,7 +282,7 @@
 		height: 1.25rem;
 	}
 	@media (hover: hover) {
-		:where(.footer__social) :global(.footer__social-link):where(:hover) {
+		:where(.footer__social) :global(.footer__social-link:where(:hover)) {
 			color: var(--so-color-brand);
 		}
 	}
@@ -283,21 +305,14 @@
 		text-underline-offset: 0.25em;
 		overflow-wrap: anywhere;
 	}
-	/* A fine pointer needs less room than a fingertip: the rows tighten where there is a mouse. */
-	@media (min-width: 768px) and (pointer: fine) {
-		:where(.footer__list) :global(.footer__link),
-		:where(.footer__legal) :global(.footer__link) {
-			min-block-size: 2rem;
-		}
-	}
 	@media (hover: hover) {
-		:where(.footer__list) :global(.footer__link):where(:hover),
-		:where(.footer__legal) :global(.footer__link):where(:hover) {
+		:where(.footer__list) :global(.footer__link:where(:hover)),
+		:where(.footer__legal) :global(.footer__link:where(:hover)) {
 			text-decoration: underline;
 		}
 	}
-	:where(.footer__list) :global(.footer__link):where([aria-current='page']),
-	:where(.footer__legal) :global(.footer__link):where([aria-current='page']) {
+	:where(.footer__list) :global(.footer__link:where([aria-current='page'])),
+	:where(.footer__legal) :global(.footer__link:where([aria-current='page'])) {
 		font-weight: var(--so-text-eyebrow-weight);
 		text-decoration: underline;
 		text-decoration-thickness: 2px;
@@ -351,5 +366,29 @@
 	}
 	:where(.footer--layout-minimal) .footer__column {
 		grid-column: 1 / -1;
+	}
+	/* Wide enough for the page's grid, the small print follows it too: the copyright in the rail, the policies on the seam. */
+	@container (min-width: 56rem) {
+		.footer__small {
+			display: grid;
+			grid-template-columns: var(--footer-rail) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			--footer-cols: max(2, var(--so-grid-columns));
+			--footer-rail-span: round(max(1, min(var(--footer-cols) - 1, var(--footer-cols) * 3 / 12)), 1);
+			--footer-rail: calc((100% - (var(--footer-cols) - 1) * var(--so-grid-gutter)) / var(--footer-cols) * var(--footer-rail-span) + (var(--footer-rail-span) - 1) * var(--so-grid-gutter));
+		}
+		.footer__legal {
+			grid-column: 2;
+		}
+		/* One row keeps the seam as well: the identity in the rail, the one list of links wrapping from column 4. */
+		.footer__columns:where(.footer--layout-minimal *) {
+			display: grid;
+			grid-template-columns: var(--footer-rail) minmax(0, 1fr);
+			align-items: center;
+			gap: var(--so-space-md) var(--so-grid-gutter);
+		}
+		:where(.footer--layout-minimal) .footer__column {
+			grid-column: 2;
+		}
 	}
 </style>

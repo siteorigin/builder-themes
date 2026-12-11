@@ -66,7 +66,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"submenu-without-a-page": {
@@ -159,7 +160,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"notice": {
@@ -200,7 +202,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"notice-long": {
@@ -295,7 +298,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"outlined-action": {
@@ -331,7 +335,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"action-only": {
@@ -340,7 +345,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"one-link": {
@@ -456,7 +462,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "A much longer strapline, to show how the masthead holds two or three lines of it beside the routes and on a phone."
 		}
 	},
 	"right-to-left": {
@@ -560,7 +567,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"white": {
@@ -596,7 +604,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"inverse": {
@@ -643,7 +652,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"sticky": {
@@ -679,7 +689,8 @@
 			"ctaLink": {
 				"type": "url",
 				"target": "https://example.com/subscribe"
-			}
+			},
+			"tagline": "Short, careful writing about everyday design and the places we share."
 		}
 	},
 	"brand-only": {
