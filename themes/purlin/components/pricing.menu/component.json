@@ -1,0 +1,306 @@
+{
+	"componentId": "pricing.menu",
+	"contractVersion": 1,
+	"name": "Menu / price list",
+	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"category": "conversion",
+	"tags": [
+		"menu",
+		"price list",
+		"dishes",
+		"services",
+		"food",
+		"drinks",
+		"restaurant",
+		"cafe",
+		"bakery",
+		"salon",
+		"spa",
+		"clinic",
+		"treatments",
+		"rates"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Prices"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A sentence on how prices are set and what they include.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"category": {
+					"type": "string",
+					"label": "Course or category",
+					"default": "",
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Item name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"tags": {
+					"type": "string",
+					"label": "Badges",
+					"default": "",
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"category": "First group",
+					"name": "First item",
+					"price": "$10",
+					"description": "A sentence or two about the first item.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "First group",
+					"name": "Second item",
+					"price": "$20",
+					"description": "A sentence or two about the second item.",
+					"tags": "Online"
+				},
+				{
+					"id": "item-3",
+					"category": "First group",
+					"name": "Third item",
+					"price": "$30",
+					"description": "A sentence or two about the third item.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "Second group",
+					"name": "Fourth item",
+					"price": "$40",
+					"description": "A sentence or two about the fourth item.",
+					"tags": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Second group",
+					"name": "Fifth item",
+					"price": "$50",
+					"description": "A sentence or two about the fifth item.",
+					"tags": ""
+				},
+				{
+					"id": "item-6",
+					"category": "Second group",
+					"name": "Sixth item",
+					"price": "By quote",
+					"description": "A sentence or two about the sixth item.",
+					"tags": ""
+				}
+			],
+			"max": 100,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the list",
+			"default": "",
+			"multiline": true,
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.name",
+		"items.price",
+		"items.description"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Item names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Item descriptions",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "One column, categories beside"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		}
+	}
+}

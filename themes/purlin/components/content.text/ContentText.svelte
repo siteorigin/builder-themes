@@ -1,0 +1,99 @@
+<script>
+	/**
+	 * Text section, plain: an eyebrow and a heading, then rich text. Its layout (the heading beside the text or above
+	 * it) is a modifier class for the theme to design. It keeps the contract and carries no design: redesign it in the
+	 * theme's own language.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		eyebrow = 'Short label',
+		heading = 'A heading for this section',
+		headingLevel = 'h2',
+		body = [],
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+</script>
+
+<section
+	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['text__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading)}
+			<div class={['text__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+			</div>
+		{/if}
+		{#if has(body)}
+			<div class={['text__content', so_o?.content]}>
+				<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />
+			</div>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/*
+	 * A text section: the heading at the start edge, the body in a reading measure beside it from 1024 px (or stacked).
+	 * The body is rich text, styled by the base stylesheet's `.so-rich`.
+	 */
+	:where(.text--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.text--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.text--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.text { padding-block: var(--so-space-section); }
+	.text__inner {
+		--text-split: 4;
+		display: grid;
+		gap: var(--so-space-lg);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.text__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; }
+	.text__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.text__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.text__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.text__content { min-width: 0; max-width: var(--so-container-reading); }
+	@media (min-width: 1024px) {
+		:where(.text:not(.text--layout-stacked)) .text__inner {
+			--text-columns: 12;
+			grid-template-columns: repeat(var(--text-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.text:not(.text--layout-stacked)) .text__intro { grid-column: 1 / span var(--text-split); }
+		:where(.text:not(.text--layout-stacked)) .text__content { grid-column: calc(var(--text-split) + 1) / -1; max-width: none; }
+		:where(.text:not(.text--layout-stacked)) .text__intro:only-child { grid-column: 1 / -1; }
+		:where(.text:not(.text--layout-stacked)) .text__content:only-child { grid-column: 1 / span 9; }
+	}
+</style>
