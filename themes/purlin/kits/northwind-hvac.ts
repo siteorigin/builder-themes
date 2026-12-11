@@ -10,6 +10,7 @@ import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
+import { signs } from './routes';
 import { scope, serviceFields, serviceSheet } from './services';
 
 const SYSTEMS = '@collection:system-types';
@@ -70,15 +71,28 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           secondaryLink: PHONE_LINK,
           image: sampleImage('northwind-hero')
         }, { variant: { tone: 'inverse', layout: 'media-start' } }),
-        b.place('features.grid', {
+        b.place('content.routes', {
           eyebrow: 'Start here',
           heading: 'New system, or fixing what you have?',
-          lead: 'The two jobs start differently, so pick the one that fits.',
-          items: [
-            { icon: 'hammer', title: 'Install a new system', description: 'Replacing old heating, adding cooling or fitting a heat pump. We survey first, then write the estimate down.', linkLabel: 'How installation works', link: page('installation') },
-            { icon: 'wrench', title: 'Repair or service one', description: 'Something stopped working, or you want it checked before the season. Tell us the make and what it is doing.', linkLabel: 'Repairs and maintenance', link: page('repairs') }
+          lead: 'Not sure? If it has stopped working, start with a repair visit.',
+          jumpLinks: true,
+          routes: [
+            {
+              tag: 'New system', icon: 'hammer', title: 'Install a new system',
+              summary: '',
+              signs: signs('You are planning a replacement, not fixing a breakdown', 'You want cooling as well as heat', 'You are weighing up a heat pump'),
+              start: 'Tell us your area, what you want installed and what you have now; we survey, then send a written estimate.',
+              linkLabel: 'Request an estimate', link: page('contact'), note: ''
+            },
+            {
+              tag: 'Repair or service', icon: 'wrench', title: 'Fix or check what you have',
+              summary: 'Something stopped working, or you want it checked before the season.',
+              signs: signs('No heat, or no cooling', 'A new noise, a leak or a fault code', 'A yearly check is due'),
+              start: 'Tell us the make and what it is doing, and we arrange a visit.',
+              linkLabel: `Call ${PHONE}`, link: PHONE_LINK, note: `Lines open ${HOURS}`
+            }
           ]
-        }, { variant: { tone: 'muted', layout: 'two-columns' } }),
+        }, { variant: { tone: 'muted' } }),
         b.place('blog.posts', {
           eyebrow: 'Systems',
           heading: 'The systems we work on',

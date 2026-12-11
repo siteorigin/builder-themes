@@ -11,6 +11,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
+import { signs } from './routes';
 import { WORK_FIELDS, jobFacts } from './work';
 import { scope, serviceFields, serviceSheet } from './services';
 
@@ -86,32 +87,27 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           secondaryLink: TEL,
           image: sampleImage('harbour-hero')
         }),
-        b.place(
-          'block.facts',
-          {
-            heading: 'Before you call',
-            items: [
-              { label: 'Service area', value: AREAS },
-              { label: 'Hours', value: HOURS },
-              { label: 'Phone', value: PHONE, link: TEL },
-              { label: 'Quotes', value: 'We quote each job after we have seen it.' }
-            ]
-          },
-          { variant: { tone: 'muted', layout: 'grid' } }
-        ),
-        b.place(
-          'features.grid',
-          {
-            eyebrow: 'Get started',
-            heading: 'Two ways to reach us',
-            lead: '',
-            items: [
-              { icon: 'phone', title: 'Something not working', description: `Call and tell us what you can see and where. Lines are open ${HOURS}.`, linkLabel: `Call ${PHONE}`, link: TEL },
-              { icon: 'clipboard-list', title: 'Planned work', description: 'Send the job, the suburb and a number to reach you on. We look at the work, then quote it.', linkLabel: 'Request a quote', link: pageLink('contact') }
-            ]
-          },
-          { variant: { tone: 'inverse', layout: 'two-columns' } }
-        ),
+        b.place('content.routes', {
+          eyebrow: 'Get started',
+          heading: 'Broken, or planned?',
+          lead: '',
+          routes: [
+            {
+              tag: 'Can\u2019t wait', icon: 'phone', title: 'Something has stopped working',
+              summary: 'A leak, a blocked drain or no hot water.',
+              signs: signs('Water where it should not be', 'A drain or toilet that will not clear', 'No hot water, or a tap that will not turn off'),
+              start: 'You call, tell us what you can see and where, and we say when we can come.',
+              linkLabel: `Call ${PHONE}`, link: TEL, note: `Lines open ${HOURS}`
+            },
+            {
+              tag: 'Planned', icon: 'clipboard-list', title: 'Work you want done',
+              summary: 'A new tap or basin, a cylinder near its end, pipework for a new kitchen or bathroom.',
+              signs: signs('You are adding a fixture or moving pipework', 'You are replacing a fixture that still works'),
+              start: 'You send the job and the suburb. We look at the work, then quote it.',
+              linkLabel: 'Request a quote', link: pageLink('contact'), note: ''
+            }
+          ]
+        }, { variant: { tone: 'muted' } }),
         b.place('features.grid', {
           eyebrow: 'What we do',
           heading: 'Common plumbing jobs',
@@ -124,7 +120,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             { icon: 'house', title: 'Kitchen and laundry', description: 'Sinks, taps, dishwasher and washing machine connections.', linkLabel: 'More on kitchens', link: pageLink('services') },
             { icon: 'clipboard-check', title: 'Maintenance checks', description: 'A look over taps, valves, pipework and drains before something fails.', linkLabel: 'More on checks', link: pageLink('services') }
           ]
-        }, { variant: { tone: 'muted', layout: 'sticky-split' } }),
+        }, { variant: { layout: 'sticky-split' } }),
         b.place('blog.posts', { eyebrow: 'Example work', heading: 'Jobs like yours', lead: '', collection: JOBS, count: 3, columns: '3', showDate: false, showAuthor: false, showCategories: false, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the job' }, { variant: { layout: 'grid' } }),
         areasStrip(b, {
           intro: { eyebrow: 'Where we work', heading: 'Local to Harbour Bay', lead: '' },

@@ -114,6 +114,34 @@ export const PURLIN_EXAMPLES: AiExample[] = [
     variants: { layout: 'board' }
   },
   {
+    id: 'content-routes-garage',
+    componentId: 'content.routes',
+    keywords: ['two kinds of job', 'urgent or planned', 'routes', 'choose', 'which service', 'repair or service', 'homes or businesses', 'get started', 'fork'],
+    description: 'Straight after the hero: the two ways customers arrive, each with the signs it is theirs, what happens first and one action',
+    props: {
+      eyebrow: 'Get started',
+      heading: 'Something wrong, or due a service?',
+      lead: '',
+      routes: [
+        {
+          tag: 'Something wrong', icon: 'wrench', title: 'A fault or a warning light',
+          summary: 'The car is doing something it should not.',
+          signs: [{ type: 'check', items: [[{ text: 'A warning light has come on' }], [{ text: 'A new noise, a pull or a smell' }]] }],
+          start: 'Call and describe it; we tell you whether to drive it in.',
+          linkLabel: 'Call the workshop', link: 'tel:5550100100', note: ''
+        },
+        {
+          tag: 'Planned', icon: 'calendar', title: 'A service or a check',
+          summary: 'Routine work on a car that is running well.',
+          signs: [{ type: 'check', items: [[{ text: 'A service is due by date or mileage' }], [{ text: 'You can choose the day' }]] }],
+          start: 'Send the car and the work, and we reply with a day.',
+          linkLabel: 'Request a booking', link: '/book/', note: ''
+        }
+      ]
+    },
+    variants: { emphasis: 'lead' }
+  },
+  {
     id: 'block-facts-area',
     componentId: 'block.facts',
     keywords: ['facts', 'service area', 'areas', 'suburbs', 'coverage', 'hours', 'at a glance'],

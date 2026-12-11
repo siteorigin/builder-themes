@@ -8,6 +8,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage } from './areas-page';
 import { requestPage } from './request-page';
+import { signs } from './routes';
 import { WORK_FIELDS, jobFacts } from './work';
 
 const PROJECTS = '@collection:projects';
@@ -66,15 +67,27 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           image: sampleImage('fieldline-hero')
         }, { variant: { tone: 'muted', layout: 'media-start' } }),
         b.place('blog.posts', { collection: PROJECTS, eyebrow: 'Example work', heading: 'A garden like yours', lead: '', count: 1, columns: '2', imageShape: '3/2', showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: 'See the garden' }, { variant: { layout: 'featured' } }),
-        b.place('features.grid', {
+        b.place('content.routes', {
           eyebrow: 'Two ways we work',
           heading: 'Build it, or keep it',
-          lead: 'Some customers want a new garden. Others want the one they have looked after. Pick the one that fits.',
-          items: [
-            { icon: 'trees', title: 'Design and installation', description: 'A plan for your garden, then the paving, walls, lawns and planting built to it.', linkLabel: 'See design and installation', link: pageLink('design-and-installation') },
-            { icon: 'sprout', title: 'Maintenance', description: 'Mowing, hedges, borders and clear-ups on a rhythm that suits the garden.', linkLabel: 'See maintenance', link: pageLink('maintenance') }
+          lead: '',
+          routes: [
+            {
+              tag: 'A new garden', icon: 'trees', title: 'Design and installation',
+              summary: 'A plan for the garden, then the paving, walls, lawns and planting built to it.',
+              signs: signs('You want the garden changed', 'You would like to see a plan first', 'There is building to do: paths, walls, a patio'),
+              start: 'Tell us what you want done; we visit, walk the garden with you and measure up.',
+              linkLabel: 'See design and installation', link: pageLink('design-and-installation'), note: ''
+            },
+            {
+              tag: 'Upkeep', icon: 'sprout', title: 'Maintenance',
+              summary: 'Mowing, hedges, borders and clear-ups on a rhythm that suits the garden.',
+              signs: signs('The garden is how you want it', 'You would rather not keep it up yourself'),
+              start: 'Tell us what needs tending; we visit, then quote the upkeep.',
+              linkLabel: 'See maintenance', link: pageLink('maintenance'), note: ''
+            }
           ]
-        }, { variant: { tone: 'inverse', layout: 'two-columns' } }),
+        }, { variant: { tone: 'inverse', emphasis: 'equal' } }),
         b.place('content.steps', {
           eyebrow: 'The site visit',
           heading: 'How a site visit works',

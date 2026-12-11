@@ -13,6 +13,7 @@ import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/c
 import { areasPage, areasStrip } from './areas-page';
 import { WORK_FIELDS, jobFacts } from './work';
 import { requestPage } from './request-page';
+import { signs } from './routes';
 
 const PROJECTS = '@collection:projects';
 
@@ -56,15 +57,27 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'brand' } }
         ),
-        b.place('features.grid', {
+        b.place('content.routes', {
           eyebrow: 'Who we work for',
           heading: 'Homes and businesses',
-          lead: 'Pick the one that sounds like you. Both start with a look at the job.',
-          items: [
-            { icon: 'house', title: 'For your home', description: 'Consumer units, lighting, sockets, garden lighting and fault finding.', linkLabel: 'Residential services', link: pageLink('residential') },
-            { icon: 'building-2', title: 'For your business', description: 'Fit-out wiring, lighting upgrades and distribution boards for shops and offices.', linkLabel: 'Commercial services', link: pageLink('commercial') }
+          lead: 'Both start with a look at the job.',
+          routes: [
+            {
+              tag: 'Homes', icon: 'house', title: 'For your home',
+              summary: 'Consumer units, lighting, sockets, garden lighting and fault finding.',
+              signs: signs('A house or a flat', 'One room, or the whole place', 'A fault you want found'),
+              start: 'We come and look at the job, then quote it.',
+              linkLabel: 'Residential services', link: pageLink('residential'), note: ''
+            },
+            {
+              tag: 'Businesses', icon: 'building-2', title: 'For your business',
+              summary: 'Fit-out wiring, lighting upgrades and distribution boards for shops and offices.',
+              signs: signs('A shop, office or studio', 'Work that has to fit around trading'),
+              start: 'We walk the space with you before we price it.',
+              linkLabel: 'Commercial services', link: pageLink('commercial'), note: ''
+            }
           ]
-        }, { variant: { layout: 'two-columns' } }),
+        }, { variant: { emphasis: 'equal' } }),
         b.place(
           'features.grid',
           {

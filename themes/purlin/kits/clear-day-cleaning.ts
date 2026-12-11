@@ -8,6 +8,7 @@ import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
+import { signs } from './routes';
 
 const PHONE = '(555) 010-0157';
 const PHONE_LINK = { type: 'tel', target: '+15550100157' };
@@ -62,6 +63,27 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           image: sampleImage('clearday-hero')
         }),
+        b.place('content.routes', {
+          eyebrow: '',
+          heading: 'Home or workplace?',
+          lead: '',
+          routes: [
+            {
+              tag: 'Homes', icon: 'house', title: 'Home cleaning',
+              summary: 'Houses and flats, cleaned room by room against a list you can read first.',
+              signs: signs('A house or a flat', 'Weekly, fortnightly or a one-off'),
+              start: 'Tell us the rooms and how often, and we send a quote.',
+              linkLabel: 'See home cleaning', link: pageLink('home-cleaning'), note: ''
+            },
+            {
+              tag: 'Workplaces', icon: 'building', title: 'Commercial cleaning',
+              summary: 'Offices, shops and studios, cleaned outside your opening hours where you like.',
+              signs: signs('An office, shop or studio', 'Cleaning before you open or after you close'),
+              start: 'Send the size of the space and how often; for a bigger workplace we look round before we quote.',
+              linkLabel: 'See commercial cleaning', link: pageLink('commercial-cleaning'), note: ''
+            }
+          ]
+        }, { variant: { tone: 'muted', emphasis: 'equal' } }),
         b.place('content.media', {
           eyebrow: 'What is included',
           heading: 'A clean you can check',
@@ -72,16 +94,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           actionLink: pageLink('service-options'),
           linkLabel: '',
           link: NO_LINK
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
-        b.place('features.grid', {
-          eyebrow: 'Choose your route',
-          heading: 'Cleaning for homes and workplaces',
-          lead: 'Tell us which you need and we will show you what a clean covers.',
-          items: [
-            { icon: 'house', title: 'Home cleaning', description: 'Houses and flats, cleaned room by room against a list you can read first.', linkLabel: 'See home cleaning', link: pageLink('home-cleaning') },
-            { icon: 'building', title: 'Commercial cleaning', description: 'Offices, shops and studios, cleaned outside your opening hours where you like.', linkLabel: 'See commercial cleaning', link: pageLink('commercial-cleaning') }
-          ]
-        }, { variant: { layout: 'two-columns' } }),
+        }, { variant: { layout: 'media-end' } }),
         b.place('content.steps', {
           eyebrow: 'How it works',
           heading: 'From quote to clean',
