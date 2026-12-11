@@ -2,7 +2,7 @@
 	"componentId": "routes.audience",
 	"contractVersion": 1,
 	"name": "Audience routes",
-	"description": "Two to four routes for different visitors (families, volunteers, supporters), set in one ruled panel: a label for who it is for, a title, one sentence and an arrow. Each route is a single link.",
+	"description": "Two to four routes for different visitors (families, volunteers, supporters), set in one ruled panel: a label for who it is for, a title, one sentence and an arrow. Each route is a single link. The Week layout lists up to seven regular routes as a timetable, each row led by its day and time.",
 	"category": "content",
 	"tags": [
 		"routes",
@@ -72,7 +72,7 @@
 			"label": "Routes",
 			"itemLabel": "Route",
 			"min": 2,
-			"max": 4,
+			"max": 7,
 			"titleField": "title",
 			"sampleDefault": true,
 			"fields": {
@@ -88,11 +88,17 @@
 					"default": "Take part",
 					"sampleDefault": true
 				},
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "",
+					"description": "Optional: the day or days it happens, such as Tuesdays or First and third Mondays. The Week layout leads each row with it; the others show it before the time."
+				},
 				"schedule": {
 					"type": "string",
 					"label": "When it runs",
 					"default": "",
-					"description": "Optional: the days and times, such as Saturdays, 10:00 to 13:00. Shown under the title."
+					"description": "Optional: the time, or the days and times, such as 10:00 to 13:00 or Saturdays, 10:00 to 13:00. Shown under the title; the Week layout shows it under the day."
 				},
 				"joining": {
 					"type": "string",
@@ -166,6 +172,7 @@
 		"lead",
 		"items.audience",
 		"items.title",
+		"items.day",
 		"items.schedule",
 		"items.joining",
 		"items.description",
@@ -244,15 +251,33 @@
 											"tag": "p",
 											"children": [
 												{
-													"kind": "text",
-													"id": "routeSchedule",
+													"kind": "element",
+													"id": "routeWhen",
 													"tag": "span",
-													"text": {
-														"$item": "schedule"
-													},
-													"when": {
-														"$item": "schedule"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "routeDay",
+															"tag": "span",
+															"text": {
+																"$item": "day"
+															},
+															"when": {
+																"$item": "day"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "routeSchedule",
+															"tag": "span",
+															"text": {
+																"$item": "schedule"
+															},
+															"when": {
+																"$item": "schedule"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -377,6 +402,15 @@
 			],
 			"list": "items"
 		},
+		"routeWhen": {
+			"nodeId": "routeWhen",
+			"label": "Day and time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
 		"routeFacts": {
 			"nodeId": "routeFacts",
 			"label": "Route times",
@@ -433,6 +467,9 @@
 				},
 				"rows": {
 					"label": "Stacked rows"
+				},
+				"week": {
+					"label": "Week"
 				}
 			}
 		}

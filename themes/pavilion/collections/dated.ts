@@ -13,6 +13,8 @@
  * - `agendaList`: an index of dated entries as one ruled list. Each row has a rail on the start side (the date and
  *   time written out, then the place) and the entry beside it (a label, the linked title, a line of detail and the
  *   summary); on a phone the rail sits above the entry. The rail is the edge the eye runs down to compare times.
+ *   `agendaPanel` is the same ruled list on its own, over any collection loop: a home page's next few events, found
+ *   by a query of the events still to come, soonest first.
  *
  * Every row of facts hides while its field is empty, so an entry without a picture, a registration link or a named
  * leader still makes a complete page. Dates and times use tabular numerals. The hairlines between rows are the panel's
@@ -329,8 +331,23 @@ export function entryReturn(b: ContentBuilder, label: string, title: string, lin
  * and length) share a line, and the order puts the date first and the title straight after it.
  */
 export function agendaList(b: ContentBuilder, opts: { name: string; rail: string[]; entry: string[]; railWidth?: string }): string {
+  return b.el('list', 'section', { name: `${opts.name} list`, styles: { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
+    agendaPanel(b, { ...opts, source: { $archive: true } })
+  ]);
+}
+
+/**
+ * The agenda's ruled panel alone, for a page that sets it in a section of its own: the rows of `source` (the archive
+ * page's entries, or a collection query's: the next few events on a home page), each with its rail and entry. `prefix`
+ * keeps the panel's node IDs apart from the rest of the page's. `empty` is what a query's list says while it finds none.
+ */
+export function agendaPanel(
+  b: ContentBuilder,
+  opts: { name: string; rail: string[]; entry: string[]; railWidth?: string; source: unknown; empty?: string; prefix?: string }
+): string {
+  const p = opts.prefix ?? '';
   const row = b.el(
-    'row',
+    `${p}row`,
     'li',
     {
       name: 'Entry',
@@ -345,33 +362,32 @@ export function agendaList(b: ContentBuilder, opts: { name: string; rail: string
       }
     },
     [
-      b.el('rail', 'div', { name: 'When and where', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: TABULAR }, phone: { customCss: 'display: contents' } } }, opts.rail),
-      b.el('entry', 'div', { name: 'What', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'min-width: 0' }, phone: { customCss: 'display: contents' } } }, opts.entry)
+      b.el(`${p}rail`, 'div', { name: 'When and where', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: TABULAR }, phone: { customCss: 'display: contents' } } }, opts.rail),
+      b.el(`${p}entry`, 'div', { name: 'What', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'min-width: 0' }, phone: { customCss: 'display: contents' } } }, opts.entry)
     ]
   );
-  const loop = b.repeat('rows', 'unused', [row], { name: `${opts.name} on this page` });
-  (b.nodes[loop] as unknown as { list: unknown }).list = { $archive: true };
-  return b.el('list', 'section', { name: `${opts.name} list`, styles: { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
-    b.el(
-      'list-panel',
-      'ol',
-      {
-        name: opts.name,
-        styles: {
-          base: {
-            ...CONTENT,
-            layout: 'stack',
-            gap: '1px',
-            background: tok('color.border'),
-            border: tok('border.default'),
-            radius: tok('radius.md'),
-            customCss: 'overflow: hidden; margin: 0; padding: 0; list-style-type: none'
-          }
+  const loop = b.repeat(`${p}rows`, 'unused', [row], { name: `${opts.name} on this page` });
+  const source = opts.source as Record<string, unknown>;
+  (b.nodes[loop] as unknown as { list: unknown }).list = opts.empty ? { ...source, empty: opts.empty } : source;
+  return b.el(
+    `${p}list-panel`,
+    'ol',
+    {
+      name: opts.name,
+      styles: {
+        base: {
+          ...CONTENT,
+          layout: 'stack',
+          gap: '1px',
+          background: tok('color.border'),
+          border: tok('border.default'),
+          radius: tok('radius.md'),
+          customCss: 'overflow: hidden; margin: 0; padding: 0; list-style-type: none'
         }
-      },
-      [loop]
-    )
-  ]);
+      }
+    },
+    [loop]
+  );
 }
 
 /** An index's opening under the page's own heading (which the Builder draws): a line of introduction and, optionally, routes. */

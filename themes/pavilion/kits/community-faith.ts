@@ -7,8 +7,10 @@
  * Route plan (every kit page has an explicit route; a collection archive and a page never share one):
  *
  *   key           route                    what it is
- *   home          /                        hero.split, info.panel (plan your visit), routes.audience (groups), blog.posts
- *                                          (upcoming events as date rows), team.grid (who to ask), cta.banner (inverse)
+ *   home          /                        hero.split (Sunday), info.panel (your first visit), routes.audience (the week:
+ *                                          gathering, meal and groups by day), the next three events (a query of those
+ *                                          still to come, as the Events index's rows), team.grid (who to ask),
+ *                                          cta.banner (closing band)
  *   about         /about/                  intro.page, content.media, content.pages, faq.list (5 newcomer questions), cta.banner
  *   gatherings    /gatherings/             intro.page, blog.posts (gathering cards), info.panel, content.steps, cta.banner
  *   (events)      /events/, /events/<slug>/     collection: archive (upcoming only, soonest first) and detail
@@ -22,15 +24,18 @@
  * Two things the Builder does not do yet, worked around and listed in the handoff report:
  * - A kit entry cannot name another entry, so the entries that are referred to (the groups the routes link to, the
  *   leaders a group names) are given a stable `entryId`, the operation's own field for a batch that links entries.
- * - No component reads a data-only collection, so Home's people and About's questions are written out beside the
- *   `contacts` and `faqs` records they mirror.
+ * - No component reads a data-only collection's records in place of its own items unless connected: Home's people are
+ *   connected to `contacts` (so an owner's edit to a contact reaches Home), and About's questions are written out
+ *   beside the `faqs` records they mirror.
  *
  * Dates are all `demoDate(n)` days from the demo anchor (kits/dates.ts). The Events archive lists upcoming events only,
  * which is worked out when the site is generated (`archiveDates`): the past event keeps its own page, which says it
  * has taken place because its `past` field is ticked (the owner ticks it; nothing is worked out from the date).
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
-import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+import { TAP_TARGET, agendaPanel, linkedTitle, phoneOrder } from '../collections/dated';
 import { demoDate, demoDateTime } from './dates';
 
 const NO_LINK = { type: 'none', target: '' };
@@ -50,6 +55,8 @@ const DESCRIPTION = '{siteName} is a local community: a weekly gathering, small 
 
 /** The entries other content refers to are given fixed IDs (see the header). */
 const ID = {
+  weekly: 'en_cfgatheringweekly',
+  meal: 'en_cfgatheringmeal',
   families: 'en_cfgroupfamilies',
   lunch: 'en_cfgrouplunch',
   circle: 'en_cfgroupcircle',
@@ -115,6 +122,7 @@ const gatherings: KitCollection = {
   entryLayout: 'community-faith-gathering',
   entries: [
     entry({
+      entryId: ID.weekly,
       title: 'Weekly gathering',
       slug: 'weekly-gathering',
       publishedAt: demoDate(-119),
@@ -136,6 +144,7 @@ const gatherings: KitCollection = {
       )
     }),
     entry({
+      entryId: ID.meal,
       title: 'Midweek shared meal',
       slug: 'midweek-shared-meal',
       publishedAt: demoDate(-120),
@@ -161,11 +170,11 @@ const contacts: KitCollection = {
     name: 'Contacts',
     singularName: 'Contact',
     kind: 'structured',
-    // Data only: groups name a contact as their leader, and the pages that show people write them out.
+    // Data only: groups name a contact as their leader, and Home's people are read from here.
     pages: { detail: false, archive: false },
     fields: {
       role: { type: 'string', label: 'Role' },
-      reach: { type: 'string', label: 'How to reach them' }
+      email: { type: 'link', label: 'Email', default: NO_LINK, description: 'Where their name goes when it is clicked: usually their email address.' }
     }
   },
   entries: [
@@ -176,7 +185,7 @@ const contacts: KitCollection = {
       draft: false,
       excerpt: 'Meets newcomers at the door and answers first questions.',
       featuredImage: sampleRef('community-faith-portrait-1'),
-      values: { role: 'Welcome team coordinator', reach: WELCOME_EMAIL }
+      values: { role: 'Welcome team coordinator', email: email(WELCOME_EMAIL) }
     } as Entry),
     entry({
       entryId: ID.david,
@@ -185,7 +194,7 @@ const contacts: KitCollection = {
       draft: false,
       excerpt: 'Coordinates the groups and helps new people find one that suits them.',
       featuredImage: sampleRef('community-faith-portrait-2'),
-      values: { role: 'Groups coordinator', reach: GROUPS_EMAIL }
+      values: { role: 'Groups coordinator', email: email(GROUPS_EMAIL) }
     } as Entry)
   ]
 };
@@ -348,7 +357,7 @@ const events: KitCollection = {
         ends: demoDateTime(29, '12:00'),
         place: 'Cedar Garden, behind Cedar Hall',
         audience: 'Anyone who would like to help. Children are welcome with an adult.',
-        registration: 'Free. Please tell us you are coming, so that we bring enough tools and tea.'
+        registration: `Free. Please tell us you are coming (call ${PHONE} or use the contact page), so that we bring enough tools and tea.`
       },
       body: paragraphs(
         'We will weed the beds, prune the herbs and plan what to plant in spring. Tools and gloves are provided, and there is tea at the end.',
@@ -404,98 +413,165 @@ const faqs: KitCollection = {
   entries: FAQS.map((f, i) => entry({ title: f.question, slug: `question-${i + 1}`, publishedAt: demoDate(-300 + i), draft: false, body: f.answer }))
 };
 
+/**
+ * Home's next few events, in the rows of the Events index: the events still to come, soonest first, at most three.
+ * The query is worked out again with each visitor's own date in the exported site, so an event that has passed drops
+ * off without anyone editing the page, and the section says so plainly when nothing is planned.
+ */
+/**
+ * Home's people, read from the contacts collection (welcome coordinator first), so a contact an owner edits, adds or
+ * removes changes here too. The placement's own people are the same two, for previews.
+ */
+function connectContacts(b: ContentBuilder, id: string): string {
+  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
+    people: {
+      query: { collectionId: 'contacts', sort: [{ field: 'publishedAt', direction: 'asc' }], limit: 4 },
+      fields: { name: 'title', role: 'field.role', bio: 'excerpt', portrait: 'featuredImage', link: 'field.email' },
+      empty: `Call ${PHONE} with any question before you come.`
+    }
+  };
+  return id;
+}
+
+function comingUp(b: ContentBuilder): string {
+  const upcoming = {
+    collectionId: 'events',
+    // From today on (a query compares whole days), leaving out any event the owner has marked as over.
+    where: [
+      { field: 'field.starts', op: 'gte', value: 'today' },
+      { field: 'field.past', op: 'ne', value: true }
+    ],
+    sort: [{ field: 'field.starts', direction: 'asc' }],
+    limit: 3
+  };
+  return b.el(
+    'events',
+    'section',
+    { name: 'Coming up', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt') } } },
+    [
+      b.el('events-width', 'div', { name: 'Coming up width', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', layout: 'stack', gap: tok('space.xl') } } }, [
+        b.el('events-intro', 'div', { name: 'Introduction', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: '40rem' } } }, [
+          b.text('events-eyebrow', 'p', 'Events', { name: 'Eyebrow', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+          b.text('events-heading', 'h2', 'Dates for your diary', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+          b.text('events-lead', 'p', 'The next events from today on, soonest first.', {
+            name: 'Supporting text',
+            styles: { textStyle: tok('text.lead'), color: tok('color.muted') }
+          })
+        ]),
+        agendaPanel(b, {
+          prefix: 'events-',
+          name: 'Upcoming events',
+          source: { $query: upcoming },
+          empty: 'Nothing is planned just now. New dates are added to the events page as soon as they are set.',
+          rail: [
+            b.text('events-when', 'p', { $item: 'field.starts' }, { name: 'Starts', datetime: { $item: 'field.starts' }, when: { $item: 'field.starts' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(1, true) } }),
+            b.text('events-where', 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(4) } })
+          ],
+          entry: [
+            b.text('events-category', 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(3) } }),
+            linkedTitle(b, 'events-title', 2, 'h3'),
+            b.text('events-summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: '66ch' }, ...phoneOrder(5, true) } }),
+            // Each event's own answer to whether to book, so the section promises nothing a later event may not keep.
+            b.text('events-taking-part', 'p', { $item: 'field.registration' }, { name: 'Taking part', when: { $item: 'field.registration' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text'), maxWidth: tok('container.reading') }, ...phoneOrder(6, true) } })
+          ]
+        }),
+        b.link('events-all', collectionLink('events') as never, 'See all upcoming events', 'plain', {
+          name: 'Every event',
+          icon: 'arrow-right',
+          iconPosition: 'end',
+          styles: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, customCss: TAP_TARGET }
+        } as never)
+      ])
+    ]
+  );
+}
+
 export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
   {
     id: 'community-faith',
     name: 'Cedar Community',
     description:
-      'A local community organisation: a welcome and the next gathering, practical information for a first visit, small groups, events with dates, and ways to take part. Neutral by default, so it suits a secular or a faith community. Setup incomplete: the contact form and any event registration link need connecting.',
+      'A local community organisation: the Sunday gathering and what happens on a first visit, every group and meal of the week by day and time, the next events in date order, and ways to take part. Neutral by default, so it suits a secular or a faith community. Setup incomplete: the contact form and any event registration link need connecting.',
     siteTypes: ['community'],
     tags: ['community', 'faith', 'neighbourhood', 'events', 'groups', 'volunteers', 'nonprofit'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a weekly gathering, small groups and events. Everyone is welcome.' }, (b) => [
+        // The opening is Sunday: when, where and that nothing needs booking, beside people at tea after a gathering.
+        // The header holds the one filled action (Plan your visit); the hero's link goes to what happens on arrival.
         b.place('hero.split', {
-          eyebrow: '{siteName}',
-          heading: 'A friendly welcome, every week',
-          lead: 'We are a local community: a weekly gathering, small groups and shared events. Come along to the next gathering. You do not need to book, and you do not need to know anyone.',
-          primaryLabel: 'Plan your visit',
-          primaryLink: { type: 'anchor', target: 'plan-your-visit' },
-          secondaryLabel: 'See upcoming events',
-          secondaryLink: collectionLink('events'),
+          eyebrow: 'Everyone welcome',
+          heading: 'Join us on a Sunday morning',
+          lead: 'Come on your own or bring someone along. Nobody expects you to know anyone.',
+          primaryLabel: '',
+          secondaryLabel: 'What happens on a first visit',
+          secondaryLink: { type: 'anchor', target: 'first-visit' },
           facts: [
-            { label: 'Gathering', value: 'Sundays, 10:30 am' },
-            { label: 'Where', value: ADDRESS },
+            { label: 'Every Sunday', value: '10:30 to 11:45 am' },
+            // Non-breaking spaces keep the street number with its street.
+            { label: 'Where', value: 'Cedar Hall, 12\u00a0Cedar\u00a0Lane' },
             { label: 'Booking', value: 'Not needed' }
           ],
           note: '',
-          image: sampleImage('community-faith-hall')
+          image: sampleImage('community-faith-tea')
         }),
+        // Newcomer information that the opening does not already give: arriving, access, children and who to ask.
         b.place(
           'info.panel',
           {
-            eyebrow: 'Plan your visit',
-            heading: 'Where, when and what to expect',
-            lead: 'Everything you need for a first visit, in one place.',
+            eyebrow: 'Your first visit',
+            heading: 'What happens when you arrive',
+            lead: 'Come a few minutes early if you can. Nothing is asked of you, and you can leave whenever you like.',
             items: [
-              { label: 'When', value: 'Every Sunday, 10:30 am to 11:45 am', link: NO_LINK },
-              { label: 'Where', value: ADDRESS, link: NO_LINK },
-              { label: 'What to expect', value: 'A welcome at the door, a shared time together, then tea and coffee. The first time, you can simply watch.', link: NO_LINK },
-              { label: 'Getting in', value: 'Step-free entrance and an accessible toilet. Tell us if you need anything else.', link: NO_LINK },
-              { label: 'Booking', value: 'No booking needed. Just come along.', link: NO_LINK },
-              { label: 'Questions first', value: PHONE, link: tel(PHONE_LINK) }
+              { label: 'At the door', value: 'A welcomer says hello and shows you where to sit and where the tea is.', link: NO_LINK },
+              { label: 'The gathering', value: 'A shared time together, led by a volunteer. The first time, you can sit at the back and simply watch.', link: NO_LINK },
+              { label: 'Afterwards', value: 'Tea, coffee and time to talk. Stay as long as you like.', link: NO_LINK },
+              { label: 'Getting in', value: 'Step-free entrance from the car park, an accessible toilet and a quiet seat on request.', link: NO_LINK },
+              { label: 'Children', value: 'Welcome throughout, staying with a parent or carer.', link: NO_LINK },
+              { label: 'Questions first', value: `Call ${PHONE}`, link: tel(PHONE_LINK) }
             ],
-            actionLabel: 'More about gatherings',
-            actionLink: pageLink('gatherings')
+            actionLabel: ''
           },
-          { anchor: 'plan-your-visit', variant: { tone: 'muted', layout: 'beside' } }
+          { anchor: 'first-visit', variant: { tone: 'muted', layout: 'beside' } }
         ),
-        b.place('routes.audience', {
-          eyebrow: 'Find your group',
-          heading: 'Small groups for different parts of the week',
-          lead: 'Each group is friendly and easy to join. Pick the one that suits you, or ask us and we will help.',
-          items: [
-            { audience: 'For families', title: 'Families together', description: 'A relaxed weekday morning with tea and toys, for parents, carers and young children.', linkLabel: 'See the group', link: entryLink(ID.families) },
-            { audience: 'For older neighbours', title: 'Friendship lunch', description: 'A weekly lunch with company, for older neighbours and anyone who would like a table to join.', linkLabel: 'See the group', link: entryLink(ID.lunch) },
-            { audience: 'For everyone', title: 'Conversation circle', description: 'An evening group for talking things through, around a theme the group chooses together.', linkLabel: 'See the group', link: entryLink(ID.circle) }
-          ]
-        }),
+        // The week at a glance: the gathering, the shared meal and the groups, each led by its day and time, who it is
+        // for and whether to just come. Each row opens its own page.
         b.place(
-          'blog.posts',
+          'routes.audience',
           {
-            eyebrow: 'Events',
-            heading: 'Coming up',
-            lead: 'Dates for your diary. Most events need no booking, and each page says how to take part.',
-            collection: '@collection:events',
-            count: 3,
-            showExcerpt: true,
-            showDate: true,
-            showAuthor: false,
-            showCategories: true,
-            showReadMore: true,
-            readMoreLabel: 'Event details'
+            eyebrow: 'Every week',
+            heading: 'A week at Cedar Hall',
+            lead: '',
+            items: [
+              { day: 'Sundays', schedule: '10:30 to 11:45 am', audience: 'For everyone', title: 'Weekly gathering', description: 'A shared time together, then tea and coffee.', joining: 'Just come along', linkLabel: '', link: entryLink(ID.weekly) },
+              { day: 'First and third Mondays', schedule: '7:30 to 9:00 pm', audience: 'For adults', title: 'Conversation circle', description: 'Talking things through, around a theme the group chooses.', joining: 'Just come along', linkLabel: '', link: entryLink(ID.circle) },
+              { day: 'Tuesdays', schedule: '10:00 to 11:30 am, in term time', audience: 'For families', title: 'Families together', description: 'Tea and toys for parents, carers and young children.', joining: 'Just come along', linkLabel: '', link: entryLink(ID.families) },
+              { day: 'Wednesdays', schedule: '6:30 to 8:00 pm', audience: 'For everyone', title: 'Midweek shared meal', description: 'A simple meal at long tables. Nobody needs to bring anything.', joining: 'Just come along', linkLabel: '', link: entryLink(ID.meal) },
+              { day: 'Thursdays', schedule: '12:00 to 1:30 pm', audience: 'For older neighbours', title: 'Friendship lunch', description: 'A cooked lunch and company, for anyone who would like a table to join.', joining: 'Ask first, so we can plan the meal', linkLabel: '', link: entryLink(ID.lunch) }
+            ]
           },
-          { variant: { tone: 'muted', layout: 'text' } }
+          { variant: { layout: 'week' } }
         ),
-        b.place('team.grid', {
+        comingUp(b),
+        connectContacts(b, b.place('team.grid', {
           eyebrow: 'People to ask',
           heading: 'Who to talk to before you come',
-          lead: 'Two volunteers who are glad to answer questions about visiting or joining a group.',
+          lead: 'Volunteers who are glad to answer questions about visiting or joining a group. Each name with an address opens an email.',
           people: [
             { portrait: sampleImage('community-faith-portrait-1'), name: 'Elena Marsh', role: 'Welcome team coordinator', bio: 'Meets newcomers at the door and answers first questions.', link: email(WELCOME_EMAIL) },
             { portrait: sampleImage('community-faith-portrait-2'), name: 'David Cole', role: 'Groups coordinator', bio: 'Coordinates the groups and helps new people find one that suits them.', link: email(GROUPS_EMAIL) }
           ]
-        }),
+        })),
         b.place(
           'cta.banner',
           {
             eyebrow: 'Take part',
-            heading: 'Join a group, lend a hand or just come along',
-            lead: 'There is room for you here, whatever your week looks like.',
-            primaryLabel: 'Get involved',
-            primaryLink: pageLink('get-involved'),
-            secondaryLabel: 'Contact us',
-            secondaryLink: pageLink('contact')
+            heading: 'Lend a hand at Cedar Hall',
+            lead: 'Setting out chairs, making the tea, tending the garden or welcoming newcomers: tell us what you would like to try.',
+            // The header owns the filled action; this one is the band's quieter second action.
+            primaryLabel: '',
+            secondaryLabel: 'See ways to help',
+            secondaryLink: pageLink('get-involved')
           },
           { variant: { layout: 'band' } }
         )
@@ -602,7 +678,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
               { icon: 'coffee', title: 'Stay for tea', description: 'Most people stay afterwards for a drink and a chat.' }
             ]
           },
-          { variant: { layout: 'split' } }
+          { anchor: 'what-to-expect', variant: { layout: 'split' } }
         ),
         b.place('cta.banner', { eyebrow: 'Not sure yet?', heading: 'Send us your question first', lead: 'Ask about access, children or anything else. A volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'band' } })
       ]),
@@ -749,7 +825,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         noticeTag: 'Sundays',
         notice: '10:30 am at Cedar Hall. Newcomers welcome, no need to book.',
         noticeLabel: 'What to expect',
-        noticeLink: pageLink('gatherings')
+        noticeLink: { ...pageLink('gatherings'), anchor: 'what-to-expect' }
       })
     ],
     footer: (b) => [
@@ -759,7 +835,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         contactHeading: 'Visit and contact',
         contact: [
           { term: 'Where', label: ADDRESS, link: NO_LINK },
-          { term: 'Gathering', label: 'Sundays, 10:30 am to 11:45 am', link: NO_LINK },
+          { term: 'Gathering', label: 'Sundays, 10:30 to 11:45 am', link: NO_LINK },
           { term: 'Phone', label: PHONE, link: tel(PHONE_LINK) },
           { term: 'Email', label: EMAIL, link: email(EMAIL) }
         ],

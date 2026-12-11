@@ -42,6 +42,23 @@ export const PAVILION_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'routes-audience-week',
+    componentId: 'routes.audience',
+    keywords: ['week', 'weekly', 'timetable', 'regular', 'groups', 'meetings', 'gatherings', 'club', 'community', 'church', 'days', 'times', 'what', 'on'],
+    description: 'A week at a glance: the regular gatherings and groups as ruled rows, each led by its day and time, then who it is for, its name, one sentence and whether to just come or ask first: for a community group or club that meets on set days',
+    variants: { layout: 'week' },
+    props: {
+      eyebrow: 'Every week',
+      heading: 'What happens each week',
+      lead: 'Come to any of these. Each says who it is for and whether to tell us first.',
+      items: [
+        { day: 'Saturdays', schedule: '10:00 am to 12:00 pm', audience: 'For everyone', title: 'Repair café', description: 'Bring something broken and fix it with a volunteer.', joining: 'Just come along', link: '/repair-cafe/' },
+        { day: 'Tuesdays', schedule: '7:00 to 8:30 pm', audience: 'For adults', title: 'Walking group', description: 'An easy hour round the park, then a drink if you like.', joining: 'Meet at the gate', link: '/walking-group/' },
+        { day: 'Thursdays', schedule: '1:00 to 3:00 pm', audience: 'For older neighbours', title: 'Afternoon tea', description: 'Tea, cake and company at long tables.', joining: 'Ask first, so we can plan', link: '/afternoon-tea/' }
+      ]
+    }
+  },
+  {
     id: 'info-panel-visit',
     componentId: 'info.panel',
     keywords: ['visit', 'plan', 'practical', 'information', 'where', 'when', 'opening', 'hours', 'access', 'parking', 'directions', 'community', 'church', 'hall', 'newcomers'],

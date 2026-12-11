@@ -5,6 +5,10 @@
 	 * compare at a glance), one sentence and an arrow, and the whole route is its link (a route with no link still
 	 * shows, as text). Wide screens set the routes side by side in the panel; a phone, and the Rows layout at any width,
 	 * stack them as ruled rows in a clear order with the sentence kept.
+	 *
+	 * The Week layout is a timetable of regular routes (a weekly gathering, the groups that meet midweek): each row
+	 * leads with its day and time on a rail down the start edge, so the week reads down one column, then who it is for,
+	 * the title, the sentence and how to join. On a phone the day and time are the row's first line.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -30,6 +34,8 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const count = $derived(Math.min(Math.max(items?.length ?? 0, 1), 4));
+	/** The Week layout reads the day and time first, on the rail; the others read them under the title. */
+	const week = $derived(variant_layout === 'week');
 </script>
 
 <section
@@ -55,7 +61,12 @@
 								{#if has(item.audience)}<p data-so-text={so_text?.('items.audience', item.id)} class={['routes__audience', so_o?.routeAudience, so_oi?.[item.id]?.routeAudience]}>{item.audience}</p>{/if}
 								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['routes__title', so_o?.routeTitle, so_oi?.[item.id]?.routeTitle]}>{item.title}</svelte:element>
 								<p class={['routes__facts', so_o?.routeFacts, so_oi?.[item.id]?.routeFacts]}>
-									{#if has(item.schedule)}<span data-so-text={so_text?.('items.schedule', item.id)} class="routes__schedule">{item.schedule}</span>{/if}
+									{#if has(item.day) || has(item.schedule)}
+										<!-- The day and its time. In the Week layout it is the rail the row is read by, shown first. -->
+										<span class={['routes__schedule', so_o?.routeWhen, so_oi?.[item.id]?.routeWhen]}>
+											{#if has(item.day)}<span data-so-text={so_text?.('items.day', item.id)} class="routes__day">{item.day}</span>{/if}{#if has(item.day) && has(item.schedule)}<span class={['routes__comma', week && 'so-visually-hidden']}>, </span>{/if}{#if has(item.schedule)}<span data-so-text={so_text?.('items.schedule', item.id)} class="routes__time">{item.schedule}</span>{/if}
+										</span>
+									{/if}
 									{#if has(item.joining)}<span data-so-text={so_text?.('items.joining', item.id)} class="routes__joining">{item.joining}</span>{/if}
 								</p>
 								{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['routes__description', so_o?.routeText, so_oi?.[item.id]?.routeText]}>{item.description}</p>{/if}
@@ -380,6 +391,111 @@
 			align-self: center;
 			margin-block-start: 0;
 			gap: var(--so-space-lg);
+		}
+	}
+
+	/*
+	 * The Week layout. A row is read by its day and time, so they come first: on a phone the day and its time on the
+	 * first line (the time wraps under a long day), then the title, then who it is for and how to join on one line, then
+	 * the sentence, compact so the week scans in a screen or two. Figures are tabular so the times compare down the week.
+	 */
+	:where(.routes--layout-week .routes__item) :global(.routes__route) {
+		padding-block: var(--so-space-md);
+	}
+	:where(.routes--layout-week) .routes__text {
+		flex-flow: row wrap;
+		column-gap: var(--so-space-sm);
+		row-gap: var(--so-space-2xs);
+		align-items: baseline;
+	}
+	:where(.routes--layout-week) .routes__facts {
+		display: contents;
+	}
+	:where(.routes--layout-week) .routes__schedule {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
+		flex: 1 1 100%;
+		order: 0;
+		font-weight: inherit;
+	}
+	:where(.routes--layout-week) .routes__day {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: var(--so-color-text);
+	}
+	:where(.routes--tone-inverse) .routes__day {
+		color: var(--so-color-on-inverse);
+	}
+	:where(.routes--layout-week) .routes__time {
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--routes-label);
+	}
+	:where(.routes--layout-week) .routes__title {
+		flex: 1 1 100%;
+		order: 1;
+	}
+	:where(.routes--layout-week) .routes__audience {
+		order: 2;
+	}
+	:where(.routes--layout-week) .routes__joining {
+		order: 3;
+	}
+	:where(.routes--layout-week) .routes__description {
+		flex: 1 1 100%;
+		order: 4;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/*
+	 * Wide: the day and time are a rail down the start edge, the day on the title's baseline and its time under it, so
+	 * the eye runs down the days; who it is for and how to join share the line under the title, then the sentence. The
+	 * arrow ends the row.
+	 */
+	@media (min-width: 900px) {
+		:where(.routes--layout-week .routes__item) :global(.routes__route) {
+			padding: var(--so-space-lg) var(--so-space-xl);
+		}
+		:where(.routes--layout-week) .routes__text {
+			display: grid;
+			grid-template-columns: 12rem var(--so-space-md) max-content minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+			row-gap: var(--so-space-2xs);
+			align-items: baseline;
+		}
+		:where(.routes--layout-week) .routes__schedule {
+			grid-column: 1;
+			grid-row: 1 / span 3;
+			flex-direction: column;
+			align-items: start;
+			gap: var(--so-space-2xs);
+		}
+		:where(.routes--layout-week) .routes__day {
+			line-height: var(--so-text-h3-line-height);
+		}
+		:where(.routes--layout-week) .routes__title {
+			grid-column: 3 / -1;
+			grid-row: 1;
+		}
+		:where(.routes--layout-week) .routes__audience {
+			grid-column: 3;
+			grid-row: 2;
+		}
+		:where(.routes--layout-week) .routes__joining {
+			grid-column: 4;
+			grid-row: 2;
+		}
+		:where(.routes--layout-week) .routes__description {
+			grid-column: 3 / -1;
+			grid-row: 3;
+			margin-block-start: var(--so-space-xs);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
 		}
 	}
 </style>

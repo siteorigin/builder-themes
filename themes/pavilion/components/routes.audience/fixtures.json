@@ -291,5 +291,65 @@
 				}
 			]
 		}
+	},
+	"week": {
+		"variants": {
+			"layout": "week"
+		},
+		"props": {
+			"eyebrow": "Every week",
+			"heading": "What happens each week",
+			"lead": "Come to any of these. Each says who it is for and whether to tell us first.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Sundays",
+					"schedule": "10:30 to 11:45 am",
+					"audience": "For everyone",
+					"title": "Weekly gathering",
+					"description": "A welcome at the door, a shared time together, then tea.",
+					"joining": "Just come along",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "First and third Mondays",
+					"schedule": "7:30 to 9:00 pm",
+					"audience": "For adults",
+					"title": "Conversation circle",
+					"description": "An evening of talking things through, around a theme the group chooses.",
+					"joining": "Just come along",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Thursdays",
+					"schedule": "12:00 to 1:30 pm",
+					"audience": "For older neighbours",
+					"title": "Friendship lunch",
+					"description": "A cooked lunch and company, for anyone who would like a table to join.",
+					"joining": "Ask first, so we can plan the meal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Saturdays",
+					"schedule": "Mornings, by arrangement",
+					"audience": "For anyone",
+					"title": "A route with no link and a long title that runs onto a second line",
+					"description": "A row without a link still shows, as text.",
+					"joining": ""
+				}
+			]
+		}
 	}
 }
