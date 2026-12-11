@@ -40,9 +40,9 @@ export const THERAPIST_KIT: SiteKit = siteKit(
     id: 'solway-therapist',
     name: 'Willow Counselling',
     description:
-      'A quiet site for a solo counsellor or small therapy practice: a practitioner introduction, areas of support, first-session steps, clear fees and a gentle introductory enquiry.',
+      'For a solo counsellor, psychotherapist or small therapy practice: leads with the practitioner’s introduction and areas of support, then first-session steps, a fees and practical-information page and an introductory-call enquiry form.',
     siteTypes: ['business'],
-    tags: ['therapy', 'counselling', 'psychotherapy', 'mental health', 'wellbeing', 'care', 'appointments', 'solo practice'],
+    tags: ['counsellor', 'counselling', 'therapist', 'psychotherapy', 'mental health', 'therapy practice', 'solo practitioner', 'introductory call', 'fees'],
     variation: 'sage-practice',
     siteDescription: '{siteName} offers one-to-one counselling for adults in Redland, Bristol, in person and online.',
     pages: [
@@ -316,7 +316,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                 role: 'Counsellor',
                 bio: `${PRACTITIONER.split(' ')[0]} came to counselling after a first career in adult education, where she learned how much people find their own answers when nobody is hurrying them. She works with adults one to one, in person in Redland and online, and keeps her practice small so that each session has her full attention. Away from work she walks a lot, reads slowly and is still learning to keep a garden alive.`,
                 focus: 'Adults with anxiety and worry, low mood, stress and burnout, or a life change or loss',
-                days: 'Monday to Thursday, in Redland or online',
+                days: 'Monday to Thursday, and Friday until 2pm, in Redland or online',
                 credentials: '',
                 linkLabel: 'Ask about an introductory call',
                 link: pageLink('contact')
@@ -393,7 +393,8 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                 name: 'Individual session, in person',
                 description: 'One to one, in the room in Redland.',
                 duration: SESSION_LENGTH,
-                qualifier: 'per session',
+                qualifier: '',
+                unit: 'per session',
                 price: FEE_IN_PERSON,
                 tags: '',
                 linkLabel: '',
@@ -404,20 +405,10 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                 name: 'Individual session, online',
                 description: 'One to one, by secure video call.',
                 duration: SESSION_LENGTH,
-                qualifier: 'per session',
+                qualifier: '',
+                unit: 'per session',
                 price: FEE_ONLINE,
                 tags: 'Online',
-                linkLabel: '',
-                link: NONE
-              },
-              {
-                category: 'Other arrangements',
-                name: 'Lower-cost sessions',
-                description: 'Some sessions are offered at a reduced fee for people on a low income. Please ask when you get in touch; you do not need to explain.',
-                duration: '',
-                qualifier: '',
-                price: '',
-                tags: '',
                 linkLabel: '',
                 link: NONE
               }
@@ -456,7 +447,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                   b.place('block.callout', {
                     icon: 'leaf',
                     heading: 'Lower-cost sessions',
-                    text: 'If the fee is a barrier, tell me when you get in touch. We can talk about whether a reduced fee is possible.',
+                    text: 'Some sessions are offered at a reduced fee for people on a low income. If the fee is a barrier, tell me when you get in touch; you do not need to explain.',
                     actionLabel: 'Get in touch',
                     actionLink: pageLink('contact')
                   })
@@ -487,7 +478,28 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           heading: 'Request an introductory call',
           lead: 'Tell me a little about what you are looking for, or simply ask a question. You do not need to explain everything now.'
         }),
+        // Crisis signposting before the form, not under it: someone who needs help now should not have to scroll past an
+        // enquiry to find it, and on a phone each number is one tap. That this practice is not an emergency service is
+        // said in the FAQ; here the numbers alone, kept compact so the form is still near the top.
+        b.place('layout.section', {}, {
+          variant: { spacing: 'compact', width: 'reading' },
+          slots: {
+            content: [
+              b.place('block.facts', {
+                heading: 'If you need help right now',
+                items: [
+                  { icon: 'phone', label: 'In an emergency', value: '999', link: { type: 'tel', target: '999' } },
+                  { icon: 'phone', label: 'Urgent help, any time', value: 'NHS 111', link: { type: 'tel', target: '111' } },
+                  { icon: 'phone', label: 'Samaritans, free, any time', value: '116 123', link: { type: 'tel', target: '116123' } }
+                ]
+              })
+            ]
+          }
+        }),
         b.place('contact.form', {
+          offlinePhone: PHONE_TEXT,
+          offlineEmail: EMAIL_TEXT,
+          offlineMessage: 'Online enquiries are not switched on yet, so this form cannot send. Please call or email me instead.',
           heading: 'Send an enquiry',
           lead: 'I read every message myself and reply within two working days, by email unless you ask me to call.',
           fields: [
@@ -530,18 +542,6 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('layout.section', {}, {
-          variant: { spacing: 'compact', width: 'reading' },
-          slots: {
-            content: [
-              b.place('block.callout', {
-                icon: 'life-buoy',
-                heading: 'If you need help right now',
-                text: 'I am not an emergency service, and I cannot reply straight away. If you are worried about your safety, call 999 or NHS 111, or call Samaritans free at any time on 116 123.'
-              })
-            ]
-          }
-        })
       ])
     ],
     collections: [

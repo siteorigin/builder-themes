@@ -20,6 +20,14 @@ export const READING = { width: 'fill', maxWidth: tok('container.reading') } as 
 /** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short an author's link text is. */
 export const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
 
+/**
+ * A list's linked title (an entry's name or title, its row's one link): the link inside the heading is stretched to at
+ * least 44px tall (the heading is a flex box, so its one item fills it), and the words carry a soft underline at rest,
+ * as team.grid's linked names do, since no other link in the row says it leads on. The base stylesheet's pointer
+ * underline lands on the same line, darker.
+ */
+export const LINKED_TITLE = 'display: flex; min-height: 44px; text-decoration-line: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent)';
+
 /** The small label above a value in a list of facts. */
 const LABEL = { textStyle: tok('text.small'), color: tok('color.muted') };
 

@@ -100,7 +100,7 @@ const PEOPLE = [
     portrait: 'physio-3',
     bio: 'Helen started the practice so that appointments could be long enough to listen. She likes plans that are simple enough to fit into an ordinary week.',
     body: [
-      'Helen started Move Well Practice so that appointments could be long enough to listen properly. She sees people with back and neck pain, and people whose pain has been around for a long time and who want to understand it better.',
+      'Helen started the practice so that appointments could be long enough to listen properly. She sees people with back and neck pain, and people whose pain has been around for a long time and who want to understand it better.',
       '## How Helen works',
       'She begins with your account of what has been happening and what you would like to be able to do. She explains what she finds in plain words, and she writes your exercises down so that you are not trying to remember them.',
       '## Seeing Helen',
@@ -156,7 +156,7 @@ const SERVICES = [
     followUps: [1],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'Pain or stiffness in the back or neck, including pain that comes with long hours at a desk, a car or a bench.',
-    description: 'Physiotherapy for back and neck pain and stiffness at Move Well Practice, with the same physiotherapist each visit.',
+    description: 'Physiotherapy for back and neck pain and stiffness at {siteName}, with the same physiotherapist each visit.',
     body: [
       'Back and neck pain are among the most common reasons people come to see us. This service is for pain or stiffness in the back or neck, including pain that builds up through a working day.',
       '## What happens in an appointment',
@@ -177,7 +177,7 @@ const SERVICES = [
     followUps: [1],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'A shoulder, knee, hip, ankle or elbow that has become painful or stopped moving as freely as it should.',
-    description: 'Physiotherapy for joint and muscle injuries at Move Well Practice: assessment, treatment and exercises.',
+    description: 'Physiotherapy for joint and muscle injuries at {siteName}: assessment, treatment and exercises.',
     body: [
       'This service is for a joint or muscle that has become painful or stiff: a shoulder that will not lift, a knee that complains on stairs, an ankle that has not settled since a twist.',
       '## What happens in an appointment',
@@ -198,7 +198,7 @@ const SERVICES = [
     followUps: [1],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'Supported, practical exercise for people who want to feel stronger and steadier on their feet.',
-    description: 'Strength, balance and mobility physiotherapy at Move Well Practice: practical exercise guidance one to one.',
+    description: 'Strength, balance and mobility physiotherapy at {siteName}: practical exercise guidance one to one.',
     body: [
       'This service is for people who want to feel stronger and steadier in everyday life: getting up from a chair, managing stairs, walking further. You do not need an injury to come.',
       '## What happens in an appointment',
@@ -219,7 +219,7 @@ const SERVICES = [
     followUps: [1, 2],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'Steady, supported exercise after an operation or an illness, built around what you need to do at home.',
-    description: 'Rehabilitation physiotherapy after surgery or illness at Move Well Practice, with a plan built around daily life.',
+    description: 'Rehabilitation physiotherapy after surgery or illness at {siteName}, with a plan built around daily life.',
     body: [
       'After an operation or a long illness, the next step is often to build movement and strength back up gradually. This service gives you a physiotherapist who goes through that with you at a pace that suits you.',
       '## What happens in an appointment',
@@ -240,7 +240,7 @@ const SERVICES = [
     followUps: [2],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'Time to talk through pain that has lasted, and to find gentle ways of moving that you can keep up.',
-    description: 'Physiotherapy for persistent pain and long-term conditions at Move Well Practice: unhurried appointments and a plan you can keep up.',
+    description: 'Physiotherapy for persistent pain and long-term conditions at {siteName}: unhurried appointments and a plan you can keep up.',
     body: [
       'Pain that lasts for months is tiring, and it rarely has a single, simple cause. This service is for people living with persistent pain, or with a long-term condition that makes movement harder.',
       '## What happens in an appointment',
@@ -259,11 +259,12 @@ const practitioners: KitCollection = {
     kind: 'structured',
     route: '/team/',
     pages: { detail: true, archive: true },
-    description: 'The physiotherapists at Move Well Practice: who they are, what they focus on and when they work.',
+    description: 'The physiotherapists at {siteName}: who they are, what they focus on and when they work.',
     // The fields Solway's person layouts read (collections/README.md). Qualifications are the practice's to enter.
     fields: {
       role: { type: 'string', label: 'Role', default: '' },
       specialisms: { type: 'string', label: 'Areas of focus', default: '' },
+      days: { type: 'string', label: 'Days in', default: '' },
       credentials: {
         type: 'string',
         label: 'Qualifications and registration',
@@ -284,9 +285,9 @@ const practitioners: KitCollection = {
       // Newest first is the collection's order, so the first person has the latest date.
       publishedAt: `2026-11-${String(20 - i).padStart(2, '0')}`,
       excerpt: p.bio,
-      description: `${p.name}, ${p.role.toLowerCase()} at Move Well Practice: ${p.specialisms.toLowerCase()}.`,
+      description: `${p.name}, ${p.role.toLowerCase()} at {siteName}: ${p.specialisms.toLowerCase()}.`,
       featuredImage: sampleRef(p.portrait),
-      values: { role: p.role, specialisms: p.specialisms, bookingLink: REQUEST_LINK, bookingLabel: REQUEST },
+      values: { role: p.role, specialisms: p.specialisms, days: p.days, bookingLink: REQUEST_LINK, bookingLabel: REQUEST },
       body: p.body
     })
   )
@@ -300,7 +301,7 @@ const services: KitCollection = {
     kind: 'structured',
     route: '/services/',
     pages: { detail: true, archive: true },
-    description: 'What Move Well Practice offers: who each service suits, what an appointment involves and who you will see.',
+    description: 'What {siteName} offers: who each service suits, what an appointment involves and who you will see.',
     // The fields Solway's service layouts read (collections/README.md). The fee is the practice's own text.
     fields: {
       suits: { type: 'string', label: 'Who it suits', default: '' },
@@ -466,16 +467,16 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
     id: 'solway-physiotherapist',
     name: 'Move Well Practice',
     description:
-      'An independent physiotherapy clinic: service guide, practitioner profiles, a first-appointment sequence, fees, and location and booking, with services and practitioners as collections that link to each other.',
+      'For an independent physiotherapy clinic: leads with appointment facts and a service guide, with a page for each service and physiotherapist, a first-appointment guide, a fees page and a location and appointment-request page.',
     siteTypes: ['business'],
     variation: 'clear-clinic',
-    tags: ['physiotherapy', 'physio', 'rehabilitation', 'clinic', 'care', 'appointments', 'health', 'practitioners'],
+    tags: ['physiotherapy', 'physio', 'physiotherapist', 'rehabilitation', 'injury', 'back pain', 'clinic', 'practitioners', 'fees'],
     siteDescription:
       '{siteName} is an independent physiotherapy practice in Brookfield: assessment, treatment and exercise guidance for adults, in the clinic or online.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Physiotherapy for adults in Brookfield: who you will see, what a first appointment involves, where we are and how to ask.' }, (b) => {
         const homeFacts = b.place('block.facts', { heading: 'Visit the practice', items: FACTS });
-        const homeMap = b.place('block.map', { provider: 'google', address: ADDRESS, title: 'Move Well Practice' });
+        const homeMap = b.place('block.map', { provider: 'google', address: ADDRESS, title: '{siteName}' });
         return [
         b.place('hero.split', {
           eyebrow: 'Physiotherapy in Brookfield',
@@ -680,6 +681,8 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           actionLink: { ...pageLink('location'), anchor: 'contact' }
         }),
         b.place('contact.form', {
+          offlinePhone: PHONE,
+          offlineEmail: EMAIL,
           eyebrow: REQUEST,
           heading: 'Ask for an appointment',
           lead: 'Tell us who you would like to see, or what you need help with, and how to reach you. We reply by the next working day to agree a time.',
@@ -703,7 +706,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           lead: 'In The Mill Yard, off Mill Lane, behind the old corn exchange.',
           provider: 'google',
           address: ADDRESS,
-          title: 'Move Well Practice'
+          title: '{siteName}'
         }),
         b.place('content.media', {
           eyebrow: 'Getting here',

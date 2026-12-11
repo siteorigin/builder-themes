@@ -26,14 +26,14 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'sage-practice',
     name: 'Sage Practice',
-    description: 'The theme as designed: a quiet sage and ivory canvas, deep green brand and a soft peach detail.',
+    description: 'Light: the theme as designed, a quiet sage and ivory canvas with a deep green brand and soft peach detail, Lora serif headings over Inter.',
     tags: ['default', 'sage', 'green', 'calm', 'counselling', 'therapy'],
     tokens: {}
   }),
   styleVariation({
     id: 'clear-clinic',
     name: 'Clear Clinic',
-    description: 'Near-white grounds, cool grey-blue tints and a deep petrol-blue brand: practical facts read first, for physiotherapy and dental practices.',
+    description: 'Light: crisp near-white grounds, cool grey-blue tints and a deep petrol-blue brand for a clean clinical feel, Lora serif headings over Inter; suits physiotherapy and dental practices.',
     tags: ['clinical', 'cool', 'blue', 'clean', 'physiotherapy', 'dental'],
     tokens: {
       'color.background': '#f7f9fb',
@@ -53,7 +53,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'warm-studio',
     name: 'Warm Studio',
-    description: 'Warm sand grounds, a clay brand and a restrained peach accent: for yoga, Pilates, personal training and salons.',
+    description: 'Light: warm sand and cream grounds, a terracotta clay brand and a restrained peach accent, Lora serif headings over Inter; suits yoga, Pilates, personal training and salons.',
     tags: ['warm', 'sand', 'clay', 'terracotta', 'studio', 'salon', 'fitness'],
     tokens: {
       'color.background': '#f8f3ec',

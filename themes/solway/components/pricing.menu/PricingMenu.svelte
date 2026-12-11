@@ -1,8 +1,9 @@
 <script>
 	/**
 	 * The fees and service menu: an eyebrow, a heading and supporting copy, then the services grouped under their
-	 * category. Each row keeps its terms together: the name and a dotted leader, then the duration, a qualifier ("from",
-	 * "per session") and the price, which on a phone stack beside the name rather than drift away from it. A row may
+	 * category. Each row keeps its terms together: the name and a dotted leader, then the duration and the price, with
+	 * its qualifier before it ("from £56") and its unit after it ("£65 per session"), which on a phone stack beside the
+	 * name rather than drift away from it. A row may
 	 * carry a one-line description, badges and its own booking link, and a row with no price simply shows none.
 	 *
 	 * Services that name the same category are listed together under it, in the order each is first named; services
@@ -92,10 +93,14 @@
 											<p class="menu__terms">
 												{#if has(words(item.duration))}<span data-so-text={so_text?.('items.duration', item.id)} class={['menu__duration', so_o?.duration]}>{item.duration}</span>{/if}
 												{#if has(words(item.price))}
-													<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+													<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. The
+													     qualifier and the price never part; the unit may drop under them when a phone's row is tight. -->
 													<span class="menu__cost">
-														{#if has(words(item.qualifier))}<span data-so-text={so_text?.('items.qualifier', item.id)} class="menu__qualifier">{item.qualifier}</span>{/if}
-														<bdi data-so-text={so_text?.('items.price', item.id)} class={['menu__price', so_o?.price]}>{item.price}</bdi>
+														<span class="menu__amount">
+															{#if has(words(item.qualifier))}<span data-so-text={so_text?.('items.qualifier', item.id)} class="menu__qualifier">{item.qualifier}</span>{/if}
+															<bdi data-so-text={so_text?.('items.price', item.id)} class={['menu__price', so_o?.price]}>{item.price}</bdi>
+														</span>
+														{#if has(words(item.unit))}<span data-so-text={so_text?.('items.unit', item.id)} class="menu__unit">{item.unit}</span>{/if}
 													</span>
 												{/if}
 											</p>
@@ -292,10 +297,19 @@
 		min-width: 7rem;
 		text-align: end;
 	}
-	.menu__qualifier {
-		margin-inline-end: var(--so-space-xs);
+	.menu__amount {
+		white-space: nowrap;
+	}
+	/* The words either side of the price are quiet and smaller, a word space from it: "from" before it, "per session"
+	   after it. */
+	.menu__qualifier,
+	.menu__unit {
 		color: var(--menu-quiet);
 		font-size: var(--so-text-small-size);
+	}
+	.menu__unit {
+		display: inline-block;
+		white-space: nowrap;
 	}
 	.menu__price {
 		font-family: var(--so-text-h3-family);
@@ -359,7 +373,7 @@
 	}
 
 	/*
-	 * A phone: the price sits beside the name, with its qualifier and the duration stacked under it, so nothing that
+	 * A phone: the price sits beside the name, with its qualifier, its unit and the duration, so nothing that
 	 * belongs to a service drifts from it. The leader would only crowd the name, so it goes.
 	 */
 	@media (max-width: 767.98px) {
@@ -372,9 +386,11 @@
 			gap: 0;
 			text-align: end;
 		}
+		/* Wide enough for "£65 per session" on one line; a longer price and unit put the unit on the line under it. */
 		.menu__cost {
 			order: -1;
 			min-width: 0;
+			max-inline-size: 9rem;
 		}
 		.menu__duration {
 			min-width: 0;

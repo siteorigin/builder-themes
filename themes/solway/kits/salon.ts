@@ -41,9 +41,9 @@ export const SALON_KIT: SiteKit = siteKit(
   {
     id: 'solway-salon',
     name: 'Kindred Salon',
-    description: 'A hair salon: cuts, colour and styling, a priced service menu, the stylists, a gallery, opening hours and a request-an-appointment page.',
+    description: 'For an independent hair salon or hairdresser: leads with cuts, colour and styling and a priced service menu, then stylist profiles, a photo gallery, opening hours and location, and an appointment request form.',
     siteTypes: ['business'],
-    tags: ['hair', 'beauty', 'salon', 'hairdresser', 'colour', 'stylist', 'appointments', 'prices'],
+    tags: ['hair salon', 'hairdresser', 'salon', 'hair colour', 'balayage', 'stylists', 'price list', 'gallery', 'beauty'],
     siteDescription: DESCRIPTION,
     variation: 'warm-studio',
     pages: [
@@ -127,7 +127,7 @@ export const SALON_KIT: SiteKit = siteKit(
               portrait: sampleImage('salon-3', 'Marisol Reyes, owner and senior stylist, in the salon'),
               name: 'Marisol Reyes',
               role: 'Owner and senior stylist',
-              bio: 'Marisol opened Kindred Salon and still cuts most weeks. She starts with a long conversation about what you actually do with your hair in the morning.',
+              bio: 'Marisol opened the salon and still cuts most weeks. She starts with a long conversation about what you actually do with your hair in the morning.',
               focus: 'Curls and natural texture, layered cuts, restyles',
               days: 'Tuesday, Thursday and Saturday',
               credentials: '',
@@ -230,8 +230,9 @@ export const SALON_KIT: SiteKit = siteKit(
             { id: 'fact-1', icon: 'pound-sterling', label: '“From” prices agreed before we start' },
             { id: 'fact-2', icon: 'calendar', label: '24 hours’ notice to change or cancel' }
           ],
-          actionLabel: 'See the service menu',
-          actionLink: menuLink
+          // The menu starts just under this card, so its next step is the request, not a jump down the page.
+          actionLabel: REQUEST,
+          actionLink: pageLink('book')
         }),
         b.place(
           'pricing.menu',
@@ -342,7 +343,7 @@ export const SALON_KIT: SiteKit = siteKit(
             eyebrow: 'The salon',
             heading: 'Two chairs, a basin and plenty of daylight',
             body: paragraphs(
-              'Kindred Salon is a small room on Quay Street with big windows. There are two cutting chairs and a backwash basin, so it is quiet and you are never one of a crowd.',
+              '{siteName} is a small room on Quay Street with big windows. There are two cutting chairs and a backwash basin, so it is quiet and you are never one of a crowd.',
               'The colours and plants are Marisol’s doing.'
             ),
             points: [
@@ -426,6 +427,8 @@ export const SALON_KIT: SiteKit = siteKit(
           lead: 'Tell us what you would like and which days suit you. This sends a request, not a booking: nothing is booked until we reply to confirm a time.'
         }),
         b.place('contact.form', {
+          offlinePhone: SALON_PHONE,
+          offlineEmail: SALON_EMAIL,
           heading: 'Your request',
           lead: 'The more you tell us, the better we can plan your time.',
           fields: [
@@ -516,6 +519,7 @@ export const SALON_KIT: SiteKit = siteKit(
             role: { type: 'string', label: 'Role', default: '' },
             credentials: { type: 'string', label: 'Qualifications', default: '' },
             specialisms: { type: 'string', label: 'Areas of focus', default: '' },
+            days: { type: 'string', label: 'Days in', default: '' },
             languages: { type: 'string', label: 'Languages', default: '' },
             location: { type: 'string', label: 'Where they work', default: '' },
             bookingLink: { type: 'link', label: 'Booking link', default: { type: 'none', target: '' } },
@@ -531,17 +535,18 @@ export const SALON_KIT: SiteKit = siteKit(
             title: 'Marisol Reyes',
             slug: 'marisol-reyes',
             draft: false,
-            excerpt: 'Owner and senior stylist: curls, layered cuts and a slow, thorough consultation.',
+            excerpt: 'Curls, layered cuts and a slow, thorough consultation.',
             featuredImage: sampleRef('salon-3'),
             values: {
+              days: 'Tuesday, Thursday and Saturday',
               role: 'Owner and senior stylist',
               specialisms: 'Curls and natural texture, layered cuts, restyles',
-              location: 'Kindred Salon, Fenwick Yard',
+              location: '{siteName}, Fenwick Yard',
               bookingLink: pageLink('book'),
               bookingLabel: 'Request an appointment with Marisol'
             },
             body: [
-              'Marisol opened Kindred Salon after years of working in bigger salons where appointments felt rushed. She cuts most weeks and looks after the shop floor the rest of the time.',
+              'Marisol opened the salon after years of working in bigger salons where appointments felt rushed. She cuts most weeks and looks after the shop floor the rest of the time.',
               '## What to see Marisol for',
               'Cut and finish, restyle cuts and children’s cuts. She is especially happy working with curls and natural texture, and with anyone who wants to talk through a change before committing to it.',
               '## Working days',
@@ -553,17 +558,18 @@ export const SALON_KIT: SiteKit = siteKit(
             title: 'Tom Ashby',
             slug: 'tom-ashby',
             draft: false,
-            excerpt: 'Colourist: balayage, root colour and glosses, mixed with you in daylight.',
+            excerpt: 'Balayage, root colour and glosses, mixed with you in daylight.',
             featuredImage: sampleRef('salon-2'),
             values: {
+              days: 'Wednesday, Thursday and Friday',
               role: 'Colourist',
               specialisms: 'Balayage and highlights, root colour, glosses',
-              location: 'Kindred Salon, Fenwick Yard',
+              location: '{siteName}, Fenwick Yard',
               bookingLink: pageLink('book'),
               bookingLabel: 'Request an appointment with Tom'
             },
             body: [
-              'Tom looks after most of the colour at Kindred Salon. He likes a consultation in daylight, a clear plan and shades that grow out well.',
+              'Tom looks after most of the colour at the salon. He likes a consultation in daylight, a clear plan and shades that grow out well.',
               '## What to see Tom for',
               'Root colour, full colour, balayage and highlights, and glosses. Tell him about any colour you have had in the last year, and bring a picture if you have one.',
               '## Working days',
@@ -575,12 +581,13 @@ export const SALON_KIT: SiteKit = siteKit(
             title: 'Nia Okafor',
             slug: 'nia-okafor',
             draft: false,
-            excerpt: 'Stylist: short cuts, bobs, blow-dries and occasion hair.',
+            excerpt: 'Short cuts, bobs, blow-dries and occasion hair.',
             featuredImage: sampleRef('salon-1'),
             values: {
+              days: 'Tuesday, Friday and Saturday',
               role: 'Stylist',
               specialisms: 'Short cuts and bobs, blow-dries, occasion hair',
-              location: 'Kindred Salon, Fenwick Yard',
+              location: '{siteName}, Fenwick Yard',
               bookingLink: pageLink('book'),
               bookingLabel: 'Request an appointment with Nia'
             },
@@ -617,6 +624,15 @@ export const SALON_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'An independent hair salon in Little Harbour: cuts, colour and styling.',
+        // The header's links in its order, then the request: without them the footer would list every page, Home
+        // included, in the order they were made.
+        links: [
+          { label: 'Services and prices', link: pageLink('services'), column: '1' },
+          { label: 'Stylists', link: collectionLink('stylists'), column: '1' },
+          { label: 'Gallery', link: pageLink('gallery'), column: '1' },
+          { label: 'Location and hours', link: pageLink('location'), column: '1' },
+          { label: REQUEST, link: pageLink('book'), column: '1' }
+        ],
         contact: [
           { id: 'c-1', label: '4 Fenwick Yard\nQuay Street\nLittle Harbour', link: NO_LINK },
           { id: 'c-2', label: SALON_PHONE, link: telLink },

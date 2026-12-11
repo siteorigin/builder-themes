@@ -1,6 +1,6 @@
 /**
- * The page of one service: an area of support, a treatment, a class or a programme. A quiet header band (the category,
- * the title and its one-line summary), then the explanation beside an appointment panel that holds the practical facts
+ * The page of one service: an area of support, a treatment, a class or a programme. The inner-page opening, a soft
+ * inset panel (the category, the title and its one-line summary, under a breadcrumb back to the index), then the explanation beside an appointment panel that holds the practical facts
  * and the one next step, so the details sit next to the action. On a phone the panel comes first (first in the source
  * too, so reading and focus follow what is seen), so the duration, format and fee are not a long scroll away, and the
  * explanation ends with the same next step again, where a reader who has finished it is ready to ask. Fields an entry leaves empty leave nothing behind; the fee is only what
@@ -14,19 +14,16 @@ export const SERVICE_ENTRY_LAYOUT = collectionLayout(
   {
     id: 'service-entry',
     name: 'Service',
-    description: 'One service on its own page: the title and summary in a quiet band, the explanation beside a panel of practical facts (duration, format, who it suits, practitioner, owner-supplied fee) and one next step.',
+    description: 'One service on its own page: the title and summary in the soft inner-page panel with a way back to the index, the explanation beside a panel of practical facts (duration, format, who it suits, practitioner, owner-supplied fee) and one next step.',
     tags: ['service', 'treatment', 'class', 'programme', 'support', 'appointment'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const band = b.el('band', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text') } } }, [
-      b.el('band-column', 'div', { name: 'Header column', styles: { base: { layout: 'stack', gap: tok('space.md'), ...WIDTH } } }, [
-        b.text('category', 'p', entry('categories'), { name: 'Category', when: entry('categories'), styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } } }),
-        b.text('title', 'h1', entry('title'), { name: 'Title', styles: { base: { textStyle: tok('text.h1'), ...READING } } }),
-        b.text('summary', 'p', entry('excerpt'), { name: 'Summary', when: entry('excerpt'), styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), ...READING } } })
-      ])
-    ]);
+    // The opening is the theme's inner-page opening (intro.page): the soft rounded panel inset from the page's edges
+    // that every static inner page starts with, holding the category, the title and its one-line summary, under a
+    // breadcrumb that leads back to the collection's index (Home / Treatments / Fillings) and Home.
+    const opening = b.place('intro.page', { eyebrow: entry('categories'), heading: entry('title'), lead: entry('excerpt'), showBreadcrumbs: true }, { id: 'opening', name: 'Opening' });
 
     const picture = b.image('picture', entry('featuredImage'), { name: 'Picture', when: entry('featuredImage'), styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.lg') }, phone: { order: 1 } } });
     const body = b.rich('body', entry('body'), { name: 'Explanation', when: entry('body'), styles: { base: { ...READING } } });
@@ -62,9 +59,9 @@ export const SERVICE_ENTRY_LAYOUT = collectionLayout(
       desktop: { order: 1, width: '22.5rem' }
     } }, [b.text('panel-title', 'h2', 'At a glance', { name: 'Panel heading', styles: { base: { textStyle: tok('text.h3') } } }), facts, fee, action]);
 
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('content-row', 'div', { name: 'Explanation and panel', styles: { base: { layout: 'stack', gap: tok('space.xl'), ...WIDTH }, desktop: { layout: 'row', align: 'start', gap: tok('space.2xl') } } }, [panel, main])
     ]);
-    return [b.el('service', 'article', { name: 'Service' }, [band, content])];
+    return [b.el('service', 'article', { name: 'Service' }, [opening, content])];
   }
 );

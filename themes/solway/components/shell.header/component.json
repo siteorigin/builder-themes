@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site's header on every page, calm and opaque: the site name or logo, concise navigation links (a link can hold a compact dropdown), one appointment action that stays in the bar on a phone beside the menu button, an optional telephone link, an optional link to the site's search page (also opened with Cmd+K or Ctrl+K), and an optional notice (holiday hours, a closure) as a quiet band above.",
+	"description": "The site's header on every page, calm and opaque: the site name or logo, concise navigation links (a link can hold a compact dropdown) on one row, folded into the menu wherever they would not fit on one line, one appointment action that stays in the bar on a phone beside the menu button, an optional telephone link, an optional link to the site's search page (also opened with Cmd+K or Ctrl+K), and an optional notice (holiday hours, a closure) as a quiet band above.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -133,7 +133,7 @@
 			"label": "Telephone number",
 			"default": "",
 			"group": "Action",
-			"description": "The practice number as it should read, shown beside the action on a wide screen and as a telephone icon on a phone. It shows only when it also has a link."
+			"description": "The practice number as it should read, shown beside the action on a wide screen with room for it, and as a telephone icon otherwise, so the call link is in the header at every width. It shows only when it also has a link."
 		},
 		"phoneLink": {
 			"type": "link",

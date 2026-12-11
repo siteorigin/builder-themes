@@ -166,7 +166,7 @@ const passRows = (passes: Pass[]) =>
     description: p.description,
     badge: '',
     features: checks(p.features),
-    actionLabel: 'Enquire about this pass',
+    actionLabel: p.actionLabel,
     actionLink: pageLink('book')
   }));
 
@@ -176,7 +176,8 @@ const feeRows = () =>
     name: c.title,
     description: c.excerpt,
     duration: c.duration,
-    qualifier: c.feeQualifier,
+    qualifier: '',
+    unit: c.feeQualifier,
     price: c.fee,
     tags: c.level,
     linkLabel: 'About this class',
@@ -188,9 +189,9 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
     id: 'solway-yoga-pilates',
     name: 'Open Form Studio',
     description:
-      'A friendly site for a small yoga and Pilates studio: a beginner route in, classes with their levels in words, an informational timetable, teachers, passes and a clear way to enquire.',
+      'For a small yoga and Pilates studio: leads with a beginner’s way in, then classes with their levels in plain words, a weekly timetable, instructor profiles, passes and membership pricing and a class enquiry form (no online booking).',
     siteTypes: ['business'],
-    tags: ['yoga', 'pilates', 'fitness', 'classes', 'studio', 'timetable', 'wellbeing', 'beginners'],
+    tags: ['yoga', 'pilates', 'yoga studio', 'pilates studio', 'reformer', 'classes', 'timetable', 'beginners', 'memberships', 'instructors'],
     variation: 'warm-studio',
     siteDescription:
       '{siteName} is a small yoga and Pilates studio at Linton Yard, with beginner classes, mat and reformer sessions and teachers who explain as they go.',
@@ -208,7 +209,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             {
               eyebrow: 'Yoga and Pilates at Linton Yard',
               heading: 'Small yoga and Pilates classes where beginners are welcome',
-              lead: 'Open Form is a neighbourhood studio. Our classes are small, the teachers explain as they go, and every class says plainly who it suits.',
+              lead: '{siteName} is a neighbourhood studio. Our classes are small, the teachers explain as they go, and every class says plainly who it suits.',
               primaryLabel: 'Enquire about your first class',
               primaryLink: pageLink('book'),
               secondaryLabel: 'See the timetable',
@@ -276,6 +277,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 heading: 'Beginner classes this week',
                 lead: 'Classes repeat every week. These are the beginner sessions; the full timetable shows every class.',
                 items: sessionRows((level) => level === 'Beginner'),
+                note: 'For information only: it does not show whether a class has space. Enquire through the studio and we will confirm a place with you.',
                 actionLabel: 'See the full timetable',
                 actionLink: pageLink('timetable')
               },
@@ -368,7 +370,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
         }
       ),
 
-      kitPage({ key: 'timetable', title: 'Timetable', route: '/timetable/', description: 'The weekly yoga and Pilates timetable at Open Form Studio, with each class’s level and format.' }, (b) => [
+      kitPage({ key: 'timetable', title: 'Timetable', route: '/timetable/', description: 'The weekly yoga and Pilates timetable at {siteName}, with each class’s level and format.' }, (b) => [
         b.place('intro.page', {
           eyebrow: '',
           heading: 'The weekly timetable',
@@ -456,7 +458,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
         )
       ]),
 
-      kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Passes, memberships and single-class fees at Open Form Studio.' }, (b) => [
+      kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Passes, memberships and single-class fees at {siteName}.' }, (b) => [
         b.place('intro.page', {
           eyebrow: '',
           heading: 'Passes and fees',
@@ -465,8 +467,9 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             { icon: 'pound-sterling', label: `First beginner class ${PASS_LIST[0].price}` },
             { icon: 'layers', label: 'A reformer class counts as two on a pass' }
           ],
-          actionLabel: 'Compare the passes',
-          actionLink: { ...pageLink('pricing'), anchor: 'passes' }
+          // The passes start just under this card, so its next step is the enquiry, not a jump down the page.
+          actionLabel: 'Ask which option suits you',
+          actionLink: pageLink('book')
         }),
         connect(
           b,
@@ -500,7 +503,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               heading: 'The fee for each class',
               lead: 'What one class costs, by class, with its length and level.',
               items: feeRows(),
-              note: 'These are example fees for the starter site: replace them with your own. A mat class counts as one on a pass or membership, a reformer class as two.'
+              note: 'A mat class counts as one on a pass or membership, a reformer class as two.'
             },
             { variant: { tone: 'muted' } }
           ),
@@ -511,7 +514,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               name: 'title',
               description: 'excerpt',
               duration: 'field.duration',
-              qualifier: 'field.feeNote',
+              unit: 'field.feeNote',
               price: 'field.fee',
               tags: 'field.level',
               category: 'field.formatGroup',
@@ -537,13 +540,15 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
         })
       ]),
 
-      kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Enquire about a class at Open Form Studio, or call or visit.' }, (b) => [
+      kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Enquire about a class at {siteName}, or call or visit.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Book',
+          eyebrow: 'Enquire',
           heading: 'Enquire about classes',
           lead: 'Tell us what you would like to try and we will suggest a class and confirm a place with you. You can also call or call in.'
         }),
         b.place('contact.form', {
+          offlinePhone: PHONE_TEXT,
+          offlineEmail: EMAIL_TEXT,
           eyebrow: '',
           heading: 'Send us an enquiry',
           lead: 'A few details and we will get back to you by email or phone with a class and a time. New to it? Say so, and we will start you gently.',
@@ -758,7 +763,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             period: { type: 'string', label: 'What the price covers', default: '' },
             priceNote: { type: 'string', label: 'Note beside the price', default: '' },
             features: { type: 'richtext', label: 'What it includes', default: [] },
-            actionLabel: { type: 'string', label: 'Action label', default: 'Enquire about this pass' },
+            actionLabel: { type: 'string', label: 'Action label', default: 'Enquire about this option' },
             actionLink: { type: 'link', label: 'Action link', default: { type: 'page', target: '@page:book' } }
           }
         },
@@ -773,7 +778,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             period: p.period,
             priceNote: p.priceNote,
             features: checks(p.features),
-            actionLabel: 'Enquire about this pass',
+            actionLabel: p.actionLabel,
             actionLink: pageLink('book')
           }
         })))
@@ -806,7 +811,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           { label: 'Timetable', link: pageLink('timetable'), column: '1' },
           { label: 'Instructors', link: collectionLink(INSTRUCTORS), column: '1' },
           { label: 'Pricing', link: pageLink('pricing'), column: '1' },
-          { label: 'Book', link: pageLink('book'), column: '1' }
+          { label: 'Enquire', link: pageLink('book'), column: '1' }
         ],
         contact: [
           { label: PHONE_TEXT, link: PHONE_LINK },

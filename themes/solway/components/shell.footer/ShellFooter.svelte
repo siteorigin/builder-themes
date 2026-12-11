@@ -295,27 +295,29 @@
 		}
 	}
 
-	/* The opening hours: days on the left, times on the right, figures aligned. */
+	/* The opening hours: days on the left, times on the right, figures aligned; in a desktop's narrow column, each day
+	   above its times. */
 	.footer__hours {
 		font-size: var(--so-text-small-size);
 		font-variant-numeric: tabular-nums;
 	}
-	/* Day and times on one line where they fit; in a narrow column the times drop whole under the day, starting where it
-	   starts, never split across lines or stranded at the far edge. */
+	/* Every row the same way: the day on the left, the times against the right edge on its first line. A long day wraps
+	   on its own side, so its times never drop under it to the left while the rows around keep theirs on the right. */
 	.footer__hours-row {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) fit-content(60%);
 		align-items: baseline;
 		column-gap: var(--so-space-md);
 		padding-block: var(--so-space-xs);
 	}
-	.footer__hours-row :is(dt, dd) {
-		white-space: nowrap;
+	.footer__hours-row dt {
+		overflow-wrap: anywhere;
 	}
 	.footer__hours-row dd {
+		grid-column: 2;
 		margin: 0;
 		color: color-mix(in srgb, currentColor 82%, transparent);
+		text-align: end;
 	}
 
 	/* The small print: one row under a hairline. */
@@ -370,11 +372,11 @@
 	@media (min-width: 1024px) {
 		/* Narrow columns: each day above its times, so a long day or time never squeezes the other. */
 		.footer__hours-row {
-			flex-direction: column;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 0;
 		}
 		.footer__hours-row dd {
-			margin-inline-start: 0;
+			grid-column: 1;
 			text-align: start;
 		}
 		.footer__columns {

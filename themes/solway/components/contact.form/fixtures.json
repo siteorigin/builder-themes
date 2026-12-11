@@ -434,6 +434,34 @@
 			"endpoint": ""
 		}
 	},
+	"not-connected-with-ways": {
+		"props": {
+			"endpoint": "",
+			"submitLabel": "Send enquiry",
+			"offlinePhone": "01632 960 214",
+			"offlineEmail": "hello@practice.example"
+		}
+	},
+	"not-connected-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"endpoint": "",
+			"submitLabel": "Send enquiry",
+			"offlinePhone": "01632 960 214",
+			"offlineEmail": "a-much-longer-address-for-the-front-desk@practice.example"
+		}
+	},
+	"not-connected-site-message": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"endpoint": "",
+			"offlineMessage": ""
+		}
+	},
 	"long-note-and-labels": {
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",

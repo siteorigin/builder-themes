@@ -3,7 +3,8 @@
 	 * The enquiry form, set for a practice or studio: a heading and one orienting sentence, then a single column of
 	 * fields with their labels above, a quiet note (such as "please do not send medical details"), the privacy line
 	 * directly above the send button, and the form's own messages under it. From desktop the introduction hangs in a
-	 * rail beside the form.
+	 * rail beside the form. Until it is connected, a notice above the fields says so in a visitor's words, with the
+	 * practice's phone and email where the form is given them, and the send button is drawn as plainly unavailable.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -24,6 +25,8 @@
 	import { siteAddress } from '../runtime/site-address.js';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
+	import SoLink from '../runtime/Link.svelte';
+	import SoIcon from '../runtime/Icon.svelte';
 
 	let {
 		eyebrow = '',
@@ -41,6 +44,9 @@
 		errorMessage = '',
 		note = '',
 		privacyNotice = [],
+		offlineMessage = 'Online enquiries are not switched on yet, so this form cannot send. Please call or email instead.',
+		offlinePhone = '',
+		offlineEmail = '',
 		redirect = null,
 		variant_tone = 'default',
 		so_text,
@@ -102,9 +108,18 @@
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
 
-	// The line under the form: why it cannot send yet, or how sending went.
-	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
+	// The line under the form: why it cannot send yet, or how sending went. A form that is not connected says so above
+	// its fields instead, before anyone starts typing.
+	const notice = $derived(!connected ? '' : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
 	const noticeKind = $derived(!ready ? 'setup' : status);
+	// The ways to ask instead, while the form cannot send: a number to call (its digits, and a leading +) and an address.
+	const phone = $derived(String(offlinePhone ?? '').trim());
+	const phoneDigits = $derived(phone.replace(/[^\d+]/g, ''));
+	const email = $derived(String(offlineEmail ?? '').trim());
+	const phoneLink = $derived(/\d/.test(phoneDigits) ? { href: 'tel:' + phoneDigits } : null);
+	const emailLink = $derived(/^[^\s@]+@[^\s@]+$/.test(email) ? { href: 'mailto:' + email } : null);
+	// What the disabled send button is explained by: the notice above the fields, or the setup line under the form.
+	const sendDescribedBy = $derived(!connected ? uid + '-offline' : !ready ? uid + '-status' : undefined);
 
 	// A file travels as one of the form's parts, which a form without one has no need of.
 	const sendsFiles = $derived((fields ?? []).some((field) => field?.type === 'file'));
@@ -465,6 +480,18 @@
 			</div>
 		{/if}
 		<div class="so-form__body">
+		{#if !connected}
+			<!-- Said before the fields, so nobody writes out a message first; the setting's words, else the site's own. -->
+			<div class="so-form__offline" id={uid + '-offline'}>
+				<p data-so-text={so_text?.('offlineMessage')} class="so-form__offline-text">{has(offlineMessage) ? offlineMessage : text().formNotConnected}</p>
+				{#if phoneLink || emailLink}
+					<ul class="so-form__ways">
+						{#if phoneLink}<li class="so-form__way"><SoIcon name="phone" class="so-form__way-icon" /><SoLink link={phoneLink} appearance="link" class="so-form__way-link"><bdi>{phone}</bdi></SoLink></li>{/if}
+						{#if emailLink}<li class="so-form__way"><SoIcon name="mail" class="so-form__way-icon" /><SoLink link={emailLink} appearance="link" class="so-form__way-link">{email}</SoLink></li>{/if}
+					</ul>
+				{/if}
+			</div>
+		{/if}
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -557,9 +584,10 @@
 			</div>
 			{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 			{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
-			<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
+			<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. Until the
+			     form can send at all it is drawn as unavailable, and read with the notice that says why. -->
 			<div class="so-form__actions">
-				<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
+				<button class={['so-btn', 'so-btn--primary', 'so-form__send', !ready && 'so-form__send--off', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined} aria-describedby={sendDescribedBy}>
 					{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 				</button>
 			</div>
@@ -567,7 +595,7 @@
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 		     yet or how sending goes, and an error. Empty, they show nothing. -->
 		<div class="so-form__messages">
-			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+			<p class={['so-form__status', `so-form__status--${noticeKind}`]} id={uid + '-status'} role="status">{notice}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
 		</div>
@@ -759,6 +787,56 @@
 	}
 	.so-form__send:where(:disabled) {
 		cursor: not-allowed;
+	}
+	/* A form that cannot send: no fill, the quiet text and a dashed edge in it (3:1 and more on every tone), so it never
+	   reads as a live button. The button's own colours are set through its variables, so hovering paints nothing. */
+	.so-form__send--off {
+		--so-btn-bg: transparent;
+		--so-btn-bg-hover: transparent;
+		--so-btn-fg: var(--sx-quiet);
+		border-color: var(--sx-quiet);
+		border-style: dashed;
+	}
+
+	/* The notice of a form that cannot send yet: a framed panel above the fields, in the page's own text colour, with
+	   the ways to ask instead beneath its sentence, each a fingertip tall. */
+	.so-form__offline {
+		display: grid;
+		gap: var(--so-space-xs);
+		padding: var(--so-space-md) var(--so-space-lg);
+		border: 1px solid var(--sx-rule);
+		border-inline-start: 3px solid var(--so-surface-ink, var(--so-color-brand));
+		border-radius: var(--so-radius-md);
+		background-color: var(--sx-panel);
+	}
+	.so-form__offline-text {
+		max-width: 34em;
+	}
+	.so-form__ways {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-lg);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.so-form__way {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-height: 2.75rem;
+		min-width: 0;
+	}
+	:global(.so-form__way-icon) {
+		flex: none;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:global(.so-form__way-link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-weight: var(--so-text-button-weight);
+		overflow-wrap: anywhere;
 	}
 
 	/* What the form says of itself: only a message that has words gets a frame. */

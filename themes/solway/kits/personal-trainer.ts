@@ -36,10 +36,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
     id: 'solway-personal-trainer',
     name: 'Steady Strength',
     description:
-      'A personal trainer’s site: in-person, outdoor and online coaching, how sessions work, programmes with a page each, an honest client-stories page and a consultation enquiry.',
+      'For a solo personal trainer or strength coach: leads with the coach and how sessions work, with in-person, outdoor and online coaching fees, programmes with a page each, an honest client-stories page and a consultation enquiry form.',
     siteTypes: ['business'],
     variation: 'warm-studio',
-    tags: ['personal trainer', 'fitness', 'coaching', 'strength', 'online coaching', 'gym', 'wellbeing'],
+    tags: ['personal trainer', 'fitness coach', 'strength training', 'online coaching', 'outdoor training', 'programmes', 'gym', 'fitness'],
     siteDescription:
       '{siteName} is a personal training and coaching practice in Calder Bridge: one-to-one strength coaching in a private studio, outdoors or online, with programmes written around your week.',
     pages: [
@@ -464,7 +464,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   name: 'One-to-one session, studio',
                   description: 'A full session in the private studio.',
                   duration: '60 min',
-                  qualifier: 'per session',
+                  qualifier: '',
+                  unit: 'per session',
                   price: '£55',
                   tags: '',
                   linkLabel: '',
@@ -475,7 +476,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   name: 'Short session, studio',
                   description: 'A shorter session for a tighter week.',
                   duration: '45 min',
-                  qualifier: 'per session',
+                  qualifier: '',
+                  unit: 'per session',
                   price: '£42',
                   tags: '',
                   linkLabel: '',
@@ -486,7 +488,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   name: 'Outdoor session, in a pair',
                   description: 'Train in the park with a friend or partner.',
                   duration: '60 min',
-                  qualifier: 'per person',
+                  qualifier: '',
+                  unit: 'per person',
                   price: '£30',
                   tags: '',
                   linkLabel: '',
@@ -497,7 +500,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   name: 'Online session',
                   description: 'A live one-to-one video session.',
                   duration: '45 min',
-                  qualifier: 'per session',
+                  qualifier: '',
+                  unit: 'per session',
                   price: '£36',
                   tags: '',
                   linkLabel: '',
@@ -508,7 +512,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   name: 'Online Check-in programme',
                   description: 'A written plan, a weekly video check-in and changes whenever you need them.',
                   duration: '',
-                  qualifier: 'per month',
+                  qualifier: '',
+                  unit: 'per month',
                   price: '£95',
                   tags: '',
                   linkLabel: '',
@@ -573,7 +578,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
         (b) => [
           b.place('intro.page', {
             eyebrow: '',
-            heading: 'About Steady Strength',
+            heading: 'About {siteName}',
             lead: 'A small, independent coaching practice in Calder Bridge, run by one person who is there for every session.',
             actionLabel: 'See how coaching works',
             actionLink: pageLink('coaching')
@@ -732,7 +737,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                     icon: 'info',
                     eyebrow: 'Clients’ own words',
                     heading: 'Stories appear here only with permission',
-                    text: 'When a client chooses to share what coaching was like for them, it appears on this page in their own words, with their say over what is included. Steady Strength does not write quotes for clients, use stock testimonials or show before-and-after photographs.',
+                    text: 'When a client chooses to share what coaching was like for them, it appears on this page in their own words, with their say over what is included. The practice does not write quotes for clients, use stock testimonials or show before-and-after photographs.',
                     actionLabel: '',
                     actionLink: NO_LINK
                   })
@@ -842,7 +847,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           altLink: PHONE_LINK
         })
       ]),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a consultation, or call or email Steady Strength.' }, (b) => [
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a consultation, or call or email {siteName}.' }, (b) => [
         b.place('intro.page', {
           eyebrow: '',
           heading: 'Contact',
@@ -851,6 +856,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           actionLink: NO_LINK
         }),
         b.place('contact.form', {
+          offlinePhone: PHONE,
+          offlineEmail: EMAIL,
+          offlineMessage: 'Online enquiries are not switched on yet, so this form cannot send. Please call or email me instead.',
           eyebrow: 'Consultation',
           heading: 'Request a consultation',
           lead: 'A few details are enough. I will reply to suggest a time for a 20-minute call.',
@@ -909,7 +917,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           name: 'Programmes',
           singularName: 'Programme',
           kind: 'structured',
-          description: 'The coaching programmes at Steady Strength: who each suits, how it is structured and how long it runs.',
+          description: 'The coaching programmes at {siteName}: who each suits, how it is structured and how long it runs.',
           hasBody: true,
           pages: { detail: true, archive: true },
           route: '/programmes/',
@@ -947,8 +955,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               location: 'Unit 4, Foundry Yard, Calder Bridge, or by video',
               level: 'Beginner, or returning after a break',
               suits: 'People new to strength training, or coming back after a long break',
-              fee: '£55 a session',
-              feeNote: 'For a 60-minute session in the studio; £36 for a 45-minute session online. Sessions are paid for in advance.',
+              fee: '£42 a session',
+              feeNote: 'For a 45-minute session in the studio; £36 for one online. Sessions are paid for in advance.',
               feeLink: pageLink('coaching'),
               feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),

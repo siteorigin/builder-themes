@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Enquiry form",
-	"description": "An enquiry form that sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and honest sending, sent and error messages. It cannot send until it is connected to a service, and never says it has sent when it has not. One column, labels above fields, errors read with their field, answers kept after an error. An optional note sits above the fields (such as a request not to send medical details), and a privacy notice with links above the button. Its fields can be text, numbers, web addresses, dates and times, choices, dropdowns, checkboxes, file uploads and hidden values; once sent it can take visitors to a thank-you page.",
+	"description": "An enquiry form that sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and honest sending, sent and error messages. It cannot send until it is connected to a service: until then a notice above the fields tells visitors so, with a phone number and email address to use instead, and the send button is drawn as unavailable. It never says it has sent when it has not. One column, labels above fields, errors read with their field, answers kept after an error. An optional note sits above the fields (such as a request not to send medical details), and a privacy notice with links above the button. Its fields can be text, numbers, web addresses, dates and times, choices, dropdowns, checkboxes, file uploads and hidden values; once sent it can take visitors to a thank-you page.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -367,6 +367,28 @@
 			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
 			"group": "Messages"
 		},
+		"offlineMessage": {
+			"type": "string",
+			"label": "Notice while it cannot send",
+			"default": "Online enquiries are not switched on yet, so this form cannot send. Please call or email instead.",
+			"multiline": true,
+			"group": "Messages",
+			"description": "Shown above the fields until the form is connected to a form service, with the phone number and email address below, so visitors know to ask another way before they start typing. Empty: the not-connected message of the site’s visitor text, in the page’s language."
+		},
+		"offlinePhone": {
+			"type": "string",
+			"label": "Phone to offer instead",
+			"default": "",
+			"group": "Messages",
+			"description": "A phone number, as visitors should read it, shown as a link to call in the notice above the fields while the form cannot send. Empty: none."
+		},
+		"offlineEmail": {
+			"type": "string",
+			"label": "Email to offer instead",
+			"default": "",
+			"group": "Messages",
+			"description": "An email address shown as a link in the notice above the fields while the form cannot send. Empty: none."
+		},
 		"redirect": {
 			"type": "link",
 			"label": "After sending, go to",
@@ -382,7 +404,8 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"note"
+		"note",
+		"offlineMessage"
 	],
 	"parts": {
 		"root": {

@@ -13,7 +13,8 @@
  * carries its own appointment link to Location and booking.
  *
  * Nothing here is proof or a promise: no ratings, no registration numbers, no insurance participation, no guarantees,
- * no emergency availability. The sample fees are marked as examples for the practice to replace.
+ * no emergency availability. The sample fees are illustrative: the owner replaces them (nothing on the page says so, as a
+ * visitor would read it).
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
@@ -74,7 +75,7 @@ const PEOPLE = [
     image: 'dental-1',
     excerpt: 'Leads the practice and sees adults for check-ups, fillings and longer treatment plans.',
     body: [
-      'Helen leads Parkside Dental and sees most of our adult patients. She likes appointments with room to talk: what you have noticed, what worries you, and what you would like to happen next.',
+      'Helen leads the practice and sees most of our adult patients. She likes appointments with room to talk: what you have noticed, what worries you, and what you would like to happen next.',
       '## How she works',
       'She explains what she sees as she goes, shows you where she can, and keeps you in charge of the decisions about your own teeth. Any treatment is explained in writing, with an estimate, before it starts.',
       '## Seeing Helen',
@@ -215,7 +216,7 @@ const TREATMENT_LIST = [
     short: '30 to 60 min',
     format: 'Usually one visit',
     who: [ID.helen, ID.samuel],
-    fees: ESTIMATE,
+    fees: feesListed(`From ${FEE.fillingFrom}`, 'Priced by the size and place of the filling, with an estimate before it starts.'),
     body: [
       'A filling repairs a tooth that has been damaged by decay or by a chip, restoring its shape so that you can use it comfortably.',
       '## What happens',
@@ -289,6 +290,7 @@ const TEAM: KitCollection = {
     fields: {
       role: { type: 'string', label: 'Role', default: '' },
       specialisms: { type: 'string', label: 'Areas of focus', default: '' },
+      days: { type: 'string', label: 'Days in', default: '' },
       credentials: { type: 'string', label: 'Qualifications', default: '', description: 'Written by the practice. Left empty until it is supplied.' },
       bookingLink: { type: 'link', label: 'Appointment link', default: { type: 'none', target: '' } },
       bookingLabel: { type: 'string', label: 'Appointment link words', default: '' },
@@ -305,7 +307,7 @@ const TEAM: KitCollection = {
       slug: p.slug,
       excerpt: p.excerpt,
       featuredImage: sampleRef(p.image),
-      values: { role: p.role, specialisms: p.specialisms, ...BOOKING, order: i + 1 },
+      values: { role: p.role, specialisms: p.specialisms, days: p.days, ...BOOKING, order: i + 1 },
       body: p.body.join('\n\n')
     })
   )
@@ -376,10 +378,10 @@ export const DENTAL_KIT: SiteKit = siteKit(
     id: 'solway-dental',
     name: 'Parkside Dental',
     description:
-      'An independent dental practice: what is offered, what the first visit involves, who you will meet and how to find and ask, with a treatment and a team page for each entry.',
+      'For an independent dental practice: leads with new-patient check-ups and a treatment list grouped by category, with a page for each treatment and dentist, a new-patients page with fees, and location, hours and an appointment request form.',
     siteTypes: ['business'],
     variation: 'clear-clinic',
-    tags: ['dental', 'dentist', 'dental practice', 'care', 'appointments', 'clinic'],
+    tags: ['dentist', 'dental', 'dental practice', 'dental clinic', 'new patients', 'check-ups', 'hygienist', 'family dentist', 'fees'],
     siteDescription: '{siteName} is an independent dental practice in Linden Green offering check-ups, hygiene visits and dental care for adults and children.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Check-ups and dental care for adults and children at {siteName}, Linden Green.' }, (b) => [
@@ -481,7 +483,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             eyebrow: 'The practice',
             heading: 'Daylight, plants and no rush',
             body: [
-              'Parkside Dental is on the ground floor of a converted house, with a small waiting area by the window and treatment rooms off a single corridor.',
+              '{siteName} is on the ground floor of a converted house, with a small waiting area by the window and treatment rooms off a single corridor.',
               'Appointments are booked with time to talk, so you are never hurried out of the chair.'
             ],
             points: rows('point', [{ text: 'Step-free entrance and ground-floor treatment rooms' }, { text: 'A quiet waiting area with a window onto the street' }, { text: 'Appointments planned around the time you need' }]),
@@ -588,7 +590,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
       kitPage({ key: 'new-patients', title: 'New patients', route: '/new-patients/', description: 'What to expect, what to bring and what appointments cost at {siteName}.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'New patients',
-          heading: 'New to Parkside Dental?',
+          heading: 'New to {siteName}?',
           lead: 'A short guide to your first visit: how to ask, what happens, what to bring and what appointments cost.',
           facts: [
             { icon: 'clock', label: 'About 40 minutes for a first visit' },
@@ -662,7 +664,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             { category: 'Treatment', name: 'Filling', description: 'Priced by the size and place of the filling.', duration: '30 to 60 minutes', qualifier: 'from', price: FEE.fillingFrom, tags: '', linkLabel: '', link: NO_LINK },
             { category: 'Treatment', name: 'Crowns, bridges and dentures', description: 'Quoted in writing after your examination.', duration: '', qualifier: '', price: 'Estimate given', tags: '', linkLabel: '', link: NO_LINK }
           ]),
-          note: 'These fees are examples for this demonstration. The practice replaces them with its own, and says which payment methods and plans it accepts.'
+          note: 'Fees are paid at the end of each visit, by card or cash.'
         }),
         section(
           b,
@@ -700,6 +702,8 @@ export const DENTAL_KIT: SiteKit = siteKit(
           actionLink: { ...pageLink('location'), anchor: 'contact' }
         }),
         b.place('contact.form', {
+          offlinePhone: PHONE,
+          offlineEmail: EMAIL,
           heading: 'Request an appointment',
           lead: 'Tell us who the appointment is for and how to reach you. Nothing is booked until we have agreed a time with you.',
           fields: [

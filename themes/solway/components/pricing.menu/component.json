@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Fees and service menu",
-	"description": "A fees or service menu grouped by category: each service with its duration, a qualifier such as from or per session, its price, a one-line description, badges and an optional booking link. Rows with no price show none.",
+	"description": "A fees or service menu grouped by category: each service with its duration, its price with a qualifier before it such as from and a unit after it such as per session, a one-line description, badges and an optional booking link. Rows with no price show none.",
 	"category": "conversion",
 	"tags": [
 		"fees",
@@ -108,13 +108,19 @@
 					"type": "string",
 					"label": "Qualifier",
 					"default": "",
-					"description": "Words before the price, such as from, per session or each. Shown only with a price."
+					"description": "Words before the price, such as from. Shown only with a price."
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "",
 					"description": "As visitors should read it, such as $85 or $70–$90. Leave it empty to show no price; a currency sign alone is never shown."
+				},
+				"unit": {
+					"type": "string",
+					"label": "Unit",
+					"default": "",
+					"description": "Words after the price, such as per session or per class. Shown only with a price."
 				},
 				"tags": {
 					"type": "string",
@@ -147,6 +153,7 @@
 					"duration": "60 min",
 					"qualifier": "",
 					"price": "$85",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -162,6 +169,7 @@
 					"duration": "45 min",
 					"qualifier": "",
 					"price": "$70",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -177,6 +185,7 @@
 					"duration": "30 min",
 					"qualifier": "",
 					"price": "$55",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -192,6 +201,7 @@
 					"duration": "50 min",
 					"qualifier": "",
 					"price": "$70",
+					"unit": "",
 					"tags": "Online",
 					"linkLabel": "",
 					"link": {
@@ -207,6 +217,7 @@
 					"duration": "60 min",
 					"qualifier": "from",
 					"price": "$120",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -222,6 +233,7 @@
 					"duration": "",
 					"qualifier": "",
 					"price": "",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -268,6 +280,7 @@
 		"items.description",
 		"items.duration",
 		"items.qualifier",
+		"items.unit",
 		"items.linkLabel"
 	],
 	"parts": {
@@ -436,6 +449,7 @@
 						"duration": "60 min",
 						"qualifier": "from",
 						"price": "$62",
+						"unit": "",
 						"tags": "",
 						"linkLabel": "Book",
 						"link": {
@@ -451,6 +465,7 @@
 						"duration": "15 min",
 						"qualifier": "",
 						"price": "$15",
+						"unit": "",
 						"tags": "",
 						"linkLabel": "",
 						"link": {
@@ -466,6 +481,7 @@
 						"duration": "90 min",
 						"qualifier": "from",
 						"price": "$78",
+						"unit": "",
 						"tags": "",
 						"linkLabel": "",
 						"link": {

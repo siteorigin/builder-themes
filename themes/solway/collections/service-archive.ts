@@ -1,20 +1,20 @@
 /**
  * The index of a collection of services, as the theme's service guide: one hairline-ruled list, each service a row of
- * a small 3:2 picture, its title and summary, then the facts a visitor compares (how long, format, fee) set as aligned
- * label and value pairs, and its one link. Rows rather than a grid of cards, so four or five services never leave a
+ * a small 3:2 picture, its title (the row's one link) and summary, then the facts a visitor compares (how long, format,
+ * fee) set as aligned label and value pairs. Rows rather than a grid of cards, so four or five services never leave a
  * stranded card, and a row without a picture is simply shorter. On a phone the picture is left out (the entry has it)
  * and the facts follow the summary. The page closes with the one next step, an enquiry. The collection's own heading is the
  * page's: this layout is the list.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
-import { archiveLoop, item, linkText, TAP_TARGET, WIDTH } from './parts';
+import { archiveLoop, item, LINKED_TITLE, linkText, WIDTH } from './parts';
 
 export const SERVICE_ARCHIVE_LAYOUT = collectionLayout(
   {
     id: 'service-archive',
     name: 'Services index',
-    description: 'The services as a hairline-ruled list: a small picture, the title and summary, the facts to compare (how long, format, fee) as aligned pairs, and one link each, then the next step.',
+    description: 'The services as a hairline-ruled list: a small picture, the linked title and summary and the facts to compare (how long, format, fee) as aligned pairs, then the next step.',
     tags: ['services', 'index', 'archive', 'treatments', 'classes', 'programmes'],
     target: 'archive',
     kind: 'structured'
@@ -32,7 +32,8 @@ export const SERVICE_ARCHIVE_LAYOUT = collectionLayout(
       meta('m-fee', 'field.fee', 'Fee')
     ]);
     const text = b.el('row-text', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0' }, desktop: { flexGrow: 1, flexBasis: '0' } } }, [
-      // The title is the row's link, plain until a pointer is over it (the base stylesheet's linked-heading rule).
+      // The title is the row's one link, so a list of six services is six links named by what they lead to, not six
+      // "Find out more"s, and one tab stop a row (LINKED_TITLE: a 44px target and a soft underline that says it leads on).
       // On a phone a small square of the picture sits beside the title alone, so a row of a long list is recognisable
       // at a glance and everything under the title keeps the full width.
       b.el('row-head', 'div', { name: 'Picture and title', styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } }, [
@@ -41,7 +42,7 @@ export const SERVICE_ARCHIVE_LAYOUT = collectionLayout(
           tablet: { hidden: true },
           desktop: { hidden: true }
         } }),
-        linkText(b, b.text('row-title', 'h2', item('title'), { name: 'Title', styles: { base: { textStyle: tok('text.h3'), minWidth: '0' } } }), item('entryLink'))
+        linkText(b, b.text('row-title', 'h2', item('title'), { name: 'Title', styles: { base: { textStyle: tok('text.h3'), minWidth: '0', customCss: LINKED_TITLE } } }), item('entryLink'))
       ]),
       b.text('row-summary', 'p', item('excerpt'), { name: 'Summary', when: item('excerpt'), styles: { base: { color: tok('color.muted') } } }),
       // Who it suits: the fact that tells one service from the next, so it sits with the words, not in the facts column.
@@ -50,10 +51,7 @@ export const SERVICE_ARCHIVE_LAYOUT = collectionLayout(
         b.text('row-suits-value', 'span', item('field.suits'), { name: 'Who it suits', styles: { base: { color: tok('color.text') } } })
       ])
     ]);
-    const side = b.el('row-side', 'div', { name: 'Facts and link', styles: { base: { layout: 'stack', gap: tok('space.sm') }, desktop: { width: '22rem', flexShrink: 0 } } }, [
-      facts,
-      b.link('row-more', item('entryLink'), 'Find out more', 'text', { name: 'Find out more', styles: { base: { customCss: TAP_TARGET + '; justify-content: flex-start' } } })
-    ]);
+    const side = b.el('row-side', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.sm') }, desktop: { width: '22rem', flexShrink: 0 } } }, [facts]);
     const row = b.el('row', 'article', { name: 'Service', styles: {
       base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), borderBlockEnd: tok('border.default') },
       tablet: { layout: 'row', align: 'start', gap: tok('space.xl') },

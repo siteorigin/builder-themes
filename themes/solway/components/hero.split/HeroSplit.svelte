@@ -4,9 +4,9 @@
 	 * happens next. Below them sits the visit card: the practical facts of a visit (where, how long, how) and the
 	 * appointment actions gathered into one white card, the same material as the closing appointment panel (cta.banner),
 	 * so a page opens and closes on the same object. On a wide screen the card crosses from the copy onto the lower edge
-	 * of the portrait (4:5) or the picture of the space (5:4) beside it; on a phone it sits on the top edge of the
-	 * picture that follows the words. With no picture the section is one tinted panel and the card stands beside the
-	 * copy, so there is never an empty box: a photograph is the owner's to add.
+	 * of the portrait (4:5) or the picture of the space (5:4) beside it; on a phone and a tablet the picture follows it,
+	 * its frame tucked under the card's lower edge. With no picture the section is one tinted panel and the card stands
+	 * beside the copy, so there is never an empty box: a photograph is the owner's to add.
 	 *
 	 * The strip option drops the card for a quieter opening (an inner page, a second hero): the facts become a ruled
 	 * line above the actions. Facts left empty vanish; with none, the actions sit under the lead on their own.
@@ -344,7 +344,7 @@
 	}
 
 	/* The picture container: a portrait on a phone is square and shows the whole face, then the frame the variant sets.
-	   Under a visit card its top edge slides beneath the card. */
+	   Under a visit card its top edge slides beneath the card (below). */
 	.hero__figure {
 		width: 100%;
 		aspect-ratio: 1 / 1;
@@ -354,11 +354,6 @@
 	}
 	:where(.hero--carded) .hero__container {
 		row-gap: var(--so-space-lg);
-	}
-	:where(.hero--carded) .hero__figure {
-		width: auto;
-		margin-block-start: calc(-1 * var(--so-space-lg) - var(--so-space-lg));
-		margin-inline-start: var(--so-space-lg);
 	}
 	:where(.hero--frame-space) .hero__figure {
 		aspect-ratio: 3 / 2;
@@ -375,6 +370,26 @@
 	}
 	:where(.hero--frame-space) :global(.hero__media) {
 		object-position: 50% 50%;
+	}
+
+	/* Stacked (a phone and a tablet), the picture follows the visit card and its top edge slides a step beneath it,
+	   inset by the same step on both sides so its corners are hidden under the card's straight edge. What slides
+	   under is the frame, not the photograph: the step is padding, so the photograph starts at the card's edge and
+	   nothing in it, a head least of all, is ever covered. Its crop keeps the top of the picture for the same reason. */
+	@media (max-width: 1023.98px) {
+		:where(.hero--carded) .hero__figure {
+			--hero-tuck: var(--so-space-lg);
+			box-sizing: border-box;
+			width: auto;
+			margin-block-start: calc(-1 * var(--so-space-lg) - var(--hero-tuck));
+			margin-inline: var(--so-space-lg);
+			padding-block-start: var(--hero-tuck);
+		}
+		:where(.hero--carded .hero__figure) :global(.hero__media) {
+			border-start-start-radius: 0;
+			border-start-end-radius: 0;
+			object-position: 50% 0%;
+		}
 	}
 
 	/* Without a picture the whole container is the quiet tinted panel, so the section reads as an introduction rather
@@ -402,8 +417,9 @@
 	}
 
 	@media (min-width: 768px) {
-		/* On a tablet the picture runs under the copy at 3:2, whatever frame it has, so it never grows taller than the
-		   page; the card keeps to the copy's measure. */
+		/* On a tablet the picture runs under the copy at 4:3 (a space at 3:2), so it never grows taller than the page.
+		   The card keeps to the copy's measure, unless a picture runs under it: then it spans the picture, which it
+		   overhangs evenly on both sides. */
 		.hero__figure {
 			aspect-ratio: 4 / 3;
 		}
@@ -413,6 +429,9 @@
 		:where(.hero--carded) .hero__card {
 			max-width: 40rem;
 			padding: var(--so-space-sm) var(--so-space-lg) var(--so-space-lg);
+		}
+		:where(.hero--carded:not(.hero--bare)) .hero__card {
+			max-width: none;
 		}
 		/* A card holding a single fact lays the fact and the actions in one row. */
 		:where(.hero--carded) .hero__card:where(:has(> .hero__facts > li:only-child):has(> .hero__actions)) {

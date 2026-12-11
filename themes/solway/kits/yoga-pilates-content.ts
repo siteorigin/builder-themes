@@ -53,7 +53,7 @@ export const INSTRUCTOR_LIST: Instructor[] = [
     excerpt: 'Freya says what each shape is for in plain words, shows an easier and a harder way in, and leaves time to ask.',
     body: [
       'Freya started in a church hall class and still teaches the way she was taught: slowly, with the instructions said out loud and no expectation that anyone looks like a picture.',
-      'Her Foundations yoga class is where most people at Open Form begin. She keeps the numbers small enough that she can see everyone, and she will always show a version that asks less of you.',
+      'Her Foundations yoga class is where most people at the studio begin. She keeps the numbers small enough that she can see everyone, and she will always show a version that asks less of you.',
       'Ask her anything before the class begins. If you have an injury or a condition, tell her at the desk and she will talk it through with you.'
     ],
     picture: 'studio-1'
@@ -309,6 +309,8 @@ export interface Pass {
   priceNote: string;
   description: string;
   features: string[];
+  /** The words of its button: each option asked about by name, not "this pass". */
+  actionLabel: string;
 }
 
 export const PASS_LIST: Pass[] = [
@@ -318,7 +320,8 @@ export const PASS_LIST: Pass[] = [
     period: 'one class',
     priceNote: 'Beginner classes only',
     description: 'A single class to see whether the studio suits you. Choose any beginner class on the timetable.',
-    features: ['Any beginner class', 'Mat and props provided', 'No commitment to come again']
+    features: ['Any beginner class', 'Mat and props provided', 'No commitment to come again'],
+    actionLabel: 'Ask about a trial class'
   },
   {
     name: 'Ten-class pass',
@@ -326,7 +329,8 @@ export const PASS_LIST: Pass[] = [
     period: 'for ten classes',
     priceNote: 'Use within three months',
     description: 'For people who come when they can, without a monthly commitment.',
-    features: ['Any class on the timetable', 'A mat class counts as one, a reformer class as two', 'Share it with a friend by arrangement']
+    features: ['Any class on the timetable', 'A mat class counts as one, a reformer class as two', 'Share it with a friend by arrangement'],
+    actionLabel: 'Ask about the ten-class pass'
   },
   {
     name: 'Monthly membership',
@@ -334,7 +338,8 @@ export const PASS_LIST: Pass[] = [
     period: 'per month',
     priceNote: 'Up to eight mat classes a month',
     description: 'For a regular practice. It renews each month and can be stopped with a month’s notice.',
-    features: ['Up to eight mat classes each month', 'Reformer classes count as two', 'Change or pause it by letting us know']
+    features: ['Up to eight mat classes each month', 'Reformer classes count as two', 'Change or pause it by letting us know'],
+    actionLabel: 'Ask about membership'
   }
 ];
 

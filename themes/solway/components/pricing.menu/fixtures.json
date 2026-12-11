@@ -15,6 +15,7 @@
 					"duration": "60 min",
 					"qualifier": "from",
 					"price": "$62",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "Book",
 					"link": {
@@ -30,6 +31,7 @@
 					"duration": "30 min",
 					"qualifier": "",
 					"price": "$28",
+					"unit": "",
 					"tags": "Under 12",
 					"linkLabel": "",
 					"link": {
@@ -45,6 +47,7 @@
 					"duration": "15 min",
 					"qualifier": "",
 					"price": "$15",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -60,6 +63,7 @@
 					"duration": "90 min",
 					"qualifier": "from",
 					"price": "$78",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "Book",
 					"link": {
@@ -75,6 +79,7 @@
 					"duration": "2 hr 30 min",
 					"qualifier": "from",
 					"price": "$185",
+					"unit": "",
 					"tags": "By consultation, Patch test needed",
 					"linkLabel": "Book",
 					"link": {
@@ -90,6 +95,7 @@
 					"duration": "20 min",
 					"qualifier": "add",
 					"price": "$18",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -118,6 +124,7 @@
 					"duration": "60 min",
 					"qualifier": "from",
 					"price": "$62",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "Book",
 					"link": {
@@ -133,6 +140,7 @@
 					"duration": "30 min",
 					"qualifier": "",
 					"price": "$28",
+					"unit": "",
 					"tags": "Under 12",
 					"linkLabel": "",
 					"link": {
@@ -148,6 +156,7 @@
 					"duration": "15 min",
 					"qualifier": "",
 					"price": "$15",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -163,6 +172,7 @@
 					"duration": "90 min",
 					"qualifier": "from",
 					"price": "$78",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "Book",
 					"link": {
@@ -178,6 +188,7 @@
 					"duration": "2 hr 30 min",
 					"qualifier": "from",
 					"price": "$185",
+					"unit": "",
 					"tags": "By consultation, Patch test needed",
 					"linkLabel": "Book",
 					"link": {
@@ -193,6 +204,7 @@
 					"duration": "20 min",
 					"qualifier": "add",
 					"price": "$18",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -215,6 +227,7 @@
 					"duration": "1 hr 15 min",
 					"qualifier": "from",
 					"price": "$1,250.00",
+					"unit": "per course",
 					"tags": "In person, Online, Concessions",
 					"linkLabel": "Book",
 					"link": {
@@ -228,8 +241,9 @@
 					"name": "Follow-up",
 					"description": "",
 					"duration": "45 min",
-					"qualifier": "per session",
+					"qualifier": "",
 					"price": "$70–$90",
+					"unit": "per session",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -245,6 +259,7 @@
 					"duration": "30 min",
 					"qualifier": "",
 					"price": "$55",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -253,6 +268,95 @@
 					}
 				}
 			]
+		}
+	},
+	"units": {
+		"props": {
+			"heading": "Fees",
+			"lead": "A unit after the price, a qualifier before it, and both together.",
+			"items": [
+				{
+					"id": "u1",
+					"category": "Sessions",
+					"name": "Individual session",
+					"description": "One to one, in the room or online.",
+					"duration": "50 min",
+					"qualifier": "",
+					"price": "$65",
+					"unit": "per session",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "u2",
+					"category": "Sessions",
+					"name": "Cut and finish",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$56",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "u3",
+					"category": "Sessions",
+					"name": "Home visit",
+					"description": "Within five miles of the practice.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$90",
+					"unit": "per visit",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "u4",
+					"category": "Classes",
+					"name": "Mat class",
+					"description": "Up to twelve people.",
+					"duration": "60 min",
+					"qualifier": "",
+					"price": "$12",
+					"unit": "per class",
+					"tags": "All levels",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "u5",
+					"category": "Classes",
+					"name": "Unlimited classes",
+					"description": "Any mat class, any week.",
+					"duration": "",
+					"qualifier": "",
+					"price": "$95",
+					"unit": "per month",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": ""
 		}
 	},
 	"no-prices": {
@@ -266,6 +370,7 @@
 					"duration": "60 min",
 					"qualifier": "",
 					"price": "",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -281,6 +386,7 @@
 					"duration": "45 min",
 					"qualifier": "from",
 					"price": "",
+					"unit": "per session",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -296,6 +402,7 @@
 					"duration": "",
 					"qualifier": "",
 					"price": "",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -317,6 +424,7 @@
 					"duration": "15 min",
 					"qualifier": "",
 					"price": "Free",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -338,6 +446,7 @@
 					"duration": "60 min",
 					"qualifier": "",
 					"price": "$85",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -353,6 +462,7 @@
 					"duration": "45 min",
 					"qualifier": "",
 					"price": "$70",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -368,6 +478,7 @@
 					"duration": "50 min",
 					"qualifier": "",
 					"price": "$70",
+					"unit": "",
 					"tags": "Online",
 					"linkLabel": "",
 					"link": {
@@ -391,6 +502,7 @@
 					"duration": "60 دقيقة",
 					"qualifier": "ابتداءً من",
 					"price": "٨٥ $",
+					"unit": "",
 					"tags": "",
 					"linkLabel": "احجز",
 					"link": {
@@ -406,6 +518,7 @@
 					"duration": "45 دقيقة",
 					"qualifier": "",
 					"price": "٧٠ $",
+					"unit": "للجلسة",
 					"tags": "",
 					"linkLabel": "",
 					"link": {
@@ -421,6 +534,7 @@
 					"duration": "50 دقيقة",
 					"qualifier": "",
 					"price": "٧٠–٩٠ $",
+					"unit": "",
 					"tags": "عبر الإنترنت",
 					"linkLabel": "",
 					"link": {
