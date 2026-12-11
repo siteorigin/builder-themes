@@ -14,7 +14,7 @@ import { scope, serviceFields, serviceSheet } from './services';
 
 const SYSTEMS = '@collection:system-types';
 const PHONE = '(555) 010-0171';
-const PHONE_LINK = { type: 'tel', target: '+15550100171' };
+const PHONE_LINK = { type: 'tel' as const, target: '+15550100171' };
 const EMAIL = 'hello@northwind.example';
 const AREAS = 'Northfield, Elm Park, Lakeside and Hartley';
 const HOURS = 'Mon to Fri, 8:00 to 17:00';

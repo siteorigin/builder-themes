@@ -14,7 +14,7 @@ import { scope, serviceFields, serviceSheet } from './services';
 const NO_LINK = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
 const PHONE = '(555) 010-0136';
-const PHONE_LINK = { type: 'tel', target: '+15550100136' };
+const PHONE_LINK = { type: 'tel' as const, target: '+15550100136' };
 const EMAIL = 'workshop@westside-workshop.example';
 const EMAIL_LINK = { type: 'email', target: EMAIL };
 const DESCRIPTION = '{siteName} is an independent garage in Westside: car servicing, brakes, suspension, tyres and fault finding, booked by request.';
