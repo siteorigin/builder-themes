@@ -22,7 +22,7 @@ export const WIDTH = { width: 'fill', maxWidth: tok('container.content'), margin
 export function rowFact(b: ContentBuilder, id: string, label: string, field: string): string {
   return b.el(id, 'div', { name: label, when: { $item: field }, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
     b.text(`${id}-label`, 'dt', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-    b.text(`${id}-value`, 'dd', { $item: field }, { name: label, styles: { textStyle: tok('text.small'), marginInline: '0' } })
+    b.text(`${id}-value`, 'dd', { $item: field }, { name: label, styles: { textStyle: tok('text.small'), marginInline: '0', customCss: 'text-wrap: pretty' } })
   ]);
 }
 
@@ -142,7 +142,7 @@ export function enquiryRow(b: ContentBuilder, text: string, label: string, link:
  * title at h2 size with an arrow, the whole block one link; the previous entry is a small text link after it. Each
  * vanishes when there is no entry on its side, and the whole nav when there is neither.
  */
-export function entryNav(b: ContentBuilder, nextLabel: string, prevName: string): string {
+export function entryNav(b: ContentBuilder, nextLabel: string, prevName: string, all?: { label: string; link: LinkValue }): string {
   const next = b.el(
     'next',
     'div',
@@ -169,7 +169,10 @@ export function entryNav(b: ContentBuilder, nextLabel: string, prevName: string)
     ]
   );
   const prev = b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: prevName, when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } });
+  // An optional way back to the whole index, a quiet text link after the previous entry: on the last entry, where the
+  // next one has gone, it is the way on.
+  const back = all ? [b.link('all', all.link, all.label, 'link', { name: all.label, styles: { customCss: TAP_TARGET } })] : [];
   return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), paddingBlockStart: tok('space.md'), ...OPENING_RULE, ...WIDTH } } }, [next, prev])
+    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), paddingBlockStart: tok('space.md'), ...OPENING_RULE, ...WIDTH } } }, [next, prev, ...back])
   ]);
 }

@@ -77,7 +77,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             heading: 'How a first workshop decides what to fix',
             body: [
               'An engagement starts at a table, not in an ad account. We map every way a customer finds the business, write down where each one stands today, and only then choose what to change.',
-              'The rule is **three things to fix, in order**, and the rest left alone until those are steady. Each case study below says which three were chosen, and why.'
+              'The rule is **three things to fix, in order**, and the rest left alone until those are steady. Each case study below says what was chosen first, and why.'
             ],
             points: [
               { text: 'A one-page baseline, written before anything changes' },
@@ -97,8 +97,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           'blog.posts',
           {
             eyebrow: 'Case studies',
-            heading: 'What we did, written down',
-            lead: 'Each case records the baseline, the activity and who owned it. A result is added only when the client has figures they stand behind, so some read as plain description for now.',
+            heading: 'How we write up the work',
+            lead: 'Three fictional examples, written the way we write a real case: where the work started, what was changed and who owned each part. A result appears only when a client has checked the figures and agreed to publish them.',
             collection: '@collection:cases',
             count: 3,
             columns: '3',
@@ -115,12 +115,12 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           'stats.row',
           {
             eyebrow: 'How we keep score',
-            heading: 'What you can count on every month',
+            heading: 'What gets measured, and who can check it',
             lead: '',
             items: [
-              { value: 'Monthly', unit: '', label: 'Reporting call and one-page note', context: 'Read aloud, so it has to make sense aloud' },
-              { value: 'Written', unit: '', label: 'Baseline before any change', context: 'So “better” has something to be better than' },
-              { value: 'Yours', unit: '', label: 'Every account in your name', context: 'Analytics, ads and email: you can leave with all of it' }
+              { value: 'Before', unit: '', label: 'A written baseline', context: 'Enquiries, orders and sign-ups as your own records show them, noted before anything changes' },
+              { value: 'Monthly', unit: '', label: 'A review and a one-page note', context: 'What moved against the baseline, what did not, and which page or campaign we change next' },
+              { value: 'Yours', unit: '', label: 'Every figure checkable at its source', context: 'Analytics, ad and email accounts stay in your name, so you can check any number yourself' }
             ],
             note: ''
           },
@@ -450,7 +450,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             baseline: { type: 'string', label: 'Baseline (what was true at the start, in words)', default: '', multiline: true },
             activity: { type: 'string', label: 'Activity (what was done)', default: '', multiline: true },
             owner: { type: 'string', label: 'Who did what', default: '', multiline: true },
-            result: { type: 'string', label: 'Result (only what the client has verified and agreed to publish)', default: '', multiline: true }
+            result: { type: 'string', label: 'Result (only what the client has verified and agreed to publish)', default: '', multiline: true },
+            exampleNote: { type: 'string', label: 'Example note (shown beside "Case study"; leave empty for a real case)', default: '' }
           }
         },
         entryLayout: 'digital-marketing-case',
@@ -471,7 +472,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               baseline: 'A customer list kept in three places, an email sent about once a year, and no record of which flyers or posts had brought anyone in.',
               activity: 'Merged the lists with consent recorded, wrote a seasonal email plan, corrected the local listing and opening hours, and added a short note to each plant label pointing to a tracked care-guide page.',
               owner: 'Priya Raman ran email and listings. Sasha Brenner set up tracking. The garden centre’s manager approved every message before it went out.',
-              result: ''
+              result: '',
+              exampleNote: 'Fictional example'
             },
             body: [
               'Fieldstone is a fictional, family-run garden centre, and this is a demonstration case written the way we would write a real one.',
@@ -482,7 +484,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               '## How the work ran',
               'The lists were merged and anyone without a clear consent was asked again. A calendar of emails covered the year, each tied to something the shop already did: bulb week, the spring sale, the autumn planting weekend. Plant labels carried a short line and a web address for the care guide.',
               '## What happens next',
-              'The garden centre runs the calendar itself. This is an example case, so no results are published for it.'
+              'The garden centre runs the calendar itself, and checks its listing and opening hours each spring before the season starts.'
             ].join('\n\n')
           },
           {
@@ -491,15 +493,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-02',
             draft: false,
             authors: [{ credit: 'Daniel Okafor' }, { credit: 'Sasha Brenner' }],
-            excerpt: 'A set of plain-English bookkeeping guides and a content calendar for a small practice that wanted to be found by people who search before they hire.',
+            excerpt: 'Every client came by recommendation, so the partners’ most common first-meeting questions became plain-English guides for people searching for a bookkeeper.',
             featuredImage: sampleRef('gm-case-ledgerlamp'),
             values: {
               period: 'January to June 2026',
               sector: 'Bookkeeping and professional services',
               baseline: 'A five-page website that described the practice and nothing else. Clients arrived by recommendation only, and nobody had written down the questions they ask in the first meeting.',
               activity: 'Interviewed the partners about first-meeting questions, planned a set of guides around the ten most common, wrote and edited the first six, and set up tracking for enquiries from each page.',
-              owner: 'Daniel Okafor planned the content. The partners wrote the first drafts. Sasha Brenner set up the tracking plan and the monthly note.',
-              result: ''
+              owner: 'Daniel Okafor planned the content. The partners chose which questions to answer first and wrote the first drafts. Sasha Brenner set up the tracking plan and the monthly note.',
+              result: '',
+              exampleNote: 'Fictional example'
             },
             body: [
               'Ledger & Lamp is a fictional two-partner bookkeeping practice, used here to show how we plan content for a service business.',
@@ -510,7 +513,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               '## How the work ran',
               'We interviewed the partners, wrote the questions into a plan and edited their drafts into guides a worried freelancer could follow at midnight. Each guide ends on one clear next step. Enquiries from each page were tracked from day one.',
               '## What happens next',
-              'The partners add a guide a month. This is an example case, so no figures are published for it.'
+              'The partners add a guide a month, written from the next question a client asks in a first meeting.'
             ].join('\n\n')
           },
           {
@@ -519,7 +522,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             publishedAt: '2026-07-14',
             draft: false,
             authors: [{ credit: 'Priya Raman' }, { credit: 'Daniel Okafor' }],
-            excerpt: 'A paid search account rebuilt around one offer, a landing page tested in two versions and a stop rule written before the first advert ran.',
+            excerpt: 'A paid search account of dozens of campaigns with no stated aim, cut back to the one offer the business could fulfil, with a stop rule for each advert written before it ran.',
             featuredImage: sampleRef('gm-case-parcelunion'),
             values: {
               period: 'April to July 2026',
@@ -527,7 +530,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               baseline: 'An account of dozens of campaigns with no stated aim, one landing page for every advert, and a monthly budget nobody could justify line by line.',
               activity: 'Closed most of the campaigns, rebuilt the account around the single offer the business could fulfil well, wrote two versions of the landing page, and agreed a stop rule for each campaign before it started.',
               owner: 'Priya Raman rebuilt and ran the account. Daniel Okafor wrote the landing page briefs and the stop rules. The operations lead at Parcel Union decided which offer to lead with.',
-              result: ''
+              result: '',
+              exampleNote: 'Fictional example'
             },
             body: [
               'Parcel Union is a fictional parcel consolidation service. This case shows how we approach a paid media account that has grown by accident.',
@@ -538,7 +542,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               '## How the work ran',
               'We paused most of the account in stages, rebuilt around the chosen offer and wrote the stop rules before launch. Two versions of the landing page were drawn on paper first, then built, so the test was about the message and not the layout.',
               '## What happens next',
-              'Each campaign runs until its stop rule. This is an example case, so no result is published for it.'
+              'Each campaign runs until its stop rule, and the monthly note says which rule came closest to being used.'
             ].join('\n\n')
           }
         ]

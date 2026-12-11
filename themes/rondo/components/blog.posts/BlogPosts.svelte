@@ -58,6 +58,8 @@
 	};
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// The entries' titles sit a level under the section's heading, or are the h2s themselves when it has none.
+	const titleLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : 'h2');
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const pictured = $derived(variant_layout !== 'text');
 	const beside = $derived(BESIDE.includes(variant_layout));
@@ -118,7 +120,7 @@
 							{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}{#if arrow}{'\u2060'}<span class="posts__arrow" aria-hidden="true"></span>{/if}</SoLink>
+								<svelte:element this={titleLevel} class="posts__title-heading"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}{#if arrow}{'\u2060'}<span class="posts__arrow" aria-hidden="true"></span>{/if}</SoLink></svelte:element>
 								{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if showDate && has(item.dateLabel)}
@@ -346,8 +348,19 @@
 		color: var(--so-color-muted);
 		font-variant-numeric: tabular-nums;
 	}
-	:where(.posts__card) :global(.posts__title) {
+	/* Each entry's title is a heading a level under the section's own (an h2 with no section heading), so a reader moving
+	   by headings meets every entry. The heading is the item the layouts order and place; the one link inside it carries
+	   the type and stretches over the card. */
+	.posts__title-heading {
 		flex: 1 0 100%;
+		min-width: 0;
+		margin: 0;
+		font: inherit;
+		letter-spacing: normal;
+		text-transform: none;
+		text-wrap: balance;
+	}
+	:where(.posts__card) :global(.posts__title) {
 		font-family: var(--so-text-h2-family);
 		font-size: calc(var(--so-text-h2-size) * 0.72);
 		line-height: var(--so-text-h2-line-height);
@@ -463,7 +476,7 @@
 		column-gap: var(--so-space-sm);
 		row-gap: var(--so-space-xs);
 	}
-	:where(.posts--layout-text .posts__card) :global(.posts__title) {
+	:where(.posts--layout-text) .posts__title-heading {
 		order: 0;
 	}
 	:where(.posts--layout-text) .posts__text {
@@ -597,7 +610,7 @@
 			grid-template-columns: minmax(0, 1fr) minmax(8rem, 14rem);
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.posts--layout-text .posts__card--meta) :global(.posts__title) {
+		:where(.posts--layout-text .posts__card--meta) .posts__title-heading {
 			grid-column: 1;
 			grid-row: 1 / span 3;
 		}

@@ -34,12 +34,17 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing,
 		class: className = ''
 	} = $props();
+
+	// The picture slot: drawn when there is a picture, and in the editor's Edit view so an empty one can be chosen. A
+	// published section with no picture is its copy alone, across the width: no empty frame, no board behind nothing.
+	const showFigure = $derived(has(image) || so_editing === true);
 </script>
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !showFigure && 'media--no-picture', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
@@ -52,9 +57,11 @@
 			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
 		</div>
 		{/if}
+		{#if showFigure}
 		<figure class={['media__frame', so_o?.frame]}>
 			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw" class={['media__image', so_o?.media]} />
 		</figure>
+		{/if}
 		{#if has(points)}
 			<ul class={['media__points', so_o?.points]}>
 				{#each points as point (point.id)}
@@ -353,6 +360,12 @@
 		:where(.media--layout-default .media__inner:has(> .media__points)) .media__content {
 			padding-inline-end: 0;
 			padding-inline-start: var(--so-grid-gutter);
+		}
+		/* With no picture the copy and its actions run from the start edge, held to the copy's own measure. */
+		:where(.media--no-picture) .media__content,
+		:where(.media--no-picture) .media__actions {
+			grid-column: 1 / -1;
+			padding-inline: 0;
 		}
 		/* After the points, the actions run from the start of the row. */
 		:where(.media__inner:has(> .media__points)) .media__actions {
