@@ -1,4 +1,10 @@
 {
+	"shop": {
+		"props": {
+			"heading": "Search the shop",
+			"lead": "Find a back issue by its number or a word from its title."
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "Search every issue we still have in print, and the prints and totes we make between them",

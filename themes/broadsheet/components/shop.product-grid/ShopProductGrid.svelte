@@ -234,18 +234,22 @@
 	}
 
 	/* The shelves: the store's collections as one row of tracked capitals in the label face, the one shown in the
-	   masthead red and marked as the current page, as a section's index names its parts (REVIEW.md D59). */
+	   masthead red, underlined as the masthead's section row marks its page, and marked as the current page, as a
+	   section's index names its parts (REVIEW.md D59). Each is a fingertip tall, its words centred in it, and at least
+	   as wide, so a short name such as All is still a target. */
 	.product-grid__shelf-list {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-xs) var(--so-space-xl);
+		gap: 0 var(--so-space-xl);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	.product-grid__shelf {
-		display: inline-block;
-		padding-block: var(--so-space-xs);
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -256,6 +260,9 @@
 	}
 	.product-grid__shelf:where(.product-grid__shelf--current) {
 		color: var(--so-color-brand);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.5em;
 	}
 	:where(.product-grid--tone-inverse) .product-grid__shelf--current {
 		color: var(--so-color-accent);
@@ -263,8 +270,8 @@
 	@media (hover: hover) {
 		.product-grid__shelf:where(:hover) {
 			text-decoration: underline;
-			text-decoration-thickness: 1px;
-			text-underline-offset: 0.3em;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 0.5em;
 		}
 	}
 

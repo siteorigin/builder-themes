@@ -23,17 +23,18 @@ const SUBSCRIBE = { label: 'Subscribe from $6 a month', link: pageLink('subscrib
 /** Where a subscription is taken: the address the footer gives for subscriptions. */
 const SUBSCRIPTIONS_DESK: LinkValue = { type: 'email', target: 'subscriptions@example.com' };
 
-/** A back issue in the sample shop: a paperback at the cover price, posted with the country's postage included. */
 /** One of the theme's drawn product pictures (media/index.ts), for a product in the sample shop. */
 const cover = (id: string, alt: string) => [{ assetId: `@media:${id}`, alt }];
 
-const backIssue = (handle: string, title: string, description: string, picture: string, alt: string) => ({
+/** An issue in the sample shop: a paperback, posted with the country's postage included, at the current issue's cover
+ * price ($22) or the back-issue rate the Subscribe page and the back-issue table give ($18). */
+const backIssue = (handle: string, title: string, description: string, picture: string, alt: string, price = '18.00') => ({
   handle,
   title,
   description,
   images: cover(picture, alt),
   vendor: '{siteName}',
-  price: '22.00',
+  price,
   currencyCode: 'USD'
 });
 
@@ -358,7 +359,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
     // take a year in print, and the tote, at the Subscribe page's rates, each with its drawn picture (media/index.ts).
     shopSamples: {
       products: [
-        backIssue('issue-14-crossings', 'Issue 14: Crossings', 'Winter 2026. The people who keep a city’s meeting places working: the night crew on the Orchard Street bridge, the keeper of the Mill Cut, and four branch libraries that stay open until ten.', 'issue-14', 'The cover of Issue 14, Crossings'),
+        backIssue('issue-14-crossings', 'Issue 14: Crossings', 'Winter 2026. The people who keep a city’s meeting places working: the night crew on the Orchard Street bridge, the keeper of the Mill Cut, and four branch libraries that stay open until ten.', 'issue-14', 'The cover of Issue 14, Crossings', '22.00'),
         backIssue('issue-13-departures', 'Issue 13: Departures', 'Autumn 2026. Stations, ferry piers and the last bus out: what a city looks like from the places people leave it.', 'issue-13', 'The cover of Issue 13, Departures'),
         backIssue('issue-12-common-ground', 'Issue 12: Common ground', 'Summer 2026. Allotments, parks and the squares no one owns, and the people who argue over them.', 'issue-12', 'The cover of Issue 12, Common ground'),
         {

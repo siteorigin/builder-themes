@@ -274,7 +274,8 @@
 		object-fit: cover;
 		border-radius: var(--so-radius-md);
 	}
-	/* The section, in small capitals: the kicker of the entry. */
+	/* The section, in small capitals: the kicker of the entry. It repeats down the list, so it takes the muted ink a
+	   repeated label takes, as a post card's department does, and the titles lead (REVIEW.md D32). */
 	.page-list__section {
 		margin: 0;
 		font-family: var(--so-text-eyebrow-family);
@@ -283,10 +284,10 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
+		color: var(--so-color-muted);
 	}
 	:where(.page-list--tone-inverse) .page-list__section {
-		color: var(--so-color-accent);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	/* The title is the link: the headline face, turning red under the pointer. At least 24 px tall, 44 px on touch. */
 	:where(.page-list__card) :global(.page-list__title) {

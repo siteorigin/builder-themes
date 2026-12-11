@@ -70,7 +70,8 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
 - **Imagery:** covers, author portraits, charts and the odd photograph, at 3:2 for landscape and 4:5 for portraits and
   covers, never full-bleed behind text. The only sample pictures that ship are drawn ones: the sample shop's product pictures (typographic covers
   of a made-up quarterly, a gift card and a tote, in the theme's faces; REVIEW.md D59) and the current issue's cover
-  on the Review kit's Home (D60). Every other component reads complete with its picture empty. On the published site an optional picture left empty closes and its headline and standfirst reflow;
+  on the Review kit's Home (D60), and the three covers alone in the gallery's first review case, the one the showcase
+  shows (D62). Every other component reads complete with its picture empty. On the published site an optional picture left empty closes and its headline and standfirst reflow;
   in the editor it shows as a quiet grey-paper frame with a caption-style label, so the author has something to fill.
 - **Voice:** like a good editor: plain, specific, a little dry. Headline: "Long reads, short weeks". Button:
   "Subscribe for $6 a month" (the price in the label when there is one).

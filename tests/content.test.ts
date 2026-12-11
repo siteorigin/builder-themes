@@ -6,7 +6,7 @@
  * generate. Foundation's own expectations (its layouts by name, its kits' words and pictures) follow.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { ImageValue, InstanceNode, LinkValue, ProjectState } from '@shared/types';
@@ -287,13 +287,15 @@ describe("Broadsheet's content", () => {
     expect(BROADSHEET_PACK.defaults).toEqual({ siteKit: 'review', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } });
     expect(pack(THEME).switchFamily).toBe('broadsheet');
     expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
-    // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59) and the current issue's cover on
-    // the Review kit's Home (D60), and nothing else names them.
+    // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59), the current issue's cover on
+    // the Review kit's Home (D60), and nothing else names them but the components' review cases
     const review = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!;
     const shop = (review.shopSamples!.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
     const home = JSON.stringify(review.pages.find((p) => p.key === 'home')).match(/@media:[\w-]+/g) ?? [];
     expect(home).toEqual(['@media:issue-14-cover']);
-    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home])].sort());
+    // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
+    const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));
+    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...fixtures])].sort());
     const { shopSamples: _shop, pages, ...rest } = review;
     const elsewhere = JSON.stringify([rest, pages.filter((p) => p.key !== 'home'), BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');

@@ -1,4 +1,51 @@
 {
+	"covers": {
+		"props": {
+			"heading": "Three covers, three seasons of the city",
+			"lead": "Every issue has a drawn cover in one colour, set in the same type as the pages inside. These are the three issues still in print.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:issue-14-cover",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"caption": "Issue 14, Crossings. Winter 2026: the people who keep a city’s meeting places working.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:issue-13-cover",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					},
+					"caption": "Issue 13, Departures. Autumn 2026: stations, ferry piers and the last bus out.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:issue-12-cover",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					},
+					"caption": "Issue 12, Common ground. Summer 2026: allotments, parks and the squares no one owns.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "Eleven nights on the Orchard Street bridge, with the crew who rebuilt its east span while the city slept",

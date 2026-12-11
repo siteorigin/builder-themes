@@ -1250,10 +1250,14 @@
 	.so-form__send-label:where(.so-form__send-label--off) {
 		visibility: hidden;
 	}
-	/* Not connected yet: the button keeps its solid fill, so the field and the button stay one object with one edge,
-	   never a faint button edge against the field's (REVIEW.md D10); the notice above the fields says in words why it
+	/* Not connected yet: the button keeps a solid fill, so the field and the button stay one object with one edge,
+	   never a faint button edge against the field's (REVIEW.md D10), but the field's edge tone rather than the full ink
+	   a working button takes, so it never reads as the live action; the notice above the fields says in words why it
 	   cannot send. It neither moves nor changes under the pointer (the theme's hover passes a disabled button by). */
 	.so-form__send:where(:disabled) {
+		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 64%, transparent);
+		--so-btn-bg-hover: var(--so-btn-bg);
+		border-color: transparent;
 		cursor: not-allowed;
 		box-shadow: none;
 		transform: none;
