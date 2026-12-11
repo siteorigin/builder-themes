@@ -479,10 +479,10 @@ h1, h2, h3, h4, h5, h6 { font-optical-sizing: auto; }
 .so-carousel__step { border-radius: var(--so-radius-md); }
 .so-btn--secondary { padding-inline: max(0px, calc(1.25em - var(--so-btn-edge-give))); }
 .so-rich blockquote {
-  padding-inline-start: 1.1em; border-inline-start: 2px solid var(--so-color-olive, currentColor);
+  padding-inline-start: 1.1em; border-inline-start: 2px solid var(--so-surface-ink, var(--so-color-olive, currentColor));
   font-family: var(--so-font-display); font-style: italic; font-size: 1.12em; line-height: 1.4;
 }
-.so-rich--bullet li::before { width: 5px; height: 5px; border-radius: 0; top: 0.72em; background: var(--so-color-olive, currentColor); opacity: 1; }
+.so-rich--bullet li::before { width: 5px; height: 5px; border-radius: 0; top: 0.72em; background: var(--so-surface-ink, var(--so-color-olive, currentColor)); opacity: 1; }
 .so-divider { border-top-style: dotted; border-top-color: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border)); }
 `;
 

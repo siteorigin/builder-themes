@@ -846,6 +846,11 @@
 			background: var(--header-ground);
 			box-shadow: var(--so-shadow-md);
 		}
+		/* The last link's panel opens back from its end edge, so it stays inside the window. */
+		:where(.so-header__group:last-child:not(:has(> :where(.so-header__sub-toggle)[hidden]))) .so-header__sub {
+			inset-inline-start: auto;
+			inset-inline-end: 0;
+		}
 		:where(.so-header__sub) :global(.so-header__link) {
 			font-family: var(--so-text-small-family);
 			font-size: var(--so-text-small-size);

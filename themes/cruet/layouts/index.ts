@@ -9,6 +9,7 @@ import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
+import { choices, field } from '../kits/shared';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
@@ -23,6 +24,38 @@ const dark = { variant: { tone: 'inverse' } };
 const heroLinks = { primaryLabel: 'Reserve a table', primaryLink: pageLink('reservations'), secondaryLabel: 'See the menu', secondaryLink: pageLink('menu') };
 const ctaLinks = { primaryLabel: 'Reserve a table', primaryLink: pageLink('reservations'), secondaryLabel: 'See the menu', secondaryLink: pageLink('menu') };
 const visitLinks = { primaryLabel: 'Reserve a table', primaryLink: pageLink('reservations') };
+/** A visit strip with no heading of its own sits under the page's title: its column titles are the next level down. */
+export const bareVisit = { eyebrow: '', heading: '', labelLevel: 'h2' };
+/** A café's or bakery's opening, in its own words: the components' sample copy is a restaurant's. */
+export const counterHero = {
+  eyebrow: 'Bakery and café',
+  heading: 'Bread, buns and coffee, baked here every morning',
+  lead: 'Sourdough, butter pastries and coffee to go with them. Say what is baked here and when the counter opens.',
+  note: ''
+};
+/** A food truck's stop, in its own words: the visit strip's sample address and hours are a restaurant's. */
+export const truckStop = {
+  eyebrow: 'Next stop',
+  heading: 'Where to find us next',
+  addressHeading: 'Where',
+  address: 'Market Square, by the east gate',
+  addressNote: 'Any change to a stop is posted here first.',
+  hoursHeading: 'Serving',
+  hours: [{ days: 'Saturday', time: '11 am to 3 pm' }],
+  hoursNote: 'Times are local.',
+  contactHeading: 'Questions?',
+  contactText: 'Message us before you set out.'
+};
+/** A table request: the day, time and party first, then who is asking. */
+const tableFields = [
+  field('Day', 'date', 'date', { required: true, group: 'Your table' }),
+  field('Time', 'time', 'select', { required: true, options: choices('12 noon', '1 pm', '6 pm', '7 pm', '8 pm') }),
+  field('Number of guests', 'guests', 'number', { required: true, minNumber: '1' }),
+  field('Your name', 'name', 'text', { required: true, group: 'About you' }),
+  field('Email', 'email', 'email', { required: true }),
+  field('Phone', 'phone', 'tel'),
+  field('Allergies or anything else we should know', 'message', 'textarea')
+];
 /** The packages' buttons, which start as an email to an example address, go to the quote request. */
 const plans = () => ({ plans: defaultItems('pricing.plans', 'plans', () => ({ actionLabel: 'Request a quote', actionLink: pageLink('quote') })) });
 
@@ -60,13 +93,13 @@ export const CRUET_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'visit', name: 'Visit: hours and location', description: 'Where you are, when you are open and how to get there, with a map and the questions guests ask before they come.', category: 'contact', tags: ['visit', 'hours', 'location', 'opening hours', 'find us', 'directions'] }, (b) => [
     intro(b, { lead: 'Where we are, when we are open and how to reach us.' }),
-    b.place('visit.strip', { eyebrow: '', heading: '', ...visitLinks }),
+    b.place('visit.strip', { ...bareVisit, ...visitLinks }),
     b.place('media.map', { eyebrow: '', heading: 'On the map' }, muted),
     b.place('faq.list', { eyebrow: '', heading: 'Before you come' })
   ]),
   pageLayout({ id: 'reservations', name: 'Reservations', description: 'An introduction, how a table is held, and a request form. A request is an enquiry until you reply.', category: 'contact', tags: ['reservations', 'book a table', 'booking', 'table', 'enquiry'] }, (b) => [
     intro(b, { lead: 'Tell us when and how many. We confirm every request by email or phone.' }),
-    b.place('contact.form', { eyebrow: '', heading: 'Request a table', endpoint: '', accessKey: '' }),
+    b.place('contact.form', { eyebrow: '', heading: 'Request a table', lead: 'Tell us the day, the time and how many. We reply to confirm.', fields: tableFields, submitLabel: 'Send request', endpoint: '', accessKey: '' }),
     b.place('contact.details', { eyebrow: '', heading: 'Prefer to call?' }, muted)
   ]),
   pageLayout({ id: 'process', name: 'How we work', description: 'An introduction, the steps from first message to the last plate and the questions people ask.', category: 'services', tags: ['process', 'how it works', 'steps', 'catering'] }, (b) => [
@@ -92,15 +125,15 @@ export const CRUET_LAYOUTS: PageLayout[] = [
   // Home pages.
   pageLayout({ id: 'home-restaurant', name: 'Home: restaurant', description: 'A masthead hero, the visit strip, signature plates, the story beside a picture, questions and a call to book.', category: 'home', tags: ['home', 'restaurant', 'dinner', 'bistro'] }, (b) => [
     b.place('hero.split', { ...heroLinks, image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }),
-    b.place('visit.strip', { ...visitLinks, eyebrow: '', heading: '' }),
+    b.place('visit.strip', { ...visitLinks, ...bareVisit }),
     b.place('features.grid', {}, muted),
     b.place('content.media', { image: sampleImage('kitchen-pass', 'Plated dishes on the pass'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('faq.list', {}, muted),
     b.place('cta.banner', ctaLinks, dark)
   ]),
   pageLayout({ id: 'home-cafe', name: 'Home: café or bakery', description: 'A centred masthead hero, today at the counter, products in four columns, a short menu, the story and the visit.', category: 'home', tags: ['home', 'cafe', 'bakery', 'coffee', 'breakfast'] }, (b) => [
-    b.place('hero.centered', { ...heroLinks, primaryLabel: 'See the menu', primaryLink: pageLink('menu'), secondaryLabel: 'Visit us', secondaryLink: pageLink('visit') }),
-    b.place('visit.strip', { eyebrow: '', heading: '', contactHeading: 'Order ahead', contactText: 'Cakes and loaves by the day before.' }),
+    b.place('hero.centered', { ...counterHero, primaryLabel: 'See the menu', primaryLink: pageLink('menu'), secondaryLabel: 'Visit us', secondaryLink: pageLink('visit') }),
+    b.place('visit.strip', { ...bareVisit, contactHeading: 'Order ahead', contactText: 'Cakes and loaves by the day before.' }),
     b.place('features.grid', { eyebrow: 'Baked today', heading: 'From the counter' }, { variant: { layout: 'four-columns' } }),
     b.place('pricing.menu', { eyebrow: '', heading: 'The short menu' }, muted),
     b.place('content.media', { image: sampleImage('dough-hands', 'Hands shaping dough on a floured bench'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
@@ -125,7 +158,7 @@ export const CRUET_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', { primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)
   ]),
   pageLayout({ id: 'home-foodtruck', name: 'Home: food truck', description: 'The next stop first, a short menu, the week as a schedule, the truck in pictures and a private-event offer.', category: 'home', tags: ['home', 'food truck', 'street food', 'mobile'] }, (b) => [
-    b.place('visit.strip', { eyebrow: 'Next stop', heading: 'Where to find us next', contactHeading: 'Questions?', contactText: 'Message us before you set out.' }, { variant: { layout: 'stop' } }),
+    b.place('visit.strip', { ...truckStop, headingLevel: 'h1' }, { variant: { layout: 'stop' } }),
     b.place('pricing.menu', { eyebrow: '', heading: 'The short menu' }, muted),
     b.place('content.schedule', { eyebrow: '', heading: 'This week' }),
     b.place('media.gallery', { eyebrow: '' }, muted),

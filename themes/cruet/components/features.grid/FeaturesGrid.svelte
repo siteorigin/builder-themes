@@ -16,10 +16,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Signature plates',
+		heading = 'From the kitchen this week',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'A few plates we cook every week, from whatever the market has that morning.',
 		items,
 		showIcons = true,
 		variant_tone = 'default',

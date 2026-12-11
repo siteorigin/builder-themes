@@ -263,10 +263,10 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Request a table',
-          lead: 'Tell us the day, the time and how many. For parties above six, or for the private room, see private dining below.',
+          lead: 'Tell us the day, the time and how many. Lunch is Saturday and Sunday only, dinner Tuesday to Sunday, and we are closed on Mondays. For parties above six, or for the private room, see private dining below.',
           fields: [
             field('Day', 'date', 'date', { required: true, group: 'Your table' }),
-            field('Time', 'time', 'select', { required: true, options: choices('12 noon', '1 pm', '5 pm', '6 pm', '7 pm', '8 pm', '9 pm') }),
+            field('Time', 'time', 'select', { required: true, options: choices('12 noon (weekends)', '1 pm (weekends)', '5 pm', '6 pm', '7 pm', '8 pm', '9 pm') }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '1', maxNumber: '6' }),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
             field('Email', 'email', 'email', { required: true }),

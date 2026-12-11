@@ -136,7 +136,7 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('cta.banner', {
           eyebrow: 'Advance orders',
           heading: 'Birthday cake, loaves for a party, a box for the office',
-          lead: 'Tell us what you need and the day you need it. We reply to confirm, and we ask for a day or two of notice.',
+          lead: 'Tell us what you need and the day you need it. We reply to confirm, and we ask for two days of notice, or a week for a celebration cake.',
           primaryLabel: 'Order ahead',
           primaryLink: pageLink('orders'),
           secondaryLabel: ''
@@ -145,7 +145,7 @@ export const CAFE_KIT: SiteKit = siteKit(
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu at {siteName}: coffee, bakes, savoury and cold drinks, with prices.' }, (b) => [
         intro(b, { eyebrow: 'The menu', lead: 'Coffee from opening, the cabinet from the oven, and a little lunch until we close.' }),
         b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', items: MENU, note: 'Please tell us about any allergy before you order. Seasonal items change through the year; order ahead if you need a loaf on a set day.' }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Need a loaf or a cake for a day?', lead: 'Order ahead with a day or two of notice.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: '' }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'Need a loaf or a cake for a day?', lead: 'Two days of notice for loaves and boxes, a week for a celebration cake.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: '' }, muted)
       ]),
       kitPage({ key: 'our-story', title: 'Our story', route: '/our-story/', description: 'How {siteName} bakes and why.' }, (b) => [
         intro(b, { eyebrow: 'Our story', lead: 'A small bakery that wanted to be the one on the corner.' }),

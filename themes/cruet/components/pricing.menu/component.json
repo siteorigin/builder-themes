@@ -306,7 +306,6 @@
 			"nodeId": "nav",
 			"label": "Category links",
 			"styleControls": [
-				"gap",
 				"marginBlockEnd"
 			]
 		},

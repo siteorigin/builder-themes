@@ -176,7 +176,6 @@
 			"nodeId": "row",
 			"label": "Names",
 			"styleControls": [
-				"gap",
 				"justify"
 			]
 		},

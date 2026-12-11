@@ -137,7 +137,8 @@
 		background: none;
 		border: 0;
 	}
-	.video__mat--bare:where(:empty) {
+	/* An address the player or frame cannot use draws nothing as well: an empty mat is never shown. */
+	.video__mat:where(:empty) {
 		display: none;
 	}
 </style>

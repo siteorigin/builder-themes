@@ -5,6 +5,7 @@
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
+import { bareVisit, counterHero, truckStop } from '../layouts';
 
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
@@ -17,14 +18,14 @@ export const CRUET_PATTERNS: Pattern[] = [
   // Openings.
   pattern({ id: 'masthead-and-visit', name: 'Masthead and visit strip', description: 'A hero with a picture, then the address, hours and next step in one band.', category: 'hero', tags: ['hero', 'hours', 'visit', 'opening'] }, (b) => [
     b.place('hero.split', { ...heroLinks, image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }),
-    b.place('visit.strip', { eyebrow: '', heading: '', primaryLabel: 'Reserve a table', primaryLink: pageLink('reservations') })
+    b.place('visit.strip', { ...bareVisit, labelLevel: 'h3', primaryLabel: 'Reserve a table', primaryLink: pageLink('reservations') })
   ]),
   pattern({ id: 'counter-opening', name: 'Counter opening', description: 'A centred hero for a café or bakery, then the visit strip.', category: 'hero', tags: ['hero', 'cafe', 'bakery', 'opening'] }, (b) => [
-    b.place('hero.centered', { primaryLabel: 'See the menu', primaryLink: pageLink('menu'), secondaryLabel: 'Visit us', secondaryLink: pageLink('visit') }),
-    b.place('visit.strip', { eyebrow: '', heading: '' })
+    b.place('hero.centered', { ...counterHero, primaryLabel: 'See the menu', primaryLink: pageLink('menu'), secondaryLabel: 'Visit us', secondaryLink: pageLink('visit') }),
+    b.place('visit.strip', { ...bareVisit, labelLevel: 'h3' })
   ]),
   pattern({ id: 'next-stop', name: 'Next stop', description: 'The truck’s next stop as a headline with where, when and who to ask.', category: 'hero', tags: ['food truck', 'next stop', 'schedule', 'find us'] }, (b) => [
-    b.place('visit.strip', { eyebrow: 'Next stop', heading: 'Where to find us next' }, { variant: { layout: 'stop' } })
+    b.place('visit.strip', truckStop, { variant: { layout: 'stop' } })
   ]),
 
   // Content.

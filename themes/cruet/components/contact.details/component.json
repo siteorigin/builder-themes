@@ -205,7 +205,7 @@
 				},
 				{
 					"kind": "link",
-					"id": "md-action",
+					"id": "action",
 					"link": {
 						"$prop": "actionLink"
 					},

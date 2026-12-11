@@ -141,7 +141,8 @@
 		background: none;
 		border: 0;
 	}
-	.embed-section__mat--bare:where(:empty) {
+	/* An address the player or frame cannot use draws nothing as well: an empty mat is never shown. */
+	.embed-section__mat:where(:empty) {
 		display: none;
 	}
 </style>
