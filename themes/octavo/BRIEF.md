@@ -114,7 +114,9 @@ changed Octavo's ownership against Foundation, Bramwell, Mullion or Cruet.
   to action is a band on the section grid with a single action (or a one-field signup); contact is plain labelled fields.
 - `blog`: the signature. `blog.posts` Lead (a dominant story, two supporting, a ruled latest rail), Rows (topic,
   title, byline and date, then deck, on ruled rows, useful with no image; landscape or square row pictures), Ledger
-  (dated edition archive), Grid (3:2 covers), Text (headlines only). `blog.featured` is one story set large.
+  (dated edition archive), Grid (3:2 covers), Text (headlines only). Any layout can end on a text link to where the
+  rest are ("More in Streets", "All episodes"); a front page's lead headline can be its one Heading 1, with the
+  supporting and rail stories a level below. `blog.featured` is one story set large.
 - Collection archives are the same item system (`base.css.ts`): the heading in a ruled rail beside a full-width ruled
   list from desktop, one thumbnail track per list, a date column for text-only lists, and a preset per collection
   (articles and episodes as rows, editions, journal and events as ledgers, people as portrait rows, books as a 3:4

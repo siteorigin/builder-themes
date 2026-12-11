@@ -147,7 +147,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-08-14',
         draft: false,
         authors: [{ credit: 'Nell Okafor' }],
-        excerpt: 'Twenty-two frames, four colours and a street meeting that nearly ended in a vote. A story about neighbours and a paint chart.',
+        excerpt: 'A paint chart went from door to door for a summer. What each house argued for, and the small compromise that settled it.',
         body: md(
           'It started with one green frame. Within a fortnight the house next door had asked what the colour was called, and by the autumn the whole terrace was talking about a shared chart.',
           'The disagreement, when it came, was not about taste. It was about who gets to decide what a street looks like, and whether a window belongs to the house or to the road.',

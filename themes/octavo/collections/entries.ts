@@ -5,7 +5,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { editionSignup, entryHeader, figure, measure, metaLine, neighbours, reading, related, wide } from './parts';
+import { DATED, NOTE_COLUMN, SCHEDULED, editionSignup, entryHeader, figure, measure, metaLine, neighbours, reading, related, wide } from './parts';
 
 /**
  * The article, in two forms that differ only in what the colophon calls the entry's tags: plain tags ("Tagged"), or
@@ -35,7 +35,7 @@ function article(id: string, name: string, tagLabel: string, about: string, tags
         }),
         figure(b),
         reading(b, { tags: tagLabel, topics: true }),
-        neighbours(b)
+        neighbours(b, 'reading', DATED)
       ]),
       related(b, 'More stories')
     ]
@@ -74,9 +74,10 @@ export const EPISODE_LAYOUT = collectionLayout(
         credit: { label: 'With', field: 'tags.links' }
       }),
       reading(b, { topics: true }),
-      neighbours(b)
+      neighbours(b, 'reading', DATED)
     ]),
-    related(b, 'More episodes', 'rows', 3, false)
+    // Episode art is square wherever it is shown, so the rows keep it square here too.
+    related(b, 'More episodes', 'rows', 3, false, 'square')
   ]
 );
 
@@ -104,7 +105,7 @@ export const EDITION_LAYOUT = collectionLayout(
       }),
       reading(b, { topics: true }),
       editionSignup(b),
-      neighbours(b)
+      neighbours(b, 'reading', DATED)
     ]),
     related(b, 'More editions', 'ledger', 3, false)
   ]
@@ -126,19 +127,20 @@ export const BOOK_LAYOUT = collectionLayout(
           b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { width: '300px', aspectRatio: '2 / 3', customCss: 'max-width: 100%; flex: 0 0 auto' } }),
           // Title, deck, facts, the buy link and the description share one column beside the cover, at the reading
           // measure, so the page reads straight down without a second axis under it.
-          b.el('book-text', 'div', { name: 'Title and description', styles: { base: { layout: 'stack', gap: tok('space.md'), maxWidth: tok('container.reading'), customCss: 'flex: 1 1 20rem; min-width: 0' } } }, [
+          b.el('book-text', NOTE_COLUMN, { name: 'Title and description', styles: { base: { layout: 'stack', gap: tok('space.md'), maxWidth: tok('container.reading'), customCss: 'flex: 1 1 20rem; min-width: 0' } } }, [
             b.text('kicker', 'p', { $entry: 'field.format' }, { name: 'Kicker', when: { $entry: 'field.format' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
             b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
             b.text('subtitle', 'p', { $entry: 'field.subtitle' }, { name: 'Subtitle', when: { $entry: 'field.subtitle' }, styles: { textStyle: tok('text.h4'), color: tok('color.muted') } }),
             b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
             metaLine(b, 'facts', 'Facts', [
-              { id: 'pages', field: 'field.pages', name: 'Pages' },
+              { id: 'binding', field: 'field.binding', name: 'Format' },
+              { id: 'pages', field: 'field.pages', name: 'Length' },
               { id: 'publisher', field: 'field.imprint', name: 'Imprint' },
               { id: 'published', field: 'publishedAt', name: 'Published', datetime: true }
             ]),
             b.link('buy', { $entry: 'field.buyLink' }, { $entry: 'field.buyLabel' }, 'primary', { name: 'Where to buy', when: { $entry: 'field.buyLink' }, styles: { customCss: 'align-self: flex-start' } }),
             b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' }, styles: { customCss: 'padding-block-start: var(--so-space-md)' } }),
-            neighbours(b, 'inline')
+            neighbours(b, 'inline', DATED)
           ])
         ])
       ])
@@ -165,13 +167,13 @@ export const EVENT_LAYOUT = collectionLayout(
           { id: 'city', field: 'field.city', name: 'City' }
         ]
       }),
-      reading(b),
+      reading(b, { endMark: false }),
       b.el('event-link', 'div', { name: 'Link', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
         b.el('event-link-column', 'div', { name: 'Column', collapseEmpty: true, styles: { base: measure() } }, [
           b.link('details', { $entry: 'field.link' }, 'Event details', 'primary', { name: 'Event details', when: { $entry: 'field.link' }, styles: { customCss: 'align-self: flex-start' } })
         ])
       ]),
-      neighbours(b)
+      neighbours(b, 'reading', SCHEDULED)
     ])
   ]
 );
@@ -197,7 +199,7 @@ export const PERSON_LAYOUT = collectionLayout(
           ])
         ])
       ]),
-      reading(b),
+      reading(b, { endMark: false }),
       neighbours(b)
     ])
   ]

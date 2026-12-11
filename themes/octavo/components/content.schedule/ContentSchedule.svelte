@@ -170,15 +170,18 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-	/* The rail's words under the rail's ink rule, as every headed band's are. */
+	/* The rail's words under the rail's ink rule, as every headed band's are. Stacked, the rule runs the band's full
+	   width and the words keep their measure. */
 	.schedule__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-		max-width: 30em;
 		min-width: 0;
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid currentColor;
+	}
+	:where(.schedule__intro) > * {
+		max-width: 30em;
 	}
 	.schedule__eyebrow {
 		margin: 0 0 calc(var(--so-space-2xs) * -1);

@@ -16,14 +16,14 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'paper',
     name: 'Paper',
-    description: 'Warm reading paper, charcoal ink and one rust red: the theme as it starts.',
+    description: 'Light: warm cream paper, charcoal ink and one rust-red accent, with Inter sans headings over Lora serif reading text.',
     tags: ['warm', 'cream', 'serif', 'editorial', 'rust'],
     tokens: {}
   }),
   styleVariation({
     id: 'modern',
     name: 'Modern',
-    description: 'A cooler white, blue-black ink and a blue action colour, with the same masthead and serif reading text.',
+    description: 'Light: a cool white ground, blue-black ink and a blue accent, keeping the Inter sans headings and Lora serif reading text.',
     tags: ['cool', 'blue', 'clean', 'news', 'modern'],
     tokens: {
       'color.background': '#fbfcfe',
@@ -44,7 +44,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'evening',
     name: 'Evening',
-    description: 'Warm paper turned down for night reading: a dark brown-black ground, soft cream text and a clay red link colour.',
+    description: 'Dark: a warm brown-black ground for night reading, soft cream text and a soft clay accent, keeping the Inter sans headings and Lora serif text.',
     tags: ['dark', 'night', 'evening', 'reading'],
     tokens: {
       'color.background': '#1d1b19',

@@ -323,16 +323,12 @@
 		"title": {
 			"nodeId": "title",
 			"label": "Heading group",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"copy": {
 			"nodeId": "copy",
 			"label": "Copy and buttons",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",

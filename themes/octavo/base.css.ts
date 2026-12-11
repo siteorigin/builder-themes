@@ -429,7 +429,9 @@ ${ALL_PANELS()}
    Octavo's entry layouts set the measure on the whole column (collections/parts.ts MEASURE), so every block fills it
    and the headline, cover, text and colophon share both edges. The text opens straight under the cover or the facts,
    its section headings take room above and sit close to what they introduce, and its last paragraph ends on a small
-   square end mark in the text's own ink, the publication's sign that the piece is over. */
+   square end mark in the text's own ink, the publication's sign that the piece is over. A profile, a book or an
+   appearance, whose text is a short note that often ends on a link, sets it in a section (NOTE_COLUMN,
+   collections/parts.ts), which takes no mark, so the mark never sits beside a link like a stray glyph. */
 body .so-rich.so-article-body > :is(p, h2, h3, h4, blockquote, ul, ol) { max-inline-size: none; }
 body .so-rich.so-article-body > :first-child { margin-top: 0; }
 body .so-rich.so-article-body > * + h2 { margin-top: 1.4em; }
@@ -439,6 +441,8 @@ body .so-rich.so-article-body > blockquote { margin-block: 1.6em; padding-inline
 body .so-rich.so-article-body > blockquote + * { margin-top: 0; }
 body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: 0.4em; background: currentColor; vertical-align: 0.02em; }
+body section > .so-rich.so-article-body > :is(p, blockquote):last-child::after,
+body section > .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: none; }
 body .so-rich.so-article-body table th { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); font-weight: 650; line-height: 1.35; vertical-align: bottom; }
 body .so-rich.so-article-body table :is(th, td):first-child { padding-inline-start: 0; }
 @media (min-width: 48rem) { body .so-rich.so-article-body table td:first-child { white-space: nowrap; } }
@@ -591,6 +595,8 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 /* A record's facts beside a portrait (or in any list row): each label and value on one line, wrapping as a run. */
 .so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-md); }
 .so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div { display: flex; flex-wrap: wrap; gap: 0 0.3em; }
+/* On one line a label needs its colon, so it reads "Role: Guest" and not as two words run together. */
+.so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts dt::after { content: ':'; }
 
 /* Columns (Grid, Featured first): the card hangs from a hairline like a story in the front page's grid, with no box,
    and every title starts on one line under its cover. */
@@ -599,8 +605,13 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   padding: var(--so-space-md) 0 0; border: 0; border-block-start: 1px solid var(--so-color-border); border-radius: 0; gap: var(--so-space-sm);
 }
 .so-archive .so-archive__inner > .so-archive__grid { column-gap: var(--so-space-lg); row-gap: var(--so-space-xl); }
-/* A record's grid (books, people) keeps two columns on a phone of 384px or more, so a cover is a cover and not a poster. */
-@media (min-width: 24rem) and (max-width: 767.98px) {
+/* A record's grid (books, people) keeps two columns from a large phone (480px), so a cover is a cover and not a poster
+   and each card's title and facts have room for more than three words a line; below that, one column, with the cover
+   held to a book's size rather than the screen's. */
+@media (max-width: 29.98rem) {
+  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) .so-archive__image { max-inline-size: 15rem; }
+}
+@media (min-width: 30rem) and (max-width: 767.98px) {
   .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-md); }
 }
 .so-archive .so-archive__card .so-archive__facts { gap: var(--so-space-2xs) var(--so-space-md); }

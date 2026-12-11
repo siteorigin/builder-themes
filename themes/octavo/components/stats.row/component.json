@@ -342,7 +342,7 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"figure": {

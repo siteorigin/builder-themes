@@ -132,11 +132,13 @@
 		order: -1;
 	}
 
+	/* Stacked, the picture keeps a column's size rather than becoming a banner over the words (a portrait at tablet width). */
 	.media__frame {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		min-inline-size: 0;
+		max-inline-size: 26rem;
 	}
 	:where(.media__frame) :global(.media__image) {
 		inline-size: 100%;
@@ -270,6 +272,7 @@
 			grid-row: 1;
 			grid-column: 1 / span var(--media-span);
 			order: 0;
+			max-inline-size: none;
 		}
 		.media__content {
 			grid-row: 1;

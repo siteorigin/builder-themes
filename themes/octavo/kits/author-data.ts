@@ -17,11 +17,14 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       route: '/books/',
       pageSize: 12,
       archivePreset: { layout: 'grid', columns: 3, imageShape: '3/4' },
+      // A card names the kind of book, its length and its imprint; the binding is on the book's own page.
+      cardFields: ['format', 'pages', 'imprint'],
       hasBody: true,
       fields: {
         subtitle: { type: 'string', label: 'Subtitle' },
         format: { type: 'string', label: 'Kind of book' },
-        pages: { type: 'string', label: 'Pages' },
+        binding: { type: 'string', label: 'Format' },
+        pages: { type: 'string', label: 'Length' },
         imprint: { type: 'string', label: 'Imprint' },
         buyLabel: { type: 'string', label: 'Buy button label' },
         buyLink: { type: 'link', label: 'Where to buy' }
@@ -36,7 +39,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'A quiet novel about a family that keeps the tide tables for a small harbour, and the winter one of them stops.',
         featuredImage: sampleRef('cover-salt-ledger'),
-        values: { format: 'Novel', pages: '288 pages', imprint: 'Fictional Press (sample)', buyLabel: 'Find a bookseller' },
+        values: { format: 'Novel', binding: 'Hardback', pages: '288 pages', imprint: 'Fictional Press (sample)', buyLabel: 'Find a bookseller' },
         body: md(
           'For four generations the Aldous family has written the tide tables for a harbour too small to appear on most maps. Every autumn the new year’s figures are copied out by hand into a ledger bound in salt-stained cloth.',
           'When the ledger’s keeper, Ines, leaves a single column blank, her brother and daughter must decide whether to fill it in, and what the harbour will do if they do not.',
@@ -49,7 +52,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Linked stories about the people who stay up late in one apartment building.',
         featuredImage: sampleRef('cover-night-window'),
-        values: { format: 'Stories', pages: '214 pages', imprint: 'Fictional Press (sample)' },
+        values: { format: 'Stories', binding: 'Paperback', pages: '214 pages', imprint: 'Fictional Press (sample)' },
         body: md(
           'Eleven stories, one building, one lit window on each floor. A night nurse, a translator, a boy who cannot sleep and a woman who has stopped trying.',
           'This is a sample description for a fictional book.'
@@ -61,7 +64,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Essays on the weather inside ordinary days: patience, boredom, small kindnesses.',
         featuredImage: sampleRef('cover-small-weather'),
-        values: { format: 'Essays', pages: '176 pages', imprint: 'Fictional Press (sample)' },
+        values: { format: 'Essays', binding: 'Paperback', pages: '176 pages', imprint: 'Fictional Press (sample)' },
         body: md(
           'Fourteen short essays about the weather that does not make the forecast: the patience of waiting rooms, the boredom of long train journeys, the small kindness of a held door.',
           'This is a sample description for a fictional book.'
@@ -97,7 +100,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'A reading from The Salt Ledger, then questions from the room. An example appearance.',
         values: { date: '2027-02-18', status: 'Upcoming', venue: 'The Reading Room', city: 'Fictional City' },
-        body: md('This is an example appearance for the kit. Replace it with a real event, venue and link, or delete it.')
+        body: md('Mara reads from the first chapters of The Salt Ledger, then takes questions from the room.', 'This is an example appearance.')
       },
       {
         title: 'A morning talk on writing small (example event)',
@@ -105,7 +108,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'A short talk on cutting a long draft down to a small book, and what goes first.',
         values: { date: '2026-06-02', status: 'Past', venue: 'Harbour Library', city: 'Fictional City' },
-        body: md('This is an example of a past appearance. Replace it or delete it.')
+        body: md('Mara talked about the drafts of Small Weather, which began at twice its length, and about the essays that were cut first.', 'This is an example of a past appearance.')
       }
     ]
   },

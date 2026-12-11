@@ -340,7 +340,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the Image left layout, from a tablet up; the text takes the rest. Left unset, a landscape cover takes half and square art three, which puts the story on the column seam the headed bands below start on.",
+					"description": "How many of twelve columns the picture takes beside the text in the Image left layout, from a tablet up; the text takes the rest. By default a landscape cover takes half and square art three, which puts the story on the column seam the headed bands below start on.",
 					"min": 2,
 					"max": 8,
 					"step": 1,

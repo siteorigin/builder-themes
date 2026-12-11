@@ -370,7 +370,7 @@
 			"nodeId": "columns",
 			"label": "Columns",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"logo": {

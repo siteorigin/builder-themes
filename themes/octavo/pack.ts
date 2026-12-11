@@ -12,7 +12,7 @@ export const OCTAVO = createPack({
   name: "Octavo",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A publishing theme for magazines, newsletters, authors and podcasts: a compact masthead and topic navigation, an editorial hierarchy that shows several stories at once, restrained sans headlines and generous serif reading text.",
+  description: "An editorial publishing theme on warm cream paper: a compact masthead with topic navigation, Inter sans headlines and metadata over generous Lora serif reading text, thin rules, square corners and one rust accent. Fits independent magazines and blogs, email newsletters, author sites with books and events, and interview podcasts with show notes.",
   tokens: OCTAVO_TOKENS,
   contrastPairs: OCTAVO_CONTRAST_PAIRS,
   baseCss: OCTAVO_BASE_CSS,

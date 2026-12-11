@@ -27,9 +27,9 @@ export const AUTHOR_KIT: SiteKit = siteKit(
   {
     id: 'author',
     name: 'Mara Linden',
-    description: 'An author’s site: the featured book, the books, an excerpt, a biography, appearances and a journal.',
-    siteTypes: ['personal'],
-    tags: ['author', 'books', 'writer', 'novelist', 'events'],
+    description: 'For a novelist or nonfiction author: Home leads with the new book, an excerpt and the backlist, then a biography, readings and the journal. Includes a books catalogue with a page for each book, an events list, a journal blog, About, Contact and a newsletter signup.',
+    siteTypes: ['personal', 'publication'],
+    tags: ['author', 'writer', 'novelist', 'books', 'book launch', 'readings', 'events', 'literary'],
     siteDescription: '{siteName}: novels and essays, with news of readings and a journal of short pieces.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
@@ -39,16 +39,19 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           subtitle: 'A quiet novel about a family that keeps the tide tables for a small harbour, and the winter one of them stops.',
           cover: sampleImage('cover-salt-ledger', 'Cover of The Salt Ledger: a tidal flat with a small red boat'),
+          // The same facts, in the same words, as the book's own page (author-data.ts).
           facts: [
             { id: 'f1', label: 'Format', value: 'Hardback' },
-            { id: 'f2', label: 'Pages', value: '288' },
+            { id: 'f2', label: 'Length', value: '288 pages' },
             { id: 'f3', label: 'Imprint', value: 'Fictional Press (sample)' },
             { id: 'f4', label: 'Published', value: 'March 12, 2026' }
           ],
           body: [],
           retailers: [],
-          actionLabel: 'Read an excerpt',
-          actionLink: { type: 'anchor', target: 'excerpt' }
+          // The excerpt follows on this page, so the action goes to the catalogue, where this book leads and each book
+          // has its own page. (A kit cannot link to one entry: it has no entry IDs to name.)
+          actionLabel: 'Browse the books',
+          actionLink: collectionLink('books')
         }),
         b.place('content.text', {
           eyebrow: 'An excerpt',
@@ -76,8 +79,10 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           heading: 'Appearances',
           lead: 'Readings, talks and festivals. The two below are sample events.',
           items: [
-            { id: 'e1', day: '', date: '2027-02-18', time: '', title: 'An evening of readings (example event)', details: 'A reading and a conversation.', place: 'The Reading Room, Fictional City', status: 'upcoming', linkLabel: '', link: { type: 'none', target: '' } },
-            { id: 'e2', day: '', date: '2026-06-02', time: '', title: 'A morning talk on writing small (example event)', details: 'A past appearance, kept to show how earlier events read.', place: 'Harbour Library, Fictional City', status: 'past', linkLabel: '', link: { type: 'none', target: '' } }
+            // The Events collection's two entries, in its words (author-data.ts). A kit cannot link to one entry, so
+            // the section's action leads to the Events list, where each has its page.
+            { id: 'e1', day: '', date: '2027-02-18', time: '', title: 'An evening of readings (example event)', details: 'A reading from The Salt Ledger, then questions from the room.', place: 'The Reading Room, Fictional City', status: 'upcoming', linkLabel: '', link: { type: 'none', target: '' } },
+            { id: 'e2', day: '', date: '2026-06-02', time: '', title: 'A morning talk on writing small (example event)', details: 'A short talk on cutting a long draft down to a small book, and what goes first.', place: 'Harbour Library, Fictional City', status: 'past', linkLabel: '', link: { type: 'none', target: '' } }
           ],
           actionLabel: 'All appearances',
           actionLink: collectionLink('events')
@@ -93,7 +98,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           image: sampleImage('portrait-mara', 'Portrait of Mara Linden'),
           caption: '',
           credit: '',
-          body: ['Mara has published three books: a novel, a book of linked stories and a collection of essays.', 'This is a short sample biography for a fictional author. Replace it with your own.'],
+          body: ['Mara has published three books: a novel, a book of linked stories and a collection of essays.', 'This is a short sample biography for a fictional author.'],
           points: []
         }, { variant: { layout: 'media-end' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Invite Mara to read', lead: 'For readings, talks and workshops, write with a date and a place.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'muted' } })
@@ -124,7 +129,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
       ctaLink: collectionLink('books'),
       ctaStyle: 'secondary'
     }),
-    footer: (b) => colophon(b, { tagline: 'Novels and essays by Mara Linden. A fictional author for this sample kit.', linksHeading: 'Books and writing', links2Heading: 'The journal', links: [
+    footer: (b) => colophon(b, { tagline: 'Novels, stories and essays by Mara Linden.', linksHeading: 'Books and writing', links2Heading: 'The journal', links: [
       { id: 'f1', label: 'Books', link: collectionLink('books'), column: '1' },
       { id: 'f2', label: 'Events', link: collectionLink('events'), column: '1' },
       { id: 'f4', label: 'About', link: pageLink('about'), column: '1' },

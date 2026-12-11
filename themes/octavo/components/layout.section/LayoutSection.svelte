@@ -97,7 +97,10 @@
 	}
 
 	/* The content: the publication's column, hung from its start edge, with the page's gutter at each side. */
+	/* A column of whatever the section holds, so the gaps the canvas offers on it space the blocks (none by default). */
 	.section__container {
+		display: flex;
+		flex-direction: column;
 		inline-size: 100%;
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;

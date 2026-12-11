@@ -38,6 +38,8 @@
 		showCategories = true,
 		showReadMore = false,
 		readMoreLabel = 'Read more',
+		actionLabel = '',
+		actionLink = undefined,
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'rows',
@@ -65,9 +67,13 @@
 	});
 	/**
 	 * Each story's headline sits one level below the section's heading (Heading 6 at most), so the outline skips none;
-	 * with no heading shown, the stories' headlines take the heading's own level.
+	 * with no heading shown, the stories' headlines take the heading's own level. In the Lead layout only the lead
+	 * story does, and the supporting and rail stories sit one below it, so a front page can make its lead headline the
+	 * page's one Heading 1.
 	 */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	const level = $derived(Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6));
+	const itemHeading = $derived(`h${level}`);
+	const headingFor = (kind) => (kind === 'support' || kind === 'brief' ? `h${Math.min(level + 1, 6)}` : itemHeading);
 
 	// The Lead layout's three parts: the lead story, up to two supporting stories, and the rest as the rail.
 	const isLead = $derived(variant_layout === 'lead');
@@ -124,7 +130,7 @@
 		{#if picture}<SoImage image={item.image} sizes={SIZES[kind]} class={['posts__image', so_o?.cardImage]} />{/if}
 		<div class={['posts__body', so_o?.cardBody]}>
 			{#if show.kicker && kickered(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-			<svelte:element this={itemHeading} class="posts__headline">
+			<svelte:element this={headingFor(kind)} class="posts__headline">
 				<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
 			</svelte:element>
 			{#if kind === 'row'}{@render meta(item, kind)}{/if}
@@ -193,6 +199,11 @@
 					{/each}
 				</ul>
 			{/if}
+		{/if}
+		{#if has(actionLabel) && entries.length > 0}
+			<p class="posts__action">
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['posts__action-link', so_o?.action]}>{actionLabel}</SoLink>
+			</p>
 		{/if}
 	</div>
 </section>
@@ -469,6 +480,16 @@
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid currentColor;
 	}
+	/* Where the rest are: a text link after the list, on the list's start edge, a fingertip tall. */
+	.posts__action {
+		margin: 0;
+	}
+	:where(.posts__action) :global(.posts__action-link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+	}
+
 	.posts__rail-label {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -750,6 +771,9 @@
 		:where(.posts--hung) .posts__list {
 			grid-column: calc(var(--posts-rail) + 1) / -1;
 			grid-row: 1;
+		}
+		:where(.posts--hung) .posts__action {
+			grid-column: calc(var(--posts-rail) + 1) / -1;
 		}
 	}
 </style>

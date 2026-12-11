@@ -732,8 +732,9 @@
 	}
 
 	/* The one action: at the end of the name's line, a fingertip tall, its label wrapping rather than overflowing a narrow
-	   line. On its own page, or a page in its section (a book under The books), a bar of its own ink closes its lower
-	   edge: a property the base button leaves alone, so the mark holds at one class of weight. */
+	   line. On its own page, or a page in its section (a book under The books), its label is underlined with a hairline,
+	   as the routes' current link is: a flat cue the base button leaves alone, so the mark holds at one class of weight
+	   and survives forced colours. */
 	:where(.so-header__inner) :global(.so-header__cta) {
 		flex: 0 1 auto;
 		max-inline-size: 100%;
@@ -742,13 +743,9 @@
 		text-wrap: balance;
 	}
 	:where(.so-header__inner) :global(.so-header__cta--current) {
-		box-shadow: inset 0 -3px 0 0 currentColor;
-	}
-	/* Forced colours drop the shadow, so the bar is drawn as the button's lower border there. */
-	@media (forced-colors: active) {
-		:where(.so-header__inner) :global(.so-header__cta--current) {
-			border-block-end: 3px solid ButtonText;
-		}
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
 	}
 
 	/* The phone menu button is hidden above phone width; the native disclosure is its whole mechanism. */

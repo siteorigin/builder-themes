@@ -24,31 +24,35 @@ const topics = [
   navLink('topic-rooms', 'Rooms', termLink('articles', 'categories', 'rooms'))
 ];
 
-// Each card opens that writer's stories: the articles filed under their name in the Contributors list.
+// Each card opens that writer's stories: the articles filed under their name in the Contributors list. Each bio is the
+// one their profile in the Contributors collection carries (publication-data.ts), word for word.
 const person = (id: string, name: string, role: string, bio: string, picture: string, term: string) => ({ id, portrait: sampleImage(picture, `Portrait of ${name}`), name, role, bio, link: termLink('articles', 'tags', term) });
 
 const CONTRIBUTORS = [
-  person('p1', 'Nell Okafor', 'Contributing writer', 'Writes about streets: stops, markets, frontages and the arrangements neighbours make without meaning to.', 'portrait-nell', 'nell-okafor'),
-  person('p2', 'Tomas Reyes', 'Contributing writer', 'Tests ordinary objects, handles, benches, chairs, by living with them.', 'portrait-tomas', 'tomas-reyes'),
-  person('p3', 'Dara Quill', 'Contributing writer', 'Writes short notes about rooms and the objects that collect in them.', 'portrait-dara', 'dara-quill')
+  person('p1', 'Nell Okafor', 'Contributing writer', 'Writes about streets and the small things that change how a place feels.', 'portrait-nell', 'nell-okafor'),
+  person('p2', 'Tomas Reyes', 'Contributing writer', 'Tests ordinary objects the slow way and writes down what he finds.', 'portrait-tomas', 'tomas-reyes'),
+  person('p3', 'Dara Quill', 'Contributing writer', 'Writes short notes about rooms, drawers and the things households keep.', 'portrait-dara', 'dara-quill')
 ];
 
 export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
   {
     id: 'niche-publication',
     name: 'Field Notes Quarterly',
-    description: 'A niche magazine: topic routes and a lead-story group on Home, topic sections, articles, contributors, About and Contact.',
+    description: 'For a small specialist magazine or blog: Home leads with topic navigation and a lead story beside a rail of more stories, then topic sections and contributors. Includes articles filed by topic, contributor profiles, About, Contact and an email signup.',
     siteTypes: ['publication'],
-    tags: ['magazine', 'blog', 'journal', 'articles', 'editorial', 'reading'],
+    tags: ['magazine', 'blog', 'online magazine', 'journal', 'articles', 'editorial', 'contributors', 'independent publication'],
     siteDescription: '{siteName}: short, careful writing about everyday design and the places we share.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('nav.topics', { label: 'Everyday design, by topic', links: topics, allLabel: 'All stories', allLink: collectionLink('articles') }, { variant: { rule: 'none' } }),
-        b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', railLabel: 'Latest', count: 6 }, { variant: { layout: 'lead' } }),
-        // Topic sections pass over the stories the front page already shows (its lead group and Latest rail), so a
+        // The lead story's headline is the front page's one Heading 1; the rest sit under it. The rail holds the stories
+        // after the lead group, so it is named for what it holds rather than for being newest.
+        b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'More stories', count: 6 }, { variant: { layout: 'lead' } }),
+        // Topic sections pass over the stories the front page already shows (its lead group and the rail beside it), so a
         // reader meets each story once.
-        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 2, heading: 'Streets', eyebrow: 'Topic', count: 4 }, { variant: { layout: 'rows', tone: 'muted' } }),
-        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: 'Topic', count: 3, showExcerpt: true }, { variant: { layout: 'ledger' } }),
+        // The two topic sections share one form (rows) and each ends on its topic's archive.
+        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 2, heading: 'Streets', eyebrow: 'Topic', count: 4, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'rows', tone: 'muted' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: 'Topic', count: 3, showExcerpt: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'rows' } }),
         b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
         signupSection(b, { eyebrow: 'Stay in touch', heading: 'New issue updates', lead: 'Add your address and we will write when a new issue is out, and at no other time.', endpoint: '', accessKey: '' }, 'default', 'subscribe')
       ]),

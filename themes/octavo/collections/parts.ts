@@ -122,16 +122,27 @@ export interface ReadingOptions {
   tags?: string;
   /** Whether the entry's topics close the text ("Filed under"). */
   topics?: boolean;
+  /**
+   * Whether the text ends on the square end mark (base.css.ts). On by default, for long reading (an article, an
+   * edition, an episode); a profile or an appearance, whose text is a note and often ends on a link, leaves it off.
+   */
+  endMark?: boolean;
 }
 
 /**
- * The reading text and its colophon: the text ends on a small square end mark (base.css.ts), then a hairline and the
+ * The tag of a column whose text is a note rather than a piece to be read through: base.css.ts draws no end mark on
+ * text directly inside a section (a site's customCss takes no custom properties, so the structure says it).
+ */
+export const NOTE_COLUMN = 'section';
+
+/**
+ * The reading text and its colophon: the text ends on a small square end mark (base.css.ts) unless told not to, then a hairline and the
  * entry's people and topics as links to their archives, side by side from tablet up, and a short author note while
  * the credited author has a biography of their own.
  */
 export function reading(b: ContentBuilder, o: ReadingOptions = {}): string {
   return b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('column', 'div', { name: 'Reading column', styles: { base: measure({ gap: tok('space.xl') }) } }, [
+    b.el('column', o.endMark === false ? NOTE_COLUMN : 'div', { name: 'Reading column', styles: { base: measure({ gap: tok('space.xl') }) } }, [
       b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
       b.el('colophon', 'footer', { name: 'Colophon', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.default') } } }, [
         b.el('colophon-row', 'div', { name: 'People and topics', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.md') } } }, [
@@ -173,20 +184,28 @@ export function editionSignup(b: ContentBuilder): string {
  * More from the same collection, never the entry itself (the Builder's feed leaves it out on an entry's own page)
  * nor the two entries the previous and next links already offer: it asks for five and shows three of the rest.
  */
-export function related(b: ContentBuilder, heading: string, layout: 'rows' | 'ledger' | 'grid' = 'rows', count = 3, showAuthor = true): string {
+export function related(b: ContentBuilder, heading: string, layout: 'rows' | 'ledger' | 'grid' = 'rows', count = 3, showAuthor = true, thumbnail: 'landscape' | 'square' = 'landscape'): string {
   return b.place(
     'blog.posts',
     { heading, eyebrow: '', count: count + 2, limit: count, leaveOut: { $entry: 'prevEntry' }, leaveOutAlso: { $entry: 'nextEntry' }, hideWhenEmpty: true, collection: '', showAuthor },
-    { id: 'related', variant: { layout, tone: 'muted' } }
+    { id: 'related', variant: { layout, tone: 'muted', ...(thumbnail === 'square' ? { thumbnail } : {}) } }
   );
 }
+
+/**
+ * What the previous and next links are called. The Builder's previous entry is the one listed before this one in the
+ * collection's order, newest first for a dated collection, so a dated series says Newer and Older (an appearance,
+ * Later and Earlier) rather than calling a newer issue "Previous"; an undated list keeps Previous and Next.
+ */
+export const DATED: [string, string] = ['Newer', 'Older'];
+export const SCHEDULED: [string, string] = ['Later', 'Earlier'];
 
 /**
  * Previous and next entries, closing the reading measure before the related band: two cells hung from a hairline,
  * each one link holding its direction and the entry's title in heading type, so the link names where it goes. A lone
  * link keeps the start edge. `inline` places it inside a layout's own text column, at that column's width.
  */
-export function neighbours(b: ContentBuilder, place: 'reading' | 'inline' = 'reading'): string {
+export function neighbours(b: ContentBuilder, place: 'reading' | 'inline' = 'reading', labels: [string, string] = ['Previous', 'Next']): string {
   const span = place === 'inline' ? (extra: Record<string, unknown>) => ({ layout: 'row', width: 'fill', ...extra }) : measure;
   const band: StyleProps = place === 'inline' ? { paddingBlockStart: tok('space.lg') } : { paddingBlockStart: 0, paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') };
   const cell = (id: string, field: 'prevEntry' | 'nextEntry', label: string) =>
@@ -202,8 +221,8 @@ export function neighbours(b: ContentBuilder, place: 'reading' | 'inline' = 'rea
     ]);
   return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: band } }, [
     b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: span({ layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: 0 }) } }, [
-      cell('prev', 'prevEntry', 'Previous'),
-      cell('next', 'nextEntry', 'Next')
+      cell('prev', 'prevEntry', labels[0]),
+      cell('next', 'nextEntry', labels[1])
     ])
   ]);
 }

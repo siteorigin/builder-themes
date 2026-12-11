@@ -160,11 +160,11 @@
 
 	/*
 	 * The story. The card's own variable, --featured-split, is the share of twelve the picture takes beside the text from
-	 * tablet up, set only by the author; unset, each format's default (--featured-default) stands in. A story with no
+	 * tablet up: half for a cover, and three (the start rail) for square art, until the author drags the split. A story with no
 	 * picture is a column of type under a rule (strong when nothing else above it is, a hairline when the head is).
 	 */
 	.featured-post__card {
-		--featured-default: 6;
+		--featured-split: 6;
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -192,7 +192,7 @@
 	}
 	/* Square art's own default share: three of twelve columns, the start rail. */
 	.featured-post__card:where(.featured-post--picture-square .featured-post__card) {
-		--featured-default: 3;
+		--featured-split: 3;
 	}
 	/* Square art keeps its own shape, and on a narrow screen a size that leaves the story in view. */
 	:where(.featured-post--picture-square .featured-post__card) :global(.featured-post__image) {
@@ -299,7 +299,7 @@
 	@container featured (min-width: 42rem) {
 		.featured-post__card:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) {
 			--featured-columns: max(2, var(--so-grid-columns));
-			--featured-span: round(max(1, min(var(--featured-columns) - 1, var(--featured-columns) * var(--featured-split, var(--featured-default)) / 12)), 1);
+			--featured-span: round(max(1, min(var(--featured-columns) - 1, var(--featured-columns) * var(--featured-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--featured-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -323,7 +323,7 @@
 	@container featured (min-width: 48rem) {
 		.featured-post__card:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card--pictured) {
 			--featured-columns: max(2, var(--so-grid-columns));
-			--featured-span: round(max(1, min(var(--featured-columns) - 1, var(--featured-columns) * var(--featured-split, var(--featured-default)) / 12)), 1);
+			--featured-span: round(max(1, min(var(--featured-columns) - 1, var(--featured-columns) * var(--featured-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--featured-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

@@ -216,6 +216,22 @@
 			"default": "Read more",
 			"group": "Each entry shows"
 		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"description": "A link after the list to where the rest are (\"More in Streets\", \"All episodes\"). Left empty, there is none.",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
 		"items": {
 			"type": "list",
 			"label": "Entries",
@@ -280,7 +296,8 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"readMoreLabel"
+		"readMoreLabel",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -410,6 +427,20 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLabel"
+					}
 				}
 			]
 		}
@@ -429,7 +460,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -533,6 +564,14 @@
 		"cardReadMore": {
 			"nodeId": "cardReadMore",
 			"label": "Read more",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
 			"styleControls": [
 				"textStyle",
 				"color"

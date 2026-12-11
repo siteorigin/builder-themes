@@ -599,13 +599,16 @@
 		gap: var(--so-space-md);
 	}
 	/* The kicker and heading under the rail's ink rule, as every headed band's are. */
+	/* Stacked, the rule runs the band's full width, as every stacked band's does; the words keep their measure. */
 	.so-form__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-		max-width: 34em;
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid currentColor;
+	}
+	:where(.so-form__intro) > * {
+		max-width: 34em;
 	}
 	.so-form__eyebrow {
 		margin: 0 0 calc(var(--so-space-2xs) * -1);

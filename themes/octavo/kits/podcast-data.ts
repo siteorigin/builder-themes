@@ -140,7 +140,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Keeps one paper notebook at a time. On “The notebook that outlived three apps” and “Writing things down when nothing is happening”.',
         featuredImage: sampleRef('portrait-nell'),
-        values: { role: 'Guest, two episodes' },
+        values: { role: 'Guest' },
         body: md('Nell keeps one paper notebook at a time and talks about why.', '[Her episodes](/episodes/tag/nell-okafor/)')
       },
       {
@@ -149,7 +149,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Believes in boring systems. On “Labels, lists and the case for boring systems” and “Index cards, still”.',
         featuredImage: sampleRef('portrait-tomas'),
-        values: { role: 'Guest, two episodes' },
+        values: { role: 'Guest' },
         body: md('Tomas believes in boring systems and index cards.', '[His episodes](/episodes/tag/tomas-reyes/)')
       },
       {
@@ -158,7 +158,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Reads old notes aloud. On “Why keep notes at all” and “What a drawer of old notes can tell you”.',
         featuredImage: sampleRef('portrait-dara'),
-        values: { role: 'Guest, two episodes' },
+        values: { role: 'Guest' },
         body: md('Dara reads old notes aloud and finds out what they were about.', '[Her episodes](/episodes/tag/dara-quill/)')
       }
     ]
