@@ -821,7 +821,7 @@
 		justify-content: space-between;
 		gap: var(--so-space-lg);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		min-height: 72px;
+		min-height: 64px;
 		margin-inline: auto;
 		/* Air above and below a brand that wraps past the row's height; a one-line row is the 72 px it was. */
 		padding-block: var(--so-space-sm);
@@ -841,8 +841,8 @@
 		color: inherit;
 		font-family: var(--so-font-display);
 		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-		font-size: 1.35rem;
-		font-weight: 520;
+		font-size: 1.25rem;
+		font-weight: 600;
 		line-height: 1.2;
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
 		letter-spacing: var(--so-text-h2-tracking);

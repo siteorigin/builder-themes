@@ -477,7 +477,7 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card__body.shop-card__body { gap: 0.125rem; }
 .shop-card__image.shop-card__image { border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
 .shop-card__link.shop-card__link::after { content: ''; position: absolute; inset: 0; }
-.shop-card__link.shop-card__link { text-decoration: none; }
+.shop-card__link.shop-card__link { display: inline-block; margin-block: -0.65em; padding-block: 0.65em; text-decoration: none; }
 @media (hover: hover) { .shop-card__link.shop-card__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
 .shop-card__link.shop-card__link:focus-visible { outline: none; }
 .shop-card:has(.shop-card__link:focus-visible) .shop-card__image { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }

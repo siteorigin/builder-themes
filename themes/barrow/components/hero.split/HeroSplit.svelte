@@ -138,12 +138,12 @@
 	}
 
 	.hero__heading {
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform, none);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
 	}
 
 	.hero__lead {
@@ -268,6 +268,78 @@
 		}
 		.hero__lead {
 			margin-block-start: var(--so-space-sm);
+		}
+	}
+
+	/* Barrow's merchandising opening: the picture runs edge to edge beside the copy, flat on a soft ground, so the first
+	   screen is the merchandise itself and the way into the shop. On a phone the picture comes first, full width, with
+	   the copy under it; from desktop it takes the half of the band it sits on, to the screen's edge. */
+	.hero {
+		padding-block: 0 var(--so-space-xl);
+		padding-inline: 0;
+	}
+	.hero__inner {
+		gap: var(--so-space-lg);
+		max-width: none;
+	}
+	.hero__figure {
+		order: -1;
+		aspect-ratio: 4 / 3;
+	}
+	:where(.hero__figure) :global(.hero__media) {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.hero__content {
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		padding-inline: var(--so-container-gutter);
+		margin-inline: auto;
+	}
+	@media (min-width: 1024px) {
+		.hero {
+			padding-block: 0;
+		}
+		.hero__inner {
+			display: grid;
+			grid-template-columns: minmax(0, calc(var(--hero-split) * 1fr)) minmax(0, calc((12 - var(--hero-split)) * 1fr));
+			align-items: stretch;
+			gap: 0;
+			min-height: clamp(30rem, 62vh, 40rem);
+		}
+		:where(.hero--layout-media-start) .hero__inner {
+			grid-template-columns: minmax(0, calc((12 - var(--hero-split)) * 1fr)) minmax(0, calc(var(--hero-split) * 1fr));
+		}
+		.hero__content {
+			grid-row: 1;
+			grid-column: 1;
+			justify-content: center;
+			align-self: center;
+			max-width: none;
+			margin-inline: 0;
+			padding-block: var(--so-space-3xl);
+			padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+			padding-inline-end: var(--so-space-2xl);
+		}
+		:where(.hero--layout-media-start) .hero__content {
+			grid-column: 2;
+			padding-inline-start: var(--so-space-2xl);
+			padding-inline-end: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+		}
+		.hero__figure {
+			order: 0;
+			grid-row: 1;
+			grid-column: 2;
+			aspect-ratio: auto;
+			min-height: 100%;
+			height: 100%;
+		}
+		:where(.hero--layout-media-start) .hero__figure {
+			grid-column: 1;
+		}
+		.hero__figure:where(:only-child) {
+			grid-column: 1 / -1;
+			width: 100%;
 		}
 	}
 

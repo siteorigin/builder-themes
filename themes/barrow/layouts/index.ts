@@ -1,4 +1,130 @@
-/** Barrow's page layouts: none yet (docs/CONTENT.md). */
+/**
+ * Barrow's page layouts: whole pages of its sections, offered when a page is added. Each placement gives only what
+ * differs from the component's own defaults (its sample copy stays the component's), `{pageTitle}` is the new page's
+ * title, and `pageLink('<key>')` reaches the project's page at `/<key>/` (`home`: Home), or no link when there is none.
+ *
+ * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
+ * The rest are the pages a shop adds: a shop front, a category, a product, delivery and returns, size and care, guides.
+ * None names a price, a stock level or a delivery time: those belong to the store.
+ */
 import type { PageLayout } from '@catalogue/content';
+import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import { defaultItems } from '../defaults';
 
-export const BARROW_LAYOUTS: PageLayout[] = [];
+/** A page's own title over its introduction, with nothing else said yet. */
+const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
+
+const muted = { variant: { tone: 'muted' } };
+const dark = { variant: { tone: 'inverse' } };
+
+const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' } };
+/** The plans' buttons, which start as an email to an example address, go to Contact. */
+const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
+
+export const BARROW_LAYOUTS: PageLayout[] = [
+  // The page starters every theme offers: the same sections, in the same order.
+  pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
+  pageLayout({ id: 'services', name: 'Services', description: 'An introduction, a grid of what you offer beside the products, and a passage of text on a soft background.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => [
+    intro(b),
+    b.place('features.grid'),
+    b.place('content.text', {}, muted)
+  ]),
+  pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and what you care about.', category: 'about', tags: ['about', 'story', 'who we are', 'brand'] }, (b) => [
+    intro(b),
+    b.place('content.media', { eyebrow: 'Our story', image: sampleImage('alder-story'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('features.grid', {}, muted)
+  ]),
+  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
+    intro(b),
+    b.place('contact.details', { eyebrow: '' }),
+    // Not connected to any form service until the author connects it.
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+  ]),
+  pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the plans side by side, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => [
+    intro(b),
+    b.place('pricing.plans', { eyebrow: '', ...plans('pricing.plans') }),
+    b.place('faq.list', { eyebrow: '', heading: 'Questions about pricing' }, muted)
+  ]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+
+  // Shop pages.
+  pageLayout({ id: 'shop-home', name: 'Home: shop', description: 'A merchandising opening, the categories, the products, a short story and a newsletter.', category: 'home', tags: ['home', 'shop', 'store', 'retail', 'ecommerce'] }, (b) => [
+    b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }, image: sampleImage('alder-hero') }, muted),
+    b.place('shop.collection-grid', { heading: 'Shop by category', count: 3 }, { variant: { layout: 'three-columns' } }),
+    b.place('shop.product-grid', { heading: 'New in', pageSize: 4 }, muted),
+    b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'About us', actionLink: pageLink('about'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [b.place('block.signup', { endpoint: '', accessKey: '' })] } })
+  ]),
+  pageLayout({ id: 'shop-all', name: 'Shop: all products', description: 'The categories, then every product with sorting and filters.', category: 'other', tags: ['shop', 'catalogue', 'products', 'all products'] }, (b) => [
+    intro(b, { heading: 'Shop' }),
+    b.place('shop.collection-grid', { heading: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+    b.place('shop.product-grid', { heading: 'All products', pageSize: 12 }, { slots: { filters: [b.place('shop.collection-filters')] } })
+  ]),
+  pageLayout({ id: 'shop-collection', name: 'Shop: category', description: 'A category page: the title, with filters and sorting beside the products. Place it at /collections/<handle>/ to show that collection.', category: 'other', tags: ['collection', 'category', 'products', 'filters'] }, (b) => [
+    b.place('intro.page', { eyebrow: 'Collection', heading: '{pageTitle}', lead: '', showBreadcrumbs: true }),
+    b.place('shop.product-grid', { heading: '', pageSize: 12 }, { slots: { filters: [b.place('shop.collection-filters')] } })
+  ]),
+  pageLayout({ id: 'shop-product', name: 'Shop: product', description: 'A product page: gallery, price, options and purchase, a facts block, delivery and returns, and more to browse. Place it at /products/<handle>/ to show that product.', category: 'other', tags: ['product', 'details', 'purchase', 'buy'] }, (b) => {
+    const facts = b.place('block.facts', { heading: 'Details' }, { variant: { layout: 'stacked' } });
+    return [
+      b.place('shop.product-details', {}, { slots: { details: [facts] } }),
+      b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and care' }, muted),
+      b.place('shop.product-grid', { heading: 'You may also like', pageSize: 4 })
+    ];
+  }),
+  pageLayout({ id: 'shop-search', name: 'Shop: search', description: 'Product search with suggestions and results. Place it at /search/.', category: 'other', tags: ['search', 'find', 'products'] }, (b) => [
+    b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1' })
+  ]),
+  pageLayout({ id: 'delivery', name: 'Delivery and returns', description: 'How delivery and returns work, as questions and answers, with a place to say who to contact. The figures come from the store, never from this page.', category: 'other', tags: ['delivery', 'shipping', 'returns', 'policy', 'help'] }, (b) => [
+    intro(b, { eyebrow: 'Help', heading: 'Delivery and returns' }),
+    b.place('content.text', {
+      eyebrow: '',
+      heading: 'How it works',
+      body: [
+        'Delivery options, prices and times for an address are shown at checkout, from the store’s own shipping settings. Never state one here that checkout does not show.',
+        'Say how to start a return, and point to the store’s returns policy for the window.'
+      ]
+    }),
+    b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and orders' }, muted),
+    b.place('cta.banner', { heading: 'Still unsure?', lead: 'Write to us and we will reply by email.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' })
+  ]),
+  pageLayout({ id: 'size-and-care', name: 'Size and care', description: 'A size or specification table, care by material, and the fit questions people ask.', category: 'other', tags: ['size', 'fit', 'care', 'materials', 'dimensions'] }, (b) => [
+    intro(b, { eyebrow: 'Help', heading: 'Size and care' }),
+    b.place('data.table', { eyebrow: '', heading: 'Sizes' }),
+    b.place('features.grid', { eyebrow: 'Care', heading: 'Looking after it' }, muted),
+    b.place('faq.list', { eyebrow: '', heading: 'Fit questions' })
+  ]),
+  pageLayout({ id: 'guide', name: 'Guide', description: 'A how-to page: the steps, a comparison table and the questions people ask, ending with the products it uses.', category: 'other', tags: ['guide', 'how to', 'steps', 'routine', 'brewing'] }, (b) => [
+    intro(b, { eyebrow: 'Guide' }),
+    b.place('content.steps', {}, muted),
+    b.place('data.table', { eyebrow: '', heading: 'At a glance' }),
+    b.place('shop.product-grid', { heading: 'What you need', pageSize: 4 }, muted)
+  ]),
+  pageLayout({ id: 'guides', name: 'Guides', description: 'An introduction, then the latest guides from the site’s editorial collection in a grid.', category: 'blog', tags: ['guides', 'journal', 'articles', 'stories', 'blog'] }, (b) => [
+    intro(b),
+    b.place('blog.posts', { heading: '', count: 6 }, { variant: { layout: 'grid' } })
+  ]),
+  pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
+    intro(b),
+    b.place('content.text', {
+      eyebrow: '',
+      heading: '',
+      body: [
+        '## Who we are',
+        'Say who runs this shop and how to reach you about this policy.',
+        '## What we collect',
+        'List what the shop collects (an order’s details, messages sent through its forms) and why.',
+        '## How long we keep it',
+        'Say how long you keep each kind of information, and how someone can ask you to remove theirs.'
+      ].join('\n\n')
+    }, { variant: { layout: 'stacked' } })
+  ]),
+  pageLayout({ id: 'landing', name: 'Landing page', description: 'A focused page for one product or offer: an opening, the steps, the products, questions and one call to action. No shared menu.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => [
+    b.place('hero.split', { primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '', image: sampleImage('alder-hero') }, muted),
+    b.place('content.steps'),
+    b.place('shop.product-grid', { heading: 'The products', pageSize: 4 }, { anchor: 'products' }),
+    b.place('faq.list', {}, muted),
+    b.place('cta.banner', { primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '' }, dark)
+  ])
+];

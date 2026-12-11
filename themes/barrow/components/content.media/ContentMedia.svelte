@@ -198,19 +198,16 @@
 		text-align: start;
 	}
 
-	/* A faint frame of the text colour round the picture, its corners nested inside the frame's. */
+	/* The picture sits flat on the page: no frame, no shadow, small corners. */
 	.media__frame {
 		min-width: 0;
-		padding: var(--so-space-xs);
-		border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, currentColor 4%, transparent);
-		box-shadow: var(--so-shadow-md);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface-alt);
 	}
 	:where(.media__frame) :global(.media__image) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
+		border-radius: var(--so-radius-sm);
 	}
 
 	/* From tablet the copy and the picture sit on the site's grid, a grid gutter between its columns, each across all of

@@ -148,7 +148,7 @@ export const BARROW_TOKENS: TokenDef[] = [
   // Borders and shadows
   { id: 'border.default', label: 'Standard border', group: 'border', value: '1px solid var(--so-color-border)' },
   { id: 'border.strong', label: 'Strong border', group: 'border', value: '1px solid var(--so-color-text)' },
-  { id: 'shadow.sm', label: 'Small', group: 'shadow', value: '0 1px 2px rgb(20 24 22 / 0.06), 0 1px 1px rgb(20 24 22 / 0.04)' },
-  { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 10px 30px -12px rgb(20 24 22 / 0.18), 0 2px 6px rgb(20 24 22 / 0.05)' },
-  { id: 'shadow.lg', label: 'Large', group: 'shadow', value: '0 30px 60px -20px rgb(20 24 22 / 0.28), 0 8px 20px -8px rgb(20 24 22 / 0.12)' }
+  { id: 'shadow.sm', label: 'Small', group: 'shadow', value: '0 1px 1px rgb(20 24 22 / 0.05)' },
+  { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 2px 8px rgb(20 24 22 / 0.06)' },
+  { id: 'shadow.lg', label: 'Large', group: 'shadow', value: '0 12px 32px -12px rgb(20 24 22 / 0.22)' }
 ];

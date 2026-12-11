@@ -65,7 +65,7 @@
 
 <style>
 	.intro {
-		padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+		padding-block: clamp(2rem, 1.35rem + 2.4vw, 3.5rem);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;

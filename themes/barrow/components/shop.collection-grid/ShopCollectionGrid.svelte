@@ -141,7 +141,7 @@
 		display: block;
 		width: 100%;
 		height: auto;
-		aspect-ratio: 4 / 5;
+		aspect-ratio: 1 / 1;
 		object-fit: cover;
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface-alt);
