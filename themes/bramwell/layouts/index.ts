@@ -62,7 +62,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
     (b) => [
       b.place('hero.split', heroLinks),
       b.place('features.grid', { items: defaultItems('features.grid', 'items', (_item, i) => (i === 0 ? { linkLabel: 'How an engagement runs', link: pageLink('services') } : {})) }),
-      b.place('content.steps', { actionLabel: 'Start with a conversation', actionLink: pageLink('contact') }, { variant: { tone: 'muted', layout: 'split' } }),
+      b.place('content.steps', { actionLabel: 'Start with a conversation', actionLink: pageLink('contact') }, { variant: { tone: 'muted' } }),
       b.place('team.grid', { people: teamWithPortraits() }),
       b.place('faq.list', {}, muted),
       b.place('cta.banner', ctaLinks, closingBand)
@@ -78,7 +78,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
       return [
         intro(b, { eyebrow: 'Service' }),
         b.place('content.media', { eyebrow: 'What it covers', actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
-        b.place('content.steps', { eyebrow: 'How it runs' }, { variant: { tone: 'muted', layout: 'split' } }),
+        b.place('content.steps', { eyebrow: 'How it runs' }, { variant: { tone: 'muted' } }),
         b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } }),
         b.place('faq.list', { heading: 'Questions about this service' }, muted),
         b.place('cta.banner', ctaLinks, closingBand)
@@ -88,11 +88,10 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
 
   // The way the firm works, step by step.
   pageLayout(
-    { id: 'approach', name: 'Our approach', description: 'An introduction, the approach as numbered steps with a picture for each, what clients provide, and an enquiry banner.', category: 'services', tags: ['approach', 'process', 'method', 'how we work', 'steps'] },
+    { id: 'approach', name: 'Our approach', description: 'An introduction, the approach as numbered steps with what the client has at the end of each, what clients provide, and an enquiry banner.', category: 'services', tags: ['approach', 'process', 'method', 'how we work', 'steps'] },
     (b) => [
       intro(b),
-      b.place('content.steps', { eyebrow: 'The approach', actionLabel: 'Start with a conversation', actionLink: pageLink('contact') }, { variant: { layout: 'split' } }),
-      b.place('content.steps-media', { eyebrow: 'Along the way', heading: 'What you will see at each stage' }, muted),
+      b.place('content.steps', { eyebrow: 'The approach', actionLabel: 'Start with a conversation', actionLink: pageLink('contact') }),
       b.place('content.text', { eyebrow: 'What we ask of you', heading: 'A little preparation, early' }),
       b.place('cta.banner', ctaLinks, closingBand)
     ]

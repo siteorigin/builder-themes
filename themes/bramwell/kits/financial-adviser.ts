@@ -95,12 +95,13 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           {
             eyebrow: 'How we work together',
             heading: 'From a first conversation to regular reviews',
-            lead: 'The pace is yours. These are the stages, in order.',
+            lead: 'The pace is yours. These are the five stages, in order.',
             steps: [
-              { icon: 'message-square', title: 'First conversation', description: 'We listen to your situation and what you want from the next few years. You decide afterwards whether to go further.' },
-              { icon: 'file-text', title: 'Understanding your position', description: 'We gather the facts together with you and send a short written summary of what we have understood.' },
-              { icon: 'list-checks', title: 'A plan in writing', description: 'At a second meeting we set out the options, our recommendation and the reasons, in plain words.' },
-              { icon: 'refresh-cw', title: 'Review at intervals you choose', description: 'Life changes. We look at the plan again at agreed intervals and whenever something important changes.' }
+              { title: 'First conversation', description: 'We listen to your situation and what you want from the next few years, and you ask us anything.', outcome: 'Your decision on whether to go further' },
+              { title: 'Understanding your position', description: 'We gather the facts together with you: the figures, the documents and what matters most to you.', outcome: 'A written summary you can correct' },
+              { title: 'A plan in writing', description: 'A second meeting to go through the options with you, in plain words, and answer your questions.', outcome: 'A written plan: the options, our recommendation and why' },
+              { title: 'Putting it in place', description: 'Applications, transfers and the providers: we deal with them and tell you what happens next.', outcome: 'The plan in place, once you have decided' },
+              { title: 'Review at intervals you choose', description: 'Life changes. We look at the plan again at agreed intervals and whenever something important changes.', outcome: 'A plan that changes when your life does' }
             ],
             actionLabel: 'More on our process',
             actionLink: pageLink('our-process')
@@ -183,14 +184,13 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             heading: 'Five stages, at your pace',
             lead: 'Each stage has one purpose, so you always know what the next conversation is for.',
             steps: [
-              { icon: 'message-square', title: 'First conversation', description: 'An introduction by phone, video or in person. We ask about your situation and what you want, and you ask us anything. There is no commitment to go further.' },
-              { icon: 'file-text', title: 'Understanding your position', description: 'We gather the facts together and send you a short written summary of what we understood, so you can correct it.' },
-              { icon: 'list-checks', title: 'Second meeting: the plan', description: 'We set out the options, what we recommend and why, and what each choice would mean for you. You take it away to think about.' },
-              { icon: 'circle-check', title: 'Putting it in place', description: 'When you decide, we deal with the paperwork and keep you informed of what happens next.' },
-              { icon: 'refresh-cw', title: 'Reviews', description: 'We meet again at intervals you choose and whenever something important changes, and adjust the plan.' }
+              { title: 'First conversation', description: 'An introduction by phone, video or in person. We ask about your situation and what you want, and you ask us anything. There is no commitment to go further.', outcome: 'Your decision on whether to go further' },
+              { title: 'Understanding your position', description: 'We gather the facts together: the figures, the documents and what matters most to you.', outcome: 'A written summary you can correct' },
+              { title: 'Second meeting: the plan', description: 'We go through the options and what each choice would mean for you. You take the plan away to think about.', outcome: 'A written plan: the options, our recommendation and why' },
+              { title: 'Putting it in place', description: 'Applications, transfers and the providers: we deal with them and keep you informed of what happens next.', outcome: 'The plan in place, once you have decided' },
+              { title: 'Reviews', description: 'We meet again at intervals you choose and whenever something important changes, and adjust the plan.', outcome: 'A plan that changes when your life does' }
             ]
-          },
-          { variant: { layout: 'split' } }
+          }
         ),
         b.place(
           'content.media',

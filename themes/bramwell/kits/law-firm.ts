@@ -107,17 +107,17 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           {
             eyebrow: 'How an engagement works',
             heading: 'From first call to closing the matter',
-            lead: 'The same four steps for every practice area, so you always know what comes next.',
+            lead: 'Four steps from the first conversation, the same for every practice area, so you always know what comes next.',
             steps: [
-              { icon: 'message-square', title: 'First conversation', description: 'A short call or meeting to hear what has happened, what you want and any dates that matter. We tell you if we are not the right firm.' },
-              { icon: 'file-text', title: 'Scope and costs in writing', description: 'Before work starts we set out what we will do, who will do it and how it is charged, so nothing about the arrangement is a surprise.' },
-              { icon: 'list-checks', title: 'The work', description: 'We deal with the documents, the other side and any deadlines, and we explain each step before we take it.' },
-              { icon: 'circle-check', title: 'Closing the matter', description: 'We confirm what has been done, return your papers and tell you what, if anything, remains with you.' }
+              { title: 'First conversation', description: 'A short call or meeting to hear what has happened, what you want and any dates that matter. We tell you if we are not the right firm.', outcome: 'Whether we are the right firm, and your decision on going further' },
+              { title: 'Scope and costs in writing', description: 'Before work starts we agree who handles your matter, so nothing about the arrangement is a surprise.', outcome: 'What we will do and how it is charged, in writing' },
+              { title: 'The work', description: 'We deal with the documents, the other side and any deadlines.', outcome: 'Each step explained before we take it' },
+              { title: 'Closing the matter', description: 'We confirm what has been done, return your papers and tell you what, if anything, remains with you.', outcome: 'Your papers back, and a note of what remains' }
             ],
             actionLabel: 'More on our approach',
             actionLink: pageLink('our-approach')
           },
-          { variant: { tone: 'inverse', layout: 'split' } }
+          { variant: { tone: 'inverse' } }
         );
         const article = b.place('blog.posts', { eyebrow: 'Insights', heading: 'A practical read', lead: 'Plain explanations of things people ask us before they instruct a firm.', collection: INSIGHTS, count: 1, showReadMore: true, readMoreLabel: 'Read the article' }, { variant: { layout: 'image-left' } });
         // The contact-and-location close is the green closing band: where the office is and when it is open, the intake
@@ -160,14 +160,14 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             heading: 'What happens, in order',
             lead: 'Five stages, the same for every practice area.',
             steps: [
-              { icon: 'message-square', title: 'You get in touch', description: 'Use the contact form, call or write. Tell us the practice area and, in a few lines, what the matter is about. Please leave out confidential detail.' },
-              { icon: 'phone', title: 'First conversation', description: 'We hear the whole story, ask what you want to happen and note any dates. You decide afterwards whether to go further.' },
-              { icon: 'file-text', title: 'Scope and costs in writing', description: 'We confirm what we will do, who will do it, how the work is charged and what could change that.' },
-              { icon: 'list-checks', title: 'The work', description: 'We act on your instructions, keep you informed in writing at the points that matter and ask before taking any step that commits you.' },
-              { icon: 'circle-check', title: 'Closing the matter', description: 'We confirm the work is complete, return your documents and say what remains for you to do or keep an eye on.' }
+              { title: 'You get in touch', description: 'Use the contact form, call or write. Tell us the practice area and, in a few lines, what the matter is about. Please leave out confidential detail.', outcome: 'A first conversation arranged' },
+              { title: 'First conversation', description: 'We hear the whole story, ask what you want to happen and note any dates that matter.', outcome: 'Whether we are the right firm, and your decision on going further' },
+              { title: 'Scope and costs in writing', description: 'We confirm what we will do, who will do it, how the work is charged and what could change that.', outcome: 'What we will do and how it is charged, in writing' },
+              { title: 'The work', description: 'We act on your instructions, keep you informed in writing at the points that matter and ask before taking any step that commits you.', outcome: 'Each step explained before we take it' },
+              { title: 'Closing the matter', description: 'We confirm the work is complete, return your documents and say what remains for you to do or keep an eye on.', outcome: 'Your papers back, and a note of what remains' }
             ]
           },
-          { variant: { tone: 'muted', layout: 'split' } }
+          { variant: { tone: 'muted' } }
         ),
         b.place(
           'content.media',

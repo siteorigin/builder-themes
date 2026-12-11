@@ -101,10 +101,10 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             heading: 'How a vacancy becomes a hire',
             lead: 'Four stages, each with something you can see before we move to the next.',
             steps: [
-              { icon: 'message-square', title: 'Briefing', description: 'We take the brief by phone or in person: the role, the team it sits in, the pay range and what a good first year looks like.' },
-              { icon: 'search', title: 'Search and screening', description: 'We search our own network and approach people who are not looking. Everyone on the shortlist has spoken to a consultant first.' },
-              { icon: 'users', title: 'Shortlist and interviews', description: 'You receive a shortlist with our notes on each person, not a pile of CVs. We arrange the interviews and collect feedback from both sides.' },
-              { icon: 'handshake', title: 'Offer and first weeks', description: 'We help with the offer conversation and check in with you and the new starter through the first weeks.' }
+              { title: 'Briefing', description: 'We take the brief by phone or in person: the role, the team it sits in, the pay range and what a good first year looks like.', outcome: 'An agreed brief: the role, the team and the pay range' },
+              { title: 'Search and screening', description: 'We search our own network and approach people who are not looking. Everyone on the shortlist has spoken to a consultant first.', outcome: 'Candidates who have each spoken to a consultant' },
+              { title: 'Shortlist and interviews', description: 'You receive a shortlist with our notes on each person, not a pile of CVs. We arrange the interviews and collect feedback from both sides.', outcome: 'A shortlist with notes on each person' },
+              { title: 'Offer and first weeks', description: 'We help with the offer conversation and check in with you and the new starter through the first weeks.', outcome: 'Check-ins with you and the new starter' }
             ],
             actionLabel: 'Register a vacancy',
             actionLink: EMPLOYERS_ROUTE
@@ -251,9 +251,9 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             heading: 'From your details to an introduction',
             lead: 'Three stages, and you decide at each one whether to go on.',
             steps: [
-              { icon: 'mail', title: 'Send your details', description: 'Tell us about your last role and what you want next. A link to an online profile helps; so does an email with your CV.' },
-              { icon: 'message-square', title: 'We talk it through', description: 'A consultant calls or writes to hear what you want, tell you honestly what the market looks like and agree what happens next.' },
-              { icon: 'handshake', title: 'Introductions, with your agreement', description: 'When a role fits, we tell you about it first. Nothing goes to an employer until you say so.' }
+              { title: 'Send your details', description: 'Tell us about your last role and what you want next. A link to an online profile helps; so does an email with your CV.', outcome: 'Your details with a consultant, and nowhere else' },
+              { title: 'We talk it through', description: 'A consultant calls or writes to hear what you want, tell you honestly what the market looks like and agree what happens next.', outcome: 'An honest view of the market and an agreed next step' },
+              { title: 'Introductions, with your agreement', description: 'When a role fits, we tell you about it first. Nothing goes to an employer until you say so.', outcome: 'An introduction only when you say so' }
             ],
             actionLabel: 'Send your details',
             actionLink: CANDIDATES_ROUTE

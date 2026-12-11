@@ -26,7 +26,7 @@ export const BRAMWELL_PATTERNS: Pattern[] = [
     b.place('cta.banner', ctaLinks, closingBand)
   ]),
   pattern({ id: 'approach-steps', name: 'Approach in four steps', description: 'How the work runs as four numbered steps beside their heading, with a button to start.', category: 'content', tags: ['approach', 'process', 'steps', 'how we work'] }, (b) => [
-    b.place('content.steps', { actionLabel: 'Start with a conversation', actionLink: pageLink('contact') }, { variant: { layout: 'split' } })
+    b.place('content.steps', { actionLabel: 'Start with a conversation', actionLink: pageLink('contact') })
   ]),
   pattern({ id: 'case-study-summary', name: 'Case study summary', description: 'One project in a few lines beside a picture, with a link to the rest.', category: 'content', tags: ['case study', 'project', 'summary', 'work'] }, (b) => [
     b.place('content.media', { eyebrow: 'A selected project', image: sampleImage('strategy-desk'), actionLabel: 'Read the case study', actionLink: pageLink('case-studies'), linkLabel: '' }, { variant: { tone: 'muted', layout: 'media-end', ratio: 'three-two' } })

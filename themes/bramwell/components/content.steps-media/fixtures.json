@@ -35,10 +35,10 @@
 			]
 		}
 	},
-	"media-first-pictures": {
+	"mixed-pictures": {
 		"props": {
 			"eyebrow": "A typical project",
-			"heading": "What a first project looks like",
+			"heading": "Some steps with a picture, some without",
 			"lead": "Three steps from the first visit to an agreed plan. Choose a step to see what it involves.",
 			"steps": [
 				{
@@ -53,11 +53,7 @@
 				{
 					"id": "s2",
 					"title": "Write down what we see",
-					"description": "A short note says what we found, what it costs you today and which of it we would change first.",
-					"image": {
-						"assetId": "@media:strategy-desk",
-						"alt": "An advisory desk with reports and a pen"
-					}
+					"description": "A short note says what we found, what it costs you today and which of it we would change first."
 				},
 				{
 					"id": "s3",
@@ -67,11 +63,17 @@
 						"assetId": "@media:planning-table",
 						"alt": "A meeting table by a window with notebooks and a printed chart"
 					}
+				},
+				{
+					"id": "s4",
+					"title": "A title with nothing to open",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			]
-		},
-		"variants": {
-			"layout": "media-first"
 		}
 	},
 	"muted-pictures": {

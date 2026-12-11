@@ -339,16 +339,18 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             },
             muted
           ),
-          b.place('content.steps-media', {
+          b.place('content.steps', {
             eyebrow: 'How a job moves',
             heading: 'From drawing to shipped parts, in one building',
-            lead: 'Four stages, each ending in something you can check: a question list, a first part, a report, a packed order.',
+            lead: 'Four stages, in the order a job moves through the building.',
             steps: [
-              { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together. Questions come back before the quotation.', image: sampleImage('technical-drawings') },
-              { title: 'We set up and make', description: 'Machining and fabrication run in the same building, so the first part is checked against the drawing before the batch is released.', image: sampleImage('machine-shop') },
-              { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners. Parts are packed in the order they are used.', image: sampleImage('fabrication-bay') },
-              { title: 'We inspect and ship', description: 'Measured against the drawing revision you named, with a report where you asked for one. Anything out of tolerance is reported with the batch.', image: sampleImage('inspection-bench') }
-            ]
+              { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together, and send any questions back first.', outcome: 'A quotation' },
+              { title: 'We set up and make', description: 'Machining and fabrication run in the same building, so the first part is checked before the batch is released.', outcome: 'A first part checked against the drawing' },
+              { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners.', outcome: 'Parts packed in the order they are used' },
+              { title: 'We inspect and ship', description: 'Measured against the drawing revision you named. Anything out of tolerance is reported with the batch.', outcome: 'Inspected parts, with a report where you asked for one' }
+            ],
+            actionLabel: 'Request a quote',
+            actionLink: pageLink('quote')
           }),
           b.place(
             'content.media',

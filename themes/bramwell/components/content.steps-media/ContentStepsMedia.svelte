@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Ruled steps beside a framed picture. The move: a column of numbered steps hung from one strong rule, the open one
-	 * showing its words, and beside it a framed picture that stays in view and changes with the step. One step is open
+	 * showing its words, and beside it a picture that stays in view and changes with the step. One step is open
 	 * at a time, the first until the visitor chooses another; the closed ones take so-state-off rather than leaving the
 	 * page, so they still print and still show without scripts.
 	 */
@@ -17,7 +17,6 @@
 		lead = 'Three steps from the first visit to an agreed plan. Choose a step to see what it involves.',
 		steps = [],
 		variant_tone = 'default',
-		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -32,7 +31,18 @@
 	/** The step the visitor chose; until then (or once it is removed) the first is open. */
 	let chosen = $state(null);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const open = $derived(activeItem(steps, chosen, 0));
+	/** Each step's button sits in a heading one level below the section's (Heading 6 at most), so the outline skips none. */
+	/**
+	 * A step with nothing at all takes no row and no number; one with nothing to reveal is a plain heading, not a
+	 * control. The stage beside the list shows only when every step that opens has a picture: with some pictures
+	 * missing, each picture stays in its own step's panel, so choosing a step never leaves half the section empty.
+	 */
+	const opens = (step) => has(step.description) || has(step.image);
+	const shown = $derived(Array.isArray(steps) ? steps.filter((step) => has(step.title) || opens(step)) : []);
+	const revealable = $derived(shown.filter(opens));
+	const staged = $derived(revealable.length > 0 && revealable.every((step) => has(step.image)));
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const open = $derived(activeItem(revealable, chosen, 0));
 
 	/**
 	 * Opens a step. On a phone, closing the open step above can lift the chosen title off the top of the screen: it is
@@ -49,7 +59,6 @@
 	}
 
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
-	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
 	const pad = (n) => String(n).padStart(2, '0');
 	const SIZES = '(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw';
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -60,7 +69,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, so_o?.root, className]}
+	class={['tour', 'so-section', `tour--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['tour__inner', so_o?.container]}>
@@ -73,43 +82,51 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tour__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(steps)}
-			<div class={['tour__layout', so_o?.layout]}>
-				<ol class={['tour__steps', so_o?.list]}>
-					{#each steps as step, i (step.id)}
+		{#if has(shown)}
+			<div class={['tour__layout', staged && 'tour__layout--staged', so_o?.layout]}>
+				<!-- The list keeps its role: the reset that takes its markers away would otherwise lose it in Safari. -->
+				<ol class={['tour__steps', so_o?.list]} role="list">
+					{#each shown as step, i (step.id)}
 						<li class={['tour__step', open === step.id && 'tour__step--open', so_o?.step, so_oi?.[step.id]?.step]}>
-							<SoLink
+							<svelte:element this={itemHeading} class="tour__title">{#if opens(step)}<SoLink
 								appearance="plain"
 								so_control
 								class={['tour__trigger', so_o?.stepTitle]}
 								onclick={(event) => choose(step.id, event.currentTarget)}
 								aria-expanded={open === step.id}
 								aria-disabled={open === step.id ? 'true' : undefined}
-								aria-controls={[has(step.description) && detailsId(step), pictureId(step)].filter(Boolean).join(' ')}
+								aria-controls={detailsId(step)}
 								><span class="tour__row"><span class="tour__num" aria-hidden="true">{pad(i + 1)}</span><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span><span
 									class="tour__mark"
 									aria-hidden="true"></span
 								></span></SoLink
-							>
+							>{:else}<span class={['tour__trigger', 'tour__trigger--static', so_o?.stepTitle]}><span class="tour__row tour__row--static"><span class="tour__num" aria-hidden="true">{pad(i + 1)}</span><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span></span></span>{/if}</svelte:element>
+							{#if opens(step)}
 							<div class={['tour__details', open !== step.id && 'so-state-off']} id={detailsId(step)}>
 								{#if has(step.description)}
 									<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 								{/if}
-								<!-- On a phone and in print the step's picture follows its own words; from tablet up it is the stage's. -->
-								<figure class="tour__inline">
-									<SoImage image={step.image} sizes="100vw" class={['tour__picture', so_o?.picture]} />
-								</figure>
+								<!-- The step's own picture, in the panel its button opens. On a phone and in print it shows after the words;
+								     from tablet up the stage beside the list shows it, and this copy stays for screen readers only. -->
+								{#if has(step.image)}
+									<figure class="tour__inline">
+										<SoImage image={step.image} sizes="100vw" class={['tour__picture', so_o?.picture]} />
+									</figure>
+								{/if}
 							</div>
+							{/if}
 						</li>
 					{/each}
 				</ol>
+				{#if staged}
 				<div class={['tour__stage', so_o?.stage]}>
-					{#each steps as step (step.id)}
-						<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
+					{#each revealable as step (step.id)}
+						<figure class={['tour__figure', open !== step.id && 'so-state-off']} aria-hidden="true">
 							<SoImage image={step.image} sizes={SIZES} class={['tour__picture', so_o?.picture]} />
 						</figure>
 					{/each}
 				</div>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -218,6 +235,11 @@
 	.tour__step {
 		border-block-end: 1px solid var(--tour-rule);
 	}
+	/* The heading only carries the button: its type is the button's. */
+	.tour__title {
+		font: inherit;
+		letter-spacing: inherit;
+	}
 	/* The whole row is the button, at least 44px tall. Its contents are one atomic inline box, so the link's own
 	   underline never reaches them: the title draws its own. */
 	:where(.tour__step) :global(.tour__trigger) {
@@ -283,9 +305,10 @@
 			transition: scale 160ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
-	/* A closed title underlines on hover; the open one, which changes nothing when chosen, does not. */
+	/* A closed step's button underlines on hover; the open one, which changes nothing when chosen, and a plain title
+	   with nothing to open, do not. */
 	@media (hover: hover) {
-		:where(.tour__step:not(.tour__step--open):hover) .tour__label {
+		:where(.tour__step:not(.tour__step--open):hover .tour__row:not(.tour__row--static)) .tour__label {
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
 			text-underline-offset: 0.25em;
@@ -306,23 +329,18 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	.tour__inline {
+		max-width: 36rem;
 		margin-block-start: var(--so-space-md);
 	}
 
-	/* The picture: a framed print, a hairline and a narrow mat, never stretched. */
-	.tour__figure,
-	.tour__inline {
-		padding: var(--so-space-xs);
-		border: 1px solid var(--tour-rule);
-		border-radius: var(--so-radius-lg);
-	}
+	/* The picture supports the open step: unframed, at the panels' radius, never stretched. */
 	:where(.tour__figure, .tour__inline) :global(.tour__picture) {
 		display: block;
 		width: 100%;
 		height: auto;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
+		border-radius: var(--so-radius-md);
 	}
 	/* On a phone the pictures are the steps' own; the stage holds them from tablet up. */
 	.tour__stage {
@@ -342,8 +360,16 @@
 			flex: var(--tour-split) 1 0;
 			min-width: 0;
 		}
-		.tour__inline {
-			display: none;
+		/* Out of sight but still read, as the panel's picture; the stage shows the same picture beside the list. Without
+		   a stage (some steps have no picture), each picture stays in its own panel. */
+		:where(.tour__layout--staged) .tour__inline {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			margin: -1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 		.tour__stage {
 			display: block;
@@ -352,9 +378,6 @@
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
 			align-self: start;
-		}
-		:where(.tour--layout-media-first) .tour__steps {
-			order: 2;
 		}
 	}
 

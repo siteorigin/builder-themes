@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Approach steps",
-	"description": "A process in order: numbered steps hung from a ruled rail, each with a title and description and, if given, its duration and outcome. Steps run across by default, or stand beside the heading as ruled rows. Every step is always in view; for a tour with a picture per step use Steps with pictures.",
+	"description": "A process in order, set as a ledger: numbered steps in ruled rows hung from one strong rule, each with a title and description and, if given, what the client has at the end of it (and how long it takes) in a compact panel beside it. The heading stands in a rail beside the steps, or above them. Every step is always in view; for a tour with a picture per step use Steps with pictures.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -78,12 +78,6 @@
 			"label": "Steps",
 			"itemLabel": "Step",
 			"fields": {
-				"icon": {
-					"type": "icon",
-					"label": "Icon",
-					"default": "circle-check",
-					"description": "Shown beside the number when the steps run across. The split layout shows the number alone."
-				},
 				"title": {
 					"type": "string",
 					"label": "Title",
@@ -97,23 +91,22 @@
 					"multiline": true,
 					"sampleDefault": true
 				},
-				"duration": {
-					"type": "string",
-					"label": "Duration",
-					"default": "",
-					"description": "How long the step takes, such as one call or one to two weeks. Leave empty to show nothing."
-				},
 				"outcome": {
 					"type": "string",
 					"label": "Outcome",
 					"default": "",
-					"description": "What the client has at the end of the step. Leave empty to show nothing."
+					"description": "What the client has at the end of the step: a decision, a document, a plan. Shown in a ruled panel beside the step; leave empty to show nothing."
+				},
+				"duration": {
+					"type": "string",
+					"label": "Duration",
+					"default": "",
+					"description": "How long the step takes, such as one call or one to two weeks. Shown under the outcome, so it needs one."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "message-square",
 					"title": "Discuss",
 					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
 					"duration": "45 minutes",
@@ -121,7 +114,6 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "search",
 					"title": "Diagnose",
 					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
 					"duration": "1 to 2 weeks",
@@ -129,7 +121,6 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "clipboard-list",
 					"title": "Plan",
 					"description": "Together we choose the few changes worth making first and agree who owns each one.",
 					"duration": "1 week",
@@ -137,7 +128,6 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "handshake",
 					"title": "Support",
 					"description": "We stay close while the changes settle in, then step back.",
 					"duration": "As agreed",
@@ -159,7 +149,7 @@
 			"type": "string",
 			"label": "Outcome label",
 			"default": "Outcome",
-			"description": "The word before each step's outcome."
+			"description": "The word before each step's outcome, such as Outcome or You receive."
 		},
 		"actionLabel": {
 			"type": "string",
@@ -185,6 +175,8 @@
 		"steps.description",
 		"steps.duration",
 		"steps.outcome",
+		"outcomeLabel",
+		"durationLabel",
 		"actionLabel"
 	],
 	"outline": {
@@ -262,7 +254,10 @@
 													"text": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"itemHeading": true,
+													"when": {
+														"$item": "title"
+													}
 												},
 												{
 													"kind": "text",
@@ -281,30 +276,63 @@
 													"tag": "dl",
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-duration",
-															"tag": "dd",
-															"text": {
-																"$item": "duration"
-															},
-															"when": {
-																"$item": "duration"
-															}
+															"kind": "element",
+															"id": "md-outcome-row",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-outcome-label",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "outcomeLabel"
+																	},
+																	"when": {
+																		"$prop": "outcomeLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-outcome",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "outcome"
+																	}
+																}
+															]
 														},
 														{
-															"kind": "text",
-															"id": "md-outcome",
-															"tag": "dd",
-															"text": {
-																"$item": "outcome"
-															},
+															"kind": "element",
+															"id": "md-duration-row",
+															"tag": "div",
 															"when": {
-																"$item": "outcome"
-															}
+																"$item": "duration"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-duration-label",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "durationLabel"
+																	},
+																	"when": {
+																		"$prop": "durationLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-duration",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "duration"
+																	}
+																}
+															]
 														}
 													],
 													"when": {
-														"$item": "duration"
+														"$item": "outcome"
 													}
 												}
 											]
@@ -354,7 +382,7 @@
 					"css": "--steps-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading rail takes beside the steps in the split layout, from desktop up; the steps take the rest.",
+					"description": "How many of twelve columns the heading rail takes beside the steps when the heading stands beside them, from desktop up; the steps take the rest.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -445,6 +473,15 @@
 			],
 			"list": "steps"
 		},
+		"meta": {
+			"nodeId": "meta",
+			"label": "Step outcome",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Action",
@@ -488,10 +525,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Steps in a row"
-				},
-				"split": {
 					"label": "Heading beside steps"
+				},
+				"stacked": {
+					"label": "Heading above steps"
 				}
 			}
 		}
@@ -519,21 +556,18 @@
 				"lead": "Three steps to being set up properly, with nothing for you to do twice.",
 				"steps": [
 					{
-						"icon": "phone",
 						"title": "A short call",
 						"description": "We ask about the business, the systems you use and what is not working. No documents needed yet.",
 						"duration": "30 minutes",
 						"outcome": "A written proposal"
 					},
 					{
-						"icon": "file-text",
 						"title": "Setup",
 						"description": "We connect to your bank feeds and accounting software, and agree the monthly calendar.",
 						"duration": "About a week",
 						"outcome": "A working ledger"
 					},
 					{
-						"icon": "calendar",
 						"title": "First month-end",
 						"description": "We close the books, send you the figures and walk through them together.",
 						"duration": "Each month",

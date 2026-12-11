@@ -129,10 +129,10 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           heading: 'Four steps from first call to handover',
           lead: 'The same shape every time, whatever the problem.',
           steps: [
-            { icon: 'message-square', title: 'Introductory conversation', description: 'We listen to the problem as you see it, ask what has been tried, and agree whether there is a useful engagement to scope.' },
-            { icon: 'clipboard-list', title: 'Scope and brief', description: 'A short written brief sets the questions, the people involved, the timetable and what you will receive. You approve it before work starts.' },
-            { icon: 'users', title: 'Working together', description: 'We work alongside your team, share findings as we go, and check what we hear with the people who described it.' },
-            { icon: 'badge-check', title: 'Handover', description: 'You receive a written report and plan, a readout with your leadership team and the working papers. Further support is agreed separately.' }
+            { title: 'Introductory conversation', description: 'We listen to the problem as you see it, ask what has been tried, and agree whether there is a useful engagement to scope.', outcome: 'A view on whether there is work worth scoping' },
+            { title: 'Scope and brief', description: 'A short written brief sets the questions, the people involved, the timetable and what you will receive. You approve it before work starts.', outcome: 'A written brief you approve' },
+            { title: 'Working together', description: 'We work alongside your team, share findings as we go, and check what we hear with the people who described it.', outcome: 'Findings checked with your team as we go' },
+            { title: 'Handover', description: 'We take your leadership team through it in a readout. Further support is agreed separately.', outcome: 'A report, a plan and the working papers' }
           ],
           actionLabel: 'How an engagement runs',
           actionLink: pageLink('approach')
@@ -181,16 +181,16 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         b.place('content.steps', {
           eyebrow: '',
           heading: 'Four steps',
-          lead: '',
+          lead: 'Each one ends with something you can read, approve or keep before the next begins.',
           steps: [
-            { icon: 'message-square', title: 'Introductory conversation', description: 'An hour, usually by video. You describe the problem and what has been tried. We ask questions, and say whether we think an engagement would help. If it would not, we say that too.' },
-            { icon: 'clipboard-list', title: 'Scope and brief', description: 'We write a short brief: the questions to answer, who we will talk to, how long it will take, what you will receive and what is outside the scope. Nothing starts until you have approved it.' },
-            { icon: 'users', title: 'Working together', description: 'We interview people at every level, observe the work as it is done and read the documents people actually use. Findings are shared as we go and checked with the people who described them, so the report holds no surprises.' },
-            { icon: 'badge-check', title: 'Handover', description: 'A written report and plan, a readout session with your leadership team, and all the working papers. If you want help carrying out the changes, we agree that as a separate piece of work.' }
+            { title: 'Introductory conversation', description: 'Usually by video. You describe the problem and what has been tried. We ask questions, and say whether we think an engagement would help. If it would not, we say that too.', outcome: 'A view on whether there is work worth scoping', duration: 'About an hour' },
+            { title: 'Scope and brief', description: 'We write a short brief: the questions to answer, who we will talk to, how long it will take, what you will receive and what is outside the scope. Nothing starts until you have approved it.', outcome: 'A written brief you approve' },
+            { title: 'Working together', description: 'We interview people at every level, observe the work as it is done and read the documents people actually use. Findings are shared as we go and checked with the people who described them, so the report holds no surprises.', outcome: 'Findings checked with your team as we go' },
+            { title: 'Handover', description: 'A readout session with your leadership team. If you want help carrying out the changes, we agree that as a separate piece of work.', outcome: 'A report, a plan and the working papers' }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
-        }, { variant: { layout: 'split' } }),
+        }),
         b.place('content.text', {
           eyebrow: 'How we work',
           heading: 'Three habits we keep',

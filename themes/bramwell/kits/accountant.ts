@@ -113,13 +113,13 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           heading: 'Three stages from first call to a regular routine',
           lead: '',
           steps: [
-            { icon: 'message-square', title: 'A first conversation', description: 'About half an hour. We ask how the business runs and what you need, and you ask us anything.' },
-            { icon: 'file-text', title: 'An agreement in writing', description: 'What we will do, how often, who does what, and what it will cost. You read it and decide.' },
-            { icon: 'calendar-check', title: 'Setting up and settling in', description: 'We set up software and routines, take on the first month’s records, and check that everything works for you.' }
+            { title: 'A first conversation', description: 'About half an hour. We ask how the business runs and what you need, and you ask us anything.', outcome: 'Whether we can help, and how' },
+            { title: 'An agreement in writing', description: 'What we will do, how often, who does what, and what it will cost. You read it and decide.', outcome: 'A written agreement to read and decide on' },
+            { title: 'Setting up and settling in', description: 'We set up software and routines, take on the first month’s records, and check that everything works for you.', outcome: 'Software and a routine set up with you' }
           ],
           actionLabel: 'How getting started works',
           actionLink: pageLink('getting-started')
-        }, { variant: { tone: 'inverse', layout: 'split' } }),
+        }, { variant: { tone: 'inverse' } }),
         b.place('team.grid', {
           eyebrow: 'The team',
           heading: 'The people who will look after your books',
@@ -190,11 +190,11 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         b.place('content.steps', {
           eyebrow: '',
           heading: 'Three stages',
-          lead: '',
+          lead: 'From the first call to a routine that runs on the dates we agree.',
           steps: [
-            { icon: 'message-square', title: 'A first conversation', description: 'We talk for about half an hour, by phone or video. We ask how the business runs, how you keep your records now and what is worrying you. If we can help, we say what we would do. If we are not the right firm, we say that too.' },
-            { icon: 'file-text', title: 'An agreement in writing', description: 'We send you a short agreement: the work we will do, how often, who does what, and what it will cost. Take your time. Nothing starts until you have said yes.' },
-            { icon: 'calendar-check', title: 'Setting up and settling in', description: 'We set up the software and agree how records reach us. We take on the first month together and check that the routine suits you. After that, you hear from us on the dates we agreed.' }
+            { title: 'A first conversation', description: 'We talk by phone or video. We ask how the business runs, how you keep your records now and what is worrying you. If we can help, we say what we would do. If we are not the right firm, we say that too.', outcome: 'Whether we can help, and how', duration: 'About half an hour' },
+            { title: 'An agreement in writing', description: 'We send you a short agreement: the work we will do, how often, who does what, and what it will cost. Take your time. Nothing starts until you have said yes.', outcome: 'A written agreement to read and decide on' },
+            { title: 'Setting up and settling in', description: 'We set up the software and agree how records reach us. We take on the first month together and check that the routine suits you. After that, you hear from us on the dates we agreed.', outcome: 'Software and a routine set up with you', duration: 'The first month' }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }

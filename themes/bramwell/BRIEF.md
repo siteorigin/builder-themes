@@ -46,7 +46,8 @@ not product-software, not cold corporate blue.
 
 **The ruled rail.** A section's heading group sits in a start rail (about 4 of 12 columns) and its content hangs from
 one hairline in the wide column beside it: service rows, process steps, FAQ, people, resources. Small information is
-set as a **compact ruled panel** (a definition list: label left, value right, a hairline between rows). Lists are
+set as a **compact ruled panel** (a definition list: label left, value right, a hairline between rows; in a narrow
+side column, such as a step's outcome beside its words, the label stacks above its value). Lists are
 **numbered rows with tabular figures** rather than cards. Controls are square. This is what stays recognisable when
 colours and pictures change.
 

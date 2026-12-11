@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with framed pictures",
-	"description": "A column of numbered steps beside a framed picture that stays in view: choosing a step opens its description and shows its own picture. Use for a process, how a project runs or a guided tour of a service.",
+	"description": "A column of numbered steps beside a picture that stays in view: choosing a step opens its description and shows its own picture. Use for a process, how a project runs or a guided tour of a service.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -223,8 +223,7 @@
 															"text": {
 																"$item": "title"
 															},
-															"itemHeading": true,
-															"headingInMarkdownOnly": true
+															"itemHeading": true
 														},
 														{
 															"kind": "text",
@@ -408,19 +407,6 @@
 				},
 				"inverse": {
 					"label": "Dark"
-				}
-			}
-		},
-		"layout": {
-			"label": "Layout",
-			"prop": "variant_layout",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Steps first"
-				},
-				"media-first": {
-					"label": "Picture first"
 				}
 			}
 		}

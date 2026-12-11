@@ -81,16 +81,16 @@ export const BRAMWELL_EXAMPLES: AiExample[] = [
     id: 'steps-engagement',
     componentId: 'content.steps',
     keywords: ['process', 'approach', 'steps', 'how', 'works', 'onboarding', 'engagement', 'getting', 'started', 'adviser', 'financial'],
-    description: 'Four stages of an engagement, on the dark ground, each saying what you receive',
+    description: 'Four stages of an engagement as a ledger on the dark ground, each with what the client has at the end of it',
     variant: 'inverse',
     props: {
       eyebrow: 'How we work',
       heading: 'From first conversation to a plan you can use',
       steps: [
-        { title: 'First conversation', description: 'We hear what has changed in your life or business and what you want to be settled.', duration: '', outcome: '' },
-        { title: 'Fact-finding', description: 'We agree what documents we need and how we will keep them safe.', duration: '', outcome: '' },
-        { title: 'A written plan', description: 'We set out what we recommend and why, and you decide what to take forward.', duration: '', outcome: '' },
-        { title: 'Review', description: 'We meet at the intervals you choose and change the plan when your situation does.', duration: '', outcome: '' }
+        { title: 'First conversation', description: 'We hear what has changed in your life or business and what you want to be settled.', duration: '', outcome: 'Your decision on whether to go further' },
+        { title: 'Fact-finding', description: 'We agree what documents we need and how we will keep them safe.', duration: '', outcome: 'A written summary of your position' },
+        { title: 'A written plan', description: 'We set out what we recommend and why, and you decide what to take forward.', duration: '', outcome: 'A written plan with our reasons' },
+        { title: 'Review', description: 'We meet at the intervals you choose and change the plan when your situation does.', duration: '', outcome: 'A plan kept up to date' }
       ]
     }
   },
