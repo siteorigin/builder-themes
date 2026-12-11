@@ -812,6 +812,20 @@ describe("Broadsheet's audio block", () => {
   });
 });
 
+describe("Broadsheet's post cards", () => {
+  const [markup, style] = readFileSync('themes/broadsheet/components/blog.posts/BlogPosts.svelte', 'utf8').split('<style>') as [string, string];
+  it('set the department and date over the headline and the byline under the standfirst (REVIEW.md D58)', () => {
+    const at = (needle: string) => markup.indexOf(needle);
+    expect(at("'posts__kicker'")).toBeGreaterThan(-1);
+    expect(at("'posts__kicker'")).toBeLessThan(at("'posts__title'"));
+    expect(at("'posts__text'")).toBeLessThan(at("'posts__byline'"));
+  });
+  it('keep the repeated department in the muted ink, never the red (REVIEW.md D32, D58)', () => {
+    expect(style).toMatch(/\.posts__kicker \{[^}]*color: var\(--so-color-muted\);/);
+    expect(style).not.toMatch(/\.posts__category[^{]*\{[^}]*--so-color-brand\)/);
+  });
+});
+
 describe("Broadsheet's held-back map and embed", () => {
   const read = (id: string, file: string) => readFileSync(`themes/broadsheet/components/${id}/${file}`, 'utf8');
   const parts = [

@@ -1,11 +1,13 @@
 <script>
 	/**
 	 * Broadsheet's index of a collection's newest entries. Standard and Text only are the index proper: a dateline column
-	 * at the start, then the headline, standfirst and small-caps meta line (category and byline) on the reading measure,
+	 * at the start, then the department, headline, standfirst and byline on the reading measure,
 	 * rows parted by space (and by a hairline only when there are no standfirsts, the compact index). Grid and Featured
 	 * first set the entries as columns of type parted by column rules, Featured first under a lead entry that takes the
 	 * row; every entry, the lead too, is a Heading 3 under the section's Heading 2, so the index never opens a second
-	 * lead under the page's own (REVIEW.md D11), and its category rides in its meta line rather than as a kicker;
+	 * lead under the page's own (REVIEW.md D11). As editorial indexes set them, an entry's department stands over its
+	 * headline in the muted capitals a repeated label takes (D32), the date beside it, and the writer's name under the
+	 * standfirst in plain small type (D58);
 	 * Masonry lets the columns run to their own heights under the same rules; Image left, Image right and Alternating set
 	 * a 3:2 picture beside each entry's text. Pictures are optional everywhere: an entry without one reads complete.
 	 *
@@ -120,22 +122,18 @@
 								</div>
 							{/if}
 							<div class="posts__body">
-								<!-- An entry with no title has no headline link: a link with no words would name nothing. -->
-								{#if has(item.title)}<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>{/if}
-								{#if dated || authored || filed}
-									<p class={['posts__meta', so_o?.cardMeta]}>
+								{#if filed || dated}
+									<p class={['posts__kicker', so_o?.cardMeta]}>
+										{#if filed}<span class={['posts__category', so_o?.cardCategory]}>{item.category}</span>{/if}
 										{#if dated}
 											<span class="posts__date">{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
 										{/if}
-										{#if filed || authored}
-											<span class="posts__credit">
-												{#if filed}<span class={['posts__category', so_o?.cardCategory]}>{item.category}</span>{/if}
-												{#if authored}<span class="posts__byline">{item.byline}</span>{/if}
-											</span>
-										{/if}
 									</p>
 								{/if}
+								<!-- An entry with no title has no headline link: a link with no words would name nothing. -->
+								{#if has(item.title)}<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>{/if}
 								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+								{#if authored}<p class={['posts__byline', so_o?.cardByline]}>{item.byline}</p>{/if}
 								{#if cue}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
 							</div>
 						</article>
@@ -228,7 +226,7 @@
 		min-width: 0;
 	}
 
-	/* An entry: the picture, then the kicker, headline, standfirst and the byline with its date in small capitals. */
+	/* An entry: the picture, then the department and date, the headline, the standfirst and the byline. */
 	.posts__card {
 		position: relative;
 		display: flex;
@@ -299,15 +297,14 @@
 	.posts__text:where(.posts__card--lead:not(.posts__card--pictured) *) {
 		max-width: var(--so-container-reading);
 	}
-	/* The meta line, small capitals in the label face under the standfirst: the category in red, the byline in its
-	   headline's ink and the date a step quieter beside them in the ground's muted ink, so the name reads first (REVIEW.md
-	   D7, D11). */
-	.posts__meta {
-		order: 3;
+	/* Over the headline, the department and the date in the label face's tracked capitals and the ground's muted ink: a
+	   label every entry repeats, so the title reads first (REVIEW.md D7, D32, D58). */
+	.posts__kicker {
+		order: 0;
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--so-space-2xs) var(--so-space-sm);
-		margin-block-start: var(--so-space-sm);
+		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -315,19 +312,15 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		font-variant-numeric: tabular-nums;
-	}
-	.posts__credit {
-		order: 0;
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--so-space-2xs) var(--so-space-sm);
-	}
-	.posts__category {
-		color: var(--so-color-brand);
-	}
-	.posts__date {
-		order: 1;
 		color: var(--so-color-muted);
+	}
+	/* Under the standfirst, the writer's name in plain small type and the headline's ink (D58). */
+	.posts__byline {
+		order: 3;
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 	}
 	/* Its arrow stands out of the flow in the room kept after the words, so the hover's line marks the words alone
 	   (REVIEW.md D21). */
@@ -351,14 +344,13 @@
 		content: '←' / '';
 	}
 
-	/* The dark ground: kickers in the light red, the date in the paper ink at 80 per cent (its small print's muted ink),
-	   the standfirst in the ground's own ink (REVIEW.md D7, D8). */
+	/* The dark ground: the section's kicker and the cue in the light red, an entry's department and date in the paper
+	   ink at 80 per cent (its small print's muted ink), the standfirst in the ground's own ink (REVIEW.md D7, D8). */
 	:where(.posts--tone-inverse) .posts__eyebrow,
-	:where(.posts--tone-inverse) .posts__category,
 	:where(.posts--tone-inverse) .posts__more {
 		color: var(--so-color-accent);
 	}
-	:where(.posts--tone-inverse) .posts__date {
+	:where(.posts--tone-inverse) .posts__kicker {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
@@ -389,22 +381,6 @@
 	.posts__item:where(.posts--layout-masonry *) {
 		break-inside: avoid;
 		padding-block-end: var(--so-space-2xl);
-	}
-
-	/* The index on a phone or in a narrow slot: the dateline leads each row, over its headline, as it heads the row's
-	   start column on a wider page; rows keep the item tier, space.2xl, as they do at every width. */
-	@container posts (max-width: 679.98px) {
-		:where(.posts--layout-standard, .posts--layout-text) .posts__meta {
-			display: contents;
-		}
-		:where(.posts--layout-standard, .posts--layout-text) .posts__date {
-			order: -1;
-			margin-block-end: var(--so-space-xs);
-		}
-		:where(.posts--layout-standard, .posts--layout-text) .posts__credit {
-			order: 3;
-			margin-block-start: var(--so-space-sm);
-		}
 	}
 
 	/*
@@ -507,15 +483,19 @@
 		:where(.posts--layout-standard, .posts--layout-text) .posts__text {
 			grid-area: 3 / 2;
 		}
-		:where(.posts--layout-standard, .posts--layout-text) .posts__meta {
+		/* The date leaves the department's line for the rail; the department stays over the headline. */
+		:where(.posts--layout-standard, .posts--layout-text) .posts__kicker {
 			display: contents;
+		}
+		:where(.posts--layout-standard, .posts--layout-text) .posts__category {
+			grid-area: 1 / 2;
+			margin-block-end: var(--so-space-xs);
 		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__date {
 			grid-area: 1 / 1 / span 5;
 		}
-		:where(.posts--layout-standard, .posts--layout-text) .posts__credit {
+		:where(.posts--layout-standard, .posts--layout-text) .posts__byline {
 			grid-area: 4 / 2;
-			margin-block-start: var(--so-space-sm);
 		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__more {
 			grid-area: 5 / 2;
@@ -536,7 +516,10 @@
 		:where(.posts--undated) .posts__text {
 			grid-area: 3 / 1;
 		}
-		:where(.posts--undated) .posts__credit {
+		:where(.posts--undated) .posts__category {
+			grid-area: 1 / 1;
+		}
+		:where(.posts--undated) .posts__byline {
 			grid-area: 4 / 1;
 		}
 		:where(.posts--undated) .posts__more {

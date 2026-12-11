@@ -483,7 +483,7 @@
 		},
 		"cardMeta": {
 			"nodeId": "cardMeta",
-			"label": "Date and author",
+			"label": "Department and date",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -492,6 +492,14 @@
 		"cardText": {
 			"nodeId": "cardText",
 			"label": "Card excerpt",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardByline": {
+			"nodeId": "cardByline",
+			"label": "Author",
 			"styleControls": [
 				"textStyle",
 				"color"
