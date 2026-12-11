@@ -383,7 +383,7 @@
 		display: inline-block;
 		width: 0.8em;
 		height: 0.8em;
-		margin-inline-start: 0.3em;
+		margin-inline-start: var(--so-space-2xs);
 		vertical-align: -0.05em;
 		color: var(--so-color-brand);
 	}
