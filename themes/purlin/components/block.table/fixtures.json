@@ -1,0 +1,39 @@
+{
+	"captioned-with-row-headings": {
+		"props": {
+			"caption": "A caption naming the table",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{ "id": "col_service", "label": "Service" },
+					{ "id": "col_days", "label": "Days" },
+					{ "id": "col_cover", "label": "Cover" },
+					{ "id": "col_fee", "label": "Fee", "align": "end" }
+				],
+				"rows": [
+					{ "id": "r1", "cells": { "col_service": [{ "text": "First service" }], "col_days": [{ "text": "Every day" }], "col_cover": [{ "text": "The whole area" }], "col_fee": [{ "text": "$0.00" }] } },
+					{ "id": "r2", "cells": { "col_service": [{ "text": "Second service" }], "col_days": [{ "text": "Weekdays" }], "col_cover": [{ "text": "Two towns" }], "col_fee": [{ "text": "$0.00" }] } },
+					{ "id": "r3", "cells": { "col_service": [{ "text": "Third service" }], "col_days": [{ "text": "Saturdays" }], "col_cover": [{ "text": "One town" }], "col_fee": [{ "text": "$0.00" }] } }
+				]
+			}
+		}
+	},
+	"wide-and-long": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{ "id": "a", "label": "A longer column heading that wraps" },
+					{ "id": "b", "label": "Second" },
+					{ "id": "c", "label": "Third" },
+					{ "id": "d", "label": "Fourth" },
+					{ "id": "e", "label": "Fifth", "align": "end" }
+				],
+				"rows": [
+					{ "id": "r1", "cells": { "a": [{ "text": "A long row heading that runs over more than one line on a phone" }], "b": [{ "text": "A value" }], "c": [{ "text": "Another value that is longer than the rest" }], "d": [{ "text": "1,250" }], "e": [{ "text": "12.50" }] } },
+					{ "id": "r2", "cells": { "a": [{ "text": "Short" }], "b": [{ "text": "A value" }], "c": [{ "text": "A value" }], "d": [{ "text": "980" }], "e": [{ "text": "8.00" }] } }
+				]
+			}
+		}
+	}
+}

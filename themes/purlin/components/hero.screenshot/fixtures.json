@@ -1,0 +1,135 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"frameTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"picture": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "Tools laid out beside a copper pipe joint"
+			},
+			"frameTitle": "Recent job: kitchen sink",
+			"caption": "A recent kitchen job in Harbour Bay."
+		}
+	},
+	"plain-frame": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-pipework",
+				"alt": "Pipework along a utility room wall"
+			}
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"centred-intro": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-bathroom",
+				"alt": "A fitted bathroom"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"inverse-picture": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "A kitchen sink"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"split-narrow-heading": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	}
+}

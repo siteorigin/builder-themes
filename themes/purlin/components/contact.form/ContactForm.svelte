@@ -1,0 +1,882 @@
+<script>
+	/**
+	 * Contact form, plain: an eyebrow, a heading and supporting copy, then the form's fields, an optional privacy notice
+	 * and the send button, with the form's own messages under it. It keeps the contract and carries no design: redesign
+	 * it in the theme's own language.
+	 *
+	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
+	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
+	 * service's HTTPS endpoint (or one of the site's own /api/ endpoints), to Web3Forms or to Netlify Forms, and cannot
+	 * send until it is connected, while two fields share a name, or while a question has nothing to choose. Without
+	 * JavaScript it is an ordinary post the browser checks; with it, the form checks each field, says what is wrong under
+	 * it and moves to the first, then sends in the background and says how it went. A honeypot catches most bots, and a
+	 * Turnstile site key adds Cloudflare's check for a service that verifies it. Once sent it can take the visitor to a
+	 * page of the site or a web address, and it tells the site's analytics (siteorigin:form-submitted, by form name) and
+	 * the site's draft keeper (data-keep-draft, draftsendstart, draftsendfailed, draftsendstate).
+	 */
+	import { flushSync, tick } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { page } from '$app/state';
+	import { afterNavigate } from '$app/navigation';
+	import { has, isDate } from '../runtime/util.js';
+	import { visitorText } from '../runtime/visitor-text.js';
+	import { siteAddress } from '../runtime/site-address.js';
+	import SoRichText from '../runtime/RichText.svelte';
+	import SoLink from '../runtime/Link.svelte';
+	import SoTurnstile from '../runtime/Turnstile.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'Send us a message',
+		headingLevel = 'h2',
+		lead = 'A sentence on what to include in a message and how soon you reply.',
+		provider = 'endpoint',
+		endpoint = '',
+		accessKey = '',
+		turnstileSiteKey = '',
+		formName = 'contact',
+		fields,
+		submitLabel = '',
+		successMessage = '',
+		errorMessage = '',
+		privacyNotice = [],
+		redirect = null,
+		fallbackLabel = '',
+		fallbackLink = null,
+		variant_tone = 'default',
+		variant_frame = 'open',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const uid = $props.id();
+	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
+	let visits = 0;
+	// Set while the page after sending waits for the analytics' reports (count).
+	let leaving = null;
+	// The visitor moved on: a send's wait for the page after sending no longer holds this form back.
+	afterNavigate(() => (visits++, (leaving = null)));
+	let status = $state('idle');
+	// What is wrong with each field, by its position, from the last attempt to send.
+	let problems = $state({});
+	// The browser checks the fields until the page is live; from then on the form does, so it can say what is wrong.
+	let live = $state(false);
+	// The visitor's own date, once the page is live: a date field whose earliest date is "today" takes the day it is
+	// filled in, never the day the site was built, so without JavaScript it has no earliest date. A form left open past
+	// midnight moves it on when a date field is focused, so its picker offers the right days, and again when it is sent.
+	let today = $state();
+	$effect(() => {
+		live = true;
+		today = localDay();
+	});
+	// What the form says of its own progress, in the language of the page.
+	const text = visitorText();
+
+	const HONEYPOT = { endpoint: '_gotcha', web3forms: 'botcheck', netlify: 'bot-field' };
+	// Names the services or the form itself use; a visible field never takes one of them.
+	const RESERVED = ['_gotcha', 'botcheck', 'bot-field', 'form-name', 'access_key', 'subject', 'from_name', 'redirect', 'cf-turnstile-response'];
+	const AUTOCOMPLETE = { email: 'email', tel: 'tel', url: 'url' };
+	// The short answers an input of their own type takes; any other is text.
+	const INPUT_TYPES = ['email', 'tel', 'url', 'number', 'date', 'time'];
+	// Answers typed exactly as they are written: never corrected, capitalised, or left with a space at either end.
+	const VERBATIM = ['email', 'url'];
+	const honeypot = $derived(HONEYPOT[provider] ?? '_gotcha');
+	const key = $derived(String(accessKey ?? '').trim());
+	const netlifyName = $derived(String(formName ?? '').trim());
+	const action = $derived(provider === 'web3forms' ? 'https://api.web3forms.com/submit' : provider === 'endpoint' ? endpointAction(endpoint) : undefined);
+	const connected = $derived(provider === 'netlify' ? !!netlifyName : provider === 'web3forms' ? !!key : !!action);
+	// Turnstile's site key, while the form sends to a service that can verify its token. The check itself, once it is there.
+	const siteKey = $derived(connected && /^https:\/\//i.test(action ?? '') ? String(turnstileSiteKey ?? '').trim() : '');
+	let check = $state();
+	// Until the page is live a form with the check cannot send: the browser would post it without a token.
+	const unchecked = $derived(!!siteKey && !live);
+	// The key each answer is sent under. Two answers under one key reach the service as one field twice.
+	// Netlify Forms keeps every answer to a group of checkboxes only under a list's name, which ends in [].
+	const names = $derived((fields ?? []).map((field, i) => fieldName(field, i) + (provider === 'netlify' && field?.type === 'checkboxes' ? '[]' : '')));
+	const ambiguous = $derived(new Set(names.map((name) => name.replace(/\[\]$/, ''))).size < names.length);
+	// A required question with no choices could not be answered, and an optional one asks nothing.
+	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
+	const ready = $derived(connected && !ambiguous && !unchoosable);
+	// A hidden field is sent with the answers and never shown.
+	const isHidden = (field) => field?.type === 'hidden';
+
+	// The line under the form: why it cannot send yet, or how sending went.
+	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
+	const noticeKind = $derived(!ready ? 'setup' : status);
+
+	// A file travels as one of the form's parts, which a form without one has no need of.
+	const sendsFiles = $derived((fields ?? []).some((field) => field?.type === 'file'));
+	// Where the visitor goes once their message is sent, or undefined to stay and read the sent message.
+	const destination = $derived(destinationOf(redirect));
+	// Without JavaScript the service answers the post itself. Netlify Forms shows the page of the site the form's action
+	// names, and Web3Forms goes to a full HTTPS address it is given; the form never posts the answers anywhere else.
+	const nativeAction = $derived(provider === 'netlify' && destination && !/^https?:/i.test(destination) ? sitePath(destination) : action);
+	const nativeRedirect = $derived(provider === 'web3forms' ? fullAddress(redirect) : undefined);
+
+	// A page of the site (through resolve(), so the site also works under a sub-path) or a web address. An email address,
+	// a phone number or a place on this page is nowhere to go after sending.
+	function destinationOf(link) {
+		const address = typeof link?.href === 'string' ? link.href.trim() : '';
+		if (address.startsWith('/') && !address.startsWith('//')) return resolve(address);
+		try {
+			const url = new URL(address);
+			return (url.protocol === 'https:' || url.protocol === 'http:') && !!url.hostname ? url.href : undefined;
+		} catch {
+			return undefined;
+		}
+	}
+
+	// The page after sending as a full HTTPS address, for Web3Forms: a web address as it is, or a page of the site at the
+	// site's address (its Public URL, with any sub-path), which a site without one has none of. The link's own path, not
+	// resolve()'s, so the sub-path comes from the address alone, in the editor's preview too.
+	function fullAddress(link) {
+		const address = typeof link?.href === 'string' ? link.href.trim() : '';
+		const ofSite = address.startsWith('/') && !address.startsWith('//');
+		try {
+			const url = new URL(ofSite ? (siteAddress ? siteAddress.replace(/\/+$/, '') + address : '') : address);
+			return url.protocol === 'https:' && !!url.hostname ? url.href : undefined;
+		} catch {
+			return undefined;
+		}
+	}
+
+	// A page of the site as a path from its root, which resolve() may give relative to the page being rendered.
+	function sitePath(address) {
+		const url = new URL(address, page.url);
+		return url.pathname + url.search + url.hash;
+	}
+
+	/**
+	 * Tells the site's analytics that a message went (the published website's integrations listen on the document), by
+	 * the form's name, never by an answer. A service may hand over its report as a promise: the page after sending waits
+	 * for those a moment, so leaving does not cut a report off, and never longer.
+	 */
+	function count() {
+		const reports = [];
+		const detail = { form: netlifyName || 'contact', waitUntil: (report) => void reports.push(report) };
+		// The prototype method, in case a form on the page is named "dispatchEvent" (the document's named forms outweigh it).
+		EventTarget.prototype.dispatchEvent.call(document, new CustomEvent('siteorigin:form-submitted', { detail }));
+		return reports.length ? Promise.race([Promise.allSettled(reports), new Promise((done) => setTimeout(done, 1000))]) : null;
+	}
+
+	// Takes the visitor to the page after sending, unless they have since moved on: to another page, or away and back to
+	// this one.
+	function leave(form, from) {
+		if (destination && form.isConnected && location.href === from.href && visits === from.visits) location.assign(destination);
+	}
+
+	// Where an endpoint form sends: a form service's full HTTPS address, or one of the site's own API endpoints
+	// (/api/contact), which a Node.js server runs, resolved against where the site is published.
+	function endpointAction(value) {
+		const address = String(value ?? '').trim();
+		if (/^\/api(?:\/[A-Za-z0-9._~-]+)+\/?$/.test(address) && !address.split('/').some((part) => part === '.' || part === '..')) return resolve(address);
+		try {
+			const url = new URL(address);
+			return url.protocol === 'https:' && !!url.hostname ? address : undefined;
+		} catch {
+			return undefined;
+		}
+	}
+
+	function fieldName(field, i) {
+		const slug = (
+			String(field.name || field.label || '')
+				.toLowerCase()
+				.normalize('NFC')
+				.match(/(?:[\p{L}\p{N}]\p{M}*|_)+/gu) ?? []
+		).join('-');
+		const name = slug || 'field-' + (i + 1);
+		return RESERVED.includes(name) ? name + '-field' : name;
+	}
+
+	// The answers a single-choice field offers: each one's id, its label and the value it is sent as. The key keeps a
+	// ticked radio button with its choice when the choices are reordered.
+	function choicesOf(field) {
+		const keys = new Set();
+		return (Array.isArray(field?.options) ? field.options : [])
+			.filter((choice) => choice && String(choice.label ?? '').trim())
+			.map((choice, j) => {
+				const id = String(choice.id ?? '');
+				let key = id;
+				for (let n = j; !key || keys.has(key); n++) key = '#' + n;
+				keys.add(key);
+				return { id, key, label: String(choice.label), value: String(choice.value || choice.label) };
+			});
+	}
+
+	// The field's own control: its input, or the first radio button of its group, whose validity is the group's.
+	const controlOf = (form, i) => form.querySelector('[data-field="' + i + '"]');
+	// What the browser says is wrong with a field's answer, or '' when nothing is. Its words are in the browser's
+	// language, which the page cannot read, so where they show they claim none and take their own direction.
+	function problemOf(form, i) {
+		const control = controlOf(form, i);
+		// A group of checkboxes is answered by any one of them. The browser would require every box, so none is marked
+		// required and the form checks the group, in the page's own words.
+		if (fields?.[i]?.type === 'checkboxes') return fields[i].required && control && !control.closest('fieldset').querySelector(':checked') ? text().formChooseSome : '';
+		return control && !control.validity.valid ? control.validationMessage : '';
+	}
+	// A date field's earliest and latest dates, and a number field's least and greatest numbers, as the browser's own
+	// min and max, which it checks with JavaScript or without. A limit that is not a date or a number is left out, and so
+	// is a fixed pair the wrong way round. An earliest date of "today" past the latest date leaves no date to choose,
+	// which the visitor is told when they choose one.
+	const limits = $derived((fields ?? []).map(limitsOf));
+	function limitsOf(field) {
+		const clean = (value) => String(value ?? '').trim();
+		if (field?.type === 'date') {
+			const earliest = clean(field.minDate);
+			const latest = isDate(clean(field.maxDate)) ? clean(field.maxDate) : undefined;
+			if (earliest.toLowerCase() === 'today') return { min: today, max: latest };
+			const min = isDate(earliest) ? earliest : undefined;
+			return min && latest && min > latest ? {} : { min, max: latest };
+		}
+		if (field?.type === 'number') {
+			const number = (value) => (/^-?(?:\d+(?:\.\d+)?|\.\d+)(?:e[-+]?\d+)?$/i.test(clean(value)) && Number.isFinite(Number(clean(value))) ? clean(value) : undefined);
+			const [min, max] = [number(field.minNumber), number(field.maxNumber)];
+			return min !== undefined && max !== undefined && Number(min) > Number(max) ? {} : { min, max };
+		}
+		return {};
+	}
+	// The visitor's date as a date field writes it (2026-03-14), in their own time zone.
+	function localDay() {
+		const now = new Date();
+		return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n, k) => String(n).padStart(k ? 2 : 4, '0')).join('-');
+	}
+
+	// The line under a visible field's control that says what it takes ("Weekdays only"), or '' for none.
+	const hintOf = (field) => (isHidden(field) ? '' : String(field?.hint ?? '').trim());
+	// The first field a visitor fills in: while the form cannot send, it is described by the reason too.
+	const firstShown = $derived((fields ?? []).findIndex((field) => !isHidden(field)));
+	// A sheet with an introduction carries the not-connected notice under its heading rather than above its first field.
+	const sheetIntro = $derived(variant_frame === 'sheet' && (has(eyebrow) || has(heading) || has(lead)));
+	// The ids of what describes a field's control: why the form cannot send yet (first field only), its hint, then what
+	// is wrong with it.
+	const describedBy = (field, i) => [!ready && i === firstShown && uid + '-setup', hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error'].filter(Boolean).join(' ') || undefined;
+
+	// The sent or error message describes the last attempt; once the visitor edits again it no longer does. A field
+	// that was wrong keeps saying what is wrong with it now, and loses its message as soon as its answer is right.
+	function edited(i, event) {
+		if (status === 'sent' || status === 'error') status = 'idle';
+		if (!problems[i]) return;
+		const problem = problemOf(event.currentTarget.form, i);
+		if (problem) problems[i] = problem;
+		else delete problems[i];
+	}
+
+	// An email address pasted with a space at either end would fail the browser's check, so the field drops it when
+	// the visitor moves on. Only the ends: the address's own case and characters are left as typed.
+	function trimmed(i, event) {
+		const input = event.currentTarget;
+		if (input.value === input.value.trim()) return;
+		input.value = input.value.trim();
+		edited(i, event);
+	}
+
+	async function submit(event) {
+		event.preventDefault();
+		if (!ready || status === 'sending' || leaving) return;
+		const form = event.currentTarget;
+		// The visit the message is sent from: a reply that comes once the visitor has moved on never takes them elsewhere.
+		const from = { href: location.href, visits };
+		// A form left open past midnight: an earliest date of "today" moves on, and reaches the fields' own limits (a
+		// focus may have moved it on in this same task without them), before the answers are checked.
+		flushSync(() => (today = localDay()));
+		// Every field's problem at once, then focus on the first, which reads its label and its problem.
+		const found = {};
+		(fields ?? []).forEach((_, i) => {
+			const problem = problemOf(form, i);
+			if (problem) found[i] = problem;
+		});
+		problems = found;
+		const first = Object.keys(found)[0];
+		if (first !== undefined) {
+			if (status === 'sent' || status === 'error') status = 'idle';
+			await tick();
+			controlOf(form, first)?.focus();
+			return;
+		}
+		// With Turnstile's check, nothing goes without a token of its own: the check says what is missing, and has focus.
+		const token = siteKey ? check?.take() : '';
+		if (siteKey && !token) {
+			if (status === 'sent' || status === 'error') status = 'idle';
+			await tick();
+			check?.focus();
+			return;
+		}
+		// The site's layout keeps the message as on its way from here until the reset, or draftsendfailed, says how it went.
+		EventTarget.prototype.dispatchEvent.call(form, new Event('draftsendstart', { bubbles: true }));
+		// The message as sent. The fields stay read-only until the reply, so the reset after a successful
+		// send can never discard something the visitor typed in the meantime.
+		const data = new FormData(form);
+		// Bots fill in every field; people never see this one. Drop the message quietly.
+		if (data.get(honeypot)) {
+			HTMLFormElement.prototype.reset.call(form);
+			status = 'sent';
+			check?.renew();
+			return;
+		}
+		if (provider === 'web3forms') {
+			// Where Web3Forms sends a visitor without JavaScript; here the form goes there itself once it hears back.
+			data.delete('redirect');
+			// Web3Forms takes a question once: a group of checkboxes goes as its ticked answers on one line.
+			(fields ?? []).forEach((field, i) => field?.type === 'checkboxes' && data.has(names[i]) && data.set(names[i], data.getAll(names[i]).join(', ')));
+		}
+		// A chooser nobody used still adds an unnamed, empty file. Leave it out, so a service whose plan takes no files
+		// still takes the message; a chosen file keeps its name and goes, empty or not.
+		const sent = new FormData();
+		for (const [key, value] of data) if (typeof value === 'string' || value.name || value.size) sent.append(key, value);
+		if (token) sent.set('cf-turnstile-response', token);
+		const attached = [...sent.values()].some((value) => typeof value !== 'string');
+		status = 'sending';
+		try {
+			const response =
+				provider === 'netlify'
+					? await fetch(
+							location.pathname,
+							// A file goes as one of the form's parts, with the boundary the browser gives them.
+							attached ? { method: 'POST', body: sent } : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(sent).toString() }
+						)
+					: await fetch(action, { method: 'POST', headers: { Accept: 'application/json' }, body: sent });
+			if (!response.ok) throw new Error(String(response.status));
+			// The prototype method, in case a field is named "reset".
+			HTMLFormElement.prototype.reset.call(form);
+			status = 'sent';
+		} catch {
+			status = 'error';
+			// Heard by the site's layout even after the form has left the page. The prototype method, in case a field
+			// is named "dispatchEvent".
+			EventTarget.prototype.dispatchEvent.call(form, new Event('draftsendfailed'));
+			return;
+		} finally {
+			// The service has used the token, however it answered.
+			check?.renew();
+		}
+		// Only a message the service took: never a failed send, a refused one, or the honeypot's quiet drop above.
+		const reported = count();
+		if (reported && destination) {
+			// The visitor is on their way to the page after sending: nothing else is sent meanwhile.
+			const wait = (leaving = {});
+			await reported;
+			if (leaving === wait) leaving = null;
+		}
+		leave(form, from);
+	}
+</script>
+
+{#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
+
+<!-- Read with its control. The browser's words claim no language; a group of checkboxes says what is missing in the
+     page's own. -->
+{#snippet fieldError(i)}{#if problems[i]}<p class="so-form__error" id={uid + '-' + i + '-error'}>{#if fields?.[i]?.type === 'checkboxes'}{problems[i]}{:else}<bdi lang="" dir="auto">{problems[i]}</bdi>{/if}</p>{/if}{/snippet}
+
+<!-- What the field takes, under its control and read with it (describedBy). -->
+{#snippet hint(field, i)}{#if hintOf(field)}<p class="so-form__hint" id={uid + '-' + i + '-hint'}>{hintOf(field)}</p>{/if}{/snippet}
+
+<!-- A text field's own control. While a message sends, a text field is read-only; a dropdown or a file chooser, which
+     cannot be, is disabled. A chosen file cannot be given back to a page, so it is no part of a kept draft. -->
+{#snippet control(field, i)}
+	{#if field.type === 'textarea'}
+		<textarea
+			class={['so-form__control', so_o?.field]}
+			id={uid + '-' + i}
+			name={names[i]}
+			data-field={i}
+			data-draft-field={field.id ?? i}
+			required={field.required}
+			readonly={status === 'sending'}
+			aria-invalid={problems[i] ? 'true' : undefined}
+			aria-describedby={describedBy(field, i)}
+			rows="5"
+			placeholder={field.placeholder || undefined}
+			oninput={(event) => edited(i, event)}
+		></textarea>
+	{:else if field.type === 'select'}
+		<select
+			class={['so-form__control', so_o?.field]}
+			id={uid + '-' + i}
+			name={names[i]}
+			data-field={i}
+			data-draft-field={field.id ?? i}
+			required={field.required}
+			disabled={status === 'sending'}
+			aria-invalid={problems[i] ? 'true' : undefined}
+			aria-describedby={describedBy(field, i)}
+			oninput={(event) => edited(i, event)}
+		>
+			<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
+			<option value="">{field.placeholder || text().formChoose}</option>
+			{#each choicesOf(field) as choice (choice.key)}
+				<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
+			{/each}
+		</select>
+	{:else if field.type === 'file'}
+		<input
+			class={['so-form__control', so_o?.field]}
+			id={uid + '-' + i}
+			type="file"
+			name={names[i]}
+			data-field={i}
+			accept={String(field.accept ?? '').trim() || undefined}
+			required={field.required}
+			disabled={status === 'sending'}
+			aria-invalid={problems[i] ? 'true' : undefined}
+			aria-describedby={describedBy(field, i)}
+			oninput={(event) => edited(i, event)}
+		/>
+	{:else}
+		<input
+			class={['so-form__control', so_o?.field]}
+			id={uid + '-' + i}
+			type={INPUT_TYPES.includes(field.type) ? field.type : 'text'}
+			name={names[i]}
+			data-field={i}
+			data-draft-field={field.id ?? i}
+			required={field.required}
+			readonly={status === 'sending'}
+			aria-invalid={problems[i] ? 'true' : undefined}
+			aria-describedby={describedBy(field, i)}
+			autocomplete={AUTOCOMPLETE[field.type] ?? (names[i] === 'name' ? 'name' : undefined)}
+			inputmode={field.type === 'number' ? 'decimal' : undefined}
+			step={field.type === 'number' ? 'any' : undefined}
+			min={limits[i]?.min}
+			max={limits[i]?.max}
+			onfocus={field.type === 'date' ? () => (today = localDay()) : undefined}
+			spellcheck={VERBATIM.includes(field.type) ? 'false' : undefined}
+			autocapitalize={VERBATIM.includes(field.type) ? 'none' : undefined}
+			placeholder={field.placeholder || undefined}
+			oninput={(event) => edited(i, event)}
+			onblur={VERBATIM.includes(field.type) ? (event) => trimmed(i, event) : undefined}
+		/>
+	{/if}
+{/snippet}
+
+<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
+     yet or how sending goes, and an error. Empty, they show nothing. While the form cannot send, they come before it,
+     so the reason is read before the first field; otherwise under the button. -->
+{#snippet messages()}
+	<div class={['so-form__messages', !ready && 'so-form__messages--before']}>
+		<p class={['so-form__status', `so-form__status--${noticeKind}`]} id={!ready ? uid + '-setup' : undefined} role="status">{notice}</p>
+		<!-- While the form cannot send, another way to reach the business, when the page gives one (the call card). -->
+		{#if !ready && has(fallbackLabel) && has(fallbackLink?.href)}<SoLink data-so-text={so_text?.('fallbackLabel')} link={fallbackLink} appearance="plain" class="so-form__fallback">{fallbackLabel}</SoLink>{/if}
+		<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+	</div>
+{/snippet}
+
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--frame-${variant_frame}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['so-form__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+		<div class="so-form__intro">
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
+		{#if has(heading)}
+			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+			{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+			{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+			{/if}
+		{/if}
+		<!-- On a sheet, a form that cannot send says so under its heading, before its instructions. -->
+		{#if !ready && sheetIntro}{@render messages()}{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>
+		{/if}
+		<div class="so-form__body">
+		{#if !ready && !sheetIntro}{@render messages()}{/if}
+		<form
+			class={['so-form__form', so_o?.form]}
+			method="POST"
+			action={nativeAction}
+			enctype={sendsFiles ? 'multipart/form-data' : undefined}
+			data-project-endpoint={provider === 'endpoint' && action && !/^https:/i.test(action) ? '' : undefined}
+			name={provider === 'netlify' ? netlifyName : undefined}
+			data-netlify={provider === 'netlify' ? 'true' : undefined}
+			netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
+			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+			aria-busy={status === 'sending'}
+			novalidate={live || undefined}
+			data-keep-draft
+			ondraftsendstate={(event) => (status = event.detail === 'sending' ? 'sending' : 'idle')}
+			onsubmit={submit}
+		>
+			{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
+			{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
+			{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
+			{#each fields as field, i (field.id)}
+				{#if field.type === 'choice' || field.type === 'checkboxes'}
+					<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
+					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
+					     group is required: a required checkbox would have to be ticked itself. -->
+					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+						{#each choicesOf(field) as choice, j (choice.key)}
+							<label class="so-form__option">
+								<input
+									class="so-form__toggle"
+									type={field.type === 'choice' ? 'radio' : 'checkbox'}
+									name={names[i]}
+									value={choice.value}
+									data-field={j === 0 ? i : undefined}
+									data-draft-field={field.id ?? i}
+									data-draft-choice={choice.id || undefined}
+									required={field.type === 'choice' && field.required}
+									aria-describedby={describedBy(field, i)}
+									oninput={(event) => edited(i, event)}
+								/>
+								<span class={['so-form__box', field.type === 'choice' ? 'so-form__box--radio' : 'so-form__box--check']} aria-hidden="true"></span>
+								<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
+							</label>
+						{/each}
+						{@render hint(field, i)}
+						{@render fieldError(i)}
+					</fieldset>
+				{:else if isHidden(field)}
+					<!-- Never shown: its value, else the page it is sent from, as the router has it now. -->
+					<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
+				{:else if field.type === 'checkbox'}
+					<div class="so-form__field">
+						<label class="so-form__option">
+							<input
+								class="so-form__toggle"
+								id={uid + '-' + i}
+								type="checkbox"
+								name={names[i]}
+								value="yes"
+								data-field={i}
+								data-draft-field={field.id ?? i}
+								required={field.required}
+								disabled={status === 'sending'}
+								aria-invalid={problems[i] ? 'true' : undefined}
+								aria-describedby={describedBy(field, i)}
+								oninput={(event) => edited(i, event)}
+							/>
+							<span class="so-form__box so-form__box--check" aria-hidden="true"></span>
+							<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
+						</label>
+						{@render hint(field, i)}
+						{@render fieldError(i)}
+					</div>
+				{:else}
+					<div class="so-form__field">
+						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+						{@render control(field, i)}
+						{@render hint(field, i)}
+						{@render fieldError(i)}
+					</div>
+				{/if}
+			{/each}
+			<!-- The spam trap: hidden from people and their screen readers, filled in by bots. Web3Forms' is a checkbox, which
+			     is only sent when ticked. -->
+			<div class="so-form__trap so-visually-hidden" aria-hidden="true">
+				{#if provider === 'web3forms'}
+					<input type="checkbox" name={honeypot} tabindex="-1" autocomplete="off" />
+				{:else}
+					<label>{text().formHoneypot} <input type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
+				{/if}
+			</div>
+			{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+			{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
+			<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
+			<div class="so-form__actions">
+				<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
+					{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
+				</button>
+			</div>
+		</form>
+		{#if ready}{@render messages()}{/if}
+		</div>
+	</div>
+</section>
+
+<style>
+	/*
+	 * Purlin's contact form: squared fields with edges a control needs (3:1 against the field and the ground), labels above,
+	 * the hint and the error under the control. Heading and lead at the start edge beside the form from 1024 px. Not
+	 * connected, the button is quiet and the form says so in plain words before the first field: it never simulates a send.
+	 *
+	 * The request sheet (frame sheet) is the same form on one squared panel, like a job sheet on a clipboard: a brand
+	 * tab on its top edge, the heading over a hairline, then the questions closer together, the button last. It is what
+	 * a request page puts beside the call card.
+	 */
+	:where(.so-form--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.so-form--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.so-form--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	/* The colours the controls are drawn in. A field's edge is a control's edge, not a hairline: at least 3:1 against
+	   the field and the ground under it (WCAG 1.4.11). */
+	:where(.so-form) {
+		--so-form-ink: var(--so-color-text);
+		--so-form-muted: var(--so-color-muted);
+		--so-form-field: var(--so-color-surface);
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 62%, var(--so-color-surface));
+		--so-form-edge-hover: var(--so-color-text);
+		--so-form-raised: color-mix(in srgb, var(--so-color-text) 6%, var(--so-color-surface));
+		--so-form-tick: var(--so-color-brand);
+		--so-form-on-tick: var(--so-color-on-brand);
+		--so-form-error: var(--so-color-error);
+		--so-form-rule: var(--so-color-border);
+	}
+	.so-form {
+		container-type: inline-size; padding-block: var(--so-space-section); }
+	:where(.so-form--tone-inverse) {
+		--so-form-ink: var(--so-color-on-inverse);
+		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 62%, var(--so-color-inverse));
+		--so-form-edge-hover: var(--so-color-on-inverse);
+		--so-form-raised: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
+		--so-form-tick: var(--so-color-on-inverse);
+		--so-form-on-tick: var(--so-color-inverse);
+		--so-form-error: var(--so-color-error-on-inverse);
+		--so-form-rule: color-mix(in srgb, currentColor 26%, transparent);
+		color-scheme: dark;
+	}
+
+	.so-form__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.so-form__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 36rem; }
+	.so-form__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.so-form__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.so-form__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.so-form__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--so-form-muted); text-wrap: pretty; }
+	.so-form__body { display: flex; flex-direction: column; min-width: 0; max-width: 40rem; }
+	/* A form that cannot send yet says so before its first field, so nobody fills it in first; how sending goes is
+	   still said under the button. */
+	.so-form__messages:where(.so-form__messages--before:has(.so-form__status:not(:empty))) { margin-block-end: var(--so-space-lg); }
+	.so-form__messages:where(.so-form__intro > *) { margin-block: var(--so-space-xs); }
+
+	/* Labels above their controls, the control, then what it takes and what is wrong, each field a group of its own. */
+	.so-form__form { display: grid; gap: var(--so-space-lg); }
+	.so-form__field { display: grid; align-content: start; gap: var(--so-space-xs); min-width: 0; margin: 0; padding: 0; border: 0; }
+	.so-form__label { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: var(--so-text-h3-weight); color: var(--so-form-ink); }
+	.so-form__required { margin-inline-start: 0.2em; font-weight: var(--so-text-body-weight); color: var(--so-form-muted); }
+	.so-form__control {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		min-height: 3rem;
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border: 1.5px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--so-form-field);
+		color: var(--so-form-ink);
+		font: inherit;
+	}
+	.so-form__control::placeholder { color: var(--so-form-muted); opacity: 1; }
+	.so-form__control:where(textarea) { min-height: calc(5lh + 2 * var(--so-space-xs) + 3px); resize: vertical; }
+	/* A dropdown: the browser's own arrow is swapped for a square-cornered chevron at the end edge. */
+	.so-form__control:where(select) {
+		appearance: none;
+		padding-inline-end: calc(var(--so-space-sm) + 1.5rem);
+		background-image: linear-gradient(45deg, transparent 50%, var(--so-form-ink) 50%), linear-gradient(135deg, var(--so-form-ink) 50%, transparent 50%);
+		background-position: calc(100% - 1.1rem) 50%, calc(100% - 0.8rem) 50%;
+		background-size: 0.3rem 0.3rem;
+		background-repeat: no-repeat;
+		opacity: 1;
+	}
+	.so-form__control:where(select:dir(rtl)) { background-position: 0.8rem 50%, 1.1rem 50%; }
+	@media (forced-colors: active) { .so-form__control:where(select) { appearance: auto; background-image: none; } }
+	@media (hover: hover) {
+		.so-form__control:where(:hover:not([readonly], :disabled, [aria-invalid='true'])) { border-color: var(--so-form-edge-hover); }
+	}
+	.so-form__control:where(:focus-visible) { border-color: var(--so-form-ink); outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+	.so-form__control:where([readonly], :disabled) { background-color: var(--so-form-raised); opacity: 1; }
+	/* Wrong: a thicker edge in the error colour and the words under it, so it never rests on colour alone. */
+	.so-form__control:where([aria-invalid='true']) { border-color: var(--so-form-error); box-shadow: inset 0 0 0 1px var(--so-form-error); }
+	.so-form__control:where([type='email'], [type='tel'], [type='url']) { direction: ltr; }
+	/* In a right-to-left form those values keep left-to-right order but line up with the other fields' start edge: the
+	   control's own direction is left-to-right, so its end edge is the form's start edge. */
+	.so-form__control:where([type='email'], [type='tel'], [type='url']):where(:dir(rtl)) { text-align: end; }
+	.so-form__control:where([type='file']) { padding-block: var(--so-space-xs); cursor: pointer; }
+	.so-form__control:where([type='file'])::file-selector-button {
+		margin-inline-end: var(--so-space-sm);
+		padding: var(--so-space-2xs) var(--so-space-sm);
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-raised);
+		color: var(--so-form-ink);
+		font: inherit;
+		cursor: inherit;
+	}
+	.so-form__hint { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-form-muted); }
+	.so-form__error { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: var(--so-text-h3-weight); color: var(--so-form-error); }
+	:where(.so-form__form) > :global(.so-form__privacy) { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-form-muted); }
+	:where(.so-form__form) > :global(.so-form__privacy) :global(p) { margin: 0; }
+
+	/* The spam trap is out of sight and takes no room, so nothing measures it as a control. */
+	:where(.so-form__trap) input { width: 0; height: 0; margin: 0; padding: 0; border: 0; }
+
+	/* Choices: a row at least 44px tall, the whole row the target, a squared box (a round one for a single choice). */
+	.so-form__choices { min-inline-size: 0; gap: 0; }
+	:where(.so-form__choices) > .so-form__label { float: inline-start; width: 100%; padding: 0; margin-block-end: var(--so-space-2xs); }
+	.so-form__option { position: relative; display: flex; align-items: flex-start; gap: var(--so-space-sm); min-height: 44px; padding-block: var(--so-space-xs); cursor: pointer; }
+	:where(.so-form__choices:disabled) .so-form__option { cursor: default; }
+	.so-form__option-text { min-width: 0; line-height: var(--so-text-body-line-height); }
+	.so-form__toggle { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+	.so-form__box {
+		position: relative;
+		flex: none;
+		box-sizing: border-box;
+		width: 1.375rem;
+		height: 1.375rem;
+		margin-block-start: calc((1lh - 1.375rem) / 2);
+		border: 1.5px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-field);
+	}
+	.so-form__box:where(.so-form__box--radio) { border-radius: var(--so-radius-pill); }
+	.so-form__box:where(.so-form__box--check)::after {
+		content: '';
+		position: absolute;
+		inset-inline-start: 0.4rem;
+		inset-block-start: 0.1rem;
+		width: 0.38rem;
+		height: 0.7rem;
+		border: solid var(--so-form-on-tick);
+		border-width: 0;
+		border-inline-end-width: 2.5px;
+		border-block-end-width: 2.5px;
+		opacity: 0;
+		transform: rotate(45deg);
+	}
+	:where(.so-form__toggle:checked) + .so-form__box { border-color: var(--so-form-tick); background-color: var(--so-form-tick); }
+	:where(.so-form__toggle:checked) + .so-form__box:where(.so-form__box--check)::after { opacity: 1; }
+	:where(.so-form__toggle:checked) + .so-form__box:where(.so-form__box--radio) { box-shadow: inset 0 0 0 0.3rem var(--so-form-field); }
+	:where(.so-form__toggle:focus-visible) + .so-form__box { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+	:where(.so-form__toggle[aria-invalid='true']:not(:checked), .so-form__choices[aria-invalid='true'] .so-form__toggle:not(:checked)) + .so-form__box { border-color: var(--so-form-error); box-shadow: inset 0 0 0 1px var(--so-form-error); }
+	:where(.so-form__toggle:disabled:not(:checked)) + .so-form__box { background: var(--so-form-raised); }
+	@media (hover: hover) {
+		:where(.so-form__option:hover .so-form__toggle:not(:checked, :disabled)) + .so-form__box { border-color: var(--so-form-edge-hover); }
+	}
+	@media (forced-colors: active) {
+		.so-form__box { forced-color-adjust: none; border-color: CanvasText; background: Canvas; }
+		:where(.so-form__toggle:checked) + .so-form__box { border-color: Highlight; background: Highlight; }
+		.so-form__box:where(.so-form__box--check)::after { border-color: HighlightText; }
+		:where(.so-form__toggle:checked) + .so-form__box:where(.so-form__box--radio) { box-shadow: inset 0 0 0 0.3rem Canvas; }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.so-form__control { transition: border-color 150ms ease, background-color 150ms ease; }
+		.so-form__box { transition: border-color 150ms ease, background-color 150ms ease; }
+	}
+
+	/* Sending: the button sits under the last field. Not connected: it is quiet and does not answer the pointer, and the
+	   words below it say why. It never pretends to have sent anything. */
+	.so-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-md); margin-block-start: var(--so-space-xs); }
+	.so-form__send:where(:disabled) {
+		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 8%, transparent);
+		--so-btn-bg-hover: var(--so-btn-bg);
+		--so-btn-fg: var(--so-form-muted);
+		border-color: color-mix(in srgb, var(--so-form-ink) 18%, transparent);
+		cursor: not-allowed;
+	}
+	.so-form__send:where([aria-disabled='true']) { cursor: progress; }
+	@media (max-width: 599.98px) { :where(.so-form__actions) .so-form__send { width: 100%; } }
+
+	/* Both live regions stay in the page; only one with something to say takes room. */
+	.so-form__messages { display: grid; gap: 0; }
+	.so-form__messages:where(:not(.so-form__messages--before):has(.so-form__status:not(:empty))) { margin-block-start: var(--so-space-md); }
+	:where(.so-form__status:not(:empty)) + .so-form__status:where(:not(:empty)) { margin-block-start: var(--so-space-sm); }
+	.so-form__status { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	.so-form__status:where(:not(:empty)) {
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px solid var(--so-form-rule);
+		border-inline-start: 4px solid var(--so-form-tick);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-raised);
+		color: var(--so-form-ink);
+	}
+	.so-form__status:where(.so-form__status--setup) { border-inline-start-color: var(--so-color-accent); }
+	:where(.so-form__messages) :global(.so-form__fallback) {
+		justify-self: start;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-h3-weight);
+		color: var(--so-form-ink);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+		text-underline-offset: 0.25em;
+	}
+	@media (hover: hover) { :where(.so-form__messages) :global(.so-form__fallback:where(:hover)) { text-decoration-color: currentColor; } }
+	.so-form__status:where(.so-form__status--sent) { font-weight: var(--so-text-h3-weight); }
+	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--so-form-error); font-weight: var(--so-text-h3-weight); }
+
+	/* The request sheet: one column at any width, on a panel of its own with a brand tab along its top edge. */
+	:where(.so-form--frame-sheet) {
+		--so-form-panel: var(--so-color-surface);
+		--so-form-panel-edge: var(--so-color-border);
+	}
+	:where(.so-form--frame-sheet.so-form--tone-inverse) {
+		--so-form-panel: color-mix(in srgb, var(--so-color-on-inverse) 5%, var(--so-color-inverse));
+		--so-form-panel-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+	}
+	:where(.so-form--frame-sheet) .so-form__inner {
+		position: relative;
+		gap: var(--so-space-md);
+		max-width: min(46rem, 100% - 2 * var(--so-container-gutter));
+		padding: clamp(var(--so-space-md), 5cqi, var(--so-space-xl));
+		border: 1px solid var(--so-form-panel-edge);
+		border-block-start: 3px solid var(--so-surface-ink, var(--so-color-brand));
+		border-radius: var(--so-radius-lg);
+		background-color: var(--so-form-panel);
+		box-shadow: var(--so-shadow-sm);
+	}
+	:where(.so-form--frame-sheet) .so-form__intro { max-width: none; gap: var(--so-space-xs); padding-block-end: var(--so-space-md); border-block-end: 1px solid var(--so-form-rule); }
+	:where(.so-form--frame-sheet) .so-form__heading {
+		font-size: calc(var(--so-text-h3-size) * 1.2);
+		line-height: var(--so-text-h3-line-height);
+	}
+	:where(.so-form--frame-sheet) .so-form__lead { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
+	:where(.so-form--frame-sheet) .so-form__body { max-width: none; }
+	:where(.so-form--frame-sheet) .so-form__form { gap: var(--so-space-md); }
+	/* Who to reach comes first, then the job: the first question after the phone and email fields (and a choice right
+	   after them, such as how to reach you) starts under a hairline. */
+	:where(.so-form--frame-sheet) .so-form__field:where(:has(:is(input[type='tel'], input[type='email'])) + .so-form__field:not(.so-form__choices, :has(:is(input[type='tel'], input[type='email'])))),
+	:where(.so-form--frame-sheet) .so-form__field:where(:has(:is(input[type='tel'], input[type='email'])) + .so-form__choices + .so-form__field) {
+		margin-block-start: var(--so-space-xs);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--so-form-rule);
+	}
+	:where(.so-form--frame-sheet) .so-form__actions { margin-block-start: var(--so-space-sm); padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-form-rule); }
+	@media (forced-colors: active) { :where(.so-form--frame-sheet) .so-form__inner { border-block-start-color: CanvasText; } }
+
+	@container (min-width: 60rem) {
+		.so-form__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
+		.so-form__intro { grid-column: 1 / span 5; }
+		.so-form__body { grid-column: 6 / -1; max-width: 44rem; }
+		.so-form__intro:where(:only-child) { grid-column: 1 / -1; }
+		.so-form__body:where(:only-child) { grid-column: 1 / span 8; }
+		:where(.so-form--frame-sheet) .so-form__inner { grid-template-columns: minmax(0, 1fr); }
+		:where(.so-form--frame-sheet) .so-form__intro, :where(.so-form--frame-sheet) .so-form__body { grid-column: 1 / -1; max-width: none; }
+	}
+	@media (forced-colors: active) { .so-form__eyebrow::before { background: Highlight; } }
+</style>

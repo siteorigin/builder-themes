@@ -1,0 +1,38 @@
+{
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the map",
+			"caption": "A caption that says what the map shows."
+		}
+	},
+	"address": {
+		"props": {
+			"provider": "google",
+			"address": "1 Example Street, Harbour Bay",
+			"title": "A short title for the map",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"place-in-a-card": {
+		"props": {
+			"provider": "google",
+			"address": "1 Example Street, Harbour Bay",
+			"title": "Where to find us",
+			"caption": "Park at the front; the side gate is on the left."
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"place-on-dark": {
+		"props": {
+			"provider": "google",
+			"address": "1 Example Street, Harbour Bay",
+			"title": "Where to find us",
+			"caption": "Park at the front; the side gate is on the left."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

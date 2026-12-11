@@ -18,6 +18,7 @@ import { FOUNDATION_PACK } from './foundation';
 import { MULLION_PACK } from './mullion';
 import { OCTAVO_PACK } from './octavo';
 import { PAVILION_PACK } from './pavilion';
+import { PURLIN_PACK } from './purlin';
 import { RONDO_PACK } from './rondo';
 import { SOLWAY_PACK } from './solway';
 import { STATOR_PACK } from './stator';
@@ -48,6 +49,7 @@ export const IN_PROGRESS_THEMES: AuthoredPack[] = [
   MULLION_PACK,
   SOLWAY_PACK,
   PAVILION_PACK,
+  PURLIN_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */
