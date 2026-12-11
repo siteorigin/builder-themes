@@ -142,7 +142,7 @@
 		min-width: 0;
 	}
 	.schedule__eyebrow {
-		color: var(--schedule-mark);
+		color: var(--schedule-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -170,7 +170,7 @@
 	}
 	@media (min-width: 1024px) {
 		.schedule__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.schedule__eyebrow {

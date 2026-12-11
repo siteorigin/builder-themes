@@ -362,6 +362,8 @@
 	:where(.install__tabs) :global(.install__tab) {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
+		min-width: 44px;
 		min-height: 44px;
 		font-family: var(--so-font-mono, ui-monospace, monospace);
 		font-size: var(--so-text-small-size);
@@ -408,7 +410,7 @@
 		min-height: 44px;
 		margin-inline-start: auto;
 		padding-inline: var(--so-space-md);
-		border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
+		border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
 		border-radius: var(--so-radius-sm);
 		background: transparent;
 		color: var(--so-color-on-inverse);

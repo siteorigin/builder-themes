@@ -114,7 +114,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--faq-label);
+		color: var(--faq-muted);
 	}
 	.faq__heading {
 		font-family: var(--so-text-h2-family);

@@ -591,7 +591,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-brand);
+		color: var(--so-color-muted);
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {
 		color: var(--so-color-accent);

@@ -66,7 +66,7 @@
 			</ol>
 		{/if}
 		{#if has(actionLabel)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
 </section>
@@ -119,7 +119,7 @@
 		min-width: 0;
 	}
 	.steps__eyebrow {
-		color: var(--steps-mark);
+		color: var(--steps-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -147,7 +147,7 @@
 	}
 	@media (min-width: 1024px) {
 		:where(.steps--layout-default) .steps__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.steps--layout-default) .steps__eyebrow {

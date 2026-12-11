@@ -121,7 +121,7 @@
 	.page-list__inner {
 		display: grid;
 		gap: var(--so-space-2xl);
-		max-width: var(--so-container-content);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
@@ -138,7 +138,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-brand);
+		color: var(--so-color-muted);
 	}
 	:where(.page-list--tone-inverse) .page-list__eyebrow {
 		color: var(--so-color-accent);

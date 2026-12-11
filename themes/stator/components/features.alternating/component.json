@@ -117,6 +117,26 @@
 					],
 					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
 				},
+				"phoneCrop": {
+					"type": "enum",
+					"label": "Phone crop",
+					"default": "start",
+					"options": [
+						{
+							"value": "start",
+							"label": "From the start"
+						},
+						{
+							"value": "main",
+							"label": "The main area, past a sidebar"
+						},
+						{
+							"value": "end",
+							"label": "From the end"
+						}
+					],
+					"description": "On a phone the picture is cropped to a taller frame so its interface reads: which part of it stays in view, the start, the main area (an app's working area past its sidebar) or the end (usually a detail panel)."
+				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Related link label",

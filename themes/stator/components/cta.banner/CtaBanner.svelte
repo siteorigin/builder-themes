@@ -108,7 +108,8 @@
 	:where(.cta--tone-inverse) {
 		--cta-ground: var(--so-color-inverse);
 		--cta-ink: var(--so-color-on-inverse);
-		--cta-line: color-mix(in srgb, var(--so-color-on-inverse) 14%, transparent);
+		/* Strong enough to edge the band where the page itself is dark (Midnight). */
+		--cta-line: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 	}
 	.cta__copy {
 		display: flex;

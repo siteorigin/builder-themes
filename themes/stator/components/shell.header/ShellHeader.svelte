@@ -682,11 +682,11 @@
 	}
 	@media (hover: hover) {
 		:where(.so-header__sub) :global(.so-header__link:where(:hover)) {
-			background: var(--so-color-surface-alt);
+			background: color-mix(in srgb, currentColor 8%, transparent);
 		}
 	}
 	:where(.so-header__sub) :global(.so-header__link:where([aria-current='page'])) {
-		background: var(--so-color-surface-alt);
+		background: color-mix(in srgb, currentColor 8%, transparent);
 		font-weight: var(--so-text-button-weight);
 	}
 
@@ -697,7 +697,9 @@
 		gap: var(--so-space-xs);
 		min-height: 2.25rem;
 		padding-inline: var(--so-space-sm);
-		border: 1px solid var(--header-line);
+		/* A control's boundary drawn from the header's full ink, not the search's muted label colour, so it clears 3:1 on
+		   every ground at rest, hovered and current (WCAG 1.4.11). */
+		border: 1px solid color-mix(in srgb, var(--header-ink) 55%, transparent);
 		border-radius: var(--so-radius-sm);
 		background: color-mix(in srgb, currentColor 3%, transparent);
 		color: color-mix(in srgb, currentColor 72%, transparent);
@@ -709,13 +711,13 @@
 	}
 	@media (hover: hover) {
 		.so-header__search:where(:hover) {
-			border-color: color-mix(in srgb, currentColor 40%, transparent);
+			border-color: color-mix(in srgb, var(--header-ink) 75%, transparent);
 			color: inherit;
 		}
 	}
 	.so-header__search:where([aria-current='page']) {
 		color: inherit;
-		border-color: color-mix(in srgb, currentColor 40%, transparent);
+		border-color: color-mix(in srgb, var(--header-ink) 75%, transparent);
 	}
 	.so-header__search-icon {
 		flex: none;
@@ -747,7 +749,7 @@
 		gap: var(--so-space-xs);
 		min-height: 2.75rem;
 		padding-inline: var(--so-space-md);
-		border: 1px solid var(--header-line);
+		border: 1px solid var(--so-color-button-secondary-edge, color-mix(in srgb, currentColor 52%, transparent));
 		border-radius: var(--so-radius-button);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
@@ -762,7 +764,7 @@
 		color: inherit;
 	}
 	:where(.so-header__menu[open]) > .so-header__toggle {
-		background: var(--so-color-surface-alt);
+		background: color-mix(in srgb, currentColor 8%, transparent);
 	}
 	:where(.so-header--surface-inverse .so-header__menu[open]) > .so-header__toggle {
 		background: color-mix(in srgb, currentColor 10%, transparent);

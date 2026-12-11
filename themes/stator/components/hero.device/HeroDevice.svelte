@@ -226,15 +226,15 @@
 		}
 	}
 	:where(.device__item) :global(.device__store) {
-		--so-btn-bg: var(--so-color-inverse);
-		--so-btn-bg-hover: var(--so-btn-bg);
-		--so-btn-fg: var(--so-color-on-inverse);
+		--so-btn-bg: var(--so-color-text);
+		--so-btn-bg-hover: color-mix(in srgb, var(--so-color-text) 86%, var(--so-color-background));
+		--so-btn-fg: var(--so-color-background);
 		flex: 1 1 auto;
 		min-height: 52px;
 		justify-content: flex-start;
 		gap: var(--so-space-sm);
 		padding-inline: var(--so-space-md);
-		border-color: color-mix(in srgb, var(--so-color-on-inverse) 20%, var(--so-color-inverse));
+		border-color: var(--so-color-text);
 		box-shadow: none;
 	}
 	:where(.device--tone-inverse .device__item) :global(.device__store) {

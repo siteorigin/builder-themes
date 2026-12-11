@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * Gallery: an eyebrow, a heading and supporting copy, then a grid of pictures, each in an interface frame with a mono
-	 * caption bar when it has a caption.
+	 * caption bar when it has a caption. Its shape is landscape (each picture cropped to 3:2) or phone screens (each shown
+	 * whole at a phone's proportions, five to a row on a wide screen, the last row centred).
 	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
@@ -20,6 +21,7 @@
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
+		variant_shape = 'landscape',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -35,7 +37,7 @@
 </script>
 
 <section
-	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
+	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['gallery__inner', so_o?.container]}>
@@ -61,7 +63,7 @@
 									data-appear={settle ? 'settle' : undefined}
 									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
 								/>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', item.action === 'image' && 'gallery__caption--action', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
 						</SoAction>
 					</li>
@@ -90,7 +92,7 @@
 	.gallery__inner {
 		display: grid;
 		gap: var(--so-space-2xl);
-		max-width: var(--so-container-content);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
@@ -107,7 +109,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-brand);
+		color: var(--so-color-muted);
 	}
 	:where(.gallery--tone-inverse) .gallery__eyebrow {
 		color: var(--so-color-accent);
@@ -177,6 +179,10 @@
 		color: var(--so-color-muted);
 		overflow-wrap: anywhere;
 	}
+	/* A picture that opens full size carries the zoom badge at the caption's end: the caption keeps clear of it. */
+	.gallery__caption--action {
+		padding-inline-end: calc(var(--so-space-md) + 2.25rem);
+	}
 	.gallery__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -208,6 +214,31 @@
 		.gallery__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			gap: var(--so-grid-gutter);
+		}
+	}
+
+	/* Phone screens: each shown whole at a phone's proportions, never cropped to a landscape box, in as many columns as
+	   fit at a size whose interface text stays legible; the row centres, so an odd count leaves no hole at the end. */
+	:where(.gallery--shape-screen .gallery__figure) :global(.gallery__image) {
+		aspect-ratio: 9 / 16;
+		object-position: top center;
+	}
+	.gallery__grid:where(.gallery--shape-screen *) {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+	.gallery__item:where(.gallery--shape-screen *) {
+		flex: 0 1 calc((100% - var(--so-space-lg)) / 2);
+	}
+	@media (min-width: 640px) {
+		.gallery__item:where(.gallery--shape-screen *) {
+			flex-basis: calc((100% - 2 * var(--so-space-lg)) / 3);
+		}
+	}
+	@media (min-width: 1024px) {
+		.gallery__item:where(.gallery--shape-screen *) {
+			flex-basis: calc((100% - 4 * var(--so-grid-gutter)) / 5);
 		}
 	}
 </style>

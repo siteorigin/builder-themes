@@ -62,10 +62,11 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           body: ['Choose an area before you set out and {siteName} saves its map to your phone.', 'Your notes work without a signal, and sync the next time you are online.'],
           points: [{ text: 'Choose an area while you are on Wi-Fi' }, { text: 'Notes and photos work without a signal' }, { text: 'They sync the next time you are online' }],
           image: sampleImage('trailnote-screens'),
-          actionLabel: 'See the screenshots',
-          actionLink: pageLink('screenshots'),
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: 'See the screenshots',
+          link: pageLink('screenshots')
+        }, { variant: { layout: 'media-end' }, overrides: { media: { phone: { aspectRatio: '8/15', objectPosition: '100% 0%' } } } }),
         inSection(b, [b.place('block.facts', {
           heading: 'What you need',
           items: [
@@ -87,10 +88,10 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         }, muted),
         b.place('layout.section', {}, {
           anchor: 'download',
-          variant: { tone: 'inverse', spacing: 'spacious' },
+          variant: { tone: 'inverse' },
           slots: {
             content: [
-              b.text('download-heading', 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h2'), textAlign: 'center' } }),
+              b.text('download-heading', 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h2'), marginBlockEnd: tok('space.lg') } }),
               b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone: 'inverse' } })
             ]
           }
@@ -122,7 +123,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { image: sampleImage('trailnote-offline'), caption: 'Offline maps', action: 'image' },
             { image: sampleImage('trailnote-share'), caption: 'Sharing a walk', action: 'image' }
           ]
-        }),
+        }, { variant: { shape: 'screen' } }),
         inSection(b, [b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' })], 'default')
       ]),
       kitPage({ key: 'support', title: 'Support', route: '/support/', description: 'Help with {siteName}: common problems and how to reach us.' }, (b) => [
@@ -184,7 +185,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         },
         entryLayout: 'release',
         entries: [
-          { title: 'Version 1.1.0: Share walks as a PDF', publishedAt: '2026-02-10', draft: false, excerpt: 'A walk and its notes can now be exported as a PDF.', featuredImage: sampleRef('trailnote-share'), values: { version: 'Version 1.1.0', kind: 'New' }, body: ['## What is new', 'Export a walk with its notes as a PDF from the share screen.', '## Fixed', 'A saved map area no longer shows as missing after the phone restarts.', '## Needs', 'iOS 16 or Android 10, as before.'].join('\n\n') },
+          { title: 'Version 1.1.0: Share walks as a PDF', publishedAt: '2026-02-10', draft: false, excerpt: 'A walk and its notes can now be exported as a PDF.', featuredImage: sampleRef('trailnote-share'), values: { version: 'Version 1.1.0', kind: 'New' }, body: ['## What is new', 'On the share screen, choose Export as a PDF. The map of the walk and every note on it go into one printable file.', '## Fixed', 'A saved map area no longer shows as missing after the phone restarts.', '## Needs', 'iOS 16 or Android 10, as before.'].join('\n\n') },
           { title: 'Version 1.0.0: The first release', publishedAt: '2026-01-20', draft: false, excerpt: 'Notes on the map, offline areas and sharing a walk by link.', featuredImage: sampleRef('trailnote-map'), values: { version: 'Version 1.0.0', kind: 'First release' }, body: ['## What is in it', 'Notes pinned to the map, with photos and tags.', 'Map areas saved to your phone for use without a signal.', 'Sharing a walk by link.'].join('\n\n') }
         ]
       }

@@ -56,7 +56,7 @@
 					{@const pictureFirst = item.side === 'start'}
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
@@ -67,7 +67,7 @@
 							{/if}
 						</div>
 						{#if !pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 					</li>
 				{/each}
@@ -125,7 +125,7 @@
 		min-width: 0;
 	}
 	.alternating__eyebrow {
-		color: var(--alternating-mark);
+		color: var(--alternating-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -153,7 +153,7 @@
 	}
 	@media (min-width: 1024px) {
 		.alternating__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.alternating__eyebrow {
@@ -203,7 +203,7 @@
 		font-variant-numeric: tabular-nums;
 	}
 	.alternating__row-eyebrow {
-		color: var(--alternating-mark);
+		color: var(--alternating-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -243,10 +243,11 @@
 		}
 	}
 
-	/* The frame: hairline, radius, the one elevation, the top left of the interface showing. */
+	/* The frame: hairline, radius, the one elevation, the top left of the interface showing. Landscape is 16:10, the
+	   shape of a laptop screenshot, so a full interface shows whole rather than cut off at its end edge. */
 	:where(.alternating__row) :global(.alternating__picture) {
 		width: 100%;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: 16 / 10;
 		border: 1px solid var(--alternating-line);
 		border-radius: var(--so-radius-lg);
 		background: var(--so-color-surface);
@@ -284,18 +285,20 @@
 		text-transform: uppercase;
 	}
 
-	/* On a phone the frame runs off the end edge, so the interface shows at a size that reads; the viewport clips it. */
+	/* On a phone the picture keeps its whole frame and is cropped to 4:5 from its top-left corner (the focal point the
+	   image's own position can move), as the screenshot hero does: the interface shows at twice the size a full-width
+	   picture would, with no edge running off the screen. */
 	@media (max-width: 767.98px) {
-		.alternating {
-			overflow-x: clip;
-		}
 		:where(.alternating__row) :global(.alternating__picture:where(:not(.so-img--placeholder))) {
-			align-self: flex-start;
-			width: 140%;
-			max-width: none;
-			border-inline-end: 0;
-			border-start-end-radius: 0;
-			border-end-end-radius: 0;
+			aspect-ratio: 4 / 5;
+			object-fit: cover;
+		}
+		/* The row's own Phone crop: which part of a wide interface stays in view. */
+		:where(.alternating__row) :global(.alternating__picture--crop-main) {
+			object-position: 38% 0%;
+		}
+		:where(.alternating__row) :global(.alternating__picture--crop-end) {
+			object-position: 100% 0%;
 		}
 	}
 

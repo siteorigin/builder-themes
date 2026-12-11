@@ -128,7 +128,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--pricing-label);
+		color: var(--pricing-muted);
 	}
 	.pricing__heading {
 		max-width: 20em;

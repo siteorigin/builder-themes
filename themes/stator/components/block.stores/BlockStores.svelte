@@ -73,17 +73,18 @@
 		}
 	}
 
-	/* The buttons: the dark ground by default (light on a dark section), drawn from the button's own variables. */
+	/* The buttons: filled with the ground's own ink (dark on a light page, light on a dark one, so they hold in every
+	   style variation), reversed on a dark section, drawn from the button's own variables. */
 	:where(.stores__item) :global(.stores__store) {
-		--so-btn-bg: var(--so-color-inverse);
-		--so-btn-bg-hover: var(--so-btn-bg);
-		--so-btn-fg: var(--so-color-on-inverse);
+		--so-btn-bg: var(--so-color-text);
+		--so-btn-bg-hover: color-mix(in srgb, var(--so-color-text) 86%, var(--so-color-background));
+		--so-btn-fg: var(--so-color-background);
 		flex: 1 1 auto;
 		min-height: 52px;
 		justify-content: flex-start;
 		gap: var(--so-space-sm);
 		padding-inline: var(--so-space-md);
-		border-color: color-mix(in srgb, var(--so-color-on-inverse) 20%, var(--so-color-inverse));
+		border-color: var(--so-color-text);
 		box-shadow: none;
 	}
 	:where(.stores--tone-inverse) :global(.stores__store) {

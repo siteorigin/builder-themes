@@ -127,7 +127,7 @@
 	}
 	.media__eyebrow {
 		margin-block-end: var(--so-space-xs);
-		color: var(--media-mark);
+		color: var(--media-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -189,7 +189,8 @@
 		}
 	}
 
-	/* The stage and its frame. */
+	/* The stage and its frame. The stage is a tint with no edge of its own, as the screenshot hero's is, so the window
+	   inside it is the one frame. */
 	.media__frame {
 		display: flex;
 		flex-direction: column;
@@ -197,7 +198,6 @@
 		padding-inline-start: var(--so-space-lg);
 		overflow: hidden;
 		min-width: 0;
-		border: 1px solid var(--media-line);
 		border-radius: var(--so-radius-lg);
 	}
 	:where(.media--tone-default) .media__frame {
@@ -243,11 +243,14 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: uppercase;
 	}
+	/* On a phone the picture keeps its whole frame and is cropped to 4:5 from its top-left corner (the focal point the
+	   image's own position can move), as the screenshot hero does: the interface shows at twice the size a full-width
+	   picture would, with no edge running off the screen. */
 	@media (max-width: 767.98px) {
 		:where(.media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
-			align-self: flex-start;
-			width: 135%;
-			max-width: none;
+			width: 100%;
+			aspect-ratio: 4 / 5;
+			object-fit: cover;
 		}
 	}
 

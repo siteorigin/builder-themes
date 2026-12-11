@@ -10,8 +10,9 @@
  * `/contact/`.
  */
 import type { SiteKit } from '@catalogue/content';
-import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { inSection } from './shared';
+import { tok } from '@catalogue/dsl';
 import { paragraphs } from '../rich';
 
 const GUIDES = '@collection:guides';
@@ -26,6 +27,18 @@ const COMMANDS = [
   { label: 'pnpm', command: 'pnpm add -g branchkit-example' },
   { label: 'curl', command: 'curl -fsSL https://example.com/branchkit/install.sh | sh' }
 ];
+
+/** One step of Getting started: its number in mono, a heading, one sentence, then the commands. Each step is the same
+ * unit, so the page reads as one sequence. Each command the visitor chooses between, or runs in turn, is a block of its
+ * own with its own Copy. */
+function gettingStartedStep(b: ContentBuilder, n: number, title: string, text: string, ...code: string[]): string {
+  return b.el(`step-${n}`, 'li', { name: `Step ${n}`, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+    b.text(`step-${n}-label`, 'p', `Step ${n} of 3`, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+    b.text(`step-${n}-heading`, 'h2', title, { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+    b.text(`step-${n}-text`, 'p', text, { name: 'Text', styles: { textStyle: tok('text.body'), color: tok('color.muted'), marginBlockEnd: tok('space.xs') } }),
+    ...code
+  ]);
+}
 
 export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
   {
@@ -75,10 +88,10 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           input: 'branchkit tidy --dry-run',
           outputLabel: 'Output',
           output: paragraphs('would delete merged branch fix/typo-readme', 'would delete merged branch chore/deps-jan', '2 branches can be tidied'),
-          moreLabel: 'Read the guide',
+          moreLabel: 'Browse the guides',
           moreLink: pageLink('docs'),
           note: ''
-        }),
+        }, { variant: { format: 'code' } }),
         b.place('content.steps', {
           eyebrow: 'Getting started',
           heading: 'Three commands from install to tidy',
@@ -118,14 +131,23 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'getting-started', title: 'Getting started', route: '/getting-started/', description: 'Install {siteName} and run your first command.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Getting started', heading: 'From install to your first tidy', lead: 'Three steps. You need git and a repository.' }),
-        b.place('hero.install', { eyebrow: '1. Install', heading: 'Install with a package manager', headingLevel: 'h2', lead: 'Choose yours. These are example commands: replace them with your own.', commands: COMMANDS, note: '', primaryLabel: '', secondaryLabel: '', image: { assetId: null, alt: '' }, frameTitle: '', caption: '' }, { variant: { layout: 'centered' } }),
-        inSection(b, [b.place('code.block', { title: 'Terminal', language: 'bash', code: ['cd my-repository', 'branchkit status'].join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '2. Run status in any repository to list its branches.' })], 'default'),
-        inSection(b, [b.place('code.block', { title: 'Terminal', language: 'bash', code: ['branchkit tidy --dry-run', 'branchkit tidy'].join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '3. Preview with a dry run, then tidy for real.' })], 'default'),
-        inSection(b, [b.place('block.facts', { heading: 'Requirements', items: [
-          { label: 'git', value: '2.30 or newer', link: NO_LINK },
-          { label: 'Systems', value: 'macOS, Linux and Windows', link: NO_LINK },
-          { label: 'Installed size', value: 'One file, no dependencies', link: NO_LINK }
-        ] }, { variant: { tone: 'muted', layout: 'grid' } })], 'muted'),
+        // The steps in the main column and what you need beside them, pinned while the steps scroll past.
+        b.place('layout.split', {}, { variant: { sticky: 'pin-secondary' }, slots: {
+          primary: [
+            b.el('steps', 'ol', { name: 'Steps', styles: { base: { layout: 'stack', gap: tok('space.3xl') } } }, [
+              gettingStartedStep(b, 1, 'Install it', 'You need git 2.30 or newer, on macOS, Linux or Windows. Install with npm, pnpm or the install script: run one of them. These are example commands: replace them with your own.', ...COMMANDS.map((c) => b.place('code.block', { title: c.label, language: '', code: c.command, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: true, caption: '' }))),
+              gettingStartedStep(b, 2, 'See your branches', 'Run status in any repository. It lists every branch with how far it is ahead of and behind main, and its checks. A branch 0 ahead is merged.', b.place('code.block', { title: 'Terminal', language: 'bash', code: ['cd my-repository', 'branchkit status'].join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' })),
+              gettingStartedStep(b, 3, 'Tidy up', 'Preview what would be deleted with a dry run and read the list. Then tidy for real. Protected branches are never touched.', b.place('code.block', { title: 'Preview', language: 'bash', code: 'branchkit tidy --dry-run', showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }), b.place('code.block', { title: 'Then tidy', language: 'bash', code: 'branchkit tidy', showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }))
+            ])
+          ],
+          secondary: [
+            b.place('block.facts', { heading: 'Requirements', items: [
+              { label: 'git', value: '2.30 or newer', link: NO_LINK },
+              { label: 'Systems', value: 'macOS, Linux and Windows', link: NO_LINK },
+              { label: 'Installed size', value: 'One file, no dependencies', link: NO_LINK }
+            ] }, { variant: { layout: 'stacked' } })
+          ]
+        } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Next: the guides', lead: 'Protect branches, run it in CI and read the output.', primaryLabel: 'Documentation', primaryLink: pageLink('docs'), secondaryLabel: '' }, dark)
       ]),
       kitPage({ key: 'docs', title: 'Documentation', route: '/docs/', description: 'Guides for {siteName}.' }, (b) => [
@@ -167,7 +189,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         entryLayout: 'detail',
         entries: [
           { title: 'Protect branches from tidy', terms: { categories: ['basics'] }, publishedAt: '2026-02-02', draft: false, excerpt: 'Name the branches that must never be deleted, with patterns.', values: { requires: 'Version 0.2.0 or newer' }, body: ['Some branches should outlive every tidy: main, release branches, long-running work.', '## Name them', 'List them under `protect` in `.branchkit.toml`. Patterns with `*` match any ending.', '```toml\nprotect = ["main", "release/*"]\n```', '## Check it', 'Run `branchkit tidy --dry-run`. A protected branch is never listed.'].join('\n\n') },
-          { title: 'Read the status table', terms: { categories: ['basics'] }, publishedAt: '2026-02-03', draft: false, excerpt: 'What ahead, behind and checks mean, and what to do with each.', featuredImage: sampleRef('branchkit-terminal'), values: { requires: 'Any version' }, body: ['`branchkit status` prints one row per branch.', '## Ahead and behind', 'Ahead is how many commits the branch has that the main branch does not. Behind is the reverse.', '## Checks', 'Passing, pending or failing, as reported for the branch’s latest commit.'].join('\n\n') },
+          { title: 'Read the status table', terms: { categories: ['basics'] }, publishedAt: '2026-02-03', draft: false, excerpt: 'What ahead, behind and checks mean, and what to do with each.', values: { requires: 'Any version' }, body: ['`branchkit status` prints one row per branch.', '```text\nbranch            ahead  behind  checks\nfix/login-typo        0       4  passing\nfeat/branch-graph     6       1  failing\n```', '## Ahead and behind', 'Ahead is how many commits the branch has that the main branch does not. Behind is the reverse.', 'A branch that is 0 ahead has nothing the main branch lacks: `fix/login-typo` above is merged, and `tidy` will offer to delete it.', '## Checks', 'Passing, pending or failing, as reported for the branch’s latest commit.', 'A branch that is ahead with failing checks, like `feat/branch-graph`, needs work before it is merged. Tidy leaves it alone.'].join('\n\n') },
           { title: 'Run it in continuous integration', terms: { categories: ['automation'] }, publishedAt: '2026-02-04', draft: false, excerpt: 'Fail a build when branches pile up, using the exit code.', values: { requires: 'Version 0.3.0 or newer' }, body: ['In a pipeline, use the exit code rather than the table.', '## The command', '```bash\nbranchkit status --stale 30 --exit-code\n```', '## What it does', 'Exits with a non-zero code when a branch has been untouched for more than 30 days. These flags are examples: use the options your own tool has.'].join('\n\n') }
         ]
       },

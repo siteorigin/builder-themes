@@ -30,6 +30,7 @@
 		note = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_format = 'prose',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -62,7 +63,7 @@
 </script>
 
 <section
-	class={['example', 'so-section', `example--tone-${variant_tone}`, `example--layout-${variant_layout}`, so_o?.root, className]}
+	class={['example', 'so-section', `example--tone-${variant_tone}`, `example--layout-${variant_layout}`, `example--format-${variant_format}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['example__container', so_o?.container]}>
@@ -286,6 +287,20 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		overflow-wrap: anywhere;
+	}
+	/* Terminal output: the command and its output in the mono face, the output one line per paragraph with no gap between
+	   them, as a terminal prints it. */
+	:where(.example--format-code) .example__input-text {
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--so-text-small-size);
+	}
+	:where(.example--format-code .example__inner) :global(.example__output-text) {
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--so-text-small-size);
+		line-height: 1.6;
+	}
+	:where(.example--format-code .example__inner) :global(.example__output-text > * + *) {
+		margin-block-start: 0;
 	}
 	@media print {
 		.example__clip:where(.example__clip--capped) {

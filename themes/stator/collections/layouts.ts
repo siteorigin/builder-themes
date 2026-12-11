@@ -8,37 +8,53 @@
  *   picture in an interface frame and the text in one reading column;
  * - `release`: a release note, with the kind of change in mono over a title that names the version, then the date and version;
  * - `example`: a hand-written example, labelled as static and with where it comes from before its text.
+ *
+ * Every entry shares one header band (muted, its facts in mono), one picture treatment (the interface frame, at one
+ * figure width, never taller than the screen can take, so a phone screenshot stands at phone size instead of filling
+ * the page) and one previous/next pair (two labelled cells on a hairline). Styles are structured properties, not
+ * custom CSS, so the generator emits every one of them.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 
-/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short the link text is. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
-/** The interface frame's edge: a hairline and the theme's low shadow, on a picture. */
-const FRAME = 'border: 1px solid var(--so-color-border); box-shadow: var(--so-shadow-md)';
+/** The width every entry's picture shares: wider than the reading column, so interface text stays legible, and the
+ * same on every layout, so the frame's edge never jumps between a feature, a guide, a release and an example. */
+const FIGURE_WIDTH = '60rem';
+/** How tall a picture may stand: a portrait phone screen shows whole at about phone size, a wide screen is unaffected.
+ * On a phone the picture is cropped 4:5 to an interface's working area (past a sidebar, from the top), so it reads. */
+const FIGURE_HEIGHT = '36rem';
 
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
 
-/** The previous and next links every entry page ends with. */
+/** One of the two cells every entry ends with: a mono label over the entry's title, the whole cell the link. */
+function moreCell(b: ContentBuilder, id: 'prev' | 'next', label: string): string {
+  const entry = { $entry: `${id}Entry` };
+  return b.el(id, 'div', { name: id === 'prev' ? 'Previous entry' : 'Next entry', link: entry, when: entry, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.lg'), minHeight: '44px', textAlign: id === 'next' ? 'end' : 'start', gridArea: id }, phone: id === 'prev' ? { textAlign: 'start', borderBlockEnd: tok('border.default') } : { textAlign: 'start' } } }, [
+    b.text(`${id}-label`, 'p', label, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+    b.text(`${id}-title`, 'p', { $entry: `${id}Entry.title` }, { name: 'Title', styles: { textStyle: tok('text.h4'), color: tok('color.text') } })
+  ]);
+}
+
+/** The previous and next entries every entry page ends with: two cells on one hairline, the next one at the end. */
 function more(b: ContentBuilder): string {
   return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') }) } }, [
-      b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
+    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'grid', gridTemplate: '1fr 1fr', gridTemplateAreas: '"prev next"', columnGap: tok('space.lg'), borderBlockStart: tok('border.default') }), phone: { gridTemplate: '1fr', gridTemplateAreas: '"prev" "next"' } } }, [
+      moreCell(b, 'prev', 'Previous'),
+      moreCell(b, 'next', 'Next')
     ])
   ]);
 }
 
 /** The header band: eyebrow, title, lead and the line of facts under it. */
-function band(b: ContentBuilder, eyebrow: { $entry: string }, facts: string[], muted = true): string {
-  return b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: muted ? tok('color.surface-alt') : tok('color.background'), color: tok('color.text') } } }, [
+function band(b: ContentBuilder, eyebrow: { $entry: string }, facts: string[]): string {
+  return b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text'), borderBlockEnd: tok('border.default') } } }, [
     b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
-      b.text('eyebrow', 'p', eyebrow, { name: 'Eyebrow', when: eyebrow, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+      b.text('eyebrow', 'p', eyebrow, { name: 'Eyebrow', when: eyebrow, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
       b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
       b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Lead', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-      b.el('meta', 'p', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted') } } }, facts)
+      b.el('meta', 'p', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } } }, facts)
     ])
   ]);
 }
@@ -52,7 +68,14 @@ function content(b: ContentBuilder, parts: string[]): string {
 }
 
 const body = (b: ContentBuilder) => b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } });
-const picture = (b: ContentBuilder, cap = false) => b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.lg'), customCss: cap ? `${FRAME}; max-height: 30rem; object-fit: cover; object-position: top` : FRAME } });
+/** The entry's picture in the interface frame (a hairline, the large radius, the theme's low shadow), at the shared
+ * figure width and centred, in its own band between the header and the text. */
+const figure = (b: ContentBuilder, after = false) =>
+  b.el('picture-band', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: after ? { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } : { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('picture-column', 'div', { name: 'Picture column', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'center', width: 'fill', maxWidth: FIGURE_WIDTH, marginInline: 'auto' } } }, [
+      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'auto', maxWidth: '100%', maxHeight: FIGURE_HEIGHT, radius: tok('radius.lg'), border: tok('border.default'), shadow: tok('shadow.md'), background: tok('color.surface') }, phone: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '38% 0%' } } })
+    ])
+  ]);
 const tags = (b: ContentBuilder) => b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
 
 export const ARTICLE_LAYOUT = collectionLayout(
@@ -60,7 +83,8 @@ export const ARTICLE_LAYOUT = collectionLayout(
   (b) => [
     b.el('article', 'article', { name: 'Article' }, [
       band(b, { $entry: 'categories' }, [dateFact(b), b.text('author', 'span', { $entry: 'author' }, { name: 'Author', when: { $entry: 'author' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })]),
-      content(b, [picture(b), body(b), tags(b)]),
+      figure(b),
+      content(b, [body(b), tags(b)]),
       more(b)
     ])
   ]
@@ -75,9 +99,7 @@ export const DETAIL_LAYOUT = collectionLayout(
         b.text('requires', 'span', { $entry: 'field.requires' }, { name: 'What it needs', when: { $entry: 'field.requires' } }),
         b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })
       ]),
-      b.el('picture-band', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('picture-column', 'div', { name: 'Picture column', collapseEmpty: true, styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [picture(b)])
-      ]),
+      figure(b),
       content(b, [body(b), tags(b)]),
       more(b)
     ])
@@ -85,16 +107,16 @@ export const DETAIL_LAYOUT = collectionLayout(
 );
 
 export const RELEASE_LAYOUT = collectionLayout(
-  { id: 'release', name: 'Release note', description: 'A release: the kind of change in mono above the title, which names the version, then the date and version, then what changed in one reading column, with links to the newer and older releases.', tags: ['release', 'changelog', 'version', 'update', 'notes'], target: 'entry' },
+  { id: 'release', name: 'Release note', description: 'A release: the kind of change in mono above the title, which names the version, then the date and version, then what changed in one reading column and the picture after it, with links to the newer and older releases.', tags: ['release', 'changelog', 'version', 'update', 'notes'], target: 'entry' },
   (b) => [
     b.el('release', 'article', { name: 'Release note' }, [
       band(
         b,
         { $entry: 'field.kind' },
-        [dateFact(b), b.text('version', 'span', { $entry: 'field.version' }, { name: 'Version', when: { $entry: 'field.version' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })],
-        false
+        [dateFact(b), b.text('version', 'span', { $entry: 'field.version' }, { name: 'Version', when: { $entry: 'field.version' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })]
       ),
-      content(b, [picture(b, true), body(b)]),
+      content(b, [body(b)]),
+      figure(b, true),
       more(b)
     ])
   ]
@@ -106,13 +128,13 @@ export const EXAMPLE_LAYOUT = collectionLayout(
     b.el('example', 'article', { name: 'Static example' }, [
       band(b, { $entry: 'categories' }, [dateFact(b)]),
       content(b, [
-        b.el('provenance', 'aside', { name: 'Provenance', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.md'), paddingInline: tok('space.lg'), radius: tok('radius.md'), background: tok('color.surface'), customCss: 'border: 1px solid var(--so-color-border); border-inline-start: 3px solid var(--so-color-brand)' } } }, [
-          b.text('provenance-label', 'p', 'Static example', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+        b.el('provenance', 'aside', { name: 'Provenance', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.md'), paddingInline: tok('space.lg'), radius: tok('radius.md'), background: tok('color.surface'), border: tok('border.default') } } }, [
+          b.text('provenance-label', 'p', 'Static example', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.text') } }),
           b.text('provenance-text', 'p', { $entry: 'field.provenance' }, { name: 'Where it comes from', when: { $entry: 'field.provenance' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
         ]),
-        picture(b),
         body(b)
       ]),
+      figure(b, true),
       more(b)
     ])
   ]

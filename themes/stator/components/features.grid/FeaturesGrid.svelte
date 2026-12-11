@@ -122,7 +122,7 @@
 		min-width: 0;
 	}
 	.features__eyebrow {
-		color: var(--features-mark);
+		color: var(--features-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -150,7 +150,7 @@
 	}
 	@media (min-width: 1024px) {
 		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__eyebrow {

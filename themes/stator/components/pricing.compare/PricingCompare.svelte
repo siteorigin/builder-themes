@@ -159,7 +159,7 @@
 							<ul class="compare__sheet-list">
 								{#each group.rows as row (row.id)}
 									<li class={['compare__sheet-row', row[plan.key] === 'excluded' && 'compare__sheet-row--off']}>
-										<span class={['compare__sheet-feature', so_o?.feature]}>{row.feature}</span>
+										<span class={['compare__sheet-feature', so_o?.feature]}>{row.feature}{#if has(row.detail)}<span class="compare__detail compare__detail--sheet">{row.detail}</span>{/if}</span>
 										<span class="compare__sheet-value">{@render cellValue(row, plan)}</span>
 									</li>
 								{/each}
@@ -231,7 +231,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--compare-label);
+		color: var(--compare-muted);
 	}
 	.compare__heading {
 		max-width: 20em;
@@ -342,7 +342,10 @@
 	.compare__cell { font-variant-numeric: tabular-nums; }
 	.compare__value-note { color: var(--compare-muted); }
 	:where(.compare__cell, .compare__sheet-value) :global(.compare__yes) { color: var(--compare-yes); }
-	:where(.compare__cell, .compare__sheet-value) :global(.compare__no) { color: var(--compare-muted); opacity: 0.6; }
+	/* The dash is the answer for an excluded row, so it keeps the muted ink's full contrast (WCAG 1.4.11). */
+	:where(.compare__cell, .compare__sheet-value) :global(.compare__no) { color: var(--compare-muted); }
+	/* On a phone each plan is its own sheet, and the row's definition goes with it. */
+	.compare__detail--sheet { display: block; }
 	/* A check with a note beside it keeps them on one line. */
 	.compare__value-note:where(svg + *) { margin-inline-start: var(--so-space-xs); }
 	.compare__row:where(:first-child) > * { border-block-start: 0; }
@@ -388,6 +391,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	.compare__sheet-row:last-child { border-block-end: 0; }
 	.compare__sheet-feature:where(.compare__sheet-row--off *) { color: var(--compare-muted); }
 	.compare__sheet-value { display: inline-flex; align-items: center; gap: var(--so-space-xs); justify-self: end; text-align: end; }
 

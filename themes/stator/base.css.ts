@@ -38,7 +38,7 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 }`;
 
 
@@ -50,14 +50,15 @@ const SURFACES = `:where(
 const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
- * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
+ * padding or only a compact one (an element in a compact Section, such as a callout, would otherwise touch the next
+ * section's heading), or the second's author chose its room: a spacing or height option other than the standard one (a Section's
  * Compact, Spacious, Medium, Tall or Fills the screen, whose content is placed within that room), or padding of its own
  * (any style the placement sets on its root gives it an `so-o-` class, which SECTION_ROOT leaves out). The author's
  * choice is the one a reader of the inspector sees, so it is the one that holds.
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
 /**
@@ -161,8 +162,9 @@ ${SURFACES}
 .so-skip-link:focus { transform: none; }
 
 .so-rich > * + * { margin-top: 1em; }
-/* Inline links take the surrounding text colour, so they stay readable on every section tone. */
-.so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+/* Inline links take the surrounding text colour, so they stay readable on every section tone; the underline is what marks
+   them, so it keeps 3:1 against the ground. */
+.so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 72%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
@@ -170,7 +172,7 @@ ${SURFACES}
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
 
-.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 82%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
@@ -186,11 +188,12 @@ ${SURFACES}
 :not(.so-btn) > .so-link__icon--end { margin-inline-start: 0.35em; }
 /* A whole card as one link: it keeps the card's own layout and colours (any rule on the card wins). */
 :where(.so-card-link) { display: block; color: inherit; text-decoration: none; }
-/* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. */
+/* A thumbnail that opens full size (a gallery photo): a badge in its lower corner says so, on touch screens too. It sits
+   at the foot, where a framed picture's caption bar has room, rather than over an interface's top bar and its tabs. */
 .so-action--image { position: relative; cursor: zoom-in; }
 .so-action--image::after {
-  content: ''; position: absolute; inset-block-start: 0.6rem; inset-inline-end: 0.6rem; width: 2.25rem; height: 2.25rem; border-radius: 50%;
-  background: rgb(15 15 18 / 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
+  content: ''; position: absolute; inset-block-end: 0.5rem; inset-inline-end: 0.5rem; width: 2rem; height: 2rem; border-radius: 50%;
+  background: rgb(15 15 18 / 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 0.95rem no-repeat;
   pointer-events: none; transition: background-color 160ms ease;
 }
 .so-action--image:hover::after { background-color: rgb(15 15 18 / 0.82); }
@@ -475,7 +478,7 @@ h1, h2, h3, h4 { font-feature-settings: 'cv05' 1, 'ss03' 1; }
 .so-btn--primary:where(:active) { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.18); }
 /* Code and commands wherever rich text holds them. */
 .so-rich code { font-family: var(--so-font-mono); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: var(--so-radius-sm); background: color-mix(in srgb, currentColor 8%, transparent); overflow-wrap: anywhere; }
-.so-rich pre, .so-rich pre.so-rich__code { font-family: var(--so-font-mono); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; padding: var(--so-space-md); border-radius: var(--so-radius-md); background: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+.so-rich pre, .so-rich pre.so-rich__code { font-family: var(--so-font-mono); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; padding: var(--so-space-md); border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent); border-radius: var(--so-radius-md); background: var(--so-color-inverse); color: var(--so-color-on-inverse); }
 .so-rich pre code { padding: 0; background: none; font-size: inherit; }
 /* Headings inside running text (a guide, a release note, a text section) are one step below the page's own h2. */
 .so-rich h2, html .so-rich.so-article-body h2 { font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; }

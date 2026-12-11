@@ -90,8 +90,9 @@
 		border-block-start: 1px solid var(--facts-rule);
 	}
 
-	/* On a soft or dark ground the block is a panel on it; on the page it is a ruled run with no box. */
-	:where(.facts--tone-muted, .facts--tone-inverse) {
+	/* On a soft or dark ground the block is a panel on it; on the page it is a ruled run with no box. The panel's edge
+	   is one hairline all round: its rule holds the root's class, so it wins over the ruled run's darker top edge. */
+	.facts:where(.facts--tone-muted, .facts--tone-inverse) {
 		padding: var(--so-space-lg);
 		border: 1px solid var(--facts-line);
 		border-radius: var(--so-radius-lg);

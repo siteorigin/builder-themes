@@ -92,7 +92,7 @@
 				<div class={['codeblock__meta', so_o?.meta]}>
 					{#if has(language)}<span data-so-text={so_text?.('language')} class={['codeblock__language', so_o?.language]}>{language}</span>{/if}
 					{#if offerCopy}
-						<button type="button" class={['codeblock__copy', copied && 'codeblock__copy--done', so_o?.copy]} onclick={copy}>
+						<button type="button" class={['codeblock__copy', copied && 'codeblock__copy--done', so_o?.copy]} onclick={copy} aria-label={has(title) ? `${copied && has(copiedLabel) ? copiedLabel : has(copyLabel) ? copyLabel : 'Copy'}: ${title}` : undefined}>
 							{#if copied}<SoIcon name="check" class="codeblock__copy-icon" />{/if}
 							<span>{copied && has(copiedLabel) ? copiedLabel : has(copyLabel) ? copyLabel : 'Copy'}</span>
 						</button>
@@ -187,7 +187,7 @@
 		min-width: 44px;
 		min-height: 44px;
 		padding-inline: var(--so-space-sm);
-		border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
+		border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
 		border-radius: var(--so-radius-sm);
 		background: transparent;
 		color: var(--codeblock-quiet);
@@ -200,7 +200,7 @@
 	}
 	@media (hover: hover) {
 		.codeblock__copy:where(:hover) {
-			border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
+			border-color: color-mix(in srgb, var(--so-color-on-inverse) 60%, transparent);
 			background: color-mix(in srgb, var(--so-color-on-inverse) 10%, transparent);
 			color: var(--so-color-on-inverse);
 		}

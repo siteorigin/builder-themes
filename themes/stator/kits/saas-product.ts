@@ -19,12 +19,16 @@ const DESCRIPTION = '{siteName} keeps a small team’s tasks, owners and dates o
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
 
-/** The plans every plan list in the kit shows, in the one wording. */
+/** The plans every plan list in the kit shows, in the one wording. Each paid plan has both rates: billed yearly costs a
+ * quarter less than billed monthly, and every placement (the switch, the comparison, the FAQ) says which it shows. */
 const PLANS = [
-  { name: 'Starter', price: '$0', period: 'per member, per month', priceNote: 'For up to 5 members', description: 'For a small team getting its first projects in order.', badge: '', features: checks('Unlimited projects and tasks', 'Board, list and timeline views', 'Comments and attachments', 'Email reminders'), actionLabel: 'Start free', actionLink: pageLink('contact') },
-  { name: 'Team', price: '$9', period: 'per member, per month', priceNote: 'Billed annually', description: 'For teams that plan ahead and review each other’s work.', badge: 'Recommended', features: checks('Everything in Starter', 'Reviews and approvals', 'Weekly summary by email', 'Guests with limited access'), actionLabel: 'Start 14-day trial', actionLink: pageLink('contact') },
-  { name: 'Business', price: '$18', period: 'per member, per month', priceNote: 'Billed annually', description: 'For organisations that need control over who sees what.', badge: '', features: checks('Everything in Team', 'Single sign-on', 'Audit log', 'Priority support'), actionLabel: 'Talk to us', actionLink: pageLink('contact') }
+  { name: 'Starter', monthly: '$0', annual: '$0', description: 'For a small team getting its first projects in order.', badge: '', features: checks('Unlimited projects and tasks', 'Board, list and timeline views', 'Comments and attachments', 'Email reminders'), actionLabel: 'Start free', actionLink: pageLink('contact') },
+  { name: 'Team', monthly: '$12', annual: '$9', description: 'For teams that plan ahead and review each other’s work.', badge: 'Recommended', features: checks('Everything in Starter', 'Reviews and approvals', 'Weekly summary by email', 'Guests with limited access'), actionLabel: 'Start 14-day trial', actionLink: pageLink('contact') },
+  { name: 'Business', monthly: '$24', annual: '$18', description: 'For organisations that need control over who sees what.', badge: '', features: checks('Everything in Team', 'Single sign-on', 'Audit log', 'Priority support'), actionLabel: 'Talk to us', actionLink: pageLink('contact') }
 ];
+const FREE_NOTE = 'free for up to 5 members';
+/** A plan as the comparison shows it: the monthly rate (the switch's default), with the billing named beside it. */
+const comparePlan = (p: (typeof PLANS)[number]) => ({ name: p.name, price: p.monthly, period: p.monthly === '$0' ? 'up to 5 members' : 'per member a month, billed monthly', actionLabel: p.actionLabel, actionLink: p.actionLink });
 
 export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
   {
@@ -50,22 +54,22 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         }),
         b.place('features.alternating', {
           eyebrow: 'What it does',
-          heading: 'Three views of the same work',
-          lead: 'Change a date on the timeline and the board agrees. There is one plan, seen three ways.',
+          heading: 'From plan to review',
+          lead: 'Plan the dates, do the work, get it approved. Each step happens where the task lives.',
           items: [
-            { eyebrow: 'Timeline', title: 'See the whole plan on one line', text: 'Tasks sit on a timeline with their dependencies. Move one, and everything that waits on it moves too.', image: sampleImage('taskline-timeline'), linkLabel: 'More on the timeline', link: pageLink('features') },
-            { eyebrow: 'Tasks', title: 'Everything about a task, in the task', text: 'The owner, the date, the checklist, the files and the discussion live in one panel, not across five tools.', image: sampleImage('taskline-task'), linkLabel: '', link: NO_LINK },
+            { eyebrow: 'Timeline', title: 'See the whole plan on one line', text: 'Tasks sit on a timeline with their dependencies. Move one, and everything that waits on it moves too.', image: sampleImage('taskline-timeline'), phoneCrop: 'main', linkLabel: 'Explore all features', link: pageLink('features') },
+            { eyebrow: 'Tasks', title: 'Everything about a task, in the task', text: 'The owner, the date, the checklist, the files and the discussion live in one panel, not across five tools.', image: sampleImage('taskline-task'), linkLabel: '', link: NO_LINK, side: 'start', phoneCrop: 'end' },
             { eyebrow: 'Review', title: 'Ask for a review without a meeting', text: 'Send work to a person, get an approval or a short list of changes back, and see what is still waiting.', image: sampleImage('taskline-review'), linkLabel: '', link: NO_LINK }
           ]
         }),
         b.place('content.steps', {
           eyebrow: 'A week in {siteName}',
-          heading: 'Plan on Monday. Review on Friday.',
-          lead: 'The same three beats every week, so nobody has to ask where things stand.',
+          heading: 'Who decides what, and when',
+          lead: 'A week of handoffs, so nobody has to ask where things stand.',
           steps: [
-            { icon: 'calendar', title: 'Monday: plan', description: 'Pull the week’s work onto the board and give each task one owner and one date.' },
-            { icon: 'list-checks', title: 'Midweek: work', description: 'Move tasks as they change. Comments, files and checklists stay on the task.' },
-            { icon: 'circle-check', title: 'Friday: review', description: 'Send finished work for review and read the weekly summary of what moved and what slipped.' }
+            { icon: 'calendar', title: 'Monday: the lead sets the week', description: 'Tasks without an owner and a date stay in Backlog. Everything on the board has both.' },
+            { icon: 'list-checks', title: 'Midweek: owners hand off', description: 'A blocked task names who it waits on, and lands on that person’s list.' },
+            { icon: 'circle-check', title: 'Friday: reviewers sign off', description: 'Approvals and change requests close the week, and the summary goes to everyone.' }
           ],
           actionLabel: '',
           actionLink: NO_LINK
@@ -73,11 +77,13 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         b.place('content.media', {
           eyebrow: 'Weekly summary',
           heading: 'A summary you do not have to write',
-          body: ['Every Friday {siteName} lists what finished, what is in progress and what is blocked, by project.', 'Read it in the app or get it by email.'],
+          body: ['Every Friday afternoon {siteName} writes up the week from the board itself, so nobody has to chase updates for a status meeting.'],
+          points: [{ text: 'Finished, in progress and blocked, counted by project' }, { text: 'What slipped to next week, with its owner' }, { text: 'Sent by email on Friday afternoon, or read in the app' }],
           image: sampleImage('taskline-weekly'),
-          actionLabel: 'See the features',
-          actionLink: pageLink('features'),
-          linkLabel: ''
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: 'See the features',
+          link: pageLink('features')
         }, { variant: { layout: 'media-end' } }),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -108,14 +114,14 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Plans for {siteName}, with a comparison of what each includes.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Pricing', heading: 'Plans that grow with the team', lead: 'Start free. Pay per member when you need reviews, guests or control. Prices here are placeholders: replace them with your own.' }),
-        b.place('pricing.toggle', { eyebrow: '', heading: '', lead: 'Prices are per member. The switch changes the amounts to the billing period you choose.', plans: PLANS.map((p) => ({ name: p.name, description: p.description, badge: p.badge, monthlyPrice: p.price === '$0' ? '$0' : `$${Number(p.price.slice(1)) + 3}`, monthlyNote: 'per member, billed monthly', annualPrice: p.price, annualNote: p.price === '$0' ? 'free for up to 5 members' : 'per member, billed annually', features: p.features, actionLabel: p.actionLabel, actionLink: p.actionLink })) }),
+        b.place('pricing.toggle', { eyebrow: '', heading: '', lead: 'Prices are per member. The switch changes the amounts to the billing period you choose.', plans: PLANS.map((p) => ({ name: p.name, description: p.description, badge: p.badge, monthlyPrice: p.monthly, monthlyNote: p.monthly === '$0' ? FREE_NOTE : 'per member, billed monthly', annualPrice: p.annual, annualNote: p.annual === '$0' ? FREE_NOTE : 'per member a month, billed annually', features: p.features, actionLabel: p.actionLabel, actionLink: p.actionLink })) }),
         b.place('pricing.compare', {
           eyebrow: 'Compare',
           heading: 'What each plan includes',
-          lead: 'Projects, tasks and the three views are on every plan. Reviews, guests and admin controls arrive as you move up.',
-          planOne: { name: 'Starter', price: '$0', period: 'per member, per month', actionLabel: 'Start free', actionLink: pageLink('contact') },
-          planTwo: { name: 'Team', price: '$9', period: 'per member, per month', actionLabel: 'Start 14-day trial', actionLink: pageLink('contact') },
-          planThree: { name: 'Business', price: '$18', period: 'per member, per month', actionLabel: 'Talk to us', actionLink: pageLink('contact') },
+          lead: `Projects, tasks and the three views are on every plan. Reviews, guests and admin controls arrive as you move up. This table shows monthly billing; the switch above shows the yearly rates.`,
+          planOne: comparePlan(PLANS[0]),
+          planTwo: comparePlan(PLANS[1]),
+          planThree: comparePlan(PLANS[2]),
           planFour: { name: '', price: '', period: '', actionLabel: '', actionLink: NO_LINK },
           highlightLabel: 'Recommended',
           features: [
@@ -136,7 +142,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           items: [
             { question: 'What does a member mean?', answer: paragraphs('A member is a person who can be given tasks. Guests do not count as members.') },
             { question: 'Can I change plan later?', answer: paragraphs('Yes. Changes apply from the next billing period, and a plan you leave stops being charged then.') },
-            { question: 'Is there a discount for yearly billing?', answer: paragraphs('Yes. The yearly price shown is the monthly price less a quarter.') }
+            { question: 'Is there a discount for yearly billing?', answer: paragraphs('Yes. Billed yearly, each paid plan costs a quarter less than billed monthly: Team is $9 a member a month instead of $12.') }
           ]
         })
       ]),
@@ -209,7 +215,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             excerpt: 'Tasks as bars across the weeks, with the order they depend on drawn between them.',
             featuredImage: sampleRef('taskline-timeline'),
             values: { availability: 'Every plan' },
-            body: ['The timeline shows the same tasks as the board, laid across weeks.', '## Dependencies', 'Say that one task waits for another and the timeline draws it. Move the first and the second moves with it.', '## Today', 'A marker shows where the week stands, so slipping tasks are easy to see.'].join('\n\n')
+            body: ['The timeline shows the same tasks as the board, laid across weeks.', '## Dependencies', 'Say that one task waits for another and the timeline draws it. Move the first and the second moves with it.', 'In the picture, Review copy waits on Draft homepage, and Launch waits on the QA pass. Push Draft homepage back a week and Review copy moves with it.', '## Today', 'A marker shows where the week stands, so slipping tasks are easy to see.'].join('\n\n')
           },
           {
             title: 'Reviews inside the task',
@@ -278,8 +284,8 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           { label: 'FAQs', link: pageLink('faq'), sub: false },
           { label: 'Contact', link: pageLink('contact'), sub: false }
         ],
-        ctaLabel: 'See pricing',
-        ctaLink: pageLink('pricing')
+        ctaLabel: 'Start free',
+        ctaLink: pageLink('contact')
       })
     ],
     footer: (b) => [

@@ -141,7 +141,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--menu-label);
+		color: var(--menu-muted);
 	}
 	.menu__heading {
 		max-width: 20em;

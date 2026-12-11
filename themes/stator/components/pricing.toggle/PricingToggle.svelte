@@ -165,7 +165,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--billing-label);
+		color: var(--billing-muted);
 	}
 	.billing__heading {
 		max-width: 20em;
@@ -197,7 +197,8 @@
 		gap: var(--so-space-2xs);
 		padding: var(--so-space-2xs);
 		margin-block-end: var(--so-space-lg);
-		border: 1px solid var(--billing-line);
+		/* The track is the control's one outline, so it takes a control's edge (3:1 on every ground), not a hairline. */
+		border: 1px solid var(--so-color-button-secondary-edge, color-mix(in srgb, currentColor 52%, transparent));
 		border-radius: var(--so-radius-md);
 		background: var(--billing-track);
 	}

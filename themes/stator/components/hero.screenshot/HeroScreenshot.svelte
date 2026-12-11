@@ -120,7 +120,7 @@
 		display: grid;
 		gap: var(--so-space-2xl);
 		width: 100%;
-		max-width: var(--so-container-content);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 		align-content: center;
@@ -153,7 +153,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-brand);
+		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse) .hero__eyebrow {
 		color: var(--so-color-accent);
@@ -187,7 +187,9 @@
 		gap: var(--so-space-sm);
 	}
 
-	/* The site's twelve columns: the heading takes its share, the copy the rest, the baselines meeting at the foot. */
+	/* The site's twelve columns: the heading takes its share, the copy the rest. Both hang from one top edge, the lead
+	   starting level with the heading (below the eyebrow's line), so heading, lead and actions read as one unit in one
+	   reading order instead of the copy floating above the eyebrow. */
 	@media (min-width: 1024px) {
 		:where(.hero:not(.hero--layout-centered)) .hero__intro {
 			--hero-columns: max(2, var(--so-grid-columns));
@@ -195,8 +197,10 @@
 			--hero-line: calc(var(--hero-span) + 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
-			align-items: end;
-			align-items: last baseline;
+			align-items: start;
+		}
+		:where(.hero:not(.hero--layout-centered) .hero__intro:has(.hero__eyebrow)) .hero__copy {
+			padding-block-start: calc(var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height) + var(--so-space-xs));
 		}
 		:where(.hero:not(.hero--layout-centered)) .hero__title {
 			grid-row: 1;
@@ -232,10 +236,10 @@
 		margin: 0;
 		min-width: 0;
 	}
-	/* A quiet stage: the surface-alt tone eased into the ground, never a hue swing. The frame rises out of its foot. */
+	/* A quiet stage: the surface-alt tone eased into the ground, never a hue swing, and no edge of its own, so the
+	   window is the one frame. The frame rises out of its foot. */
 	.hero__stage {
 		padding: var(--so-space-lg) var(--so-space-lg) 0;
-		border: 1px solid color-mix(in srgb, var(--so-color-border) 70%, transparent);
 		border-radius: calc(var(--so-radius-lg) + var(--so-space-xs));
 		background: linear-gradient(
 			180deg,

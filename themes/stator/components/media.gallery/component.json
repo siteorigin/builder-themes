@@ -326,6 +326,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape, cropped to 3:2"
+				},
+				"screen": {
+					"label": "Phone screens, shown whole"
+				}
+			}
 		}
 	}
 }

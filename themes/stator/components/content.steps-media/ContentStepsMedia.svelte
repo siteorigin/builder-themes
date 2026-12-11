@@ -49,8 +49,8 @@
 
 {#snippet pictures()}
 	<div class={['tour__stage', so_o?.stage]}>
-		{#each steps as step (step.id)}
-			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
+		{#each steps as step, i (step.id)}
+			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)} style:--tour-i={i}>
 				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
 			</figure>
 		{/each}
@@ -75,8 +75,8 @@
 			<div class={['tour__layout', so_o?.layout]}>
 				{#if variant_layout === 'media-first'}{@render pictures()}{/if}
 				<ol class={['tour__steps', so_o?.list]}>
-					{#each steps as step (step.id)}
-						<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]}>
+					{#each steps as step, i (step.id)}
+						<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]} style:--tour-i={i}>
 							<SoLink
 								data-so-text={so_text?.('steps.title', step.id)}
 								appearance="plain"
@@ -106,7 +106,9 @@
 	/*
 	 * The move: a selector list beside the interface. The steps are a ruled list with mono indexes, the chosen one open and
 	 * ruled in the brand colour; its picture sits on a stage at the end, cropped by the stage's end and foot. On a phone the
-	 * picture comes first, so choosing a step shows its picture without scrolling.
+	 * open step's picture sits straight after that step (the list and the stage give up their boxes and each step and
+	 * picture take their place in reading order), so choosing a step shows its result where the visitor is looking;
+	 * without scripts every step is followed by its own picture.
 	 */
 	:where(.tour) {
 		--tour-muted: var(--so-color-muted);
@@ -151,7 +153,7 @@
 		min-width: 0;
 	}
 	.tour__eyebrow {
-		color: var(--tour-mark);
+		color: var(--tour-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -179,7 +181,7 @@
 	}
 	@media (min-width: 1024px) {
 		.tour__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.tour__eyebrow {
@@ -193,6 +195,10 @@
 			align-self: end;
 			margin-block-start: 0;
 		}
+		/* With no heading the lead is the introduction: it takes the start edge, never a stranded right column. */
+		.tour__lead:where(.tour__intro:not(:has(.tour__heading)) *) {
+			grid-column: 1;
+		}
 	}
 
 	.tour__layout {
@@ -200,9 +206,9 @@
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-lg);
+		counter-reset: tour;
 	}
 	.tour__steps {
-		counter-reset: tour;
 		min-width: 0;
 		border-block-end: 1px solid var(--tour-line);
 	}
@@ -297,7 +303,7 @@
 	}
 	:where(.tour__figure) :global(.tour__picture) {
 		width: 100%;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: 16 / 10;
 		border: 1px solid var(--tour-line);
 		border-block-end: 0;
 		border-inline-end: 0;
@@ -327,11 +333,36 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: uppercase;
 	}
+	/* On a phone the picture keeps its whole frame and is cropped to 4:5 from its top-left corner (the focal point the
+	   image's own position can move), as the screenshot hero does: the interface shows at twice the size a full-width
+	   picture would, with no edge running off the screen. */
 	@media (max-width: 767.98px) {
 		:where(.tour__figure) :global(.tour__picture:where(:not(.so-img--placeholder))) {
-			align-self: flex-start;
-			width: 135%;
-			max-width: none;
+			width: 100%;
+			aspect-ratio: 4 / 5;
+			object-fit: cover;
+		}
+	}
+
+	/* On a phone each picture follows its own step: the list's and the stage's boxes step aside so steps and pictures
+	   interleave by their index (the list keeps its semantics; only its box goes). */
+	@media (max-width: 767.98px) {
+		.tour__layout {
+			row-gap: 0;
+		}
+		.tour__steps,
+		.tour__stage {
+			display: contents;
+		}
+		.tour__step {
+			order: calc(var(--tour-i, 0) * 2);
+		}
+		.tour__step:where(:last-child) {
+			border-block-end: 1px solid var(--tour-line);
+		}
+		.tour__figure {
+			order: calc(var(--tour-i, 0) * 2 + 1);
+			margin-block-end: var(--so-space-lg);
 		}
 	}
 

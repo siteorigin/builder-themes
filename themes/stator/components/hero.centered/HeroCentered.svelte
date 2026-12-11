@@ -95,7 +95,7 @@
 		flex-direction: column;
 		justify-content: center;
 		width: 100%;
-		max-width: var(--so-container-content);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
@@ -122,7 +122,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-brand);
+		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse) .hero__eyebrow {
 		color: var(--so-color-accent);

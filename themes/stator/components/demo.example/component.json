@@ -521,6 +521,19 @@
 					"label": "Always stacked"
 				}
 			}
+		},
+		"format": {
+			"label": "Output text",
+			"prop": "variant_format",
+			"default": "prose",
+			"options": {
+				"prose": {
+					"label": "Prose"
+				},
+				"code": {
+					"label": "Terminal output, in mono"
+				}
+			}
 		}
 	},
 	"paint": {

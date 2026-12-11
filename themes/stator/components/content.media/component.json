@@ -380,7 +380,8 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition"
 			]
 		},
 		"action": {

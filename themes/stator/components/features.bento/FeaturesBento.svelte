@@ -138,7 +138,7 @@
 		min-width: 0;
 	}
 	.bento__eyebrow {
-		color: var(--bento-mark);
+		color: var(--bento-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -166,7 +166,7 @@
 	}
 	@media (min-width: 1024px) {
 		.bento__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.bento__eyebrow {
