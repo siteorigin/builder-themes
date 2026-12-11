@@ -161,8 +161,9 @@ ${SURFACES}
 .so-skip-link:focus { transform: none; }
 
 .so-rich > * + * { margin-top: 1em; }
-/* Inline links take the surrounding text colour, so they stay readable on every section tone. */
-.so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+/* Inline links take the surrounding text colour, so they stay readable on every section tone; the underline, their one
+   cue at rest, is strong enough to read as a mark (3:1 or more) on every tone. */
+.so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 70%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 /* A heading inside long text (an essay's section) takes the section-label size, a step above the text and under the page's own headings. */
 .so-rich h2 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }

@@ -71,7 +71,10 @@ section.
   (`crop`, `contain`), each picture followed by its caption, with a dialog lightbox. `media.carousel` is a
   scroll-snapped strip of one ratio with a counter and visible caption.
 - `blog`: `blog.posts` is the work index (and the journal): a grid of captioned pictures, the title as the link, the
-  place and year as the caption, no excerpts unless asked. `blog.featured` is one large entry with its details beside it.
+  place and year as the caption, no excerpts unless asked. Its Sequence layout sets a home page's selected work as a
+  monograph spread: a large plate set in from one edge, then an unequal pair, each picture at its own proportions with
+  its caption under it, the title carrying the arrow, and an "All projects" link after them. `blog.featured` is one
+  large entry with its details beside it.
 - `team`: portraits on one ratio with names and roles in a plain caption; no cards.
 - `pricing`: service rows rather than plan cards: a name, what is included and a price or a "from" line on one rule.
 - `faq` and `data`: a short heading in a start rail beside a hairline list; tables with ruled rows.

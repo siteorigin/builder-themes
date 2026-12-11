@@ -103,9 +103,11 @@
 	.text__content {
 		min-width: 0;
 	}
-	/* The reading column: the theme's reading width, its leading as the body style sets it. */
+	/* The reading column: the theme's reading width, but never more than about seventy characters a line, its leading
+	   as the body style sets it. The cap is in em: a zero, which `ch` measures, is wider than the average letter, so a
+	   cap in `ch` lets longer lines through. */
 	:where(.text__content) :global(.text__body) {
-		max-width: var(--so-container-reading);
+		max-width: min(var(--so-container-reading), 32em);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

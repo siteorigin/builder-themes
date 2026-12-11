@@ -665,6 +665,271 @@
 			]
 		}
 	},
+	"sequence": {
+		"variants": {
+			"layout": "sequence"
+		},
+		"props": {
+			"heading": "Concept projects",
+			"lead": "Unbuilt studies. Each says what it is for, where it would stand, and what we would need to know to build it.",
+			"imageShape": "auto",
+			"showExcerpt": true,
+			"showCategories": false,
+			"showDate": false,
+			"linkLabel": "All projects",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/projects/"
+			},
+			"items": [
+				{
+					"id": "project-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/1"
+					},
+					"title": "Meadow House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A long timber house in a meadow at dusk"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/2"
+					},
+					"title": "Courtyard Extension",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a glazed room that turns the end of a brick terrace into a courtyard.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "A glazed extension at the end of a brick terrace, seen from the garden"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/3"
+					},
+					"title": "Terrace House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a house that steps down a hillside, each room opening onto its own terrace.",
+					"image": {
+						"assetId": "@media:ar-terrace-1",
+						"alt": "A concrete and timber house stepping down a hillside"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/4"
+					},
+					"title": "Corner Bakery",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a small shopfront that is mostly window, with a lime plaster counter inside.",
+					"image": {
+						"assetId": "@media:ar-corner-1",
+						"alt": "A corner shopfront with tall windows at dusk"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "project-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/5"
+					},
+					"title": "Workshop Studio",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a studio raised above a workshop yard, under a single zinc roof.",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "A timber studio raised above a workshop yard"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "project-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/6"
+					},
+					"title": "Orchard Pavilion",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for an open timber pavilion and a long table in a village orchard.",
+					"image": {
+						"assetId": "@media:ar-orchard-1",
+						"alt": "An open timber pavilion among fruit trees in the evening"
+					},
+					"category": "Community"
+				}
+			]
+		}
+	},
+	"sequence-no-pictures": {
+		"variants": {
+			"layout": "sequence"
+		},
+		"props": {
+			"heading": "Concept projects",
+			"lead": "Unbuilt studies. Each says what it is for, where it would stand, and what we would need to know to build it.",
+			"imageShape": "auto",
+			"showExcerpt": true,
+			"showCategories": false,
+			"showDate": false,
+			"linkLabel": "All projects",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/projects/"
+			},
+			"items": [
+				{
+					"id": "project-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/1"
+					},
+					"title": "Meadow House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/2"
+					},
+					"title": "Courtyard Extension",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a glazed room that turns the end of a brick terrace into a courtyard.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/3"
+					},
+					"title": "Terrace House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a house that steps down a hillside, each room opening onto its own terrace.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Residential"
+				}
+			]
+		}
+	},
+	"sequence-inverse": {
+		"variants": {
+			"layout": "sequence",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Concept projects",
+			"lead": "Unbuilt studies. Each says what it is for, where it would stand, and what we would need to know to build it.",
+			"imageShape": "auto",
+			"showExcerpt": true,
+			"showCategories": false,
+			"showDate": false,
+			"linkLabel": "All projects",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/projects/"
+			},
+			"items": [
+				{
+					"id": "project-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/1"
+					},
+					"title": "Meadow House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A long timber house in a meadow at dusk"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/2"
+					},
+					"title": "Courtyard Extension",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a glazed room that turns the end of a brick terrace into a courtyard.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "A glazed extension at the end of a brick terrace, seen from the garden"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/3"
+					},
+					"title": "Terrace House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a house that steps down a hillside, each room opening onto its own terrace.",
+					"image": {
+						"assetId": "@media:ar-terrace-1",
+						"alt": "A concrete and timber house stepping down a hillside"
+					},
+					"category": "Residential"
+				}
+			]
+		}
+	},
 	"standard": {
 		"variants": {
 			"layout": "standard"

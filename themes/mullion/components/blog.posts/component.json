@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The work index and the journal: a collection's newest entries as captioned pictures, the title as the link and the category and year beneath, with no excerpts unless asked. Lay them out as a grid, masonry, a featured first entry, rows of picture and details, a single column or a ruled text index.",
+	"description": "The work index and the journal: a collection's newest entries as captioned pictures, the title as the link and the category and year beneath, with no excerpts unless asked. Lay them out as a grid, masonry, a sequence of a large plate then a pair, a featured first entry, rows of picture and details, a single column or a ruled text index, with an optional text link to the whole collection after them.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -203,6 +203,23 @@
 			"default": "Read more",
 			"group": "Each entry shows"
 		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"description": "A text link after the entries, such as “All projects”. Empty: no link.",
+			"group": "Actions"
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the text link goes, usually the collection’s own page.",
+			"group": "Actions"
+		},
 		"items": {
 			"type": "list",
 			"label": "Entries",
@@ -267,7 +284,8 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"readMoreLabel"
+		"readMoreLabel",
+		"linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -396,6 +414,20 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "link",
+					"id": "link",
+					"link": {
+						"$prop": "link"
+					},
+					"label": {
+						"$prop": "linkLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "linkLabel"
+					}
 				}
 			]
 		}
@@ -523,6 +555,18 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -564,6 +608,9 @@
 				},
 				"masonry": {
 					"label": "Masonry"
+				},
+				"sequence": {
+					"label": "Sequence"
 				},
 				"featured": {
 					"label": "Featured first"

@@ -4,16 +4,19 @@
 	 * title as the link (it covers the whole entry, so the picture is the target), then a caption of category and
 	 * date. No excerpts or author unless asked for, and no card around anything.
 	 *
-	 * Layouts: Grid (two to four across), Masonry (each picture keeps its own shape), Featured first (the first entry
-	 * large with its details beside it, the rest in the grid), Standard (a single journal column), Image left, Image
-	 * right and Alternating (a row each: picture and details), and Text only (a ruled index of titles). Masonry with no
+	 * Layouts: Grid (two to four across), Masonry (each picture keeps its own shape), Sequence (a monograph's rhythm: a
+	 * large plate, then a pair of unequal width, then a plate on the other side, each picture with its caption under
+	 * it and more room between entries than inside one), Featured first (the first entry large with its details
+	 * beside it, the rest in the grid), Standard (a single journal column), Image left, Image right and Alternating (a
+	 * row each: picture and details), and Text only (a ruled index of titles). Masonry with no
 	 * more entries than columns is one row at one picture height, like a contact sheet. On a phone the pictures stack,
 	 * or, with Compact rows, each entry is a row with its picture small beside its title (more of the work under an
 	 * entry, where the list leads on rather than showing the work again).
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
 	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order
-	 * and hidden from screen readers, which hear the title's link once.
+	 * and hidden from screen readers, which hear the title's link once. The text link after the entries (All projects,
+	 * say) leads on to the whole collection.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -36,6 +39,8 @@
 		showCategories = true,
 		showReadMore = false,
 		readMoreLabel = 'Read more',
+		linkLabel = '',
+		link = undefined,
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'grid',
@@ -60,6 +65,8 @@
 	const sizes = $derived(
 		variant_layout === 'standard'
 			? '(min-width: 768px) 704px, 100vw'
+			: variant_layout === 'sequence'
+				? '(min-width: 1320px) 1010px, (min-width: 1024px) 80vw, 100vw'
 			: variant_layout === 'grid' || variant_layout === 'masonry' || variant_layout === 'featured'
 				? `(min-width: 1024px) ${Math.round(100 / Number(columns))}vw, (min-width: 768px) 50vw, 100vw`
 				: '(min-width: 1024px) 58vw, 100vw'
@@ -112,6 +119,9 @@
 				{/each}
 			</ul>
 		{/if}
+		{#if has(linkLabel)}
+			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['posts__all', so_o?.link]}>{linkLabel}</SoLink>
+		{/if}
 	</div>
 </section>
 
@@ -140,7 +150,7 @@
 	:where(.posts--layout-standard) {
 		--posts-ratio: 16 / 9;
 	}
-	:where(.posts--layout-masonry.posts--shape-auto) {
+	:where(.posts--layout-masonry.posts--shape-auto, .posts--layout-sequence.posts--shape-auto) {
 		--posts-ratio: auto;
 	}
 	:where(.posts--shape-16-9) {
@@ -263,7 +273,7 @@
 		padding-block: var(--so-space-sm);
 		margin-block: calc(-1 * var(--so-space-sm));
 	}
-	:where(.posts__body) :global(.posts__title)::after {
+	:where(.posts__body) :global(.posts__title)::before {
 		content: '';
 		position: absolute;
 		inset: 0;
@@ -281,8 +291,10 @@
 	.posts__category:where(:has(+ .posts__meta))::after {
 		content: ',\00a0';
 	}
+	/* An excerpt keeps a readable measure in its own small size, however wide the entry. */
 	.posts__text {
 		flex: 0 0 100%;
+		max-width: 34em;
 		margin-block-start: var(--so-space-xs);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
@@ -293,6 +305,50 @@
 		margin-block: calc(var(--so-space-xs) - var(--so-space-sm)) calc(-1 * var(--so-space-sm));
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
+	}
+
+	/* The text link after the entries starts on the list's edge. */
+	:where(.posts__inner) :global(.posts__all) {
+		align-self: start;
+		min-height: 44px;
+		display: inline-flex;
+		align-items: center;
+	}
+
+	/* Sequence: each entry a plate with its caption under it, the title carrying the arrow that says it leads into the
+	   project. Entries sit further apart than a picture and its caption, so where one project ends is never in doubt.
+	   An entry without a picture hangs its caption from a hairline instead. */
+	:where(.posts--layout-sequence) .posts__list {
+		row-gap: var(--so-space-2xl);
+	}
+	:where(.posts--layout-sequence) .posts__card {
+		gap: var(--so-space-sm);
+	}
+	:where(.posts--layout-sequence) .posts__card:where(:not(:has(:global(.posts__image)))) {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	:where(.posts--layout-sequence .posts__card) :global(.posts__image) {
+		object-position: 50% 50%;
+	}
+	:where(.posts--layout-sequence .posts__body) :global(.posts__title)::after {
+		content: '→';
+		content: '→' / '';
+		margin-inline-start: var(--so-space-xs);
+	}
+	:where(.posts--layout-sequence .posts__body) :global(.posts__title:where(:dir(rtl)))::after {
+		content: '←';
+		content: '←' / '';
+	}
+	/* The whole plate is the link, so the focus ring is drawn round the whole plate, on the paper outside it, rather
+	   than round the title (whose outline would cut into the picture) and the picture separately. */
+	:where(.posts--layout-sequence .posts__body) :global(.posts__title:focus-visible) {
+		outline: none;
+	}
+	:where(.posts--layout-sequence .posts__card:has(:global(.posts__title:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
 	}
 
 	/* Under a pointer the picture's tone lowers and the title underlines; nothing moves. */
@@ -311,8 +367,9 @@
 			transition: filter 200ms ease;
 		}
 	}
-	/* The link's focus ring is round the title; the picture it stands for takes one too. */
-	:where(.posts__card:has(:global(.posts__title):focus-visible)) :global(.posts__image) {
+	/* The link's focus ring is round the title; the picture it stands for takes one too (Sequence rings the whole plate
+	   instead, above). */
+	:where(.posts:not(.posts--layout-sequence) .posts__card:has(:global(.posts__title):focus-visible)) :global(.posts__image) {
 		outline: 2px solid var(--so-color-focus);
 		outline-offset: 3px;
 	}
@@ -371,6 +428,19 @@
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
 			grid-column: 1 / span 5;
 		}
+		/* Sequence on a tablet: the first of every three entries across the width, the next two as an even pair. */
+		:where(.posts--layout-sequence) .posts__list {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.posts--layout-sequence) .posts__item {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-sequence) .posts__item:where(:nth-child(3n + 2)) {
+			grid-column: 1 / span 6;
+		}
+		:where(.posts--layout-sequence) .posts__item:where(:nth-child(3n)) {
+			grid-column: 7 / -1;
+		}
 		/* Text only: a ruled index, the title and then its caption on one row. */
 		:where(.posts--layout-text) .posts__body {
 			display: grid;
@@ -401,6 +471,25 @@
 		:where(.posts--layout-text) .posts__text {
 			grid-column: 1 / span 5;
 			grid-row: 2;
+		}
+	}
+	/* Text only on a tablet: a column more for the date, so a long one stays on one line. Sequence on a tablet: the
+	   pair stands further apart than a picture from its caption, so the two read as two projects. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.posts--layout-sequence) .posts__list {
+			column-gap: var(--so-space-xl);
+		}
+		:where(.posts--layout-text .posts__body) :global(.posts__title) {
+			grid-column: 1 / span 6;
+		}
+		:where(.posts--layout-text) .posts__category {
+			grid-column: 7 / span 3;
+		}
+		:where(.posts--layout-text) .posts__meta {
+			grid-column: 10 / -1;
+		}
+		:where(.posts--layout-text .posts__body > .posts__meta:first-of-type) {
+			grid-column: 7 / -1;
 		}
 	}
 	/* Text only on a phone: the ruled index, one entry over the next. */
@@ -451,6 +540,28 @@
 		:where(.posts--layout-image-right) .posts__body,
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
 			grid-column: 1 / span 4;
+		}
+
+		/* Sequence from desktop: a plate of ten columns set in from one edge, then a pair of six and five columns with a
+		   column of paper between them; the next plate is set in from the other edge, and its pair is mirrored. The
+		   pictures keep their own proportions, top-aligned, so a pair reads as two plates on one spread. */
+		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 1)) {
+			grid-column: 3 / -1;
+		}
+		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 4)) {
+			grid-column: 1 / span 10;
+		}
+		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 2)) {
+			grid-column: 1 / span 6;
+		}
+		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 3)) {
+			grid-column: 8 / -1;
+		}
+		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 5)) {
+			grid-column: 1 / span 5;
+		}
+		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n)) {
+			grid-column: 7 / -1;
 		}
 
 		/* Featured first: the first entry across the whole width, large, with its details in the margin beside it. */

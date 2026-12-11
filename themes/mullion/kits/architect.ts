@@ -29,44 +29,46 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Houses, extensions and small public buildings in brick, timber and lime.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Architecture',
-          heading: 'Houses drawn for the people who will live in them',
-          lead: 'Homes, extensions and community buildings in brick, timber and lime.',
+          heading: 'Houses and extensions',
+          lead: 'New houses, extensions and small community buildings in brick, timber and lime, each drawn for the people who will use it.',
           primaryLabel: 'Discuss your project',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See projects',
           secondaryLink: collectionLink('projects'),
           image: sampleImage('ar-long-2', 'A long living room with a timber ceiling and a full-height window onto a meadow'),
-          caption: 'Meadow House, concept study (unbuilt). The long room, looking out to the meadow.'
+          caption: 'Meadow House, an unbuilt study, 2026. The long room, looking out to the meadow.'
         }, { variant: { layout: 'media-start' } }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'Concept projects',
-          lead: 'Unbuilt studies. Each says what it is for, where it would stand, and what we would need to know to build it.',
+          lead: 'Unbuilt studies of houses and extensions: what each is for, where it would stand and how it meets its ground.',
           collection: '@collection:projects',
           count: 3,
           columns: '3',
-          imageShape: '3/2',
+          imageShape: 'auto',
           showExcerpt: true,
-          showReadMore: true,
-          readMoreLabel: 'See the study',
+          showReadMore: false,
           showCategories: false,
           showDate: false,
-          showAuthor: false
-        }, { variant: { layout: 'alternating' } }),
-        b.place('content.media', {
-          points: [],
+          showAuthor: false,
+          linkLabel: 'All projects',
+          link: collectionLink('projects')
+        }, { variant: { layout: 'sequence' } }),
+        // How the practice works, as a short note rather than a picture: the work keeps the page's pictures.
+        b.place('content.text', {
           eyebrow: 'How we work',
           heading: 'Site first, model second, plan last',
           body: [
-            'A good plan comes from understanding light, the ground and how a household moves through a day. We start with the site and the brief, build a model, and only then draw rooms.',
-            'Every project here began that way, as a study of a real kind of site and a real kind of client.'
-          ],
-          image: sampleImage('ar-model', 'A wood and card study model of a house on a desk beside pencils and tracing paper'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: 'Our process',
-          link: pageLink('process')
-        }, { variant: { layout: 'media-end' } }),
+            {
+              type: 'p',
+              spans: [
+                { text: 'A good plan comes from understanding light, the ground and how a household moves through a day. We start with the site and the brief, build a model, and only then draw rooms. Every study here began that way. The ' },
+                { text: 'four stages of a project', link: pageLink('process') },
+                { text: ' take that first model through planning and construction.' }
+              ]
+            }
+          ]
+        }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'From the journal',
@@ -82,9 +84,9 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           showAuthor: false
         }, {
           variant: { layout: 'text' },
-          // One essay under its heading: drawn up to the feature above and close to its own heading, so the three read
-          // together as a short note before the enquiry rather than a band of their own.
-          overrides: { root: { base: { paddingBlockStart: '0px' } }, container: { base: { gap: tok('space.lg') } } }
+          // One essay close under its own heading. Its band joins the note's above it, as neighbouring sections on one
+          // ground do, so the note and the essay read as one short passage before the enquiry.
+          overrides: { container: { base: { gap: tok('space.lg') } } }
         })
       ]),
       kitPage({ key: 'practice', title: 'Practice', route: '/practice/', description: 'Who is behind Fieldline Architecture and how the practice works.' }, (b) => [
@@ -207,7 +209,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['residential'] },
             publishedAt: '2026-10-02',
             draft: false,
-            excerpt: 'A long, low house for a sloping meadow, planned as one room deep so every room has light on two sides.',
+            excerpt: 'An unbuilt 2026 study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.',
             featuredImage: sampleRef('ar-long-1'),
             values: {
               place: 'A meadow site (fictional)',
@@ -226,7 +228,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['residential'] },
             publishedAt: '2026-08-21',
             draft: false,
-            excerpt: 'A glazed room that turns the end of a brick terrace into a courtyard.',
+            excerpt: 'An unbuilt 2026 study for a glazed room that turns the end of a brick terrace into a courtyard.',
             featuredImage: sampleRef('ar-court-1'),
             values: {
               place: 'A brick terrace (fictional)',
@@ -246,7 +248,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['residential'] },
             publishedAt: '2026-06-30',
             draft: false,
-            excerpt: 'A house that steps down a hillside, each room opening onto its own terrace.',
+            excerpt: 'An unbuilt 2026 study for a house that steps down a hillside, each room opening onto its own terrace.',
             featuredImage: sampleRef('ar-terrace-1'),
             values: {
               place: 'A hillside (fictional)',
@@ -265,7 +267,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['commercial'] },
             publishedAt: '2026-05-09',
             draft: false,
-            excerpt: 'A small shopfront that is mostly window, with a lime plaster counter inside.',
+            excerpt: 'An unbuilt 2026 study for a small shopfront that is mostly window, with a lime plaster counter inside.',
             featuredImage: sampleRef('ar-corner-1'),
             values: {
               place: 'A street corner (fictional)',
@@ -284,7 +286,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['commercial'] },
             publishedAt: '2026-03-18',
             draft: false,
-            excerpt: 'A studio raised above a workshop yard, under a single zinc roof.',
+            excerpt: 'An unbuilt 2026 study for a studio raised above a workshop yard, under a single zinc roof.',
             featuredImage: sampleRef('ar-studio-1'),
             values: {
               place: 'A workshop yard (fictional)',
@@ -303,7 +305,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             terms: { categories: ['community'] },
             publishedAt: '2025-12-04',
             draft: false,
-            excerpt: 'An open timber pavilion and a long table for a village orchard.',
+            excerpt: 'An unbuilt 2025 study for an open timber pavilion and a long table in a village orchard.',
             featuredImage: sampleRef('ar-orchard-1'),
             values: {
               place: 'A village orchard (fictional)',
