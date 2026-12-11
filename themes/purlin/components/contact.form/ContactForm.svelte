@@ -712,8 +712,9 @@
 	/* Wrong: a thicker edge in the error colour and the words under it, so it never rests on colour alone. */
 	.so-form__control:where([aria-invalid='true']) { border-color: var(--so-form-error); box-shadow: inset 0 0 0 1px var(--so-form-error); }
 	.so-form__control:where([type='email'], [type='tel'], [type='url']) { direction: ltr; }
-	/* In a right-to-left form those values keep left-to-right order but line up with the other fields' start edge. */
-	.so-form__control:where([type='email'], [type='tel'], [type='url']):where(:dir(rtl)) { text-align: right; }
+	/* In a right-to-left form those values keep left-to-right order but line up with the other fields' start edge: the
+	   control's own direction is left-to-right, so its end edge is the form's start edge. */
+	.so-form__control:where([type='email'], [type='tel'], [type='url']):where(:dir(rtl)) { text-align: end; }
 	.so-form__control:where([type='file']) { padding-block: var(--so-space-xs); cursor: pointer; }
 	.so-form__control:where([type='file'])::file-selector-button {
 		margin-inline-end: var(--so-space-sm);
