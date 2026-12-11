@@ -554,6 +554,7 @@
 					>{#if noticeLinkText}<wbr /><a
 							class="so-header__notice-action"
 							href={href(noticeLink)}
+							download={download(noticeLink)}
 							target={noticeLink.newTab ? '_blank' : undefined}
 							rel={relOf(noticeLink)}
 							data-siteorigin-event={noticeLink.event}

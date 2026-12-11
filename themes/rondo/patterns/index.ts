@@ -1,10 +1,11 @@
 /**
  * Rondo's patterns: one or a few of its sections arranged for a purpose, offered in Insert beside its components,
  * grouped by component category. Each gives only what differs from the components' own defaults. Their buttons carry a
- * label with a natural page (a site without that page gets neither), and no pattern shows proof of any kind.
+ * label with a natural page, or the portfolio's `projects` collection (a site without it gets neither), and no pattern
+ * shows proof of any kind.
  */
 import type { Pattern } from '@catalogue/content';
-import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
+import { collectionLink, pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
 
 const muted = { variant: { tone: 'muted' } };
@@ -12,7 +13,9 @@ const dark = { variant: { tone: 'inverse' } };
 const brand = { variant: { tone: 'brand' } };
 
 const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null };
-const heroLinks = { primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: 'See the work', secondaryLink: pageLink('work') };
+/** The portfolio, where the site keeps one: the work patterns list it rather than a blog beside it. */
+const PROJECTS = '@collection:projects';
+const heroLinks = { primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: 'See the work', secondaryLink: collectionLink('projects') };
 const mediaLinks = { actionLabel: 'Start a project', actionLink: pageLink('contact'), linkLabel: 'More about the studio', link: pageLink('about') };
 
 export const RONDO_PATTERNS: Pattern[] = [
@@ -24,7 +27,7 @@ export const RONDO_PATTERNS: Pattern[] = [
     b.place('hero.centered', heroLinks, brand)
   ]),
   pattern({ id: 'work-first-hero', name: 'Work-first hero', description: 'A heading over one wide selected project with a caption, then the services as a ruled list.', category: 'hero', tags: ['hero', 'work', 'project', 'portfolio'] }, (b) => [
-    b.place('hero.screenshot', { ...heroLinks, image: sampleImage('fs-wall') }),
+    b.place('hero.screenshot', { ...heroLinks, image: sampleImage('fs-wall'), frameTitle: 'Studio wall', caption: 'Posters and type specimens pinned up on the studio wall.' }),
     b.place('features.grid')
   ]),
 
@@ -42,11 +45,11 @@ export const RONDO_PATTERNS: Pattern[] = [
     b.place('cta.banner', ctaLinks, dark)
   ]),
   pattern({ id: 'selected-work-index', name: 'Selected work index', description: 'The latest projects as a numbered, ruled index with no pictures, then a call to action.', category: 'content', tags: ['work', 'projects', 'portfolio', 'index'] }, (b) => [
-    b.place('blog.posts', { heading: 'Selected work', eyebrow: 'Work', count: 6 }, { variant: { layout: 'text' } }),
+    b.place('blog.posts', { collection: PROJECTS, heading: 'Selected work', eyebrow: 'Work', count: 6 }, { variant: { layout: 'text' } }),
     b.place('cta.banner', ctaLinks, muted)
   ]),
   pattern({ id: 'selected-work-grid', name: 'Selected work grid', description: 'The latest projects under a heavy rule, each numbered and titled above its cover, the covers stepping down a row at a time.', category: 'content', tags: ['work', 'projects', 'portfolio', 'grid', 'covers'] }, (b) => [
-    b.place('blog.posts', { heading: 'Selected work', eyebrow: 'Work', count: 4 }, { variant: { layout: 'grid' } })
+    b.place('blog.posts', { collection: PROJECTS, heading: 'Selected work', eyebrow: 'Work', count: 4 }, { variant: { layout: 'grid' } })
   ]),
   pattern({ id: 'questions-and-call', name: 'Questions and a call to action', description: 'The questions people ask, then a band for the ones that are left.', category: 'content', tags: ['faq', 'questions', 'cta'] }, (b) => [
     b.place('faq.list'),
@@ -79,7 +82,7 @@ export const RONDO_PATTERNS: Pattern[] = [
         { image: sampleImage('fs-process'), caption: 'Process boards', action: 'image' }
       ]
     }),
-    b.place('blog.posts', { heading: 'All projects', eyebrow: '', count: 6 }, { variant: { layout: 'text' } })
+    b.place('blog.posts', { collection: PROJECTS, heading: 'All projects', eyebrow: '', count: 6 }, { variant: { layout: 'text' } })
   ]),
 
   // Layouts with blocks in them.

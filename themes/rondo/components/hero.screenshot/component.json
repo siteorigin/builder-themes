@@ -135,7 +135,7 @@
 			"type": "string",
 			"label": "Window title",
 			"default": "Project title, year",
-			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
+			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty and the frame has no title bar.",
 			"group": "Picture",
 			"sampleDefault": true
 		},

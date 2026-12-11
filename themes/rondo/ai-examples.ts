@@ -120,7 +120,7 @@ export const RONDO_EXAMPLES: AiExample[] = [
       lead: 'Prices are starting points. The guest count and the number of days move them.',
       plans: [
         { name: 'On the day', price: 'From $1,800', period: '', description: 'For couples who have planned it and want it run well.', badge: '', features: ['A planning call six weeks out', 'A written running order', 'Supplier briefing', 'Full day coordination'], actionLabel: 'Ask about this', actionLink: '/enquire/' },
-        { name: 'Partly planned', price: 'From $4,200', period: '', description: 'Design and supplier guidance for the parts you want help with.', badge: 'Most asked about', features: ['Everything in On the day', 'Design direction and a mood file', 'Supplier shortlist and visits', 'Monthly check-ins'], actionLabel: 'Ask about this', actionLink: '/enquire/' },
+        { name: 'Partly planned', price: 'From $4,200', period: '', description: 'Design and supplier guidance for the parts you want help with.', badge: '', features: ['Everything in On the day', 'Design direction and a mood file', 'Supplier shortlist and visits', 'Monthly check-ins'], actionLabel: 'Ask about this', actionLink: '/enquire/' },
         { name: 'Fully planned', price: 'From $7,500', period: '', description: 'We take it from first idea to the last tidy-up.', badge: '', features: ['Everything in Partly planned', 'Budget and timeline kept for you', 'Guest and travel logistics', 'Two planners on the day'], actionLabel: 'Ask about this', actionLink: '/enquire/' }
       ]
     }

@@ -25,12 +25,13 @@ const RAILED_COLUMN = { columns: 1, rowGap: tok('space.sm') };
 const at = (start: number, span: number, extra: Record<string, unknown> = {}) => ({ columnStart: String(start), columnSpan: String(span), ...extra });
 
 /**
- * A band of the page: padded to the gutters, its content held to the content width. A `railed` band (a mono label in
- * the rail beside its content) keeps the label close over its content once the columns collapse.
+ * A band of the page: padded to the gutters, its content held to the content width. Its twelve columns hold from tablet
+ * up, where its children's places on them apply, and collapse to one on a phone. A `railed` band (a mono label in the
+ * rail beside its content) keeps the label close over its content once the columns collapse.
  */
 function band(b: ContentBuilder, id: string, name: string, children: string[], opts: { outer?: Record<string, unknown>; inner?: Record<string, unknown>; tag?: string; when?: { $entry: string }; railed?: boolean } = {}): string {
   const collapsed = opts.railed ? RAILED_COLUMN : ONE_COLUMN;
-  const inner = b.el(`${id}-inner`, 'div', { name: `${name} (content)`, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, ...opts.inner }, tablet: collapsed, phone: collapsed } }, children);
+  const inner = b.el(`${id}-inner`, 'div', { name: `${name} (content)`, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, ...opts.inner }, phone: collapsed } }, children);
   return b.el(id, (opts.tag ?? 'div') as 'div', { name, ...(opts.when ? { when: opts.when } : {}), collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), ...opts.outer } } }, [inner]);
 }
 
@@ -154,7 +155,7 @@ export const CASE_LAYOUT = collectionLayout(
       b.el(
         'outcome-panel',
         'div',
-        { name: 'Outcome panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, tablet: ONE_COLUMN, phone: ONE_COLUMN } },
+        { name: 'Outcome panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, phone: ONE_COLUMN } },
         [
           b.text('outcome-label', 'p', 'Where it landed', { name: 'Outcome label', styles: { base: at(1, 3, { textStyle: tok('text.eyebrow') }) } }),
           b.text('outcome-text', 'p', { $entry: 'field.outcome' }, { name: 'Outcome', styles: { base: at(4, 8, { textStyle: tok('text.h2') }) } })
@@ -246,7 +247,7 @@ export const SERVICE_LAYOUT = collectionLayout(
       b.el(
         'cta-panel',
         'div',
-        { name: 'Next step panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, tablet: ONE_COLUMN, phone: ONE_COLUMN } },
+        { name: 'Next step panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, phone: ONE_COLUMN } },
         [
           b.text('cta-label', 'p', 'Next step', { name: 'Next step label', styles: { base: at(1, 3, { textStyle: tok('text.eyebrow') }) } }),
           b.text('cta-text', 'p', 'Tell us what you are making and what is in the way. A short brief is enough.', { name: 'Next step text', styles: { base: at(4, 8, { textStyle: tok('text.h2') }) } }),
@@ -319,7 +320,7 @@ export const SERVICES_INDEX_LAYOUT = collectionLayout(
     kind: 'editorial'
   },
   (b) => [
-    archiveLead(b, 'Three services, each a stage of the same process. Start with whichever stage you are at.'),
+    archiveLead(b, 'The services are stages of the same process. Start with whichever stage you are at.'),
     archiveList(b, 'Services on this page', indexRow(b, 'Service', { facts: [rowFact(b, 'row-fact-timescale', 'Timescale', 'field.timescale')], cue: 'What the service covers' }))
   ]
 );

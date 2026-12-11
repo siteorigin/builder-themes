@@ -38,7 +38,7 @@ const FAQ = [
   {
     question: 'Do you only plan full weddings?',
     answer: answer(
-      'No. There are three packages, and the smallest hands you a finished plan and a planner on the day. We also plan suppers, elopements and civic ceremonies, with as few as ten guests.'
+      'No. There are three packages, and the smallest hands you a finished plan and a planner on the day. We also plan suppers, civic ceremonies and elopements, down to a couple and two witnesses.'
     )
   },
   {
@@ -406,7 +406,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           points: [
             { text: 'Weddings, suppers, elopements and civic ceremonies' },
             { text: 'Based in Aldermere, working along the Saltings coast, further by agreement' },
-            { text: 'Takes celebrations for ten to a hundred and twenty guests' }
+            { text: 'Takes celebrations of up to a hundred and twenty guests, elopements included' }
           ],
           image: sampleImage('gd-planner'),
           actionLabel: '',
@@ -504,8 +504,8 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             season: { type: 'string', label: 'Season', default: '' },
             scope: { type: 'string', label: 'Scope', default: '' },
             guestCount: { type: 'string', label: 'Guest count', default: '' },
-            credits: { type: 'string', label: 'Supplier credits', default: '', multiline: true },
-            exampleNote: { type: 'string', label: 'Example note', default: '', description: 'Shown above the title: clear this when the celebration is a real one.' },
+            credits: { type: 'string', label: 'Supplier credits', default: '', multiline: true, description: 'The suppliers of a real celebration, each named with their agreement. Left empty, the page shows no credits.' },
+            exampleNote: { type: 'string', label: 'Example note', default: '', description: 'Shown above the title and on the celebration’s row in the index: clear this when the celebration is a real one.' },
             portrait: { type: 'image', label: 'Portrait picture', default: { assetId: null, alt: '' } },
             detail: { type: 'image', label: 'Detail picture (square)', default: { assetId: null, alt: '' } },
             gallery: { type: 'gallery', label: 'More pictures', default: [] }
@@ -530,7 +530,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               season: 'Late summer',
               scope: 'Full planning',
               guestCount: 'Forty-eight guests',
-              credits: 'Supplier credits are added by the planner, with each supplier’s agreement.',
+              credits: '',
               exampleNote: 'Example celebration: fictional people and a fictional day.',
               portrait: sampleRef('gd-orchard-portrait'),
               detail: sampleRef('gd-orchard-detail')
@@ -590,7 +590,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               season: 'Spring',
               scope: 'Day coordination',
               guestCount: 'Two guests and two witnesses',
-              credits: 'Supplier credits are added by the planner.',
+              credits: '',
               exampleNote: 'Example celebration: fictional people and a fictional day.',
               portrait: sampleRef('gd-coast-portrait'),
               detail: sampleRef('gd-coast-detail')

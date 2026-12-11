@@ -22,6 +22,7 @@
 		variant_tone = 'default',
 		variant_layout = 'image-left',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -33,6 +34,9 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
+<!-- With no entry to feature (on the page of a collection's only entry, the feed leaves that entry out) and no words of
+     its own, the band leaves the published page rather than publishing an empty padded strip. -->
+{#if entries.length > 0 || hasIntro || so_editing === true}
 <section class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['featured-post__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -66,6 +70,7 @@
 		{/each}
 	</div>
 </section>
+{/if}
 
 <style>
 	.featured-post {
@@ -203,8 +208,9 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
+	/* On the brand panel in the panel's own ink: the accent is not paired with the brand on every theme's site. */
 	.featured-post__category {
-		color: var(--so-color-accent);
+		color: var(--so-color-on-brand);
 	}
 	.featured-post__meta {
 		display: flex;

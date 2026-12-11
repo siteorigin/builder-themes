@@ -317,19 +317,6 @@
 					"label": "Dark panel"
 				}
 			}
-		},
-		"layout": {
-			"label": "Layout",
-			"prop": "variant_layout",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Centred"
-				},
-				"start": {
-					"label": "Start-aligned"
-				}
-			}
 		}
 	},
 	"paint": {

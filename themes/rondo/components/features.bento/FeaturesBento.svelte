@@ -240,14 +240,16 @@
 		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
 	}
+	/* The accent always carries the dark ink (color.inverse), which a light page's text matches and a dark page's text
+	   does not, so the tile reads on every theme's site. */
 	.bento__card:where(:nth-child(2)) {
-		--so-surface-ink: var(--so-color-text);
+		--so-surface-ink: var(--so-color-inverse);
 		--so-surface-ink-text: var(--so-color-accent);
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-text) 88%, var(--so-color-accent));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-inverse) 88%, var(--so-color-accent));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		background: var(--so-color-accent);
-		color: var(--so-color-text);
+		color: var(--so-color-inverse);
 	}
 	.bento__card:where(:nth-child(3)) {
 		--so-surface-ink: var(--so-color-on-inverse);

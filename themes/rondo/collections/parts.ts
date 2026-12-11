@@ -143,10 +143,11 @@ export function enquiryRow(b: ContentBuilder, text: string, label: string, link:
  * closing move: its mono label over its title at h2 size with an arrow, the whole block one link; the previous entry is
  * a small text link after it. On the last entry, where there is no next one, the previous entry takes the closing move
  * itself (its label, its title at h2 size, an arrow pointing back), so the page ends as strongly as every other. Each
- * vanishes when there is no entry on its side. The link back to the index (`all`) is always there, a quiet text link,
- * so a visitor who arrived on an entry from elsewhere has a way to the rest.
+ * vanishes when there is no entry on its side. The link back to the index (`all`), a quiet text link, is there on every
+ * kit's layout, so a visitor who arrived on an entry from elsewhere has a way to the rest; a layout for any collection
+ * (the article) has no index of its own to name and leaves it out.
  */
-export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string, all: { label: string; link: LinkValue }): string {
+export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string, all?: { label: string; link: LinkValue }): string {
   // A display link to the entry on one side: a mono label over its title at h2 size with an arrow. An interaction group,
   // so its title underlines while the pointer is anywhere over the block, as an index row's cue does. The title never
   // hyphenates (a long title breaks between words, as the headings do).
@@ -182,13 +183,13 @@ export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string
   const prev = b.el('prev-small', 'div', { name: `${prevLabel} (small)`, when: { $entry: 'nextEntry' }, collapseEmpty: true }, [
     b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: prevLabel, when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } })
   ]);
-  const back = b.link('all', all.link, all.label, 'link', { name: all.label, styles: { customCss: TAP_TARGET } });
+  const back = all ? [b.link('all', all.link, all.label, 'link', { name: all.label, styles: { customCss: TAP_TARGET } })] : [];
   return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), paddingBlockStart: tok('space.md'), ...OPENING_RULE, ...WIDTH } } }, [
       large('next', nextLabel),
       large('prev', prevLabel),
       prev,
-      back
+      ...back
     ])
   ]);
 }

@@ -133,16 +133,16 @@ const celebration = collectionLayout(
 );
 
 /**
- * The celebrations index: a stepped lead and the note that the examples are invented (the Builder sets the
- * collection's name as the page's h1 above them), then a ruled list, each celebration a row with its picture, kind,
- * title, excerpt, facts and a cue, the whole row one link to its page. The picture steps in from one side; on a phone it
+ * The celebrations index: a stepped lead (the Builder sets the collection's name as the page's h1 above it), then a
+ * ruled list, each celebration a row with its picture, kind, its own example note while it has one, title, excerpt,
+ * facts and a cue, the whole row one link to its page. The picture steps in from one side; on a phone it
  * sits above the words.
  */
 const celebrations = collectionLayout(
   {
     id: 'wedding-planner-celebrations',
     name: 'Celebrations index',
-    description: 'The index of celebrations: a stepped lead and a note that the examples are invented, then a ruled list of rows, each with its cover, kind, title, excerpt, and setting, season and scope; the whole row is one link to the celebration.',
+    description: 'The index of celebrations: a stepped lead, then a ruled list of rows, each with its cover, kind, example note, title, excerpt, and setting, season and scope; the whole row is one link to the celebration.',
     tags: ['celebrations', 'index', 'wedding', 'planner'],
     target: 'archive',
     kind: 'structured'
@@ -150,6 +150,8 @@ const celebrations = collectionLayout(
   (b) => {
     const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0' } } }, [
       b.text('row-kind', 'p', { $item: 'categories' }, { name: 'Kind', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+      // The celebration's own note while it is an example, as on its page: a real one, its note cleared, shows none.
+      b.text('row-example-note', 'p', { $item: 'field.exampleNote' }, { name: 'Example note', when: { $item: 'field.exampleNote' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
       rowTitle(b, 'row-title', 'h2', 'text.h2'),
       b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
       rowFacts(b, 'row-facts', [rowFact(b, 'row-fact-setting', 'Setting', 'field.setting'), rowFact(b, 'row-fact-season', 'Season', 'field.season'), rowFact(b, 'row-fact-scope', 'Scope', 'field.scope')]),
@@ -172,7 +174,7 @@ const celebrations = collectionLayout(
       [picture, words]
     );
     return [
-      archiveLead(b, 'Example celebrations, to show how a page for your own day would read.', { note: 'These examples are invented: the people and the days are not real.' }),
+      archiveLead(b, 'Weddings, elopements and gatherings: where each was held, when, and how much of it was planned.'),
       archiveList(b, 'Celebrations on this page', row)
     ];
   }

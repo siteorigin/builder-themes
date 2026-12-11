@@ -228,7 +228,9 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		white-space: nowrap;
+		/* A short unit keeps to one line; a long one wraps inside the column rather than running off a narrow page. */
+		max-inline-size: 100%;
+		overflow-wrap: break-word;
 	}
 	.stats__context {
 		margin-block-start: var(--so-space-xs);

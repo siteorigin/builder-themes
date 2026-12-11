@@ -19,6 +19,7 @@ export const RONDO_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMediaSour
   styleVariations: RONDO_VARIATIONS,
   collectionLayouts: RONDO_COLLECTION_LAYOUTS,
   media: RONDO_MEDIA,
-  // A new project starts from the branding studio kit, with sections lifting in at the standard pace until the author changes it.
-  defaults: { siteKit: 'branding-agency', motion: { entrance: 'lift', speed: 'standard' } }
+  // A new project starts from the branding studio kit, a new collection's entries from the article layout, with
+  // sections lifting in at the standard pace until the author changes it.
+  defaults: { siteKit: 'branding-agency', entryLayout: 'article', motion: { entrance: 'lift', speed: 'standard' } }
 };

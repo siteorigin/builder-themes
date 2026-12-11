@@ -32,7 +32,7 @@
       "secondaryLabel": "New patient information",
       "secondaryLink": { "type": "url", "target": "https://example.com/new-patients" }
     },
-    "variants": { "layout": "start" }
+    "variants": {}
   },
   "pool-soft": {
     "props": {
@@ -56,7 +56,7 @@
       "secondaryLabel": "Read how a project runs",
       "secondaryLink": { "type": "url", "target": "https://example.com/process" }
     },
-    "variants": { "layout": "start" }
+    "variants": {}
   },
   "unbroken-label": {
     "props": {
@@ -90,7 +90,7 @@
       "secondaryLabel": "اطّلع على أعمالنا",
       "secondaryLink": { "type": "url", "target": "https://example.com/work" }
     },
-    "variants": { "layout": "start" }
+    "variants": {}
   },
   "cjk": {
     "lang": "ja",
@@ -125,6 +125,6 @@
       "secondaryLabel": "Email the studio",
       "secondaryLink": { "type": "email", "target": "hello@example.com" }
     },
-    "variants": { "tone": "inverse", "layout": "start" }
+    "variants": { "tone": "inverse" }
   }
 }

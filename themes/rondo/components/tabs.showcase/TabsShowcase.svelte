@@ -53,7 +53,7 @@
 			</div>
 		{/if}
 		<div class="tabs__showcase">
-			<div class="tabs__rail">
+			<div class="tabs__rail so-tablist">
 				<div class={['tabs__list', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
 					{#each tabs as tab, i (tab.id)}
 						<SoLink

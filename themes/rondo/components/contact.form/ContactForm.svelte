@@ -453,7 +453,7 @@
 					{#if routes.length}
 						<ul class="so-form__routes">
 							{#each routes as item (item.id)}
-								<li class={['so-form__route', so_oi?.[item.id]?.route]}>
+								<li class={['so-form__route', so_o?.route, so_oi?.[item.id]?.route]}>
 									{#if has(item.label)}<span data-so-text={so_text?.('details.label', item.id)} class="so-form__route-label">{item.label}</span>{/if}
 									{#if has(item.value)}
 										{#if linked(item)}<SoLink data-so-text={so_text?.('details.value', item.id)} link={item.link} appearance="plain" class="so-form__route-value so-form__route-value--link">{item.value}</SoLink>

@@ -18,7 +18,6 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		variant_tone = 'default',
-		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -33,7 +32,7 @@
 </script>
 
 <section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+	class={['cta', 'so-section', `cta--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
