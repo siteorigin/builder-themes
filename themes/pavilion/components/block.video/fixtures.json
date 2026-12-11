@@ -1,0 +1,53 @@
+{
+	"idle-plain": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+			},
+			"title": "A walk round the hall before the first session",
+			"caption": "The hall, the kitchen and the garden door, in about three minutes."
+		}
+	},
+	"card": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+			},
+			"title": "How a drop-in morning works",
+			"caption": "What to expect when you arrive, who will meet you and where to leave a pushchair."
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+			},
+			"title": "Welcome to the programme",
+			"caption": "A short welcome from the coordinators."
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+			},
+			"title": "A much longer title that runs over two or three lines on a phone, to show how the frame holds it without cutting a word",
+			"caption": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"empty-in-edit": {
+		"props": {
+			"title": "No video chosen yet",
+			"caption": "A caption that says what the video shows."
+		}
+	}
+}

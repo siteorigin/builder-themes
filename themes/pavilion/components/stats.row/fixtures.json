@@ -1,0 +1,516 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Fifth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "6",
+					"unit": "",
+					"label": "Sixth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-7",
+					"value": "7",
+					"unit": "",
+					"label": "Seventh figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-8",
+					"value": "8",
+					"unit": "",
+					"label": "Eighth figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"units-and-context": {
+		"props": {
+			"lead": "A sentence that introduces the figures and says what they describe.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250",
+					"unit": "units",
+					"label": "A figure with a unit after it",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "hours",
+					"label": "A figure in hours",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "4.5",
+					"unit": "%",
+					"label": "A figure in per cent",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"three-across-six": {
+		"props": {
+			"heading": "Figures",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "10",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "20",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "30",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "40",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "50",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "60",
+					"unit": "",
+					"label": "Figure 6",
+					"context": "When or how it was measured"
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns"
+		}
+	},
+	"split-four": {
+		"props": {
+			"heading": "Figures",
+			"lead": "A sentence that says what they describe.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "10",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "20",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "30",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "40",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"inverse-split": {
+		"props": {
+			"heading": "Figures",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "10",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "20",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "30",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "40",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "In numbers",
+			"heading": "Our year in figures",
+			"lead": "What the hall was used for over the last twelve months.",
+			"items": [],
+			"note": "Counted from the booking diary."
+		}
+	},
+	"blank-values": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "",
+					"unit": "",
+					"label": "Meals served last winter",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "",
+					"label": "Volunteers on the rota",
+					"context": "Counted in March"
+				},
+				{
+					"id": "item-3",
+					"value": " ",
+					"unit": "",
+					"label": "Advice sessions held",
+					"context": ""
+				}
+			]
+		}
+	},
+	"blank-values-split": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "",
+					"unit": "",
+					"label": "Meals served last winter",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "",
+					"label": "Volunteers on the rota",
+					"context": "Counted in March"
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"all-blank-values": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "",
+					"unit": "",
+					"label": "Meals served last winter",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "",
+					"unit": "",
+					"label": "Volunteers on the rota",
+					"context": ""
+				}
+			]
+		}
+	},
+	"five-figures": {
+		"props": {
+			"heading": "Five figures",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "12",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "24",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "36",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "60",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"seven-figures": {
+		"props": {
+			"heading": "Seven figures",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "12",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "24",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "36",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "60",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "72",
+					"unit": "",
+					"label": "Figure 6",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-7",
+					"value": "84",
+					"unit": "",
+					"label": "Figure 7",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"three-columns-four": {
+		"variants": {
+			"layout": "three-columns"
+		},
+		"props": {
+			"heading": "Four figures in threes",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "12",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "24",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "36",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"split-five": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"heading": "Five figures beside the heading",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "12",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "24",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "36",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "60",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	}
+}

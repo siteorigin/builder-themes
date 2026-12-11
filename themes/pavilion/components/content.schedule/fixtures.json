@@ -1,0 +1,599 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "10:00 am – 12:30 pm",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"details": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"place": "A much longer place name"
+				},
+				{
+					"id": "item-2",
+					"day": "First day",
+					"time": "9:00",
+					"title": "Second item",
+					"details": "A sentence or two about the second item.",
+					"place": ""
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "9:00",
+					"title": "Only item",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"full-list": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "First day",
+					"time": "8:00",
+					"title": "Item 1",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-2",
+					"day": "First day",
+					"time": "8:30",
+					"title": "Item 2",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "First day",
+					"time": "9:00",
+					"title": "Item 3",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-4",
+					"day": "First day",
+					"time": "9:30",
+					"title": "Item 4",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-5",
+					"day": "First day",
+					"time": "10:00",
+					"title": "Item 5",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-6",
+					"day": "First day",
+					"time": "10:30",
+					"title": "Item 6",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-7",
+					"day": "First day",
+					"time": "11:00",
+					"title": "Item 7",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-8",
+					"day": "First day",
+					"time": "11:30",
+					"title": "Item 8",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-9",
+					"day": "First day",
+					"time": "12:00",
+					"title": "Item 9",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-10",
+					"day": "First day",
+					"time": "12:30",
+					"title": "Item 10",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-11",
+					"day": "First day",
+					"time": "13:00",
+					"title": "Item 11",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-12",
+					"day": "First day",
+					"time": "13:30",
+					"title": "Item 12",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-13",
+					"day": "First day",
+					"time": "14:00",
+					"title": "Item 13",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-14",
+					"day": "First day",
+					"time": "14:30",
+					"title": "Item 14",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-15",
+					"day": "First day",
+					"time": "15:00",
+					"title": "Item 15",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-16",
+					"day": "First day",
+					"time": "15:30",
+					"title": "Item 16",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-17",
+					"day": "First day",
+					"time": "16:00",
+					"title": "Item 17",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-18",
+					"day": "First day",
+					"time": "16:30",
+					"title": "Item 18",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-19",
+					"day": "First day",
+					"time": "17:00",
+					"title": "Item 19",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-20",
+					"day": "First day",
+					"time": "17:30",
+					"title": "Item 20",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-21",
+					"day": "Second day",
+					"time": "8:00",
+					"title": "Item 21",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-22",
+					"day": "Second day",
+					"time": "8:30",
+					"title": "Item 22",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-23",
+					"day": "Second day",
+					"time": "9:00",
+					"title": "Item 23",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-24",
+					"day": "Second day",
+					"time": "9:30",
+					"title": "Item 24",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-25",
+					"day": "Second day",
+					"time": "10:00",
+					"title": "Item 25",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-26",
+					"day": "Second day",
+					"time": "10:30",
+					"title": "Item 26",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-27",
+					"day": "Second day",
+					"time": "11:00",
+					"title": "Item 27",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-28",
+					"day": "Second day",
+					"time": "11:30",
+					"title": "Item 28",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-29",
+					"day": "Second day",
+					"time": "12:00",
+					"title": "Item 29",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-30",
+					"day": "Second day",
+					"time": "12:30",
+					"title": "Item 30",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-31",
+					"day": "Second day",
+					"time": "13:00",
+					"title": "Item 31",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-32",
+					"day": "Second day",
+					"time": "13:30",
+					"title": "Item 32",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-33",
+					"day": "Second day",
+					"time": "14:00",
+					"title": "Item 33",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-34",
+					"day": "Second day",
+					"time": "14:30",
+					"title": "Item 34",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-35",
+					"day": "Second day",
+					"time": "15:00",
+					"title": "Item 35",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-36",
+					"day": "Second day",
+					"time": "15:30",
+					"title": "Item 36",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-37",
+					"day": "Second day",
+					"time": "16:00",
+					"title": "Item 37",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-38",
+					"day": "Second day",
+					"time": "16:30",
+					"title": "Item 38",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-39",
+					"day": "Second day",
+					"time": "17:00",
+					"title": "Item 39",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-40",
+					"day": "Second day",
+					"time": "17:30",
+					"title": "Item 40",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"agenda-inverse": {
+		"props": {
+			"heading": "Programme",
+			"items": [
+				{
+					"id": "1",
+					"day": "Friday 12 March",
+					"time": "18:30",
+					"title": "Doors open",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "2",
+					"day": "Friday 12 March",
+					"time": "19:00–20:30",
+					"title": "Keynote conversation, with questions from the audience and a break halfway through the evening",
+					"details": "A longer description that runs over several lines on a phone to show how the row holds it together.",
+					"place": "Auditorium, ground floor"
+				},
+				{
+					"id": "3",
+					"day": "Saturday 13 March",
+					"time": "Morning",
+					"title": "Walking tour",
+					"details": "",
+					"place": ""
+				}
+			],
+			"actionLabel": "Register",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/register"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"days-side-by-side": {
+		"props": {
+			"eyebrow": "Programme",
+			"heading": "Two days at a glance",
+			"lead": "The sessions in time order. All times are Central European Time.",
+			"items": [
+				{
+					"id": "1",
+					"day": "March 18, 2027 at 9:30 AM",
+					"time": "March 18, 2027 at 9:30 AM",
+					"length": "45 minutes",
+					"label": "Community practice",
+					"title": "Opening keynote: building places people share",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s1"
+					},
+					"people": "Imani Adeyemi",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "2",
+					"day": "March 18, 2027 at 11:15 AM",
+					"time": "March 18, 2027 at 11:15 AM",
+					"length": "60 minutes",
+					"label": "Community practice",
+					"title": "Running a neighbourhood forum people come back to",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s2"
+					},
+					"people": "Tomas Brandt",
+					"place": "Lecture room",
+					"details": ""
+				},
+				{
+					"id": "3",
+					"day": "March 18, 2027 at 2:00 PM",
+					"time": "March 18, 2027 at 2:00 PM",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Designing a public room that works for everyone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s3"
+					},
+					"people": "Priya Raman",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "4",
+					"day": "March 19, 2027 at 9:45 AM",
+					"time": "March 19, 2027 at 9:45 AM",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Keeping a community venue accessible and affordable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s4"
+					},
+					"people": "Elena Voss",
+					"place": "Lecture room",
+					"details": ""
+				},
+				{
+					"id": "5",
+					"day": "March 19, 2027 at 11:30 AM",
+					"time": "March 19, 2027 at 11:30 AM",
+					"length": "60 minutes",
+					"label": "Community practice",
+					"title": "Volunteers, staff and the work in between",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"people": "",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "6",
+					"day": "March 19, 2027 at 2:15 PM",
+					"time": "March 19, 2027 at 2:15 PM",
+					"length": "75 minutes",
+					"label": "Shared spaces",
+					"title": "Local partnerships for shared spaces",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s6"
+					},
+					"people": "",
+					"place": "Lecture room",
+					"details": ""
+				}
+			],
+			"actionLabel": "See the full programme",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			}
+		},
+		"variants": {
+			"layout": "days"
+		}
+	},
+	"days-one-day": {
+		"props": {
+			"heading": "One day",
+			"lead": "",
+			"items": [
+				{
+					"id": "1",
+					"day": "Saturday 13 March",
+					"time": "9:30",
+					"length": "",
+					"label": "Workshop",
+					"title": "A session with a long title that wraps over two lines in a half-width panel",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					},
+					"people": "Two people, named here",
+					"place": "Room 1",
+					"details": "A short description."
+				}
+			]
+		},
+		"variants": {
+			"layout": "days"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": ""
+		}
+	},
+	"linked-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "9:30",
+					"length": "45 min",
+					"title": "Welcome and introductions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"place": "Main hall",
+					"label": "Plenary",
+					"people": "",
+					"details": ""
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "10:30",
+					"title": "Workshops in small groups",
+					"place": "Rooms 1 to 4",
+					"label": "",
+					"people": "",
+					"details": "Choose one on arrival."
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "18:00",
+					"title": "Supper together",
+					"place": "",
+					"label": "",
+					"people": "",
+					"details": ""
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,573 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"role": "Their role",
+					"bio": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Second person",
+					"role": "Their role",
+					"bio": "A sentence or two about the second person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third person",
+					"role": "Their role",
+					"bio": "A sentence or two about the third person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Fourth person",
+					"role": "Their role",
+					"bio": "A sentence or two about the fourth person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Fifth person",
+					"role": "Their role",
+					"bio": "A sentence or two about the fifth person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sixth person",
+					"role": "Their role",
+					"bio": "A sentence or two about the sixth person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Seventh person",
+					"role": "Their role",
+					"bio": "A sentence or two about the seventh person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Eighth person",
+					"role": "Their role",
+					"bio": "A sentence or two about the eighth person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "First person",
+					"role": "Their role",
+					"bio": "A sentence or two about the first person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"profile-links": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "First person",
+					"role": "Their role",
+					"bio": "A sentence or two about the first person.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first-person"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Second person",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second-person"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third person",
+					"role": "Their role",
+					"bio": "A sentence or two about the third person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"people": []
+		}
+	},
+	"many-no-portraits": {
+		"props": {
+			"heading": "Our team",
+			"lead": "Staff and trustees.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Director",
+					"bio": "Leads the organisation day to day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Novak",
+					"role": "Programme lead",
+					"bio": "Plans each term's sessions.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Grace Okafor",
+					"role": "Volunteer coordinator",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mei Lin",
+					"role": "Finance",
+					"bio": "Looks after the accounts.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Leo",
+					"role": "Trustee",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Marguerite Delacroix-Hartwell",
+					"role": "Chair of trustees and a very long job title that wraps",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"pictured-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Second session speaker",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Workshop lead",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": []
+		}
+	},
+	"directory-seven": {
+		"props": {
+			"heading": "Our trustees",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Novak",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Grace Okafor",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Daniel Mensah",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lucia Ferreira",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mei Lin Tan",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"pictured-five": {
+		"props": {
+			"heading": "Speakers",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Novak",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Grace Okafor",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Daniel Mensah",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Lucia Ferreira",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

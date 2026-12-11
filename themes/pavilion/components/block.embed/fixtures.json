@@ -1,0 +1,51 @@
+{
+	"idle-plain": {
+		"props": {
+			"url": "https://calendar.example.com/open-hands/visit",
+			"title": "Book a visit",
+			"caption": "Pick a time that suits you; the calendar belongs to our scheduling provider.",
+			"size": "4:3"
+		}
+	},
+	"card": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"url": "https://calendar.example.com/open-hands/visit",
+			"title": "Book a visit",
+			"caption": "Pick a time that suits you.",
+			"size": "16:9"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"url": "https://forms.example.com/signup",
+			"title": "Newsletter sign-up",
+			"size": "fixed",
+			"height": 320,
+			"caption": "Loaded from our form provider."
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"url": "https://calendar.example.com/a/very/long/path/to/an/embedded/booking/calendar/page",
+			"title": "A much longer title that runs over two or three lines on a phone, to show how the frame holds it without cutting a word",
+			"caption": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"size": "fixed",
+			"height": 240
+		}
+	},
+	"empty-in-edit": {
+		"props": {
+			"title": "No address yet",
+			"caption": "A caption that says what the content is."
+		}
+	}
+}

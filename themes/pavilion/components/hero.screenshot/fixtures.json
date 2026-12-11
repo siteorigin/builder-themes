@@ -1,0 +1,141 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Ask about a session",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "A programme page showing this term’s sessions"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"frameTitle": "Autumn programme, Tuesday to Saturday, with dates, rooms and who each session is for",
+			"caption": "The programme as it appears on this site: each session lists its date, its room, who it is for and whether you need to book.",
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Download the large-print version",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "A programme page showing this term’s sessions"
+			}
+		}
+	},
+	"stacked-plain": {
+		"props": {
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Ask about a session",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "A programme page showing this term’s sessions"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"frame": "plain"
+		}
+	},
+	"inverse-long": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"frameTitle": "Autumn programme, Tuesday to Saturday, with dates, rooms and who each session is for",
+			"caption": "The programme as it appears on this site: each session lists its date, its room, who it is for and whether you need to book.",
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Download the large-print version",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "A programme page showing this term’s sessions"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"tall-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-portrait",
+				"alt": "A tall page: the volunteer rota, one row per session"
+			}
+		}
+	},
+	"link-cleared": {
+		"props": {
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Ask about a session",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "A programme page showing this term’s sessions"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"frameTitle": "",
+			"caption": "",
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Ask about a session",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	}
+}

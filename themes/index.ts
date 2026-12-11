@@ -17,6 +17,7 @@ import { CRUET_PACK } from './cruet';
 import { FOUNDATION_PACK } from './foundation';
 import { MULLION_PACK } from './mullion';
 import { OCTAVO_PACK } from './octavo';
+import { PAVILION_PACK } from './pavilion';
 import { RONDO_PACK } from './rondo';
 import { SOLWAY_PACK } from './solway';
 import { STATOR_PACK } from './stator';
@@ -46,6 +47,7 @@ export const IN_PROGRESS_THEMES: AuthoredPack[] = [
   STATOR_PACK,
   MULLION_PACK,
   SOLWAY_PACK,
+  PAVILION_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */
