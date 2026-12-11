@@ -133,36 +133,29 @@
 													"tag": "li",
 													"children": [
 														{
-															"kind": "element",
+															"kind": "link",
+															"id": "title-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "title"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
 															"id": "title",
 															"tag": "h3",
-															"children": [
-																{
-																	"kind": "link",
-																	"id": "title-link",
-																	"link": {
-																		"$item": "link"
-																	},
-																	"label": {
-																		"$item": "title"
-																	},
-																	"appearance": "plain",
-																	"when": {
-																		"$item": "link"
-																	}
-																},
-																{
-																	"kind": "text",
-																	"id": "title-text",
-																	"tag": "span",
-																	"text": {
-																		"$item": "title"
-																	},
-																	"unless": {
-																		"$item": "link"
-																	}
-																}
-															]
+															"text": {
+																"$item": "title"
+															},
+															"unless": {
+																"$item": "link"
+															}
 														},
 														{
 															"kind": "text",
@@ -411,8 +404,7 @@
 					"type": "string",
 					"label": "Short description",
 					"default": "",
-					"multiline": true,
-					"sampleDefault": true
+					"multiline": true
 				},
 				"link": {
 					"type": "link",
@@ -426,20 +418,17 @@
 				"one": {
 					"type": "string",
 					"label": "First fact",
-					"default": "",
-					"sampleDefault": true
+					"default": ""
 				},
 				"two": {
 					"type": "string",
 					"label": "Second fact",
-					"default": "",
-					"sampleDefault": true
+					"default": ""
 				},
 				"three": {
 					"type": "string",
 					"label": "Third fact",
-					"default": "",
-					"sampleDefault": true
+					"default": ""
 				}
 			},
 			"default": [
