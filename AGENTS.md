@@ -11,9 +11,8 @@ language. It is not a cage: a site can place a component from **any installed th
 keep to the theme contract (below) and render on any other theme's site. Moving a site to an unrelated theme is a
 Redesign (a new project from one of that theme's kits, carrying the content over), not a remapping of components.
 
-Every theme reaches people as a signed release in the Builder's theme catalogue, Foundation included (the Builder's
-installer stops carrying a committed release with siteorigin/builder#5017). Every theme but the development fixture is
-in one of two states:
+Every theme reaches people as a signed release in the Builder's theme catalogue, Foundation included: the Builder's
+installer carries no theme (siteorigin/builder#5017). Every theme but the development fixture is in one of two states:
 
 - **Published**: a finished theme, Foundation among them, listed in `PUBLISHED_THEMES` (`themes/index.ts`). CI builds
   and checks it on every pull request, and a release run signs its `pack.json` with SiteOrigin's release key and packs
@@ -298,8 +297,8 @@ the catalogue and checks the live catalogue lists it.
 ## The Builder's test releases
 
 The Builder keeps Foundation and its fixture as releases committed to its own repository, for its development and
-tests (a checkout loads them; once siteorigin/builder#5017 takes them out of its installer, nothing people install
-carries them), refreshed from a pushed commit here:
+tests (a checkout loads them; nothing people install carries them, siteorigin/builder#5017), refreshed from a pushed
+commit here:
 
 1. **Here.** Commit the change to Foundation or its fixture, and push to `develop`. Nothing either imports or links to
    reaches a theme outside `BUNDLED_THEMES`, `themes/index.ts` or an alias the Builder lacks (`@themes/*`,
