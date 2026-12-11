@@ -1,0 +1,82 @@
+{
+  "studio": {
+    "props": {
+      "eyebrow": "Work and journal",
+      "heading": "Find a project, a service or a note",
+      "lead": "Every case study and journal note we have published, searchable by the words in it.",
+      "label": "Search for",
+      "placeholder": "Try “packaging”",
+      "buttonLabel": "Search"
+    }
+  },
+  "clinic": {
+    "variants": {
+      "tone": "muted"
+    },
+    "props": {
+      "eyebrow": "Exercise guides",
+      "heading": "Search our home exercise guides",
+      "lead": "Each guide is written by one of our physiotherapists. Search by the joint or the problem.",
+      "label": "Joint, problem or exercise",
+      "placeholder": "Knee, lower back, shoulder…",
+      "buttonLabel": "Find guides"
+    }
+  },
+  "bakery-inverse": {
+    "variants": {
+      "tone": "inverse"
+    },
+    "props": {
+      "eyebrow": "",
+      "heading": "Look up an allergen",
+      "lead": "Search any bake by name or ingredient to see what it contains.",
+      "label": "Bake or ingredient",
+      "placeholder": "Sesame, rye, walnut loaf…",
+      "buttonLabel": "Look up"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Parish council records, minutes and planning notices",
+      "heading": "Search every set of minutes, planning notice and newsletter the council has published since 2009",
+      "lead": "Records are added within a week of each meeting. If you cannot find a document you need, the clerk can send you a copy on request, free of charge, within ten working days.",
+      "label": "Words to look for in the council's minutes, planning notices and newsletters",
+      "placeholder": "For example, a street name, a planning reference or a meeting date",
+      "buttonLabel": "Search the records"
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "label": "Search",
+      "placeholder": "",
+      "buttonLabel": "Go"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "الأعمال والمقالات",
+      "heading": "ابحث في أعمالنا ومقالاتنا",
+      "lead": "كل ما نشرناه عن المشاريع والتصميم، قابل للبحث بالكلمات الواردة فيه.",
+      "label": "ابحث عن",
+      "placeholder": "مثلًا: عبوات",
+      "buttonLabel": "بحث",
+      "clearLabel": "مسح البحث"
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "実績とコラム",
+      "heading": "実績とコラムを検索",
+      "lead": "これまでに公開したすべての事例とコラムを、本文の言葉で検索できます。",
+      "label": "検索キーワード",
+      "placeholder": "例：パッケージ、ロゴ",
+      "buttonLabel": "検索",
+      "clearLabel": "検索語を消去"
+    }
+  }
+}

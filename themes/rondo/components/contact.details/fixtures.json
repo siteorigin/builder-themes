@@ -1,0 +1,319 @@
+{
+  "dark": {
+    "props": {
+      "eyebrow": "Contact",
+      "heading": "Start a project",
+      "lead": "Tell us what you sell and who to. We reply within two working days.",
+      "items": [
+        {
+          "icon": "mail",
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "icon": "phone",
+          "label": "Phone",
+          "value": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        },
+        {
+          "icon": "map-pin",
+          "label": "Studio",
+          "value": "14 Mill Lane, Unit 3, Millbrook",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "clock",
+          "label": "Hours",
+          "value": "Monday to Thursday, 9am to 5pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "muted-no-action": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Find us",
+      "lead": "",
+      "actionLabel": "",
+      "items": [
+        {
+          "icon": "mail",
+          "label": "Email",
+          "value": "studio@example.com",
+          "link": {
+            "type": "email",
+            "target": "studio@example.com"
+          }
+        },
+        {
+          "icon": "map-pin",
+          "label": "Studio",
+          "value": "14 Mill Lane, Unit 3, Millbrook",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "long-values": {
+    "props": {
+      "eyebrow": "Contact",
+      "heading": "Questions about a very long project name that wraps over several lines on a phone",
+      "lead": "A longer lead for the section that runs on for a while so the stepped column has to wrap in a sensible way and never touch the heading.",
+      "items": [
+        {
+          "icon": "mail",
+          "label": "Email",
+          "value": "projects.and.partnerships.team@a-very-long-studio-name-for-testing.example.com",
+          "link": {
+            "type": "email",
+            "target": "projects.and.partnerships.team@a-very-long-studio-name-for-testing.example.com"
+          }
+        },
+        {
+          "icon": "phone",
+          "label": "Phone",
+          "value": "+44 (0)20 7946 0958 ext. 1234",
+          "link": {
+            "type": "tel",
+            "target": "+442079460958"
+          }
+        },
+        {
+          "icon": "map-pin",
+          "label": "Studio",
+          "value": "Unit 3, The Old Print Works, 14 Mill Lane, Millbrook, Northamptonshire NN1 2AB, United Kingdom",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "clock",
+          "label": "Hours",
+          "value": "Monday to Thursday 9am to 5pm, Friday by appointment, closed on public holidays",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "single": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Write to us",
+      "lead": "",
+      "actionLabel": "",
+      "items": [
+        {
+          "icon": "mail",
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        }
+      ]
+    }
+  },
+  "many": {
+    "props": {
+      "eyebrow": "Contact",
+      "heading": "Everyone you might need",
+      "lead": "Eight ways to reach the studio.",
+      "items": [
+        {
+          "icon": "mail",
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "icon": "phone",
+          "label": "Phone",
+          "value": "+1 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+15550134"
+          }
+        },
+        {
+          "icon": "message-circle",
+          "label": "Chat",
+          "value": "@studio on any messenger",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "map-pin",
+          "label": "Studio",
+          "value": "14 Mill Lane, Millbrook",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "clock",
+          "label": "Hours",
+          "value": "Monday to Thursday",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "mail",
+          "label": "Press",
+          "value": "press@example.com",
+          "link": {
+            "type": "email",
+            "target": "press@example.com"
+          }
+        },
+        {
+          "icon": "mail",
+          "label": "Jobs",
+          "value": "jobs@example.com",
+          "link": {
+            "type": "email",
+            "target": "jobs@example.com"
+          }
+        },
+        {
+          "icon": "mail",
+          "label": "Accounts",
+          "value": "accounts@example.com",
+          "link": {
+            "type": "email",
+            "target": "accounts@example.com"
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "props": {
+      "eyebrow": "お問い合わせ",
+      "heading": "プロジェクトについてご相談ください",
+      "lead": "メールまたはお電話でお気軽にどうぞ。2営業日以内にお返事します。",
+      "actionLabel": "メールを送る",
+      "items": [
+        {
+          "icon": "mail",
+          "label": "メール",
+          "value": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "icon": "phone",
+          "label": "電話",
+          "value": "03-5550-0134",
+          "link": {
+            "type": "tel",
+            "target": "0355500134"
+          }
+        },
+        {
+          "icon": "map-pin",
+          "label": "スタジオ",
+          "value": "東京都港区南麻布 1-2-3",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "clock",
+          "label": "営業時間",
+          "value": "月曜から木曜 9時から17時",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "اتصل بنا",
+      "heading": "لنتحدث عن مشروعك",
+      "lead": "أسرع طريقة للتواصل معنا هي البريد الإلكتروني أو الهاتف. نرد على كل رسالة خلال يومي عمل.",
+      "actionLabel": "راسلنا",
+      "items": [
+        {
+          "icon": "mail",
+          "label": "البريد",
+          "value": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "icon": "phone",
+          "label": "الهاتف",
+          "value": "+971 4 555 0134",
+          "link": {
+            "type": "tel",
+            "target": "+97145550134"
+          }
+        },
+        {
+          "icon": "map-pin",
+          "label": "الاستوديو",
+          "value": "١٤ شارع الميل، دبي",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "clock",
+          "label": "الساعات",
+          "value": "من الاثنين إلى الخميس",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  }
+}

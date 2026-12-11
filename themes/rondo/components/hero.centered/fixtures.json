@@ -1,0 +1,218 @@
+{
+  "studio": {
+    "props": {
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "secondaryLabel": "See selected work"
+    }
+  },
+  "studio-start": {
+    "props": {
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "secondaryLabel": "See selected work"
+    },
+    "variants": {
+      "layout": "start"
+    }
+  },
+  "bakery-one-action": {
+    "props": {
+      "eyebrow": "Bakery and café · Mill Lane",
+      "heading": "Bread out of the oven by seven",
+      "lead": "Sourdough, rye and a short list of pastries, baked on site every morning and sold until they run out.",
+      "primaryLabel": "See this week’s bake",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/this-week"
+      },
+      "secondaryLabel": "",
+      "note": "Closed Mondays. Order a loaf by 4 pm and it will be waiting tomorrow."
+    }
+  },
+  "clinic-dark": {
+    "props": {
+      "eyebrow": "Harbour Street Dental · Leith",
+      "heading": "A dentist that runs on time",
+      "lead": "Check-ups, hygiene visits and same-day emergency appointments for adults and children.",
+      "primaryLabel": "Book an appointment",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
+      "secondaryLabel": "See treatment prices",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/prices"
+      },
+      "note": "Open until 8 pm on weekdays and on Saturday mornings."
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "charity-brand": {
+    "props": {
+      "eyebrow": "Northfield Food Bank",
+      "heading": "Nobody in Northfield should go hungry",
+      "lead": "We collect, sort and deliver food parcels across Northfield every week, with help from local shops and volunteers.",
+      "primaryLabel": "Volunteer with us",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/volunteer"
+      },
+      "secondaryLabel": "Donate food",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/donate"
+      },
+      "note": "Collection points are open Tuesday to Saturday, 10 am to 4 pm."
+    },
+    "variants": {
+      "tone": "brand"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Brand and web studio for arts organisations, charities and independent shops, working remotely and in person",
+      "heading": "Brand identity, website design and the launch plan for a growing community arts organisation, delivered together so every page, poster and form looks like it came from one place",
+      "lead": "We start with a two-week brief and a fixed quote, then design the identity and the website side by side. You get the files, the guidelines and a site you can edit yourself, with a handover session for everyone who will touch it.",
+      "primaryLabel": "Start a project with the studio",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
+      "secondaryLabel": "Read how a project runs",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/process"
+      },
+      "note": "Projects start in the second week of each month. Ask about a smaller first step if the full scope is too much."
+    }
+  },
+  "long-copy-start": {
+    "props": {
+      "eyebrow": "Brand and web studio for arts organisations and independent shops",
+      "heading": "Brand identity, website design and the launch plan for a growing community arts organisation, delivered together so every page, poster and form looks like it came from one place",
+      "lead": "We start with a two-week brief and a fixed quote, then design the identity and the website side by side, and hand both over with files and guidelines.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
+      "secondaryLabel": "Read how a project runs",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/process"
+      },
+      "note": "Projects start in the second week of each month."
+    },
+    "variants": {
+      "layout": "start"
+    }
+  },
+  "unbroken": {
+    "props": {
+      "eyebrow": "bookings.harbourstreetdental.example/new-patients",
+      "heading": "Send referrals to referrals+orthodontics@harbourstreetdental.example",
+      "lead": "Attach the referral-letter-2026-final-signed.pdf and the latest radiographs, or post them to the practice.",
+      "primaryLabel": "referrals+orthodontics@harbourstreetdental.example",
+      "primaryLink": {
+        "type": "email",
+        "target": "referrals+orthodontics@harbourstreetdental.example"
+      },
+      "secondaryLabel": "Download referral-form-2026.pdf",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/referral-form-2026.pdf"
+      },
+      "note": "Questions: https://harbourstreetdental.example/referrals/frequently-asked-questions"
+    }
+  },
+  "minimal": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Logos for people who hate talking about their logo",
+      "lead": "",
+      "primaryLabel": "See available start dates",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/dates"
+      },
+      "secondaryLabel": "",
+      "note": ""
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو علامات ومواقع",
+      "heading": "علامات ومواقع صُمّمت لتُستخدم، لا لتُعرَض فقط",
+      "lead": "نصمّم الهويات والمواقع للمؤسسات الصغيرة، من أول رسم إلى قائمة يوم الإطلاق، بأتعاب ثابتة.",
+      "primaryLabel": "ابدأ مشروعًا",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "شاهد أعمالنا",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "note": "نردّ خلال يومي عمل."
+    }
+  },
+  "rtl-start": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو علامات ومواقع",
+      "heading": "علامات ومواقع صُمّمت لتُستخدم، لا لتُعرَض فقط",
+      "lead": "نصمّم الهويات والمواقع للمؤسسات الصغيرة، من أول رسم إلى قائمة يوم الإطلاق، بأتعاب ثابتة.",
+      "primaryLabel": "ابدأ مشروعًا",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "شاهد أعمالنا",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "note": "نردّ خلال يومي عمل."
+    },
+    "variants": {
+      "layout": "start"
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "ブランドとウェブのスタジオ",
+      "heading": "眺めるだけでなく、使われるブランドとウェブサイトを",
+      "lead": "小さな組織のためのアイデンティティとウェブサイトを、最初のスケッチから公開当日のチェックリストまで、固定料金で。",
+      "primaryLabel": "プロジェクトを始める",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "実績を見る",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "note": "2営業日以内にお返事します。"
+    }
+  }
+}

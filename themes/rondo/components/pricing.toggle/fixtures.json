@@ -1,0 +1,388 @@
+{
+  "studio": {
+    "props": {
+      "eyebrow": "Retainers",
+      "heading": "Keep the studio on call",
+      "lead": "Sample prices: replace them with your own. Pay month to month, or for the year in one go.",
+      "monthlyLabel": "Monthly",
+      "annualLabel": "Annual",
+      "switchLabel": "Billing period",
+      "plans": [
+        {
+          "name": "Check-in",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "",
+          "monthlyPrice": "$400",
+          "monthlyNote": "per month",
+          "annualPrice": "$4,400",
+          "annualNote": "per year, billed once",
+          "features": [
+            "Two hours of design time",
+            "Small edits to your site",
+            "Reply within two working days"
+          ],
+          "actionLabel": "Start a check-in",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          }
+        },
+        {
+          "name": "Studio hours",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Recommended",
+          "monthlyPrice": "$1,200",
+          "monthlyNote": "per month",
+          "annualPrice": "$13,200",
+          "annualNote": "per year, billed once",
+          "features": [
+            "Eight hours of design time",
+            "New pages and layouts",
+            "A monthly planning call",
+            "Reply within one working day"
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/b"
+          }
+        },
+        {
+          "name": "Design partner",
+          "description": "The studio as part of your team, with room for bigger pieces.",
+          "badge": "",
+          "monthlyPrice": "$2,800",
+          "monthlyNote": "per month",
+          "annualPrice": "$30,800",
+          "annualNote": "per year, billed once",
+          "features": [
+            "Everything in Studio hours",
+            "Twenty hours of design time",
+            "First call on launch dates"
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/c"
+          }
+        }
+      ]
+    }
+  },
+  "pool": {
+    "props": {
+      "eyebrow": "Riverside Community Pool",
+      "heading": "Swim all year",
+      "lead": "Pay monthly with a month's notice to cancel, or pay once for the year and get two months free.",
+      "monthlyLabel": "Monthly",
+      "annualLabel": "Yearly, two months free",
+      "switchLabel": "How you pay",
+      "plans": [
+        {
+          "name": "Junior",
+          "description": "Under sixteen, with lessons at a discount.",
+          "badge": "",
+          "monthlyPrice": "$19",
+          "monthlyNote": "a month",
+          "annualPrice": "$190",
+          "annualNote": "a year, paid once",
+          "features": [
+            "Every public session",
+            "Lessons at half price"
+          ],
+          "actionLabel": "Join as a junior",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/junior"
+          }
+        },
+        {
+          "name": "Adult",
+          "description": "Every session, every day we are open.",
+          "badge": "Recommended",
+          "monthlyPrice": "$38",
+          "monthlyNote": "a month",
+          "annualPrice": "$380",
+          "annualNote": "a year, paid once",
+          "features": [
+            "Every public session",
+            "Lane swimming",
+            "A guest pass a month"
+          ],
+          "actionLabel": "Join as an adult",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/adult"
+          }
+        }
+      ]
+    }
+  },
+  "annual-missing": {
+    "props": {
+      "eyebrow": "Memberships",
+      "heading": "Classes at the studio",
+      "lead": "The drop-in pass is month to month only.",
+      "monthlyLabel": "Monthly",
+      "annualLabel": "Annual",
+      "switchLabel": "Billing period",
+      "plans": [
+        {
+          "name": "Drop-in",
+          "description": "Pay as you come, no commitment.",
+          "badge": "",
+          "monthlyPrice": "$18",
+          "monthlyNote": "per class",
+          "annualPrice": "",
+          "annualNote": "Pay as you come only",
+          "features": [
+            "Any class on the timetable"
+          ],
+          "actionLabel": "Book a class",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/dropin"
+          }
+        },
+        {
+          "name": "Unlimited",
+          "description": "Every class, every week.",
+          "badge": "Recommended",
+          "monthlyPrice": "$95",
+          "monthlyNote": "per month",
+          "annualPrice": "$950",
+          "annualNote": "per year, billed once",
+          "features": [
+            "Unlimited classes",
+            "Mat and towel"
+          ],
+          "actionLabel": "Join",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/unlimited"
+          }
+        }
+      ]
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Memberships for clubs, schools and community groups",
+      "heading": "Lane hire on a schedule that suits your club, paid monthly or for the whole season",
+      "lead": "",
+      "monthlyLabel": "Pay every month of the season",
+      "annualLabel": "Pay for the whole season up front, one month free",
+      "switchLabel": "How your club pays",
+      "plans": [
+        {
+          "name": "Single lane for a regular weekly club session",
+          "description": "For swimming clubs and schools that need one lane at the same time every week.",
+          "badge": "Best for clubs and schools",
+          "monthlyPrice": "$1,250.00",
+          "monthlyNote": "per month, billed on the first of each month through the season",
+          "annualPrice": "$12,500.00",
+          "annualNote": "for the whole season, billed once before the first session",
+          "features": [
+            "A lane at the same time every week, held for you all season, with a lifeguard on duty",
+            "Changing rooms for up to twenty swimmers"
+          ],
+          "actionLabel": "Book a lane for the whole of next season",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/lane"
+          }
+        },
+        {
+          "name": "Whole pool",
+          "description": "Galas and parties.",
+          "badge": "",
+          "monthlyPrice": "$480",
+          "monthlyNote": "per session",
+          "annualPrice": "$4,800",
+          "annualNote": "for ten sessions",
+          "features": [
+            "Lifeguards included"
+          ],
+          "actionLabel": "Check availability",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/pool"
+          }
+        }
+      ]
+    }
+  },
+  "dark": {
+    "props": {
+      "eyebrow": "Retainers",
+      "heading": "Keep the studio on call",
+      "lead": "Sample prices: replace them with your own. Pay month to month, or for the year in one go.",
+      "monthlyLabel": "Monthly",
+      "annualLabel": "Annual",
+      "switchLabel": "Billing period",
+      "plans": [
+        {
+          "name": "Check-in",
+          "description": "A small retainer for a site and brand that are already working.",
+          "badge": "",
+          "monthlyPrice": "$400",
+          "monthlyNote": "per month",
+          "annualPrice": "$4,400",
+          "annualNote": "per year, billed once",
+          "features": [
+            "Two hours of design time",
+            "Small edits to your site",
+            "Reply within two working days"
+          ],
+          "actionLabel": "Start a check-in",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          }
+        },
+        {
+          "name": "Studio hours",
+          "description": "Steady design time for new pages, campaigns and print.",
+          "badge": "Recommended",
+          "monthlyPrice": "$1,200",
+          "monthlyNote": "per month",
+          "annualPrice": "$13,200",
+          "annualNote": "per year, billed once",
+          "features": [
+            "Eight hours of design time",
+            "New pages and layouts",
+            "A monthly planning call",
+            "Reply within one working day"
+          ],
+          "actionLabel": "Book studio hours",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/b"
+          }
+        },
+        {
+          "name": "Design partner",
+          "description": "The studio as part of your team, with room for bigger pieces.",
+          "badge": "",
+          "monthlyPrice": "$2,800",
+          "monthlyNote": "per month",
+          "annualPrice": "$30,800",
+          "annualNote": "per year, billed once",
+          "features": [
+            "Everything in Studio hours",
+            "Twenty hours of design time",
+            "First call on launch dates"
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/c"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "الاشتراكات",
+      "heading": "استوديو في متناولك",
+      "lead": "أسعار تجريبية: استبدلها بأسعارك. ادفع شهريًا، أو للسنة دفعة واحدة.",
+      "monthlyLabel": "شهري",
+      "annualLabel": "سنوي",
+      "switchLabel": "فترة الدفع",
+      "plans": [
+        {
+          "name": "متابعة",
+          "description": "اشتراك صغير لموقع وعلامة تعمل بالفعل.",
+          "badge": "",
+          "monthlyPrice": "$400",
+          "monthlyNote": "شهريًا",
+          "annualPrice": "$4,400",
+          "annualNote": "سنويًا، دفعة واحدة",
+          "features": [
+            "ساعتان من وقت التصميم",
+            "تعديلات صغيرة على موقعك"
+          ],
+          "actionLabel": "ابدأ",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          }
+        },
+        {
+          "name": "ساعات الاستوديو",
+          "description": "وقت تصميم ثابت للصفحات والحملات والمطبوعات.",
+          "badge": "نوصي بها",
+          "monthlyPrice": "$1,200",
+          "monthlyNote": "شهريًا",
+          "annualPrice": "$13,200",
+          "annualNote": "سنويًا، دفعة واحدة",
+          "features": [
+            "ثماني ساعات من وقت التصميم",
+            "صفحات وتخطيطات جديدة",
+            "مكالمة تخطيط شهرية"
+          ],
+          "actionLabel": "احجز",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/b"
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "リテイナー",
+      "heading": "いつでも頼れるスタジオ",
+      "lead": "料金は見本です。ご自身の料金に置き換えてください。月払い、または年一括でお支払いいただけます。",
+      "monthlyLabel": "月払い",
+      "annualLabel": "年払い",
+      "switchLabel": "お支払い期間",
+      "plans": [
+        {
+          "name": "チェックイン",
+          "description": "すでに動いているサイトとブランドのための小さなリテイナー。",
+          "badge": "",
+          "monthlyPrice": "¥60,000",
+          "monthlyNote": "月額",
+          "annualPrice": "¥660,000",
+          "annualNote": "年額（一括払い）",
+          "features": [
+            "デザイン作業2時間",
+            "サイトの小さな修正"
+          ],
+          "actionLabel": "始める",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          }
+        },
+        {
+          "name": "スタジオアワー",
+          "description": "新しいページやキャンペーンのための安定した制作時間。",
+          "badge": "おすすめ",
+          "monthlyPrice": "¥180,000",
+          "monthlyNote": "月額",
+          "annualPrice": "¥1,980,000",
+          "annualNote": "年額（一括払い）",
+          "features": [
+            "デザイン作業8時間",
+            "新しいページとレイアウト",
+            "月1回の打ち合わせ"
+          ],
+          "actionLabel": "予約する",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/b"
+          }
+        }
+      ]
+    }
+  }
+}

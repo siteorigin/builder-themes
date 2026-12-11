@@ -1,0 +1,288 @@
+{
+  "photo": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "One project in full: the brief, what we made and what changed. The rest of the work is a click away.",
+      "primaryLabel": "Read the case study",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/work/bakery"
+      },
+      "secondaryLabel": "All work",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table"
+      },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    }
+  },
+  "kitchen-plain": {
+    "props": {
+      "eyebrow": "Film production",
+      "heading": "Short films about places and the people who keep them going",
+      "lead": "Documentary shorts for councils, museums and community groups, shot by a crew of four and delivered with captions and a transcript.",
+      "primaryLabel": "Watch the showreel",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/reel"
+      },
+      "secondaryLabel": "Commission a film",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "image": {
+        "assetId": "@media:fc-reel",
+        "alt": "Film crew in silhouette setting up a camera on a shingle beach at blue hour"
+      },
+      "frameTitle": "",
+      "caption": "Setting up on the shingle beach at blue hour, from the showreel."
+    },
+    "variants": {
+      "frame": "plain"
+    }
+  },
+  "software-no-image": {
+    "props": {
+      "eyebrow": "Studio diary",
+      "heading": "Bookings, briefs and invoices in one calm screen",
+      "lead": "Made for small studios. Clients send a brief, get a reply within two days, and you see the week at a glance.",
+      "primaryLabel": "Try it for 30 days",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/trial"
+      },
+      "secondaryLabel": "Book a walkthrough",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/demo"
+      },
+      "image": {
+        "assetId": null,
+        "alt": "The week view: appointments in columns by practitioner"
+      },
+      "frameTitle": "Week of 14 April · Studio diary",
+      "caption": ""
+    },
+    "variants": {
+      "layout": "centered"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Brand and web studio for independent bookshops, publishers and reading rooms, open for new projects every spring",
+      "heading": "A new identity, a catalogue site that lists thirty thousand books and the shop sign to go with them, all in one project",
+      "lead": "We designed the identity first, then built the website around it, so the catalogue, the shelf labels and the carrier bags share one set of rules. The site lists every book with a photograph of its spine, and reservations go straight to the counter.",
+      "primaryLabel": "Read the whole case study",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/catalogue"
+      },
+      "secondaryLabel": "How a project like this runs",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/reservations"
+      },
+      "image": {
+        "assetId": "@media:fs-marrow-cover",
+        "alt": "Folded leaflet, appointment card and entrance sign with a three-circle mark on a sage-green wall"
+      },
+      "frameTitle": "Bookshop identity and catalogue site, packaging, signage and screens, 2026",
+      "caption": "The shop sign, the shelf labels and the catalogue, designed together so they look like one place. Replace this with your own caption."
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Book a table in two taps",
+      "lead": "",
+      "primaryLabel": "Book a table",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      },
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:fs-wall",
+        "alt": "Posters and abstract type specimens pinned to a studio wall"
+      },
+      "frameTitle": "",
+      "caption": ""
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "مشروع مختار",
+      "heading": "العمل أولاً، بحجمه الكامل",
+      "lead": "مشروع واحد كاملاً: الموجز، وما صنعناه، وما تغيّر. وبقية الأعمال على بعد نقرة.",
+      "primaryLabel": "اقرأ دراسة الحالة",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/work/bakery"
+      },
+      "secondaryLabel": "كل الأعمال",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "عبوات مخبز وقرطاسية بشعار هندسي جريء على طاولة بلون الشوفان"
+      },
+      "frameTitle": "هوية مخبز وعبواته ولافتته، 2026",
+      "caption": "مشروع نموذجي: عبوات وقرطاسية مصوّرة في الاستوديو."
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "注目のプロジェクト",
+      "heading": "まず、作品を大きく見せる",
+      "lead": "1つのプロジェクトをまるごと。依頼内容、つくったもの、変わったこと。ほかの作品もすぐ見られます。",
+      "primaryLabel": "事例を読む",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/work/bakery"
+      },
+      "secondaryLabel": "すべての作品",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "オート麦色のテーブルに置かれた、大胆な幾何学マークのパン屋のパッケージと文房具"
+      },
+      "frameTitle": "パン屋のアイデンティティ、パッケージ、看板 2026",
+      "caption": "サンプルプロジェクト。スタジオで撮影したパッケージと文房具。"
+    }
+  },
+  "resized-screenshot": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "One project in full: the brief, what we made and what changed. The rest of the work is a click away.",
+      "primaryLabel": "Read the case study",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/work/bakery"
+      },
+      "secondaryLabel": "All work",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table"
+      },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    },
+    "overrides": {
+      "figure": {
+        "base": {
+          "columnSpan": "10",
+          "aspectRatio": "2/1"
+        }
+      }
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "One project in full: the brief, what we made and what changed. The rest of the work is a click away.",
+      "primaryLabel": "Read the case study",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/work/bakery"
+      },
+      "secondaryLabel": "All work",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table"
+      },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    },
+    "overrides": {
+      "content": {
+        "base": {
+          "var:headingShare": 4
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "One project in full: the brief, what we made and what changed. The rest of the work is a click away.",
+      "primaryLabel": "Read the case study",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/work/bakery"
+      },
+      "secondaryLabel": "All work",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table"
+      },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    },
+    "overrides": {
+      "content": {
+        "base": {
+          "var:headingShare": 8
+        }
+      }
+    }
+  },
+  "split-preset-equal": {
+    "props": {
+      "eyebrow": "Selected project",
+      "heading": "The work first, shown at full size",
+      "lead": "One project in full: the brief, what we made and what changed. The rest of the work is a click away.",
+      "primaryLabel": "Read the case study",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/work/bakery"
+      },
+      "secondaryLabel": "All work",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table"
+      },
+      "frameTitle": "Bakery identity, packaging and signage, 2026",
+      "caption": "Sample project: packaging and stationery, photographed in the studio."
+    },
+    "overrides": {
+      "content": {
+        "base": {
+          "var:headingShare": 6
+        }
+      }
+    }
+  }
+}

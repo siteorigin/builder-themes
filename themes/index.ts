@@ -15,6 +15,7 @@ import { BROADSHEET_PACK } from './broadsheet';
 import { CRUET_PACK } from './cruet';
 import { FOUNDATION_PACK } from './foundation';
 import { OCTAVO_PACK } from './octavo';
+import { RONDO_PACK } from './rondo';
 import { TENURE_PACK } from './tenure';
 
 export { BUNDLED_THEMES, FOUNDATION_PACK };
@@ -36,6 +37,7 @@ export const IN_PROGRESS_THEMES: AuthoredPack[] = [
   CRUET_PACK,
   TENURE_PACK,
   BRAMWELL_PACK,
+  RONDO_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */
