@@ -111,7 +111,7 @@ const FAMILIES = [
   { title: 'After the sale of a business', description: 'A lifetime’s work turned into money in a single day, and the decisions that follow it.', advisers: 'Fiona Calder', advisersLink: collectionLink('people'), linkLabel: '', link: null },
   { title: 'Wealth across generations', description: 'Parents who want to help children and grandchildren without taking away their own security.', advisers: 'Inès Moreau', advisersLink: collectionLink('people'), linkLabel: '', link: null },
   { title: 'Professionals near retirement', description: 'Several pensions, a portfolio and property to be turned into an income that lasts.', advisers: 'Hugo Ferreira', advisersLink: collectionLink('people'), linkLabel: '', link: null },
-  { title: 'Trustees', description: 'Family trusts that need their investments looked after and their decisions recorded.', advisers: 'Inès Moreau and David Chen', advisersLink: collectionLink('people'), linkLabel: '', link: null }
+  { title: 'Trustees', description: 'Family trusts that need their investments looked after and their decisions recorded.', advisers: 'Inès Moreau', advisersLink: collectionLink('people'), linkLabel: '', link: null }
 ];
 
 /** The office's ending on most pages: an introduction, never a sale. */
@@ -177,7 +177,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         const families = b.place('features.grid', {
           eyebrow: 'Who we look after',
           heading: 'Families at a turning point',
-          lead: 'Most families come to us after one large change. Each starts with the principal who knows that change best.',
+          lead: 'We work best with families after one large change. Each starts with the principal who knows that change best.',
           advisedByLabel: 'Usually with',
           items: FAMILIES
         });
@@ -349,8 +349,8 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         ];
       }),
 
-      kitPage({ key: 'reporting', title: 'Reporting and reviews', route: '/reporting/', description: 'What {siteName} sends you and when: quarterly reports, two review meetings a year and a client login.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Reporting and reviews', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and your holdings online whenever you want to see them.' }),
+      kitPage({ key: 'reporting', title: 'Reporting and reviews', route: '/reporting/', description: 'What {siteName} sends you and when: quarterly reports and two review meetings a year.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Reporting and reviews', heading: 'You will always know where things stand', lead: 'A written report every quarter, two meetings a year, and [your holdings online whenever you want to see them, if you offer a client login].' }),
         b.place(
           'content.cycle',
           {
@@ -382,7 +382,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               ['Review meeting', 'Twice a year, and whenever life changes', 'At our office, at home or by video'],
               ['Tax-year summary', 'Every year, for your accountant', 'Secure message'],
               ['Costs and charges, as amounts', 'Every year', 'With the spring review'],
-              ['Your holdings', 'At any time', 'The client login']
+              ['Your holdings', '[At any time, if you offer a client login]', '[The client login]']
             ]
           ),
           note: ''
@@ -399,7 +399,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           plans: [
             { name: 'Introductory meetings', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'Two meetings to understand your family’s affairs and decide whether we should work together.', badge: '', features: ['At our office or at your home', 'No obligation'], actionLabel: '', actionLink: null },
             { name: 'Setting up', pricePrefix: '', price: '[amount]', period: 'once', priceNote: 'A fixed fee, agreed before we start', description: 'Gathering your affairs together, the written plan and the mandate, and moving what needs moving.', badge: '', features: ['Your written plan', 'Your investment mandate', 'Transfers handled for you'], actionLabel: '', actionLink: null },
-            { name: 'Ongoing service', pricePrefix: '', price: '[percentage] to [percentage]', period: 'a year', priceNote: 'Of the portfolio we manage, in bands: the larger the portfolio, the lower the rate on each further part. At least [amount] a year.', description: 'Management, planning, reports and reviews, with your principal when you need them.', badge: '', features: ['Quarterly reports', 'Two review meetings', 'Client login'], actionLabel: '', actionLink: null }
+            { name: 'Ongoing service', pricePrefix: '', price: '[percentage] to [percentage]', period: 'a year', priceNote: 'Of the portfolio we manage, in bands: the larger the portfolio, the lower the rate on each further part. At least [amount] a year.', description: 'Management, planning, reports and reviews, with your principal when you need them.', badge: '', features: ['Quarterly reports', 'Two review meetings', '[Client login, if you offer one]'], actionLabel: '', actionLink: null }
           ],
           noteLabel: 'Not included in our fee',
           note: 'Fund, custody and dealing costs are paid to those providers, not to us, and shown as amounts in every report. [Say whether VAT is added to your fees.]'
@@ -513,7 +513,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             excerpt: 'Your portfolio managed by us within a written mandate, held in your name, reported on every quarter.',
             values: {
               suitedTo: 'For portfolios above the office’s minimum',
-              advisedBy: 'Hugo Ferreira and David Chen',
+              advisedBy: 'Hugo Ferreira',
               facts: [row('Held with', '[custodian], in your name'), row('Reports', 'Every quarter'), row('Fee', 'A yearly percentage, shown as an amount')]
             },
             body: [

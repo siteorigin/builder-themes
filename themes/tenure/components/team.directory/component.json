@@ -344,6 +344,9 @@
 			"kind": "element",
 			"id": "root",
 			"tag": "section",
+			"when": {
+				"$prop": "people"
+			},
 			"children": [
 				{
 					"kind": "element",

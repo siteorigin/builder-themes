@@ -446,7 +446,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) =>
       disclosures(b, {
-        notice: { label: 'What we are regulated for', text: 'Some of our work is regulated and some is not. [Say which of your services your regulator covers, such as the legal work on an estate, and which it does not, such as will writing where that is unregulated in [country], and what protection a client has for each.]' },
+        notice: { label: 'What we are regulated for', text: '[Say which of your services your regulator covers, such as the legal work on an estate, and which it does not, such as will writing where that is unregulated in [country], and what protection a client has for each.]' },
         documents: [
           clientDocument('Client care letter', 'Who is responsible for your matter, what we will do, what it costs and how to raise a concern.'),
           clientDocument('Guide to our fixed fees', 'What each fixed fee includes, and the charges paid to others that are not ours.'),

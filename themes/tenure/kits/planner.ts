@@ -264,7 +264,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             items: [
               { question: 'Who looks after my money day to day?', answer: 'Your investments are held by [custodian or platform], in your name, not ours. We manage the portfolio; we never hold your money ourselves.' },
               { question: 'What if markets fall?', answer: 'They will, sometimes sharply. Your plan is built expecting it, and we will be in touch to explain what has happened and whether anything should change.' },
-              { question: 'Can I see how my portfolio is doing?', answer: 'Yes. You receive a report every six months, and you can see your holdings at any time through the client login.' }
+              { question: 'Can I see how my portfolio is doing?', answer: 'Yes. You receive a report every six months, and [you can see your holdings at any time through the client login, if you offer one].' }
             ]
           }, muted),
           b.place('cta.banner', { heading: 'Talk it through with a planner', lead: 'We will explain the portfolios, the charges and the risks in plain language before anything is agreed.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, muted)
@@ -281,7 +281,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { name: 'First conversation', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'An hour to understand what you need and whether we can help.', badge: '', features: ['At our office or by video', 'No obligation'], actionLabel: '', actionLink: null },
             { name: 'Financial plan', pricePrefix: 'From', price: '[amount]', period: 'once', priceNote: 'Fixed in writing before we start', description: 'Your plan in writing, with the reasoning behind every recommendation.', badge: '', features: ['Two meetings', 'Cash-flow modelling', 'A written report'], actionLabel: '', actionLink: null },
             { name: 'Putting the plan in place', pricePrefix: '', price: '[amount]', period: 'each', priceNote: 'For each recommendation you choose to take up', description: 'Opening, moving or changing the accounts the plan recommends, and the paperwork with each provider.', badge: '', features: ['Only if you go ahead', 'Applications and transfers handled'], actionLabel: '', actionLink: null },
-            { name: 'Ongoing advice', pricePrefix: '', price: '[amount]', period: 'a year', priceNote: 'Shown in every review; stop at any time', description: 'A full review at least once a year, and your planner when you need them.', badge: '', features: ['Yearly review meeting', 'Six-monthly reports', 'Client login'], actionLabel: '', actionLink: null }
+            { name: 'Ongoing advice', pricePrefix: '', price: '[amount]', period: 'a year', priceNote: 'Shown in every review; stop at any time', description: 'A full review at least once a year, and your planner when you need them.', badge: '', features: ['Yearly review meeting', 'Six-monthly reports', '[Client login, if you offer one]'], actionLabel: '', actionLink: null }
           ],
           noteLabel: 'Not included in our fees',
           note: 'Platform and fund charges are paid to those providers, not to us. We show them as amounts, not only percentages, in your plan and in every review. [Say whether VAT is added to your fees.]'

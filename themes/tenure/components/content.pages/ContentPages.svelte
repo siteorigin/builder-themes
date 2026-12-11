@@ -297,7 +297,7 @@
 	:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__title::after) {
 		content: '\00a0\2192';
 		content: '\00a0\2192' / '';
-		display: inline-block;
+		/* Inline, so the no-break space holds the arrow to the title's last word. */
 		color: var(--page-list-soft);
 		font-family: var(--so-text-small-family);
 		font-size: 0.8em;
@@ -313,16 +313,12 @@
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__title::after) {
-			transition: color 150ms cubic-bezier(0.2, 0, 0, 1), translate 150ms cubic-bezier(0.2, 0, 0, 1);
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
 	@media (hover: hover) {
 		:where(.page-list--layout-two-columns .page-list__card:hover) :global(.page-list__title::after) {
 			color: var(--page-list-hover);
-			translate: 3px 0;
-		}
-		:where(.page-list--layout-two-columns .page-list__card:hover:dir(rtl)) :global(.page-list__title::after) {
-			translate: -3px 0;
 		}
 	}
 	:where(.page-list--layout-two-columns .page-list__card--pictured) :global(.page-list__image) {

@@ -71,7 +71,7 @@
 		color: var(--so-color-text);
 	}
 	/* In a sand section the list lies on the sand itself, flush with the section's edges: no paper panel on it. */
-	:where([class*='--tone-muted']) :where(.download--tone-default) {
+	:global(:where(.so-section[class*='--tone-muted'])) :where(.download--tone-default) {
 		background-color: transparent;
 	}
 	:where(.download--tone-muted) {
