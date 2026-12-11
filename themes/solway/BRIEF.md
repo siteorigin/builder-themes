@@ -1,0 +1,136 @@
+# Solway — brief
+
+Solway is the theme for care, wellbeing and appointment-led businesses: independent therapists, physiotherapy and
+dental practices, yoga and Pilates studios, personal trainers and hair salons. It helps a visitor understand a service,
+get comfortable with the people providing it, and take one clear next step. Human, calm, capable, welcoming; never a
+spa, never a medical portal.
+
+Source: the supplied specification (working name "Haven"; the real name is Solway, id `solway`), pre-approved by the
+author for gates A1 (brief), A2 (foundations) and B (showcase and kits). Where the spec and the repository's source
+disagree the source wins; where it names a font Builder does not bundle, its stated fallback is used.
+
+## Audience and mood
+
+- **Visitors:** someone choosing a person or a place to trust with their body, teeth, hair or worries, often on a
+  phone, often a little anxious, sometimes older, sometimes in a hurry. They want to know who they will meet, what the
+  first visit involves, what it costs, where it is and how to ask.
+- **Site owners:** sole practitioners and small practices who are not designers, and do not want to look like a clinic
+  template or a spa.
+- **Mood:** conversational and capable. Quiet surfaces, a human scale, plain words. A serif voice that is warm without
+  being literary, practical information that is easy to find and never buried under atmosphere.
+
+## The protected signature
+
+Modest expressive headings, approachable portraits, softly framed service guidance, practical appointment information
+and a balanced text-and-human-image rhythm. Every page is paced the same way: **a short explanation → a person or a
+service to choose → the practical details → one appointment action.** Large decorative statements never displace the
+explanation.
+
+The structural moves, by family (each a way of arranging familiar structures, not novelty):
+
+| Family | Move |
+| --- | --- |
+| `hero` | A 55/45 split: the heading names the service and who it is for, beside a 4:5 portrait or a 3:2 space. Beneath the actions, a **practical strip** (place, session length, format) with line icons and words, so the first screen already answers "where, how long, how". |
+| `intro` | A modest page title, one orienting sentence and a contextual next action; breadcrumb-free, quiet. |
+| `features` | The **service guide**: each service a framed panel of summary → who it suits → format, with an inline link. Never three icon cards; the alternating variant pairs a service with a human photograph. |
+| `content` | `steps`: the **first-visit steps** as a numbered, hairline-joined sequence with a preparation note on each; `media`: text beside a framed 3:2 picture; `schedule`: the **timetable**, a seven-day grid at desktop that becomes a day-by-day list on a phone. |
+| `team` | The **practitioner**: a 4:5 portrait, name and role flush below, bio and supplied credentials in reading order; a single-person variant sets portrait beside a full biography so a solo practice loses no gap. |
+| `block.facts` | The **practical facts panel**: location, session format, duration, contact, each a line icon with a text label; absent fields omit cleanly. |
+| `pricing` | The **fees / service menu**: dotted-leader rows with unit and qualifier kept beside the price (never separated on a phone); class passes as plain panels, not a SaaS plan table. |
+| `faq` | A heading rail beside a hairline list, native disclosure. |
+| `cta` | The **appointment panel**: one soft-shadow panel (the theme's only resting shadow) holding the action, the practical facts and the real alternative (call, email) beside it. |
+| `contact` | Methods as a hairline list with line icons; a one-column enquiry form with labels above, honest pending/error/success, never a pretend booking. |
+| `media` | A quiet gallery on one ratio with descriptive captions. |
+| `shell` | Calm opaque header, concise links, one appointment action; the footer carries practice details, hours and owner-completed policy links. |
+
+## Materials
+
+- **Faces:** Lora (headings, figures, 500 weight, modest sizes: display 36–58px, h1 34–48, h2 28–38, h3 22–26) and
+  Inter (body 18px/1.65, 600 for labels and buttons). *Source Sans 3 was the spec's body face; it is not bundled, so
+  the spec's own stated fallback, Inter, is used.* Eyebrows are sentence case in the brand colour (no tracked capitals:
+  those belong to Foundation).
+- **Colour (Sage Practice, default):** canvas `#f5f7f1`, text `#233c36`, brand `#286354`, muted `#4f6159` (the spec's
+  `#56675f` darkened a step so it holds 4.5:1 on the tinted sections), surface `#ffffff`, gentle tint `#e8eee4`, border
+  `#ccd8cf`, warm detail `#e2b7a8` (accent; a surface only ever with the page's dark text), inverse `#1b3a32`.
+  Focus `#2b55c9`, error `#a8231b`. Every pair is in `contrast.ts`.
+- **Shape:** panels and principal frames 14–18px, small controls 8px, **buttons 10px (softly squared, never pills)**.
+  Borders and tints separate; the only resting shadow is on the appointment panel.
+- **Layout:** 1160px content, 680px reading, 40px gutters (20px phone), sections 96px desktop / 48px phone.
+- **Motion:** quiet. A short (about 200ms) lift-in, off in reduced motion; no autoplay, no animated portraits.
+- **Imagery:** natural window light, ordinary people of varied ages and bodies in believable rooms, a gently desaturated
+  sage/warm-neutral grade; 4:5 portraits, 3:2 spaces and sessions, 1:1 small team entries. No stock-photo smiles, no
+  tools-of-the-trade close-ups, no before/after comparisons.
+- **Voice:** welcoming, specific, factual. "What to expect at your first appointment", "Find a class that suits your
+  experience". No outcome promises, no scarcity, no clinical assessment.
+
+## Research (Ask Google, December 2026) and what was adopted or rejected
+
+Adopted:
+
+- Above the fold: who the service is for, where, one named action, a real portrait or room (therapist, physio, dental,
+  trainer, salon sources agree). → the hero's practical strip and the single header action.
+- One primary action repeated, a tap-to-call secondary on mobile, a sticky header action rather than competing
+  buttons. → the header has one action; `contact.details` carries the call link.
+- First-visit predictability as its own section (steps, what to bring, duration, parking). → `content.steps` with
+  preparation notes, repeated on the physio and dental kits.
+- Fees stated openly (session lengths, cancellation, units and qualifiers). → `pricing.menu` rows keep the qualifier
+  with the price; fees and practical pages exist for the therapist and physio kits.
+- Minimal enquiry forms: name, contact method, format preference, optional message; a plain note not to send medical
+  history through the form; a stated reply window only if the owner supplies one. → the enquiry forms.
+- Practitioner profiles as the most visited page, with role, focus and approach; scope per clinician. → the
+  practitioner collections and layouts.
+- Timetables: single-day or day-grouped lists on a phone, no horizontal scrolling, level/duration visible, plain-text
+  hours that survive a failed embed, sticky booking action. → the timetable.
+- Service menu fields in a fixed order (name, duration, "from" price, one line), 4–6 categories, accordions on a phone.
+  → the salon menu.
+- Warm off-white canvases, desaturated sage/clay/sand, near-black text, one restrained accent; serif headings over a
+  clean sans; rounded (not arched) frames; restrained entrance motion. → the whole token set.
+- WCAG 2.2 AA: 24px minimum targets (44px on touch), focus not obscured by sticky bars, reflow at 320px, no
+  `display:none` on table headers (day lists use headings and lists, not a collapsed table).
+
+Rejected:
+
+- Autoplay video or carousels as the introduction; heavy scroll animation; arched/organic blob frames (no evidence
+  for them in this sector and they read as "spa"); gold script faces; a "Welcome to…" hero.
+- Real-time slot pickers, patient portals and live capacity: those belong to a provider, not the theme.
+- Review scores, before/after galleries and "transformation" proof: nothing is fabricated; proof areas are optional and
+  empty states are designed.
+
+## Differentiation (Solway owns these)
+
+| Against | Solway's move | Rejected if |
+| --- | --- | --- |
+| Foundation | Lora at modest size with Inter 18px body; cool sage canvas with sentence-case eyebrows; squared 10px buttons not pills; a human-service hero with a practical strip; explicit first-visit and appointment information | the default home is Foundation's warm-green serif business site with portraits swapped in |
+| Bramwell (Ledger) | Practitioner introductions and personal guidance lead; softer geometry; slow conversational rhythm | it relies on executive team grids, abstract expertise statements and rigid advisory tables |
+| Mullion (Gallery) | Service explained beside photography; portraits subordinate to understandable care information | above the fold is mainly a photographic portfolio with caption-sized labels |
+| Rondo (Studio) | Moderate headings, predictable rhythm, quiet interaction, including for trainers and salons | fitness or beauty kits adopt giant type, sticker graphics or stepped agency layouts |
+
+## Kits and routes
+
+Each sitemap item is either a static kit page or a collection route, never both. Collection entries are drafts-off
+(`draft: false`), reference collections are declared before their consumers. IDs 33–38 in the planning CSV map to the
+kit ids below.
+
+| CSV | Kit id | Business | Default variation | Static pages | Collections (route) |
+| --- | --- | --- | --- | --- | --- |
+| 33 | `solway-therapist` | Willow Counselling | Sage Practice | Home `/`, Approach `/approach/`, About `/about/`, Fees and practical information `/fees/`, Contact `/contact/` | Areas of support `/support/` (4, archive + detail) |
+| 34 | `solway-physiotherapist` | Move Well Practice | Sage Practice | Home `/`, First appointment `/first-appointment/`, Fees `/fees/`, Location and booking `/location/` | Practitioners `/team/` (3), Services `/services/` (5, references practitioners) |
+| 35 | `solway-dental` | Parkside Dental | Clear Clinic | Home `/`, New patients `/new-patients/`, Location and booking `/location/` | Treatments `/treatments/` (6), Team `/team/` (3) |
+| 36 | `solway-yoga-pilates` | Open Form Studio | Warm Studio | Home `/`, Timetable `/timetable/`, Pricing `/pricing/`, Book `/book/` | Classes `/classes/` (5), Instructors `/instructors/` (3) |
+| 37 | `solway-personal-trainer` | Steady Strength | Warm Studio | Home `/`, Coaching `/coaching/`, About `/about/`, Client stories `/client-stories/`, FAQs `/faqs/`, Contact `/contact/` | Programmes `/programmes/` (4) |
+| 38 | `solway-salon` | Kindred Salon | Warm Studio | Home `/`, Services and prices `/services/`, Gallery `/gallery/`, Location and hours `/location/`, Book `/book/` | Stylists `/team/` (3) |
+
+Where a kit needs a data source the theme's components can render (a timetable's sessions, a service menu's prices),
+the kit's own report records how it is held. Each home follows the order in the spec; the first three sections must
+hold up beside a well-designed current site in that industry.
+
+## Sample media
+
+Original, fictional, AI-generated pictures declared CC0-1.0, registered in `media/` with a licence notice
+(`media/NOTICE.md`). Kits work without them (image fields empty, designed empty states).
+
+## Progress
+
+- Gate A1 (brief): approved by the supplied specification.
+- Gate A2 (foundations): approved by the supplied specification; sheet drawn at `npm run foundations -- --theme solway`.
+- Gate B (showcase and kits): approved by the supplied specification.

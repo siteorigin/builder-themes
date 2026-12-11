@@ -1,0 +1,4 @@
+/** Solway's style variations: none yet (docs/CONTENT.md). */
+import type { StyleVariation } from '@catalogue/content';
+
+export const SOLWAY_VARIATIONS: StyleVariation[] = [];
