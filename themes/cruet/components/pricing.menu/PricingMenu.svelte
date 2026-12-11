@@ -1,17 +1,26 @@
 <script>
 	/**
-	 * The menu, set like a printed one. Each course or category is a group: a heading with a short masthead rule under
-	 * it, then one reading unit per item (its name with its badges as words, the price on the same line at the end,
-	 * the description beneath), parted by dotted hairlines. No dot leaders: the price follows the name and a visitor
-	 * reads the dish, not a column of figures. Two or more named categories also get a row of anchor links to them.
+	 * The menu, set like a printed one. Under the menu's own masthead (eyebrow, title, lead, the double rule) comes a
+	 * line of course links, each marked with a small olive diamond between two dotted hairlines, like the contents of a
+	 * printed menu. Each course is a group: its name with a hairline running on to the end of the column, then one
+	 * reading unit per dish (its name and the price at the end of the same line, its badges as quiet words beneath, the
+	 * description after), each closed by a dotted hairline. No dot leaders: the price follows the name and a visitor
+	 * reads the dish, not a column of figures.
 	 *
-	 * On wide screens the groups are shared between two columns that read down the first and then the second; the split
-	 * is made here (by how tall each group is) so no group is cut across a column. A single category of four or more
-	 * flows into two columns inside itself instead. On phones everything is one column, in the same order.
+	 * How the courses are composed depends on the layout and on how much there is to read:
+	 * - Default and Columns: two columns of whole courses on wide screens (from 1024 or 768 px), split here by how tall
+	 *   each course sets so no course is cut across a column; a single course of six or more dishes flows into two
+	 *   columns under its one heading. A short menu (fewer than six dishes), or one whose most even split would leave a
+	 *   column less than half as tall as the other, stays one column at a reading measure.
+	 * - Single: one column at a reading measure, whatever its length.
+	 * - Set menu: one centred column, the course names between two hairlines and the dishes parted by short dotted
+	 *   rules, as a set or sample menu is printed.
+	 * On phones everything is one column, in the same order.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
-	 * Badges field.
+	 * Badges field. A menu with no heading of its own gives its course names the heading level it was set to, so the
+	 * outline skips no level under the page's title.
 	 */
 	import { has } from '../runtime/util.js';
 
@@ -19,7 +28,7 @@
 		eyebrow = 'Served from 5 pm',
 		heading = 'Dinner menu',
 		headingLevel = 'h2',
-		lead = 'Cooked in small batches and changed with the market. Tell us about any allergy before you order and we will walk you through the plates.',
+		lead = 'Cooked in small batches and changed with the market.',
 		items,
 		note = '',
 		showNav = true,
@@ -35,8 +44,10 @@
 
 	const uid = $props.id();
 
-	/** Each category's heading sits one level below the section's (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** The heading level the menu was given, as a number from 1 to 6. */
+	const level = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	/** Course names sit one level below the menu's heading (Heading 6 at most), or at its level when it has none. */
+	const courseHeading = $derived(`h${has(heading) ? Math.min(level + 1, 6) : level}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
@@ -58,14 +69,23 @@
 		}
 		return [plain, ...named].filter((g) => g.items.length).map((g, i) => ({ ...g, anchor: g.label ? `${uid}-c${i}` : '' }));
 	});
-	/** How tall a group sets: its heading, and a line for each item and for each description. */
-	const height = (g) => (g.label ? 2 : 0) + g.items.reduce((sum, item) => sum + 1.4 + (has(item.description) ? 1 : 0), 0);
+	const count = $derived(groups.reduce((sum, g) => sum + g.items.length, 0));
+	/** Whether the layout may set the menu in two columns at all: a set menu and the Single layout never do. */
+	const split = $derived(variant_layout === 'default' || variant_layout === 'columns');
+	/** Fewer dishes than this read better as one column than as two short ones. */
+	const SHORT = 6;
+	/** How tall an item sets, in lines: its name (a long one wraps), its badges and its description. */
+	const lines = (item) =>
+		1.6 + (words(item.name).length > 32 ? 1 : 0) + (has(badges(item.tags)) ? 0.8 : 0) + Math.ceil(words(item.description).length / 58);
+	/** How tall a course sets: its heading and its items. */
+	const height = (g) => (g.label ? 2.2 : 0) + g.items.reduce((sum, item) => sum + lines(item), 0);
 	/**
-	 * The groups as two columns of whole groups, in order, split where the two come out most even. One group stays
-	 * whole in one column (the list then flows into two inside itself).
+	 * The courses as two columns of whole courses, in order, split where the two come out most even; one column when
+	 * the layout keeps one, when there is one course, when the menu is short, or when even the most even split would
+	 * leave one column less than half as tall as the other (a long course beside a short one reads better in one).
 	 */
 	const columns = $derived.by(() => {
-		if (groups.length < 2) return [groups];
+		if (!split || groups.length < 2 || count < SHORT) return [groups];
 		const total = groups.reduce((sum, g) => sum + height(g), 0);
 		let best = 1;
 		let gap = Infinity;
@@ -75,13 +95,15 @@
 			const diff = Math.abs(total - 2 * first);
 			if (diff < gap) [best, gap] = [k, diff];
 		}
-		return [groups.slice(0, best), groups.slice(best)];
+		const shorter = (total - gap) / 2;
+		const longer = (total + gap) / 2;
+		return shorter < longer / 2 ? [groups] : [groups.slice(0, best), groups.slice(best)];
 	});
+	/** One long course flows into two columns inside itself, under its one heading. */
+	const flows = $derived(split && groups.length === 1 && count >= SHORT);
 	const navGroups = $derived(groups.filter((g) => g.label));
 	/** A lone category named as the section is (a "Weekend lunch" list under "Weekend lunch") would only repeat it. */
 	const echoes = (group) => groups.length === 1 && words(group.label).toLowerCase() === words(heading).toLowerCase();
-	/** The Single layout keeps one list to a reading measure, so a price never sits a page away from its dish. */
-	const short = $derived(groups.length === 1 && variant_layout === 'single');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
@@ -94,41 +116,43 @@
 			<div class={['menu__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element this={headingLevel} id={`${uid}-h`} data-so-text={so_text?.('heading')} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if showNav && navGroups.length > 1}
-			<nav class={['menu__nav', so_o?.nav]} aria-label="Menu categories">
-				{#each navGroups as group (group.anchor)}
-					<a class="menu__jump" href={`#${group.anchor}`}>{group.label}</a>
-				{/each}
+			<!-- The links are named by the menu's own heading, in its language; a menu with none falls back to plain words. -->
+			<nav class={['menu__nav', so_o?.nav]} aria-labelledby={has(heading) ? `${uid}-h` : undefined} aria-label={has(heading) ? undefined : 'Menu categories'}>
+				<ul class="menu__index" role="list">
+					{#each navGroups as group (group.anchor)}
+						<li class="menu__entry"><a class="menu__jump" href={`#${group.anchor}`}>{group.label}</a></li>
+					{/each}
+				</ul>
 			</nav>
 		{/if}
 		{#if groups.length}
-			<div class={['menu__columns', columns.length === 1 && 'menu__columns--one', short && 'menu__columns--short']}>
+			<div class={['menu__columns', columns.length === 2 && 'menu__columns--two', flows && 'menu__columns--flow']}>
 				{#each columns as column, c (c)}
 					<div class="menu__column">
 						{#each column as group (group.key)}
 							<div class="menu__group">
 								{#if has(group.label) && !echoes(group)}
-									<svelte:element this={itemHeading} id={group.anchor} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+									<svelte:element this={courseHeading} id={group.anchor} class={['menu__category', so_o?.category]}><span class="menu__course">{group.label}</span></svelte:element>
 								{/if}
-								<ul class={['menu__items', variant_layout !== 'single' && groups.length === 1 && group.items.length >= 4 && 'menu__items--flow']} aria-labelledby={has(group.label) && !echoes(group) ? group.anchor : undefined}>
+								<ul class={['menu__items', flows && 'menu__items--flow']} role="list" aria-labelledby={has(group.label) && !echoes(group) ? group.anchor : undefined}>
 									{#each group.items as item (item.id)}
 										<li class={['menu__item', so_o?.item]}>
-											<div class="menu__line">
-												<div class="menu__title">
-													{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-													{#if has(badges(item.tags))}
-														<ul class="menu__badges">
-															{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
-														</ul>
-													{/if}
-												</div>
+											<!-- The name and its price, read as one pair before anything else about the dish; its badges under the name. -->
+											<div class={['menu__line', has(item.price) && 'menu__line--priced']}>
+												{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
 												<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
 												{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
+												{#if has(badges(item.tags))}
+													<ul class="menu__badges" role="list">
+														{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
+													</ul>
+												{/if}
 											</div>
 											{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
 										</li>
@@ -151,11 +175,17 @@
 	/* The colours the parts read, set at no weight so each tone below can restate them. */
 	:where(.menu) {
 		--menu-rule: color-mix(in srgb, currentColor 38%, transparent);
-		/* The edge of a control (a category link): the secondary button's, clear of 3:1 on every ground. */
-		--menu-edge: color-mix(in srgb, currentColor 62%, transparent);
+		/* A link's underline is a sign that it is one, so it clears 3:1 on every ground, unlike the decorative rules. */
+		--menu-link: color-mix(in srgb, currentColor 60%, transparent);
+		/* One column of dishes keeps to this measure, so no price sits far from its dish. */
+		--menu-measure: min(var(--so-container-reading), 40rem);
 		--menu-mark: var(--so-color-olive, var(--so-color-muted));
 		--menu-quiet: var(--so-color-muted);
 		--menu-label: var(--so-color-brand);
+		--menu-gap: var(--so-space-xl);
+		/* The space after the masthead and after the course links: tighter on phones, so the first dish comes sooner. */
+		--menu-lead-gap: var(--so-space-lg);
+		--menu-index-gap: var(--so-space-sm);
 	}
 	:where(.menu--tone-default) {
 		background-color: var(--so-color-background);
@@ -172,6 +202,12 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	@media (min-width: 768px) {
+		:where(.menu) {
+			--menu-gap: var(--so-space-2xl);
+			--menu-lead-gap: var(--so-space-xl);
+		}
+	}
 
 	/* The section keeps the page's start edge and its width, the same as the masthead rule over it. */
 	.menu__inner {
@@ -181,11 +217,11 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The section head: eyebrow, title, lead, kept to a reading measure and start aligned. */
+	/* The menu's masthead: eyebrow, title, lead, kept to a reading measure and start aligned, under the double rule. */
 	.menu__intro {
 		display: grid;
 		justify-items: start;
-		margin-block-end: var(--so-space-xl);
+		margin-block-end: var(--menu-lead-gap);
 		padding-block-start: var(--so-space-lg);
 		/* The masthead rule: a heavy line over a light one, like the head of a printed menu. */
 		border-block-start: 2px solid currentColor;
@@ -219,82 +255,117 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		color: var(--menu-quiet);
+		text-wrap: pretty;
 	}
 
-	/* The category links: real anchors, near-square chips that wrap, so a focus ring is never cut off. */
+	/* The course links: a line of contents between two dotted hairlines, each course marked with an olive diamond and
+	   underlined as the link it is. Each target (the diamond with it) is at least 44 px square; a list too long for one
+	   line wraps into balanced lines, as a line of text does, rather than leaving one link alone. */
 	.menu__nav {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--so-space-xs);
-		margin-block-end: var(--so-space-2xl);
+		margin-block-end: var(--menu-lead-gap);
+		border-block: 1px dotted var(--menu-rule);
+	}
+	.menu__index {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		text-wrap: balance;
+	}
+	/* The space after each link (and, in a centred set menu, half of it either side, so the line centres true). Tight
+	   on phones, so a few short courses keep to one line. */
+	.menu__entry {
+		display: inline-flex;
+		margin-inline-end: var(--menu-index-gap);
 	}
 	.menu__jump {
 		display: inline-flex;
 		align-items: center;
+		gap: var(--so-space-xs);
 		min-block-size: 44px;
-		padding-inline: var(--so-space-md);
-		border: 1px solid var(--menu-edge);
-		border-radius: var(--so-radius-sm);
+		min-inline-size: 44px;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
-		line-height: 1.2;
+		line-height: 1.3;
 		font-weight: var(--so-text-button-weight);
 		color: inherit;
-		text-decoration: none;
+		text-decoration-line: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: var(--menu-link);
+		text-underline-offset: 0.3em;
+	}
+	.menu__jump::before {
+		content: '';
+		flex: none;
+		inline-size: 5px;
+		block-size: 5px;
+		rotate: 45deg;
+		background-color: var(--menu-mark);
+	}
+	@media (min-width: 768px) {
+		:where(.menu) {
+			--menu-index-gap: var(--so-space-lg);
+		}
 	}
 	.menu__jump:where(:active) {
-		border-color: currentColor;
-		background-color: color-mix(in srgb, currentColor 10%, transparent);
+		text-decoration-color: currentColor;
 	}
 	@media (hover: hover) {
 		.menu__jump:where(:hover) {
-			border-color: currentColor;
-			background-color: color-mix(in srgb, currentColor 7%, transparent);
+			text-decoration-color: currentColor;
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.menu__jump {
-			transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+			transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
 
-	/* The groups: one column, or two of whole groups on wide screens, across the full width of the masthead rule above
-	   them, so the menu holds one frame. A single list of four or more flows into two columns to do the same; only the
-	   Single layout keeps one reading column. */
+	/* The courses: one column, or two of whole courses across the full width of the masthead rule, so the menu holds
+	   one frame. A short menu, or the Single layout, keeps one column to a reading measure. */
 	.menu__columns {
 		display: grid;
-		gap: var(--so-space-2xl);
-	}
-	.menu__columns--short {
-		max-inline-size: var(--so-container-reading);
+		gap: var(--menu-gap);
+		max-inline-size: var(--menu-measure);
 	}
 	.menu__column {
 		display: grid;
 		align-content: start;
-		gap: var(--so-space-2xl);
+		gap: var(--menu-gap);
 	}
 	@media (min-width: 1024px) {
-		:where(.menu--layout-default) .menu__columns {
+		:where(.menu--layout-default) .menu__columns:where(.menu__columns--two, .menu__columns--flow) {
+			max-inline-size: none;
+		}
+		/* Under two columns the note keeps within the first. */
+		:where(.menu--layout-default .menu__columns--two, .menu--layout-default .menu__columns--flow) ~ .menu__note {
+			--menu-note: min(34em, (100% - var(--so-space-2xl) - var(--so-space-lg)) / 2);
+		}
+		:where(.menu--layout-default) .menu__columns--two {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: calc(var(--so-space-2xl) + var(--so-space-lg));
 		}
 	}
 	@media (min-width: 768px) {
-		:where(.menu--layout-columns) .menu__columns {
+		:where(.menu--layout-columns) .menu__columns:where(.menu__columns--two, .menu__columns--flow) {
+			max-inline-size: none;
+		}
+		:where(.menu--layout-columns .menu__columns--two, .menu--layout-columns .menu__columns--flow) ~ .menu__note {
+			--menu-note: min(34em, (100% - var(--so-space-2xl)) / 2);
+		}
+		:where(.menu--layout-columns) .menu__columns--two {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-space-2xl);
 		}
 	}
 
-	/* A single column of groups (one category, or one group of columns inside it) is never split in two. */
-	.menu__columns--one {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	/* A category: its heading, and a short masthead rule (a heavy line over a light one) beneath it. */
+	/* A course: its name in the menu's category style, with a hairline that runs on to the end of the column, level
+	   with the middle of its last line (a long name wraps above it). The course a link just took the visitor to draws
+	   that hairline heavier, so the arrival shows without colour. */
 	.menu__category {
-		margin: 0;
-		padding-block-end: var(--so-space-md);
+		display: flex;
+		align-items: last baseline;
+		gap: var(--so-space-md);
+		margin: 0 0 var(--so-space-2xs);
 		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
 		font-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
 		line-height: var(--so-text-menu-category-line-height, var(--so-text-h3-line-height));
@@ -303,18 +374,24 @@
 		text-wrap: balance;
 		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-md));
 	}
+	/* A long name wraps within a measure, so the hairline beside it always has length. */
+	.menu__course {
+		max-inline-size: 16em;
+	}
+	.menu__category::before,
 	.menu__category::after {
 		content: '';
-		display: block;
-		inline-size: var(--so-space-2xl);
-		block-size: 5px;
-		margin-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid currentColor;
+		flex: 1 1 var(--so-space-xl);
+		min-inline-size: var(--so-space-xl);
+		margin-block-end: 0.32em;
+		border-block-start: 1px solid var(--menu-rule);
 	}
-	/* The category a link just took the visitor to: its rule takes the label colour. */
+	.menu__category::before {
+		display: none;
+	}
+	.menu__category:where(:target)::before,
 	.menu__category:where(:target)::after {
-		border-color: var(--menu-label);
+		border-block-start: 2px solid currentColor;
 	}
 
 	.menu__items {
@@ -323,33 +400,40 @@
 		padding: 0;
 	}
 	@media (min-width: 1024px) {
-		.menu__items--flow {
+		:where(.menu--layout-default) .menu__items--flow {
 			columns: 2;
 			column-gap: calc(var(--so-space-2xl) + var(--so-space-lg));
 		}
 	}
+	@media (min-width: 768px) {
+		:where(.menu--layout-columns) .menu__items--flow {
+			columns: 2;
+			column-gap: var(--so-space-2xl);
+		}
+	}
 
-	/* One item is one reading unit: name and price on a line, the description beneath, a dotted hairline below. */
+	/* One item is one reading unit, closed by a dotted hairline: the name and the price on a line, the badges and the
+	   description beneath. */
 	.menu__item {
 		padding-block: var(--so-space-sm);
 		border-block-end: 1px dotted var(--menu-rule);
 		break-inside: avoid;
 	}
-	.menu__item:where(:last-child) {
-		border-block-end: 0;
-	}
-	.menu__line {
+	/* The price takes at most two fifths of the row it is in, whatever the column's width, so the dish keeps the rest. */
+	.menu__line--priced {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr) fit-content(40%);
 		align-items: baseline;
 		column-gap: var(--so-space-md);
 	}
-	.menu__title {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: var(--so-space-2xs) var(--so-space-sm);
-		min-inline-size: 0;
+	/* In a priced row, a price that wraps ("Market price, ask your server") takes its lines beside the badges, not
+	   above them. (A price is only ever in a priced row; outside a grid the badges' column means nothing.) */
+	.menu__price {
+		grid-row: span 2;
+		grid-column: 2;
+	}
+	.menu__badges {
+		grid-column: 1;
 	}
 	.menu__name {
 		margin: 0;
@@ -359,10 +443,10 @@
 		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
 		letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
 	}
-	/* The price is the name's size, lighter, set in tabular figures; a long one ("Market price, ask your server") wraps in its own column. */
+	/* The price is the name's size, lighter, set in tabular figures; a long one ("Market price, ask your server") wraps
+	   in its own cell. */
 	.menu__price {
 		margin: 0;
-		max-inline-size: 9em;
 		text-align: end;
 		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
 		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
@@ -378,27 +462,26 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		color: var(--menu-quiet);
+		text-wrap: pretty;
 	}
 
-	/* Badges are words: a small olive mark and the label, outlined, never a colour or an icon alone. */
+	/* Badges are words, set quietly under the dish's name and price, each after a small olive diamond: never a box, a
+	   colour or an icon alone. */
 	.menu__badges {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-2xs) var(--so-space-xs);
+		gap: 0 var(--so-space-md);
 		list-style: none;
-		margin: 0;
+		margin: var(--so-space-2xs) 0 0;
 		padding: 0;
 	}
 	.menu__badge {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-xs);
-		padding-inline: var(--so-space-xs);
-		border: 1px solid var(--menu-rule);
-		border-radius: var(--so-radius-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
-		line-height: 1.5;
+		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		color: var(--menu-quiet);
 	}
@@ -407,18 +490,88 @@
 		flex: none;
 		inline-size: 5px;
 		block-size: 5px;
+		rotate: 45deg;
 		background-color: var(--menu-mark);
 	}
 
-	/* The note's hairline runs the menu's width; its words keep a reading measure. */
+	/* The note closes the menu under its last hairline; its words keep a reading measure. */
 	.menu__note {
-		margin: var(--so-space-2xl) 0 0;
-		padding-inline-end: max(0px, 100% - 38em);
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px dotted var(--menu-rule);
+		margin: var(--so-space-lg) 0 0;
+		max-inline-size: var(--menu-note, 34em);
+		text-wrap: pretty;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		color: var(--menu-quiet);
+	}
+
+	/* The set menu: one centred column, as a set or sample menu is printed. The masthead centres over it, each course
+	   name sits between two hairlines, a dish's price (if it has one) follows its name on the same line, and the
+	   dishes of a course are parted by a short dotted rule. */
+	:where(.menu--layout-set) .menu__intro {
+		justify-items: center;
+		text-align: center;
+	}
+	:where(.menu--layout-set) {
+		--menu-gap: var(--so-space-lg);
+	}
+	@media (min-width: 768px) {
+		:where(.menu--layout-set) {
+			--menu-gap: var(--so-space-xl);
+		}
+	}
+	:where(.menu--layout-set) .menu__index {
+		text-align: center;
+	}
+	:where(.menu--layout-set) .menu__entry {
+		margin-inline: calc(var(--menu-index-gap) / 2);
+	}
+	:where(.menu--layout-set) .menu__columns {
+		max-inline-size: 36rem;
+		margin-inline: auto;
+		text-align: center;
+	}
+	:where(.menu--layout-set) .menu__category {
+		margin-block-end: var(--so-space-xs);
+	}
+	:where(.menu--layout-set) .menu__category::before {
+		display: block;
+	}
+	:where(.menu--layout-set) .menu__item {
+		padding-block: var(--so-space-sm);
+		border-block-end: 0;
+	}
+	:where(.menu--layout-set) .menu__item:where(:not(:first-child))::before {
+		content: '';
+		display: block;
+		inline-size: var(--so-space-2xl);
+		margin: 0 auto var(--so-space-md);
+		border-block-start: 1px dotted var(--menu-rule);
+	}
+	/* A priced dish in a set menu is one centred line of text: the name, then its price after it on the same baseline. */
+	:where(.menu--layout-set) .menu__line--priced {
+		display: block;
+		text-wrap: balance;
+	}
+	:where(.menu--layout-set) .menu__name {
+		display: inline;
+	}
+	/* The price is one unit: a short one stays with the name, a long phrase ("Market price, ask your server") moves to
+	   a line of its own and wraps there, never split between the dish's line and the next. */
+	:where(.menu--layout-set) .menu__price {
+		display: inline-block;
+		margin-inline-start: 0.5em;
+		text-align: center;
+	}
+	:where(.menu--layout-set) .menu__badges {
+		justify-content: center;
+	}
+	:where(.menu--layout-set) .menu__description {
+		margin-inline: auto;
+	}
+	:where(.menu--layout-set) .menu__note {
+		margin-inline: auto;
+		margin-block-start: var(--menu-gap);
+		text-align: center;
 	}
 </style>

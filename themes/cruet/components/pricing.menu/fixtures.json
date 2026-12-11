@@ -74,7 +74,7 @@
 			"items": [
 				{
 					"id": "m0",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Flat white",
 					"price": "$4.50",
 					"description": "Made with beans roasted down the road, served in a ceramic cup.",
@@ -82,7 +82,7 @@
 				},
 				{
 					"id": "m1",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Long black",
 					"price": "$4",
 					"description": "",
@@ -90,7 +90,7 @@
 				},
 				{
 					"id": "m2",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Cortado",
 					"price": "$4.50",
 					"description": "",
@@ -98,15 +98,15 @@
 				},
 				{
 					"id": "m3",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Cappuccino",
 					"price": "$5",
-					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"description": "Espresso and steamed milk under a deep cap of foam.",
 					"tags": ""
 				},
 				{
 					"id": "m4",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Mocha",
 					"price": "$5.50",
 					"description": "",
@@ -114,7 +114,7 @@
 				},
 				{
 					"id": "m5",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Hot chocolate",
 					"price": "$5",
 					"description": "",
@@ -122,15 +122,15 @@
 				},
 				{
 					"id": "m6",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Chai latte",
 					"price": "$5",
-					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"description": "Spiced black tea and steamed milk, sweetened to order.",
 					"tags": ""
 				},
 				{
 					"id": "m7",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Matcha latte",
 					"price": "$5.50",
 					"description": "",
@@ -138,7 +138,7 @@
 				},
 				{
 					"id": "m8",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Pot of tea",
 					"price": "$4.50",
 					"description": "",
@@ -146,15 +146,15 @@
 				},
 				{
 					"id": "m9",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Cold brew",
 					"price": "$5",
-					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"description": "Steeped overnight and poured over ice.",
 					"tags": ""
 				},
 				{
 					"id": "m10",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Iced latte",
 					"price": "$5.50",
 					"description": "",
@@ -162,7 +162,7 @@
 				},
 				{
 					"id": "m11",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Fresh orange juice",
 					"price": "$6",
 					"description": "",
@@ -170,15 +170,15 @@
 				},
 				{
 					"id": "m12",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Sparkling water",
 					"price": "$3",
-					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"description": "",
 					"tags": ""
 				},
 				{
 					"id": "m13",
-					"category": "Coffee and tea",
+					"category": "Coffee, tea and cold drinks",
 					"name": "Filter coffee, bottomless",
 					"price": "$4",
 					"description": "",
@@ -263,7 +263,8 @@
 					"description": "",
 					"tags": ""
 				}
-			]
+			],
+			"eyebrow": "Served from noon"
 		}
 	},
 	"without-categories": {
@@ -330,6 +331,7 @@
 		}
 	},
 	"rtl": {
+		"lang": "ar",
 		"props": {
 			"heading": "قائمة العشاء",
 			"eyebrow": "من الخامسة مساءً",
@@ -378,6 +380,114 @@
 			"lead": "",
 			"items": [],
 			"note": ""
+		}
+	},
+	"set-menu": {
+		"props": {
+			"eyebrow": "Sample menu",
+			"heading": "A summer garden table",
+			"lead": "Served family-style to the table. Priced per guest; your quote has the number.",
+			"showNav": false,
+			"items": [
+				{
+					"id": "s1",
+					"category": "To start",
+					"name": "Flatbreads with whipped feta",
+					"price": "",
+					"description": "Herbs, chilli oil and lemon.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "s2",
+					"category": "To start",
+					"name": "Charred courgette, mint and almonds",
+					"price": "",
+					"description": "",
+					"tags": "Vegan"
+				},
+				{
+					"id": "s3",
+					"category": "Mains",
+					"name": "Slow-roasted lamb shoulder",
+					"price": "",
+					"description": "Pomegranate and parsley, with its cooking juices.",
+					"tags": ""
+				},
+				{
+					"id": "s4",
+					"category": "Mains",
+					"name": "Whole roasted cauliflower",
+					"price": "",
+					"description": "Tahini, dukkah and herbs.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "s5",
+					"category": "To finish",
+					"name": "Peach and almond tart",
+					"price": "",
+					"description": "With cream or yoghurt.",
+					"tags": ""
+				}
+			],
+			"note": "This is a sample. Menus change with the season and with your guests."
+		},
+		"variants": {
+			"layout": "set"
+		}
+	},
+	"set-menu-priced": {
+		"props": {
+			"eyebrow": "Sunday lunch",
+			"heading": "Three courses for the table",
+			"lead": "Choose one from each course. The whole table orders the same number of courses.",
+			"showNav": true,
+			"items": [
+				{
+					"id": "p1",
+					"category": "First",
+					"name": "Soup of the day with bread from the morning bake",
+					"price": "$9",
+					"description": "Ask what is on.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "p2",
+					"category": "First",
+					"name": "Cured trout, pickled cucumber and rye",
+					"price": "$12",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "p3",
+					"category": "Second",
+					"name": "Roast pork shoulder with crackling",
+					"price": "$26",
+					"description": "Apple sauce and the roasting juices.",
+					"tags": ""
+				},
+				{
+					"id": "p4",
+					"category": "Second",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Grilled, with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "p5",
+					"category": "Third",
+					"name": "Rhubarb and custard tart",
+					"price": "$10",
+					"description": "",
+					"tags": "Seasonal"
+				}
+			],
+			"note": "Please tell your server about any allergy before you order."
+		},
+		"variants": {
+			"layout": "set"
 		}
 	}
 }

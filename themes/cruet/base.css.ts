@@ -79,7 +79,7 @@ const ALL_PANELS = (root = '') => {
  * A theme's stylesheet starts with its own title line, then this, then any rules of its own.
  */
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
    reduced-motion rule an id's weight, so it still wins over them. */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }

@@ -10,6 +10,10 @@ import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { choices, dark, faqs, field, inSection, intro, muted } from './shared';
 
+/** The sample menus are set as printed set menus: one centred column, no prices. */
+const setMenu = { variant: { layout: 'set' } };
+const setMenuMuted = { variant: { layout: 'set', tone: 'muted' } };
+
 const EVENTS = '@collection:event-types';
 
 const FIELDS = {
@@ -104,7 +108,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             { category: 'To finish', name: 'Peach and almond tart', price: '', description: 'With cream or yoghurt.', tags: '' }
           ],
           note: 'This is a sample. Menus change with the season and with your guests; we label every dish at the table.'
-        }),
+        }, setMenu),
         b.place('pricing.menu', {
           eyebrow: 'Sample menu two',
           heading: 'A working lunch',
@@ -117,7 +121,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             { category: 'To finish', name: 'Seasonal fruit and a small sweet', price: '', description: '', tags: '' }
           ],
           note: 'A sample. Ask for your office’s own dietary needs to be written into the quote.'
-        }, muted),
+        }, setMenuMuted),
         b.place('pricing.menu', {
           eyebrow: 'Sample menu three',
           heading: 'A reception to stand and eat',
@@ -131,7 +135,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             { category: 'To finish', name: 'Small tarts and macarons', price: '', description: '', tags: '' }
           ],
           note: 'A sample reception menu. Quantities are planned from your guest numbers and the length of the party.'
-        }),
+        }, setMenu),
         b.place('pricing.plans', {
           eyebrow: 'Service formats',
           heading: 'How it is served',

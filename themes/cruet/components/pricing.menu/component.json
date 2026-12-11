@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "A menu set like a printed one: courses or categories under a ruled heading, each dish with its name, badges, price and a short description, and links down to each category.",
+	"description": "A menu set like a printed one: a line of course links, courses under a ruled name, each dish with its price on the same line, its badges as words and a short description. Two columns, one, or a centred set menu.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -57,18 +57,14 @@
 				{
 					"value": "h5",
 					"label": "Heading 5"
-				},
-				{
-					"value": "h6",
-					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate; the course names sit one level below it. With no heading, the course names take this level, so under a page title keep Heading 2. It does not change how anything looks."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Cooked in small batches and changed with the market. Tell us about any allergy before you order and we will walk you through the plates.",
+			"default": "Cooked in small batches and changed with the market.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -76,7 +72,7 @@
 			"type": "boolean",
 			"label": "Category links",
 			"default": true,
-			"description": "A row of links to each category above the menu. Shown when there are two or more named categories."
+			"description": "A line of links to each course above the menu. Shown when there are two or more named categories."
 		},
 		"items": {
 			"type": "list",
@@ -350,6 +346,9 @@
 				},
 				"single": {
 					"label": "One column"
+				},
+				"set": {
+					"label": "Set menu, centred"
 				}
 			}
 		}
