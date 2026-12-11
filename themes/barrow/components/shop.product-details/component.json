@@ -62,8 +62,7 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Shop",
-					"required": true
+					"default": "Shop"
 				},
 				"link": {
 					"type": "link",
@@ -271,7 +270,8 @@
 			],
 			"max": 6,
 			"titleField": "title",
-			"description": "Rows that open under the facts: delivery, returns, care."
+			"description": "Rows that open under the facts: delivery, returns, care.",
+			"sampleDefault": true
 		},
 		"emptyMessage": {
 			"type": "string",

@@ -328,7 +328,7 @@
 		transition: text-decoration-color 150ms ease, color 150ms ease;
 	}
 	@media (hover: hover) {
-		:where(.product-details__step) :global(.product-details__step-link:hover) {
+		:where(.product-details__step) :global(.product-details__step-link:where(:hover)) {
 			color: var(--so-surface-ink, var(--so-color-text));
 			text-decoration-color: currentColor;
 		}
