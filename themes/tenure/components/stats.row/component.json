@@ -1,30 +1,30 @@
 {
 	"componentId": "stats.row",
 	"contractVersion": 1,
-	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"name": "Figures strip",
+	"description": "Three or four serif figures, each on its own hairline above a short caption, on sand by default; each figure can link to the page that explains it. The figures are the firm's own to supply: the sample ones describe how a firm works, not results, and should be replaced. With no figures and no words the strip takes no room.",
 	"category": "social-proof",
 	"tags": [
-		"stats",
-		"numbers",
+		"facts",
 		"figures",
+		"figures strip",
+		"hairline",
 		"metrics",
+		"numbers",
 		"results",
-		"facts"
+		"stats"
 	],
 	"icon": "chart-line",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
-			"sampleDefault": true
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
-			"sampleDefault": true
+			"default": ""
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -72,7 +72,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
+					"default": "1",
 					"sampleDefault": true
 				},
 				"unit": {
@@ -83,53 +83,79 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "What this figure counts",
+					"default": "What this figure describes",
 					"sampleDefault": true
 				},
 				"context": {
 					"type": "string",
 					"label": "Context",
 					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "The page that explains this figure. The whole figure becomes the link."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
+					"value": "2",
 					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"label": "meetings before we recommend anything",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
-					"value": "2",
+					"value": "1",
 					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"label": "planner, from the first conversation onwards",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
-					"value": "3",
+					"value": "12",
 					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"label": "months between full reviews of your plan",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
-					"value": "4",
+					"value": "0",
 					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"label": "cost of the first conversation",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Figures that describe your service or your practice, in your own words. Replace the sample figures with your own; leave out anything you cannot stand behind."
 		},
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "How we work with every client. Your own plan and fee agreement set out the details.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -200,11 +226,28 @@
 											"tag": "dt",
 											"children": [
 												{
+													"kind": "link",
+													"id": "md-label-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "label"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "link"
+													}
+												},
+												{
 													"kind": "text",
 													"id": "md-label",
 													"tag": "span",
 													"text": {
 														"$item": "label"
+													},
+													"unless": {
+														"$item": "link"
 													}
 												}
 											]
@@ -399,16 +442,16 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "muted",
 			"options": {
-				"default": {
-					"label": "Default"
-				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
+				},
+				"default": {
+					"label": "Paper"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},

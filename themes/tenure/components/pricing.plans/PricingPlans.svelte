@@ -1,19 +1,20 @@
 <script>
 	/**
-	 * Pricing, plain: an eyebrow, a heading and supporting copy, then a list of plans, each with its name, a badge, a
-	 * description, its price (with the words before and after it), what it includes and an action. The plan with a badge
-	 * is the recommended one: it takes a modifier class and the primary button. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * How the firm is paid, as a ruled fee schedule rather than plan cards: under an ink rule, each fee a row with its
+	 * serif name, a line on what it is for, its price in tabular figures, what it includes and an action, a hairline
+	 * between rows. From desktop the row reads across in three columns (the service, the fee, what it includes); on
+	 * phones it stacks. The plan with a badge is the recommended one: its badge stands over its name, its fee takes the
+	 * link colour and its action is the primary button.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Fees',
+		heading = 'How we are paid',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Our fees are agreed in writing before any work begins. We take no commission from any product we recommend.',
 		plans,
 		variant_tone = 'default',
 		so_text,
@@ -29,7 +30,7 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
-	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
@@ -37,7 +38,9 @@
 
 <section
 	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
 >
 	<div class={['pricing__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -54,18 +57,24 @@
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
 					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
-						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
-						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
+						<div class="pricing__service">
+							<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
+							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
+						</div>
 						<p class="pricing__price-row">
 							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
 							<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
 							{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
 							{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
 						</p>
-						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
-						{#if has(plan.actionLabel)}
-							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+						{#if has(plan.features) || has(plan.actionLabel)}
+							<div class="pricing__detail">
+								{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
+								{#if has(plan.actionLabel)}
+									<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+								{/if}
+							</div>
 						{/if}
 					</li>
 				{/each}
@@ -75,12 +84,18 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.pricing) {
+		--pricing-rule: var(--so-color-border);
+		--pricing-edge: var(--so-color-text);
+		--pricing-mark: var(--so-color-brand);
+		--pricing-quiet: var(--so-color-muted);
+		--pricing-ink: var(--so-color-text);
+	}
+	.pricing {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
 	:where(.pricing--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -90,7 +105,181 @@
 		color: var(--so-color-text);
 	}
 	:where(.pricing--tone-inverse) {
+		--pricing-rule: color-mix(in srgb, currentColor 22%, transparent);
+		--pricing-edge: currentColor;
+		--pricing-mark: var(--so-color-accent);
+		--pricing-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--pricing-ink: var(--so-color-on-inverse);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.pricing__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.pricing__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.pricing__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--pricing-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.pricing__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.pricing__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* The schedule: an ink rule above, a hairline between fees. */
+	.pricing__plans {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--pricing-edge);
+	}
+	.pricing__plan {
+		display: grid;
+		gap: var(--so-space-md);
+		align-content: start;
+		align-items: start;
+		padding-block: var(--so-space-xl);
+	}
+	:where(.pricing__plan + *).pricing__plan {
+		border-block-start: 1px solid var(--pricing-rule);
+	}
+
+	.pricing__service {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+	.pricing__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* The recommended fee's badge: a small mark in the link colour, standing over the name. */
+	.pricing__badge {
+		order: -1;
+		margin-block-end: var(--so-space-xs);
+		color: var(--pricing-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.pricing__description {
+		max-width: 28em;
+		margin-block-start: var(--so-space-xs);
+		color: var(--pricing-quiet);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+
+	/* The fee: tabular figures, the words around it small and quiet. */
+	.pricing__price-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		align-content: flex-start;
+		gap: 0 var(--so-space-xs);
+		color: var(--pricing-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+	.pricing__price {
+		color: var(--pricing-ink);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.pricing__plan--featured) .pricing__price {
+		color: var(--pricing-mark);
+	}
+	.pricing__price-note {
+		flex-basis: 100%;
+	}
+
+	.pricing__detail {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-lg);
+		min-width: 0;
+	}
+	:where(.pricing__detail) :global(.pricing__features) {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	/* Phones: the primary action spans the row. */
+	@media (max-width: 767.98px) {
+		:where(.pricing__detail) :global(.pricing__action) {
+			align-self: stretch;
+			width: 100%;
+		}
+	}
+
+	/* Tablet up: the service and its fee side by side, what it includes under them. */
+	@media (min-width: 768px) {
+		.pricing__plan {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		.pricing__detail {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* Desktop: the row reads across, the service, the fee, then what it includes and the action. */
+	@media (min-width: 1024px) {
+		.pricing__plan {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+		}
+		.pricing__detail {
+			grid-column: auto;
+		}
 	}
 </style>

@@ -289,5 +289,171 @@
 			"lead": "",
 			"tabs": []
 		}
+	},
+	"pictures": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Building up",
+					"icon": "pen-tool",
+					"heading": "Saving with a purpose",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For people in the middle of their careers: pensions, savings and protection arranged around the life you want in twenty years, not the next product."
+								}
+							]
+						}
+					],
+					"actionLabel": "Planning while you work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/building"
+					},
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Nearing retirement",
+					"icon": "hammer",
+					"heading": "Deciding when, and how",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "How much you need, which pots to draw on first, and what to do with a pension you have not looked at in years."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In retirement",
+					"icon": "shield-check",
+					"heading": "Making it last, and passing it on",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A steady income, a plan for care if it is ever needed, and gifts made while you can see them used."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"pictures-deep": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Building up",
+					"icon": "pen-tool",
+					"heading": "Saving with a purpose",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For people in the middle of their careers: pensions, savings and protection arranged around the life you want in twenty years, not the next product."
+								}
+							]
+						}
+					],
+					"actionLabel": "Planning while you work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/building"
+					},
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Nearing retirement",
+					"icon": "hammer",
+					"heading": "Deciding when, and how",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "How much you need, which pots to draw on first, and what to do with a pension you have not looked at in years."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In retirement",
+					"icon": "shield-check",
+					"heading": "Making it last, and passing it on",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A steady income, a plan for care if it is ever needed, and gifts made while you can see them used."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": ""
+					}
+				}
+			],
+			"tabIcons": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

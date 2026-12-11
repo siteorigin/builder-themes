@@ -1,10 +1,10 @@
 <script>
 	/**
-	 * Product card, plain: one product from the store (the one chosen, else the one the page's address names) as the
-	 * runtime's card: its picture, a sold-out or sale badge, its vendor, its title linked to its page, its price and an
-	 * optional Quick add. While the store is read, or when it has no such product or cannot be reached, it says so, with
-	 * a button to try again. Its options (tone, and a card or one featured large) are modifier classes for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Product card: one product from the store (the one chosen, else the one the page's address names) as the runtime's
+	 * card, its name in serif at regular weight and its price in Inter tabular figures. Card sets it at the width of
+	 * one column of a three-column grid, at the start; Featured, large puts its picture beside a large serif name.
+	 * While the store is read, or when it has no such product or cannot be reached, it says so, with a button to try
+	 * again.
 	 */
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
@@ -62,12 +62,16 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The ground's colours, weightless, so each tone below overrides them. */
+	:where(.product-feature) {
+		--product-feature-rule: var(--so-color-border);
+		--product-feature-edge: var(--so-color-text);
+		--product-feature-mark: var(--so-color-brand);
+		--product-feature-soft: var(--so-color-muted);
+	}
+	.product-feature {
+		padding-block: var(--so-space-section);
+	}
 	:where(.product-feature--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -77,7 +81,32 @@
 		color: var(--so-color-text);
 	}
 	:where(.product-feature--tone-inverse) {
+		--product-feature-rule: color-mix(in srgb, currentColor 20%, transparent);
+		--product-feature-edge: currentColor;
+		--product-feature-mark: var(--so-color-accent);
+		--product-feature-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.product-feature__inner {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The runtime's cards, in this theme's terms: a serif title at regular weight, square badges. */
+	:where(.product-feature__inner) {
+		--so-text-card-title-family: var(--so-text-h3-family);
+		--so-text-card-title-size: var(--so-text-h3-size);
+		--so-text-card-title-line-height: var(--so-text-h3-line-height);
+		--so-text-card-title-weight: var(--so-text-h3-weight);
+		--so-text-card-title-tracking: var(--so-text-h3-tracking);
+		--so-radius-pill: var(--so-radius-sm);
+	}
+	:where(.product-feature--layout-card .product-feature__inner) :global(.shop-card) {
+		max-width: 24rem;
 	}
 </style>

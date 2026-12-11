@@ -22,5 +22,26 @@
 			"role": "",
 			"disclosure": ""
 		}
+	},
+	"featured-with-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-grace-adeyemi",
+				"alt": ""
+			},
+			"name": "Sample client",
+			"role": "Retirement plan, sample text",
+			"quote": "A sample of how a longer quotation sits when it is featured: a client’s own words about what changed, set large in the serif.",
+			"disclosure": "A sample quotation, not a real client: replace it with a client’s own words, used with their written permission."
+		},
+		"variants": {
+			"size": "featured"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

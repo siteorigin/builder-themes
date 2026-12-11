@@ -1,0 +1,409 @@
+{
+	"componentId": "content.cycle",
+	"contractVersion": 1,
+	"name": "Cycle",
+	"description": "Stages that come round again, such as plan, put in place and review: numbered stations along a thin rounded track that returns to the start, a column on a rail on phones.",
+	"category": "content",
+	"tags": [
+		"process",
+		"cycle",
+		"review",
+		"loop",
+		"stages",
+		"steps"
+	],
+	"icon": "refresh-cw",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "How we work",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Planning is never finished",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Each year we come back to the beginning with what has changed, in your life and in the world, so the plan keeps fitting the life it is for.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"stages": {
+			"type": "list",
+			"label": "Stages",
+			"itemLabel": "Stage",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Stage",
+					"sampleDefault": true
+				},
+				"timing": {
+					"type": "string",
+					"label": "When",
+					"default": "",
+					"description": "A short note of when it happens, such as First meeting or Every year."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Say what happens at this stage and what the client gets from it.",
+					"multiline": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Understand",
+					"timing": "First meeting",
+					"description": "We listen first: what you have, what you want, and what keeps you up at night."
+				},
+				{
+					"id": "item-2",
+					"title": "Plan",
+					"timing": "Within a few weeks",
+					"description": "A written plan, with the reasoning behind every recommendation in plain language."
+				},
+				{
+					"id": "item-3",
+					"title": "Put in place",
+					"timing": "When you are ready",
+					"description": "We arrange the accounts, policies and transfers, and tell you as each is done."
+				},
+				{
+					"id": "item-4",
+					"title": "Review",
+					"timing": "At least once a year",
+					"description": "We meet to check the plan still fits, and sooner when something in your life changes."
+				}
+			],
+			"min": 2,
+			"max": 6,
+			"titleField": "title",
+			"description": "Two to six stages, in order. On wide screens they stand side by side, so keep each one short.",
+			"sampleDefault": true
+		},
+		"returnLabel": {
+			"type": "string",
+			"label": "Return words",
+			"default": "Then we begin again, with whatever has changed",
+			"description": "What the track says as it returns to the first stage. Leave empty for a line with no return.",
+			"group": "Text"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"paddingInline"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"textAlign"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"stages": {
+			"nodeId": "stages",
+			"label": "Stages",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Stage",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"marker": {
+			"nodeId": "marker",
+			"label": "Stage number",
+			"styleControls": [
+				"color",
+				"fontFamily"
+			]
+		},
+		"stageTiming": {
+			"nodeId": "stageTiming",
+			"label": "Stage timing",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"stageTitle": {
+			"nodeId": "stageTitle",
+			"label": "Stage title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"stageText": {
+			"nodeId": "stageText",
+			"label": "Stage description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"returnLabel": {
+			"nodeId": "returnLabel",
+			"label": "Return words",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Sand"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	},
+	"examples": [],
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"stages.title",
+		"stages.timing",
+		"stages.description",
+		"returnLabel",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "stages",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "stage-repeat",
+							"list": "stages",
+							"children": [
+								{
+									"kind": "element",
+									"id": "stage",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "stageTiming",
+											"tag": "p",
+											"text": {
+												"$item": "timing"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "stageTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "stageText",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "returnLabel",
+					"tag": "p",
+					"text": {
+						"$prop": "returnLabel"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "secondary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	}
+}

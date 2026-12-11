@@ -61,5 +61,51 @@
 			"heading": "",
 			"files": []
 		}
+	},
+	"linked": {
+		"props": {
+			"heading": "Forms and guides",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Fact-find questionnaire",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "Fill it in before your first meeting, or bring it and we will go through it together.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/fact-find.docx"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Executor checklist",
+					"format": "PDF",
+					"size": "1.2 MB",
+					"description": "What to do in the first week, and what can wait.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/executor.pdf"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Complaints procedure",
+					"format": "PDF",
+					"size": "72 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/complaints.pdf"
+					}
+				}
+			]
+		}
+	},
+	"sand": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

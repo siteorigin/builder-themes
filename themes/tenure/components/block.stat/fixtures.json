@@ -18,5 +18,22 @@
 			"label": "",
 			"footnote": ""
 		}
+	},
+	"sand-cost": {
+		"props": {
+			"value": "£0",
+			"unit": "",
+			"label": "for the first conversation",
+			"footnote": "You pay nothing until you have agreed our fee in writing."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

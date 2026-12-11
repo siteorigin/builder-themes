@@ -26,5 +26,33 @@
 			"badge": "",
 			"description": ""
 		}
+	},
+	"with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": ""
+			},
+			"title": "Advice in person",
+			"badge": "",
+			"description": "Meetings at our office, at your home or by video, whichever suits you.",
+			"linkLabel": "How a first meeting works",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/first-meeting"
+			}
+		}
+	},
+	"deep": {
+		"props": {
+			"linkLabel": "Read more",
+			"link": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

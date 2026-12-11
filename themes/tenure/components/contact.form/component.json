@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what to include in a message and how soon you reply.",
+			"default": "Tell us a little about what you would like help with. There is no charge for the first conversation.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -325,8 +325,17 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Shown under the send button: how the answers are used, with a link to the privacy policy or terms.",
 			"group": "Messages"
+		},
+		"nextSteps": {
+			"type": "string",
+			"label": "What happens next",
+			"default": "A planner replies within one working day to arrange a first conversation, by telephone or at our office.",
+			"multiline": true,
+			"description": "A line under the send button saying what happens once the message is sent. Empty: none.",
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"redirect": {
 			"type": "link",
@@ -342,7 +351,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"nextSteps"
 	],
 	"parts": {
 		"root": {
@@ -430,6 +440,15 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"nextSteps": {
+			"nodeId": "nextSteps",
+			"label": "What happens next",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -439,13 +458,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

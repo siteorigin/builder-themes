@@ -1,4 +1,22 @@
 {
+	"introduced": {
+		"props": {
+			"eyebrow": "Insights",
+			"heading": "The latest from our planners",
+			"lead": "Written for the families we advise, and for anyone deciding whether to talk to us."
+		}
+	},
+	"standard-sand": {
+		"props": {
+			"eyebrow": "Insights",
+			"heading": "Worth reading this month"
+		},
+		"variants": { "layout": "standard", "tone": "muted" }
+	},
+	"narrow-picture": {
+		"props": {},
+		"overrides": { "card": { "base": { "var:pictureShare": 4 } } }
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",

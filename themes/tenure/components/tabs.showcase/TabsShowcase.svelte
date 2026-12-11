@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Tabbed showcase, plain: an eyebrow, a heading and supporting copy, then a list of tabs over their panels, each
-	 * panel a heading, rich text, an optional action and a picture. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * A ruled index of tabs: the labels sit on one hairline like the tabs of a ledger's dividers, the chosen one carried
+	 * by a short bar in the brand colour, and under them the open panel: a serif heading, text and a link beside a
+	 * picture mounted in a sand mat, its corners square. Marks before the labels are off unless asked for.
 	 *
 	 * The tabs follow the WAI-ARIA tabs pattern: the first is open until the visitor chooses another, the arrow keys,
 	 * Home and End move between them, and a closed panel takes so-state-off rather than leaving the page, so it still
@@ -15,11 +15,11 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Who we help',
+		heading = 'Advice shaped to where you are',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
-		tabIcons = true,
+		lead = 'The questions change with the stage of life you are in. Choose the one closest to yours.',
+		tabIcons = false,
 		tabs,
 		variant_tone = 'default',
 		so_text,
@@ -95,7 +95,7 @@
 						</div>
 						{#if has(tab.image)}
 							<figure class={['tabs__frame', so_o?.frame]}>
-								<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', so_o?.image]} />
+								<SoImage image={tab.image} eager={so_eager} sizes="(min-width: 768px) 55vw, 100vw" class={['tabs__image', so_o?.image]} />
 							</figure>
 						{/if}
 					</div>
@@ -106,12 +106,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	.tabs {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.tabs) {
+		--tabs-mark: var(--so-color-brand);
+		--tabs-mat: var(--so-color-surface-alt);
+		--tabs-rule: var(--so-color-border);
+	}
 	:where(.tabs--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -119,29 +124,142 @@
 	:where(.tabs--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--tabs-mat: var(--so-color-background);
 	}
 	:where(.tabs--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--tabs-mark: var(--so-color-accent);
+		--tabs-mat: color-mix(in srgb, currentColor 8%, transparent);
+		--tabs-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
-	/*
-	 * The Panels' split: how many of twelve columns each panel's copy takes beside its picture. Plainly: side by side
-	 * from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.tabs__panels) {
+
+	.tabs__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.tabs__intro {
+		max-width: 44rem;
+	}
+	.tabs__eyebrow {
+		color: var(--tabs-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.tabs__eyebrow) + .tabs__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.tabs__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.tabs__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* The labels on one hairline; on a phone they scroll sideways rather than wrap. */
+	.tabs__list {
+		display: flex;
+		gap: var(--so-space-lg);
+		overflow-x: auto;
+		scrollbar-width: none;
+		border-block-end: 1px solid var(--tabs-rule);
+	}
+	:where(.tabs__list) :global(.tabs__tab) {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		min-height: 44px;
+		padding-inline: 0;
+		color: color-mix(in srgb, currentColor 72%, transparent);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		white-space: nowrap;
+	}
+	:where(.tabs__list) :global(.tabs__tab:where([aria-selected='true'])) {
+		color: inherit;
+	}
+	:where(.tabs__list) :global(.tabs__tab::after) {
+		inset-inline: 0;
+	}
+
+	.tabs__panel {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+	}
+	.tabs__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	.tabs__title {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.tabs__content) :global(.tabs__copy) {
+		max-width: 32em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+
+	/* The mount: a sand mat inside a hairline, the picture square-cornered within it. */
+	.tabs__frame {
+		min-width: 0;
+		margin: 0;
+		padding: var(--so-space-md);
+		border: 1px solid var(--tabs-rule);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--tabs-mat);
+	}
+	:where(.tabs__frame) :global(.tabs__image) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 0;
+	}
+
+	.tabs__panels {
 		--tabs-split: 5;
 	}
 	@media (min-width: 768px) {
-		:where(.tabs__panel) {
-			display: flex;
+		.tabs__panel {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--so-grid-gutter);
 		}
-		:where(.tabs__panel > .tabs__content) {
+		.tabs__content {
 			flex: var(--tabs-split) 1 0;
-			min-width: 0;
 		}
-		:where(.tabs__panel > .tabs__frame) {
+		.tabs__frame {
 			flex: calc(12 - var(--tabs-split)) 1 0;
-			min-width: 0;
 		}
 	}
 </style>

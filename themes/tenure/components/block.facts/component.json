@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Labels and their values as a ledger under an ink rule, such as how the firm is paid, when reviews happen or how to reach an adviser, each value optionally a link; a telephone number or email address is set larger. Labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -21,7 +21,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key facts"
+			"default": "At a glance",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -87,8 +88,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "First meeting",
+					"value": "An hour and a half, at our office or by video, at no charge",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,8 +97,8 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"label": "How we are paid",
+					"value": "A fixed fee, agreed in writing before any work begins",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,8 +106,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"label": "Reviews",
+					"value": "Once a year in full, with a check-in at six months",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,11 +115,11 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"label": "Telephone",
+					"value": "+44 20 7946 0321",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "tel",
+						"target": "+442079460321"
 					}
 				}
 			],
@@ -304,13 +305,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},

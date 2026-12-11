@@ -99,5 +99,35 @@
 		"props": {
 			"points": []
 		}
+	},
+	"picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": ""
+			},
+			"actionLabel": "See our fees",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"linkLabel": "What a plan includes",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plan"
+			}
+		}
+	},
+	"picture-end-sand": {
+		"props": {
+			"image": {
+				"assetId": "@media:kitchen-table",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
 	}
 }

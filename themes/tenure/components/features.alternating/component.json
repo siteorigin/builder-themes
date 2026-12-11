@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text with a large picture, each row saying which side its picture takes.",
+	"description": "Numbered rows hung from ink rules: a serif numeral, a title, a few sentences and a link on one side, and a picture mounted in a sand mat on the other, alternating sides row to row.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -21,13 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "What we look after",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Three things most families ask us to plan",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Each starts with a conversation about what you want your money to do, and ends with a plan you can read.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -80,7 +81,8 @@
 				"eyebrow": {
 					"type": "string",
 					"label": "Eyebrow",
-					"default": ""
+					"default": "",
+					"description": "A word or two beside the row's number, such as the area it covers."
 				},
 				"title": {
 					"type": "string",
@@ -137,9 +139,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "First row",
-					"text": "A sentence or two about the first row.",
+					"eyebrow": "Retirement",
+					"title": "When you can stop, and what you can spend",
+					"text": "We work out the income you need, where it will come from and how long it lasts, then test the plan against a bad decade as well as a good one.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -153,9 +155,9 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Short label",
-					"title": "Second row",
-					"text": "A sentence or two about the second row.",
+					"eyebrow": "Family",
+					"title": "Helping children and grandchildren, fairly",
+					"text": "Gifts, school fees and a first home, arranged so that what you give today does not leave you short tomorrow.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -169,9 +171,9 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Short label",
-					"title": "Third row",
-					"text": "A sentence or two about the third row.",
+					"eyebrow": "Legacy",
+					"title": "What you leave, and how it is passed on",
+					"text": "With your solicitor, we plan wills, trusts and gifts so more of what you built reaches the people you choose.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -251,12 +253,22 @@
 									"tag": "li",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-eyebrow",
+											"kind": "element",
+											"id": "md-row-eyebrow",
 											"tag": "p",
-											"text": {
-												"$item": "eyebrow"
-											}
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-eyebrow",
+													"tag": "span",
+													"text": {
+														"$item": "eyebrow"
+													},
+													"when": {
+														"$item": "eyebrow"
+													}
+												}
+											]
 										},
 										{
 											"kind": "text",
@@ -432,13 +444,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},

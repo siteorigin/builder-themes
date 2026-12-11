@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.centered",
 	"contractVersion": 1,
-	"name": "Centered hero",
-	"description": "A type-only opening for a page: an eyebrow, a large heading, supporting copy, up to two actions and an optional note under them.",
+	"name": "Plaque, type only",
+	"description": "The plaque without a photograph: the deep ground as the panel, the eyebrow on a hairline, a heading at display size, supporting text, one primary action with an arrow link and a short practical note, start-aligned.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -17,14 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Independent financial planning",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Plain advice on retirement, family money and what you leave behind",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -81,7 +81,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "For families and business owners who would like one planner to know their whole picture, and to stay with them for the years ahead.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -103,13 +103,13 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Secondary button label",
+			"label": "Arrow link label",
 			"default": "",
 			"group": "Actions"
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Secondary button link",
+			"label": "Arrow link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -119,7 +119,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "A short note under the buttons, such as when you open or what the first step costs.",
+			"default": "The first conversation is an hour, at our office or at your home, and costs nothing.",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
@@ -201,7 +201,7 @@
 									"label": {
 										"$prop": "secondaryLabel"
 									},
-									"appearance": "secondary",
+									"appearance": "text",
 									"when": {
 										"$prop": "secondaryLabel"
 									}
@@ -306,7 +306,7 @@
 		},
 		"secondaryAction": {
 			"nodeId": "secondaryAction",
-			"label": "Secondary button",
+			"label": "Arrow link",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -337,26 +337,26 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "inverse",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				},
 				"brand": {
-					"label": "Brand"
+					"label": "Claret"
 				}
 			}
 		},
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "default",
+			"default": "start",
 			"options": {
 				"default": {
 					"label": "Centred"

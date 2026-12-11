@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Feature card, plain: a picture, or an icon when there is none, then a title with an optional badge, a short
-	 * description and an optional link. Its tone is a modifier class for the theme to design, and it has nothing around
-	 * it for the column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Feature: a hairline above, then a picture (or a small icon in the link colour when there is none), a serif title,
+	 * a quiet word or two of badge above it, a short description and an optional arrow link. On paper it is set apart
+	 * by the rule alone; sand and deep give it a ground of its own. A block: it goes inside a column, a grid cell or a
+	 * component's slot.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -13,10 +13,10 @@
 	let {
 		icon = 'sparkles',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'Cashflow planning',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = 'Part of every plan',
+		description = 'A year-by-year picture of what comes in and what goes out, so you can see whether your plans hold up.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
@@ -52,22 +52,88 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.feature) {
+		--feature-rule: var(--so-color-border);
+		--feature-mark: var(--so-color-brand);
+		--feature-quiet: var(--so-color-muted);
+	}
+	.feature {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--feature-rule);
+	}
+	/* Paper paints the page's own ground under the block, so its links keep the page's colours inside a darker section. */
 	:where(.feature--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.feature--tone-muted) {
+		--feature-rule: transparent;
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-sm);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	:where(.feature--tone-inverse) {
+		--feature-rule: transparent;
+		--feature-mark: var(--so-color-accent);
+		--feature-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-sm);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	:where(.feature) :global(.feature__image) {
+		order: -2;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		margin-block-end: var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
+		object-fit: cover;
+	}
+	:where(.feature) :global(.feature__icon) {
+		order: -2;
+		flex: none;
+		width: 1.5rem;
+		height: 1.5rem;
+		color: var(--feature-mark);
+	}
+	.feature__title {
+		max-width: 22em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* The badge, a quiet label over the title, under the picture or icon. */
+	.feature__badge {
+		order: -1;
+		color: var(--feature-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.feature__description {
+		max-width: 34em;
+		color: var(--feature-quiet);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	:where(.feature) :global(.feature__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
 	}
 </style>

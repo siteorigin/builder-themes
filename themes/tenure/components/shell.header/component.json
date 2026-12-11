@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "The site header: a regulatory bar on the deep ground (legal and registration wording, phone and email), then a quiet row with the serif wordmark, the navigation, an optional client-login link and one action. On phones the navigation and the bar fold into a menu.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -19,7 +19,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "Harrow & Lane",
 			"sampleDefault": true
 		},
 		"logo": {
@@ -105,7 +105,7 @@
 		"ctaStyle": {
 			"type": "enum",
 			"label": "Action style",
-			"default": "primary",
+			"default": "secondary",
 			"options": [
 				{
 					"value": "primary",
@@ -118,11 +118,55 @@
 			],
 			"group": "Action"
 		},
+		"loginLabel": {
+			"type": "string",
+			"label": "Client login label",
+			"default": "",
+			"description": "A quiet link before the action, for clients who sign in to a portal elsewhere. Leave empty to hide it.",
+			"group": "Action"
+		},
+		"loginLink": {
+			"type": "link",
+			"label": "Client login link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
 		"showSearch": {
 			"type": "boolean",
 			"label": "Show search",
 			"default": false,
 			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+		},
+		"regulatory": {
+			"type": "string",
+			"label": "Regulatory wording",
+			"default": "[Firm legal name] is authorised and regulated by [regulator]. Registration number [number].",
+			"multiline": true,
+			"description": "The firm's legal name, who regulates it and its registration number, as your regulator requires them. Shown in the bar above the header on wide screens and at the foot of the phone menu. Replace every bracketed part; leave empty to hide it.",
+			"group": "Regulatory bar"
+		},
+		"phone": {
+			"type": "string",
+			"label": "Phone",
+			"default": "",
+			"description": "Shown at the end of the bar and in the phone menu, and dialled when tapped.",
+			"group": "Regulatory bar"
+		},
+		"email": {
+			"type": "string",
+			"label": "Email",
+			"default": "",
+			"group": "Regulatory bar"
+		},
+		"callLabel": {
+			"type": "string",
+			"label": "Call link label",
+			"default": "Call",
+			"description": "On phones, a link beside the menu that dials the phone number. Leave empty to hide it.",
+			"group": "Regulatory bar"
 		},
 		"notice": {
 			"type": "string",

@@ -1,15 +1,15 @@
 <script>
 	/**
-	 * Text section, plain: an eyebrow and a heading, then rich text. Its layout (the heading beside the text or above
-	 * it) is a modifier class for the theme to design. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * A page of a letter: an ink rule across the measure, the heading under it in the margin (sticky beside the text
+	 * from desktop up, or above it), and the text in one readable column whose first paragraph opens a size larger, as
+	 * a standfirst does.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A heading for this section',
+		eyebrow = 'Our approach',
+		heading = 'Why we start with your life, not your money',
 		headingLevel = 'h2',
 		body = [],
 		variant_tone = 'default',
@@ -45,12 +45,15 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	.text {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.text) {
+		--text-mark: var(--so-color-brand);
+	}
 	:where(.text--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -62,25 +65,79 @@
 	:where(.text--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--text-mark: var(--so-color-accent);
 	}
-	/*
-	 * The Container's split, outside the stacked layout: how many of twelve columns the heading takes beside the text.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.text__inner) {
+
+	.text__inner {
 		--text-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
-	@media (min-width: 768px) {
-		:where(.text:not(.text--layout-stacked) .text__inner) {
-			display: flex;
+	.text__intro {
+		min-width: 0;
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid currentColor;
+	}
+	.text__eyebrow {
+		color: var(--text-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.text__eyebrow) + .text__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.text__heading {
+		max-width: 14em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+
+	.text__content {
+		min-width: 0;
+	}
+	:where(.text__content) :global(.text__body) {
+		max-width: 38em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	/* The first paragraph opens a size larger, as a standfirst. */
+	:where(.text__content) :global(.text__body > p:where(:first-child)) {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* Beside the text from desktop up: both columns hang from the rule, and the heading holds its place as the text
+	   scrolls past it. */
+	@media (min-width: 1024px) {
+		:where(.text--layout-default) .text__inner {
+			flex-direction: row;
+			gap: var(--so-grid-gutter);
 		}
-		:where(.text:not(.text--layout-stacked) .text__inner > .text__intro) {
+		:where(.text--layout-default) .text__intro {
+			position: sticky;
+			inset-block-start: var(--so-space-lg);
+			align-self: flex-start;
 			flex: var(--text-split) 1 0;
-			min-width: 0;
 		}
-		:where(.text:not(.text--layout-stacked) .text__inner > .text__content) {
+		:where(.text--layout-default) .text__content {
 			flex: calc(12 - var(--text-split)) 1 0;
-			min-width: 0;
+			padding-block-start: var(--so-space-lg);
+			border-block-start: 1px solid currentColor;
 		}
 	}
 </style>

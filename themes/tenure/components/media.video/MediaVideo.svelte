@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Video, plain: an eyebrow, a heading and supporting copy, then one video in the site's runtime player. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Video: the heading group, then one video at the container's width, its corners 2px and a hairline under it. On
+	 * a sand ground it sits as it is; nothing frames it but the line.
 	 *
 	 * The player shows a YouTube or Vimeo video's Play button, naming the video and its host over the poster, and loads
 	 * the host's player only when a visitor presses it; a video file plays in the browser's own player, with controls or
@@ -49,12 +49,16 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The ground's colours, weightless, so each tone below overrides them. */
+	:where(.video) {
+		--video-rule: var(--so-color-border);
+		--video-edge: var(--so-color-text);
+		--video-mark: var(--so-color-brand);
+		--video-soft: var(--so-color-muted);
+	}
+	.video {
+		padding-block: var(--so-space-section);
+	}
 	:where(.video--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -64,7 +68,60 @@
 		color: var(--so-color-text);
 	}
 	:where(.video--tone-inverse) {
+		--video-rule: color-mix(in srgb, currentColor 20%, transparent);
+		--video-edge: currentColor;
+		--video-mark: var(--so-color-accent);
+		--video-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.video__inner {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.video__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		max-width: 40em;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.video__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--video-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.video__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.video__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	:where(.video__inner) :global(.video__player) {
+		width: 100%;
+		border-radius: var(--so-radius-sm);
+		overflow: hidden;
 	}
 </style>

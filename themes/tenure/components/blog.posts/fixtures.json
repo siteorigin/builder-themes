@@ -1,4 +1,20 @@
 {
+	"text-only": {
+		"props": {
+			"eyebrow": "From the office",
+			"heading": "Recent notes",
+			"lead": "",
+			"count": 6
+		},
+		"variants": { "layout": "text" }
+	},
+	"grid": {
+		"props": {
+			"count": 6,
+			"showReadMore": true
+		},
+		"variants": { "layout": "grid", "tone": "muted" }
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -25,7 +41,8 @@
 			"columns": "4",
 			"imageShape": "3/4",
 			"showReadMore": true
-		}
+		},
+		"variants": { "layout": "grid" }
 	},
 	"filtered": {
 		"props": {

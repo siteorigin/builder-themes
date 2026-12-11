@@ -1,25 +1,26 @@
 <script>
 	/**
-	 * Centered hero, plain: an eyebrow, a heading, supporting copy, up to two actions and a short note under them, with
-	 * no picture. Its layout (centred or start-aligned) is a modifier class for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * The plaque without a photograph: the deep ground is the panel, the words start-aligned on the page's edge. The
+	 * eyebrow stands on a hairline that runs the width of the words, and under it the heading at display size, a line
+	 * of supporting text, one primary action with an arrow link beside it, and a short practical note. Centring is an
+	 * option for a heading of a line or two.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Independent financial planning',
+		heading = 'Plain advice on retirement, family money and what you leave behind',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'For families and business owners who would like one planner to know their whole picture, and to stay with them for the years ahead.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'A short note under the buttons, such as when you open or what the first step costs.',
-		variant_tone = 'default',
-		variant_layout = 'default',
+		note = 'The first conversation is an hour, at our office or at your home, and costs nothing.',
+		variant_tone = 'inverse',
+		variant_layout = 'start',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -57,7 +58,7 @@
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
 						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}
@@ -68,12 +69,19 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* An opening screen's presence without a picture: a minimum height, the words centred in it. */
+	.hero {
+		position: relative;
+		display: grid;
+		align-content: center;
+		min-height: clamp(28rem, 62svh, 38rem);
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.hero) {
+		--hero-mark: var(--so-color-brand);
+		--hero-rule: var(--so-color-border);
+	}
 	:where(.hero--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -85,9 +93,99 @@
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--hero-mark: var(--so-color-accent);
+		--hero-rule: color-mix(in srgb, currentColor 30%, transparent);
 	}
 	:where(.hero--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+		--hero-mark: var(--so-color-accent);
+		--hero-rule: color-mix(in srgb, currentColor 30%, transparent);
+	}
+
+	.hero__container {
+		position: relative;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		max-width: 52rem;
+	}
+	:where(.hero--layout-default) .hero__content {
+		align-items: center;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	/* The eyebrow on its hairline, the width of the words. */
+	.hero__eyebrow {
+		align-self: stretch;
+		padding-block-end: var(--so-space-sm);
+		border-block-end: 1px solid var(--hero-rule);
+		color: var(--hero-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.hero__eyebrow) + .hero__heading {
+		margin-block-start: var(--so-space-lg);
+	}
+	.hero__heading {
+		max-width: 17em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.hero__lead {
+		max-width: 32em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md) var(--so-space-xl);
+		margin-block-start: var(--so-space-xl);
+	}
+	:where(.hero--layout-default) .hero__actions {
+		justify-content: center;
+	}
+	.hero__note {
+		max-width: 36em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	@media (max-width: 767.98px) {
+		.hero__actions {
+			align-self: stretch;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		:where(.hero--layout-default) .hero__actions {
+			align-items: center;
+		}
+		:where(.hero__actions) :global(.hero__action:where(.so-btn--primary)) {
+			width: 100%;
+		}
 	}
 </style>

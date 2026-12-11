@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s footer on every page: its name, tagline and social links, up to four titled columns of page links and one of contact details, and the small print with the copyright and policy links. Each link’s Column says which column shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
+	"description": "The site footer on the deep ground: the firm’s regulatory disclosure as a serif standfirst beside the wordmark, then columns of links and contact details, then the copyright, the registration line and the policy links.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -20,7 +20,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "Harrow & Lane",
 			"sampleDefault": true
 		},
 		"showLogo": {
@@ -47,9 +47,16 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "A line about what this site is for.",
+			"default": "Independent financial planning for families and business owners.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"disclosure": {
+			"type": "string",
+			"label": "Regulatory disclosure",
+			"default": "[Firm legal name] is authorised and regulated by [regulator]. The value of investments can fall as well as rise, and you may get back less than you invest. [Replace with the wording your regulator requires.]",
+			"multiline": true,
+			"description": "The statement your regulator requires on every page, shown large at the top of the footer. Replace every bracketed part with your own wording; leave empty to hide it."
 		},
 		"linksHeading": {
 			"type": "string",
@@ -177,9 +184,16 @@
 		"copyright": {
 			"type": "string",
 			"label": "Copyright",
-			"default": "© {year} Site name. All rights reserved.",
+			"default": "© {year} Harrow & Lane Planning. All rights reserved.",
 			"description": "{year} after the © shows the year the site is built in.",
 			"sampleDefault": true
+		},
+		"registration": {
+			"type": "string",
+			"label": "Registration line",
+			"default": "Registered in [country], company number [number]. Registered office: [address].",
+			"multiline": true,
+			"description": "The company registration details shown under the copyright. Replace every bracketed part; leave empty to hide it."
 		},
 		"legal": {
 			"type": "list",
@@ -245,7 +259,9 @@
 		"contactHeading",
 		"links.label",
 		"contact.label",
-		"legal.label"
+		"legal.label",
+		"disclosure",
+		"registration"
 	],
 	"parts": {
 		"root": {
@@ -321,7 +337,9 @@
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},

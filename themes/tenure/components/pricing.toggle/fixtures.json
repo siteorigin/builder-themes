@@ -304,5 +304,17 @@
 			"lead": "",
 			"plans": []
 		}
+	},
+	"sand": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

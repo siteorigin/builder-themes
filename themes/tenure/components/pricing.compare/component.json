@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"description": "A ruled comparison of up to four levels of service: each plan’s name, fee and period over an ink rule, a row for each thing included, each a check, a dash or a short note, the recommended plan’s column on the other ground. Not plan cards, and there is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -21,13 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Levels of service",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What each level of service includes",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what every plan has in common.",
+			"default": "Every client has a written plan and a named planner. The levels differ in how often we meet and who else we work with.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -109,9 +110,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan one",
-				"price": "$20",
-				"period": "per month",
+				"name": "Plan only",
+				"price": "[amount]",
+				"period": "once",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -157,9 +158,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan two",
-				"price": "$40",
-				"period": "per month",
+				"name": "Ongoing advice",
+				"price": "[amount]",
+				"period": "a year",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -205,9 +206,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan three",
-				"price": "Custom",
-				"period": "per month",
+				"name": "Private office",
+				"price": "From [amount]",
+				"period": "a year",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -278,7 +279,7 @@
 				"feature": {
 					"type": "string",
 					"label": "Feature",
-					"default": "A feature",
+					"default": "What is included",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -387,8 +388,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"feature": "First feature",
-					"detail": "A short line on what this feature covers",
+					"feature": "A named planner",
+					"detail": "The same person from the first meeting onwards",
 					"one": "included",
 					"oneNote": "",
 					"two": "included",
@@ -400,7 +401,7 @@
 				},
 				{
 					"id": "item-2",
-					"feature": "Second feature",
+					"feature": "A written financial plan",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -413,7 +414,7 @@
 				},
 				{
 					"id": "item-3",
-					"feature": "Third feature",
+					"feature": "A yearly review and updated plan",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -426,7 +427,7 @@
 				},
 				{
 					"id": "item-4",
-					"feature": "Fourth feature",
+					"feature": "A check-in at six months",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -439,46 +440,20 @@
 				},
 				{
 					"id": "item-5",
-					"feature": "Fifth feature",
+					"feature": "Meetings with your accountant or solicitor",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "text",
-					"twoNote": "A note",
-					"three": "text",
-					"threeNote": "A note",
+					"twoNote": "On request",
+					"three": "included",
+					"threeNote": "",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-6",
-					"feature": "Sixth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-7",
-					"feature": "Seventh feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "A note",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-8",
-					"feature": "Eighth feature",
+					"feature": "Family meetings across generations",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -511,7 +486,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "A short note on what the prices leave out.",
+			"default": "Fees are agreed in writing before any work begins. Ongoing fees can be paid monthly.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
@@ -755,13 +730,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},

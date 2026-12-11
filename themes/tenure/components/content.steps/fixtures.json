@@ -65,5 +65,56 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"beside-heading": {
+		"props": {
+			"actionLabel": "Arrange a first conversation",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"five-stages-sand": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "A first conversation",
+					"description": "An hour at our office or at your home, to hear what matters to you and explain exactly how we are paid."
+				},
+				{
+					"id": "item-2",
+					"icon": "circle-check",
+					"title": "Gathering the detail",
+					"description": "We collect your pensions, savings, policies and wishes, and ask the questions that are easy to put off."
+				},
+				{
+					"id": "item-3",
+					"icon": "circle-check",
+					"title": "Your written plan",
+					"description": "A plan in plain English: what we recommend, what it costs, and what we would leave as it is."
+				},
+				{
+					"id": "item-4",
+					"icon": "circle-check",
+					"title": "Putting it in place",
+					"description": "We arrange what you agree to, handle the paperwork and tell you when each part is done."
+				},
+				{
+					"id": "item-5",
+					"icon": "circle-check",
+					"title": "Reviewing it each year",
+					"description": "We meet at least once a year, and sooner when your life or the rules change."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

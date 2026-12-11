@@ -66,8 +66,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "We are on the first floor, two minutes' walk from the station, with parking behind the building. If stairs are difficult, we will come to you.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"provider": {
 			"type": "enum",

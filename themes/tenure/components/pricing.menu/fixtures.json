@@ -124,5 +124,12 @@
 			"items": [],
 			"note": ""
 		}
+	},
+	"sand-columns": {
+		"props": {},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
 	}
 }

@@ -1,4 +1,140 @@
 {
+	"office": {
+		"props": {
+			"eyebrow": "Visiting us",
+			"heading": "The office on Albion Street",
+			"lead": "We meet clients in two quiet rooms on the first floor, or at your kitchen table if you would rather we came to you.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": ""
+					},
+					"caption": "The front room, where most first conversations happen",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": ""
+					},
+					"caption": "The meeting room, with space for the whole family",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": ""
+					},
+					"caption": "Where your files are kept",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": ""
+					},
+					"caption": "The waiting room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": ""
+					},
+					"caption": "Albion Street, a short walk from the station",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					},
+					"caption": "The garden behind the office",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"sand": {
+		"props": {
+			"heading": "Around the practice",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": ""
+					},
+					"caption": "The harbour, a minute from the door",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": ""
+					},
+					"caption": "The coast path we walk at lunch",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": ""
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",

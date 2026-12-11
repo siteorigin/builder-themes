@@ -2,7 +2,7 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. Logos without an image show the name as a wordmark.",
+	"description": "A register of the professional bodies, registrations and memberships the firm holds, as names or marks in a ruled list. Fill it with your own; none are filled in for you.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -20,19 +20,20 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Names we work with",
+			"default": "Memberships and registrations",
 			"sampleDefault": true
 		},
 		"logos": {
 			"type": "list",
-			"label": "Logos",
-			"itemLabel": "Logo",
+			"label": "Memberships",
+			"itemLabel": "Membership",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Company",
-					"sampleDefault": true
+					"default": "[Professional body]",
+					"sampleDefault": true,
+					"description": "The body's name as it asks to be written. Shown when there is no mark."
 				},
 				"logo": {
 					"type": "image",
@@ -46,7 +47,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "[Professional body]",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -54,7 +55,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "[Chartered membership]",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -62,7 +63,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "[Regulator and register number]",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -70,7 +71,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "[Trade association]",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -78,7 +79,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "[Accreditation]",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -102,7 +103,8 @@
 					"value": "standard",
 					"label": "Standard"
 				}
-			]
+			],
+			"description": "Not used by this theme's design: its single line holds still. Kept so the setting carries over to a theme whose ticker moves."
 		},
 		"direction": {
 			"type": "enum",
@@ -117,7 +119,8 @@
 					"value": "end",
 					"label": "Toward the end"
 				}
-			]
+			],
+			"description": "Not used by this theme's design: its single line holds still. Kept so the setting carries over to a theme whose ticker moves."
 		}
 	},
 	"copyFields": [
@@ -203,7 +206,7 @@
 		},
 		"row": {
 			"nodeId": "row",
-			"label": "Logo row",
+			"label": "Register",
 			"styleControls": [
 				"gap",
 				"justify"
@@ -236,13 +239,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},
@@ -252,10 +255,10 @@
 			"default": "wrap",
 			"options": {
 				"wrap": {
-					"label": "Wrapping row"
+					"label": "Ruled list"
 				},
 				"ticker": {
-					"label": "Ticker"
+					"label": "Single line"
 				}
 			}
 		}

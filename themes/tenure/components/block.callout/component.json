@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A quiet notice set apart by a hairline: a small label, a heading, a sentence or two and an optional arrow link, for an offer, a next step or something a visitor should know. Never a tinted box with a thick bar. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -25,12 +25,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Good to know",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
+			"default": "The first conversation is on us",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,18 +69,18 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "An hour and a half, at our office or by video. You leave with a clear view of where you stand, whether or not we work together.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
-			"label": "Button label",
+			"label": "Arrow link label",
 			"default": ""
 		},
 		"actionLink": {
 			"type": "link",
-			"label": "Button link",
+			"label": "Arrow link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -136,7 +137,7 @@
 					"label": {
 						"$prop": "actionLabel"
 					},
-					"appearance": "primary",
+					"appearance": "text",
 					"when": {
 						"$prop": "actionLabel"
 					}
@@ -168,7 +169,7 @@
 		},
 		"icon": {
 			"nodeId": "icon",
-			"label": "Icon and rule",
+			"label": "Icon",
 			"styleControls": [
 				"color"
 			]
@@ -200,7 +201,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button",
+			"label": "Arrow link",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -215,13 +216,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Tinted"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

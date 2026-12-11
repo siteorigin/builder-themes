@@ -1,4 +1,19 @@
 {
+	"introduction": {
+		"props": {
+			"eyebrow": "Before we meet",
+			"heading": "What a first conversation is like",
+			"lead": "Eleanor Harrow explains what we ask, what we do not, and what happens afterwards. About four minutes.",
+			"title": "What a first conversation is like",
+			"url": {
+				"url": "https://example.com/first-conversation.mp4"
+			},
+			"poster": {
+				"assetId": "@media:meeting-table",
+				"alt": ""
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",

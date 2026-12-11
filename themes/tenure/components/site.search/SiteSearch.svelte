@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Site search, plain: an eyebrow, a heading and supporting copy, then a search form (its label, the box, a button
-	 * that clears it while something is typed, and the submit button), a status line that says what the search found,
-	 * and the pages it found, each a link with a passage, the searched words marked. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * Site search, in a reading column: the heading group, then one control row treated as a single object (the label
+	 * above, a square white box with the submit button set into its end, 2px corners; the box is a light surface of
+	 * its own, so on the deep ground its button keeps the light ground's colours), a status line in small Inter,
+	 * and the pages found as a ruled list under an ink rule, each a serif title over a passage with the searched words
+	 * marked on a faint claret wash.
 	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),
@@ -199,7 +200,7 @@
 			onsubmit={submit}
 		>
 			<label class={['site-search__label', so_o?.label]} for={uid + '-q'}>{label || text().searchLabel}</label>
-			<div class={['site-search__field', so_o?.field]}>
+			<div class={['site-search__field', 'so-surface', so_o?.field]}>
 				<input
 					bind:this={input}
 					id={uid + '-q'}
@@ -244,12 +245,20 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The ground's colours, weightless, so each tone below overrides them. */
+	:where(.site-search) {
+		--site-search-rule: var(--so-color-border);
+		--site-search-edge: var(--so-color-text);
+		--site-search-mark: var(--so-color-brand);
+		--site-search-soft: var(--so-color-muted);
+		--site-search-hover: var(--so-color-brand);
+		--site-search-box: var(--so-color-surface);
+		--site-search-box-text: var(--so-color-text);
+		--site-search-box-edge: color-mix(in srgb, var(--so-color-text) 45%, transparent);
+	}
+	.site-search {
+		padding-block: var(--so-space-section);
+	}
 	:where(.site-search--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -259,7 +268,199 @@
 		color: var(--so-color-text);
 	}
 	:where(.site-search--tone-inverse) {
+		--site-search-rule: color-mix(in srgb, currentColor 20%, transparent);
+		--site-search-edge: currentColor;
+		--site-search-mark: var(--so-color-accent);
+		--site-search-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--site-search-hover: var(--so-color-accent);
+		--site-search-box-edge: transparent;
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.site-search__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		width: 100%;
+		max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.site-search__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--site-search-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.site-search__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.site-search__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.site-search__unavailable,
+	.site-search__form {
+		margin-block-start: var(--so-space-xl);
+	}
+	.site-search__unavailable {
+		color: var(--site-search-soft);
+	}
+
+	/* The control row: label above, then one box holding the words, the clear button and the submit button. */
+	.site-search__label {
+		display: block;
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.site-search__field {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		min-height: 3rem;
+		overflow: hidden;
+		border: 1px solid var(--site-search-box-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--site-search-box);
+		color: var(--site-search-box-text);
+	}
+	.site-search__field:where(:has(:focus-visible)) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	:where(.site-search--tone-inverse) .site-search__field:where(:has(:focus-visible)) {
+		outline-color: currentColor;
+	}
+	.site-search__input {
+		/* Grows a thousand times faster than the button, so the button keeps its size beside it and fills a row of its
+		   own when a long label wraps it under the words. */
+		flex: 1000 1 12rem;
+		min-width: 0;
+		min-height: 3rem;
+		padding-inline: var(--so-space-md);
+		border: 0;
+		background: none;
+		color: inherit;
+		font-family: var(--so-text-body-family);
+		/* design-lint-allow literal-font-size: the box keeps 16px or more, or phones zoom the page when it takes focus */
+		font-size: max(var(--so-text-body-size), 16px);
+		line-height: var(--so-text-body-line-height);
+	}
+	.site-search__input:where(:focus-visible) {
+		outline: none;
+	}
+	.site-search__input::placeholder {
+		color: var(--so-color-muted);
+		opacity: 1;
+	}
+	.site-search__clear {
+		flex: none;
+		min-height: 3rem;
+		padding-inline: var(--so-space-md);
+		border: 0;
+		background: none;
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		cursor: pointer;
+	}
+	.site-search__clear:where(:focus-visible) {
+		outline-offset: -4px;
+	}
+	@media (hover: hover) {
+		.site-search__clear:where(:hover) {
+			color: var(--site-search-box-text);
+			text-decoration: underline;
+		}
+	}
+	.site-search__button {
+		flex: 1 0 auto;
+		min-height: 3rem;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.site-search__button:where(:focus-visible) {
+		outline-offset: -4px;
+	}
+
+	.site-search__status {
+		margin-block-start: var(--so-space-md);
+		color: var(--site-search-soft);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.site-search__status:where(:empty) {
+		display: none;
+	}
+
+	/* What it found: a ruled list under an ink rule, serif titles over their passages. */
+	.site-search__results {
+		margin: var(--so-space-lg) 0 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--site-search-edge);
+	}
+	.site-search__result {
+		position: relative;
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--site-search-rule);
+	}
+	.site-search__link {
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration: none;
+		text-underline-offset: 0.18em;
+		text-decoration-thickness: 1px;
+	}
+	.site-search__link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	@media (hover: hover) {
+		.site-search__link:where(.site-search__result:hover *) {
+			color: var(--site-search-hover);
+			text-decoration: underline;
+		}
+	}
+	.site-search__excerpt {
+		max-width: 34em;
+		margin-block-start: var(--so-space-xs);
+		color: var(--site-search-soft);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.site-search__results :global(mark) {
+		padding-inline: 0.1em;
+		border-radius: var(--so-radius-sm);
+		background-color: color-mix(in srgb, var(--site-search-mark) 16%, transparent);
+		color: inherit;
 	}
 </style>

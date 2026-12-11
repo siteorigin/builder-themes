@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Content with image, plain: a large picture, then an eyebrow, a heading, rich text, a list of check-marked points
-	 * and up to two actions (the picture after them with Image last). It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * A standfirst beside its evidence: the picture mounted in a sand mat inside a hairline, square-cornered, and beside
+	 * it the eyebrow, the heading, the text and a short ledger of points (an ink rule at its head, hairlines between,
+	 * each point marked with a small check in the brand colour), then the actions. The picture comes first or last.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -11,8 +11,8 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How we are paid',
+		heading = 'One fee, agreed before we start, and nothing hidden in the products',
 		headingLevel = 'h2',
 		body = [],
 		points,
@@ -36,7 +36,7 @@
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 60vw, 100vw" class={['media__image', so_o?.media]} />
 	</figure>
 {/snippet}
 
@@ -56,7 +56,7 @@
 				<ul class={['media__points', so_o?.points]}>
 					{#each points as point (point.id)}
 						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"><SoIcon name="check" /></span>
 							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
 						</li>
 					{/each}
@@ -78,12 +78,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	.media {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.media) {
+		--media-mark: var(--so-color-brand);
+		--media-mat: var(--so-color-surface-alt);
+		--media-rule: var(--so-color-border);
+	}
 	:where(.media--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -91,30 +96,147 @@
 	:where(.media--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--media-mat: var(--so-color-background);
 	}
 	:where(.media--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--media-mark: var(--so-color-accent);
+		--media-mat: color-mix(in srgb, currentColor 8%, transparent);
+		--media-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
-	/*
-	 * The Container's split: how many of twelve columns the picture takes beside the copy. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.media__inner) {
+
+	.media__inner {
 		--media-split: 7;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xl);
+		column-gap: var(--so-grid-gutter);
+		align-items: center;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The mount: a sand mat inside a hairline, the picture square-cornered within it. */
+	.media__frame {
+		min-width: 0;
+		margin: 0;
+		padding: var(--so-space-md);
+		border: 1px solid var(--media-rule);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--media-mat);
+	}
+	:where(.media__frame) :global(.media__image) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 0;
+	}
+
+	.media__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+	.media__eyebrow {
+		color: var(--media-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.media__eyebrow) + .media__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.media__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.media__content) :global(.media__body) {
+		max-width: 32em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+
+	/* The points as a short ledger: an ink rule at its head, a hairline under each, a small check in the brand colour. */
+	.media__points {
+		align-self: stretch;
+		max-width: 32em;
+		margin-block-start: var(--so-space-lg);
+		border-block-start: 1px solid currentColor;
+	}
+	.media__point {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid var(--media-rule);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.media__mark {
+		display: inline-flex;
+		align-items: center;
+		flex: none;
+		height: 1lh;
+		color: var(--media-mark);
+	}
+	:where(.media__mark) :global(.so-icon) {
+		width: 1em;
+		height: 1em;
+	}
+
+	.media__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md) var(--so-space-lg);
+		margin-block-start: var(--so-space-lg);
+	}
+
+	@media (max-width: 767.98px) {
+		:where(.media__actions) :global(.media__action) {
+			width: 100%;
+		}
 	}
 	@media (min-width: 768px) {
-		:where(.media__inner) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+		.media__frame {
+			padding: var(--so-space-lg);
 		}
-		:where(.media__inner > .media__frame) {
-			grid-column: span var(--media-split);
-			min-width: 0;
+	}
+	/* Side by side from desktop up: the picture takes its share of twelve columns, the words the rest. */
+	@media (min-width: 1024px) {
+		.media__inner {
+			--media-columns: max(2, var(--so-grid-columns));
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
 		}
-		:where(.media__inner > .media__content) {
-			grid-column: span calc(12 - var(--media-split));
-			min-width: 0;
+		.media__frame {
+			grid-row: 1;
+			grid-column: 1 / span var(--media-span);
+		}
+		.media__content {
+			grid-row: 1;
+			grid-column: calc(var(--media-span) + 1) / -1;
+		}
+		:where(.media--layout-media-end) .media__frame {
+			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+		}
+		:where(.media--layout-media-end) .media__content {
+			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
 		}
 	}
 </style>

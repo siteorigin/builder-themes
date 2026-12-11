@@ -130,5 +130,117 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Retirement",
+					"title": "When you can stop, and what you can spend",
+					"text": "We work out the income you need, where it will come from and how long it lasts, then test the plan against a bad decade as well as a good one.",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Family",
+					"title": "Helping children and grandchildren, fairly",
+					"text": "Gifts, school fees and a first home, arranged so that what you give today does not leave you short tomorrow.",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Legacy",
+					"title": "What you leave, and how it is passed on",
+					"text": "With your solicitor, we plan wills, trusts and gifts so more of what you built reaches the people you choose.",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"wide-sand": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Retirement",
+					"title": "When you can stop, and what you can spend",
+					"text": "We work out the income you need, where it will come from and how long it lasts, then test the plan against a bad decade as well as a good one.",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Family",
+					"title": "Helping children and grandchildren, fairly",
+					"text": "Gifts, school fees and a first home, arranged so that what you give today does not leave you short tomorrow.",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Legacy",
+					"title": "What you leave, and how it is passed on",
+					"text": "With your solicitor, we plan wills, trusts and gifts so more of what you built reaches the people you choose.",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"shape": "wide"
+		}
 	}
 }

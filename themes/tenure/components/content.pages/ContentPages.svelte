@@ -1,12 +1,12 @@
 <script>
 	/**
-	 * Page list, plain: an eyebrow, a heading and supporting copy, then a card for each page of this site the author
-	 * chose, in their order: its picture, its title as the link and its description. The Builder fills each card from its
-	 * page unless the card has its own. Its options (tone, three or two columns) are modifier classes for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * An index of pages: a ruled list under an ink top rule, one row a page, its serif title on one line with its
+	 * description beside it on wide screens and a quiet arrow at the end. A page with a picture shows it as a small
+	 * thumbnail at the row's start. Two columns sets the same rows in two ruled columns. The whole row is the title's
+	 * link, so hover lands anywhere on it and turns the title and arrow claret. No cards.
 	 *
-	 * A card shows once it links somewhere and has a title. Once the cards name two categories or more, a row of filter
-	 * buttons above them shows one category at a time: the cards of the others stay in the page with `so-state-off`,
+	 * A row shows once it links somewhere and has a title. Once the rows name two categories or more, a row of filter
+	 * buttons above them shows one category at a time: the rows of the others stay in the page with `so-state-off`,
 	 * which the theme hides while scripts run, and the buttons wait for the page's script.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
@@ -88,12 +88,13 @@
 			<ul class={['page-list__cards', so_o?.grid]}>
 				{#each items as item (item.id)}
 					{#if has(item.pageLink) && has(item.title)}
-						<li class={['page-list__card', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
+						<li class={['page-list__card', has(item.image) && 'page-list__card--pictured', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
 							{#if has(item.image)}
 								<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
 							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
 							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+							<svg class="page-list__arrow" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4 10h11M11 5.5l4.5 4.5-4.5 4.5" /></svg>
 						</li>
 					{/if}
 				{/each}
@@ -103,12 +104,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The ground's colours, weightless, so each tone below overrides them. */
+	:where(.page-list) {
+		--page-list-rule: var(--so-color-border);
+		--page-list-edge: var(--so-color-text);
+		--page-list-mark: var(--so-color-brand);
+		--page-list-soft: var(--so-color-muted);
+		--page-list-hover: var(--so-color-brand);
+	}
+	.page-list {
+		padding-block: var(--so-space-section);
+	}
 	:where(.page-list--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -118,7 +124,176 @@
 		color: var(--so-color-text);
 	}
 	:where(.page-list--tone-inverse) {
+		--page-list-rule: color-mix(in srgb, currentColor 20%, transparent);
+		--page-list-edge: currentColor;
+		--page-list-mark: var(--so-color-accent);
+		--page-list-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--page-list-hover: var(--so-color-accent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.page-list__inner {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.page-list__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		max-width: 40em;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.page-list__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--page-list-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.page-list__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.page-list__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* The index: an ink rule above, a hairline under every row. */
+	.page-list__cards {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-space-2xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--page-list-edge);
+	}
+	.page-list__card {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: 'title arrow' 'text text';
+		align-content: start;
+		align-items: start;
+		gap: var(--so-space-xs) var(--so-space-md);
+		padding-block: var(--so-space-lg);
+		border-block-end: 1px solid var(--page-list-rule);
+	}
+	.page-list__card:where(.page-list__card--pictured) {
+		grid-template-columns: 5rem minmax(0, 1fr) auto;
+		grid-template-areas: 'image title arrow' 'image text text';
+	}
+	:where(.page-list__card) :global(.page-list__image) {
+		grid-area: image;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.page-list__card) :global(.page-list__title) {
+		grid-area: title;
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+	}
+	/* The title's link covers the whole row. */
+	:where(.page-list__card) :global(.page-list__title)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.page-list__text {
+		grid-area: text;
+		max-width: 34em;
+		color: var(--page-list-soft);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	.page-list__arrow {
+		grid-area: arrow;
+		width: 1.25rem;
+		height: 1lh;
+		color: var(--page-list-soft);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.5;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.page-list__arrow:where(:dir(rtl)) {
+		transform: scaleX(-1);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.page-list__card) :global(.page-list__title) {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.page-list__arrow {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1), translate 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	@media (hover: hover) {
+		:where(.page-list__card:hover) :global(.page-list__title) {
+			color: var(--page-list-hover);
+			text-decoration: underline;
+		}
+		.page-list__arrow:where(.page-list__card:hover > *) {
+			color: var(--page-list-hover);
+			translate: 3px 0;
+		}
+		.page-list__arrow:where(:dir(rtl)):where(.page-list__card:hover > *) {
+			translate: -3px 0;
+		}
+	}
+
+	@media (min-width: 768px) {
+		:where(.page-list--layout-two-columns) .page-list__cards {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* The index from desktop up: title, description and arrow on one line of the row. */
+	@media (min-width: 1024px) {
+		:where(.page-list--layout-default) .page-list__card {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+			grid-template-areas: 'title text arrow';
+			align-items: baseline;
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.page-list--layout-default) .page-list__card:where(.page-list__card--pictured) {
+			grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 6fr) auto;
+			grid-template-areas: 'image title text arrow';
+		}
+		:where(.page-list--layout-default) .page-list__arrow {
+			align-self: start;
+		}
+		:where(.page-list--layout-default .page-list__card) :global(.page-list__image) {
+			align-self: start;
+		}
 	}
 </style>

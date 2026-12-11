@@ -1,25 +1,30 @@
 <script>
 	/**
-	 * Call to action, plain: a closing panel with an eyebrow, a heading, a line of copy, one button and an optional text
-	 * link. Its tone colours the panel rather than the band; tone and layout (centred or start-aligned) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Start with a conversation: a closing band on sand, deep claret or claret, the whole width of the page (no box on
+	 * it), with an eyebrow, the heading, a line on what happens next and the actions, and beside them a contact ledger:
+	 * an ink rule at its head, each row a small label above a large serif value (the telephone number, the email
+	 * address, the hours), hairlines between. A visitor who would rather call sees the number at once.
+	 *
+	 * The tone paints the band; the panel carries the tone's class too, so its buttons and links take that ground's
+	 * colours from the theme. The layout sets the ledger beside the words, or under them.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A closing line that asks for the next step',
+		eyebrow = 'Start with a conversation',
+		heading = 'Tell us where you are, and we will tell you honestly whether we can help',
 		headingLevel = 'h2',
-		lead = 'A sentence on what happens when someone gets in touch.',
+		lead = 'The first hour is with a partner, at our office or at your home. You will leave knowing what we would do and exactly how we would be paid.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		variant_tone = 'default',
+		contacts,
+		variant_tone = 'muted',
 		variant_layout = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -28,8 +33,10 @@
 		class: className = ''
 	} = $props();
 
+	const tone = $derived(variant_tone === 'default' ? 'brand' : variant_tone === 'inverse' ? 'inverse' : 'muted');
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const rows = $derived((Array.isArray(contacts) ? contacts : []).filter((row) => has(row?.value)));
 </script>
 
 <section
@@ -37,41 +44,59 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
-		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+		<div class={['cta__panel', `cta__panel--tone-${tone}`, has(rows) && 'cta__panel--ledger', so_px?.panel && 'so-px', so_o?.panel]}>
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-			{#if hasCopy}
+			{#if hasCopy || hasActions}
 				<div class={['cta__copy', so_o?.content]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if hasActions}
+						<div class={['cta__actions', so_o?.actions]}>
+							{#if has(primaryLabel)}
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
+							{/if}
+							{#if has(secondaryLabel)}
+								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
 				</div>
 			{/if}
-			{#if hasActions}
-				<div class={['cta__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
-					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
-					{/if}
-				</div>
+			{#if has(rows)}
+				<dl class={['cta__ledger', so_o?.ledger]}>
+					{#each contacts as row (row.id)}
+						{#if has(row.value)}
+							<div class={['cta__row', so_o?.ledgerRow, so_oi?.[row.id]?.ledgerRow]}>
+								{#if has(row.label)}<dt data-so-text={so_text?.('contacts.label', row.id)} class="cta__label">{row.label}</dt>{/if}
+								<dd class={['cta__value', so_o?.ledgerValue, so_oi?.[row.id]?.ledgerValue]}>
+									{#if has(row.link)}
+										<SoLink data-so-text={so_text?.('contacts.value', row.id)} link={row.link} appearance="plain" class="cta__value-link">{row.value}</SoLink>
+									{:else}
+										<span data-so-text={so_text?.('contacts.value', row.id)}>{row.value}</span>
+									{/if}
+								</dd>
+							</div>
+						{/if}
+					{/each}
+				</dl>
 			{/if}
 		</div>
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The tone paints the whole band: in this theme a closing section is a ground, never a box on one. */
+	.cta {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
 	:where(.cta--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+		background-color: var(--so-color-brand);
+		color: var(--so-color-on-brand);
 	}
 	:where(.cta--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -80,5 +105,150 @@
 	:where(.cta--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.cta__inner {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	.cta__panel {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl) var(--so-grid-gutter);
+	}
+	/* The colours the parts draw with, at no specificity, so each ground below sets its own. */
+	:where(.cta__panel) {
+		--cta-mark: var(--so-color-brand);
+		--cta-rule: var(--so-color-border);
+	}
+	:where(.cta__panel--tone-brand, .cta__panel--tone-inverse) {
+		--cta-mark: var(--so-color-accent);
+		--cta-rule: color-mix(in srgb, currentColor 22%, transparent);
+	}
+
+	.cta__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+	.cta__eyebrow {
+		color: var(--cta-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.cta__eyebrow) + .cta__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.cta__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.cta__lead {
+		max-width: 32em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.cta__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md) var(--so-space-xl);
+		margin-block-start: var(--so-space-xl);
+	}
+
+	/* The contact ledger: an ink rule at its head, label above value, hairlines between the rows. */
+	.cta__ledger {
+		align-self: start;
+		min-width: 0;
+		border-block-start: 1px solid currentColor;
+	}
+	.cta__row {
+		display: grid;
+		gap: var(--so-space-xs);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--cta-rule);
+	}
+	.cta__label {
+		color: var(--cta-mark);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.cta__value {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.cta__value) :global(.cta__value-link) {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+		transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (hover: hover) {
+		:where(.cta__value) :global(.cta__value-link:where(:hover)) {
+			text-decoration-color: currentColor;
+		}
+	}
+
+	@media (max-width: 767.98px) {
+		.cta__actions {
+			align-self: stretch;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		:where(.cta__actions) :global(.cta__action) {
+			width: 100%;
+		}
+		/* A fingertip-tall row for each number or address that can be tapped. */
+		:where(.cta__value) :global(.cta__value-link) {
+			display: inline-block;
+			min-height: 44px;
+			padding-block: var(--so-space-xs);
+		}
+	}
+
+	/* The ledger beside the words: the words take seven of twelve columns, the ledger the rest. */
+	@media (min-width: 1024px) {
+		:where(.cta--layout-default) .cta__panel--ledger {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.cta--layout-default .cta__panel--ledger) .cta__copy {
+			grid-column: 1 / span 7;
+		}
+		:where(.cta--layout-default .cta__panel--ledger) .cta__ledger {
+			grid-column: 9 / -1;
+		}
+	}
+	/* Under the words: the ledger's rows side by side under one rule. */
+	@media (min-width: 768px) {
+		:where(.cta--layout-start) .cta__ledger {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
 	}
 </style>

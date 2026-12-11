@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "A numbered ledger of stages: an ink rule at its head, each stage a serif numeral, a serif title and a sentence, side by side or as ruled rows beside the heading. Use for how a first engagement works, a process or what happens next.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -19,13 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "How we work",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What happens after you get in touch",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -65,20 +66,21 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Four stages, taken at your pace. Most families have a written plan within two months of our first conversation.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"steps": {
 			"type": "list",
-			"label": "Steps",
-			"itemLabel": "Step",
+			"label": "Stages",
+			"itemLabel": "Stage",
 			"fields": {
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "circle-check"
+					"default": "circle-check",
+					"description": "Not shown in this design: its stages are numbered. Kept for designs that mark each step with an icon."
 				},
 				"title": {
 					"type": "string",
@@ -89,7 +91,7 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the client gets from it.",
+					"default": "One sentence on what happens at this stage and what the client has at the end of it.",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -98,26 +100,26 @@
 				{
 					"id": "item-1",
 					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"title": "A first conversation",
+					"description": "An hour at our office or at your home, to hear what matters to you and explain exactly how we are paid."
 				},
 				{
 					"id": "item-2",
 					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"title": "Gathering the detail",
+					"description": "We collect your pensions, savings, policies and wishes, and ask the questions that are easy to put off."
 				},
 				{
 					"id": "item-3",
 					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"title": "Your written plan",
+					"description": "A plan in plain English: what we recommend, what it costs, and what we would leave as it is."
 				},
 				{
 					"id": "item-4",
 					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"title": "Putting it in place",
+					"description": "We arrange what you agree to, handle the paperwork and tell you when each part is done."
 				}
 			],
 			"max": 6,
@@ -156,85 +158,108 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-steps",
-					"tag": "ol",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-step",
-							"list": "steps",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-step-item",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-list",
+							"tag": "ol",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-steps",
+									"list": "steps",
 									"children": [
 										{
-											"kind": "text",
-											"id": "stepTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "stepText",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
+											"kind": "element",
+											"id": "md-step",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "stepTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "stepText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -284,11 +309,10 @@
 		},
 		"marker": {
 			"nodeId": "marker",
-			"label": "Marker",
+			"label": "Numeral",
 			"styleControls": [
-				"color",
-				"background",
-				"border"
+				"textStyle",
+				"color"
 			],
 			"list": "steps"
 		},

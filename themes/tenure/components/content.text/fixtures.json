@@ -54,5 +54,18 @@
 			"eyebrow": "",
 			"heading": ""
 		}
+	},
+	"stacked-sand": {
+		"props": {},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

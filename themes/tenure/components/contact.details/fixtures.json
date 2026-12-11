@@ -171,5 +171,24 @@
 			},
 			"items": []
 		}
+	},
+	"sand-with-action": {
+		"props": {
+			"eyebrow": "Contact",
+			"actionLabel": "Arrange a first conversation",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"description": "A numbered ledger of steps beside one mounted picture: choosing a step opens its description and shows its picture. Use for a process a visitor can walk through.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Your first year",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From a first conversation to a plan you can live by",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "What happens, and when, in the first twelve months of working with us.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -101,8 +102,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "A first conversation",
+					"description": "An hour at our office or your kitchen table, about what you want and what worries you. It costs nothing and commits you to nothing.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -110,8 +111,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "Your plan, in writing",
+					"description": "A few weeks later we bring a written plan: where you stand, what we recommend and what it will cost, in plain English.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -119,8 +120,17 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "Putting it in place",
+					"description": "With your agreement we arrange the pensions, investments and policies the plan needs, and tell you when each is done.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Your first review",
+					"description": "A year on we sit down again, check the plan against what has changed and adjust it where it needs to.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -330,7 +340,7 @@
 		},
 		"stage": {
 			"nodeId": "stage",
-			"label": "Picture column",
+			"label": "Mount",
 			"styleControls": []
 		},
 		"picture": {
@@ -364,13 +374,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},

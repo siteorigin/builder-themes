@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
-	"name": "Pricing with billing switch",
-	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan marked. There is no checkout.",
+	"name": "Fee schedule with payment switch",
+	"description": "A ruled fee schedule with a switch between two ways of paying, such as monthly or yearly: each fee a row with its name, what it is for, the price for the period chosen, what it includes and an action, the recommended one marked. Not plan cards, and there is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -14,20 +14,22 @@
 		"billing",
 		"toggle",
 		"switch",
-		"membership"
+		"membership",
+		"fee schedule"
 	],
 	"icon": "toggle-right",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Fees",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Ongoing advice, paid the way that suits you",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Pay monthly or once a year; the service is the same. Either can be stopped with a month’s notice.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -81,7 +83,7 @@
 		"annualLabel": {
 			"type": "string",
 			"label": "Annual button",
-			"default": "Annual",
+			"default": "Yearly",
 			"group": "Billing switch"
 		},
 		"switchLabel": {
@@ -99,7 +101,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
+					"default": "Service",
 					"sampleDefault": true
 				},
 				"description": {
@@ -122,7 +124,7 @@
 				"monthlyNote": {
 					"type": "string",
 					"label": "Monthly billing note",
-					"default": "per month"
+					"default": "a month"
 				},
 				"annualPrice": {
 					"type": "string",
@@ -132,7 +134,7 @@
 				"annualNote": {
 					"type": "string",
 					"label": "Annual billing note",
-					"default": "per year"
+					"default": "a year"
 				},
 				"features": {
 					"type": "richtext",
@@ -170,118 +172,103 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
+					"name": "Annual review",
+					"description": "One full review a year, with your plan brought up to date.",
 					"badge": "",
-					"monthlyPrice": "$10",
-					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year",
+					"monthlyPrice": "[amount]",
+					"monthlyNote": "a month",
+					"annualPrice": "[amount]",
+					"annualNote": "a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A yearly review meeting"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "An updated written plan"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"monthlyPrice": "$20",
-					"monthlyNote": "per month",
-					"annualPrice": "$200",
-					"annualNote": "per year",
+					"name": "Ongoing advice",
+					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
+					"badge": "Most complete",
+					"monthlyPrice": "[amount]",
+					"monthlyNote": "a month",
+					"annualPrice": "[amount]",
+					"annualNote": "a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Everything in the annual review"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "A check-in at six months"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "Help whenever something changes"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Arrange a first conversation",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@harrowlane.example"
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"name": "Private office",
+					"description": "For families with several generations, businesses or trusts to plan around together.",
 					"badge": "",
-					"monthlyPrice": "$40",
-					"monthlyNote": "per month",
-					"annualPrice": "$400",
-					"annualNote": "per year",
+					"monthlyPrice": "From [amount]",
+					"monthlyNote": "a month",
+					"annualPrice": "From [amount]",
+					"annualNote": "a year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "A named planner and an assistant"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Meetings with your accountant and solicitor"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -516,7 +503,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "Schedule",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -528,7 +515,7 @@
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Fee row",
 			"styleControls": [
 				"background",
 				"border",
@@ -548,7 +535,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Plan button",
+			"label": "Row button",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -564,13 +551,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

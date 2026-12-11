@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Product price, plain: the price of the options chosen in the Product details section around it, with the regular
-	 * price struck through beside it while they are on sale (unless that is turned off). Outside that section it tells
-	 * the editor where it belongs and shows visitors nothing. It keeps the contract and carries no design: redesign it in
-	 * the theme's own language.
+	 * Product price: the price of the options chosen in the Product details section around it, in Inter a step above
+	 * the reading text with tabular figures, the regular price struck through beside it while they are on sale (unless
+	 * that is turned off). Outside that section it tells the editor where it belongs and shows visitors nothing.
 	 */
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import ShopPrice from '../runtime/ShopPrice.svelte';
@@ -26,3 +25,12 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	.product-price {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-variant-numeric: tabular-nums;
+	}
+</style>

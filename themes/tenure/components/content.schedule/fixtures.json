@@ -370,5 +370,29 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"event-sand": {
+		"props": {
+			"actionLabel": "Reserve a seat",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/talk"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {
+			"actionLabel": "Reserve a seat",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/talk"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

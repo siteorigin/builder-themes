@@ -53,5 +53,77 @@
 			"heading": "",
 			"items": []
 		}
+	},
+	"sand-grid": {
+		"props": {
+			"heading": "Your adviser",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Adviser",
+					"value": "Eleanor Harrow",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Areas",
+					"value": "Retirement, estate planning",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Telephone",
+					"value": "+44 20 7946 0322",
+					"link": {
+						"type": "tel",
+						"target": "+442079460322"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Email",
+					"value": "eleanor@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "eleanor@harrowlane.example"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Registration",
+					"value": "[Registration number]",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Office",
+					"value": "Second floor, 14 Albion Street",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"deep-stacked": {
+		"props": {},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
 	}
 }

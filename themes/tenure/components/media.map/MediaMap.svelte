@@ -1,12 +1,11 @@
 <script>
 	/**
-	 * Map, plain: an eyebrow, a heading and supporting copy, then one place on an OpenStreetMap or Google Maps map in the
-	 * site's runtime map frame, with its address and a link to directions. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Find us: the heading group in a start rail under an ink rule, the map in the wide column beside it with its
+	 * address and a link to directions beneath; stacked on phones and tablets.
 	 *
-	 * The frame shows a placeholder with a Show map button that names the place and the provider, and loads the
-	 * provider's map only when a visitor presses it; the directions link works without it. Settings that name no place
-	 * show no map.
+	 * The site's runtime map frame shows a placeholder with a Show map button that names the place and the provider,
+	 * and loads the provider's map only when a visitor presses it; the directions link works without it. Settings that
+	 * name no place show no map.
 	 */
 	import { has } from '../runtime/util.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
@@ -15,7 +14,7 @@
 		eyebrow = '',
 		heading = 'Find us',
 		headingLevel = 'h2',
-		lead = '',
+		lead = "We are on the first floor, two minutes' walk from the station, with parking behind the building. If stairs are difficult, we will come to you.",
 		provider = 'openstreetmap',
 		address = '',
 		latitude = '',
@@ -51,12 +50,16 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The ground's colours, weightless, so each tone below overrides them. */
+	:where(.map-section) {
+		--map-section-rule: var(--so-color-border);
+		--map-section-edge: var(--so-color-text);
+		--map-section-mark: var(--so-color-brand);
+		--map-section-soft: var(--so-color-muted);
+	}
+	.map-section {
+		padding-block: var(--so-space-section);
+	}
 	:where(.map-section--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -66,7 +69,79 @@
 		color: var(--so-color-text);
 	}
 	:where(.map-section--tone-inverse) {
+		--map-section-rule: color-mix(in srgb, currentColor 20%, transparent);
+		--map-section-edge: currentColor;
+		--map-section-mark: var(--so-color-accent);
+		--map-section-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.map-section__inner {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.map-section__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		max-width: 40em;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.map-section__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--map-section-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.map-section__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.map-section__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	:where(.map-section__inner) :global(.map-section__map) {
+		width: 100%;
+	}
+
+	/* From desktop up, the intro hangs in a start rail under an ink rule, the frame in the wide column beside it. */
+	@media (min-width: 1024px) {
+		.map-section__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.map-section__intro {
+			margin-block-end: 0;
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid var(--map-section-edge);
+		}
+		:where(.map-section__inner) :global(.map-section__map) {
+			grid-column: 2;
+		}
+		:where(.map-section__inner:not(:has(.map-section__intro))) :global(.map-section__map) {
+			grid-column: 1 / -1;
+		}
 	}
 </style>

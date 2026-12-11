@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Get our newsletter",
+			"default": "Plain notes, four times a year",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what people receive when they sign up, and how often.",
+			"default": "Changes to pensions, tax and savings that may affect you, in plain English. No sales, and you can stop them whenever you like.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -251,7 +251,7 @@
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "Sign up",
+			"default": "Send me the notes",
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
 		},
@@ -276,7 +276,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Shown under the send button: how the answers are used, with a link to the privacy policy or terms.",
 			"group": "Messages"
 		},
 		"redirect": {
@@ -293,7 +293,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Form card",
+			"label": "Signup",
 			"styleControls": [
 				"background",
 				"border",
@@ -390,13 +390,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

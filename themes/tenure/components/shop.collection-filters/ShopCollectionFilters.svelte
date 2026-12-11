@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Collection filters, plain: the sorting and Shopify's own filters, with their counts, of the collection the Product
-	 * grid around it shows, each turned on or off on its own, and a button to clear what is chosen. Outside a grid of a
-	 * collection it tells the editor where it belongs and shows visitors nothing. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Collection filters: the sorting and Shopify's own filters, with their counts, of the collection the Product grid
+	 * around it shows, each turned on or off on its own, and a button to clear what is chosen, drawn by the runtime on
+	 * the theme's tokens (square fields, hairlines, labels above). A hairline under the filters separates them from the
+	 * products. Outside a grid of a collection it tells the editor where it belongs and shows visitors nothing.
 	 */
 	import ShopFilters from '../runtime/ShopFilters.svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
@@ -27,3 +27,14 @@
 		<ShopHint needs="Product grid (showing a collection)" />
 	{/if}
 </div>
+
+<style>
+	.collection-filters {
+		padding-block-end: var(--so-space-lg);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	}
+	:where(.collection-filters:not(:has(.shop-filters))) {
+		padding-block-end: 0;
+		border-block-end: 0;
+	}
+</style>

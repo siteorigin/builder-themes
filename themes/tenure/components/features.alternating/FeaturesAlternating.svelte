@@ -1,19 +1,19 @@
 <script>
 	/**
-	 * Alternating rows, plain: an eyebrow, a heading and supporting copy, then a list of rows, each an eyebrow, a title,
-	 * text and an optional link with a large picture after them, or before them where the row puts its picture at the
-	 * start (a modifier class on the row as well). The picture shape is a modifier class on the section for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Numbered rows, each hung from an ink rule: a serif numeral and the row's eyebrow on the rule, the title, a few
+	 * sentences and a link on one side, and the picture on the other, mounted in a sand mat inside a hairline with its
+	 * corners square, the way a print is framed. Rows alternate their picture's side as each one asks; on phones the
+	 * picture follows the words. The shape option sets every picture's proportions.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'What we look after',
+		heading = 'Three things most families ask us to plan',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Each starts with a conversation about what you want your money to do, and ends with a plan you can read.',
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',
@@ -52,14 +52,17 @@
 		{/if}
 		{#if has(items)}
 			<ul class={['alternating__rows', so_o?.rows]}>
-				{#each items as item (item.id)}
+				{#each items as item, index (item.id)}
 					{@const pictureFirst = item.side === 'start'}
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<div class="alternating__mount"><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
+							<p class="alternating__row-eyebrow">
+								<span class="alternating__numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+								{#if has(item.eyebrow)}<span data-so-text={so_text?.('items.eyebrow', item.id)}>{item.eyebrow}</span>{/if}
+							</p>
 							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
 							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
 							{#if has(item.linkLabel)}
@@ -67,7 +70,7 @@
 							{/if}
 						</div>
 						{#if !pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							<div class="alternating__mount"><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
 						{/if}
 					</li>
 				{/each}
@@ -77,12 +80,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	.alternating {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.alternating) {
+		--alternating-mark: var(--so-color-brand);
+		--alternating-mat: var(--so-color-surface-alt);
+		--alternating-rule: var(--so-color-border);
+	}
 	:where(.alternating--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -90,29 +98,157 @@
 	:where(.alternating--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--alternating-mat: var(--so-color-background);
 	}
 	:where(.alternating--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--alternating-mark: var(--so-color-accent);
+		--alternating-mat: color-mix(in srgb, currentColor 8%, transparent);
+		--alternating-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
-	/*
-	 * The Rows' split: how many of twelve columns each row's copy takes beside its picture. Plainly: side by side from
-	 * tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.alternating__rows) {
+
+	.alternating__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.alternating__intro {
+		max-width: 44rem;
+	}
+	.alternating__eyebrow {
+		color: var(--alternating-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.alternating__eyebrow) + .alternating__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.alternating__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.alternating__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	.alternating__rows {
 		--alternating-split: 5;
+		display: grid;
+		gap: var(--so-space-2xl);
+	}
+	/* A row hangs from an ink rule; its words and its mounted picture sit under it. */
+	.alternating__row {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid currentColor;
+	}
+	.alternating__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+	.alternating__row-eyebrow {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-md);
+		color: var(--alternating-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.alternating__numeral {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: none;
+	}
+	.alternating__title {
+		max-width: 16em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.alternating__text {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	:where(.alternating__copy) :global(.alternating__link) {
+		margin-block-start: var(--so-space-lg);
+	}
+
+	/* The mount: a sand mat inside a hairline, the picture square-cornered within it. */
+	.alternating__mount {
+		min-width: 0;
+		padding: var(--so-space-md);
+		border: 1px solid var(--alternating-rule);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--alternating-mat);
+	}
+	:where(.alternating__mount) :global(.alternating__picture) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	:where(.alternating--shape-square .alternating__mount) :global(.alternating__picture) {
+		aspect-ratio: 1;
+	}
+	:where(.alternating--shape-wide .alternating__mount) :global(.alternating__picture) {
+		aspect-ratio: 16 / 9;
+	}
+
+	/* On phones the picture always follows the words. */
+	@media (max-width: 767.98px) {
+		:where(.alternating__row--side-start) .alternating__mount {
+			order: 1;
+		}
 	}
 	@media (min-width: 768px) {
-		:where(.alternating__row) {
-			display: flex;
+		.alternating__row {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--so-grid-gutter);
 		}
-		:where(.alternating__row > .alternating__copy) {
+		.alternating__copy {
 			flex: var(--alternating-split) 1 0;
-			min-width: 0;
 		}
-		:where(.alternating__row) :global(:where(.alternating__picture)) {
+		.alternating__mount {
 			flex: calc(12 - var(--alternating-split)) 1 0;
-			min-width: 0;
 		}
 	}
 </style>

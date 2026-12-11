@@ -1,4 +1,14 @@
 {
+	"office": {
+		"props": {
+			"eyebrow": "Visiting us",
+			"lead": "We are on the first floor, two minutes' walk from the station, with parking behind the building. If stairs are difficult, we will come to you.",
+			"address": "14 Albion Street, Harrowgate",
+			"latitude": "54.0",
+			"longitude": "-1.54",
+			"title": "Harrow & Lane Planning"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",

@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Steps with pictures, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps and a picture
-	 * for each (the pictures first with Picture first). It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * A numbered ledger of steps beside one mounted picture: the steps hang from an ink rule, parted by hairlines, each a
+	 * serif numeral and a serif title; the open step's numeral turns to the brand colour and its description shows
+	 * under it, and its picture fills the sand mat beside the list (above it on a phone, when the picture comes first).
 	 *
 	 * One step is open at a time, the first until the visitor chooses another: its title is a button that opens its
 	 * description and shows its picture. The closed ones take so-state-off rather than leaving the page, so they still
@@ -13,10 +13,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Your first year',
+		heading = 'From a first conversation to a plan you can live by',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'What happens, and when, in the first twelve months of working with us.',
 		steps,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -51,7 +51,7 @@
 	<div class={['tour__stage', so_o?.stage]}>
 		{#each steps as step (step.id)}
 			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
-				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+				<SoImage image={step.image} sizes="(min-width: 768px) 50vw, 100vw" class={['tour__picture', so_o?.picture]} />
 			</figure>
 		{/each}
 	</div>
@@ -75,8 +75,9 @@
 			<div class={['tour__layout', so_o?.layout]}>
 				{#if variant_layout === 'media-first'}{@render pictures()}{/if}
 				<ol class={['tour__steps', so_o?.list]}>
-					{#each steps as step (step.id)}
-						<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]}>
+					{#each steps as step, index (step.id)}
+						<li class={['tour__step', open === step.id && 'tour__step--open', so_o?.step, so_oi?.[step.id]?.step]}>
+							<span class="tour__numeral" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
 							<SoLink
 								data-so-text={so_text?.('steps.title', step.id)}
 								appearance="plain"
@@ -103,12 +104,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	.tour {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.tour) {
+		--tour-mark: var(--so-color-brand);
+		--tour-mat: var(--so-color-surface-alt);
+		--tour-rule: var(--so-color-border);
+	}
 	:where(.tour--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -116,29 +122,156 @@
 	:where(.tour--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--tour-mat: var(--so-color-background);
 	}
 	:where(.tour--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--tour-mark: var(--so-color-accent);
+		--tour-mat: color-mix(in srgb, currentColor 8%, transparent);
+		--tour-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
-	/*
-	 * The Steps and picture part's split: how many of twelve columns the steps take beside the picture. Plainly: side
-	 * by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.tour__layout) {
+
+	.tour__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.tour__intro {
+		max-width: 44rem;
+	}
+	.tour__eyebrow {
+		color: var(--tour-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.tour__eyebrow) + .tour__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.tour__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.tour__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	.tour__layout {
 		--tour-split: 6;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
 	}
+
+	/* The steps: an ink rule at the head, a hairline under each, the numeral in a column of its own. */
+	.tour__steps {
+		min-width: 0;
+		border-block-start: 1px solid currentColor;
+	}
+	.tour__step {
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: baseline;
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--tour-rule);
+	}
+	.tour__numeral {
+		color: color-mix(in srgb, currentColor 55%, transparent);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	:where(.tour__step--open) .tour__numeral {
+		color: var(--tour-mark);
+	}
+	:where(.tour__step) :global(.tour__trigger) {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-align: start;
+		text-decoration: none;
+	}
+	.tour__text {
+		grid-column: 2;
+		max-width: 32em;
+		padding-block-end: var(--so-space-sm);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	@media (hover: hover) {
+		:where(.tour__step) :global(.tour__trigger:where(:hover)) {
+			color: var(--tour-mark);
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	/* The mount: a sand mat inside a hairline, the open step's picture square-cornered within it. */
+	.tour__stage {
+		min-width: 0;
+		padding: var(--so-space-md);
+		border: 1px solid var(--tour-rule);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--tour-mat);
+	}
+	.tour__figure {
+		margin: 0;
+	}
+	:where(.tour__figure) :global(.tour__picture) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 0;
+	}
+
 	@media (min-width: 768px) {
-		:where(.tour__layout) {
-			display: flex;
+		.tour__layout {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--so-grid-gutter);
 		}
-		:where(.tour__layout > .tour__steps) {
+		.tour__steps {
 			flex: var(--tour-split) 1 0;
-			min-width: 0;
 		}
-		:where(.tour__layout > .tour__stage) {
+		.tour__stage {
+			position: sticky;
+			inset-block-start: var(--so-space-lg);
 			flex: calc(12 - var(--tour-split)) 1 0;
-			min-width: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.tour__step {
+			grid-template-columns: 4rem minmax(0, 1fr);
 		}
 	}
 </style>

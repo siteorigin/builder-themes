@@ -304,5 +304,18 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"sand": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
 	}
 }

@@ -1,4 +1,26 @@
 {
+	"episode": {
+		"props": {
+			"eyebrow": "Listen",
+			"heading": "Conversations about money and family",
+			"lead": "A short series in which our planners answer the questions clients ask most.",
+			"title": "Talking to your parents about care costs",
+			"artist": "Samuel Lane and Mira Desai, 18 minutes",
+			"audio": {
+				"url": "https://example.com/episode-04.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Most families leave this conversation until it is urgent. Today we talk about how to start it earlier, and what to have to hand when you do."
+						}
+					]
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",

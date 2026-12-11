@@ -48,5 +48,44 @@
 			],
 			"transcriptLabel": "Read the transcript"
 		}
+	},
+	"card-with-transcript": {
+		"props": {
+			"title": "Episode 4: Planning for a later retirement",
+			"artist": "Plain Planning, a short conversation from Harrow & Lane",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sample transcript paragraph: what is said in the recording, for visitors who would rather read."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the transcript"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"deep": {
+		"props": {
+			"title": "Episode 4: Planning for a later retirement",
+			"artist": "Plain Planning",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sample transcript paragraph."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

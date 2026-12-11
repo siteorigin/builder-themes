@@ -1,10 +1,9 @@
 <script>
 	/**
-	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Its options (tone, a
-	 * divider between them, a Secondary that stays in view, and which side Primary takes on wider screens while phones
-	 * keep it on top) are modifier classes on the section for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Split layout: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
+	 * components, on the site's grid from tablet up, Primary taking its share of twelve columns (scaled to the site's
+	 * column count) beside Secondary, either side. A hairline can stand in the gutter between them, and Secondary can
+	 * stay in view while a longer Primary scrolls. Phones keep Primary on top.
 	 */
 	let {
 		variant_tone = 'default',
@@ -45,12 +44,14 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	:where(.split) {
+		--split-rule: var(--so-color-border);
+	}
+	.split {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
 	:where(.split--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -60,31 +61,82 @@
 		color: var(--so-color-text);
 	}
 	:where(.split--tone-inverse) {
+		--split-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Columns' split: how many of twelve columns Primary takes beside Secondary, Primary second on the end side.
-	 * Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.split__container) {
+
+	.split__container {
 		--split-share: 6;
+		display: grid;
+		row-gap: var(--so-space-2xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
+	.split__primary,
+	.split__secondary {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		min-width: 0;
+	}
+
+	/* Tablet up: Primary across its share of the site's columns, Secondary the rest, the gutter between them. */
 	@media (min-width: 768px) {
-		:where(.split__container) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+		.split__container {
+			--split-columns: max(2, var(--so-grid-columns));
+			--split-span: round(max(1, min(var(--split-columns) - 1, var(--split-columns) * var(--split-share) / 12)), 1);
+			--split-line: calc(var(--split-span) + 1);
+			grid-template-columns: repeat(var(--split-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
 		}
-		:where(.split__container > .split__primary) {
-			grid-column: span var(--split-share);
-			min-width: 0;
+		.split__primary {
+			grid-row: 1;
+			grid-column: 1 / var(--split-line);
 		}
-		:where(.split__container > .split__secondary) {
-			grid-column: span calc(12 - var(--split-share));
-			min-width: 0;
+		.split__secondary {
+			grid-row: 1;
+			grid-column: var(--split-line) / -1;
 		}
-		:where(.split--side-end .split__primary) {
-			order: 1;
+		/* Primary second: it keeps its columns, at the end. */
+		:where(.split--side-end) .split__container {
+			--split-line: calc(var(--split-columns) - var(--split-span) + 1);
+		}
+		:where(.split--side-end) .split__primary {
+			grid-column: var(--split-line) / -1;
+		}
+		:where(.split--side-end) .split__secondary {
+			grid-column: 1 / var(--split-line);
+		}
+
+		/* A hairline in the middle of the gutter, as tall as the taller column. */
+		:where(.split--divider-line) .split__container {
+			align-items: stretch;
+		}
+		:where(.split--divider-line) .split__secondary::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2);
+			border-inline-start: 1px solid var(--split-rule);
+		}
+		:where(.split--divider-line.split--side-end) .split__secondary::before {
+			inset-inline-start: auto;
+			inset-inline-end: calc(var(--so-grid-gutter) / -2);
+		}
+
+		/* Secondary stays in view while a longer Primary scrolls past it. */
+		:where(.split--sticky-pin-secondary) .split__secondary {
+			position: sticky;
+			inset-block-start: var(--so-space-xl);
+			align-self: start;
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.split__container {
+			--split-columns: 12;
 		}
 	}
 </style>

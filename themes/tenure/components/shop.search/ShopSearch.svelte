@@ -1,12 +1,11 @@
 <script>
 	/**
-	 * Product search, plain: a heading and supporting copy, then a search box that searches the store as a visitor
-	 * types, and what it finds: products as the runtime's cards, or with Suggestions as you type, plain links to products
-	 * and collections after the box, so Tab reaches them. Escape clears the search, a search that is no longer the one
-	 * typed is cancelled, and coming back from a product brings the search back. While the store is read, or when
-	 * nothing is found or it cannot be reached, it says so, with a button to try again, and how many were found is
-	 * announced. Its options (tone, and results or suggestions) are modifier classes for the theme to design. It keeps
-	 * the contract and carries no design: redesign it in the theme's own language.
+	 * Product search: the heading group, then a square search box with its label above, and what it finds: products as
+	 * the runtime's cards (serif names, Inter tabular prices, no boxes), or with Suggestions as you type, a ruled list
+	 * of links to products and collections after the box, so Tab reaches them. Escape clears the search, a search that
+	 * is no longer the one typed is cancelled, and coming back from a product brings the search back. While the store
+	 * is read, or when nothing is found or it cannot be reached, it says so, with a button to try again, and how many
+	 * were found is announced.
 	 */
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
@@ -129,12 +128,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The ground's colours, weightless, so each tone below overrides them. */
+	:where(.shop-search) {
+		--shop-search-rule: var(--so-color-border);
+		--shop-search-edge: var(--so-color-text);
+		--shop-search-mark: var(--so-color-brand);
+		--shop-search-soft: var(--so-color-muted);
+		--shop-search-hover: var(--so-color-brand);
+	}
+	.shop-search {
+		padding-block: var(--so-space-section);
+	}
 	:where(.shop-search--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -144,7 +148,142 @@
 		color: var(--so-color-text);
 	}
 	:where(.shop-search--tone-inverse) {
+		--shop-search-rule: color-mix(in srgb, currentColor 20%, transparent);
+		--shop-search-edge: currentColor;
+		--shop-search-mark: var(--so-color-accent);
+		--shop-search-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--shop-search-hover: var(--so-color-accent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	:where(.shop-search) {
+		--shop-search-cols: 3;
+	}
+	:where(.shop-search--layout-two-columns) {
+		--shop-search-cols: 2;
+	}
+	:where(.shop-search--layout-four-columns) {
+		--shop-search-cols: 4;
+	}
+
+	.shop-search__inner {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.shop-search__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--shop-search-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.shop-search__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.shop-search__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.shop-search__form {
+		display: flex;
+		flex-direction: column;
+		max-width: var(--so-container-reading);
+		margin-block-start: var(--so-space-xl);
+	}
+	.shop-search__label {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.shop-search__field {
+		min-height: 3rem;
+		padding-inline: var(--so-space-md);
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 45%, transparent);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+		font-family: var(--so-text-body-family);
+		/* design-lint-allow literal-font-size: the box keeps 16px or more, or phones zoom the page when it takes focus */
+		font-size: max(var(--so-text-body-size), 16px);
+	}
+	.shop-search__found {
+		margin-block-start: var(--so-space-xl);
+	}
+	.shop-search__found:where(:empty) {
+		display: none;
+	}
+	/* The runtime's cards, in this theme's terms: a serif title at regular weight, square badges. */
+	:where(.shop-search__grid) {
+		--so-text-card-title-family: var(--so-text-h3-family);
+		--so-text-card-title-size: var(--so-text-h3-size);
+		--so-text-card-title-line-height: var(--so-text-h3-line-height);
+		--so-text-card-title-weight: var(--so-text-h3-weight);
+		--so-text-card-title-tracking: var(--so-text-h3-tracking);
+		--so-radius-pill: var(--so-radius-sm);
+	}
+	.shop-search__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-2xl) var(--so-space-lg);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 768px) {
+		.shop-search__grid {
+			column-gap: var(--so-grid-gutter);
+		}
+	}
+	@media (min-width: 1024px) {
+		.shop-search__grid {
+			grid-template-columns: repeat(var(--shop-search-cols), minmax(0, 1fr));
+		}
+	}
+	/* Suggestions: a ruled list under an ink rule, a row a link. */
+	.shop-search__suggestions {
+		max-width: var(--so-container-reading);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--shop-search-edge);
+	}
+	.shop-search__suggestions :global(li) {
+		border-block-end: 1px solid var(--shop-search-rule);
+	}
+	.shop-search__suggestions :global(a) {
+		display: flex;
+		align-items: center;
+		min-height: 3rem;
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-h3-weight);
+		text-decoration: none;
+	}
+	@media (hover: hover) {
+		.shop-search__suggestions :global(a:where(:hover)) {
+			color: var(--shop-search-hover);
+			text-decoration: underline;
+		}
 	}
 </style>

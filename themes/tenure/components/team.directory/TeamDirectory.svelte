@@ -1,0 +1,382 @@
+<script>
+	/**
+	 * The adviser directory: everyone at the firm, in the order given (principals first), each with a 4:5 portrait,
+	 * serif name, role, a line on what they work on and their areas of focus. Above them a segmented filter by area
+	 * (a select on phones) narrows the list; the chosen area is kept in the address (?focus=) so a profile's area can
+	 * link back to the directory already filtered, and a polite live line says how many are shown. Without scripts the
+	 * filter stays disabled and everyone is listed.
+	 *
+	 * Areas are written per person as text, separated by commas ("Retirement, Pensions"); the filter offers each area
+	 * once, in the order people first name it. Connected to a People collection, each person is an entry.
+	 */
+	import { onMount } from 'svelte';
+	import { replaceState } from '$app/navigation';
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'Our people',
+		heading = 'Find the right adviser',
+		headingLevel = 'h2',
+		lead = 'Every client works with a named planner from the first meeting onwards. Choose an area to see who advises on it.',
+		filterLabel = 'Area of focus',
+		allLabel = 'Everyone',
+		countLabel = 'Showing {count} of {total}',
+		people = [
+			{ id: 'item-1', name: 'Eleanor Harrow', role: 'Founding principal', focus: 'Retirement income and later-life planning', areas: 'Retirement, Later life', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } },
+			{ id: 'item-2', name: 'Samuel Lane', role: 'Principal', focus: 'Business owners, succession and exit', areas: 'Business owners, Retirement', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } },
+			{ id: 'item-3', name: 'Mira Desai', role: 'Chartered planner', focus: 'Families, education and protection', areas: 'Families, Protection', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } },
+			{ id: 'item-4', name: 'Owen Price', role: 'Planner', focus: 'First plans and pensions for people in their thirties and forties', areas: 'Families, Retirement', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } }
+		],
+		variant_tone = 'default',
+		so_text,
+		so_editing = false,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const PARAM = 'focus';
+	const uid = $props.id();
+
+	const list = $derived(Array.isArray(people) ? people : []);
+	const keyOf = (label) => label.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+	const areasOf = (person) =>
+		(typeof person?.areas === 'string' ? person.areas : '')
+			.split(',')
+			.map((a) => a.trim())
+			.filter(Boolean);
+	/** Each area once, in the order people first name it. */
+	const areas = $derived.by(() => {
+		const found = new Map();
+		for (const person of list) for (const label of areasOf(person)) if (!found.has(keyOf(label))) found.set(keyOf(label), label);
+		return [...found].map(([key, label]) => ({ key, label }));
+	});
+
+	let live = $state(false);
+	let chosen = $state('');
+	const active = $derived(live && areas.some((a) => a.key === chosen) ? chosen : '');
+	const shown = $derived(active ? list.filter((p) => areasOf(p).some((a) => keyOf(a) === active)) : list);
+	const count = $derived(
+		(typeof countLabel === 'string' ? countLabel : '').replaceAll('{count}', String(shown.length)).replaceAll('{total}', String(list.length))
+	);
+
+	onMount(() => {
+		if (!so_editing) chosen = new URL(window.location.href).searchParams.get(PARAM) ?? '';
+		live = true;
+	});
+
+	function choose(key) {
+		chosen = key;
+		if (so_editing) return;
+		const url = new URL(window.location.href);
+		if (key) url.searchParams.set(PARAM, key);
+		else url.searchParams.delete(PARAM);
+		try {
+			replaceState(url, {});
+		} catch {
+			// Before the router has started the address simply stays as it was.
+		}
+	}
+
+	const initials = (name) =>
+		(typeof name === 'string' ? name : '')
+			.split(/\s+/)
+			.filter(Boolean)
+			.map((w) => w[0])
+			.slice(0, 2)
+			.join('')
+			.toUpperCase();
+</script>
+
+<section
+	class={['dir', 'so-section', `dir--tone-${variant_tone}`, so_o?.root, className]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
+	<div class={['dir__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['dir__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['dir__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['dir__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['dir__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+
+		{#if areas.length > 1}
+			<div class={['dir__filter', so_o?.filter]}>
+				<p id={`${uid}-label`} class="dir__filter-label" data-so-text={so_text?.('filterLabel')}>{filterLabel}</p>
+				<div class="dir__segments" role="group" aria-labelledby={`${uid}-label`}>
+					<button type="button" class="dir__segment" aria-pressed={active === ''} disabled={!live} onclick={() => choose('')}>
+						<span data-so-text={so_text?.('allLabel')}>{allLabel}</span>
+					</button>
+					{#each areas as area (area.key)}
+						<button type="button" class="dir__segment" aria-pressed={active === area.key} disabled={!live} onclick={() => choose(area.key)}>{area.label}</button>
+					{/each}
+				</div>
+				<label class="dir__select-wrap">
+					<span class="so-visually-hidden">{filterLabel}</span>
+					<select class="dir__select" disabled={!live} value={active} onchange={(e) => choose(e.currentTarget.value)}>
+						<option value="">{allLabel}</option>
+						{#each areas as area (area.key)}<option value={area.key}>{area.label}</option>{/each}
+					</select>
+				</label>
+				{#if has(countLabel)}<p class="dir__count" aria-live="polite">{live ? count : ''}</p>{/if}
+			</div>
+		{/if}
+
+		{#if list.length}
+			<ul class={['dir__people', so_o?.people]}>
+				{#each list as person (person.id)}
+					<li class={['dir__person', so_o?.person]} hidden={!shown.includes(person)}>
+						<div class={['dir__portrait', so_o?.portrait]}>
+							{#if has(person.portrait)}
+								<SoImage image={person.portrait} sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw" class="dir__image" fallbackAlt={person.name} />
+							{:else}
+								<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
+							{/if}
+						</div>
+						<div class="dir__words">
+							{#if has(person.name)}
+								<h3 class={['dir__name', so_o?.name]}>
+									{#if person.link?.href}
+										<SoLink link={person.link} appearance="plain" card="span" class="dir__link" data-so-text={so_text?.('people.name', person.id)}>{person.name}</SoLink>
+									{:else}<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>{/if}
+								</h3>
+							{/if}
+							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['dir__role', so_o?.role]}>{person.role}</p>{/if}
+							{#if has(person.focus)}<p data-so-text={so_text?.('people.focus', person.id)} class={['dir__focus', so_o?.focus]}>{person.focus}</p>{/if}
+							{#if areasOf(person).length}
+								<p class="dir__areas" data-so-text={so_text?.('people.areas', person.id)}>{areasOf(person).join(', ')}</p>
+							{/if}
+						</div>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	.dir {
+		--dir-ground: var(--so-color-background);
+		--dir-mat: var(--so-color-surface-alt);
+		--dir-quiet: var(--so-color-muted);
+		--dir-mark: var(--so-color-brand);
+		--dir-rule: var(--so-color-border);
+		padding-block: var(--so-space-section);
+		background-color: var(--dir-ground);
+		color: var(--so-color-text);
+	}
+	.dir--tone-muted {
+		--dir-ground: var(--so-color-surface-alt);
+		--dir-mat: var(--so-color-background);
+	}
+	.dir--tone-inverse {
+		--dir-ground: var(--so-color-inverse);
+		--dir-mat: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
+		--dir-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--dir-mark: var(--so-color-on-inverse);
+		--dir-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		color: var(--so-color-on-inverse);
+	}
+	.dir__inner {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.dir__intro {
+		max-width: var(--so-container-reading);
+		margin-block-end: var(--so-space-xl);
+	}
+	.dir__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--dir-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.dir__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.dir__lead {
+		margin-block-start: var(--so-space-md);
+		color: var(--dir-quiet);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+
+	/* The filter: a ruled row of areas, the chosen one underlined in the brand colour; a select on phones. */
+	.dir__filter {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-sm) var(--so-space-lg);
+		margin-block-end: var(--so-space-xl);
+		padding-block: var(--so-space-sm);
+		border-block: 1px solid var(--dir-rule);
+	}
+	.dir__filter-label {
+		color: var(--dir-quiet);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.dir__segments {
+		display: none;
+		flex-wrap: wrap;
+		gap: 0 var(--so-space-lg);
+	}
+	.dir__segment {
+		position: relative;
+		min-height: 2.75rem;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: var(--so-text-small-size);
+		cursor: pointer;
+	}
+	.dir__segment:where(:disabled) {
+		cursor: default;
+	}
+	.dir__segment:where([aria-pressed='true']) {
+		color: var(--dir-mark);
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 6px;
+	}
+	@media (hover: hover) {
+		.dir__segment:where(:not(:disabled, [aria-pressed='true']):hover) {
+			color: var(--dir-mark);
+		}
+	}
+	.dir__select-wrap {
+		flex: 1 1 12rem;
+	}
+	.dir__select {
+		width: 100%;
+		min-height: 2.75rem;
+		padding-inline: var(--so-space-sm);
+		border: 1px solid var(--dir-rule);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--dir-ground);
+		color: inherit;
+		font: inherit;
+	}
+	.dir__count {
+		color: var(--dir-quiet);
+		font-size: var(--so-text-small-size);
+		font-variant-numeric: tabular-nums;
+	}
+	.dir__count:where(:empty) {
+		display: none;
+	}
+	@media (min-width: 768px) {
+		.dir__segments {
+			display: flex;
+		}
+		.dir__select-wrap {
+			display: none;
+		}
+		.dir__count {
+			margin-inline-start: auto;
+		}
+	}
+
+	/* The people: portraits on a sand mat, names in the serif under each. */
+	.dir__people {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+		gap: var(--so-space-2xl) var(--so-grid-gutter);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.dir__person {
+		position: relative;
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-md);
+	}
+	.dir__person:where([hidden]) {
+		display: none;
+	}
+	.dir__portrait {
+		position: relative;
+		display: grid;
+		place-items: center;
+		aspect-ratio: 4 / 5;
+		overflow: hidden;
+		border-radius: var(--so-radius-sm);
+		background-color: var(--dir-mat);
+	}
+	:where(.dir__portrait) :global(.dir__image) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 20%;
+	}
+	.dir__initials {
+		color: var(--dir-quiet);
+		font-family: var(--so-font-display);
+		font-size: var(--so-text-stat-size);
+		line-height: 1;
+	}
+	.dir__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+	}
+	:where(.dir__name) :global(.dir__link) {
+		color: inherit;
+		text-decoration: none;
+	}
+	@media (hover: hover) {
+		:where(.dir__person:hover) :global(.dir__link) {
+			color: var(--dir-mark);
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 4px;
+		}
+	}
+	.dir__role {
+		margin-block-start: var(--so-space-xs);
+		color: var(--dir-mark);
+		font-size: var(--so-text-small-size);
+		font-weight: 600;
+	}
+	.dir__focus {
+		margin-block-start: var(--so-space-xs);
+		color: var(--dir-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.dir__areas {
+		margin-block-start: var(--so-space-sm);
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--dir-rule);
+		color: var(--dir-quiet);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: 1.45;
+	}
+</style>

@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Section, plain: an empty band with one content area for an author's own headings, text, pictures and components.
-	 * Its options (tone, spacing, width, height and where the content sits) are modifier classes on the section for
-	 * the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Section: an empty band with one content area for an author's own headings, text, pictures and components, on
+	 * paper, sand, the deep ground or claret, with the section's usual air (or less, more or none), the content or
+	 * reading width or the full width, and a height that leaves the content at the top, middle or bottom.
 	 */
 	let {
 		variant_tone = 'default',
@@ -42,12 +42,13 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	.section {
+		position: relative;
+		display: grid;
+		align-content: start;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
 	:where(.section--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -63,5 +64,53 @@
 	:where(.section--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+
+	/* Spacing: the section's air, two thirds of it, half again, or none. */
+	:where(.section--spacing-compact) {
+		padding-block: calc(var(--so-space-section) * 0.6);
+	}
+	:where(.section--spacing-spacious) {
+		padding-block: calc(var(--so-space-section) * 1.5);
+	}
+	:where(.section--spacing-none) {
+		padding-block: 0;
+	}
+
+	/* Height: a band taller than its content, which sits at the top, the middle or the bottom. */
+	:where(.section--height-medium) {
+		min-height: 28rem;
+	}
+	:where(.section--height-tall) {
+		min-height: 40rem;
+	}
+	:where(.section--height-screen) {
+		min-height: 100svh;
+	}
+	:where(.section--position-center) {
+		align-content: center;
+	}
+	:where(.section--position-end) {
+		align-content: end;
+	}
+
+	.section__container {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		min-width: 0;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	:where(.section--width-reading) .section__container {
+		max-width: var(--so-container-reading);
+	}
+	:where(.section--width-full) .section__container {
+		max-width: none;
+	}
+	:where(.section--width-full) {
+		padding-inline: 0;
 	}
 </style>

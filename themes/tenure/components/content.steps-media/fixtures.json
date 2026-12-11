@@ -99,5 +99,93 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "An hour at our office or your kitchen table, about what you want and what worries you. It costs nothing and commits you to nothing.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Your plan, in writing",
+					"description": "A few weeks later we bring a written plan: where you stand, what we recommend and what it will cost, in plain English.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Putting it in place",
+					"description": "With your agreement we arrange the pensions, investments and policies the plan needs, and tell you when each is done.",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Your first review",
+					"description": "A year on we sit down again, check the plan against what has changed and adjust it where it needs to.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"pictures-first-sand": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "An hour at our office or your kitchen table, about what you want and what worries you. It costs nothing and commits you to nothing.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Your plan, in writing",
+					"description": "A few weeks later we bring a written plan: where you stand, what we recommend and what it will cost, in plain English.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Putting it in place",
+					"description": "With your agreement we arrange the pensions, investments and policies the plan needs, and tell you when each is done.",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Your first review",
+					"description": "A year on we sit down again, check the plan against what has changed and adjust it where it needs to.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
 	}
 }

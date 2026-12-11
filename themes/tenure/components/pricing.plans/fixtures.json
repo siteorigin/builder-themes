@@ -302,5 +302,131 @@
 			"lead": "",
 			"plans": []
 		}
+	},
+	"sand": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"estate-fixed-fees": {
+		"props": {
+			"eyebrow": "Fixed fees",
+			"heading": "Wills and estates, at a fixed fee",
+			"lead": "Each fee covers everything listed. If something falls outside it, we tell you the cost before we do the work.",
+			"plans": [
+				{
+					"id": "a",
+					"name": "Single will",
+					"pricePrefix": "",
+					"price": "£450",
+					"period": "",
+					"priceNote": "Plus VAT",
+					"description": "For one person, with one meeting and a draft to read at home.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Meeting and draft"
+									}
+								],
+								[
+									{
+										"text": "Signing arranged with witnesses"
+									}
+								],
+								[
+									{
+										"text": "Stored safely at no charge"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"name": "Mirror wills",
+					"pricePrefix": "",
+					"price": "£750",
+					"period": "",
+					"priceNote": "Plus VAT",
+					"description": "For a couple leaving things to each other and then to the same people.",
+					"badge": "Recommended for couples",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Joint meeting and drafts"
+									}
+								],
+								[
+									{
+										"text": "Signing arranged with witnesses"
+									}
+								],
+								[
+									{
+										"text": "Stored safely at no charge"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a consultation",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Estate administration",
+					"pricePrefix": "From",
+					"price": "£3,200",
+					"period": "",
+					"priceNote": "Quoted in writing once we know the estate",
+					"description": "We act for the executors from the first week to the final accounts.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Probate application"
+									}
+								],
+								[
+									{
+										"text": "Collecting and paying out the estate"
+									}
+								],
+								[
+									{
+										"text": "Estate accounts"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
 	}
 }

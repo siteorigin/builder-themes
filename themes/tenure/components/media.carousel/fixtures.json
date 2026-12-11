@@ -1,4 +1,132 @@
 {
+	"places": {
+		"props": {
+			"eyebrow": "Where we work",
+			"heading": "Clients from the coast to the valley",
+			"lead": "Most of the families we advise live within an hour of the office. We are glad to come to you.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": ""
+					},
+					"caption": "Harbourside, where our longest-standing clients live",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/harbour"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:coastal-path",
+						"alt": ""
+					},
+					"caption": "The coast towns, an hour west",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coast"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": ""
+					},
+					"caption": "Farming families in the valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/farming"
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:morning-street",
+						"alt": ""
+					},
+					"caption": "In town, a short walk from the office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"caption": "At home, if you would rather we came to you",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-at-a-time": {
+		"props": {
+			"heading": "Inside the office",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": ""
+					},
+					"caption": "The front room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": ""
+					},
+					"caption": "The meeting room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": ""
+					},
+					"caption": "The records room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:reading-corner",
+						"alt": ""
+					},
+					"caption": "The waiting room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",

@@ -78,30 +78,44 @@
 	},
 	"units-and-context": {
 		"props": {
-			"lead": "A sentence that introduces the figures and says what they describe.",
+			"lead": "Owner-supplied figures that describe the service rather than its results.",
 			"items": [
 				{
 					"id": "item-1",
-					"value": "1,250",
-					"unit": "units",
-					"label": "A figure with a unit after it",
-					"context": "A line on when or how it was measured"
+					"value": "90",
+					"unit": "minutes",
+					"label": "for the first conversation, at our office or yours",
+					"context": "There is no charge for it",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
-					"value": "48",
-					"unit": "hours",
-					"label": "A figure in hours",
-					"context": "A line on when or how it was measured"
+					"value": "2",
+					"unit": "",
+					"label": "meetings before we recommend anything",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
-					"value": "4.5",
-					"unit": "%",
-					"label": "A figure in per cent",
-					"context": ""
+					"value": "[Year]",
+					"unit": "",
+					"label": "the year the practice was founded",
+					"context": "Replace with your own",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
-			]
+			],
+			"eyebrow": "How the practice works",
+			"heading": "What working with us looks like"
 		},
 		"variants": {
 			"layout": "split"
@@ -110,8 +124,58 @@
 	"empty": {
 		"props": {
 			"eyebrow": "",
+			"heading": "",
+			"lead": "",
 			"items": [],
 			"note": ""
+		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "",
+					"label": "meetings before we recommend anything",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/process"
+					}
+				},
+				{
+					"id": "item-2",
+					"value": "1",
+					"unit": "",
+					"label": "planner, from the first conversation onwards",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "item-3",
+					"value": "12",
+					"unit": "",
+					"label": "months between full reviews of your plan",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/reviews"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

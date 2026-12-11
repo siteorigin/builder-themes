@@ -1,15 +1,15 @@
 {
 	"own-words": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A heading for this search",
-			"lead": "A sentence that says what this search finds.",
+			"eyebrow": "Search",
+			"heading": "Find something on this site",
+			"lead": "Search our guides, our people and the notes we publish.",
 			"label": "Words to look for",
-			"placeholder": "A word or phrase",
-			"buttonLabel": "Find",
-			"clearLabel": "Empty the box",
+			"placeholder": "Pensions, wills, fees",
+			"buttonLabel": "Search",
 			"emptyMessage": "Type something to search for first.",
-			"noResultsMessage": "Try another word, or a shorter one."
+			"noResultsMessage": "Try another word, or a shorter one.",
+			"clearLabel": "Clear"
 		}
 	},
 	"long-copy": {
@@ -37,9 +37,13 @@
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

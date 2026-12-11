@@ -1,4 +1,15 @@
 {
+	"booking": {
+		"props": {
+			"eyebrow": "Book a time",
+			"heading": "Arrange a first conversation",
+			"lead": "Choose a half-hour that suits you. There is no charge, and nothing to prepare.",
+			"url": "https://example.com/booking",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 560
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",

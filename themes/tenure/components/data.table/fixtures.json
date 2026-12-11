@@ -594,5 +594,122 @@
 				"rows": []
 			}
 		}
+	},
+	"sand-levels-words": {
+		"props": {
+			"eyebrow": "Cover",
+			"heading": "How much each kind of cover pays out",
+			"lead": "",
+			"levelColumn": "Typical cost",
+			"levelWords": "Low, Moderate, High",
+			"note": "Costs depend on your age, health and the amount covered. We compare insurers before recommending one.",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Cover"
+					},
+					{
+						"id": "b",
+						"label": "Pays out when"
+					},
+					{
+						"id": "c",
+						"label": "Typical cost"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Life cover"
+								}
+							],
+							"b": [
+								{
+									"text": "you die during the term"
+								}
+							],
+							"c": [
+								{
+									"text": "Low"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Critical illness"
+								}
+							],
+							"b": [
+								{
+									"text": "you are diagnosed with a listed condition"
+								}
+							],
+							"c": [
+								{
+									"text": "Moderate"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"a": [
+								{
+									"text": "Income protection"
+								}
+							],
+							"b": [
+								{
+									"text": "illness keeps you from working"
+								}
+							],
+							"c": [
+								{
+									"text": "High"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"a": [
+								{
+									"text": "Key person"
+								}
+							],
+							"b": [
+								{
+									"text": "the business loses someone it depends on"
+								}
+							],
+							"c": [
+								{
+									"text": "Depends on the role"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

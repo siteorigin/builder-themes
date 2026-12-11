@@ -20,5 +20,64 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"actions": {
+		"props": {
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we are paid",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
+	},
+	"deep": {
+		"props": {
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we are paid",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"ledger-under": {
+		"props": {
+			"primaryLabel": "Book a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "default"
+		}
+	},
+	"no-ledger": {
+		"props": {
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we are paid",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"contacts": []
+		}
 	}
 }

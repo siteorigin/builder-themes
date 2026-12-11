@@ -2,7 +2,7 @@
 	"componentId": "features.bento",
 	"contractVersion": 1,
 	"name": "Feature bento",
-	"description": "A featured card with a large picture and smaller cards around it, each with a title, a description and an optional picture and link.",
+	"description": "One reason large with its picture, the rest in a ledger beside it: rows hung from an ink rule, each a serif title and a sentence, with a small picture when it has one. Use for why choose us, principles or what is included.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Why independent",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Advice that answers to you, and nobody else",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "What it means, in practice, to work with a firm that is not owned by a bank or an insurer.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -78,13 +79,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "The featured item",
+					"default": "Free to recommend anything on the market",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
+					"default": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -111,8 +112,8 @@
 				}
 			},
 			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
+				"title": "Free to recommend anything on the market",
+				"description": "We can suggest any pension, investment or policy that suits you, and we are paid by you rather than by the companies whose products we recommend.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -168,8 +169,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "One planner, for the long run",
+					"description": "The partner you meet first writes your plan and reviews it with you every year after.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -182,8 +183,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Fees agreed in writing",
+					"description": "You know what you will pay, and what it covers, before any work begins.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -196,36 +197,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "A plan you can read",
+					"description": "Where a term matters we explain it in a sentence, and the rest is plain English.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -440,7 +413,7 @@
 		},
 		"featured": {
 			"nodeId": "featured",
-			"label": "Featured card",
+			"label": "Featured item",
 			"styleControls": [
 				"background",
 				"border",
@@ -456,7 +429,7 @@
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
-			"label": "Featured card text",
+			"label": "Featured text",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -475,7 +448,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Row",
 			"styleControls": [
 				"rowSpan",
 				"background",
@@ -493,7 +466,7 @@
 		},
 		"cardBody": {
 			"nodeId": "cardBody",
-			"label": "Card text",
+			"label": "Row text",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -502,7 +475,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Row title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -511,7 +484,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Row picture",
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition",
@@ -530,13 +503,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},
@@ -546,10 +519,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Featured card first"
+					"label": "Featured item first"
 				},
 				"featured-end": {
-					"label": "Featured card on the end side"
+					"label": "Featured item on the end side"
 				}
 			}
 		}

@@ -88,5 +88,18 @@
 		"props": {
 			"logos": []
 		}
+	},
+	"single-line-sand": {
+		"props": {},
+		"variants": {
+			"layout": "ticker",
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

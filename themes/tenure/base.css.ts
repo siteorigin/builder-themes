@@ -472,9 +472,9 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 const TENURE_CSS = `
 body { font-variant-numeric: proportional-nums; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 14%, var(--so-color-background)); color: var(--so-color-text); }
-.so-btn { min-height: 48px; }
+.so-btn:where(:not(.so-btn--text)) { min-height: 48px; }
 .so-btn--primary { box-shadow: none; }
-.so-btn--text { min-height: 0; }
+
 .so-filter__pill { border-radius: var(--so-radius-sm); }
 .so-link { text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
 .so-rich blockquote { font-family: var(--so-font-display); font-style: italic; font-size: 1.2em; line-height: 1.45; padding-inline-start: 1em; border-inline-start: 1px solid currentColor; }

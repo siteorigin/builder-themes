@@ -1,27 +1,42 @@
 <script>
 	/**
-	 * Split hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large image (before them
-	 * with Image first). The copy takes the share of twelve columns its split sets beside the picture. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * The plaque: a photograph of a place or a moment, full-bleed, with a solid panel standing on it that carries the
+	 * eyebrow, heading, supporting text, one primary action and an arrow link. On phones the photograph becomes a short
+	 * band above the panel; with no photograph the panel stands alone on its own ground. Never text over a darkened
+	 * photograph, never a split.
+	 *
+	 * Up to two more photographs can crossfade slowly behind the panel (one every ten seconds, over two). They wait
+	 * until the first has loaded, stand still in the editor, for visitors who ask for less motion and without scripts,
+	 * and a visible button pauses them (WCAG 2.2.2). Keyboard focus moving onto the panel's links stops them too; only
+	 * the button starts them again.
+	 *
+	 * The tone is the plaque's own ground: deep (the theme's dark ground), sand or paper. The panel takes that ground's
+	 * colours for its links and buttons from the theme (it carries the tone class itself), so the section's root carries
+	 * the same tone and its band reads as that ground on phones and with no photograph.
 	 */
+	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Independent financial planning',
+		heading = 'Advice for the decades ahead, from people you will know by name',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'We help families and business owners plan for retirement, protect what they have built and pass it on, with a planner who stays with them from the first conversation onwards.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		variant_tone = 'default',
+		moreImages = [],
+		pauseLabel = 'Pause the photographs',
+		playLabel = 'Play the photographs',
+		variant_tone = 'inverse',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -30,93 +45,358 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
-</script>
 
-{#snippet picture()}
-	<figure class={['hero__figure', so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-	</figure>
-{/snippet}
+	const INTERVAL = 10000;
+	const tone = $derived(['inverse', 'muted', 'default'].includes(variant_tone) ? variant_tone : 'inverse');
+	const hasPhoto = $derived(has(image));
+	/** The photographs that take turns: the first, then the others that have a picture. */
+	const slides = $derived(hasPhoto ? [image, ...moreImages.filter((item) => has(item?.image)).map((item) => item.image)] : []);
+
+	let reduced = $state(true);
+	let started = $state(false);
+	let playing = $state(true);
+	let current = $state(0);
+	let previous = $state(0);
+
+	const rotates = $derived(slides.length > 1 && !reduced && !so_editing);
+	const moving = $derived(rotates && started && playing);
+
+	onMount(() => {
+		const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const apply = () => {
+			reduced = query.matches;
+			if (reduced) current = previous = 0;
+		};
+		apply();
+		query.addEventListener('change', apply);
+		// The other photographs load once the first has had the network to itself.
+		const wait = window.setTimeout(() => (started = true), 3000);
+		return () => {
+			window.clearTimeout(wait);
+			query.removeEventListener('change', apply);
+		};
+	});
+
+	$effect(() => {
+		if (!moving) return;
+		const timer = window.setInterval(() => {
+			previous = current;
+			current = (current + 1) % slides.length;
+		}, INTERVAL);
+		return () => window.clearInterval(timer);
+	});
+
+	$effect(() => {
+		if (so_editing) current = previous = 0;
+	});
+
+	function onFocusIn(event) {
+		const target = event.target;
+		if (!(target instanceof HTMLElement) || target.dataset.heroControl !== undefined) return;
+		if (playing && target.matches(':focus-visible')) playing = false;
+	}
+</script>
 
 <section
 	class={[
 		'hero',
 		'so-section',
-		`hero--tone-${variant_tone}`,
+		`hero--tone-${tone}`,
 		`hero--layout-${variant_layout}`,
+		hasPhoto && 'hero--photo',
 		so_o?.root,
 		className
 	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+	onfocusin={onFocusIn}
 >
+	{#if hasPhoto}
+		<figure class={['hero__figure', so_o?.figure]} aria-hidden={slides.length > 1 ? 'true' : undefined}>
+			{#each slides as slide, index (index)}
+				{#if index === 0 || (rotates && started)}
+					<SoImage
+						image={slide}
+						eager={index === 0 && so_eager}
+						sizes="100vw"
+						frame={index === 0 ? so_px?.media : undefined}
+						class={[
+							'hero__media',
+							index === current && 'hero__media--current',
+							index === previous && index !== current && 'hero__media--previous',
+							so_o?.media
+						]}
+					/>
+				{/if}
+			{/each}
+		</figure>
+	{/if}
 	<div class={['hero__container', so_o?.container]}>
-		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
-			<div class={['hero__content', so_o?.content]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element
-						this={headingLevel}
-						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
-					>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
-		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
+		<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
+			{#if has(eyebrow) || rotates}
+				<div class="hero__top">
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if rotates}
+						<button
+							type="button"
+							class="hero__control"
+							data-hero-control
+							aria-pressed={!playing}
+							aria-label={playing ? pauseLabel : playLabel}
+							onclick={() => (playing = !playing)}
+						>
+							{#if playing}
+								<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
+							{:else}
+								<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.5l7 4.5-7 4.5z" /></svg>
+							{/if}
+						</button>
+					{/if}
+				</div>
+			{/if}
+			{#if has(heading)}
+				<svelte:element
+					this={headingLevel}
+					data-so-text={so_text?.('heading')}
+					data-appear={headingEntrance === 'words' ? 'words' : undefined}
+					class={['hero__heading', so_o?.heading]}
+				>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if has(primaryLabel) || has(secondaryLabel)}
+				<div class={['hero__actions', so_o?.actions]}>
+					{#if has(primaryLabel)}
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+					{/if}
+					{#if has(secondaryLabel)}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.hero--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	.hero {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		align-content: center;
 	}
-	:where(.hero--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.hero--tone-inverse) {
+	.hero--tone-inverse {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Container's split: how many of twelve columns the copy takes beside the picture. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.hero__container) {
-		--hero-split: 5;
+	.hero--tone-muted {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
+	.hero--tone-default {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+
+	/* The photograph: a band above the panel on phones, the whole section behind it from tablet up. */
+	.hero__figure {
+		position: relative;
+		margin: 0;
+		aspect-ratio: 16 / 7;
+		overflow: hidden;
+	}
+	:where(.hero__figure) :global(.hero__media) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 40%;
+		opacity: 0;
+	}
+	:where(.hero__figure) :global(.hero__media:where(.hero__media--current, .hero__media--previous)) {
+		opacity: 1;
+	}
+	:where(.hero__figure) :global(.hero__media--previous) {
+		z-index: 1;
+	}
+	:where(.hero__figure) :global(.hero__media--current) {
+		z-index: 2;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.hero__figure) :global(.hero__media--current) {
+			transition: opacity 2000ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+
+	.hero__container {
+		--hero-split: 6;
+		position: relative;
+		z-index: 3;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	.hero__panel {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding-block: var(--so-space-2xl);
+		background-color: var(--hero-ground);
+		color: var(--hero-ink);
+	}
+	:where(.hero__panel--tone-inverse) {
+		--hero-ground: var(--so-color-inverse);
+		--hero-ink: var(--so-color-on-inverse);
+		--hero-mark: var(--so-color-accent);
+	}
+	:where(.hero__panel--tone-muted) {
+		--hero-ground: var(--so-color-surface-alt);
+		--hero-ink: var(--so-color-text);
+		--hero-mark: var(--so-color-brand);
+	}
+	:where(.hero__panel--tone-default) {
+		--hero-ground: var(--so-color-background);
+		--hero-ink: var(--so-color-text);
+		--hero-mark: var(--so-color-brand);
+	}
+
+	.hero__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+		align-self: stretch;
+		min-height: 2rem;
+		margin-block-end: var(--so-space-md);
+	}
+	.hero__eyebrow {
+		color: var(--hero-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	/* A quiet square with a fingertip-sized target around it, on the panel's own ground so it reads on any photograph. */
+	.hero__control {
+		position: relative;
+		display: inline-grid;
+		place-items: center;
+		flex: none;
+		width: 2rem;
+		height: 2rem;
+		margin-inline-start: auto;
+		padding: 0;
+		border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+		border-radius: var(--so-radius-sm);
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+	.hero__control::before {
+		content: '';
+		position: absolute;
+		inset: calc(-1 * var(--so-space-xs));
+	}
+	.hero__control svg {
+		fill: currentColor;
+		stroke: currentColor;
+		stroke-width: 1.75;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	@media (hover: hover) {
+		.hero__control:where(:hover) {
+			border-color: currentColor;
+		}
+	}
+
+	.hero__heading {
+		max-width: 16em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.hero__lead {
+		max-width: 32em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md) var(--so-space-xl);
+		margin-block-start: var(--so-space-xl);
+	}
+
+	/* Phones: the panel runs to the screen's edges under the band, its words on the page's start edge. */
+	@media (max-width: 767.98px) {
+		.hero__container {
+			padding-inline: 0;
+		}
+		.hero__panel {
+			padding-inline: var(--so-container-gutter);
+		}
+		.hero__actions {
+			align-self: stretch;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		:where(.hero__actions) :global(.so-btn--primary) {
+			width: 100%;
+		}
+	}
+
+	/* Tablet up: the photograph fills the section and the panel stands on it, a share of twelve columns wide. */
 	@media (min-width: 768px) {
-		:where(.hero__container) {
+		:where(.hero--photo) {
+			min-height: clamp(34rem, 74svh, 44rem);
+			padding-block: var(--so-space-3xl);
+		}
+		:where(.hero--photo) .hero__figure {
+			position: absolute;
+			inset: 0;
+			z-index: 0;
+			aspect-ratio: auto;
+		}
+		.hero__container {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 		}
-		:where(.hero__container > .hero__content) {
-			grid-column: span var(--hero-split);
-			min-width: 0;
+		.hero__panel {
+			grid-column: 1 / span 9;
+			padding: var(--so-space-2xl) var(--so-space-2xl) var(--so-space-2xl);
 		}
-		:where(.hero__container > .hero__figure) {
-			grid-column: span calc(12 - var(--hero-split));
-			min-width: 0;
+		:where(.hero--layout-plaque-end) .hero__panel {
+			grid-column: 4 / -1;
+		}
+		/* With no photograph the plaque is the section: its words start on the page's edge, with the usual air. */
+		:where(.hero:where(:not(.hero--photo))) {
+			padding-block: var(--so-space-section);
+		}
+		:where(.hero:where(:not(.hero--photo))) .hero__panel {
+			padding: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero__panel {
+			grid-column: 1 / calc(var(--hero-split) + 1);
+			padding: var(--so-space-3xl) var(--so-space-3xl) var(--so-space-3xl);
+		}
+		:where(.hero--layout-plaque-end) .hero__panel {
+			grid-column: calc(13 - var(--hero-split)) / -1;
 		}
 	}
 </style>

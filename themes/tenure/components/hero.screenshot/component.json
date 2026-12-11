@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "An opening for a page that shows the product: a heading, supporting copy and up to two actions with a large framed picture, such as a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"name": "Framed picture hero",
+	"description": "A heading on paper over a picture of a document or a place mounted in a sand mat inside a hairline, with a caption under it. For a sample plan, a report page, an office or a view.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -22,14 +22,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Your plan, on paper",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"default": "A written plan you can read in an evening, and keep",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +86,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "Every client receives the plan in plain English: where you are, what we recommend and why, what it costs, and what we would leave alone.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -108,13 +108,13 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Secondary button label",
+			"label": "Arrow link label",
 			"default": "",
 			"group": "Actions"
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Secondary button link",
+			"label": "Arrow link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -128,21 +128,21 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A picture of a document or a place, about 16:10: a sample page of a plan, a report, an office or a view. On a phone a taller part of it shows, around its Image focus.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
-			"label": "Window title",
-			"default": "Window title",
-			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
+			"label": "Picture label",
+			"default": "Sample plan, section 2: Retirement income",
+			"description": "A short label on the mat above the picture when the frame is labelled, such as what the document is. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
+			"default": "A sample page. The names and figures in it are illustrations, not a client’s.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -231,7 +231,7 @@
 											"label": {
 												"$prop": "secondaryLabel"
 											},
-											"appearance": "secondary",
+											"appearance": "text",
 											"when": {
 												"$prop": "secondaryLabel"
 											}
@@ -294,7 +294,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the copy, from desktop up; the copy takes the rest.",
+					"description": "How many of twelve columns the heading takes beside the copy, from tablet up; the copy takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -389,7 +389,7 @@
 		},
 		"secondaryAction": {
 			"nodeId": "secondaryAction",
-			"label": "Secondary button",
+			"label": "Arrow link",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -418,7 +418,7 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Frame",
+			"label": "Mount",
 			"styleControls": [
 				"radius",
 				"shadow",
@@ -464,13 +464,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},
@@ -493,10 +493,10 @@
 			"default": "window",
 			"options": {
 				"window": {
-					"label": "Window"
+					"label": "Labelled mount"
 				},
 				"plain": {
-					"label": "Plain"
+					"label": "Plain mount"
 				}
 			}
 		}

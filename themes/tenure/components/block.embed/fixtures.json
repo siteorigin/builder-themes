@@ -19,5 +19,17 @@
 			"size": "fixed",
 			"height": 320
 		}
+	},
+	"deep-booking": {
+		"props": {
+			"url": "https://example.com/book",
+			"title": "Book a first conversation",
+			"size": "fixed",
+			"height": 600,
+			"caption": "Choose a time that suits you. The booking calendar loads from our scheduling service once you press Show."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

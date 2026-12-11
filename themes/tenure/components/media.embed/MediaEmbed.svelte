@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Embed, plain: an eyebrow, a heading and supporting copy, then content from another site (a booking calendar, an
-	 * audio player, a newsletter form) in the site's runtime frame. It keeps the contract and carries no design: redesign
-	 * it in the theme's own language.
+	 * Embed: the heading group in a start rail under an ink rule, the content from another site (a booking calendar,
+	 * a newsletter form) in the wide column beside it; stacked on phones and tablets.
 	 *
 	 * The frame is sandboxed and takes only the HTTPS address of the content, read from a pasted address or embed code.
 	 * Unless the placement turns it off (`clickToLoad`), it loads only when a visitor presses Show. An empty or unusable
@@ -51,12 +50,16 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The ground's colours, weightless, so each tone below overrides them. */
+	:where(.embed-section) {
+		--embed-section-rule: var(--so-color-border);
+		--embed-section-edge: var(--so-color-text);
+		--embed-section-mark: var(--so-color-brand);
+		--embed-section-soft: var(--so-color-muted);
+	}
+	.embed-section {
+		padding-block: var(--so-space-section);
+	}
 	:where(.embed-section--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -66,7 +69,79 @@
 		color: var(--so-color-text);
 	}
 	:where(.embed-section--tone-inverse) {
+		--embed-section-rule: color-mix(in srgb, currentColor 20%, transparent);
+		--embed-section-edge: currentColor;
+		--embed-section-mark: var(--so-color-accent);
+		--embed-section-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.embed-section__inner {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.embed-section__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		max-width: 40em;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.embed-section__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--embed-section-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.embed-section__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.embed-section__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	:where(.embed-section__inner) :global(.embed-section__frame) {
+		width: 100%;
+	}
+
+	/* From desktop up, the intro hangs in a start rail under an ink rule, the frame in the wide column beside it. */
+	@media (min-width: 1024px) {
+		.embed-section__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.embed-section__intro {
+			margin-block-end: 0;
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid var(--embed-section-edge);
+		}
+		:where(.embed-section__inner) :global(.embed-section__frame) {
+			grid-column: 2;
+		}
+		:where(.embed-section__inner:not(:has(.embed-section__intro))) :global(.embed-section__frame) {
+			grid-column: 1 / -1;
+		}
 	}
 </style>

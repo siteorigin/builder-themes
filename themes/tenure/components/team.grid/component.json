@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "The people a client would sit with: principals large with 4:5 portraits, a role, a line in their own words and a sentence, and colleagues as a ruled roster with small round faces. Initials stand in for a missing portrait.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -17,12 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Who you will work with",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Three partners, and the team behind every plan",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every household works with one partner from the first conversation onwards. Our planners and paraplanners prepare the detail, and you will meet them too.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -75,7 +76,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A 4:5 portrait in natural light, the face in the upper third. Without one, the person's initials are shown."
 				},
 				"name": {
 					"type": "string",
@@ -88,6 +90,18 @@
 					"type": "string",
 					"label": "Role",
 					"default": ""
+				},
+				"principal": {
+					"type": "boolean",
+					"label": "Principal",
+					"default": false,
+					"description": "Shown large, with a portrait, among the firm's principals. Everyone else is listed in the roster below them. With nobody marked, everyone is shown large."
+				},
+				"motto": {
+					"type": "string",
+					"label": "In their words",
+					"default": "",
+					"description": "One line the person would say about how they work, set in italic as their own voice. Leave it empty for none."
 				},
 				"bio": {
 					"type": "string",
@@ -112,9 +126,11 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, chartered financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +142,11 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Samuel Lane",
+					"role": "Partner, pensions and retirement income",
+					"principal": true,
+					"motto": "The best plan is the one you can still follow in twenty years.",
+					"bio": "Samuel helps business owners and employees turn pension savings into an income that lasts.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +158,75 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Mira Desai",
+					"role": "Partner, estates and family planning",
+					"principal": true,
+					"motto": "Most of my work is helping families talk to each other.",
+					"bio": "Mira plans with clients for what they will pass on, alongside their solicitors and accountants.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"principal": false,
+					"motto": "",
+					"bio": "Owen works with clients in their forties and fifties planning the decade before they stop work.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Grace Adeyemi",
+					"role": "Financial planner, protection",
+					"principal": false,
+					"motto": "",
+					"bio": "Grace looks after life, income and illness cover for the households we advise.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomasz Nowak",
+					"role": "Senior paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "Tomasz prepares the research and reports behind every recommendation we make.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Fiona Calder",
+					"role": "Client services manager",
+					"principal": false,
+					"motto": "",
+					"bio": "Fiona arranges meetings, paperwork and reviews, and is usually the first voice you will hear.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -160,6 +244,7 @@
 		"lead",
 		"people.name",
 		"people.role",
+		"people.motto",
 		"people.bio",
 		"people.portrait"
 	],
@@ -170,98 +255,229 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-people",
-							"list": "people",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-people",
+									"list": "people",
 									"children": [
 										{
 											"kind": "element",
-											"id": "name",
-											"tag": "div",
+											"id": "card",
+											"tag": "li",
+											"when": {
+												"$item": "principal"
+											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-name",
-													"tag": "h3",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"kind": "element",
+													"id": "name",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "link",
+															"id": "md-name-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														}
+													]
 												},
 												{
-													"kind": "link",
-													"id": "md-name-link",
-													"link": {
-														"$item": "link"
+													"kind": "text",
+													"id": "md-role",
+													"tag": "p",
+													"text": {
+														"$item": "role"
 													},
-													"label": {
-														"$item": "name"
-													},
-													"appearance": "plain",
 													"when": {
-														"$item": "link"
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-motto",
+													"tag": "p",
+													"text": {
+														"$item": "motto"
 													},
-													"itemHeading": true
+													"when": {
+														"$item": "motto"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-bio",
+													"tag": "p",
+													"text": {
+														"$item": "bio"
+													},
+													"when": {
+														"$item": "bio"
+													}
 												}
 											]
-										},
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "roster",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-roster",
+									"list": "people",
+									"children": [
 										{
-											"kind": "text",
-											"id": "md-role",
-											"tag": "p",
-											"text": {
-												"$item": "role"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-bio",
-											"tag": "p",
-											"text": {
-												"$item": "bio"
-											}
+											"kind": "element",
+											"id": "md-roster-row",
+											"tag": "li",
+											"unless": {
+												"$item": "principal"
+											},
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-roster-heading",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-roster-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "link",
+															"id": "md-roster-name-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "md-roster-role",
+													"tag": "p",
+													"text": {
+														"$item": "role"
+													},
+													"when": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-roster-motto",
+													"tag": "p",
+													"text": {
+														"$item": "motto"
+													},
+													"when": {
+														"$item": "motto"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-roster-bio",
+													"tag": "p",
+													"text": {
+														"$item": "bio"
+													},
+													"when": {
+														"$item": "bio"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -318,7 +534,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "Principals",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -328,9 +544,18 @@
 				"gap"
 			]
 		},
+		"roster": {
+			"nodeId": "roster",
+			"label": "Roster",
+			"styleControls": [
+				"maxWidth",
+				"columns",
+				"columnGap"
+			]
+		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Person",
 			"styleControls": [
 				"background",
 				"border",

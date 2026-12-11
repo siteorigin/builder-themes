@@ -1,19 +1,18 @@
 <script>
 	/**
-	 * Process steps, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps, each a marker with
-	 * its icon, a title and a description, and an optional button after them. Its layout (the steps in a row, or the
-	 * heading beside them) is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * A numbered ledger of stages: an ink rule at its head, each stage a serif numeral in the brand colour, a serif
+	 * title and a sentence. No icons: the numbers carry the order. In a row, the stages stand side by side under the
+	 * rule, the numeral above each title; beside the heading (and on phones), they are ruled rows with the numeral in a
+	 * column of its own. One button may follow.
 	 */
 	import { has } from '../runtime/util.js';
-	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How we work',
+		heading = 'What happens after you get in touch',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Four stages, taken at your pace. Most families have a written plan within two months of our first conversation.',
 		steps,
 		actionLabel = '',
 		actionLink = null,
@@ -33,7 +32,9 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
-	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	/** A stage's number as the ledger shows it: two figures. The list itself tells a screen reader the order. */
+	const numeral = (index) => String(index + 1).padStart(2, '0');
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -52,32 +53,42 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(steps)}
-			<ol class="steps__list">
-				{#each steps as step (step.id)}
-					<li class="steps__step">
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-		{/if}
-		{#if has(actionLabel)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+		{#if has(steps) || has(actionLabel)}
+			<div class="steps__body">
+				{#if has(steps)}
+					<ol class="steps__list">
+						{#each steps as step, index (step.id)}
+							<li class="steps__step">
+								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{numeral(index)}</span>
+								<div class="steps__words">
+									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+									{#if has(step.description)}
+										<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+									{/if}
+								</div>
+							</li>
+						{/each}
+					</ol>
+				{/if}
+				{#if has(actionLabel)}
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+				{/if}
+			</div>
 		{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	.steps {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.steps) {
+		--steps-rule: var(--so-color-border);
+		--steps-mark: var(--so-color-brand);
+	}
 	:where(.steps--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -89,5 +100,144 @@
 	:where(.steps--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--steps-rule: color-mix(in srgb, currentColor 18%, transparent);
+		--steps-mark: var(--so-color-accent);
+	}
+
+	.steps__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	.steps__intro {
+		max-width: 44rem;
+	}
+	.steps__eyebrow {
+		color: var(--steps-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.steps__eyebrow) + .steps__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.steps__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.steps__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	.steps__body {
+		display: grid;
+		justify-items: start;
+		gap: var(--so-space-2xl);
+		min-width: 0;
+	}
+
+	/* The ledger: an ink rule at its head, then ruled rows, each numeral in a column of its own. */
+	.steps__list {
+		justify-self: stretch;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		border-block-start: 1px solid currentColor;
+	}
+	.steps__step {
+		display: grid;
+		grid-template-columns: 3.5rem minmax(0, 1fr);
+		align-items: baseline;
+		gap: var(--so-space-md);
+		padding-block: var(--so-space-lg);
+		border-block-end: 1px solid var(--steps-rule);
+	}
+	.steps__marker {
+		color: var(--steps-mark);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1;
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.steps__words {
+		display: grid;
+		gap: var(--so-space-sm);
+	}
+	.steps__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.steps__text {
+		max-width: 32em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+
+	@media (max-width: 767.98px) {
+		:where(.steps__body) :global(.steps__action) {
+			justify-self: stretch;
+		}
+	}
+
+	/* In a row: the stages stand side by side, each hung from an ink rule of its own, the numeral above its title. */
+	@media (min-width: 768px) {
+		:where(.steps--layout-default) .steps__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-2xl) var(--so-grid-gutter);
+			border-block-start: 0;
+		}
+		:where(.steps--layout-default) .steps__step {
+			grid-template-columns: minmax(0, 1fr);
+			align-content: start;
+			padding-block: var(--so-space-lg) 0;
+			border-block-start: 1px solid currentColor;
+			border-block-end: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.steps--layout-default) .steps__list {
+			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		}
+
+		/* Beside the heading: the heading in a rail at the start, the ruled ledger across the rest. */
+		:where(.steps--layout-split) .steps__inner {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.steps--layout-split) .steps__intro {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			align-self: start;
+			grid-column: 1 / span 5;
+			min-width: 0;
+		}
+		:where(.steps--layout-split) .steps__body {
+			grid-column: 6 / -1;
+		}
+		:where(.steps--layout-split) .steps__step {
+			grid-template-columns: 4.5rem minmax(0, 1fr);
+		}
 	}
 </style>

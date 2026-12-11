@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"description": "A ruled index of tabs over the open panel: a serif heading, text and a link beside a picture mounted in a sand mat. Use for audiences, stages or services a visitor chooses between.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Who we help",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Advice shaped to where you are",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "The questions change with the stage of life you are in. Choose the one closest to yours.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -74,8 +75,8 @@
 		"tabIcons": {
 			"type": "boolean",
 			"label": "Show tab icons",
-			"default": true,
-			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
+			"default": false,
+			"description": "Turn on to show each tab's mark before its label. Each tab keeps the icon it was given."
 		},
 		"tabs": {
 			"type": "list",
@@ -143,15 +144,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First tab",
+					"label": "Building up",
 					"icon": "pen-tool",
-					"heading": "What the first tab covers",
+					"heading": "Saving with a purpose",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "For people in the middle of their careers: pensions, savings and protection arranged around the life you want in twenty years, not the next product."
 								}
 							]
 						}
@@ -168,15 +169,15 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
+					"label": "Nearing retirement",
 					"icon": "hammer",
-					"heading": "What the second tab covers",
+					"heading": "Deciding when, and how",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "How much you need, which pots to draw on first, and what to do with a pension you have not looked at in years."
 								}
 							]
 						}
@@ -193,15 +194,15 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
+					"label": "In retirement",
 					"icon": "shield-check",
-					"heading": "What the third tab covers",
+					"heading": "Making it last, and passing it on",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "A steady income, a plan for care if it is ever needed, and gifts made while you can see them used."
 								}
 							]
 						}
@@ -441,7 +442,7 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Image frame",
+			"label": "Mount",
 			"styleControls": [
 				"background",
 				"border",
@@ -467,13 +468,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
-	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"name": "Fee schedule",
+	"description": "How the firm is paid, as a ruled fee schedule: each fee a row with its name, what it is for, the price, what it includes and an action, the recommended one marked. Not plan cards, and there is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -10,20 +10,22 @@
 		"packages",
 		"rates",
 		"fees",
-		"cost"
+		"cost",
+		"fee schedule",
+		"how we are paid"
 	],
 	"icon": "tag",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Fees",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "How we are paid"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,7 +62,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Our fees are agreed in writing before any work begins. We take no commission from any product we recommend.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -72,7 +74,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
+					"default": "Service",
 					"sampleDefault": true
 				},
 				"pricePrefix": {
@@ -84,7 +86,7 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$0",
+					"default": "[Fee]",
 					"sampleDefault": true
 				},
 				"period": {
@@ -120,7 +122,7 @@
 							"items": [
 								[
 									{
-										"text": "A feature"
+										"text": "What this fee includes"
 									}
 								]
 							]
@@ -147,10 +149,12 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "First conversation",
+					"pricePrefix": "",
+					"price": "No charge",
+					"period": "",
+					"priceNote": "",
+					"description": "An hour and a half to understand where you are, and whether we are the right firm for you.",
 					"badge": "",
 					"features": [
 						{
@@ -158,74 +162,68 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "At our office or by video"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "No obligation to go further"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
+					"name": "Financial plan",
+					"pricePrefix": "From",
+					"price": "[amount]",
+					"period": "once",
+					"priceNote": "Fixed in writing before we start",
+					"description": "A written plan for retirement, tax and what you leave behind, built over two meetings.",
+					"badge": "Our usual starting point",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Two meetings and a written report"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "A cash-flow forecast through later life"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "Recommendations you are free to take elsewhere"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Arrange a first conversation",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@harrowlane.example"
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"name": "Ongoing advice",
+					"pricePrefix": "",
+					"price": "[percentage]",
+					"period": "a year",
+					"priceNote": "Of what we look after, with a minimum of [amount]",
+					"description": "A full review every year, a check-in at six months, and a planner you can call in between.",
 					"badge": "",
 					"features": [
 						{
@@ -233,26 +231,26 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Annual review and an updated plan"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "A check-in at six months"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Help whenever something changes"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -464,7 +462,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "Schedule",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -476,7 +474,7 @@
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Fee row",
 			"styleControls": [
 				"background",
 				"border",
@@ -505,7 +503,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Plan button",
+			"label": "Row button",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -521,13 +519,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

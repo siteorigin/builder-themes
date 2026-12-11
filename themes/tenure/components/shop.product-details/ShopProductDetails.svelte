@@ -1,13 +1,13 @@
 <script>
 	/**
-	 * Product details, plain: one product (the one chosen, else the one the page's address names) and the variant a
-	 * visitor's options make, shared with every block inside it. Its gallery, then its vendor, title, price, options,
-	 * Add to cart, the Details slot and its description. The Arrangement decides what is built in: Built in draws the
-	 * gallery and the controls; Your own gallery shows the Gallery slot in place of the gallery; Your own blocks shows
-	 * the Gallery slot and leaves the price, options and Add to cart to the blocks in the Details slot. While the store
-	 * is read, or when it has no such product or cannot be reached, it says so, with a button to try again. Its options
-	 * (tone, arrangement, and side by side or stacked) are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Product details: one product (the one chosen, else the one the page's address names) and the variant a visitor's
+	 * options make, shared with every block inside it. Side by side, its gallery takes its share of twelve beside the
+	 * details, which hang from an ink rule: the vendor in small Inter, the name in serif at regular weight, the price
+	 * in Inter tabular figures, the options, Add to cart, the Details slot and the description; stacked on phones and
+	 * in the Stacked layout. The Arrangement decides what is built in: Built in draws the gallery and the controls;
+	 * Your own gallery shows the Gallery slot in place of the gallery; Your own blocks shows the Gallery slot and
+	 * leaves the price, options and Add to cart to the blocks in the Details slot. While the store is read, or when it
+	 * has no such product or cannot be reached, it says so, with a button to try again.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopDescription from '../runtime/ShopDescription.svelte';
@@ -86,12 +86,16 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	/* The ground's colours, weightless, so each tone below overrides them. */
+	:where(.product-details) {
+		--product-details-rule: var(--so-color-border);
+		--product-details-edge: var(--so-color-text);
+		--product-details-mark: var(--so-color-brand);
+		--product-details-soft: var(--so-color-muted);
+	}
+	.product-details {
+		padding-block: var(--so-space-section);
+	}
 	:where(.product-details--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -101,27 +105,75 @@
 		color: var(--so-color-text);
 	}
 	:where(.product-details--tone-inverse) {
+		--product-details-rule: color-mix(in srgb, currentColor 20%, transparent);
+		--product-details-edge: currentColor;
+		--product-details-mark: var(--so-color-accent);
+		--product-details-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Columns' split, in the split layout: how many of twelve columns the gallery takes beside the details.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.product-details__columns) {
-		--product-split: 6;
+
+	.product-details__inner {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
+	.product-details__columns {
+		--product-split: 6;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl) var(--so-grid-gutter);
+	}
+	.product-details__column {
+		min-width: 0;
+	}
+	.product-details__details {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-md);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--product-details-edge);
+	}
+	.product-details__vendor {
+		color: var(--product-details-soft);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.product-details__title {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	/* The price: Inter, a step above the reading text, in tabular figures. */
+	:where(.product-details__details) :global(.shop-price) {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	:where(.product-details__details) :global(:where(.shop-buy, .shop-options)) {
+		align-self: stretch;
+	}
+
+	/* Side by side from tablet up: the gallery takes its share of twelve, the details the rest. */
 	@media (min-width: 768px) {
-		:where(.product-details--layout-split .product-details__columns) {
-			display: flex;
+		:where(.product-details--layout-split) .product-details__columns {
+			flex-direction: row;
+			align-items: flex-start;
 		}
-		:where(.product-details--layout-split .product-details__columns > .product-details__gallery-column) {
+		:where(.product-details--layout-split) .product-details__gallery-column {
 			flex: var(--product-split) 1 0;
-			min-width: 0;
 		}
-		:where(.product-details--layout-split .product-details__columns > .product-details__details) {
+		:where(.product-details--layout-split) .product-details__details {
 			flex: calc(12 - var(--product-split)) 1 0;
-			min-width: 0;
 		}
 	}
 </style>

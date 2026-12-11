@@ -12,5 +12,16 @@
 			"title": "A short title for the map",
 			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 		}
+	},
+	"card-office": {
+		"props": {
+			"provider": "google",
+			"address": "14 Albion Street, Your town",
+			"title": "Our office on Albion Street",
+			"caption": "Second floor, with a lift. The nearest parking is on Market Lane, two minutes’ walk away."
+		},
+		"variants": {
+			"tone": "card"
+		}
 	}
 }

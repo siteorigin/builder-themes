@@ -20,24 +20,24 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "0",
+			"default": "12",
 			"sampleDefault": true
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": ""
+			"default": "months"
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "What this figure measures",
+			"default": "between full reviews of your plan",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "Where the figure comes from, or when it was measured.",
+			"default": "Sooner whenever your circumstances change.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -142,7 +142,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Figure",
 			"styleControls": [
 				"background",
 				"color",
@@ -210,13 +210,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

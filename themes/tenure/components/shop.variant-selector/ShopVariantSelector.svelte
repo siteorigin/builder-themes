@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Variant selector, plain: the options of the product in the Product details section around it, one group per
-	 * option, as buttons, dropdowns or swatches (the Options as choice, also a modifier class for the theme to design).
-	 * Sold-out and unavailable values say so. Outside that section it tells the editor where it belongs and shows
-	 * visitors nothing. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Variant selector: the options of the product in the Product details section around it, one group per option with
+	 * its name above, as square buttons, dropdowns or swatches, drawn by the runtime on the theme's tokens. Sold-out
+	 * and unavailable values say so. Outside that section it tells the editor where it belongs and shows visitors
+	 * nothing.
 	 */
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import ShopOptions from '../runtime/ShopOptions.svelte';

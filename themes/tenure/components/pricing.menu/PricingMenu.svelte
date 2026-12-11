@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Menu / price list, plain: an eyebrow, a heading and supporting copy, then the items grouped under their course or
-	 * category, each with its name, its price, a short description and badges, and a note after them. Its options (tone,
-	 * and the categories beside their items or in columns) are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * A price list as a ledger: the heading and a sentence, then each category's serif heading in a start rail beside
+	 * its items (or two groups across, in the columns layout), each group hung from an ink rule with a hairline between
+	 * items: the name with its price at the end edge in tabular figures, a line on what it covers, and its badges as
+	 * small quiet words, never pills. A note under the list for what the prices include.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
@@ -13,11 +13,11 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Prices',
+		heading = 'Fees for a single piece of work',
 		headingLevel = 'h2',
-		lead = 'A sentence on how prices are set and what they include.',
+		lead = 'For advice on one question, without an ongoing arrangement. Each fee is fixed before we start.',
 		items,
-		note = '',
+		note = 'Fees include VAT where it applies. If a question turns out to need more work, we say so and agree the fee before going further.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -95,12 +95,17 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.menu) {
+		--menu-rule: var(--so-color-border);
+		--menu-edge: var(--so-color-text);
+		--menu-mark: var(--so-color-brand);
+		--menu-quiet: var(--so-color-muted);
+	}
+	.menu {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
 	:where(.menu--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -110,7 +115,152 @@
 		color: var(--so-color-text);
 	}
 	:where(.menu--tone-inverse) {
+		--menu-rule: color-mix(in srgb, currentColor 22%, transparent);
+		--menu-edge: currentColor;
+		--menu-mark: var(--so-color-accent);
+		--menu-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.menu__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.menu__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.menu__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--menu-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.menu__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.menu__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* A group: its serif heading, then its items under an ink rule. */
+	.menu__group {
+		display: grid;
+		gap: var(--so-space-md);
+		align-items: start;
+		min-width: 0;
+	}
+	.menu__category {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.menu__items {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--menu-edge);
+	}
+	.menu__item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: var(--so-space-lg);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--menu-rule);
+	}
+	.menu__name {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	.menu__price {
+		grid-column: 2;
+		grid-row: 1;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+		white-space: nowrap;
+	}
+	.menu__description,
+	.menu__badges {
+		grid-column: 1 / -1;
+		max-width: 36em;
+		margin-block-start: var(--so-space-xs);
+		color: var(--menu-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	/* Badges as words in a row, joined by commas, never pills. */
+	.menu__badges {
+		display: flex;
+		flex-wrap: wrap;
+		padding: 0;
+		list-style: none;
+	}
+	.menu__badge:where(:not(:last-child))::after {
+		content: ',\00a0';
+	}
+	.menu__note {
+		max-width: 48em;
+		color: var(--menu-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	/* Tablet up, one column: each category in a start rail beside its items. */
+	@media (min-width: 768px) {
+		:where(.menu--layout-default) .menu__group {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.menu--layout-default) .menu__category {
+			padding-block-start: var(--so-space-md);
+		}
+		:where(.menu--layout-default .menu__group) > .menu__items {
+			grid-column: 2;
+		}
+	}
+	/* Desktop, columns: two groups across. */
+	@media (min-width: 1024px) {
+		:where(.menu--layout-columns) .menu__inner {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-2xl);
+		}
+		:where(.menu--layout-columns) :is(.menu__intro, .menu__note) {
+			grid-column: 1 / -1;
+		}
 	}
 </style>

@@ -266,5 +266,48 @@
 		"variants": {
 			"highlight": "four"
 		}
+	},
+	"sand-with-actions": {
+		"props": {
+			"planOne": {
+				"name": "Plan only",
+				"price": "£2,400",
+				"period": "once",
+				"actionLabel": "Ask about a plan",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/plan"
+				}
+			},
+			"planTwo": {
+				"name": "Ongoing advice",
+				"price": "£1,800",
+				"period": "a year",
+				"actionLabel": "Arrange a conversation",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"planThree": {
+				"name": "Private office",
+				"price": "From £4,800",
+				"period": "a year",
+				"actionLabel": "Request an introduction",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/intro"
+				}
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

@@ -341,7 +341,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "Index"
 				},
 				"two-columns": {
 					"label": "Two columns"

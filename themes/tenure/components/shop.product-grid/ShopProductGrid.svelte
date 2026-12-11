@@ -1,12 +1,11 @@
 <script>
 	/**
-	 * Product grid, plain: a heading and supporting copy, then the products of a collection or the ones chosen, a page
-	 * at a time, each as the runtime's card, and a button to show more. The runtime reads the store and keeps a
-	 * visitor's sort, filters and place in the page's address; the Filters slot, shown only while the grid shows a
-	 * collection, holds the Collection filters block. While the store is read, or when nothing is found or it cannot be
-	 * reached, it says so, with a button to try again. Its options (tone, and two, three or four columns) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Product grid: the heading group, then the products of a collection or the ones chosen, a page at a time, as the
+	 * runtime's cards in two, three or four columns with no boxes: each picture with 2px corners, the name in serif at
+	 * regular weight, the price in Inter tabular figures. A quiet outlined button shows more. The runtime reads the
+	 * store and keeps a visitor's sort, filters and place in the page's address; the Filters slot, shown only while the
+	 * grid shows a collection, holds the Collection filters block. While the store is read, or when nothing is found or
+	 * it cannot be reached, it says so, with a button to try again.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
@@ -97,12 +96,16 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* The ground's colours, weightless, so each tone below overrides them. */
+	:where(.product-grid) {
+		--product-grid-rule: var(--so-color-border);
+		--product-grid-edge: var(--so-color-text);
+		--product-grid-mark: var(--so-color-brand);
+		--product-grid-soft: var(--so-color-muted);
+	}
+	.product-grid {
+		padding-block: var(--so-space-section);
+	}
 	:where(.product-grid--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -112,7 +115,100 @@
 		color: var(--so-color-text);
 	}
 	:where(.product-grid--tone-inverse) {
+		--product-grid-rule: color-mix(in srgb, currentColor 20%, transparent);
+		--product-grid-edge: currentColor;
+		--product-grid-mark: var(--so-color-accent);
+		--product-grid-soft: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	:where(.product-grid) {
+		--product-grid-cols: 3;
+	}
+	:where(.product-grid--layout-two-columns) {
+		--product-grid-cols: 2;
+	}
+	:where(.product-grid--layout-four-columns) {
+		--product-grid-cols: 4;
+	}
+
+	.product-grid__inner {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.product-grid__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--product-grid-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.product-grid__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.product-grid__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	:where(.product-grid__heading, .product-grid__lead) + :global(*) {
+		margin-block-start: var(--so-space-2xl);
+	}
+	/* The runtime's cards, in this theme's terms: a serif title at regular weight, square badges. */
+	:where(.product-grid__grid) {
+		--so-text-card-title-family: var(--so-text-h3-family);
+		--so-text-card-title-size: var(--so-text-h3-size);
+		--so-text-card-title-line-height: var(--so-text-h3-line-height);
+		--so-text-card-title-weight: var(--so-text-h3-weight);
+		--so-text-card-title-tracking: var(--so-text-h3-tracking);
+		--so-radius-pill: var(--so-radius-sm);
+	}
+	.product-grid__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-2xl) var(--so-space-lg);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 768px) {
+		.product-grid__grid {
+			column-gap: var(--so-grid-gutter);
+		}
+	}
+	@media (min-width: 1024px) {
+		.product-grid__grid {
+			grid-template-columns: repeat(var(--product-grid-cols), minmax(0, 1fr));
+		}
+	}
+	:where(.product-grid__inner) :global(.product-grid__more) {
+		align-self: flex-start;
+		margin-block-start: var(--so-space-2xl);
+	}
+	.product-grid__status {
+		margin-block-start: var(--so-space-md);
+		color: var(--product-grid-soft);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.product-grid__status:where(:empty) {
+		display: none;
 	}
 </style>

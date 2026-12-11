@@ -33,7 +33,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
+			"default": "Cashflow planning",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,13 +71,13 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
+			"default": "Part of every plan",
 			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "A year-by-year picture of what comes in and what goes out, so you can see whether your plans hold up.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -174,7 +174,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Feature",
 			"styleControls": [
 				"background",
 				"color",
@@ -254,13 +254,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

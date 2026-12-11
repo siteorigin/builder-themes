@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"description": "A ruled table with named columns, for portfolios, fee schedules, review timetables and side-by-side comparisons, with figures in tabular numerals, an optional level column drawn as one to three filled bars beside its word, and a notes line beneath for a disclaimer. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -16,7 +16,10 @@
 		"columns",
 		"opening hours",
 		"price list",
-		"specifications"
+		"specifications",
+		"risk level",
+		"level",
+		"disclaimer"
 	],
 	"icon": "list",
 	"properties": {
@@ -28,7 +31,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A table with named columns",
+			"default": "Three portfolios, three levels of risk",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -66,15 +69,15 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Each is a long-term mix of shares and bonds. We recommend one only once we understand your plans and how you would feel if its value fell.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "What the table lists",
-			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
-			"sampleDefault": true
+			"default": "",
+			"description": "A short title for the table, read out before it and shown above it. Leave it empty when the heading names the table."
 		},
 		"table": {
 			"type": "table",
@@ -83,36 +86,55 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_portfolio",
+						"label": "Portfolio"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_suits",
+						"label": "Suits someone who"
 					},
 					{
-						"id": "col_price",
-						"label": "Price",
+						"id": "col_shares",
+						"label": "Shares, roughly",
 						"align": "end"
+					},
+					{
+						"id": "col_years",
+						"label": "Hold for at least",
+						"align": "end"
+					},
+					{
+						"id": "col_risk",
+						"label": "Risk"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_portfolio": [
 								{
-									"text": "First item"
+									"text": "Cautious"
 								}
 							],
-							"col_when": [
+							"col_suits": [
 								{
-									"text": "Mondays"
+									"text": "wants steadier values and can accept slower growth"
 								}
 							],
-							"col_price": [
+							"col_shares": [
 								{
-									"text": "$10"
+									"text": "20–40%"
+								}
+							],
+							"col_years": [
+								{
+									"text": "3 years"
+								}
+							],
+							"col_risk": [
+								{
+									"text": "Lower"
 								}
 							]
 						}
@@ -120,19 +142,29 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_portfolio": [
 								{
-									"text": "Second item"
+									"text": "Balanced"
 								}
 							],
-							"col_when": [
+							"col_suits": [
 								{
-									"text": "Wednesdays"
+									"text": "wants growth and can sit through the occasional fall"
 								}
 							],
-							"col_price": [
+							"col_shares": [
 								{
-									"text": "$20"
+									"text": "40–60%"
+								}
+							],
+							"col_years": [
+								{
+									"text": "5 years"
+								}
+							],
+							"col_risk": [
+								{
+									"text": "Medium"
 								}
 							]
 						}
@@ -140,19 +172,29 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_portfolio": [
 								{
-									"text": "Third item"
+									"text": "Adventurous"
 								}
 							],
-							"col_when": [
+							"col_suits": [
 								{
-									"text": "Saturdays"
+									"text": "can leave it alone through larger falls for more growth"
 								}
 							],
-							"col_price": [
+							"col_shares": [
 								{
-									"text": "$40"
+									"text": "70–90%"
+								}
+							],
+							"col_years": [
+								{
+									"text": "10 years"
+								}
+							],
+							"col_risk": [
+								{
+									"text": "Higher"
 								}
 							]
 						}
@@ -164,7 +206,27 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": true
+		},
+		"levelColumn": {
+			"type": "string",
+			"label": "Level column",
+			"default": "Risk",
+			"description": "The heading of a column whose cells say a level, written as it is in the table. Each of its cells that holds one of the level words draws that many filled bars before the word. Leave empty for none."
+		},
+		"levelWords": {
+			"type": "string",
+			"label": "Level words",
+			"default": "Lower, Medium, Higher",
+			"description": "The words for one, two and three bars, in order and separated by commas, such as “Low, Medium, High” or “Cautious, Balanced, Adventurous”."
+		},
+		"note": {
+			"type": "string",
+			"label": "Notes",
+			"default": "The value of investments can fall as well as rise, and you may get back less than you put in. The ranges are a guide, not a promise.",
+			"multiline": true,
+			"description": "A line under the table for a disclaimer, a source or what the figures leave out.",
+			"sampleDefault": true
 		}
 	},
 	"parts": {
@@ -236,6 +298,15 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Notes",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -245,13 +316,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

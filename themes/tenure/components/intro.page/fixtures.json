@@ -9,5 +9,25 @@
 		"props": {
 			"lead": ""
 		}
+	},
+	"sand": {
+		"props": {
+			"eyebrow": "Fees",
+			"heading": "How we are paid",
+			"lead": "Every fee in one place, agreed in writing before we begin."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {
+			"eyebrow": "After a death",
+			"heading": "What to do in the first week, and what can wait",
+			"lead": "A calm list of the few things that matter now, and who can help with each."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

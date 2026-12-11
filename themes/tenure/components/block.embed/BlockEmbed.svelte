@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Embed, plain: content from another site and an optional caption, in a figure with nothing around it for the
-	 * column, slot or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
+	 * Embed: one embedded page and an optional caption, its frame square-cornered to the theme's small radius, the caption under it small and quiet
+	 * after a short hairline. Plain sits on the page's ground; Card and Dark give it a ground of its own, padded. A
+	 * block: it goes inside a column, a grid cell or a component's slot.
 	 *
 	 * The site's runtime EmbedFrame does the framing: it accepts only an HTTPS address, sandboxes the content at the
 	 * chosen size and, unless the placement turns click-to-load off, loads it only once a visitor presses Show. With no
@@ -38,23 +38,51 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.embed-block) {
+		--embed-block-quiet: var(--so-color-muted);
+		--embed-block-rule: var(--so-color-border);
+	}
+	.embed-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		margin: 0;
+	}
+	/* Plain paints the page's own ground under the block, so its links keep the page's colours inside a darker section. */
 	:where(.embed-block--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.embed-block--tone-card) {
+		padding: var(--so-space-md);
+		border-radius: var(--so-radius-sm);
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
+		box-shadow: inset 0 0 0 1px var(--so-color-border);
 	}
 	:where(.embed-block--tone-inverse) {
+		--embed-block-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--embed-block-rule: color-mix(in srgb, currentColor 30%, transparent);
+		padding: var(--so-space-md);
+		border-radius: var(--so-radius-sm);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	:where(.embed-block) > :global(:where(:first-child)) {
+		border-radius: var(--so-radius-sm);
+		overflow: hidden;
+	}
+	.embed-block__caption {
+		max-width: 40em;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--embed-block-rule);
+		color: var(--embed-block-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */

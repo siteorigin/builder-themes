@@ -1,0 +1,114 @@
+{
+	"five-stages": {
+		"props": {
+			"stages": [
+				{
+					"id": "a",
+					"title": "Understand",
+					"timing": "First meeting",
+					"description": "We listen first."
+				},
+				{
+					"id": "b",
+					"title": "Analyse",
+					"timing": "Weeks 1 to 3",
+					"description": "We model your cash flow and test it against bad years."
+				},
+				{
+					"id": "c",
+					"title": "Recommend",
+					"timing": "Week 4",
+					"description": "A written plan with its reasoning."
+				},
+				{
+					"id": "d",
+					"title": "Put in place",
+					"timing": "When you are ready",
+					"description": "We arrange it and confirm each step."
+				},
+				{
+					"id": "e",
+					"title": "Review",
+					"timing": "Every year",
+					"description": "We check it still fits."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"claims": {
+		"props": {
+			"eyebrow": "When you claim",
+			"heading": "We stay with you until it is settled",
+			"lead": "",
+			"stages": [
+				{
+					"id": "a",
+					"title": "Tell us",
+					"timing": "Day one",
+					"description": "Call your broker first, not the insurer. We tell you what to gather."
+				},
+				{
+					"id": "b",
+					"title": "We file it",
+					"timing": "Within days",
+					"description": "We submit the claim and the documents and chase every step."
+				},
+				{
+					"id": "c",
+					"title": "Settled",
+					"timing": "When agreed",
+					"description": "We check the offer against your policy before you accept it."
+				}
+			],
+			"returnLabel": "Afterwards we review your cover, in case it should change"
+		}
+	},
+	"no-return": {
+		"props": {
+			"returnLabel": "",
+			"actionLabel": "Arrange a first conversation",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"stages": [
+				{
+					"id": "a",
+					"title": "A long stage title that wraps over two lines",
+					"timing": "A longer note of when it happens",
+					"description": "A longer passage that runs to three sentences, to show how a stage holds more text than its defaults give. Long words and short ones wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "b",
+					"title": "Second",
+					"timing": "",
+					"description": "Short."
+				},
+				{
+					"id": "c",
+					"title": "Third stage",
+					"timing": "Later",
+					"description": "A sentence or two about the third stage."
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"stages": []
+		}
+	}
+}

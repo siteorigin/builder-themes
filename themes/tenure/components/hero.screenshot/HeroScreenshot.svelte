@@ -1,27 +1,27 @@
 <script>
 	/**
-	 * Screenshot hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in a
-	 * frame with a caption under it. The window frame shows the frame's title above the picture; the plain frame leaves
-	 * it out. Its layout and frame options are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * A heading on paper over a framed picture: the heading at the start with the supporting text and actions beside
+	 * it, then a picture of a document or a place set in a sand mat inside a hairline, the way a print is mounted, and a
+	 * caption under it. The labelled frame names the picture on the mat above it, like a mount's label; the plain frame
+	 * leaves it out.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what the product does',
+		eyebrow = 'Your plan, on paper',
+		heading = 'A written plan you can read in an evening, and keep',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what they can do with it.',
+		lead = 'Every client receives the plan in plain English: where you are, what we recommend and why, what it costs, and what we would leave alone.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		frameTitle = 'Window title',
-		caption = 'A caption that says what the picture shows.',
+		frameTitle = 'Sample plan, section 2: Retirement income',
+		caption = 'A sample page. The names and figures in it are illustrations, not a client’s.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -72,7 +72,7 @@
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
 								{#if has(secondaryLabel)}
-									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 								{/if}
 							</div>
 						{/if}
@@ -85,7 +85,7 @@
 				{#if variant_frame === 'window' && has(frameTitle)}
 					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
 				{/if}
-				<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
@@ -93,12 +93,18 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	.hero {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.hero) {
+		--hero-mark: var(--so-color-brand);
+		--hero-quiet: var(--so-color-muted);
+		--hero-mat: var(--so-color-surface-alt);
+		--hero-rule: var(--so-color-border);
+	}
 	:where(.hero--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -106,30 +112,156 @@
 	:where(.hero--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--hero-mat: var(--so-color-background);
 	}
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--hero-mark: var(--so-color-accent);
+		--hero-quiet: var(--so-color-on-inverse);
+		--hero-mat: color-mix(in srgb, currentColor 8%, transparent);
+		--hero-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
-	/*
-	 * The Introduction's split, outside the centred layout: how many of twelve columns the heading takes beside the
-	 * copy. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.hero__intro) {
+
+	.hero__container {
+		display: grid;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The introduction: the heading at the start, the supporting text and actions beside it on its last line. */
+	.hero__intro {
 		--hero-split: 7;
+		display: grid;
+		row-gap: var(--so-space-lg);
+		column-gap: var(--so-grid-gutter);
+		align-items: end;
+	}
+	.hero__title {
+		min-width: 0;
+	}
+	.hero__eyebrow {
+		color: var(--hero-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.hero__eyebrow) + .hero__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.hero__heading {
+		max-width: 15em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.hero__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+	.hero__lead {
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md) var(--so-space-xl);
+	}
+	:where(.hero__lead) + .hero__actions {
+		margin-block-start: var(--so-space-xl);
+	}
+	:where(.hero--layout-centered) .hero__intro {
+		justify-items: center;
+		text-align: center;
+	}
+	:where(.hero--layout-centered) .hero__copy {
+		align-items: center;
+	}
+	:where(.hero--layout-centered) .hero__actions {
+		justify-content: center;
+	}
+
+	/* The mount: a sand mat inside a hairline, the picture square-cornered within it, the label above. */
+	.hero__figure {
+		margin: 0;
+		min-width: 0;
+	}
+	.hero__frame {
+		display: flex;
+		flex-direction: column;
+		padding: var(--so-space-md);
+		border: 1px solid var(--hero-rule);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--hero-mat);
+	}
+	.hero__frame-title {
+		margin-block-end: var(--so-space-md);
+		color: var(--hero-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	:where(.hero__frame) :global(.hero__media) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	.hero__caption {
+		max-width: 48em;
+		margin-block-start: var(--so-space-md);
+		color: var(--hero-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	@media (max-width: 767.98px) {
+		.hero__actions {
+			align-self: stretch;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		:where(.hero__actions) :global(.hero__action:where(.so-btn--primary)) {
+			width: 100%;
+		}
 	}
 	@media (min-width: 768px) {
-		:where(.hero:not(.hero--layout-centered) .hero__intro) {
-			display: grid;
+		:where(.hero:not(.hero--layout-centered)) .hero__intro {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
-		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__title) {
-			grid-column: span var(--hero-split);
-			min-width: 0;
+		:where(.hero:not(.hero--layout-centered)) .hero__title {
+			grid-column: 1 / calc(var(--hero-split) + 1);
 		}
-		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__copy) {
-			grid-column: span calc(12 - var(--hero-split));
-			min-width: 0;
+		:where(.hero:not(.hero--layout-centered)) .hero__copy {
+			grid-column: calc(var(--hero-split) + 1) / -1;
+		}
+		.hero__frame {
+			padding: var(--so-space-lg);
+		}
+		:where(.hero__frame) :global(.hero__media) {
+			aspect-ratio: 16 / 10;
 		}
 	}
 </style>

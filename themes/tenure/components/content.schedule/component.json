@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time, a title, optional details and place, grouped under day headings, in the order the author sets.",
+	"description": "A timetable set like a ledger: times in a column of their own, a serif title, a sentence and the place, grouped under each day, with a button after. Use for a talk, an open day or a client event.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -25,14 +25,16 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Free talk",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Schedule",
-			"group": "Text"
+			"default": "An evening on retirement",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +72,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what the schedule covers and where it happens.",
+			"default": "A short talk at our office for anyone within ten years of stopping work. No sales, and no obligation.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -117,43 +119,35 @@
 			"default": [
 				{
 					"id": "item-1",
-					"day": "First day",
-					"time": "9:00",
-					"title": "First item",
-					"details": "A sentence or two about the first item.",
-					"place": "First place"
+					"day": "Thursday",
+					"time": "18:00",
+					"title": "Arrive, with tea and coffee",
+					"details": "",
+					"place": "The library, first floor"
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
-					"time": "10:00–11:00",
-					"title": "Second item",
-					"details": "A sentence or two about the second item.",
+					"day": "Thursday",
+					"time": "18:30–19:15",
+					"title": "When can I stop?",
+					"details": "How much you need, where it comes from and the order to draw on it, with a worked example.",
 					"place": ""
 				},
 				{
 					"id": "item-3",
-					"day": "First day",
-					"time": "11:30",
-					"title": "Third item",
-					"details": "",
+					"day": "Thursday",
+					"time": "19:15–19:45",
+					"title": "Your questions, answered plainly",
+					"details": "Ask in the room or write a question on a card beforehand.",
 					"place": ""
 				},
 				{
 					"id": "item-4",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Fourth item",
-					"details": "A sentence or two about the fourth item.",
-					"place": "Second place"
-				},
-				{
-					"id": "item-5",
-					"day": "Second day",
-					"time": "10:00–11:00",
-					"title": "Fifth item",
-					"details": "",
-					"place": ""
+					"day": "Saturday",
+					"time": "10:00–12:00",
+					"title": "Drop-in conversations",
+					"details": "Twenty minutes with a planner about your own situation. Book a time when you reserve your seat.",
+					"place": "Meeting rooms, ground floor"
 				}
 			],
 			"max": 80,
@@ -326,13 +320,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

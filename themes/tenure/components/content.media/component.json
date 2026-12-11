@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A large image with a heading, text, an optional list of check-marked points and up to two actions, the image placed first or last.",
+	"description": "A standfirst beside its evidence: a picture mounted in a sand mat, and beside it a heading, text and a short ruled ledger of points, then the actions.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "How we are paid",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "One fee, agreed before we start, and nothing hidden in the products",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,7 +72,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "Before any work begins, we write down what we will do for you and what it will cost. If you go ahead, that is the fee you pay."
 						}
 					]
 				},
@@ -79,7 +80,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "After the plan is in place, an ongoing fee covers your yearly review and the questions in between. You can stop it at any time."
 						}
 					]
 				}
@@ -96,22 +97,22 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "A short detail worth checking off",
+					"default": "A short fact worth checking",
 					"sampleDefault": true
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "A fixed fee for your plan, agreed in writing"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "No commission from the providers we recommend"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "A yearly fee for reviews, which you can stop at any time"
 				}
 			],
 			"max": 6,
@@ -367,7 +368,7 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Image frame",
+			"label": "Mount",
 			"styleControls": [
 				"background",
 				"border",
@@ -438,13 +439,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},

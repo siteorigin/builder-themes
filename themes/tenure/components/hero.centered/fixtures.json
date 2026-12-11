@@ -22,5 +22,35 @@
 			"lead": "",
 			"note": ""
 		}
+	},
+	"actions": {
+		"props": {
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "How we are paid",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
+	},
+	"centred-sand": {
+		"props": {
+			"eyebrow": "Ashby Estates & Trusts",
+			"heading": "Wills, trusts and estates, handled gently",
+			"lead": "Plan ahead with us, or come to us after a death. Either way, you will speak to a solicitor the same week.",
+			"primaryLabel": "Book a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
 	}
 }

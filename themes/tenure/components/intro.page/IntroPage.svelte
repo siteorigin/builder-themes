@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Page introduction, plain: an inner page's title with an eyebrow and a line of copy, and with Breadcrumbs on, the
-	 * trail from Home to the page above them. It keeps the contract and carries no design: redesign it in the theme's
-	 * own language.
+	 * An inner page's opening: on paper, close under the header, the trail from Home in small type, then the eyebrow,
+	 * the page's title large in the serif and a line on what the page covers. Start-aligned on the page's edge, with
+	 * less air above than a section takes, so the title is the first thing read.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -10,12 +10,12 @@
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
-		eyebrow = '',
-		heading = 'A title for this page',
+		eyebrow = 'Our approach',
+		heading = 'How we plan with you, from the first conversation onwards',
 		headingLevel = 'h1',
-		lead = 'A sentence that says what this page covers.',
-		showBreadcrumbs = false,
-		variant_tone = 'muted',
+		lead = 'What we do in the first months, what it costs, and how we stay in touch for the years after.',
+		showBreadcrumbs = true,
+		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -68,12 +68,18 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Closer under the header than a section's air, and as much below: the title opens the page. */
+	.intro {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-3xl);
+	}
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.intro) {
+		--intro-mark: var(--so-color-brand);
+		--intro-quiet: var(--so-color-muted);
+		--intro-rule: var(--so-color-border);
+	}
 	:where(.intro--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -85,5 +91,96 @@
 	:where(.intro--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--intro-mark: var(--so-color-accent);
+		--intro-quiet: var(--so-color-on-inverse);
+		--intro-rule: color-mix(in srgb, currentColor 40%, transparent);
+	}
+
+	.intro__inner {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.intro__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	/* The trail: small, quiet, each step parted by a thin slash; the page itself in the text's own colour. */
+	.intro__breadcrumb {
+		margin-block-end: var(--so-space-xl);
+	}
+	.intro__crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		color: var(--intro-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.intro__crumb {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.75rem;
+	}
+	:where(.intro__crumb + .intro__crumb)::before {
+		content: '/';
+		content: '/' / '';
+		margin-inline: var(--so-space-xs);
+		color: var(--intro-rule);
+	}
+	:where(.intro__crumb:last-child) {
+		color: inherit;
+	}
+	.intro__crumb-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 1.75rem;
+		color: inherit;
+		text-decoration: none;
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (hover: hover) {
+		.intro__crumb-link:where(:hover) {
+			color: var(--intro-mark);
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	.intro__eyebrow {
+		color: var(--intro-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.intro__eyebrow) + .intro__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.intro__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.intro__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
 	}
 </style>

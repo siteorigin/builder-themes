@@ -42,7 +42,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Latest articles"
+			"default": "Insights"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -79,8 +79,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Notes from our planners on pensions, tax and estates, written for the families we advise and anyone deciding whether to talk to us.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"collection": {
 			"type": "string",
@@ -106,7 +107,7 @@
 		"count": {
 			"type": "number",
 			"label": "Number of entries",
-			"default": 3,
+			"default": 4,
 			"min": 1,
 			"max": 24,
 			"description": "The most entries shown, newest first.",
@@ -130,7 +131,7 @@
 					"label": "Four"
 				}
 			],
-			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
+			"description": "How many columns on a wide screen, for Grid and Masonry. Fewer where the section is narrow.",
 			"group": "Layout options"
 		},
 		"imageShape": {
@@ -163,7 +164,7 @@
 					"label": "Portrait (3:4)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
+			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape; Text only, and the rows under Featured first's newest entry, show none.",
 			"group": "Layout options"
 		},
 		"showExcerpt": {
@@ -545,7 +546,7 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "grid",
+			"default": "featured",
 			"options": {
 				"standard": {
 					"label": "Standard"

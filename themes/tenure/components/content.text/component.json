@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "A page of a letter: an ink rule, the heading in the margin beside the text (or above it), and one readable column whose first paragraph opens a size larger. Use for an approach, a story or a policy.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -19,13 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Our approach",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Why we start with your life, not your money",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "Most people come to us with a question about money: a pension, an inheritance, a business they are selling. We start somewhere else, with what you want the next twenty years to look like."
 						}
 					]
 				},
@@ -76,7 +76,15 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Once that is written down, the money questions get easier. We can say how much is enough, what can be given away and what needs protecting, and we can tell you plainly when a product would not help."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Every plan we write is reviewed with you at least once a year, by the same planner, for as long as you want us."
 						}
 					]
 				}
@@ -226,13 +234,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		},

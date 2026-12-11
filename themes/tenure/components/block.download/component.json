@@ -1,8 +1,8 @@
 {
 	"componentId": "block.download",
 	"contractVersion": 1,
-	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Documents",
+	"description": "A documents list: each document a ruled row with its title, a line on what it is for, and its format and size at the end edge; the whole row downloads it. For client agreements, fee guides, privacy notices and forms. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -20,7 +20,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Downloads"
+			"default": "Documents to read before we meet",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -80,7 +81,7 @@
 				},
 				"description": {
 					"type": "string",
-					"label": "Description",
+					"label": "What it is for",
 					"default": "",
 					"multiline": true
 				},
@@ -97,10 +98,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First file",
+					"title": "Client agreement",
 					"format": "PDF",
-					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"size": "240 KB",
+					"description": "How we work together, what we charge and how either of us can end the arrangement.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -108,10 +109,10 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second file",
-					"format": "DOCX",
-					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
+					"title": "Guide to our fees",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Every fee we charge, with worked examples at three sizes of plan.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -119,10 +120,10 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third file",
+					"title": "Privacy notice",
 					"format": "PDF",
-					"size": "2.4 MB",
-					"description": "",
+					"size": "96 KB",
+					"description": "What we keep about you, why we keep it and for how long.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -306,13 +307,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Paper"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Sand"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Deep"
 				}
 			}
 		}

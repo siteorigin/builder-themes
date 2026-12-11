@@ -23,5 +23,37 @@
 			"lead": "",
 			"caption": ""
 		}
+	},
+	"picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:records-room",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See a sample plan",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			}
+		}
+	},
+	"plain-sand": {
+		"props": {
+			"image": {
+				"assetId": "@media:private-office",
+				"alt": ""
+			},
+			"frameTitle": "",
+			"caption": "Our office on Mercer Street, where most first conversations happen."
+		},
+		"variants": {
+			"tone": "muted",
+			"frame": "plain"
+		}
 	}
 }
