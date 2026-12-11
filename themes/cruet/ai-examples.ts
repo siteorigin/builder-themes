@@ -91,7 +91,7 @@ export const CRUET_EXAMPLES: AiExample[] = [
     id: 'pricing-menu-excerpt',
     componentId: 'pricing.menu',
     keywords: ['home', 'homepage', 'menu', 'excerpt', 'highlights', 'from the menu', 'prices', 'dishes', 'teaser'],
-    description: 'A few dishes from each menu on the home page, priced as the menu prices them, and an optional plate beside them. Its links lead to the site's own menu pages, so the example sets none',
+    description: 'A few dishes from each menu on the home page, priced as the menu prices them, and an optional plate beside them. Its links lead to the site’s own menu pages, so the example sets none',
     variant: 'excerpt',
     props: {
       eyebrow: 'From the menus',
