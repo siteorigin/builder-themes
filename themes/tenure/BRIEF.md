@@ -221,6 +221,20 @@ callouts with a thick start-edge bar (DESIGN.md anti-pattern 11; disclosures use
 - **Scaffold:** `npm run new-theme -- tenure "Tenure"`, 62 plain components; builds.
 - **Gate A2 (foundations):** approved by the supplied brief, 2026-12-11. Sheet: `.tmp/foundations/tenure/`; every
   contrast pair passes.
-- **Components:** see below.
-- **Content:** see below.
-- **Gate B:** see below.
+- **Components:** done. All 62 scaffold components redesigned in Tenure's language, and four of its own:
+  `content.cycle`, `team.directory`, `block.disclosure`, `block.registration`. Every component is captured at 360 and
+  1280 and reviewed; `lint:design` reports 0 errors (18 warnings, mostly spacing budgets and the regular weight 400 the
+  serif voice is set at).
+- **Content:** done. Four kits with route plans in each kit's doc comment: `planner` (Harrow & Lane Planning, the
+  default, Claret), `private-office` (Calder Private Office, Graphite), `risk-broker` (Fairwater Cover, Spruce) and
+  `estate-practice` (Ashby Estates & Trusts, Oxford ink). Collection layouts for people (profile and directory),
+  services (entry and index) and insights (entry and index); Tenure's page layouts beside the six every theme offers;
+  patterns; assistant examples; 28 original CC0 sample pictures (12 places, 16 portraits, `media/NOTICE.md`). Every
+  regulated fact, fee and registration is a bracketed placeholder for the owner.
+- **Distinctness:** passes, in greyscale and palette-swapped, against Bramwell `financial-adviser`, Cruet's restaurant
+  kit and Foundation `business`: the plaque, the figures strip and the absence of boxes survive both.
+- **Gate B (showcase and kits):** approved by the supplied brief, 2026-12-11. Showcase built and shot at 360 and 1280;
+  each kit captured with its header and footer at both widths.
+- **Not run:** `npm run builder:check` (no Builder checkout beside this one, and `SITEORIGIN_BUILDER` unset).
+- **Open:** the shop components are styled but not seen with a store; the carousel controls and the directory's
+  live count are only drawn by a running page, which the capture does not hydrate.

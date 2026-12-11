@@ -1,7 +1,7 @@
 /**
  * Tenure's content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
- * style variations, collection layouts and the sample pictures they show, each kind in its own folder. All empty to
- * start with; docs/CONTENT.md says how each is written.
+ * style variations, collection layouts and the sample pictures they show, each kind in its own folder. docs/CONTENT.md says
+ * how each is written.
  */
 import type { PackMediaSource } from '@catalogue/pack';
 import type { ThemeContent } from '@catalogue/content';
@@ -19,7 +19,7 @@ export const TENURE_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMediaSou
   styleVariations: TENURE_VARIATIONS,
   collectionLayouts: TENURE_COLLECTION_LAYOUTS,
   media: TENURE_MEDIA,
-  // What a new project or collection starts with when nobody chooses: the site kit New project selects first and the
-  // entry layout a new blog starts with, once the theme has them.
-  defaults: {}
+  // What a new project or collection starts with when nobody chooses: the flagship planner kit and the insight
+  // article for a new blog. No entrance motion: nothing on a Tenure page moves but the plaque's pausable photographs.
+  defaults: { siteKit: 'planner', entryLayout: 'tenure-insight-entry' }
 };

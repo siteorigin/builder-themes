@@ -15,3 +15,42 @@ export function defaultItems(componentId: string, prop: string, change: (item: I
   // Placed lists get new item IDs.
   return (items as Item[]).map(({ id: _id, ...item }, i) => ({ ...item, ...change(item, i) }));
 }
+
+type Column = { label: string; align?: 'start' | 'end' };
+
+/** A table value from columns and rows of plain text, in the shape data.table and block.table read. */
+export function table(columns: Column[], rows: string[][]) {
+  const ids = columns.map((_, i) => `col_${i + 1}`);
+  return {
+    columns: columns.map((c, i) => ({ id: ids[i], label: c.label, ...(c.align ? { align: c.align } : {}) })),
+    rows: rows.map((cells, r) => ({ id: `row_${r + 1}`, cells: Object.fromEntries(cells.map((text, i) => [ids[i], [{ text }]])) }))
+  };
+}
+
+/**
+ * Worked examples of a fee, with the owner's own rates to replace: the figures show the arithmetic, never a promise,
+ * and every amount is a bracketed placeholder until the firm writes its own.
+ */
+export const feeTable = () =>
+  table(
+    [{ label: 'What you ask us to do' }, { label: 'How it is charged' }, { label: 'Example', align: 'end' }],
+    [
+      ['A first conversation', 'No charge', '[amount]'],
+      ['A written financial plan', 'A fixed fee, agreed before we start', '[amount]'],
+      ['Putting the plan in place', 'A fixed fee for each recommendation you take up', '[amount]'],
+      ['Ongoing advice and yearly review', 'A yearly fee, agreed in writing and shown in every review', '[amount] a year']
+    ]
+  );
+
+/** Portfolios by level of risk, with no figures: what each is for, how it is built and how much it can move. */
+export const investmentTable = () =>
+  table(
+    [{ label: 'Portfolio' }, { label: 'Who it is for' }, { label: 'Mostly held in' }, { label: 'Level of risk' }],
+    [
+      ['Preserve', 'Money needed within a few years', 'Cash and high-quality bonds', 'Lower'],
+      ['Steady', 'Income in retirement, with some growth', 'Bonds, with a share of shares', 'Lower'],
+      ['Balanced', 'Long-term saving with room for ups and downs', 'Shares and bonds in balance', 'Medium'],
+      ['Growth', 'Ten years or more, and a steady head', 'Mostly shares, worldwide', 'Higher'],
+      ['Long horizon', 'Money for the next generation', 'Shares, worldwide', 'Higher']
+    ]
+  );
