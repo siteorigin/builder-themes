@@ -102,6 +102,8 @@
 	// A required question with no choices could not be answered, and an optional one asks nothing.
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
+	// The heading rail is there only with something in it; without it the form stands alone at the start.
+	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
 
@@ -450,21 +452,23 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', so_o?.container]}>
-		<div class="so-form__intro">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-			<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
-			{#if has(heading)}
-				{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-				{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-				{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-				{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-				{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-				{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
+		{#if intro}
+			<div class="so-form__intro">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
+				{#if has(heading)}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+					{/if}
 				{/if}
-			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
-		</div>
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
 		<div class="so-form__panel so-surface">
 			<!-- Why the form cannot send yet, said first, so nobody fills it in before reading it. -->
 			{#if !ready}<div class="so-form__messages"><p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p></div>{/if}
@@ -596,16 +600,21 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The heading as a rail beside the form from desktops up, above it before then. */
+	/* The heading as a rail beside the form from desktops up, above it before then. With no heading, the form alone at
+	   a reading width, at the start. */
 	.so-form__inner {
 		display: grid;
+		grid-template-columns: minmax(0, var(--so-container-reading));
 		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	.so-form__inner:where(.so-form__inner--split) {
+		grid-template-columns: minmax(0, 1fr);
+	}
 	@media (min-width: 1024px) {
-		.so-form__inner {
+		.so-form__inner:where(.so-form__inner--split) {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
@@ -638,9 +647,10 @@
 		text-transform: var(--so-text-h2-transform, none);
 		overflow-wrap: break-word;
 	}
+	/* The eyebrow tight to the heading, the lead a small step under it, as the section intros beside it. */
 	.so-form__lead {
 		max-width: 30em;
-		margin-block-start: var(--so-space-xs);
+		margin-block-start: calc(var(--so-space-sm) - var(--so-space-xs));
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -649,13 +659,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.so-form--tone-inverse) .so-form__lead {
-		color: var(--so-color-on-inverse);
-		opacity: 0.82;
-	}
-	@media (min-width: 1024px) {
-		.so-form__lead {
-			margin-block-start: var(--so-space-md);
-		}
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 
 	/*
@@ -724,9 +728,10 @@
 		color: var(--so-form-ink);
 		font: inherit;
 	}
+	/* Full-strength muted ink: a placeholder is read, so it keeps 4.5:1 on the field. */
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
-		opacity: 0.85;
+		opacity: 1;
 	}
 	.so-form__control:where(textarea) {
 		min-height: calc(5lh + 2 * var(--so-space-xs) + 2px);
@@ -822,9 +827,8 @@
 		margin-block-start: calc((1lh - 1.1em) / 2);
 		border: 1.5px solid currentColor;
 		border-radius: var(--so-radius-pill, 999px);
-		font-size: 0.8em;
+		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-h2-weight);
-		line-height: 1;
 	}
 
 	/* Choices: the group's legend is the question, each answer a row at least 44 px tall, all of it the target. */
@@ -999,7 +1003,7 @@
 	/* design-lint-allow selector-weight: outweighs the theme's hover and press of a button while sending */
 	.so-form__send[aria-disabled='true'] {
 		cursor: progress;
-		background: var(--so-btn-bg);
+		background: var(--so-btn-bg, var(--so-surface-ink, var(--so-color-brand)));
 		transform: none;
 		translate: none;
 	}

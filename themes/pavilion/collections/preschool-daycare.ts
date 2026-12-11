@@ -111,7 +111,8 @@ export const PRESCHOOL_AGE_GROUPS_LAYOUT = collectionLayout(
       { name: 'Age groups', styles: { base: { layout: 'grid', columns: 3, gap: tok('space.xl'), ...WIDTH }, tablet: { columns: 2 }, phone: { columns: 1 } } },
       [loop]
     );
-    const section = b.el('entries', 'section', { name: 'Entries', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [row]);
+    // The cards follow the index's own heading directly, as the other indexes' leads do.
+    const section = b.el('entries', 'section', { name: 'Entries', styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [row]);
     const note = b.place(
       'cta.banner',
       {

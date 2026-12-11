@@ -25,12 +25,27 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing,
 		class: className = ''
 	} = $props();
 
-	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/**
+	 * Each step's title sits one level below the section's heading (Heading 6 at most), or at the heading's own level
+	 * when the section has no heading, so the outline skips none.
+	 */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasIntro || has(steps) || has(actionLabel) || !!so_editing);
+	/**
+	 * Four steps across at most on desktop: four or fewer share one row, and more wrap in rows of four, or of three
+	 * where that leaves fuller rows (five, six, nine).
+	 */
+	const across = $derived.by(() => {
+		const n = steps?.length ?? 0;
+		if (n <= 4) return 'row';
+		return n === 5 || n % 3 === 0 ? 'threes' : 'fours';
+	});
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -38,6 +53,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if shown}
 <section
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -56,7 +72,7 @@
 		</div>
 		<div class="steps__body">
 			{#if has(steps)}
-				<ol class="steps__list">
+				<ol class={['steps__list', `steps__list--${across}`]}>
 					{#each steps as step, index (step.id)}
 						<li class="steps__step">
 							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
@@ -78,6 +94,7 @@
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.steps--tone-default) {
@@ -114,7 +131,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-		max-width: 40rem;
+		max-width: 44em;
 	}
 	.steps__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -132,13 +149,18 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
+		max-width: 22em;
 	}
 	.steps__lead {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
 		max-width: 34em;
+	}
+	:where(.steps--tone-inverse) .steps__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 	.steps__body {
 		display: grid;
@@ -222,11 +244,27 @@
 			grid-auto-columns: minmax(0, 1fr);
 			--steps-gap: var(--so-space-lg);
 		}
+		/* More than four: rows of four (or three), each its own run of the rule, with room between the rows. */
+		:where(.steps--layout-default) .steps__list:where(.steps__list--fours, .steps__list--threes) {
+			grid-auto-flow: row;
+			row-gap: var(--so-space-2xl);
+		}
+		:where(.steps--layout-default) .steps__list:where(.steps__list--fours) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		:where(.steps--layout-default) .steps__list:where(.steps__list--threes) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::before {
 			inset-block: calc(var(--steps-marker) / 2) auto;
 			inset-inline: var(--steps-marker) calc(-1 * var(--steps-gap));
 			border-inline-start: 0;
 			border-block-start: 1px solid var(--steps-rule);
+		}
+		/* The rule ends at the last marker of each row rather than running off its end. */
+		:where(.steps--layout-default .steps__list--fours) .steps__step:where(:nth-child(4n))::before,
+		:where(.steps--layout-default .steps__list--threes) .steps__step:where(:nth-child(3n))::before {
+			content: none;
 		}
 		:where(.steps--layout-default) .steps__step {
 			grid-template-columns: minmax(0, 1fr);

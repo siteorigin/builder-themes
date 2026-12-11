@@ -97,5 +97,116 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"actions-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide before your first visit to the hall, with directions and access details",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		}
+	},
+	"long-actions": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "A longer action label that runs to several words",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action whose label is longer than most",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"band-short": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Come and meet us",
+			"lead": "The easiest way to find out what we are like is to visit.",
+			"primaryLabel": "Get in touch",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": ""
+		},
+		"variants": {
+			"layout": "band",
+			"tone": "muted"
+		}
+	},
+	"band-long": {
+		"props": {
+			"eyebrow": "Not sure yet?",
+			"heading": "Send us your question first, before you decide anything at all",
+			"lead": "Ask about access, children, parking or anything else on your mind. A volunteer reads every message and replies within two working days, usually sooner.",
+			"primaryLabel": "Contact us",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "band"
+		}
+	},
+	"band-inverse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Ready to help?",
+			"lead": "Tell us a little about yourself and when you are free.",
+			"primaryLabel": "Get in touch",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": ""
+		},
+		"variants": {
+			"layout": "band",
+			"tone": "inverse"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": ""
+		}
+	},
+	"link-cleared": {
+		"props": {
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		}
 	}
 }

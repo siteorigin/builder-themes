@@ -22,6 +22,7 @@
 		variant_tone = 'default',
 		variant_layout = 'panel',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -30,14 +31,24 @@
 		class: className = ''
 	} = $props();
 
-	/** Each route's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/**
+	 * Each route's title sits one level below the section's heading (Heading 6 at most), so the outline skips none; with
+	 * no heading shown, the titles take the heading's own level.
+	 */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	const count = $derived(Math.min(Math.max(items?.length ?? 0, 1), 4));
+	/** More than four routes in threes when they divide that way (six, nine), so the panel keeps whole rows. */
+	const threes = $derived((items?.length ?? 0) > 4 && (items?.length ?? 0) % 3 === 0);
+	/** Five routes as three over two from 900px, seven as four over three from 1200px, so no route has a row alone. */
+	const balanced = $derived(items?.length === 5 ? 'routes__list--five' : items?.length === 7 ? 'routes__list--seven' : false);
 	/** The Week layout reads the day and time first, on the rail; the others read them under the title. */
 	const week = $derived(variant_layout === 'week');
+	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasIntro || has(items) || !!so_editing);
 </script>
 
+{#if shown}
 <section
 	class={['routes', 'so-section', `routes--tone-${variant_tone}`, `routes--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -53,9 +64,9 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul role="list" class={['routes__list', `routes__list--count-${count}`, so_o?.list]}>
+			<ul role="list" class={['routes__list', `routes__list--count-${count}`, threes && 'routes__list--threes', balanced, so_o?.list]}>
 				{#each items as item (item.id)}
-					<li class={['routes__item', has(item.link) && 'routes__item--linked', has(item.linkLabel) && 'routes__item--labelled']}>
+					<li class={['routes__item', has(item.link) && 'routes__item--linked', has(item.link) && has(item.linkLabel) && 'routes__item--labelled']}>
 						<SoLink card="div" link={item.link} class={['routes__route', so_o?.route, so_oi?.[item.id]?.route]}>
 							<div class="routes__text">
 								{#if has(item.audience)}<p data-so-text={so_text?.('items.audience', item.id)} class={['routes__audience', so_o?.routeAudience, so_oi?.[item.id]?.routeAudience]}>{item.audience}</p>{/if}
@@ -71,10 +82,11 @@
 								</p>
 								{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['routes__description', so_o?.routeText, so_oi?.[item.id]?.routeText]}>{item.description}</p>{/if}
 							</div>
-							{#if has(item.link) || has(item.linkLabel)}
+							<!-- The action is a cue to the route's link: with nowhere to go, neither its words nor its arrow show. -->
+							{#if has(item.link)}
 								<div class="routes__go">
 									{#if has(item.linkLabel)}<span data-so-text={so_text?.('items.linkLabel', item.id)} class={['routes__action', so_o?.routeAction, so_oi?.[item.id]?.routeAction]}>{item.linkLabel}</span>{/if}
-									{#if has(item.link)}<span class="routes__arrow" aria-hidden="true"></span>{/if}
+									<span class="routes__arrow" aria-hidden="true"></span>
 								</div>
 							{/if}
 						</SoLink>
@@ -84,6 +96,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* The band: its own ground, from the core tokens. */
@@ -120,10 +133,11 @@
 		margin-inline: auto;
 	}
 
+	/* The eyebrow close over the heading, the lead a step further, as the theme's other section intros. */
 	.routes__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		max-width: 44em;
 	}
 	.routes__eyebrow {
@@ -143,6 +157,9 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
 		max-width: 22em;
+	}
+	.routes__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
 	}
 	.routes__lead {
 		font-family: var(--so-text-lead-family);
@@ -171,14 +188,39 @@
 		display: flex;
 		background: var(--routes-cell);
 	}
-	/* Beside each other from 900px, as many columns as routes (four wait for 1200px), unless the Rows layout stacks them. */
-	@media (min-width: 900px) {
+	/* Beside each other, unless the Rows layout stacks them: two or four routes make two columns from 768px, three wait
+	   for 900px to sit in a row, and four take a row of their own from 1200px. */
+	@media (min-width: 768px) {
 		:where(.routes--layout-panel) .routes__list--count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		:where(.routes--layout-panel) .routes__list--count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		:where(.routes--layout-panel) .routes__list--count-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (min-width: 900px) {
+		:where(.routes--layout-panel) .routes__list--count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
 	@media (min-width: 1200px) {
 		:where(.routes--layout-panel) .routes__list--count-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		:where(.routes--layout-panel) .routes__list--threes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+	/* More than four routes: a last row that would leave a cell in the rule's colour is closed by its last route. */
+	@media (min-width: 768px) and (max-width: 1199.98px) {
+		:where(.routes--layout-panel .routes__list--count-4) .routes__item:where(:last-child:nth-child(odd)) { grid-column: 1 / -1; }
+	}
+	@media (min-width: 1200px) {
+		:where(.routes--layout-panel .routes__list--count-4:not(.routes__list--threes)) .routes__item:where(:last-child:nth-child(4n + 1)) { grid-column: 1 / -1; }
+		:where(.routes--layout-panel .routes__list--count-4:not(.routes__list--threes)) .routes__item:where(:last-child:nth-child(4n + 2), :nth-last-child(2):nth-child(4n + 1)) { grid-column: span 2; }
+		:where(.routes--layout-panel .routes__list--count-4:not(.routes__list--threes)) .routes__item:where(:last-child:nth-child(4n + 3)) { grid-column: span 2; }
+	}
+	/* Five routes: three over two, on six tracks, from 900px. */
+	@media (min-width: 900px) {
+		:where(.routes--layout-panel) .routes__list--five { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+		:where(.routes--layout-panel .routes__list--five) .routes__item { grid-column: span 2; }
+		:where(.routes--layout-panel .routes__list--five) .routes__item:where(:nth-child(n + 4)) { grid-column: span 3; }
+	}
+	/* Seven routes: four over three, on twelve tracks, from 1200px. */
+	@media (min-width: 1200px) {
+		:where(.routes--layout-panel) .routes__list--seven { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+		:where(.routes--layout-panel .routes__list--seven) .routes__item { grid-column: span 3; }
+		:where(.routes--layout-panel .routes__list--seven) .routes__item:where(:nth-child(n + 5)) { grid-column: span 4; }
 	}
 
 	/* A route: its text, then its action and arrow. On a phone and in rows the arrow sits at the end of the row. */
@@ -273,7 +315,7 @@
 	}
 	.routes__arrow {
 		margin-inline-start: auto;
-		font-size: 1.375em;
+		font-size: var(--so-text-lead-size);
 		line-height: 1;
 	}
 	.routes__arrow::before {
@@ -283,6 +325,18 @@
 	/* Right to left, the arrow points the way the text runs. */
 	.routes__arrow:where(:dir(rtl)) {
 		scale: -1 1;
+	}
+
+	/* Below the wide layouts a labelled action keeps its arrow on its last word, as the theme's text buttons do: laid
+	   out inline, a label that wraps carries the arrow with it rather than leaving it at the far end of the card. */
+	@media (max-width: 899.98px) {
+		:where(.routes__item--labelled) .routes__go {
+			display: block;
+		}
+		:where(.routes__item--labelled) .routes__arrow {
+			margin-inline-start: var(--so-space-xs);
+			vertical-align: -0.05em;
+		}
 	}
 
 	/* Hover and focus belong to the routes that are links. */
@@ -303,47 +357,35 @@
 	}
 
 	/*
-	 * On wide screens the routes read as columns, and each part keeps to one row across them (a subgrid of five rows:
-	 * who it is for, title, times, sentence, action), so a title that wraps in one column never pushes that route's
-	 * times below its neighbours'. The action and arrow rest at the foot of each.
+	 * On wide screens the routes read as columns, each its own text from the top (who it is for, title, times, sentence),
+	 * so a sentence follows its own title however long a neighbour's runs. The action and arrow rest at the foot of each.
+	 * Two or four routes are columns from 768px, three from 900px.
 	 */
-	@media (min-width: 900px) {
-		.routes__item:where(.routes--layout-panel *) {
-			display: grid;
-			grid-row: span 5;
-			grid-template-rows: subgrid;
-			row-gap: 0;
+	@media (min-width: 768px) {
+		:where(.routes--layout-panel :is(.routes__list--count-2, .routes__list--count-4) .routes__item) :global(.routes__route) {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			padding: var(--so-space-xl) var(--so-space-lg);
 		}
+		.routes__text:where(.routes--layout-panel :is(.routes__list--count-2, .routes__list--count-4) *) {
+			flex: 1 0 auto;
+		}
+		:where(.routes--layout-panel :is(.routes__list--count-2, .routes__list--count-4)) .routes__go {
+			margin-block-start: var(--so-space-xl);
+		}
+	}
+	@media (min-width: 900px) {
 		:where(.routes--layout-panel .routes__item) :global(.routes__route) {
-			grid-row: 1 / -1;
-			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: subgrid;
-			row-gap: 0;
-			align-items: start;
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
 			padding: var(--so-space-xl) var(--so-space-lg);
 		}
 		.routes__text:where(.routes--layout-panel *) {
-			display: contents;
-		}
-		.routes__audience:where(.routes--layout-panel *) {
-			grid-row: 1;
-		}
-		.routes__title:where(.routes--layout-panel *) {
-			grid-row: 2;
-			margin-block-start: var(--so-space-xs);
-		}
-		.routes__facts:where(.routes--layout-panel *) {
-			grid-row: 3;
-			margin-block-start: var(--so-space-xs);
-		}
-		.routes__description:where(.routes--layout-panel *) {
-			grid-row: 4;
-			margin-block-start: var(--so-space-xs);
+			flex: 1 0 auto;
 		}
 		:where(.routes--layout-panel) .routes__go {
-			grid-row: 5;
-			grid-column: auto;
-			align-self: end;
 			margin-block-start: var(--so-space-xl);
 		}
 	}
@@ -355,11 +397,36 @@
 		}
 	}
 
-	/* The Rows layout, wide: the label beside the title and sentence, the arrow at the end of the row. */
+	/*
+	 * A tablet: three routes in the panel, and the Rows layout, read as rows the width of the panel rather than stacked
+	 * cards. Who it is for, the title and the sentence fill the row, the action and arrow at its end, a long label
+	 * wrapping there with the arrow kept beside it. From 900px three routes sit side by side and rows take their label
+	 * column.
+	 */
+	@media (min-width: 768px) and (max-width: 899.98px) {
+		:where(.routes--layout-rows .routes__item, .routes--layout-panel .routes__list--count-3 .routes__item) :global(.routes__route) {
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: var(--so-space-xl);
+			padding: var(--so-space-lg) var(--so-space-xl);
+		}
+		:where(.routes--layout-rows, .routes--layout-panel .routes__list--count-3) .routes__go {
+			display: flex;
+			gap: 0;
+			grid-column: 2;
+			max-width: 14rem;
+			margin-block-start: 0;
+		}
+	}
+
+	/*
+	 * The Rows layout, wide: the label in a narrow column beside the title and sentence, the action at the end of the
+	 * row. The label, the title and the action share the title's first baseline, so each row reads along one line. The
+	 * action's column is as wide as its words up to 14rem, where a long label wraps rather than squeezing the copy.
+	 */
 	@media (min-width: 900px) {
 		:where(.routes--layout-rows .routes__item) :global(.routes__route) {
-			grid-template-columns: 14em minmax(0, 1fr) auto;
-			align-items: start;
+			grid-template-columns: 10rem minmax(0, 1fr) fit-content(16rem);
+			align-items: baseline;
 			column-gap: var(--so-space-xl);
 			padding: var(--so-space-lg) var(--so-space-xl);
 		}
@@ -388,9 +455,9 @@
 		:where(.routes--layout-rows .routes__item--labelled) .routes__go {
 			grid-column: 3;
 			grid-row: 1 / span 3;
-			align-self: center;
 			margin-block-start: 0;
-			gap: var(--so-space-lg);
+			/* The arrow stays with its label, as it does on narrower screens. */
+			gap: var(--so-space-xs);
 		}
 	}
 
@@ -419,6 +486,13 @@
 		flex: 1 1 100%;
 		order: 0;
 		font-weight: inherit;
+	}
+	/* On a narrow phone the day always sits over its time, so every row starts the same way, short pair or long. */
+	@media (max-width: 479.98px) {
+		:where(.routes--layout-week) .routes__schedule {
+			flex-direction: column;
+			align-items: start;
+		}
 	}
 	:where(.routes--layout-week) .routes__day {
 		font-family: var(--so-text-h3-family);

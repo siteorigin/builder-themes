@@ -139,7 +139,7 @@ export const LISTING_LAYOUT = collectionLayout(
       },
       [loop]
     );
-    return [b.el('section', 'section', { name: 'Entries', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [row])];
+    return [b.el('section', 'section', { name: 'Entries', styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [row])];
   }
 );
 

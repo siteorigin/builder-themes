@@ -220,5 +220,20 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
 	}
 }

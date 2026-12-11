@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Schedule: the agenda. Each day is one ruled panel under its heading; each row is a time rail (tabular numerals,
-	 * with the length under the time and, where the row is narrow, the place under that), then the session: a label
+	 * with the length under the time and the place under that), then the session: a label
 	 * (a track or a kind of session), the title (the link to its page when it has one), who leads it and its details.
 	 * On a phone a row reads in that order as one column: there is never a multi-track matrix. A day's heading is
 	 * free text, so it carries no date chip.
@@ -27,6 +27,7 @@
 		variant_tone = 'default',
 		variant_layout = 'list',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -34,9 +35,13 @@
 		class: className = ''
 	} = $props();
 
-	/** Each day's heading sits one level below the section's (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const dayHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Each day's heading sits one level below the section's (Heading 6 at most), so the outline skips none; with no
+	 * heading shown, the days take the heading's level themselves. */
+	const dayHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	/** Each session's title sits one level below its day's heading (Heading 6 at most); a run with no day takes the
+	 * days' own level, so the titles are found by heading as the days are. */
+	const sessionHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(dayHeading)?.[1] ?? 2) + 1, 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/**
@@ -102,8 +107,11 @@
 		}
 		return runs;
 	});
+	/** A schedule with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasIntro || has(days) || has(actionLabel) || !!so_editing);
 </script>
 
+{#if shown}
 <section
 	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -148,13 +156,13 @@
 												<div class="schedule__session">
 													{#if has(words(item.label))}<p data-so-text={so_text?.('items.label', item.id)} class={['schedule__label', so_o?.label]}>{item.label}</p>{/if}
 													{#if has(words(item.title))}
-														<p class={['schedule__title', so_o?.title]}>
+														<svelte:element this={has(day.label) ? sessionHeading : dayHeading} class={['schedule__title', so_o?.title]}>
 															{#if has(item.link)}
 																<SoLink link={item.link} appearance="plain" class="schedule__link"><span data-so-text={so_text?.('items.title', item.id)} class="schedule__link-text">{item.title}</span></SoLink>
 															{:else}
 																<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
 															{/if}
-														</p>
+														</svelte:element>
 													{/if}
 													{#if has(words(item.people))}<p data-so-text={so_text?.('items.people', item.id)} class={['schedule__people', so_o?.people]}>{item.people}</p>{/if}
 													{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}
@@ -174,6 +182,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.schedule--tone-default) {
@@ -238,6 +247,10 @@
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
 		max-width: 34em;
+		color: var(--so-color-muted);
+	}
+	:where(.schedule--tone-inverse) .schedule__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 
 	.schedule__body {
@@ -284,8 +297,10 @@
 		row-gap: var(--so-space-2xs);
 		padding: var(--so-space-md);
 	}
+	/* The session's lines keep together at the top when the rail beside it runs taller. */
 	.schedule__session {
 		display: grid;
+		align-content: start;
 		row-gap: var(--so-space-2xs);
 		min-width: 0;
 	}
@@ -296,9 +311,11 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: var(--so-space-sm);
+		column-gap: calc(2 * var(--so-space-sm));
 		row-gap: var(--so-space-2xs);
 		min-width: 0;
+		/* Clips the place's hairline when the place wraps under the time (below). */
+		overflow: clip;
 	}
 	.schedule__time {
 		display: flex;
@@ -382,9 +399,17 @@
 	.schedule__details {
 		color: var(--schedule-quiet);
 	}
-	/* On one line with the time, the place follows a short hairline rather than a character standing in for one. */
+	/* On one line with the time, the place follows a short hairline rather than a character standing in for one. The
+	   hairline sits in the gap before the place, so when the place wraps under the time it falls outside the rail's
+	   start edge and is clipped there, leaving no rule beside a line of its own. */
 	.schedule__place:where(:not(:first-child)) {
-		padding-inline-start: var(--so-space-sm);
+		position: relative;
+	}
+	.schedule__place:where(:not(:first-child))::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: calc(-1 * var(--so-space-sm) - 0.5px);
 		border-inline-start: 1px solid var(--schedule-rule);
 	}
 	.schedule__details {
@@ -414,9 +439,8 @@
 			flex-direction: column;
 			align-items: start;
 		}
-		.schedule__place:where(:not(:first-child)) {
-			padding-inline-start: 0;
-			border-inline-start: 0;
+		.schedule__place:where(:not(:first-child))::before {
+			content: none;
 		}
 		.schedule__session {
 			grid-column: 2;
@@ -426,24 +450,11 @@
 			margin-block-start: 0;
 		}
 	}
-	/* A wide panel (one day under another, on a desktop): the place takes the end of the row instead. */
+	/* A wide panel (one day under another, on a desktop): a wider rail, the place still under the time, beside the
+	   session it belongs to rather than out at the panel's far edge. */
 	@container schedule-day (min-width: 48rem) {
 		.schedule__item {
-			grid-template-columns: 8.5rem minmax(0, 1fr) minmax(0, 12rem);
-		}
-		.schedule__when {
-			display: contents;
-		}
-		.schedule__time {
-			grid-column: 1;
-			grid-row: 1;
-			align-self: start;
-		}
-		.schedule__place {
-			grid-column: 3;
-			grid-row: 1;
-			align-self: start;
-			text-align: end;
+			grid-template-columns: 8.5rem minmax(0, 1fr);
 		}
 	}
 

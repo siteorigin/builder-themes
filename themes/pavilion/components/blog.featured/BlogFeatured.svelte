@@ -7,10 +7,12 @@
 	 * is a heading one level below the section's (and set a step smaller than it when the section has a heading of its
 	 * own), and comes before the picture in the markup, so it is what a screen reader meets first; an optional "more"
 	 * cue (Read the story) names where the card goes. The compact layout keeps the picture to a third of the card beside
-	 * the text from tablets up, and puts the text first on a phone, for a story that supports a page rather than leads it.
+	 * the text from tablets up, and on a phone sets it above the text as a wide strip, so it reads as this entry's
+	 * picture, for a story that supports a page rather than leads it.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
-	 * `entry` pins; the component only draws it, and nothing when there is none.
+	 * `entry` pins; the component only draws it. With none it draws nothing at all, so a heading never stands over an
+	 * empty space; the editor still shows the section's words, so there is something to select and fill.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -30,6 +32,7 @@
 		variant_tone = 'default',
 		variant_layout = 'image-left',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -58,8 +61,11 @@
 	const today = new Date().toISOString().slice(0, 10);
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Each post's title sits one level below the section's heading (Heading 6 at most); with no heading shown, the
+	 * titles take the heading's level themselves, so the outline skips none. */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const shown = $derived(entries.length > 0 || !!so_editing);
 </script>
 
 {#snippet chip(when, over)}
@@ -69,58 +75,60 @@
 	</span>
 {/snippet}
 
-<section
-	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id}
-	data-appear={so_appear}
-	data-appear-stagger={so_stagger}
->
-	<div class={['featured-post__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class="featured-post__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if entries.length}
-			<ul role="list" class={['featured-post__list', so_o?.list]}>
-				{#each entries as item (item.id)}
-					{@const when = chipOf(item)}
-					<li class="featured-post__item">
-						<article class={['featured-post__card', 'so-surface', so_o?.card]}>
-							<div class={['featured-post__body', so_o?.cardBody]}>
-								{#if !has(item.image) && when}<div class="featured-post__flag">{@render chip(when, false)}</div>{/if}
-								{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<svelte:element this={itemHeading} class={['featured-post__name', has(heading) && 'featured-post__name--sub']}>
-									<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
-								</svelte:element>
-								{#if has(item.dateLabel) || has(item.byline)}
-									<p class={['featured-post__meta', so_o?.cardMeta]}>
-										{#if has(item.dateLabel)}
-											<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
-										{/if}
-										{#if has(item.byline)}<span>{item.byline}</span>{/if}
-									</p>
-								{/if}
-								{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if has(moreLabel)}<p data-so-text={so_text?.('moreLabel')} class={['featured-post__more', so_o?.cardMore]}>{moreLabel}<span class="featured-post__arrow" aria-hidden="true"></span></p>{/if}
-							</div>
-							{#if has(item.image)}
-								<div class="featured-post__media">
-									<SoImage image={item.image} sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" class={['featured-post__image', so_o?.cardImage]} />
-									{#if when}{@render chip(when, true)}{/if}
+{#if shown}
+	<section
+		class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
+		<div class={['featured-post__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class="featured-post__intro">
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if entries.length}
+				<ul role="list" class={['featured-post__list', so_o?.list]}>
+					{#each entries as item (item.id)}
+						{@const when = chipOf(item)}
+						<li class="featured-post__item">
+							<article class={['featured-post__card', 'so-surface', so_o?.card]}>
+								<div class={['featured-post__body', so_o?.cardBody]}>
+									{#if !has(item.image) && when}<div class="featured-post__flag">{@render chip(when, false)}</div>{/if}
+									{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+									<svelte:element this={itemHeading} class={['featured-post__name', has(heading) && 'featured-post__name--sub']}>
+										<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+									</svelte:element>
+									{#if has(item.dateLabel) || has(item.byline)}
+										<p class={['featured-post__meta', so_o?.cardMeta]}>
+											{#if has(item.dateLabel)}
+												<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+											{/if}
+											{#if has(item.byline)}<span>{item.byline}</span>{/if}
+										</p>
+									{/if}
+									{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+									{#if has(moreLabel)}<p data-so-text={so_text?.('moreLabel')} class={['featured-post__more', so_o?.cardMore]}>{moreLabel}<span class="featured-post__arrow" aria-hidden="true"></span></p>{/if}
 								</div>
-							{/if}
-						</article>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+								{#if has(item.image)}
+									<div class="featured-post__media">
+										<SoImage image={item.image} sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" class={['featured-post__image', so_o?.cardImage]} />
+										{#if when}{@render chip(when, true)}{/if}
+									</div>
+								{/if}
+							</article>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.featured-post {
@@ -350,11 +358,11 @@
 		inset: 0;
 		z-index: 1;
 	}
-	:where(.featured-post__card) :global(.featured-post__title):where(:focus-visible) {
+	:where(.featured-post__card) :global(.featured-post__title:where(:focus-visible)) {
 		outline: none;
 	}
 	/* The ring is drawn inside the card, on its own surface, so it keeps its contrast whatever the band's tone. */
-	.featured-post__card:where(:has(a:focus-visible)) {
+	.featured-post__card:where(:has(:global(a.featured-post__title:focus-visible))) {
 		outline: 2px solid var(--so-color-focus);
 		outline-offset: -4px;
 	}
@@ -388,13 +396,10 @@
 	 * Image left: side by side from tablets up, the picture on the left whichever way the text runs; an entry without a
 	 * picture has its text across the whole card. The picture takes exactly its share of what the card's gap leaves.
 	 */
-	/* Compact, on a phone: the text first, the picture after it, wider than tall. */
+	/* Compact, on a phone: the picture above the text as the other layouts have it, wider than tall. */
 	@media (max-width: 767.98px) {
 		.featured-post__card:where(.featured-post--layout-compact *) {
 			gap: var(--so-space-md);
-		}
-		.featured-post__media:where(.featured-post--layout-compact *) {
-			order: 0;
 		}
 		:where(.featured-post--layout-compact) :global(.featured-post__image) {
 			aspect-ratio: 2/1;

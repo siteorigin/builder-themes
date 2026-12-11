@@ -3,8 +3,9 @@
 	 * Call to action: a calm ruled panel with an eyebrow, a heading, a line of copy, one primary button and an optional
 	 * text link. Its tone colours the panel rather than the band (the band stays the page's ground); the inverse tone is
 	 * the closing band. By default the copy and the action sit side by side from desktop up; "start" stacks them; "band"
-	 * drops the panel and lets the tone colour the whole band, edge to edge under one hairline, with the action set
-	 * right after the copy (not out at the far edge), which is how a kit's page ends above the dark footer: in the soft
+	 * drops the panel and lets the tone colour the whole band, edge to edge under one hairline, with the action at the
+	 * band's end edge on the copy's last line, wherever the copy ends, which is how a kit's page ends above the dark
+	 * footer: in the soft
 	 * tone it reads as the last ask of the page, never as a second dark block on the footer. There is no progress
 	 * meter or amount: it asks, it does not claim.
 	 */
@@ -23,6 +24,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -32,9 +34,15 @@
 	} = $props();
 
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	/** An action shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
+	const hasPrimary = $derived(has(primaryLabel) && has(primaryLink));
+	const hasSecondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const hasActions = $derived(hasPrimary || hasSecondary);
+	/** A banner with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasCopy || hasActions || !!so_editing);
 </script>
 
+{#if shown}
 <section
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -53,10 +61,10 @@
 			{/if}
 			{#if hasActions}
 				<div class={['cta__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
+					{#if hasPrimary}
 						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
 					{/if}
-					{#if has(secondaryLabel)}
+					{#if hasSecondary}
 						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
 					{/if}
 				</div>
@@ -64,6 +72,7 @@
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	/* The band is the page's own ground whatever the tone, so it keeps the theme's colours for what is drawn on it, and
@@ -128,6 +137,7 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 		margin-block-end: calc(var(--so-space-xs) - var(--so-space-sm));
 	}
@@ -146,11 +156,15 @@
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		max-width: 32em;
 	}
 	:where(.cta--tone-default, .cta--tone-muted) .cta__lead {
 		color: var(--so-color-muted);
+	}
+	:where(.cta--tone-inverse) .cta__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 
 	/* One primary action, and a quieter text link: stacked on a phone, in a row from tablet up. */
@@ -164,10 +178,10 @@
 	:where(.cta__actions) :global(.cta__action) {
 		width: 100%;
 	}
+	/* The text link keeps the base stylesheet's inline layout, so a label that wraps keeps its arrow on its last word;
+	   padding gives it a 44 px target around one line. */
 	:where(.cta__actions) :global(.cta__link) {
-		min-height: 44px;
-		display: inline-flex;
-		align-items: center;
+		padding-block: calc((44px - 1lh) / 2);
 	}
 	@media (min-width: 768px) {
 		.cta__panel {
@@ -211,41 +225,47 @@
 			padding: 0;
 		}
 	}
-	/* From desktop the band sets the action right after the copy, both on the copy's last line. */
+	/* From desktop the band sets the copy at the start and the action at the band's end edge, both on the copy's last
+	   line, so the action keeps one place from page to page however long the copy runs; long labels wrap rather than
+	   squeeze the copy. With no copy the action keeps the start. */
 	@media (min-width: 1024px) {
 		.cta__panel:where(.cta--layout-band *) {
-			flex-direction: row;
-			align-items: flex-end;
-			justify-content: flex-start;
-			gap: var(--so-space-xl);
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+			column-gap: var(--so-space-2xl);
 		}
-		/* The copy is as wide as its words (up to a reading measure), so a short ask keeps its action close. */
 		.cta__copy:where(.cta--layout-band *) {
-			flex: 0 1 auto;
 			max-width: 40rem;
+		}
+		.cta__actions:where(.cta--layout-band .cta__copy + *) {
+			justify-content: flex-end;
+			max-width: 24rem;
 		}
 	}
 
-	/* From desktop the default layout sets the action beside the copy, a hairline between them. */
+	/* From desktop the default layout sets the copy at the panel's start and the actions at its end edge, a hairline
+	   beside them, as the band ends at the container's end edge: the panel is balanced however short or long the copy
+	   runs. The actions are capped, so long labels wrap instead of squeezing the copy; with no copy they keep the start. */
 	@media (min-width: 1024px) {
 		:where(.cta--layout-default) .cta__panel {
-			flex-direction: row;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
 			align-items: center;
-			justify-content: space-between;
 			gap: var(--so-space-2xl);
 		}
-		:where(.cta--layout-default) .cta__copy {
-			flex: 1 1 0;
-		}
 		:where(.cta--layout-default) .cta__actions {
-			flex: 0 0 auto;
 			flex-direction: column;
 			align-items: flex-start;
 			gap: var(--so-space-sm);
-			padding-inline-start: var(--so-space-2xl);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 			align-self: stretch;
 			justify-content: center;
+		}
+		/* The hairline divides the copy from the actions, so it is drawn only when there is copy before them. */
+		:where(.cta--layout-default .cta__copy) + .cta__actions {
+			max-width: 22rem;
+			padding-inline-start: var(--so-space-2xl);
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 		}
 	}
 </style>

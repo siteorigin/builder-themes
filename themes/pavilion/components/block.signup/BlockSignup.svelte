@@ -538,8 +538,8 @@
 		--so-form-ink: var(--so-color-text);
 		--so-form-muted: var(--so-color-muted);
 		--so-form-field: var(--so-color-surface);
-		/* A control's edge, not a hairline: 3:1 against the field and the panel. */
-		--so-form-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		/* A control's edge, not a hairline: 3:1 against the field and the panel, the soft panel included, in every variation. */
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 65%, transparent);
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 80%, transparent);
 		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
 		--so-form-rule: var(--so-color-border);

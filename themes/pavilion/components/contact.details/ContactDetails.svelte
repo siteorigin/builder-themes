@@ -57,7 +57,7 @@
 					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
 						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} /></div>
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
+						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="contact__value">{item.value}</SoLink>
 					</li>
 				{/each}
 			</ul>
@@ -132,6 +132,10 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.contact--tone-inverse) .contact__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 
 	/* The ruled list: one hairline round it, one between methods. */
@@ -178,18 +182,18 @@
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
-		font-family: var(--so-text-h3-family);
+		/* Body type, as the practical-information panel sets its values: the two often sit one above the other. */
+		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
-	/* A value with a destination reads as a link; the rest is plain text. */
+	/* A value with a destination is the theme's text link, its underline at full strength as on the info panel. */
 	:where(.contact__list) :global(a.contact__value) {
-		text-decoration: underline;
-		text-decoration-thickness: max(1px, 0.0625em);
-		text-underline-offset: 0.2em;
-		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+		text-decoration-color: currentColor;
 		/* A full 44px target; the negative margin hands the room back to the row. */
 		min-height: 44px;
 		margin-block: -0.4rem;

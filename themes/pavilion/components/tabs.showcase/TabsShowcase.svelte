@@ -32,8 +32,11 @@
 	} = $props();
 
 	const uid = $props.id();
-	/** Each panel's heading sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * Each panel's heading sits one level below the section's heading (Heading 6 at most), or at the
+	 * heading's own level when the section has no heading, so the outline skips none.
+	 */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 
 	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
 	let chosen = $state(null);
@@ -184,31 +187,36 @@
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-md);
 	}
-	/* The rule the chosen tab's bar sits on; a row too long for the screen scrolls sideways. */
+	/*
+	 * The rule the chosen tab's bar sits on. Tabs that don't fit wrap onto another line, and a label too long for the
+	 * panel wraps within its tab, so the rail never runs wider than the screen.
+	 */
 	.tabs__rail {
 		padding-inline: var(--so-space-md);
 		border-block-end: 1px solid var(--so-color-border);
 	}
 	.tabs__list {
 		display: flex;
-		flex-wrap: nowrap;
+		flex-wrap: wrap;
 		align-items: stretch;
 		margin-block-end: -1px;
 		margin-inline: calc(-1 * var(--so-space-xs));
-		overflow-x: auto;
 	}
 	:where(.tabs__list) :global(.tabs__tab) {
 		--so-btn-fg: var(--so-color-muted);
 		display: flex;
 		align-items: center;
-		flex-shrink: 0;
+		flex: 0 1 auto;
+		min-width: 0;
+		max-width: 100%;
 		min-height: 48px;
+		padding-block: var(--so-space-xs);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-h3-tracking);
-		white-space: nowrap;
+		overflow-wrap: anywhere;
 		color: var(--so-color-muted);
 	}
 	@media (min-width: 768px) {

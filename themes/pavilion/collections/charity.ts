@@ -18,7 +18,7 @@ import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { TAP_TARGET, entryNeighbours } from './dated';
+import { TAP_TARGET, agendaIntro, entryNeighbours } from './dated';
 
 
 /** The page width the index sits in, centred. */
@@ -192,9 +192,9 @@ export const CHARITY_ROLE_LAYOUT = collectionLayout(
 
 
 /** The line under the index's own heading (the page's h1 is the collection's name, which the generator draws). */
+// Every index opens the same way (the dated indexes' opening): the lead tucked under the heading at the reading width.
 function lead(b: ContentBuilder, text: string): string {
-  const line = b.text('lead', 'p', text, { name: 'Introduction', styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), ...WIDTH } } });
-  return b.el('lead-section', 'section', { name: 'Introduction section', styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [line]);
+  return agendaIntro(b, text);
 }
 
 /** One archive card: an optional picture, category, title and summary, the whole card one link to the entry. */
@@ -233,7 +233,7 @@ function entries(b: ContentBuilder, cardId: string, columns: number, name: strin
   const loop = `${cardId}-loop`;
   b.nodes[loop] = { id: loop, kind: 'repeat', name: `${name} on this page`, list: { $archive: true }, children: [cardId] } as unknown as PackNode & never;
   const grid = b.el(`${cardId}-grid`, 'div', { name, styles: { base: { layout: 'grid', columns, gap: tok('space.lg'), ...WIDTH }, tablet: { columns: Math.min(columns, 2) }, phone: { columns: 1 } } }, [loop]);
-  return b.el(`${cardId}-section`, 'section', { name: `${name} list`, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [grid]);
+  return b.el(`${cardId}-section`, 'section', { name: `${name} list`, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [grid]);
 }
 
 export const CHARITY_PROGRAMMES_INDEX_LAYOUT = collectionLayout(

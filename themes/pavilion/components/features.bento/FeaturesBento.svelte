@@ -3,7 +3,9 @@
 	 * Feature bento: one ruled panel with a featured cell (a picture over its text, or a typographic cell on a dark
 	 * ground when it has no picture) beside a two-column set of ruled text cells, each with a title, a description,
 	 * an optional text link and an optional picture. The featured cell leads the list, and sits at the start or the
-	 * end side on wide screens. Tablets put it across the top; a phone stacks everything as ruled rows.
+	 * end side on wide screens, beside two rows of text cells at most; any more run four across beneath it, a last row
+	 * that does not fill the panel sharing it equally. Tablets put
+	 * it across the top; a phone stacks everything as ruled rows.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -31,14 +33,53 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing,
 		class: className = ''
 	} = $props();
 
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** The text cells beside the featured one, two to a row. */
-	const cardRows = $derived(Math.max(1, Math.ceil((items?.length ?? 0) / 2)));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * The featured cell is left off the published page when its title, text, link and picture are all cleared; the
+	 * editor keeps it, to be filled. Without it the text cells run four across from the top.
+	 */
+	const hasFeatured = $derived(
+		has(featured?.title) || has(featured?.description) || has(featured?.linkLabel) || has(featured?.image)
+	);
+	const showFeatured = $derived(hasFeatured || !!so_editing);
+	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasIntro || showFeatured || has(items));
+	/**
+	 * How many text cells sit beside the featured one on wide screens: two rows of two, or one row when there are five,
+	 * so the other three share a row beneath rather than one of them running alone across the panel.
+	 */
+	const besideCount = (n) => (n === 5 ? 2 : 4);
+	/** The rows of text cells beside the featured one on wide screens, two cells to a row. */
+	const cardRows = $derived(Math.min(besideCount(items?.length ?? 0) / 2, Math.max(1, Math.ceil((items?.length ?? 0) / 2))));
+	/**
+	 * How many of the twelve wide-screen tracks a text cell takes. The first four (two of five) sit two to a row beside
+	 * the featured cell (three tracks each, the featured cell taking the other six), the rest four to a row beneath it. A cell left
+	 * alone beside the featured one widens to fill its row; beneath, a last row that does not fill the panel shares it
+	 * equally (three a third each, two half each), and one left over turns the last five cells into a row of three and
+	 * a pair rather than one cell stretched across the panel. A single cell beneath stays across the row.
+	 */
+	const wideSpan = (i, n) => {
+		const beside = showFeatured ? besideCount(n) : 0;
+		if (i < beside) return i === n - 1 && i % 2 === 0 ? 6 : 3;
+		const rest = n - beside;
+		const lastRow = rest % 4 || 4;
+		const j = i - beside;
+		if (lastRow === 1 && rest > 1) {
+			if (j >= rest - 2) return 6;
+			return j >= rest - 5 ? 4 : 3;
+		}
+		if (j < rest - lastRow) return 3;
+		return 12 / lastRow;
+	};
+	/**
+	 * Each card's title sits one level below the section's heading (Heading 6 at most), or at the heading's own level
+	 * when the section has no heading, so the outline skips none.
+	 */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -46,6 +87,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if shown}
 <section
 	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -60,7 +102,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<ul class={['bento__grid', so_o?.grid]} style:--bento-rows={cardRows}>
+		{#if showFeatured || has(items)}
+		<ul class={['bento__grid', !showFeatured && 'bento__grid--plain', so_o?.grid]} style:--bento-rows={cardRows}>
+			{#if showFeatured}
 			<li class={['bento__featured', !has(featured?.image) && 'bento__featured--type', so_o?.featured]}>
 				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
 					<div class={['bento__body', so_o?.featuredBody]}>
@@ -75,8 +119,9 @@
 					<SoImage image={featured.image} eager={so_eager} sizes="auto, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
 				{/if}
 			</li>
-			{#each items as item (item.id)}
-				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
+			{/if}
+			{#each items as item, i (item.id)}
+				<li class={['bento__card', `bento__card--span-${wideSpan(i, items.length)}`, so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
@@ -90,8 +135,10 @@
 				</li>
 			{/each}
 		</ul>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* The band, and the panel's lines (the 1px gaps between cells) and cells, opaque on every tone. */
@@ -125,10 +172,11 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The eyebrow close over the heading, the lead a step further, as the theme's other section intros. */
 	.bento__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		max-width: 44em;
 	}
 	.bento__eyebrow {
@@ -149,6 +197,9 @@
 		text-transform: var(--so-text-h2-transform);
 		max-width: 22em;
 	}
+	.bento__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
+	}
 	.bento__lead {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -159,7 +210,7 @@
 		max-width: 34em;
 	}
 	:where(.bento--tone-inverse) .bento__lead {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 
 	/* One panel: the featured cell and the text cells, ruled by the gaps between them. */
@@ -240,9 +291,13 @@
 		background: var(--bento-type-ground);
 		color: var(--so-color-on-inverse);
 	}
+	/* The statement reads from the top of the cell with its link a step after its words, so a cell that runs beside two
+	   tall rows never holds a block of empty dark ground between the copy and its link; any spare height falls below. */
 	:where(.bento__featured--type) .bento__body {
-		justify-content: flex-end;
 		padding: var(--so-space-lg);
+	}
+	:where(.bento__featured--type .bento__body) :global(.bento__link) {
+		margin-block-start: var(--so-space-xs);
 	}
 	:where(.bento__featured--type) .bento__title {
 		font-family: var(--so-text-h2-family);
@@ -270,6 +325,13 @@
 		.bento__card:where(:last-child:nth-child(even)) {
 			grid-column: span 2;
 		}
+		/* No featured cell: the text cells start the list, so the one left alone is an odd one. */
+		:where(.bento__grid--plain) .bento__card:where(:last-child:nth-child(even)) {
+			grid-column: auto;
+		}
+		:where(.bento__grid--plain) .bento__card:where(:last-child:nth-child(odd)) {
+			grid-column: span 2;
+		}
 		.bento__body {
 			padding: var(--so-space-xl);
 		}
@@ -281,27 +343,39 @@
 		}
 	}
 
-	/* Wide: the featured cell takes two of four columns and every row beside it; the text cells fill the rest. */
+	/*
+	 * Wide: twelve tracks, so a last row of any length can share the panel equally. The featured cell takes half and
+	 * every row beside it; the text cells fill the rest, a quarter each unless their row is shared (wideSpan, above).
+	 */
 	@media (min-width: 1024px) {
 		.bento__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		.bento__featured {
-			grid-column: 1 / 3;
+			grid-column: 1 / 7;
 			grid-row: 1 / span var(--bento-rows);
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
-			grid-column: 3 / 5;
+			grid-column: 7 / 13;
 		}
 		.bento__card {
-			grid-column: span 1;
+			grid-column: span 3;
 		}
-		.bento__card:where(:last-child:nth-child(even)) {
-			grid-column: span 2;
+		.bento__card:where(.bento__card--span-4) {
+			grid-column: span 4;
 		}
+		.bento__card:where(.bento__card--span-6) {
+			grid-column: span 6;
+		}
+		.bento__card:where(.bento__card--span-12) {
+			grid-column: 1 / -1;
+		}
+		/* The picture fills whatever height the rows beside it give, cropped, from a floor of its own; it grows from
+		   nothing rather than from its own proportions, so a tall picture never stretches the rows. */
 		:where(.bento__featured) :global(.bento__featured-image) {
 			aspect-ratio: auto;
-			flex: 1 1 auto;
+			flex: 1 1 0;
+			height: 0;
 			min-height: 18rem;
 		}
 		:where(.bento__featured--type) .bento__body {

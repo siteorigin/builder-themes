@@ -228,5 +228,77 @@
 				}
 			]
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": ""
+		}
+	},
+	"labels-without-values": {
+		"props": {
+			"eyebrow": "Admissions",
+			"heading": "Fees, hours and places",
+			"lead": "At your visit we go through fees, opening hours, places for your child’s age group and our registration, with what is included. Ask about places when you first get in touch, too.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Fees",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Opening hours",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Places",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Registration and inspection",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

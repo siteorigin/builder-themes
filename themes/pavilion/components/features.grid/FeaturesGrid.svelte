@@ -3,7 +3,9 @@
 	 * Features as one ruled panel of columns: an eyebrow, a heading and supporting copy, then a white panel divided by
 	 * hairlines into cells, each with an icon (or a small picture), a title, a description and an optional text link.
 	 * Two, three or four columns, or the heading pinned beside a two-column panel. A phone stacks the cells as ruled
-	 * rows; a last row that does not fill the panel stretches its cells across it, so no cell is left empty.
+	 * rows; a last row that does not fill the panel shares it out equally among its cells, so no cell is left empty, and a
+	 * cell that would be left alone in it takes a pair with the one before instead. A single
+	 * feature is a panel of one cell at a reading width, at the start, rather than a cell stretched across the band.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -24,12 +26,18 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing,
 		class: className = ''
 	} = $props();
 
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/**
+	 * Each card's title sits one level below the section's heading (Heading 6 at most), or at the heading's own level
+	 * when the section has no heading, so the outline skips none.
+	 */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasIntro || has(items) || !!so_editing);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -37,6 +45,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if shown}
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -52,7 +61,7 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['features__grid', so_o?.grid]}>
+			<ul class={['features__grid', items.length === 1 && 'features__grid--single', so_o?.grid]}>
 				{#each items as item (item.id)}
 					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if has(item.image)}
@@ -71,6 +80,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* The band: its own ground, from the core tokens. The panel's lines are the 1px gaps between its cells. */
@@ -103,10 +113,11 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The eyebrow close over the heading, the lead a step further, as the theme's other section intros. */
 	.features__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		max-width: 44em;
 	}
 	.features__eyebrow {
@@ -127,6 +138,9 @@
 		text-transform: var(--so-text-h2-transform);
 		max-width: 22em;
 	}
+	.features__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
+	}
 	.features__lead {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -137,7 +151,7 @@
 		max-width: 34em;
 	}
 	:where(.features--tone-inverse) .features__lead {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 
 	/* The panel: one hairline round it, one between every pair of cells. */
@@ -161,7 +175,7 @@
 		background: var(--features-cell);
 	}
 	:where(.features__card) :global(.features__icon) {
-		font-size: 1.4em;
+		font-size: var(--so-text-lead-size);
 		color: var(--features-label);
 	}
 	:where(.features__card) :global(.features__image) {
@@ -224,32 +238,59 @@
 		}
 	}
 
-	/* Three columns from 1024px. */
+	/*
+	 * Three columns from 1024px, each four of twelve tracks, so the cells of a last row that does not fill the panel
+	 * share it equally: two left over take half each, and one left over turns the last four cells into two pairs
+	 * (seven as three, two and two) rather than one cell stretched across the panel.
+	 */
 	@media (min-width: 1024px) {
 		:where(.features--layout-default) .features__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
-		:where(.features--layout-default) .features__card:where(:last-child:nth-child(3n + 1)) {
-			grid-column: span 3;
+		:where(.features--layout-default) .features__card {
+			grid-column: span 4;
 		}
-		:where(.features--layout-default) .features__card:where(:last-child:nth-child(3n + 2)) {
-			grid-column: span 2;
+		:where(.features--layout-default) .features__card:where(
+			:nth-child(3n + 1):nth-last-child(2),
+			:last-child:nth-child(3n + 2),
+			:nth-child(3n + 1):nth-last-child(4),
+			:nth-child(3n + 2):nth-last-child(3),
+			:nth-child(3n + 3):nth-last-child(2),
+			:last-child:nth-child(3n + 4)
+		) {
+			grid-column: span 6;
 		}
 	}
 
-	/* Four columns from 1200px, when a cell still has room for a sentence. */
+	/*
+	 * Four columns from 1200px, when a cell still has room for a sentence: each three of twelve tracks, so a last row of
+	 * three takes a third each and of two half each, and one left over turns the last five cells into a row of three
+	 * and a pair (five as three and two, nine as four, three and two).
+	 */
 	@media (min-width: 1200px) {
 		:where(.features--layout-four-columns) .features__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
-		:where(.features--layout-four-columns) .features__card:where(:last-child:nth-child(4n + 1)) {
-			grid-column: span 4;
-		}
-		:where(.features--layout-four-columns) .features__card:where(:last-child:nth-child(4n + 2)) {
+		:where(.features--layout-four-columns) .features__card {
 			grid-column: span 3;
 		}
-		:where(.features--layout-four-columns) .features__card:where(:last-child:nth-child(4n + 3)) {
-			grid-column: span 2;
+		:where(.features--layout-four-columns) .features__card:where(
+			:nth-child(4n + 1):nth-last-child(3),
+			:nth-child(4n + 2):nth-last-child(2),
+			:last-child:nth-child(4n + 3),
+			:nth-child(4n + 1):nth-last-child(5),
+			:nth-child(4n + 2):nth-last-child(4),
+			:nth-child(4n + 3):nth-last-child(3)
+		) {
+			grid-column: span 4;
+		}
+		:where(.features--layout-four-columns) .features__card:where(
+			:nth-child(4n + 1):nth-last-child(2),
+			:last-child:nth-child(4n + 2),
+			:nth-child(4n + 4):nth-last-child(2),
+			:last-child:nth-child(4n + 5)
+		) {
+			grid-column: span 6;
 		}
 	}
 
@@ -270,5 +311,15 @@
 		:where(.features--layout-sticky-split .features__inner) > .features__grid {
 			grid-column: span calc(12 - var(--features-split));
 		}
+	}
+
+	/* One feature: one cell at a reading width, at the start of the band, whatever the layout's columns. */
+	.features__grid:where(.features__grid--single) {
+		grid-template-columns: minmax(0, 1fr);
+		width: 100%;
+		max-width: var(--so-container-reading);
+	}
+	:where(.features__grid--single) .features__card {
+		grid-column: auto;
 	}
 </style>

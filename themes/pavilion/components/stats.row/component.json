@@ -193,6 +193,9 @@
 									"kind": "element",
 									"id": "md-figure",
 									"tag": "div",
+									"when": {
+										"$item": "value"
+									},
 									"children": [
 										{
 											"kind": "element",

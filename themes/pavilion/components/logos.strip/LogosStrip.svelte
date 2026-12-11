@@ -28,12 +28,17 @@
 		class: className = ''
 	} = $props();
 
-	const shown = $derived(has(logos) || !!so_editing);
+	/** A logo shows its picture, else its name; one with neither is left out of the published row. */
+	const filled = (logo) => has(logo.logo) || has(logo.name);
+	const shown = $derived((logos ?? []).some(filled) || !!so_editing);
+	/** A label longer than two lines of its narrow column would read as a column of small bold text beside the row, so it
+	 * goes above the row instead. */
+	const longLabel = $derived(has(heading) && String(heading).trim().length > 36);
 </script>
 
 {#if shown}
 	<section
-		class={['logos', 'so-section', `logos--tone-${variant_tone}`, `logos--layout-${variant_layout}`, so_o?.root, className]}
+		class={['logos', 'so-section', `logos--tone-${variant_tone}`, `logos--layout-${variant_layout}`, longLabel && 'logos--long-label', so_o?.root, className]}
 		id={so_id}
 		data-appear={so_appear}
 		data-appear-stagger={so_stagger}
@@ -43,13 +48,15 @@
 			{#if has(logos)}
 				<ul class={['logos__row', so_o?.row]}>
 					{#each logos as logo (logo.id)}
-						<li class="logos__item">
-							{#if has(logo.logo)}
-								<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-							{:else}
-								<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-							{/if}
-						</li>
+						{#if filled(logo) || so_editing}
+							<li class="logos__item">
+								{#if has(logo.logo)}
+									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+								{:else}
+									<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+								{/if}
+							</li>
+						{/if}
 					{/each}
 				</ul>
 			{/if}
@@ -135,7 +142,8 @@
 		line-height: 1.2;
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
-		color: color-mix(in srgb, var(--so-color-text) 62%, transparent);
+		/* The muted ink, quieter than the text and still readable on every ground (4.5:1 and over). */
+		color: var(--so-color-muted);
 		overflow-wrap: break-word;
 	}
 	:where(.logos--tone-inverse) .logos__wordmark {
@@ -159,7 +167,7 @@
 		color: var(--so-color-text);
 	}
 	:where(.logos--layout-ticker) .logos__wordmark {
-		color: color-mix(in srgb, var(--so-color-text) 62%, transparent);
+		color: var(--so-color-muted);
 		opacity: 1;
 	}
 	:where(.logos--layout-ticker) :global(.logos__image) {
@@ -185,6 +193,16 @@
 		}
 		:where(.logos--layout-ticker) .logos__heading {
 			flex: none;
+		}
+		/* A long label sits above the row, on the row's start edge, at a reading measure. */
+		:where(.logos--long-label) .logos__inner {
+			flex-direction: column;
+			align-items: stretch;
+			gap: var(--so-space-md);
+		}
+		:where(.logos--long-label) .logos__heading {
+			flex: none;
+			max-width: 36em;
 		}
 	}
 	@media (min-width: 1024px) {

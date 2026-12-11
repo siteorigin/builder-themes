@@ -85,11 +85,14 @@
 		return out;
 	});
 	const named = $derived(has(siteName));
+	// Social links are drawn only where they lead somewhere; the base row is drawn only when it has something to hold.
+	const socialLinks = $derived((Array.isArray(social) ? social : []).filter((item) => has(item?.link)));
+	const hasBase = $derived(has(copyright) || has(legal) || socialLinks.length > 0);
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
-		<div class={['footer__columns', so_o?.columns]}>
+		<div class={['footer__columns', columns.length < 2 && 'footer__columns--few', so_o?.columns]}>
 			<div class="footer__lead">
 				<div class="footer__identity">
 					{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
@@ -141,29 +144,29 @@
 			{/if}
 		</div>
 		{@render slot_newsletter?.()}
-		<div class="footer__base">
-			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-			{#if has(legal)}
-				<ul class="footer__legal">
-					{#each legal as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(social)}
-				<ul class="footer__social">
-					{#each social as item (item.id)}
-						{#if has(item.link)}
+		{#if hasBase}
+			<div class="footer__base">
+				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
+				{#if has(legal)}
+					<ul class="footer__legal">
+						{#each legal as item (item.id)}
+							<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+						{/each}
+					</ul>
+				{/if}
+				{#if socialLinks.length}
+					<ul class="footer__social">
+						{#each socialLinks as item (item.id)}
 							<li>
 								<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
 									<SoIcon name={item.icon} />
 								</SoLink>
 							</li>
-						{/if}
-					{/each}
-				</ul>
-			{/if}
-		</div>
+						{/each}
+					</ul>
+				{/if}
+			</div>
+		{/if}
 	</div>
 </footer>
 
@@ -473,6 +476,14 @@
 		}
 		.footer__nav--1 {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		/* One column of links or none: the identity and contact take the room the other columns would, so an address or an
+		   email keeps to a line or two, and the one list keeps a column's width at the end. */
+		:where(.footer__columns--few) .footer__lead {
+			grid-column: 1 / span 7;
+		}
+		:where(.footer__columns--few) .footer__nav {
+			grid-column: 9 / -1;
 		}
 		:where(.footer--layout-minimal) .footer__columns {
 			display: flex;

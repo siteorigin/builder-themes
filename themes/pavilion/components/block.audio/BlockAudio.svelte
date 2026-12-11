@@ -159,7 +159,7 @@
 	:where(.audio-block--tone-card, .audio-block--tone-inverse) .audio-block__summary {
 		padding-inline: var(--so-space-md);
 	}
-	/* The chevron: drawn, so it needs no icon, and turned when the transcript is open. */
+	/* The chevron: drawn, so it needs no icon; it flips at once when the transcript opens, with no motion. */
 	.audio-block__summary::after {
 		content: '';
 		flex: none;
@@ -174,11 +174,6 @@
 	:where(.audio-block__transcript[open]) .audio-block__summary::after {
 		margin-block: 0.2em 0;
 		transform: rotate(-135deg);
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.audio-block__summary::after {
-			transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
-		}
 	}
 	:where(.audio-block--tone-card, .audio-block--tone-inverse) :global(.audio-block__transcript-text) {
 		padding: var(--so-space-2xs) var(--so-space-md) var(--so-space-md);

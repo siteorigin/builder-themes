@@ -21,6 +21,7 @@
 		variant_layout = 'beside',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -33,12 +34,20 @@
 	const rows = $derived((items ?? []).filter((item) => has(item.value)));
 	/** A value's lines: a new line in the text is a line break in the panel. */
 	const lines = (value) => String(value ?? '').split(/\r?\n/).filter((line) => line.trim() !== '');
+	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasIntro || rows.length > 0 || has(actionLabel) || !!so_editing);
+	/**
+	 * Only the heading and lead to show (every row empty, no action): they take the section alone at the reading
+	 * measure rather than the start columns beside a blank panel. While editing the layout holds, so the rows can be filled.
+	 */
+	const introOnly = $derived(hasIntro && rows.length === 0 && !has(actionLabel) && !so_editing);
 </script>
 
 {#snippet value(text)}{#each lines(text) as line, i (i)}{#if i > 0}<br />{/if}{line}{/each}{/snippet}
 
+{#if shown}
 <section
-	class={['info', 'so-section', `info--tone-${variant_tone}`, `info--layout-${variant_layout}`, so_o?.root, className]}
+	class={['info', 'so-section', `info--tone-${variant_tone}`, `info--layout-${variant_layout}`, !hasIntro && 'info--bare', introOnly && 'info--intro-only', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['info__inner', so_o?.container]}>
@@ -74,6 +83,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.info {
@@ -104,10 +114,11 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The eyebrow close over the heading, the lead a step further, as the theme's other section intros. */
 	.info__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		max-width: 44em;
 	}
 	.info__eyebrow {
@@ -126,6 +137,9 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
+	}
+	.info__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
 	}
 	.info__lead {
 		font-family: var(--so-text-lead-family);
@@ -170,6 +184,7 @@
 	.info__value {
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
+		font-variant-numeric: tabular-nums;
 		min-width: 0;
 	}
 	/* The row's padding gives the link its room: it is a fingertip tall without moving the text. */
@@ -177,6 +192,8 @@
 		display: inline-block;
 		/* A full-strength underline: on the panel it is the only sign that the row can be tapped. */
 		text-decoration-color: currentColor;
+		/* Tabular figures widen the hyphens and dots of an email address or a web address; a link keeps the face's own. */
+		font-variant-numeric: normal;
 		padding-block: 0.4em;
 		margin-block: -0.4em;
 	}
@@ -213,5 +230,24 @@
 		:where(.info--layout-beside) .info__actions {
 			grid-area: action;
 		}
+		/* With no heading or lead beside it, the panel starts on the container's edge at a reading width, rather than
+		   sitting in the end columns beside nothing. */
+		:where(.info--layout-beside.info--bare) .info__inner {
+			display: flex;
+		}
+		:where(.info--layout-beside.info--bare) .info__list {
+			width: 100%;
+			max-width: var(--so-container-reading);
+		}
+		:where(.info--layout-beside.info--intro-only) .info__inner {
+			display: flex;
+		}
+	}
+	/* The intro alone: one column at the reading measure, its lead running the full width of it. */
+	:where(.info--intro-only) .info__intro {
+		max-width: var(--so-container-reading);
+	}
+	:where(.info--intro-only) .info__lead {
+		max-width: none;
 	}
 </style>

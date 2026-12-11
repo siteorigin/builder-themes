@@ -311,5 +311,132 @@
 				}
 			]
 		}
+	},
+	"no-pictures-mixed": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Rows with no pictures",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Weekday mornings",
+					"title": "A much longer row title that runs over two or three lines in its column",
+					"text": "Short text.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "",
+					"title": "Short title",
+					"text": "A longer passage that runs to three or four sentences, to show how a ruled row holds more text than its title. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A longer text link that wraps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Label only",
+					"title": "Title with no text",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "",
+					"title": "Last row",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A link with no text above it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"some-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "With a picture",
+					"title": "A row with its picture",
+					"text": "A sentence or two about the row beside its picture.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Without one",
+					"title": "A row with no picture",
+					"text": "A sentence or two about this row, which has no picture and is laid out as a ruled row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "With a picture",
+					"title": "Another pictured row",
+					"text": "A sentence or two about the third row.",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

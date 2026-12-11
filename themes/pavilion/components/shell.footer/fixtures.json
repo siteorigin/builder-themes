@@ -490,5 +490,12 @@
 			"legal": [],
 			"social": []
 		}
+	},
+	"no-small-print": {
+		"props": {
+			"copyright": "",
+			"legal": [],
+			"social": []
+		}
 	}
 }

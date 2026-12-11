@@ -80,10 +80,11 @@ const ALL_PANELS = (root = '') => {
  * A theme's stylesheet starts with its own title line, then this, then any rules of its own.
  */
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+/* No smooth scrolling: an in-page jump lands at once, as the theme's motion is colour and underline feedback only. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
    reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+@media (prefers-reduced-motion: reduce) { :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -143,8 +144,9 @@ img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
 /* A heading that is one link (an entry's title in a list) gives it the house's 44px touch area, without moving the line. */
 :where(h1, h2, h3, h4, h5, h6) > a:only-child { padding-block: max(1px, (46px - 1lh) / 2); }
-/* So do the linked names in a summary list's value (a session's speakers), each its own 44px box. */
-:where(dd > .so-rich) a { display: inline-flex; align-items: center; min-height: 44px; }
+/* So do the linked names in a summary list's value (a session's speakers): each reaches 44px, and an equal negative
+   margin gives the space back, so a linked row is as compact as the plain rows around it. */
+:where(dd > .so-rich) a { display: inline-block; padding-block: max(0px, (44px - 1lh) / 2); margin-block: min(0px, (1lh - 44px) / 2); }
 /* A phone number or email address keeps its own order inside right-to-left text: what the link says decides which
    way it runs, so "+1 555 0134" reads left to right while an Arabic "Call us" still reads right to left. */
 a:is([href^='tel:' i], [href^='mailto:' i]) { unicode-bidi: plaintext; }
@@ -164,6 +166,8 @@ ${SURFACES}
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
 .so-skip-link { position: absolute; inset-inline-start: 12px; top: 12px; transform: translateY(calc(-100% - 24px)); z-index: 100; padding: 10px 16px; border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
 .so-skip-link:focus { transform: none; }
+/* Its ring is drawn inside it in the page's ground, so it reads on the dark pill whatever lies behind (the notice band). */
+.so-skip-link:focus-visible { outline: 2px solid var(--so-color-background); outline-offset: -5px; }
 
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links take the surrounding text colour, so they stay readable on every section tone. */
@@ -318,6 +322,9 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge. The arrow stays put: a hover answers with the underline, not movement. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
+/* On a touch screen a text link's target is the house's 44px: padding grows the box and an equal negative margin gives
+   the space back, so the line it sits on does not move. A component that sizes its own link keeps its own rule. */
+@media (pointer: coarse) { .so-btn--text { padding-block: max(0px, calc((44px - 1lh) / 2)); margin-block: min(0px, calc((1lh - 44px) / 2)); } }
 .so-btn--text::after { content: '→'; content: '→' / ''; margin-inline-start: 0.4em; }
 :is(a, button).so-btn--text:hover { text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; }
 /* Right to left, the arrow points the way the text runs. */

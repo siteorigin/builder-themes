@@ -23,6 +23,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -33,8 +34,11 @@
 
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
+	// Cleared of everything (and with no background picture), a published page leaves the section out; the editor keeps it.
+	const shown = $derived(hasContent || !!so_px?.root || !!so_editing);
 </script>
 
+{#if shown}
 <section
 	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -68,6 +72,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hero {

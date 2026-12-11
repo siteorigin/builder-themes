@@ -30,6 +30,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi = undefined,
 		so_o = undefined,
 		so_px = undefined,
@@ -40,14 +41,20 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	/** An action shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
+	const hasPrimary = $derived(has(primaryLabel) && has(primaryLink));
+	const hasSecondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const hasActions = $derived(hasPrimary || hasSecondary);
 	/** Only the facts that say something: an empty value hides its cell, label and all. */
 	const factRows = $derived((facts ?? []).filter((fact) => has(fact?.value)));
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note) || factRows.length > 0);
 	// No picture chosen: no frame either, and the copy takes the page's width as a statement.
 	const pictured = $derived(!!image?.src);
+	/** A hero with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasCopy || pictured || !!so_editing);
 </script>
 
+{#if shown}
 <section
 	class={[
 		'hero',
@@ -98,10 +105,10 @@
 				{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if hasPrimary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
+						{#if hasSecondary}
 							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="plain" class={['hero__action', 'hero__route', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
@@ -116,6 +123,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hero {
@@ -232,6 +240,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 		white-space: pre-line;
 		text-wrap: pretty;
+		font-variant-numeric: tabular-nums;
 	}
 	:where(.hero--tone-muted, .hero--tone-inverse) .hero__facts,
 	:where(.hero--tone-muted, .hero--tone-inverse) .hero__fact:where(:not(:first-child)) {
@@ -269,18 +278,23 @@
 		letter-spacing: var(--so-text-button-tracking);
 		text-align: start;
 	}
+	/* A route with no primary button before it: its words, not its padding, are what the eye measures from, so it is
+	   pulled into its padding to sit a button's step from the facts and the note, its 44 px target kept. */
+	:where(.hero__actions) :global(.hero__route:where(:only-child)) {
+		margin-block: -0.8em;
+	}
 	:where(.hero__actions) :global(.hero__route)::after {
 		display: inline-block;
 		content: '→';
 		content: '→' / '';
 		margin-inline-start: 0.4em;
 	}
-	:where(.hero__actions) :global(.hero__route):where(:dir(rtl))::after {
+	:where(.hero__actions) :global(.hero__route:where(:dir(rtl)))::after {
 		content: '←';
 		content: '←' / '';
 	}
 	@media (hover: hover) {
-		:where(.hero__actions) :global(.hero__route):where(:hover) {
+		:where(.hero__actions) :global(.hero__route:where(:hover)) {
 			color: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 			text-decoration: underline;
 			text-underline-offset: 0.2em;
@@ -348,6 +362,18 @@
 	}
 	:where(.hero--type) .hero__content {
 		max-width: 52rem;
+	}
+	/* No picture and no facts: nothing stands beside the statement, so from desktop the heading takes a statement's
+	   measure across the page, its lines balanced, rather than the split's column; the lead and the note below keep
+	   their reading measure. */
+	@media (min-width: 1024px) {
+		:where(.hero--type:not(.hero--facts)) .hero__content {
+			max-width: none;
+		}
+		:where(.hero--type:not(.hero--facts)) .hero__heading {
+			max-width: 20em;
+			text-wrap: balance;
+		}
 	}
 
 	/* On a phone each fact is one row, the label in a narrow column beside its value, so the facts cost three short lines
@@ -466,6 +492,15 @@
 		:where(.hero--type.hero--facts) .hero__fact-value {
 			font-size: var(--so-text-lead-size);
 			line-height: 1.35;
+		}
+		/* On a dark ground the card is the inverse panel, a shade off the ground with a light hairline, so its words keep
+		   the ground's light ink rather than sitting light on a white card. */
+		:where(.hero--tone-inverse.hero--type.hero--facts) .hero__facts {
+			background: color-mix(in srgb, var(--so-color-on-inverse) 5%, var(--so-color-inverse));
+			border-color: color-mix(in srgb, var(--so-color-on-inverse) 20%, var(--so-color-inverse));
+		}
+		:where(.hero--tone-inverse.hero--type.hero--facts) .hero__fact:where(:not(:first-child)) {
+			border-block-start-color: color-mix(in srgb, var(--so-color-on-inverse) 20%, var(--so-color-inverse));
 		}
 	}
 

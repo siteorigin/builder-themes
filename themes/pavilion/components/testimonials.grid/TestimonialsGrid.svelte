@@ -3,7 +3,9 @@
 	 * Testimonials, in Pavilion's language, and quiet: each quote on a hairline card, signed with a name, a role, where it
 	 * was given and an optional small portrait. A quote set large is a featured card across the whole grid, its quote in
 	 * the heading face. Optional by design: it is placed only with words someone has given leave to use, and its
-	 * defaults are placeholders that claim nothing.
+	 * defaults are placeholders that claim nothing. A last row of cards that does not fill the grid widens its cards to
+	 * fill it, so no gap is left beside them; in three columns a card that would be left alone takes a pair with the one
+	 * before instead (seven as three, two and two), so no ordinary card is stretched across the grid by itself.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -23,6 +25,35 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	/**
+	 * Where each ordinary card falls in its run (the cards between featured ones, which take a row of their own), so
+	 * the cards of a last row that does not fill the grid can share it out. In two columns a card alone takes the whole
+	 * row. In three, two left over take half each, and one left over makes the last four cards two pairs, half each;
+	 * only a run of a single card takes the whole row.
+	 */
+	const fills = $derived.by(() => {
+		const out = {};
+		const list = Array.isArray(items) ? items : [];
+		let start = 0;
+		list.forEach((item, i) => {
+			if (item.featured) {
+				start = i + 1;
+				return;
+			}
+			if (list[i + 1] && !list[i + 1].featured) return;
+			const run = i + 1 - start;
+			for (let k = start; k <= i; k++) {
+				const left = i - k;
+				out[list[k].id] = [
+					left === 0 && run % 2 === 1 && 'testimonials__card--fill-pairs',
+					run === 1 && 'testimonials__card--fill-threes',
+					((left < 2 && run % 3 === 2) || (left < 4 && run > 1 && run % 3 === 1)) && 'testimonials__card--half-threes'
+				];
+			}
+		});
+		return out;
+	});
 </script>
 
 <section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -43,6 +74,7 @@
 						class={[
 							'testimonials__card',
 							item.featured && 'testimonials__card--featured',
+							fills[item.id],
 							item.featured ? so_o?.featuredCard : so_o?.card,
 							item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
 						]}
@@ -139,8 +171,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.testimonials--tone-inverse) .testimonials__lead {
-		color: var(--so-color-on-inverse);
-		opacity: 0.82;
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 	@media (min-width: 1024px) {
 		.testimonials__lead {
@@ -170,6 +201,7 @@
 		margin: 0;
 	}
 	.testimonials__quote {
+		max-width: 40em;
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		overflow-wrap: break-word;
@@ -230,9 +262,26 @@
 			padding: var(--so-space-2xl);
 		}
 	}
+	/* Two columns: a card left alone at the end of its run takes the whole row. */
+	@container testimonials (min-width: 704px) and (max-width: 943.98px) {
+		.testimonials__card:where(.testimonials__card--fill-pairs) {
+			grid-column: 1 / -1;
+		}
+	}
+	/* Three columns (each two of six, so a pair left over can take half the row each); a card alone in its run takes
+	   the whole row. */
 	@container testimonials (min-width: 944px) {
 		.testimonials__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+		.testimonials__card {
+			grid-column: span 2;
+		}
+		.testimonials__card:where(.testimonials__card--half-threes) {
+			grid-column: span 3;
+		}
+		.testimonials__card:where(.testimonials__card--fill-threes, .testimonials__card--featured) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

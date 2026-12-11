@@ -72,5 +72,24 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"grid-four": {
+		"props": {
+			"heading": "What is on",
+			"count": 4
+		}
+	},
+	"grid-two-columns-three": {
+		"props": {
+			"heading": "What is on",
+			"count": 3,
+			"columns": "2"
+		}
+	},
+	"grid-single": {
+		"props": {
+			"heading": "What is on",
+			"count": 1
+		}
 	}
 }

@@ -136,7 +136,8 @@ const SPEAKER_LAYOUT = collectionLayout(
   },
   (b) => {
     const band = b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text') } } }, [
-      b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ layout: 'row', wrap: true, align: 'center', gap: tok('space.xl') }) } }, [
+      // On the page's start edge at the content width, as the session pages and every other detail page are.
+      b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ layout: 'row', wrap: true, align: 'center', gap: tok('space.xl'), maxWidth: tok('container.content') }) } }, [
         b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { aspectRatio: '1 / 1', objectFit: 'cover', radius: tok('radius.md'), customCss: 'width: 12rem; max-width: 100%' } }),
         b.el('who', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 18rem' } } }, [
           b.link('back', { type: 'collection', target: '@collection:speakers' }, 'All speakers', 'plain', {
@@ -153,8 +154,10 @@ const SPEAKER_LAYOUT = collectionLayout(
       ])
     ]);
     const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
-        b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' } })
+      b.el('column-width', 'div', { name: 'Content width', styles: { base: column({ maxWidth: tok('container.content') }) } }, [
+        b.el('column', 'div', { name: 'Reading column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.reading') } } }, [
+          b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' } })
+        ])
       ])
     ]);
     // The sessions collection is made after this one (it refers to the speakers), so its ID is named here, not its kit key.

@@ -3,7 +3,9 @@
 	 * Alternating rows: an eyebrow, a heading and supporting copy, then rows separated by a hairline, each a short
 	 * label, a title, text and an optional link beside a picture, the picture on whichever side the row says. The
 	 * shape of the pictures (landscape, square or wide) is the section's. A phone stacks each row with its picture
-	 * after the text; a missing picture leaves a quiet typographic panel, never an empty box.
+	 * after the text. A row with no picture is a ruled row from 768px: its label and title in the narrower first column,
+	 * its text and link in the wider second; only the editor's Edit view keeps a quiet frame in the picture's place, for a
+	 * picture to be dropped on.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -19,6 +21,7 @@
 		variant_shape = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -26,9 +29,16 @@
 		class: className = ''
 	} = $props();
 
-	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/**
+	 * Each row's title sits one level below the section's heading (Heading 6 at most), or at the heading's own level
+	 * when the section has no heading, so the outline skips none.
+	 */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	/** Whether a row shows a picture (or, in Edit, the frame one is dropped on). */
+	const pictured = (item) => !!item.image?.src || !!so_editing;
+	/** No row has a picture: the list is ruled rows throughout, one space between them. */
+	const textOnly = $derived(has(items) && !items.some(pictured));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -51,11 +61,12 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['alternating__rows', so_o?.rows]}>
+			<ul class={['alternating__rows', textOnly && 'alternating__rows--text', so_o?.rows]}>
 				{#each items as item (item.id)}
 					{@const pictureFirst = item.side === 'start'}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if pictureFirst}
+					{@const withPicture = pictured(item)}
+					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !withPicture && 'alternating__row--text', so_o?.row, so_oi?.[item.id]?.row]}>
+						{#if withPicture && pictureFirst}
 							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
@@ -66,7 +77,7 @@
 								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['alternating__link', so_o?.rowLink, so_oi?.[item.id]?.rowLink]}>{item.linkLabel}</SoLink>
 							{/if}
 						</div>
-						{#if !pictureFirst}
+						{#if withPicture && !pictureFirst}
 							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 					</li>
@@ -202,7 +213,7 @@
 	:where(.alternating--shape-wide .alternating__row) :global(.alternating__picture) {
 		aspect-ratio: 16 / 9;
 	}
-	/* No picture chosen: a quiet frame in the section's own tones. */
+	/* No picture chosen, in the editor's Edit view only: a quiet frame in the section's own tones. */
 	:where(.alternating__row) :global(.alternating__picture:where(.so-img--placeholder)) {
 		min-height: 0;
 		background: var(--so-color-surface-alt);
@@ -234,6 +245,56 @@
 			order: 0;
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			min-width: 0;
+		}
+
+		/*
+		 * A row with no picture is a ruled row: the label and title in the first column, the text and link in the
+		 * second, wider one, taking the Rows' split (the narrower share, so the title column never outgrows the
+		 * text). The title and the text each span into the next row, so neither column pushes the other's last line
+		 * down: the link follows the text, the title follows its label.
+		 */
+		:where(.alternating__row--text) .alternating__copy {
+			flex: 1 1 auto;
+			display: grid;
+			grid-template-columns:
+				calc((100% - var(--so-space-2xl)) * min(var(--alternating-split), 12 - var(--alternating-split)) / 12)
+				minmax(0, 1fr);
+			grid-template-rows: auto auto 1fr;
+			align-items: start;
+			justify-items: start;
+			column-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-sm);
+		}
+		:where(.alternating__row--text) .alternating__row-eyebrow {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		:where(.alternating__row--text) .alternating__title {
+			grid-column: 1;
+			grid-row: 2 / span 2;
+		}
+		/* No label: the title starts the row. */
+		:where(.alternating__row--text) .alternating__title:where(:first-child) {
+			grid-row: 1 / span 3;
+		}
+		:where(.alternating__row--text) .alternating__text {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+		:where(.alternating__row--text .alternating__copy) :global(.alternating__link) {
+			grid-column: 2;
+			grid-row: 3;
+		}
+		/* No text: the link starts the second column. */
+		:where(.alternating__row--text .alternating__copy) :global(.alternating__link:where(.alternating__title + *)) {
+			grid-row: 1 / span 3;
+		}
+		/* Ruled rows throughout: one space above and below each hairline, as on a phone. */
+		.alternating__rows:where(.alternating__rows--text) {
+			gap: var(--so-space-xl);
+		}
+		:where(.alternating__rows--text) .alternating__row {
+			padding-block-start: var(--so-space-xl);
 		}
 	}
 </style>

@@ -542,5 +542,58 @@
 		"variants": {
 			"layout": "days"
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": ""
+		}
+	},
+	"linked-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "9:30",
+					"length": "45 min",
+					"title": "Welcome and introductions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"place": "Main hall",
+					"label": "Plenary",
+					"people": "",
+					"details": ""
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "10:30",
+					"title": "Workshops in small groups",
+					"place": "Rooms 1 to 4",
+					"label": "",
+					"people": "",
+					"details": "Choose one on arrival."
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "18:00",
+					"title": "Supper together",
+					"place": "",
+					"label": "",
+					"people": "",
+					"details": ""
+				}
+			]
+		}
 	}
 }

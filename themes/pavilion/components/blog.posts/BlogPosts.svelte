@@ -13,8 +13,9 @@
 	 * A card without a picture keeps its place: when any entry has a picture, one without gets a typographic panel (the
 	 * title's first letter on a soft ground), and when none has, the cards are text alone with the chip inside.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them,
-	 * and nothing when there are none. The arrow follows the title's link and is hidden from screen readers, which hear
+	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them.
+	 * With none it draws nothing at all, so a heading never stands over an empty space; the editor still shows the
+	 * section's words, so there is something to select and fill. The arrow follows the title's link and is hidden from screen readers, which hear
 	 * the title's link once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -42,6 +43,7 @@
 		variant_tone = 'default',
 		variant_layout = 'grid',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -93,7 +95,13 @@
 	const initialOf = (item) => [...String(item.title ?? '').trim()][0] ?? '';
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/**
+	 * Each entry's title is a heading one level below the section's (Heading 6 at most), or at the section heading's own
+	 * level when the section has none, so the outline skips none.
+	 */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const shown = $derived(entries.length > 0 || !!so_editing);
 	const rows = $derived(variant_layout === 'text');
 	const feature = $derived(variant_layout === 'featured');
 	const beside = $derived(BESIDE.includes(variant_layout));
@@ -124,7 +132,9 @@
 {#snippet words(item, first, compact)}
 	<div class={['posts__body', so_o?.cardBody]}>
 		{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-		<SoLink link={item.pageLink} appearance="plain" class={['posts__title', first && 'posts__title--lead', so_o?.cardTitle]}>{item.title}</SoLink>
+		<svelte:element this={itemHeading} class="posts__name">
+			<SoLink link={item.pageLink} appearance="plain" class={['posts__title', first && 'posts__title--lead', so_o?.cardTitle]}>{item.title}</SoLink>
+		</svelte:element>
 		{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
 			<p class={['posts__meta', so_o?.cardMeta]}>
 				{#if showDate && has(item.dateLabel)}
@@ -173,58 +183,60 @@
 	</article>
 {/snippet}
 
-<section
-	class={[
-		'posts',
-		'so-section',
-		`posts--tone-${variant_tone}`,
-		`posts--layout-${variant_layout}`,
-		`posts--shape-${shape.replace('/', '-')}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id}
-	data-appear={so_appear}
-	data-appear-stagger={so_stagger}
->
-	<div class={['posts__inner', variant_layout === 'standard' && hasIntro && 'posts__inner--rail', so_o?.container]}>
-		{#if hasIntro}
-			<div class="posts__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if entries.length > 0}
-			{#if feature}
-				<div class="posts__feature">
-					{@render card(leadEntry, 0, true)}
-					{#if others.length > 0}
-						<ul class={['posts__list', 'posts__list--rows', so_o?.list]}>
-							{#each others as item (item.id)}
-								<li class="posts__item">{@render row(item, true)}</li>
-							{/each}
-						</ul>
+{#if shown}
+	<section
+		class={[
+			'posts',
+			'so-section',
+			`posts--tone-${variant_tone}`,
+			`posts--layout-${variant_layout}`,
+			`posts--shape-${shape.replace('/', '-')}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id}
+		data-appear={so_appear}
+		data-appear-stagger={so_stagger}
+	>
+		<div class={['posts__inner', variant_layout === 'standard' && hasIntro && 'posts__inner--rail', so_o?.container]}>
+			{#if hasIntro}
+				<div class="posts__intro">
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
-			{:else if rows}
-				<ul class={['posts__list', 'posts__list--rows', so_o?.list]}>
-					{#each entries as item (item.id)}
-						<li class="posts__item">{@render row(item, false)}</li>
-					{/each}
-				</ul>
-			{:else}
-				<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
-					{#each entries as item, index (item.id)}
-						<li class="posts__item">{@render card(item, index, false)}</li>
-					{/each}
-				</ul>
 			{/if}
-		{/if}
-	</div>
-</section>
+			{#if entries.length > 0}
+				{#if feature}
+					<div class="posts__feature">
+						{@render card(leadEntry, 0, true)}
+						{#if others.length > 0}
+							<ul class={['posts__list', 'posts__list--rows', so_o?.list]}>
+								{#each others as item (item.id)}
+									<li class="posts__item">{@render row(item, true)}</li>
+								{/each}
+							</ul>
+						{/if}
+					</div>
+				{:else if rows}
+					<ul class={['posts__list', 'posts__list--rows', so_o?.list]}>
+						{#each entries as item (item.id)}
+							<li class="posts__item">{@render row(item, false)}</li>
+						{/each}
+					</ul>
+				{:else}
+					<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
+						{#each entries as item, index (item.id)}
+							<li class="posts__item">{@render card(item, index, false)}</li>
+						{/each}
+					</ul>
+				{/if}
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.posts {
@@ -449,7 +461,12 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	/* The heading round each title only gives it its place in the outline; the title link carries the type. */
+	.posts__name {
+		font: inherit;
+	}
 	:where(.posts__body) :global(.posts__title) {
+		display: block;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -510,20 +527,49 @@
 		inset: 0;
 		z-index: 1;
 	}
-	:where(.posts__card, .posts__row) :global(.posts__title):where(:focus-visible) {
+	:where(.posts__card, .posts__row) :global(.posts__title:where(:focus-visible)) {
 		outline: none;
 	}
-	.posts__card:where(:has(a:focus-visible)),
-	.posts__row:where(:has(a:focus-visible)) {
+	.posts__card:where(:has(:global(a.posts__title:focus-visible))),
+	.posts__row:where(:has(:global(a.posts__title:focus-visible))) {
 		outline: 2px solid var(--so-color-focus);
 		outline-offset: 2px;
 	}
-	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
+	/* On a dark band the ring is drawn inside the card or row instead, on its own white surface, where it keeps its
+	   contrast (outside, the focus colour sits on the dark ground). A row at the panel's end follows its corners. */
+	:where(.posts--tone-inverse) .posts__card:where(:has(:global(a.posts__title:focus-visible))),
+	:where(.posts--tone-inverse) .posts__row:where(:has(:global(a.posts__title:focus-visible))) {
+		outline-offset: -4px;
+	}
+	:where(.posts__list--rows > .posts__item:first-child) .posts__row {
+		border-start-start-radius: var(--so-radius-md);
+		border-start-end-radius: var(--so-radius-md);
+	}
+	:where(.posts__list--rows > .posts__item:last-child) .posts__row {
+		border-end-start-radius: var(--so-radius-md);
+		border-end-end-radius: var(--so-radius-md);
+	}
+	/* The whole card, or row, is the title's target, so the title keeps to its own lines: none of the touch padding a
+	   heading's only link gets elsewhere, which would push it away from its category and date. */
+	:where(.posts__name) :global(a.posts__title) {
+		padding-block: 0;
+	}
+	/* A title that opens a page is underlined at rest, quietly, as a linked name or session is elsewhere in the theme, so
+	   a touch screen (no hover, and on a phone no arrow) still shows that an entry opens; the pointer darkens the line. */
+	:where(.posts__card, .posts__row) :global(a.posts__title) {
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+	}
+	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px): its box reaches above and
+	   below the line by as much as it falls short, so the words keep their place in the card. This rule is the title's
+	   only reach, in place of the one above. */
 	@media (max-width: 767.98px) {
-		:where(.posts__body) :global(a.posts__title) {
-			display: block;
-			min-height: 44px;
-			align-content: center;
+		:where(.posts__name) :global(a.posts__title) {
+			--posts-reach: max(0px, (44px - 1lh) / 2);
+			padding-block: var(--posts-reach);
+			margin-block: calc(-1 * var(--posts-reach));
 		}
 	}
 
@@ -594,24 +640,15 @@
 			border-color: transparent;
 		}
 		:where(.posts__card:hover, .posts__row:hover) :global(a.posts__title) {
-			text-decoration: underline;
-			text-underline-offset: 3px;
+			text-decoration-color: currentColor;
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.posts__card {
 			transition: border-color 160ms cubic-bezier(0.2, 0, 0, 1);
 		}
-		.posts__more::after,
-		.posts__arrow::after {
-			display: inline-block;
-			transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
-		}
-		@media (hover: hover) {
-			:where(.posts__card:hover) .posts__more::after,
-			:where(.posts__row:hover) .posts__arrow::after {
-				transform: translateX(3px);
-			}
+		:where(.posts__card, .posts__row) :global(a.posts__title) {
+			transition: text-decoration-color 160ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
 
@@ -696,9 +733,53 @@
 			padding: var(--so-space-md) var(--so-space-lg);
 		}
 	}
+	/*
+	 * Two across: a post left alone on the last row takes both columns, its picture beside its words at one column's
+	 * width, so it keeps the others' size rather than doubling it.
+	 */
+	@container posts (min-width: 704px) and (max-width: 943.98px) {
+		:where(.posts--layout-grid) .posts__item:where(:last-child:nth-child(odd):not(:first-child)) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-grid .posts__item:last-child:nth-child(odd):not(:first-child)) .posts__card:where(:has(.posts__media)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+			gap: var(--so-space-lg);
+		}
+	}
+	@container posts (min-width: 944px) {
+		:where(.posts--layout-grid .posts__list--columns-2) .posts__item:where(:last-child:nth-child(odd):not(:first-child)) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-grid .posts__list--columns-2 .posts__item:last-child:nth-child(odd):not(:first-child)) .posts__card:where(:has(.posts__media)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+			gap: var(--so-space-lg);
+		}
+	}
+	/*
+	 * Three across, each four of twelve tracks, so the posts of a last row that does not fill the section share it: two
+	 * left over take half each, and one left over turns the last four into two pairs (four as two and two, seven as
+	 * three, two and two).
+	 */
 	@container posts (min-width: 944px) {
 		:where(.posts--layout-grid) .posts__list:where(:not(.posts__list--columns-2)) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.posts--layout-grid .posts__list:not(.posts__list--columns-2)) .posts__item {
+			grid-column: span 4;
+		}
+		:where(.posts--layout-grid .posts__list:not(.posts__list--columns-2)) .posts__item:where(
+			:nth-child(3n + 1):nth-last-child(2),
+			:last-child:nth-child(3n + 2),
+			:nth-child(3n + 1):nth-last-child(4),
+			:nth-child(3n + 2):nth-last-child(3),
+			:nth-child(3n + 3):nth-last-child(2),
+			:last-child:nth-child(3n + 4)
+		) {
+			grid-column: span 6;
 		}
 		:where(.posts--layout-masonry) .posts__list:where(:not(.posts__list--columns-2)) {
 			column-count: 3;
@@ -729,12 +810,43 @@
 			padding: var(--so-space-lg);
 		}
 	}
+	/*
+	 * Four columns, each three of twelve tracks. A post that would be left alone on the last row instead makes the last
+	 * five a third wide each, a row of three and a pair from the start edge (five as three and two, nine as four, three
+	 * and two), so every card in them keeps one width and its picture one size.
+	 */
 	@container posts (min-width: 1200px) {
 		:where(.posts--layout-grid) .posts__list:where(.posts__list--columns-4) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.posts--layout-grid .posts__list--columns-4) .posts__item {
+			grid-column: span 3;
+		}
+		:where(.posts--layout-grid .posts__list--columns-4) .posts__item:where(
+			:nth-child(4n + 1):nth-last-child(5),
+			:nth-child(4n + 2):nth-last-child(4),
+			:nth-child(4n + 3):nth-last-child(3),
+			:nth-child(4n + 4):nth-last-child(2),
+			:last-child:nth-child(4n + 5)
+		) {
+			grid-column: span 4;
 		}
 		:where(.posts--layout-masonry) .posts__list:where(.posts__list--columns-4) {
 			column-count: 4;
+		}
+	}
+	/* A post that is the only one: a single card at the reading width, its picture beside its words, rather than one
+	   narrow column at the start of an empty grid. */
+	@container posts (min-width: 704px) {
+		:where(.posts--layout-grid) .posts__item:where(:only-child) {
+			grid-column: 1 / -1;
+			max-width: var(--so-container-reading);
+		}
+		:where(.posts--layout-grid .posts__item:only-child) .posts__card:where(:has(.posts__media)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+			gap: var(--so-space-lg);
 		}
 	}
 </style>

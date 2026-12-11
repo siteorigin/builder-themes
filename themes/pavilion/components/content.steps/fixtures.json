@@ -245,5 +245,70 @@
 			},
 			"markers": "icon"
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [],
+			"actionLabel": ""
+		}
+	},
+	"seven-steps": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Six short steps, each with a named person to ask.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you."
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve."
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round."
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment."
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three."
+				},
+				{
+					"id": "s6",
+					"icon": "circle-check",
+					"title": "A seventh step",
+					"description": "We check in after a month and again after three."
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		}
 	}
 }

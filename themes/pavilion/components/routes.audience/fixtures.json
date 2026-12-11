@@ -351,5 +351,242 @@
 				}
 			]
 		}
+	},
+	"five-routes": {
+		"props": {
+			"heading": "Five ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"audience": "For anyone not sure yet",
+					"title": "Ask us first",
+					"description": "Tell us what you are looking for and we will point you to the right place.",
+					"linkLabel": "Send us a question before you choose",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"rows-long-action": {
+		"props": {
+			"heading": "Choose a route",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit to the centre with a member of the team",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event.",
+					"linkLabel": "Volunteer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For schools, youth groups and community organisations",
+					"title": "Book a group visit for a class or club",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Plan a group session",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"label-without-link": {
+		"props": {
+			"heading": "Three ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"seven-routes": {
+		"props": {
+			"heading": "Seven ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"audience": "For anyone not sure yet",
+					"title": "Ask us first",
+					"description": "Tell us what you are looking for and we will point you to the right place.",
+					"linkLabel": "Send us a question before you choose",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"audience": "For businesses",
+					"title": "Partner with us",
+					"description": "Staff volunteering days and practical gifts.",
+					"linkLabel": "Talk to us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-7",
+					"audience": "For the press",
+					"title": "Ask for comment",
+					"description": "Who to call, and what we can speak about.",
+					"linkLabel": "Press contacts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
 	}
 }

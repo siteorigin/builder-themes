@@ -350,7 +350,8 @@
 		min-width: 0;
 		min-height: 48px;
 		padding: 0 var(--so-space-md);
-		border: 1px solid color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		/* A control's edge, not a hairline: 3:1 against the ground around it, the soft one included, in every variation. */
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 65%, transparent);
 		border-radius: var(--so-radius-button);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);

@@ -4,7 +4,8 @@
 	 * screen, a stack on a phone), each a small label, a value in the statistic style with an optional unit, and an
 	 * optional line of context, then a plain note on where the figures come from. Optional by design: a site places it
 	 * only with figures its owner can stand behind, and its defaults are placeholders that claim nothing.
-	 * Three layouts: four across, three across (wrapping), and the heading as a rail beside the figures in two columns.
+	 * Three layouts: up to four across (wrapping), three across (wrapping), and the heading as a rail beside the figures
+	 * in two columns.
 	 */
 	import { has } from '../runtime/util.js';
 
@@ -19,14 +20,37 @@
 		variant_layout = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	/**
+	 * The figures with a value: on the published page a figure whose value is blank is left out, label and all, since
+	 * a label over nothing claims nothing. The editor keeps every one, so a value can still be typed in.
+	 */
+	const figures = $derived(so_editing ? (items ?? []) : (items ?? []).filter((item) => has(item?.value)));
+	/**
+	 * Four across at most in the default layout: four or fewer figures share one row, and more wrap in rows of four,
+	 * or of three where that leaves fuller rows (five, six, nine). A lone figure is marked, to keep a column's width.
+	 */
+	const across = $derived.by(() => {
+		const n = figures.length;
+		if (n === 1) return 'one';
+		if (n <= 4) return 'row';
+		return n === 5 || n % 3 === 0 ? 'threes' : 'fours';
+	});
+	/**
+	 * The figures are the section: without them a heading only promises numbers that are not there, so the published
+	 * page leaves it off, whatever its words. The editor still shows it, to be filled.
+	 */
+	const shown = $derived(figures.length > 0 || !!so_editing);
 </script>
 
+{#if shown}
 <section
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -41,11 +65,11 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items) || has(note)}
+		{#if figures.length > 0 || has(note)}
 			<div class={['stats__body', so_o?.body]}>
-				{#if has(items)}
-					<dl class={['stats__grid', so_o?.grid]}>
-						{#each items as item (item.id)}
+				{#if figures.length > 0}
+					<dl class={['stats__grid', `stats__grid--${across}`, so_o?.grid]}>
+						{#each figures as item (item.id)}
 							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 								<dd>
@@ -62,6 +86,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.stats {
@@ -134,8 +159,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.stats--tone-inverse) .stats__lead {
-		color: var(--so-color-on-inverse);
-		opacity: 0.82;
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
 
 	/* The figures and their note; measured by their own width, so the panel lays out by the room it has. */
@@ -240,16 +264,35 @@
 		}
 	}
 
-	/* From 704 px of the panel's own width the figures sit side by side, the hairlines upright between them. */
+	/*
+	 * From 704 px of the panel's own width the figures sit side by side, the hairlines upright between them: up to four
+	 * to a row (a row of four or fewer shares the width), wrapping under a hairline across the panel.
+	 */
 	@container statsbody (min-width: 704px) {
 		:where(.stats--layout-default) .stats__grid {
 			grid-auto-flow: column;
 			grid-auto-columns: minmax(0, 1fr);
 			grid-template-columns: none;
 		}
+		:where(.stats--layout-default) .stats__grid:where(.stats__grid--fours) {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		:where(.stats--layout-default) .stats__grid:where(.stats__grid--threes) {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 		:where(.stats--layout-default .stats__figure) + .stats__figure {
 			border-block-start: 0;
 			border-inline-start: 1px solid var(--stats-rule);
+		}
+		:where(.stats--layout-default .stats__grid--fours) .stats__figure:where(:nth-child(4n + 1)),
+		:where(.stats--layout-default .stats__grid--threes) .stats__figure:where(:nth-child(3n + 1)) {
+			border-inline-start: 0;
+		}
+		:where(.stats--layout-default .stats__grid--fours) .stats__figure:where(:nth-child(n + 5)),
+		:where(.stats--layout-default .stats__grid--threes) .stats__figure:where(:nth-child(n + 4)) {
+			border-block-start: 1px solid var(--stats-rule);
 		}
 		:where(.stats--layout-three-columns) .stats__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -277,6 +320,15 @@
 		}
 		:where(.stats--layout-split) .stats__figure:where(:nth-child(2n)) {
 			border-inline-start: 1px solid var(--stats-rule);
+		}
+	}
+	/* A lone figure, in any layout, is a single cell of the panel at the start edge (a third of the room, or half a
+	   reading width where that is more), not a panel drawn across the page around one number. */
+	@container statsbody (min-width: 480px) {
+		.stats__grid:where(.stats__grid--one) {
+			grid-auto-flow: row;
+			grid-template-columns: minmax(0, 1fr);
+			width: min(100%, max(var(--so-container-reading) / 2, 100% / 3));
 		}
 	}
 </style>

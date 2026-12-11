@@ -158,7 +158,7 @@ export function entryOpening(
     b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
     ...(opts.status ?? [])
   ]);
-  const aside = b.el('opening-facts', 'div', { name: 'Facts and next step', styles: { base: { layout: 'stack', gap: tok('space.md'), customCss: 'grid-column: 2; grid-row: 1 / span 2; min-width: 0' }, phone: { customCss: 'grid-column: 1; grid-row: 2' } } }, [
+  const aside = b.el('opening-facts', 'div', { name: 'Facts and next step', styles: { base: { layout: 'stack', gap: tok('space.md'), customCss: 'grid-column: 2; grid-row: 1 / span 2; min-width: 0' }, phone: { customCss: 'grid-column: 1; grid-row: 3' } } }, [
     factsList(b, 'facts', opts.factsName, opts.facts),
     b.el(
       'actions',
@@ -172,10 +172,11 @@ export function entryOpening(
     ),
     ...(opts.note ? [b.text('note', 'p', opts.note, { name: 'Note', styles: { textStyle: tok('text.small'), color: tok('color.muted') } })] : [])
   ]);
+  // On a phone the summary stays under the title, before the facts and the next step, as on every detail page.
   const lead = b.text('summary', 'p', { $entry: 'excerpt' }, {
     name: 'Summary',
     when: { $entry: 'excerpt' },
-    styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading'), customCss: 'grid-column: 1; grid-row: 2' }, phone: { customCss: 'grid-column: 1; grid-row: 3' } }
+    styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading'), customCss: 'grid-column: 1; grid-row: 2' }, phone: { customCss: 'grid-column: 1; grid-row: 2' } }
   });
   return b.el(
     'opening',
@@ -281,7 +282,8 @@ export function entryNeighbours(b: ContentBuilder, labels: { newer: string; olde
         name: 'Links',
         collapseEmpty: true,
         styles: {
-          base: { ...CONTENT, customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md)' },
+          // Two side by side; an entry with one neighbour (the first or last, or a collection of two) gives it the row.
+          base: { ...CONTENT, customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--so-space-md)' },
           phone: { customCss: 'grid-template-columns: minmax(0, 1fr)' }
         }
       },
@@ -296,9 +298,10 @@ export function entryNeighbours(b: ContentBuilder, labels: { newer: string; olde
  * `width` matches the column above it: the content width, or the reading width of a page set in one column.
  */
 export function entryReturn(b: ContentBuilder, label: string, title: string, link: unknown, width: 'content' | 'reading' = 'content'): string {
-  const measure = width === 'reading' ? { ...CONTENT, maxWidth: tok('container.reading') } : CONTENT;
+  // A reading-width card still starts on the page's start edge, under the reading column above it.
+  const measure = width === 'reading' ? { maxWidth: tok('container.reading') } : {};
   return b.el('return', 'nav', { name: 'Back to the list', ariaLabel: title, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('return-width', 'div', { name: 'Width', styles: { base: { ...measure } } }, [
+    b.el('return-width', 'div', { name: 'Width', styles: { base: { ...CONTENT } } }, [
       b.el(
         'return-card',
         'div',
@@ -314,6 +317,7 @@ export function entryReturn(b: ContentBuilder, label: string, title: string, lin
               background: tok('color.surface'),
               border: tok('border.default'),
               radius: tok('radius.md'),
+              ...measure,
               customCss: 'min-height: 44px'
             }
           }
@@ -335,7 +339,8 @@ export function entryReturn(b: ContentBuilder, label: string, title: string, lin
  * and length) share a line, and the order puts the date first and the title straight after it.
  */
 export function agendaList(b: ContentBuilder, opts: { name: string; rail: string[]; entry: string[]; railWidth?: string }): string {
-  return b.el('list', 'section', { name: `${opts.name} list`, styles: { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
+  // Hidden with its padding while the archive lists nothing, so an empty index ends on its empty note, not a bare rule.
+  return b.el('list', 'section', { name: `${opts.name} list`, collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
     agendaPanel(b, { ...opts, source: { $archive: true } })
   ]);
 }
@@ -378,15 +383,18 @@ export function agendaPanel(
     'ol',
     {
       name: opts.name,
+      // With no rows (and no message of its own to show) the panel would collapse to its border alone: hide it.
+      ...(opts.empty ? {} : { collapseEmpty: true }),
       styles: {
         base: {
           ...CONTENT,
           layout: 'stack',
           gap: '1px',
           background: tok('color.border'),
-          border: tok('border.default'),
           radius: tok('radius.md'),
-          customCss: 'overflow: hidden; margin-block: 0; padding: 0; list-style-type: none'
+          // The frame is an inset outline, not a border: a published archive keeps its list element while it lists
+          // nothing, and an empty list with no border or padding has no height, so it draws no stray rule.
+          customCss: 'outline: var(--so-border-default); outline-offset: -1px; overflow: hidden; margin-block: 0; padding: 0; list-style-type: none'
         }
       }
     },

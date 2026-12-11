@@ -4,9 +4,10 @@
 	 * A person with no portrait gets a monogram panel in the portrait's place (their initials on a soft ground), never a
 	 * stand-in photograph, so a team with some pictures and some without stays in line. A team with no portraits at all
 	 * becomes a directory instead: each person a ruled row with a small monogram beside the name and role, so empty
-	 * panels never outweigh the people. Three people fill three columns rather than three of four, and one or two pictured
-	 * people sit side by side as portrait-beside-text cards, so a pair fills the row. A person with a link
-	 * has the whole figure (portrait, name) as that link.
+	 * panels never outweigh the people. Three people fill three columns rather than three of four (and so do five, six or
+	 * nine, which rows of four would leave with a short last row), and one or two pictured people sit side by side as
+	 * portrait-beside-text cards, so a pair fills the row. The directory's last row shares the panel's width. A person
+	 * with a link has the whole figure (portrait, name) as that link.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -20,6 +21,7 @@
 		people,
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -28,11 +30,18 @@
 		class: className = ''
 	} = $props();
 
-	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none; with
+	 * no heading shown (a page whose own title names the people), the names take the heading's level themselves. */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasIntro || has(people) || !!so_editing);
 
 	/** No one pictured: the people are listed as a directory of rows, not a grid of empty panels. */
 	const directory = $derived(has(people) && !people.some((person) => has(person.portrait)));
+	/** Counts that rows of four would leave short at the end (five as four and one, six as four and two) go in threes. */
+	const threes = $derived(has(people) && ((people.length % 3 === 0 && people.length % 4 !== 0) || people.length === 5));
 
 	/** The first letters of the first and last words of a name, for the monogram panel. */
 	const initialsOf = (name) => {
@@ -44,9 +53,10 @@
 	};
 </script>
 
+{#if shown}
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
+		{#if hasIntro}
 			<div class={['team__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="team__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -56,7 +66,7 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', directory && 'team__grid--directory', people.length === 3 && 'team__grid--three', people.length === 4 && 'team__grid--four', !directory && people.length <= 2 && 'team__grid--pair', !directory && people.length === 1 && 'team__grid--one', so_o?.grid]}>
+			<ul class={['team__grid', directory && 'team__grid--directory', threes && 'team__grid--three', people.length === 4 && 'team__grid--four', !directory && people.length <= 2 && 'team__grid--pair', people.length === 1 && 'team__grid--one', so_o?.grid]}>
 				{#each people as person (person.id)}
 					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
@@ -79,6 +89,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.team {
@@ -151,7 +162,7 @@
 		opacity: 0.82;
 	}
 
-	/* Two across on a phone, three from a tablet's width, four from a desktop's. */
+	/* Two across from a large phone's width, three from a tablet's, four from a desktop's (a narrow phone: below). */
 	.team__grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -248,12 +259,14 @@
 		outline-offset: 4px;
 		border-radius: var(--so-radius-md);
 	}
-	/* At phone width the name is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
+	/* At phone width the name is a fingertip tall however short it is (WCAG 2.5.5's 44 px): its box reaches above and
+	   below the line by as much as it falls short, so the words stay flush under the portrait and close to the role. */
 	@media (max-width: 767.98px) {
 		:where(.team__name) :global(a.team__link) {
+			--team-reach: max(0px, (44px - 1lh) / 2);
 			display: block;
-			min-height: 44px;
-			align-content: center;
+			padding-block: var(--team-reach);
+			margin-block: calc(-1 * var(--team-reach));
 		}
 	}
 	/* A linked name is underlined at rest, quietly, so a touch screen shows which people have a page; the hover darkens
@@ -267,6 +280,35 @@
 	@media (hover: hover) {
 		:where(.team__member--linked:hover) :global(a.team__link) {
 			text-decoration-color: currentColor;
+		}
+	}
+
+	/* A narrow phone: two portraits across would leave each name, role and bio a column a couple of words wide, so each
+	   pictured person is a row instead, the portrait beside the words as a pair's cards have it. */
+	@container team (max-width: 439.98px) {
+		.team__grid:where(:not(.team__grid--directory)) {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--so-space-lg);
+		}
+		:where(.team__grid:not(.team__grid--directory)) .team__member {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-space-md);
+			align-content: start;
+		}
+		:where(.team__grid:not(.team__grid--directory)) :global(.team__portrait),
+		:where(.team__grid:not(.team__grid--directory)) .team__monogram {
+			grid-column: 1;
+			grid-row: 1 / span 3;
+		}
+		:where(.team__grid:not(.team__grid--directory)) .team__name,
+		:where(.team__grid:not(.team__grid--directory)) .team__role,
+		:where(.team__grid:not(.team__grid--directory)) .team__bio {
+			grid-column: 2;
+		}
+		:where(.team__grid:not(.team__grid--directory)) .team__name {
+			margin-block-start: 0;
 		}
 	}
 
@@ -355,7 +397,7 @@
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		font-weight: var(--so-text-h3-weight);
-		letter-spacing: 0;
+		letter-spacing: var(--so-text-h3-tracking);
 		color: var(--so-color-brand);
 	}
 	:where(.team__grid--directory) .team__name {
@@ -373,10 +415,43 @@
 			gap: 0 var(--so-space-xl);
 		}
 	}
+	/* Two across: a last row left alone takes both columns, its words still at a reading measure. */
+	@container team (min-width: 560px) and (max-width: 943.98px) {
+		:where(.team__grid--directory) .team__member:where(:last-child:nth-child(odd):not(:first-child)) {
+			grid-column: 1 / -1;
+		}
+		:where(.team__grid--directory .team__member:last-child:nth-child(odd):not(:first-child)) .team__bio {
+			max-width: 62ch;
+		}
+	}
+	/*
+	 * Three across, each four of twelve tracks, so a last row that does not fill the panel shares it: two left over take
+	 * half each, and one left over turns the last four into two pairs (seven as three, two and two). Four rows of a
+	 * directory stay two by two, not three and one.
+	 */
 	@container team (min-width: 944px) {
-		/* Four rows of a directory stay two by two, not three and one. */
-		.team__grid--directory:where(:not(.team__grid--four)) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+		.team__grid--directory:where(:not(.team__grid--four, .team__grid--one)) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.team__grid--directory:not(.team__grid--four, .team__grid--one)) .team__member {
+			grid-column: span 4;
+		}
+		:where(.team__grid--directory:not(.team__grid--four, .team__grid--one)) .team__member:where(
+			:nth-child(3n + 1):nth-last-child(2),
+			:last-child:nth-child(3n + 2),
+			:nth-child(3n + 1):nth-last-child(4),
+			:nth-child(3n + 2):nth-last-child(3),
+			:nth-child(3n + 3):nth-last-child(2),
+			:last-child:nth-child(3n + 4)
+		) {
+			grid-column: span 6;
+		}
+	}
+
+	/* One person in the directory: a single row at the reading measure, not a narrow cell at the start of the panel. */
+	@container team (min-width: 560px) {
+		.team__grid--directory:where(.team__grid--one) {
+			grid-template-columns: minmax(0, var(--so-container-reading));
 		}
 	}
 

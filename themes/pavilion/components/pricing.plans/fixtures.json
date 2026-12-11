@@ -534,5 +534,465 @@
 				}
 			]
 		}
+	},
+	"five-plans": {
+		"props": {
+			"eyebrow": "Fees",
+			"heading": "Five ways to book",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Single session",
+					"price": "Set a fee",
+					"period": "per session",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Full term",
+					"price": "Set a fee",
+					"period": "per term",
+					"description": "Who this option suits and what it covers.",
+					"badge": "Most chosen",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A fourth thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Group booking",
+					"price": "Ask us",
+					"period": "",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Sponsored place",
+					"price": "Set a fee",
+					"period": "per session",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Family pass",
+					"price": "Set a fee",
+					"period": "per session",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"seven-plans-two-badges": {
+		"props": {
+			"eyebrow": "Fees",
+			"heading": "Seven ways to book",
+			"lead": "Two plans carry a badge: only the first is drawn as the one to point at.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Single session",
+					"price": "Set a fee",
+					"period": "per session",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Full term",
+					"price": "Set a fee",
+					"period": "per term",
+					"description": "Who this option suits and what it covers.",
+					"badge": "Most chosen",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A fourth thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Group booking",
+					"price": "Ask us",
+					"period": "",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Sponsored place",
+					"price": "Set a fee",
+					"period": "per session",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Family pass",
+					"price": "Set a fee",
+					"period": "per session",
+					"description": "Who this option suits and what it covers.",
+					"badge": "New this term",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Concession",
+					"price": "Set a fee",
+					"period": "per term",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A fourth thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Term and a half",
+					"price": "Ask us",
+					"period": "",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"plans": []
+		}
 	}
 }

@@ -172,14 +172,17 @@
 	:where(.carousel--tone-inverse) .carousel__caption {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
-	/* The runtime's buttons and count: 44px squares on a hairline in the text's own colour, so they read on any tone. */
+	/*
+	 * The runtime's buttons and count: 44px squares edged in the text's own colour, so they read on any tone; strong
+	 * enough to be a control's edge (3:1 on the light and soft grounds in every variation), full strength under the pointer.
+	 */
 	:where(.carousel__inner) :global(.so-carousel__step) {
 		display: grid;
 		place-items: center;
 		width: 44px;
 		height: 44px;
 		padding: 0;
-		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: var(--so-radius-button);
 		background: transparent;
 		color: inherit;

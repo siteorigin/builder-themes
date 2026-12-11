@@ -128,12 +128,13 @@
 	:where(.intro--tone-inverse) .intro__crumb {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
-	.intro__crumb:where(:not(:first-child))::before {
+	/* The chevron ends the step before it, so a trail that wraps never starts a line with a stray chevron. */
+	.intro__crumb:where(:not(:last-child))::after {
 		content: '›';
 		content: '›' / '';
-		margin-inline-end: var(--so-space-2xs);
+		margin-inline-start: var(--so-space-2xs);
 	}
-	.intro__crumb:where(:not(:first-child):dir(rtl))::before {
+	.intro__crumb:where(:not(:last-child):dir(rtl))::after {
 		content: '‹';
 		content: '‹' / '';
 	}

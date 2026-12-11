@@ -21,6 +21,7 @@
 		variant_tone = 'default',
 		so_text,
 		so_oi,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,8 +30,11 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasIntro || has(items) || !!so_editing);
 </script>
 
+{#if shown}
 <section
 	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -61,6 +65,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.faq {

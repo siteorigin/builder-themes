@@ -25,6 +25,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -35,6 +36,10 @@
 	} = $props();
 
 	const pictured = $derived(!!image?.src);
+	const hasActions = $derived(has(actionLabel) || has(linkLabel));
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(body) || has(points) || hasActions);
+	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasCopy || pictured || !!so_editing);
 </script>
 
 {#snippet picture()}
@@ -43,42 +48,56 @@
 	</figure>
 {/snippet}
 
+{#if shown}
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, pictured ? 'media--pictured' : 'media--type', so_o?.root, className]}
+	class={[
+		'media',
+		'so-section',
+		`media--tone-${variant_tone}`,
+		`media--layout-${variant_layout}`,
+		pictured ? 'media--pictured' : 'media--type',
+		pictured && !hasCopy && 'media--picture-only',
+		so_o?.root,
+		className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if pictured && variant_layout !== 'media-end'}{@render picture()}{/if}
-		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
-					{#each points as point (point.id)}
-						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
-				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-					{/if}
-					{#if has(linkLabel)}
-						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
-		</div>
-		{#if pictured && variant_layout === 'media-end'}{@render picture()}{/if}
+		{#if pictured && (variant_layout !== 'media-end' || !hasCopy)}{@render picture()}{/if}
+		<!-- Picture alone: no copy column to sit beside. -->
+		{#if hasCopy || !pictured}
+			<div class={['media__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+				{#if has(points)}
+					<ul class={['media__points', so_o?.points]}>
+						{#each points as point (point.id)}
+							<li class="media__point">
+								<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"><SoIcon name="check" /></span>
+								<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+				{#if hasActions}
+					<div class={['media__actions', so_o?.actions]}>
+						{#if has(actionLabel)}
+							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+						{/if}
+						{#if has(linkLabel)}
+							<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
+		{#if pictured && hasCopy && variant_layout === 'media-end'}{@render picture()}{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.media {
@@ -216,9 +235,14 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: center;
 		}
+		/* The picture starts at the top of its row: with copy shorter than it, the row is the picture and the copy centres
+		   beside it; with copy taller, the picture starts level with the heading and stays in view while the copy runs on. */
 		.media__frame {
 			grid-row: 1;
 			grid-column: 1 / var(--media-line);
+			align-self: start;
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
 		.media__content {
 			grid-row: 1;
@@ -237,6 +261,15 @@
 		/* No picture: the copy is the section, on the container's start edge. */
 		:where(.media--type) .media__content {
 			grid-column: 1 / -1;
+		}
+		/* A picture and nothing to set beside it: the picture is the section, across the content width rather than
+		   beside an empty column, cropped wider so it stays within a screen's height. */
+		:where(.media--picture-only) .media__frame {
+			grid-column: 1 / -1;
+			position: static;
+		}
+		:where(.media--picture-only .media__frame) :global(.media__image) {
+			aspect-ratio: 16 / 9;
 		}
 	}
 </style>

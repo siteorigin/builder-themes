@@ -304,5 +304,13 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
 	}
 }

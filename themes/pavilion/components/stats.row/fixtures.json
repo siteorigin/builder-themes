@@ -243,5 +243,93 @@
 			"layout": "split",
 			"tone": "inverse"
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "In numbers",
+			"heading": "Our year in figures",
+			"lead": "What the hall was used for over the last twelve months.",
+			"items": [],
+			"note": "Counted from the booking diary."
+		}
+	},
+	"blank-values": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "",
+					"unit": "",
+					"label": "Meals served last winter",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "",
+					"label": "Volunteers on the rota",
+					"context": "Counted in March"
+				},
+				{
+					"id": "item-3",
+					"value": " ",
+					"unit": "",
+					"label": "Advice sessions held",
+					"context": ""
+				}
+			]
+		}
+	},
+	"blank-values-split": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "",
+					"unit": "",
+					"label": "Meals served last winter",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "",
+					"label": "Volunteers on the rota",
+					"context": "Counted in March"
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"all-blank-values": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "",
+					"unit": "",
+					"label": "Meals served last winter",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "",
+					"unit": "",
+					"label": "Volunteers on the rota",
+					"context": ""
+				}
+			]
+		}
 	}
 }

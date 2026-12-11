@@ -263,5 +263,46 @@
 				}
 			}
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"actionLabel": "",
+			"linkLabel": ""
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"actionLabel": "",
+			"linkLabel": "",
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "A raised bed of young lettuces and kale with a watering can and a trowel"
+			}
+		}
+	},
+	"picture-only-image-last": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"actionLabel": "",
+			"linkLabel": "",
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "A raised bed of young lettuces and kale with a watering can and a trowel"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		}
 	}
 }

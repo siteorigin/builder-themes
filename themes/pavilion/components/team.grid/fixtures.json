@@ -284,5 +284,290 @@
 				}
 			]
 		}
+	},
+	"pictured-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Imani Adeyemi",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Brandt",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Priya Raman",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Elena Voss",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Second session speaker",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Workshop lead",
+					"role": "Speaker, housing and transport track",
+					"bio": "A sentence or two about this speaker and the session they lead.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": []
+		}
+	},
+	"directory-seven": {
+		"props": {
+			"heading": "Our trustees",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Novak",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Grace Okafor",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Daniel Mensah",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lucia Ferreira",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mei Lin Tan",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"pictured-five": {
+		"props": {
+			"heading": "Speakers",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Novak",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Grace Okafor",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Daniel Mensah",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Lucia Ferreira",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }
