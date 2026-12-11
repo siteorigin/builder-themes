@@ -69,7 +69,7 @@
 	}
 	.product-purchase :global(.shop-buy__quantity button:focus-visible),
 	.product-purchase :global(.shop-buy__quantity input:focus-visible) {
-		outline: 3px solid var(--so-color-focus);
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: -3px;
 	}
 	/* On a dark band the quiet text is a softer shade of the band's own text; the controls keep their light surfaces. */

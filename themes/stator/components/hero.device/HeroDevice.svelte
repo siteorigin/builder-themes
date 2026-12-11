@@ -120,8 +120,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The top inset is the screenshot hero's, so every hero's eyebrow starts at the same height. */
 	.device {
-		padding-block: var(--so-space-section);
+		padding-block-start: min(var(--so-space-section), var(--so-space-3xl));
+		padding-block-end: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 	}
 
@@ -257,6 +259,12 @@
 		--so-btn-fg: var(--so-color-inverse);
 		border-color: var(--so-color-on-inverse);
 	}
+	/* On a phone a store button is the row's width, its icon and label centred as the other heroes' buttons are. */
+	@media (max-width: 479.98px) {
+		:where(.device__item) :global(.device__store) {
+			justify-content: center;
+		}
+	}
 	:where(.device__item) :global(.device__icon) {
 		flex: none;
 	}
@@ -313,7 +321,9 @@
 		border: var(--device-bezel) solid var(--so-color-inverse);
 		border-radius: calc(var(--so-radius-lg) * 3);
 		background: var(--so-color-inverse);
-		box-shadow: var(--so-shadow-sm);
+		/* A faint ring in the ground's ink: lost against a dark bezel on a light stage, it keeps the silhouette on a dark
+		   style's stage. */
+		box-shadow: 0 0 0 1px color-mix(in srgb, var(--so-color-text) 14%, transparent), var(--so-shadow-sm);
 	}
 	:where(.device--tone-inverse) .device__phone {
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));

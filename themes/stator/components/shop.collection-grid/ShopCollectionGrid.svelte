@@ -222,7 +222,7 @@
 		outline: none;
 	}
 	.collection-grid__card:where(:has(:focus-visible)) {
-		outline: 3px solid var(--so-color-focus);
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	@media (hover: hover) {

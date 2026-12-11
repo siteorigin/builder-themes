@@ -21,6 +21,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -38,8 +39,12 @@
 
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
 	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
-	/** What a step's button opens: its description, when it has one, and its picture. */
-	const controls = (step) => [has(step.description) && detailsId(step), pictureId(step)].filter(Boolean).join(' ');
+	/** A step's picture is drawn when it has one, and while editing (so there is a place to drop one). */
+	const showPicture = (step) => has(step.image) || Boolean(so_editing);
+	/** With no picture anywhere the stage leaves the page, and the steps read as a list on their own. */
+	const hasStage = $derived(Array.isArray(steps) && steps.some(showPicture));
+	/** What a step's button opens: its description, when it has one, and its picture, when it is drawn. */
+	const controls = (step) => [has(step.description) && detailsId(step), showPicture(step) && pictureId(step)].filter(Boolean).join(' ') || undefined;
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -50,9 +55,11 @@
 {#snippet pictures()}
 	<div class={['tour__stage', so_o?.stage]}>
 		{#each steps as step, i (step.id)}
-			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)} style:--tour-i={i}>
-				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
-			</figure>
+			{#if showPicture(step)}
+				<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)} style:--tour-i={i}>
+					<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+				</figure>
+			{/if}
 		{/each}
 	</div>
 {/snippet}
@@ -72,8 +79,8 @@
 			</div>
 		{/if}
 		{#if has(steps)}
-			<div class={['tour__layout', so_o?.layout]}>
-				{#if variant_layout === 'media-first'}{@render pictures()}{/if}
+			<div class={['tour__layout', !hasStage && 'tour__layout--bare', so_o?.layout]}>
+				{#if hasStage && variant_layout === 'media-first'}{@render pictures()}{/if}
 				<ol class={['tour__steps', so_o?.list]}>
 					{#each steps as step, i (step.id)}
 						<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]} style:--tour-i={i}>
@@ -84,6 +91,7 @@
 								class={['tour__trigger', so_o?.stepTitle]}
 								onclick={() => (chosen = step.id)}
 								aria-expanded={open === step.id}
+								aria-disabled={open === step.id ? 'true' : undefined}
 								aria-controls={controls(step)}
 							>{step.title}</SoLink>
 							{#if has(step.description)}
@@ -96,7 +104,7 @@
 						</li>
 					{/each}
 				</ol>
-				{#if variant_layout !== 'media-first'}{@render pictures()}{/if}
+				{#if hasStage && variant_layout !== 'media-first'}{@render pictures()}{/if}
 			</div>
 		{/if}
 	</div>
@@ -211,6 +219,10 @@
 	.tour__steps {
 		min-width: 0;
 		border-block-end: 1px solid var(--tour-line);
+	}
+	/* No pictures: the list alone, held to a reading width on the start edge. */
+	.tour__steps:where(.tour__layout--bare *) {
+		max-width: 40rem;
 	}
 	.tour__step {
 		counter-increment: tour;

@@ -145,7 +145,6 @@
 	}
 
 	.intro__eyebrow {
-		margin-block-end: var(--so-space-xs);
 		color: var(--intro-muted);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);

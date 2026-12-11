@@ -5,8 +5,14 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
  * own. A page places them inside a Section, which supplies the gutter, the width and the rhythm, and this places the
  * Section around the ids of the elements given.
  */
-export function inSection(b: ContentBuilder, children: string[], tone: 'default' | 'muted' | 'inverse' = 'default', width: 'default' | 'reading' = 'default'): string {
-  return b.place('layout.section', {}, { variant: { tone, width, spacing: 'compact' }, slots: { content: children } });
+export function inSection(b: ContentBuilder, children: string[], tone: 'default' | 'muted' | 'inverse' = 'default', width: 'default' | 'reading' = 'default', options: { join?: boolean } = {}): string {
+  return b.place('layout.section', {}, {
+    variant: { tone, width, spacing: 'compact' },
+    slots: { content: children },
+    // Joining a full section on the same ground: that section's end already gives the gap, so this adds no top of its
+    // own (one section's gap between them, not one and a half).
+    ...(options.join ? { overrides: { root: { base: { paddingBlockStart: 0 } } } } : {})
+  });
 }
 
 /**

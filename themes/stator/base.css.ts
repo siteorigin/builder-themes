@@ -59,6 +59,11 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .concat(
+    // A Call to action's band is always the page's own ground, so after a section on that ground its panel takes one
+    // section's gap, not two.
+    `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}) + section.so-section.cta:not([class*='so-o-'])`
+  )
   .join(',\n');
 
 /**
@@ -248,7 +253,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%;
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: var(--so-surface-ink, currentColor);
+  /* Half the ground's ink: a control's edge at 3:1 on every ground, where a hairline is only a divider's. */
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent); background: none; color: var(--so-surface-ink, currentColor);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
@@ -258,7 +264,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
   display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-pill);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit; font: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent); background: none; color: inherit; font: inherit;
   font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
@@ -351,12 +357,12 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-rich--check li { position: relative; padding-inline-start: 1.75em; }
 .so-rich--check li::before {
   content: ''; position: absolute; inset-inline-start: 0; top: 0.32em; width: 1.05em; height: 1.05em; border-radius: 50%;
-  background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 14%, transparent);
+  background: color-mix(in srgb, var(--so-surface-ink, currentColor) 12%, transparent);
   -webkit-mask: none;
 }
 .so-rich--check li::after {
   content: ''; position: absolute; inset-inline-start: 0.33em; top: 0.52em; width: 0.38em; height: 0.6em;
-  border: solid var(--so-surface-ink, var(--so-color-brand)); border-width: 0 2px 2px 0; transform: rotate(45deg);
+  border: solid var(--so-surface-ink, currentColor); border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 .so-rich--bullet li { position: relative; padding-inline-start: 1.25em; }
 .so-rich--bullet li::before { content: ''; position: absolute; inset-inline-start: 0.2em; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
@@ -480,10 +486,10 @@ h1, h2, h3, h4 { font-feature-settings: 'cv05' 1, 'ss03' 1; }
 /* Buttons are square-shouldered controls with one pale inner edge on the primary, never a glow. */
 .so-btn--primary { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), var(--so-shadow-sm); }
 .so-btn--primary:where(:active) { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.18); }
-/* Code and commands wherever rich text holds them. */
-.so-rich code { font-family: var(--so-font-mono); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: var(--so-radius-sm); background: color-mix(in srgb, currentColor 8%, transparent); overflow-wrap: anywhere; }
-.so-rich pre, .so-rich pre.so-rich__code { font-family: var(--so-font-mono); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; padding: var(--so-space-md); border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent); border-radius: var(--so-radius-md); background: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+/* Code and commands wherever rich text holds them: no ligatures (a flag's -- stays two hyphens), framed as a terminal. */
+.so-rich code { font-family: var(--so-font-mono); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: var(--so-radius-sm); background: color-mix(in srgb, currentColor 8%, transparent); overflow-wrap: anywhere; font-variant-ligatures: none; }
+.so-rich pre, .so-rich pre.so-rich__code { font-family: var(--so-font-mono); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; padding: var(--so-space-md); border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent); border-radius: var(--so-radius-lg); background: var(--so-color-inverse); color: var(--so-color-on-inverse); font-variant-ligatures: none; }
 .so-rich pre code { padding: 0; background: none; font-size: inherit; }
 /* Headings inside running text (a guide, a release note, a text section) are one step below the page's own h2. */
-.so-rich h2, html .so-rich.so-article-body h2 { font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; }
+.so-rich h2, html .so-rich.so-article-body h2 { font-family: var(--so-text-h2-family); font-weight: var(--so-text-h2-weight); font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; }
 `;

@@ -79,7 +79,7 @@
 		outline-offset: 0;
 	}
 	.product-gallery :global(.shop-gallery__thumbnail:focus-visible) {
-		outline: 3px solid var(--so-color-focus);
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.product-gallery :global(.shop-gallery__thumbnail img) {

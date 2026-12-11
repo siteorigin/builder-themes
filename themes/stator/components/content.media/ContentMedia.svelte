@@ -93,7 +93,7 @@
 	:where(.media) {
 		--media-muted: var(--so-color-muted);
 		--media-line: var(--so-color-border);
-		--media-mark: var(--so-color-brand);
+		--media-mark: currentColor; /* a mark, not an action: ink on light, the mint marker on dark */
 		--media-rule: var(--so-color-text);
 	}
 	:where(.media--tone-default) {

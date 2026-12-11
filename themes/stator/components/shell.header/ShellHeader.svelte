@@ -527,6 +527,8 @@
 		min-height: 4rem;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
+		/* A little room above and below, so a row of links that wraps to a second line still clears the bar's edges. */
+		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-container-gutter);
 	}
 
@@ -535,6 +537,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-sm);
+		min-width: 0;
 		min-height: 2.75rem;
 		margin-inline-end: auto;
 		color: inherit;
@@ -613,8 +616,8 @@
 	   the faint fill alone. */
 	:where(.so-header__nav) :global(.so-header__link:where([aria-current='page'])) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
-		color: var(--so-color-text);
-		text-decoration: underline 2px var(--so-color-brand);
+		color: var(--header-ink);
+		text-decoration: underline 2px var(--so-surface-ink, var(--so-color-brand));
 		text-underline-offset: 0.45em;
 	}
 	/* A parent link whose current page is inside its submenu is marked too, a little quieter. */
@@ -691,6 +694,7 @@
 	}
 	:where(.so-header__sub) :global(.so-header__link:where([aria-current='page'])) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
+		color: inherit;
 		font-weight: var(--so-text-button-weight);
 	}
 
@@ -744,11 +748,14 @@
 	}
 
 	/* The phone menu's button is one control; without styles of its own the disclosure is hidden. */
+	/* The button keeps its width and its word: a long site name wraps beside it instead. */
 	.so-header__menu {
 		display: block;
+		flex: none;
 	}
 	.so-header__toggle {
 		display: inline-flex;
+		white-space: nowrap;
 		align-items: center;
 		gap: var(--so-space-xs);
 		min-height: 2.75rem;
@@ -927,6 +934,10 @@
 		.so-header__menu {
 			display: none;
 		}
+		/* A long site name wraps within a fifth of a wide row rather than push the links onto more rows. */
+		.so-header__brand {
+			max-width: 20rem;
+		}
 		.so-header__nav {
 			display: contents;
 		}
@@ -941,7 +952,11 @@
 		:where(.so-header__inner) > :global(:not(.so-header__brand, .so-header__menu, .so-header__nav)) {
 			order: 3;
 		}
+		/* The panel is a light surface even under a dark bar, so focus and the current mark go back to the theme's own. */
 		.so-header__sub {
+			--so-surface-ink: initial;
+			--so-surface-ink-secondary: initial;
+			--so-surface-ink-secondary-edge: initial;
 			position: absolute;
 			inset-inline-start: 0;
 			inset-block-start: calc(100% + var(--so-space-md));

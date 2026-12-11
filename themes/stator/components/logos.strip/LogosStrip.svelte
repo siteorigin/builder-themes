@@ -12,7 +12,7 @@
 	import { visitorText } from '../runtime/visitor-text.js';
 
 	let {
-		heading = 'Works with',
+		heading = 'Works with (sample names)',
 		logos,
 		speed = 'standard',
 		direction = 'start',
@@ -48,7 +48,8 @@
 		seconds = Math.max(12, span / (speed === 'slow' ? 24 : 40));
 	}
 	$effect(() => {
-		if (!ticker) return;
+		// No marks, no viewport to watch (the owner removed every item).
+		if (!ticker || !viewport) return;
 		live = true;
 		measure();
 		const watch = new ResizeObserver(measure);
@@ -65,6 +66,9 @@
 	const running = $derived(ticker && live && overflows && !so_editing);
 </script>
 
+<!-- With no marks, a published page leaves the strip out (a heading over empty rules says nothing); in Edit it stays,
+     to be filled. -->
+{#if has(logos) || so_editing}
 <section
 	class={[
 		'logos',
@@ -113,7 +117,8 @@
 					</div>
 				</div>
 				{#if running}
-					<button type="button" class="logos__pause" aria-pressed={paused} aria-label={paused ? text().tickerPlay : text().tickerPause} onclick={() => (paused = !paused)}>
+					<!-- The name says what a press does (Pause, then Play); no pressed state on top of it, which would announce both. -->
+					<button type="button" class="logos__pause" aria-label={paused ? text().tickerPlay : text().tickerPause} onclick={() => (paused = !paused)}>
 						<svg class="logos__pause-icon" viewBox="0 0 16 16" aria-hidden="true">
 							{#if paused}
 								<path d="M5 3.5v9l7-4.5z" fill="currentColor" />
@@ -127,6 +132,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.logos--tone-default) {
@@ -298,7 +304,7 @@
 		width: 2.75rem;
 		height: 2.75rem;
 		padding: 0;
-		border: 1px solid var(--logos-line);
+		border: 1px solid var(--logos-ink); /* a control's edge, at least 3:1 on its ground (the marks' rules are dividers) */
 		border-radius: var(--so-radius-button);
 		background: transparent;
 		color: var(--logos-ink);
@@ -310,11 +316,11 @@
 	}
 	@media (hover: hover) {
 		.logos__pause:where(:hover) {
-			border-color: var(--logos-ink);
+			background: color-mix(in srgb, var(--logos-ink) 10%, transparent);
 		}
 	}
 	.logos__pause:where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 </style>

@@ -88,7 +88,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { label: 'Offline', value: 'Saved map areas and all your notes', link: NO_LINK },
             { label: 'Account', value: 'Not needed to write notes', link: NO_LINK }
           ]
-        }, { variant: { layout: 'grid' } })], 'default'),
+        }, { variant: { layout: 'grid' } })], 'default', 'default', { join: true }),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you download',
@@ -169,8 +169,9 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'whats-new', title: 'What’s new', route: '/whats-new/', description: 'Release notes for {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'What’s new', heading: 'Release notes', lead: 'What changed in each version of the app.' }),
-        // A release's picture is a phone screen: shown whole at its own proportions, beside the text, not cropped to 3:2.
-        b.place('blog.featured', { collection: RELEASES, heading: 'Latest release' }, { overrides: { card: { base: { 'var:pictureShare': 4 } }, cardImage: { base: { aspectRatio: '9/16' } } } }),
+        // A release's picture is a phone screen: shown whole at its own proportions, beside the text, not cropped to 3:2,
+        // and at three columns so it stays a phone's size beside one release's notes.
+        b.place('blog.featured', { collection: RELEASES, heading: 'Latest release' }, { overrides: { card: { base: { 'var:pictureShare': 3 } }, cardImage: { base: { aspectRatio: '9/16' } } } }),
         b.place('blog.posts', { collection: RELEASES, heading: 'All releases', count: 12, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [

@@ -27,8 +27,8 @@ const VARIATIONS: StyleVariation[] = [
       // Three grounds a step apart that the eye can see: page, banded section, raised frame. The inverse band sits
       // below the page, so the closing band still reads as the one dark band on an already dark site.
       'color.background': '#0c1424',
-      'color.surface': '#1a2640',
-      'color.surface-alt': '#131d31',
+      'color.surface': '#23324e',
+      'color.surface-alt': '#18243b',
       'color.text': '#e8eef8',
       'color.muted': '#9dafc7',
       'color.brand': '#7aa2ff',

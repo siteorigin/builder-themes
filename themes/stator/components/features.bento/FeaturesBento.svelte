@@ -26,6 +26,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = undefined,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -60,7 +61,7 @@
 			</div>
 		{/if}
 		<ul class={['bento__grid', so_o?.grid]}>
-			<li class={['bento__featured', so_o?.featured]}>
+			<li class={['bento__featured', !(has(featured?.image) || so_editing) && 'bento__featured--bare', so_o?.featured]}>
 				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
 					<div class={['bento__body', so_o?.featuredBody]}>
 						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
@@ -70,7 +71,10 @@
 						{/if}
 					</div>
 				{/if}
-				<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				<!-- No picture: a published panel closes after its copy; the empty frame stays in Edit, to be filled. -->
+				{#if has(featured?.image) || so_editing}
+					<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				{/if}
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
@@ -204,6 +208,9 @@
 		border: 1px solid var(--bento-line);
 		border-radius: var(--so-radius-lg);
 		background: color-mix(in srgb, var(--so-color-surface) 70%, transparent);
+	}
+	.bento__featured:where(.bento__featured--bare) {
+		padding-block-end: var(--so-space-lg);
 	}
 	:where(.bento--tone-default) .bento__featured {
 		background: color-mix(in srgb, var(--so-color-surface-alt) 55%, var(--so-color-background));
@@ -379,6 +386,9 @@
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
 			grid-column: 6 / -1;
+		}
+		.bento__featured:where(.bento__featured--bare) {
+			align-self: start;
 		}
 		:where(.bento--layout-featured-end) .bento__card {
 			grid-column: 1 / span 5;

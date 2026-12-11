@@ -74,7 +74,7 @@
 	}
 	.collection-filters :global(.shop-filters__price input:focus-visible),
 	.collection-filters :global(.shop-filters__sort select:focus-visible) {
-		outline: 3px solid var(--so-color-focus);
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.collection-filters :global(.shop-filters__option) {
@@ -119,7 +119,7 @@
 		transform: translateY(-65%) rotate(45deg);
 	}
 	.collection-filters :global(.shop-filters__option:has(input:focus-visible)::before) {
-		outline: 3px solid var(--so-color-focus);
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.collection-filters :global(.shop-filters__option:has(input:disabled)) {

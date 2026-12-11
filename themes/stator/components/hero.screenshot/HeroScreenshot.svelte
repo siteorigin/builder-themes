@@ -352,7 +352,8 @@
 		}
 	}
 
-	/* A numbered caption under the frame, in the manner of a figure in a manual. */
+	/* A numbered caption under the frame, in the manner of a figure in a manual, on the frame's start edge in either
+	   layout (it belongs to the figure, not the centred statement). */
 	.hero__caption {
 		display: flex;
 		gap: var(--so-space-sm);
@@ -374,9 +375,6 @@
 	}
 	:where(.hero--tone-inverse) .hero__caption::before {
 		color: var(--so-color-on-inverse);
-	}
-	:where(.hero--layout-centered) .hero__caption {
-		margin-inline: auto;
 	}
 
 	@media (min-width: 768px) {
@@ -401,6 +399,11 @@
 		.hero__actions {
 			flex-direction: column;
 			align-items: stretch;
+			justify-self: stretch;
+		}
+		/* Centred, the copy would shrink to its widest line and the buttons with it. */
+		:where(.hero--layout-centered) .hero__copy {
+			justify-self: stretch;
 		}
 		/* The theme sizes a button to its label; here a button is the row's width. */
 		:where(.hero__actions) :global(.hero__action) {

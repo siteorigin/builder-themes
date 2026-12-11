@@ -322,7 +322,7 @@
 		overflow: auto;
 	}
 	.example__inner:where(.example--format-code *, .example--format-code):where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	:where(.example--format-code .example__inner) :global(.example__output-text) {
@@ -351,7 +351,9 @@
 		padding-block: var(--so-space-sm);
 	}
 
+	/* The note qualifies the example, so it sits close under it, not a block's gap away. */
 	.example__note {
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-2xl));
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		max-width: var(--so-container-reading);

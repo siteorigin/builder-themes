@@ -147,6 +147,14 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.pricing__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
 	.pricing__lead {
 		max-width: 34em;
 		margin-block-start: var(--so-space-xs);
@@ -273,6 +281,8 @@
 	.pricing__plan--featured {
 		position: relative;
 		z-index: 1;
+		/* Out over the panel's frame and its neighbours' hairlines by their width, so its own edge is the only one. */
+		margin: -1px;
 		border-block-start-color: transparent;
 		border-radius: var(--so-radius-lg);
 		background: var(--pricing-lift);
@@ -282,6 +292,8 @@
 	:where(.pricing--tone-inverse) .pricing__plan--featured {
 		box-shadow: inset 0 0 0 1px var(--pricing-line);
 	}
+	/* The hairline after it would show at its rounded corners: the card's own edge stands in for it. */
+	.pricing__plan:where(.pricing__plan--featured + *) { border-block-start-color: transparent; }
 
 	:where(.pricing__inner) :global(.pricing__link) { justify-self: start; margin-block-start: var(--so-space-lg); }
 	@media (any-pointer: coarse) {
@@ -350,6 +362,12 @@
 		.pricing__price-row:where(.pricing__plan--lean *) { grid-row: 4; justify-content: start; text-align: start; margin-block-start: var(--so-space-lg); }
 		/* One or two plans: two thirds of the width on the start edge, the buttons as wide as their words. */
 		.pricing__plans:where(.pricing__plans--count-1, .pricing__plans--count-2) { max-width: calc(var(--so-container-content) * 2 / 3); }
+		/* One plan is one column of copy: the reading width, not a two-thirds panel half empty. */
+		.pricing__plans:where(.pricing__plans--count-1) { max-width: var(--so-container-reading); }
 		:where(.pricing__plans--count-1, .pricing__plans--count-2) :global(.pricing__action) { justify-self: start; }
+		/* The terms under the amount in every column, as the billing switch has them, so neighbouring prices keep one shape
+		   whatever their digits. */
+		.pricing__period { flex-basis: 100%; }
+		.pricing__plan:where(.pricing__plan--featured, .pricing__plan--featured + *) { border-inline-start-color: transparent; }
 	}
 </style>

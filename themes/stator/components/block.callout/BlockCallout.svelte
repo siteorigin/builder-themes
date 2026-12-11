@@ -55,7 +55,7 @@
 	:where(.callout) {
 		--callout-muted: var(--so-color-muted);
 		--callout-line: var(--so-color-border);
-		--callout-mark: var(--so-color-brand);
+		--callout-mark: currentColor; /* a mark, not an action: ink on light */
 		--callout-rule: var(--so-color-text);
 	}
 	:where(.callout--tone-default) {

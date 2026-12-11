@@ -32,6 +32,7 @@
 		showReadMore = false,
 		readMoreLabel = 'Read more',
 		items = [],
+		so_editing = false,
 		variant_tone = 'default',
 		variant_layout = 'grid',
 		so_text,
@@ -50,6 +51,9 @@
 	const withMeta = $derived(entries.some((item) => dated(item) || authored(item)));
 </script>
 
+<!-- A collection with no entries yet: a published page leaves the listing out, unless its heading is the page's title;
+     in Edit it stays, so the placement can be found and its collection chosen. -->
+{#if entries.length > 0 || so_editing || headingLevel === 'h1'}
 <section
 	class={[
 		'posts',
@@ -103,6 +107,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.posts--tone-default) {
@@ -444,6 +449,18 @@
 			grid-row: 1 / span 5;
 			flex-direction: column;
 			gap: var(--so-space-2xs);
+		}
+	}
+	/* Two columns on a tablet: an odd last entry takes the whole row, its picture beside its text, rather than sit beside
+	   an empty, half-ruled cell. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.posts--layout-grid) .posts__item:where(:nth-child(2n + 1):last-child) {
+			grid-column: 1 / -1;
+		}
+		.posts__card:where(:not(.posts__card--bare)):where(.posts--layout-grid .posts__item:nth-child(2n + 1):last-child *) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-xl);
+			align-items: start;
 		}
 	}
 	@media (min-width: 1024px) {

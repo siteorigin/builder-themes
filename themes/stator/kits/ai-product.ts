@@ -10,6 +10,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 import { contactForm, inSection } from './shared';
 import { checks, linked, paragraphs } from '../rich';
 import { DRAFTWISE_DOCS as DOCS, briefText, type DraftDoc } from './draftwise-samples';
@@ -82,7 +83,9 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           image: sampleImage('draftwise-hero'),
           frameTitle: '',
           caption: 'A sample, written by hand: the brief, the draft written from it, and a Wednesday deadline the brief did not ask for, waiting for your decision.'
-        }, { overrides: { media: { phone: { aspectRatio: '4/5', objectPosition: '0% 0%' } } } }),
+        // A centred statement over the whole example, so Draftwise opens differently from the board-led SaaS kit and its
+        // brief and draft show wide.
+        }, { variant: { layout: 'centered' }, overrides: { media: { phone: { aspectRatio: '4/5', objectPosition: '0% 0%' } } } }),
         b.place('blog.posts', { collection: USE_CASES, eyebrow: 'Use cases', heading: 'The documents it drafts', lead: 'Each has its own template, and a page on what the draft includes and what you still check.', count: 3, columns: '3', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'What the draft includes' }, { variant: { layout: 'grid', tone: 'muted' } }),
         b.place('content.steps', {
           eyebrow: 'How it works',
@@ -110,10 +113,11 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           moreLink: pageLink('examples'),
           note: 'The review checklist flags one line the brief did not ask for: “reply to this email by Wednesday”. You keep it or take it out.'
         }, { anchor: 'example' }),
+        // The limits, then the note that closes them, a block's gap apart (not the section's 16px between lines of text).
         inSection(b, [
-          b.place('block.callout', { icon: 'shield-check', heading: 'A draft can be wrong', text: 'Check every fact, name and date, and make sure it says what you mean, before you send it.', actionLabel: '', actionLink: NO_LINK }),
-          b.place('block.facts', { heading: 'Limits to know about', items: LIMITS }, { variant: { layout: 'grid' } })
-        ], 'default'),
+          b.place('block.facts', { heading: 'Limits to know about', items: LIMITS }, { variant: { layout: 'grid' } }),
+          b.place('block.callout', { icon: 'shield-check', heading: 'A draft can be wrong', text: 'Check every fact, name and date, and make sure it says what you mean, before you send it.', actionLabel: '', actionLink: NO_LINK }, { overrides: { root: { base: { marginBlockStart: tok('space.xl') }, phone: { marginBlockEnd: tok('space.lg') } } } })
+        ], 'default', 'default', { join: true }),
         b.place('pricing.plans', { eyebrow: 'Pricing', heading: 'Try every feature free for 7 days', lead: 'Both plans start with the same trial; you choose one when it ends. Sample prices: replace them with your own.', plans: PLANS, linkLabel: 'Pricing and plan questions', link: pageLink('pricing') }, muted),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -155,8 +159,11 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
             { title: 'Review and edit', description: 'The checklist marks what matches your brief and flags a line it did not ask for. Keep it or take it out; once nothing is waiting, mark the draft reviewed, then copy or export it.', image: sampleImage('draftwise-review') }
           ]
         }),
-        inSection(b, [b.place('block.facts', { heading: 'Limits to know about', items: LIMITS }, { variant: { layout: 'grid' } })], 'default'),
-        inSection(b, [b.place('block.callout', { icon: 'shield-check', heading: 'What stays with you', text: 'You decide what is true, what is sent and who sees it. Do not put information in a brief that you would not be allowed to share.', actionLabel: '', actionLink: NO_LINK }, muted)], 'default'),
+        // The limits and the note that qualifies them, one group, as on Home.
+        inSection(b, [
+          b.place('block.facts', { heading: 'Limits to know about', items: LIMITS }, { variant: { layout: 'grid' } }),
+          b.place('block.callout', { icon: 'shield-check', heading: 'What stays with you', text: 'You decide what is true, what is sent and who sees it. Do not put information in a brief that you would not be allowed to share.', actionLabel: '', actionLink: NO_LINK }, { ...muted, overrides: { root: { base: { marginBlockStart: tok('space.xl') } } } })
+        ], 'default', 'default', { join: true }),
         b.place('faq.list', { lead: '',
           eyebrow: '',
           heading: 'Questions about drafts',

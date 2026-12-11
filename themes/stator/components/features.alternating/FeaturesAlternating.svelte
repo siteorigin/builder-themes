@@ -209,6 +209,7 @@
 		font-family: var(--so-font-mono, ui-monospace, monospace);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		font-variant-numeric: tabular-nums;
 	}
@@ -224,7 +225,7 @@
 	.alternating__title {
 		grid-column: 1 / -1;
 		max-width: 16em;
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-h2-family);
 		font-size: calc(var(--so-text-h2-size) * 0.72);
 		line-height: var(--so-text-h2-line-height);
@@ -331,7 +332,7 @@
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, var(--so-color-inverse));
 	}
 	.alternating__code:where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	/* The inset narrows with the panel, so a phone gives the line the width rather than the margin. */
@@ -350,8 +351,10 @@
 		font-variant-ligatures: none;
 	}
 
-	/* Side by side from tablet up: the copy takes its share of what the gap leaves. */
-	@media (min-width: 768px) {
+	/* Side by side from desktop up (from tablet up for phone screens, which keep their size beside the copy): the copy
+	   takes its share of what the gap leaves. A landscape frame stays under its copy on a tablet, where beside it the
+	   interface would be too small to read. */
+	@media (min-width: 1024px) {
 		.alternating__row {
 			flex-direction: row;
 			align-items: center;
@@ -371,6 +374,30 @@
 			width: auto;
 		}
 		.alternating__code {
+			flex: calc(12 - var(--alternating-split)) 1 0;
+			width: auto;
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.alternating--shape-phone) .alternating__row {
+			flex-direction: row;
+			align-items: center;
+			gap: var(--so-space-2xl);
+		}
+		/* The copy comes first in the markup (it is what the row says); a row with its picture at the start shows it first. */
+		:where(.alternating--shape-phone) .alternating__row--side-start {
+			flex-direction: row-reverse;
+		}
+		:where(.alternating--shape-phone) .alternating__copy {
+			flex: var(--alternating-split) 1 0;
+			min-width: 0;
+		}
+		:where(.alternating--shape-phone .alternating__row) :global(.alternating__picture) {
+			flex: calc(12 - var(--alternating-split)) 1 0;
+			min-width: 0;
+			width: auto;
+		}
+		:where(.alternating--shape-phone) .alternating__code {
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			width: auto;
 		}

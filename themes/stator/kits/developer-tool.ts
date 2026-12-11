@@ -119,7 +119,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           { label: 'Systems', value: REQUIRES.systems, link: NO_LINK },
           { label: 'Installs with', value: 'npm, pnpm or Homebrew', link: NO_LINK },
           { label: 'Latest release', value: `${LATEST.version}, ${LATEST.date}`, link: pageLink('changelog') }
-        ] }, { variant: { layout: 'grid' } })], 'default'),
+        ] }, { variant: { layout: 'grid' } })], 'default', 'default', { join: true }),
         b.place('content.pages', {
           eyebrow: '',
           heading: 'Read on',

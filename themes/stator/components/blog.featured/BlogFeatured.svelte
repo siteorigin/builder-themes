@@ -225,12 +225,18 @@
 		letter-spacing: var(--so-text-body-tracking);
 		color: var(--featured-muted);
 	}
-	/* A cue that the whole card goes somewhere. */
+	/* A cue that the whole card goes somewhere: muted, as the arrows at the end of a post list's rows are, and in the
+	   action colour once the pointer is on the card, so it never reads as a link that lost its words. */
 	.featured-post__body::after {
 		content: '→';
 		content: '→' / '';
 		margin-block-start: var(--so-space-xs);
-		color: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--featured-muted);
+	}
+	@media (hover: hover) {
+		.featured-post__body:where(.featured-post__card:hover *)::after {
+			color: var(--so-surface-ink, var(--so-color-brand));
+		}
 	}
 	.featured-post__body:where(:dir(rtl))::after {
 		content: '←';

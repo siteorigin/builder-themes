@@ -304,13 +304,16 @@
 		text-decoration-thickness: 2px;
 		text-underline-offset: 0.3em;
 	}
+	/* Name, price and terms each take a line of their own, in the phone's grid and in a table cell alike. */
+	.compare__plan-name, .compare__price, .compare__period { display: block; }
 	.compare__plan-name {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
-		overflow-wrap: anywhere;
+		overflow-wrap: break-word;
+		hyphens: auto;
 	}
 	.compare__price {
 		margin-block-start: var(--so-space-2xs);
@@ -331,7 +334,8 @@
 	.compare__group-name {
 		grid-column: 1 / -1;
 		margin-inline: calc(var(--so-space-md) * -1);
-		padding: var(--so-space-md) var(--so-space-md) var(--so-space-xs);
+		/* An even band: the label centred in its fill, not sitting on the hairline under it. */
+		padding: var(--so-space-sm) var(--so-space-md);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -341,6 +345,8 @@
 		color: var(--compare-muted);
 		background: var(--compare-soft);
 	}
+	/* A later group's band is closed above too, so the recommended column's tint stops on a line, not on the band. */
+	.compare__group-name:where(.compare__body + .compare__body *) { border-block-start: 1px solid var(--compare-line); }
 	.compare__row { padding-block: var(--so-space-md); border-block-start: 1px solid var(--compare-line); }
 	.compare__row:where(:first-child) { border-block-start: 0; }
 	.compare__feature {
@@ -412,6 +418,13 @@
 		color: var(--compare-muted);
 	}
 
+	/* Four columns below desktop (after the base rules, which weigh the same): a narrower gap and the small size, so a plan's name keeps its word. */
+	@media (max-width: 1023.98px) {
+		:where(.compare--plans-4) :is(.compare__plans, .compare__row) { column-gap: var(--so-space-xs); }
+		:where(.compare--plans-4) .compare__plan-name { font-size: var(--so-text-small-size); }
+		:where(.compare--plans-4) .compare__price { font-size: var(--so-text-body-size); }
+	}
+
 	/*
 	 * From tablet up (from desktop with four plans): a real table. The feature names take the first column, each plan a
 	 * column of its own, the recommended column tinted top to bottom, the plan names held at the top of the screen.
@@ -432,12 +445,12 @@
 			border-block-end: 1px solid var(--compare-line);
 			background: var(--compare-frame);
 		}
-		:where(.compare:not(.compare--plans-4)) :is(.compare__corner):where(thead *) { border-block-end: 1px solid var(--compare-line); background: var(--compare-frame); }
+		:where(.compare:not(.compare--plans-4)) :is(.compare__corner):where(thead *) { position: sticky; inset-block-start: var(--so-header-offset, 0px); z-index: 2; border-block-end: 1px solid var(--compare-line); background: var(--compare-frame); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__plan-name) { font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__feature, .compare__cell) { padding: var(--so-space-md); border-block-start: 1px solid var(--compare-line); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__row:where(:first-child) > *) { border-block-start: 0; }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__detail) { display: block; margin-block-start: var(--so-space-2xs); }
-		:where(.compare:not(.compare--plans-4)) :is(.compare__group-name) { padding: var(--so-space-lg) var(--so-space-md) var(--so-space-xs); }
+		:where(.compare:not(.compare--plans-4)) :is(.compare__group-name) { padding: var(--so-space-sm) var(--so-space-md); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__plan--on, .compare__cell--on) { margin: 0; border-radius: 0; background: var(--compare-on); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__action-cell) { padding: var(--so-space-lg) var(--so-space-xs); border-block-start: 1px solid var(--compare-line); }
 		:where(.compare:not(.compare--plans-4)) :is(.compare__corner):where(tfoot *) { border-block-start: 1px solid var(--compare-line); }
@@ -459,12 +472,13 @@
 			border-block-end: 1px solid var(--compare-line);
 			background: var(--compare-frame);
 		}
-		.compare__corner:where(thead *) { border-block-end: 1px solid var(--compare-line); background: var(--compare-frame); }
+		/* The corner pins with the plan names, so the rows never show through beside them. */
+		.compare__corner:where(thead *) { position: sticky; inset-block-start: var(--so-header-offset, 0px); z-index: 2; border-block-end: 1px solid var(--compare-line); background: var(--compare-frame); }
 		.compare__plan-name { font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); }
 		.compare__feature, .compare__cell { padding: var(--so-space-md); border-block-start: 1px solid var(--compare-line); }
 		.compare__row:where(:first-child) > * { border-block-start: 0; }
 		.compare__detail { display: block; margin-block-start: var(--so-space-2xs); }
-		.compare__group-name { padding: var(--so-space-lg) var(--so-space-md) var(--so-space-xs); }
+		.compare__group-name { padding: var(--so-space-sm) var(--so-space-md); }
 		.compare__plan--on, .compare__cell--on { margin: 0; border-radius: 0; background: var(--compare-on); }
 		.compare__action-cell { padding: var(--so-space-lg) var(--so-space-md); border-block-start: 1px solid var(--compare-line); }
 		.compare__flag:where(.compare--plans-4 *) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }

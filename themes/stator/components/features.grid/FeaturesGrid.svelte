@@ -275,6 +275,11 @@
 		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__card:where(:nth-child(2n + 1)) {
 			padding-inline-end: var(--so-space-lg);
 		}
+		/* An odd last card takes the whole row rather than sit beside an empty, half-ruled cell; its copy keeps a measure. */
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__card:where(:nth-child(2n + 1):last-child) {
+			grid-column: 1 / -1;
+			padding-inline-end: 0;
+		}
 	}
 	@media (min-width: 1024px) {
 		:where(.features--layout-default) .features__grid {
@@ -285,6 +290,7 @@
 		}
 		/* Reset the tablet's pairing, then lay the layout's own. */
 		:where(.features--layout-default, .features--layout-four-columns) .features__card:where(:nth-child(n)) {
+			grid-column: auto;
 			padding-inline: var(--so-space-lg);
 			border-inline-start: 1px solid var(--features-line);
 			border-block-start: 1px solid var(--features-line);

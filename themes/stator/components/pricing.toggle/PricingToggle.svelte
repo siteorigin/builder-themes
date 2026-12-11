@@ -201,6 +201,14 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.billing__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
 	.billing__lead {
 		max-width: 34em;
 		margin-block-start: var(--so-space-xs);
@@ -359,6 +367,8 @@
 	.billing__plan--featured {
 		position: relative;
 		z-index: 1;
+		/* Out over the panel's frame and its neighbours' hairlines by their width, so its own edge is the only one. */
+		margin: -1px;
 		border-block-start-color: transparent;
 		border-radius: var(--so-radius-lg);
 		background: var(--billing-lift);
@@ -366,6 +376,8 @@
 		box-shadow: var(--so-shadow-md), inset 0 0 0 1px var(--billing-line);
 	}
 	:where(.billing--tone-inverse) .billing__plan--featured { box-shadow: inset 0 0 0 1px var(--billing-line); }
+	/* The hairline after it would show at its rounded corners: the card's own edge stands in for it. */
+	.billing__plan:where(.billing__plan--featured + *) { border-block-start-color: transparent; }
 
 	/* Phones: each plan opens with its name and what it costs on one row, the billing terms under the amount, then
 	   who it is for and the action; the panel reads as a short list of prices. */
@@ -424,5 +436,10 @@
 		:where(.billing__plan) :global(.billing__action) { grid-column: 1; grid-row: 7; align-self: end; justify-self: stretch; margin-block-start: var(--so-space-xl); }
 		.billing__price-row:where(.billing__plan--lean *) { grid-column: 1; grid-row: 4; justify-content: start; text-align: start; margin-block-start: var(--so-space-lg); }
 		:where(:root:not(.so-js)) .billing__price-row--annual:where(.billing__plan--lean :not(.billing__price-row--alone)) { grid-row: 5; }
+		/* One or two plans: two thirds of the width on the start edge, the buttons as wide as their words (as pricing.plans). */
+		.billing__plans:where(.billing__plans--count-1, .billing__plans--count-2) { max-width: calc(var(--so-container-content) * 2 / 3); }
+		.billing__plans:where(.billing__plans--count-1) { max-width: var(--so-container-reading); }
+		:where(.billing__plans--count-1, .billing__plans--count-2) :global(.billing__action) { justify-self: start; }
+		.billing__plan:where(.billing__plan--featured, .billing__plan--featured + *) { border-inline-start-color: transparent; }
 	}
 </style>

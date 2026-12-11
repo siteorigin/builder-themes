@@ -73,7 +73,7 @@
 		color: var(--so-color-brand-strong);
 	}
 	.variant-selector :global(.shop-options__value:has(input:focus-visible)) {
-		outline: 3px solid var(--so-color-focus);
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.variant-selector :global(.shop-options__value--off) {
@@ -97,7 +97,7 @@
 		color: var(--so-color-text);
 	}
 	.variant-selector :global(.shop-options__select:focus-visible) {
-		outline: 3px solid var(--so-color-focus);
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	/* On a dark band the quiet text is a softer shade of the band's own text; the controls keep their light surfaces. */

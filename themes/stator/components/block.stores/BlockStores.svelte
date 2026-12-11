@@ -92,6 +92,12 @@
 		--so-btn-fg: var(--so-color-inverse);
 		border-color: var(--so-color-on-inverse);
 	}
+	/* On a phone a button is the row's width, its icon and label centred, as in the device hero. */
+	@media (max-width: 479.98px) {
+		:where(.stores__item) :global(.stores__store) {
+			justify-content: center;
+		}
+	}
 	:where(.stores__item) :global(.stores__icon) {
 		flex: none;
 	}

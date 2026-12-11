@@ -187,6 +187,7 @@
 										id={panelId(c)}
 										role={several ? 'tabpanel' : undefined}
 										aria-labelledby={several ? tabId(c) : undefined}
+										tabindex={several ? 0 : undefined}
 										data-tab-label={several ? tabLabel(c, i) : undefined}
 										data-install-panel
 									>
@@ -255,8 +256,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The top inset is the screenshot hero's, so every hero's eyebrow starts at the same height. */
 	.install {
-		padding-block: var(--so-space-section);
+		padding-block-start: min(var(--so-space-section), var(--so-space-3xl));
+		padding-block-end: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 	}
 
@@ -357,8 +360,12 @@
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		width: 100%;
-		max-width: 40rem;
 		min-width: 0;
+	}
+	/* Alone, the bar keeps a command's measure; above the sample output (stacked, before desktop) it takes the output's
+	   width, so the two dark blocks share one edge. */
+	:where(.install:not(.install--has-figure)) .install__try {
+		max-width: 40rem;
 	}
 	:where(.install--layout-centered) .install__try {
 		align-items: center;
@@ -415,10 +422,17 @@
 		padding-inline-start: var(--so-space-md);
 		padding-inline-end: var(--so-space-xs);
 	}
+	/* A tab panel takes focus (its command is plain text), ringed inside the dark bar in the bar's own ink. */
+	.install__panel:where(:focus-visible) {
+		outline: 2px solid var(--so-color-on-inverse);
+		outline-offset: -4px;
+		border-radius: var(--so-radius-md);
+	}
 
 	/* Wraps rather than scrolls: a long command stays readable on a phone, and selecting it is unaffected. */
+	/* Grows from a modest basis, so a command that wraps keeps Copy beside it rather than pushing it to a row of its own. */
 	.install__command {
-		flex: 1 1 auto;
+		flex: 1 1 12rem;
 		min-width: 0;
 		padding-block: var(--so-space-xs);
 		font-family: var(--so-font-mono, ui-monospace, monospace);
@@ -461,6 +475,11 @@
 			background: color-mix(in srgb, var(--so-color-on-inverse) 10%, transparent);
 		}
 	}
+	/* Ringed inside its own edge in the terminal's ink: the terminal is dark on any ground, and clips what runs past it. */
+	.install__copy:where(:focus-visible) {
+		outline: 2px solid var(--so-color-on-inverse);
+		outline-offset: -4px;
+	}
 	.install__copy:where(.install__copy--done) {
 		border-color: color-mix(in srgb, var(--so-color-accent) 70%, transparent);
 		color: var(--so-color-accent);
@@ -479,7 +498,7 @@
 			position: relative;
 		}
 		:where(.install__terminal--tabs) .install__tabs {
-			padding-inline-end: calc(var(--so-space-xl) * 2.75);
+			padding-inline-end: calc(var(--so-space-xl) * 3.5); /* room for Copy and its "Copied" state */
 		}
 		:where(.install__terminal--tabs) .install__copy {
 			position: absolute;
@@ -487,7 +506,7 @@
 			inset-inline-end: 0;
 			min-height: 44px;
 			border: 0;
-			border-inline-start: 1px solid var(--install-edge);
+			border-inline-start: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent); /* the button's own edge, at 3:1 on the bar */
 			border-radius: 0;
 		}
 	}
@@ -514,10 +533,20 @@
 	.install__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-md);
+		gap: var(--so-space-sm);
 	}
 	:where(.install--layout-centered) .install__actions {
 		justify-content: center;
+	}
+	/* On a phone each action is the row's width, as in the theme's other heroes. */
+	@media (max-width: 479px) {
+		.install__actions {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		:where(.install__actions) :global(.install__action) {
+			width: 100%;
+		}
 	}
 
 	/* The picture's frame: a hairline, a title bar in mono (no dots), the picture cropped from its top corner. */

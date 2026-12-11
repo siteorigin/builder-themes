@@ -147,6 +147,8 @@
 		--footer-ink: var(--so-color-text);
 		--footer-line: var(--so-color-border);
 		--footer-rule: var(--so-color-text);
+		/* The headings and small print: the theme's muted ink, which its contrast pairs hold on both light grounds. */
+		--footer-quiet: var(--so-color-muted);
 	}
 	:where(.footer--tone-light) {
 		--footer-ground: var(--so-color-surface-alt);
@@ -156,6 +158,7 @@
 		--footer-ink: var(--so-color-on-inverse);
 		--footer-line: color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
 		--footer-rule: var(--so-color-on-inverse);
+		--footer-quiet: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
@@ -251,7 +254,7 @@
 	}
 	.footer__heading {
 		margin: 0 0 var(--so-space-md);
-		color: color-mix(in srgb, currentColor 62%, transparent);
+		color: var(--footer-quiet);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -308,7 +311,7 @@
 		margin-block-start: var(--so-space-2xl);
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--footer-line);
-		color: color-mix(in srgb, currentColor 62%, transparent);
+		color: var(--footer-quiet);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -342,13 +345,14 @@
 		flex-basis: 100%;
 	}
 
-	/* The contact column spans a phone's two columns, so an address is not broken across lines. */
+	/* The contact column spans a phone's two columns, and two of a tablet's four, so an address is not broken across
+	   lines; from desktop every column has the room. */
 	:where(.footer__column--contact) {
 		grid-column: 1 / -1;
 	}
 	@media (min-width: 768px) {
 		:where(.footer__column--contact) {
-			grid-column: auto;
+			grid-column: span 2;
 		}
 		.footer__columns {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -374,6 +378,9 @@
 		.footer__brand {
 			grid-column: auto;
 			padding-inline-end: var(--so-space-xl);
+		}
+		:where(.footer__column--contact) {
+			grid-column: auto;
 		}
 		:where(.footer--layout-minimal) .footer__columns {
 			grid-template-columns: minmax(16rem, 1fr) minmax(0, 2fr);

@@ -716,7 +716,7 @@
 		resize: vertical;
 	}
 	.so-form__control:where(:focus-visible, :focus) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 1px;
 		border-color: var(--so-color-focus);
 	}
@@ -823,7 +823,7 @@
 		min-width: 0;
 	}
 	.so-form__toggle:where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 

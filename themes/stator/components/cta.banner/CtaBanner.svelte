@@ -158,11 +158,11 @@
 		align-items: stretch;
 		gap: var(--so-space-md);
 	}
+	/* A 44px target with its words centred in it: padding rather than flex, since the theme lays a text link out inline
+	   (so a wrapped label keeps its arrow on its last word). */
 	:where(.cta__actions) :global(.cta__link) {
 		align-self: flex-start;
-		min-height: 2.75rem;
-		display: inline-flex;
-		align-items: center;
+		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
 	}
 
 	@media (min-width: 768px) {

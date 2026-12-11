@@ -40,6 +40,8 @@
 	const anyShown = $derived(!!so_editing || (images ?? []).some((item) => has(item.image)));
 </script>
 
+<!-- With no picture to show and nothing above them, the section leaves the page rather than stand as an empty band. -->
+{#if hasIntro || (has(images) && anyShown)}
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -78,6 +80,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.gallery--tone-default) {

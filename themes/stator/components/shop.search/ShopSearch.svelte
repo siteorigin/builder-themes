@@ -222,7 +222,7 @@
 		color: var(--so-color-muted);
 	}
 	.shop-search__field:where(:focus-visible) {
-		outline: 3px solid var(--so-color-focus);
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.shop-search__found {
@@ -287,7 +287,7 @@
 		}
 	}
 	:where(.shop-search__suggestions) a:where(:focus-visible) {
-		outline: 3px solid var(--so-color-focus);
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: -3px;
 	}
 	/* The runtime's card, drawn as one ruled panel: a picture on one ratio, then a mono vendor line, title and price. */

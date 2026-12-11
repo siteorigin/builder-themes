@@ -22,6 +22,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = undefined,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -32,10 +33,13 @@
 	} = $props();
 </script>
 
+<!-- No picture: a published hero is its copy alone; the empty frame stays in Edit, to be filled. -->
 {#snippet picture()}
-	<figure class={['hero__figure', so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-	</figure>
+	{#if has(image) || so_editing}
+		<figure class={['hero__figure', so_o?.figure]}>
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		</figure>
+	{/if}
 {/snippet}
 
 <section
@@ -44,6 +48,7 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
+		!has(image) && !so_editing && 'hero--bare',
 		so_o?.root,
 		className
 	]}
@@ -262,6 +267,12 @@
 		}
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
+		}
+		/* No picture in a published page: the copy takes two thirds of the row from the start, so a long heading keeps
+		   a display measure instead of stacking in the picture's empty half. */
+		.hero__content:where(.hero--bare *) {
+			grid-column: 1 / span min(var(--hero-columns), 8);
+			padding-inline: 0;
 		}
 	}
 

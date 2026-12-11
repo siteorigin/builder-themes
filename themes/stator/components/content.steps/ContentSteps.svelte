@@ -240,7 +240,8 @@
 			width: calc(100% + var(--so-space-xl));
 		}
 	}
-	/* Desktop: every step on one rail. */
+	/* Desktop: every step on one rail, up to four; from five, three to a row (a rail per row, as on a tablet), so a step's
+	   text keeps a readable measure. */
 	@media (min-width: 1024px) {
 		:where(.steps--layout-default) .steps__list {
 			grid-auto-flow: column;
@@ -249,6 +250,13 @@
 		}
 		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::after {
 			width: calc(100% + var(--so-space-xl));
+		}
+		:where(.steps--layout-default) .steps__list:where(:has(> :nth-child(5))) {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(5)) > :nth-child(3n))::after {
+			width: 100%;
 		}
 	}
 
