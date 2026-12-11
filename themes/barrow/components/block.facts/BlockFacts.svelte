@@ -184,4 +184,53 @@
 	:where(.facts--tone-inverse) .facts__empty {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
+
+	/* Barrow's facts are a spec sheet, not a card: on the page's own ground they are hairline rows with the label in a
+	   narrow column beside its value, from a column as narrow as a product page's buy column. Short facts (a size, a
+	   finish, an origin) take one line each; a long one (an ingredient list) wraps in its own column. The muted and
+	   dark tones stay panels. */
+	.facts:where(.facts--tone-default) {
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.facts__heading {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.facts--tone-inverse) .facts__heading {
+		color: inherit;
+	}
+	.facts {
+		gap: var(--so-space-sm);
+	}
+	.facts__list {
+		border-block-end-color: var(--so-color-border);
+	}
+	.facts__row {
+		border-block-start-color: var(--so-color-border);
+	}
+	:where(.facts--tone-inverse) .facts__list,
+	:where(.facts--tone-inverse) .facts__row {
+		border-color: color-mix(in srgb, currentColor 18%, transparent);
+	}
+	.facts__label {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: 500;
+	}
+	@container (min-width: 320px) {
+		:where(.facts--layout-default) .facts__row {
+			display: grid;
+			grid-template-columns: min(8.5rem, 32%) minmax(0, 1fr);
+			gap: 0 var(--so-space-md);
+		}
+	}
 </style>

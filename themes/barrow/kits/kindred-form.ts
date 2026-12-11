@@ -46,7 +46,7 @@ export const KINDRED_FORM_SHOP = {
   products: [
     { handle: 'gel-cleanser', title: 'Gel cleanser', vendor: 'Kindred Form', price: '24.00', description: 'A light gel cleanser that rinses clean and leaves skin comfortable.\n\nUse morning and evening on damp skin, then rinse with water.', images: [img('kindred-cleanser', 'A pump bottle of gel cleanser in pale green frosted glass')], options: [{ name: 'Size', values: ['100 ml', '200 ml'] }] },
     { handle: 'balancing-toner', title: 'Balancing toner', vendor: 'Kindred Form', price: '22.00', description: 'A water-based toner to use after cleansing, applied with clean hands or a cotton pad.', images: [img('kindred-toner', 'A clear glass bottle with a simple cap')], options: [{ name: 'Size', values: ['100 ml', '200 ml'] }] },
-    { handle: 'daily-serum', title: 'Daily serum', vendor: 'Kindred Form', price: '38.00', description: 'A light daily serum in an amber glass dropper bottle.\n\nApply a few drops to clean skin before moisturiser.', images: [img('kindred-serum', 'A 30 ml amber glass dropper bottle with a blank label'), img('kindred-texture', 'A cream swatch and a clear gel swatch on a clay-coloured tile'), img('kindred-hero', 'Amber glass, a ceramic jar and a tube on a travertine shelf')], options: [{ name: 'Size', values: ['15 ml', '30 ml'] }] },
+    { handle: 'daily-serum', title: 'Daily serum', vendor: 'Kindred Form', price: '38.00', description: 'A light daily serum in an amber glass dropper bottle.\n\nApply a few drops to clean skin before moisturiser.', images: [img('kindred-serum', 'An amber glass dropper bottle with a blank label')], options: [{ name: 'Size', values: ['15 ml', '30 ml'] }] },
     { handle: 'daily-moisturiser', title: 'Daily moisturiser', vendor: 'Kindred Form', price: '34.00', description: 'A soft, unscented cream in a ceramic-look jar, for morning and night.', images: [img('kindred-moisturiser', 'A wide cream jar with a matte off-white finish')], options: [{ name: 'Size', values: ['50 ml', '100 ml'] }] },
     { handle: 'clay-mask', title: 'Clay mask', vendor: 'Kindred Form', price: '28.00', description: 'A clay mask for once a week. Leave on for ten minutes and rinse.', images: [img('kindred-mask', 'A short terracotta-toned jar of clay mask')], options: [{ name: 'Size', values: ['75 ml'] }] },
     { handle: 'body-oil', title: 'Body oil', vendor: 'Kindred Form', price: '32.00', description: 'A light body oil in an amber glass bottle with a pump.', images: [img('kindred-oil', 'A body oil in an amber glass bottle with a pump')], options: [{ name: 'Size', values: ['100 ml'] }] },
@@ -71,14 +71,14 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           eyebrow: 'Skin and body care',
           heading: 'A short routine, with every ingredient listed',
           lead: 'A cleanser, a serum and a moisturiser, made simply and described plainly.',
-          primaryLabel: 'Shop the routine',
-          primaryLink: collectionRoute('treat-and-moisturise'),
+          primaryLabel: 'Shop skin care',
+          primaryLink: SHOP_LINK,
           secondaryLabel: 'Read the ingredients',
           secondaryLink: pageLink('ingredients'),
           image: sampleImage('kindred-hero', 'Amber glass dropper bottle, a pale ceramic jar and a tube on a travertine shelf with a dried sage stem')
         }, { variant: { tone: 'muted' } }),
         b.place('shop.collection-grid', { heading: 'Shop by step', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
-        b.place('shop.product-grid', { heading: 'The essentials', lead: '', pageSize: 3, showBadge: true }, { variant: { tone: 'muted', layout: 'three-columns' } }),
+        b.place('shop.product-grid', { heading: 'Cleanse and tone', lead: '', pageSize: 3, showBadge: true }, { variant: { tone: 'muted', layout: 'three-columns' } }),
         b.place('content.steps', {
           eyebrow: 'A simple routine',
           heading: 'Three steps, morning and evening',
@@ -97,9 +97,10 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           body: ['We make a few products and list everything in them, in the order the label does, so you can decide for yourself.', 'There are no claims on this site that a bottle cannot back up.'],
           points: [{ text: 'The full ingredient list on every product page' }, { text: 'Size and how to use it beside the price' }, { text: 'Glass and aluminium packaging' }],
           image: sampleImage('kindred-story', 'A bright workroom bench with glass jars, wooden spoons and drying herbs'),
-          actionLabel: 'About Kindred Form',
-          actionLink: pageLink('about'),
-          linkLabel: ''
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: 'About Kindred Form',
+          link: pageLink('about')
         }, { variant: { tone: 'muted', layout: 'media-end' } }),
         b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Notes on using it well', lead: '', count: 3 }, { variant: { layout: 'grid' } }),
         b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'New products, by email', lead: 'A short email when something new is made.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
@@ -122,7 +123,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             { label: 'Ingredient glossary', value: 'What each one is for', link: pageLink('ingredients') }
           ],
           care: 'Keep the cap on and store it away from direct sunlight. Patch test a new product on a small area first.',
-          moreHeading: 'Pairs with'
+          moreHeading: 'The rest of the routine'
         })
       ),
       kitPage({ key: 'routine', title: 'Routine', route: '/routine/', description: 'A simple skin care routine from {siteName}.' }, (b) => [
@@ -171,7 +172,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           lead: 'Their job in the formula, in the terms used on labels.',
           caption: 'Ingredient, INCI name and function in the formula',
           table: table(['Ingredient', 'INCI name', 'Function'], [['Water', 'Aqua', 'Solvent'], ['Glycerine', 'Glycerin', 'Humectant'], ['Vitamin B3', 'Niacinamide', 'Skin conditioning'], ['Hyaluronic acid salt', 'Sodium Hyaluronate', 'Humectant'], ['Pro-vitamin B5', 'Panthenol', 'Skin conditioning'], ['Phenoxyethanol', 'Phenoxyethanol', 'Preservative']]),
-          rowHeaders: true
+          rowHeaders: false
         }, muted)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The label behind {siteName}.' }, (b) => [

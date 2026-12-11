@@ -45,7 +45,7 @@
 					{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
 					<li class={['collection-grid__card', so_o?.card]}>
 						{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
-						<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
+						<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}<span class="collection-grid__arrow" aria-hidden="true">→</span></a>
 					</li>
 				{/each}
 			</ul>
@@ -159,6 +159,85 @@
 	@media (hover: hover) {
 		.collection-grid__title:where(:hover) {
 			text-decoration: underline;
+		}
+	}
+
+	/* Barrow's category routes: the whole tile is the way in. The title's link covers the picture too (one link per
+	   category, its focus ringed on the picture), and a trailing arrow says the tile goes somewhere, which a product's
+	   card, with its price, does not need. On a phone the routes become a compact list, a small square picture beside
+	   each name, so the products below them start on the first screen instead of after a second grid. */
+	.collection-grid__card {
+		position: relative;
+	}
+	.collection-grid__title {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-xs);
+		font-weight: 500;
+	}
+	.collection-grid__title::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.collection-grid__title:where(:focus-visible) {
+		outline: none;
+	}
+	:where(.collection-grid__card:has(.collection-grid__title:focus-visible)) .collection-grid__image {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	.collection-grid__arrow {
+		flex: none;
+		color: var(--so-color-muted);
+	}
+	@media (hover: hover) {
+		.collection-grid__title:where(:hover) {
+			text-decoration: none;
+		}
+		:where(.collection-grid__card:hover) .collection-grid__arrow {
+			color: inherit;
+			translate: 3px 0;
+		}
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.collection-grid__arrow {
+			transition: translate 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	/* From tablet a route's picture is a little landscape, a band of three shorter than the products below rather
+	   than matching them in size (categories are a directory, not merchandise), and not so wide that a tall product
+	   loses its top. */
+	@media (min-width: 768px) {
+		.collection-grid__image {
+			aspect-ratio: 4 / 3;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.collection-grid__inner {
+			gap: var(--so-space-md);
+		}
+		.collection-grid__grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		.collection-grid__card {
+			flex-direction: row;
+			align-items: center;
+			gap: var(--so-space-md);
+			padding-block: var(--so-space-sm);
+			border-block-end: 1px solid var(--so-color-border);
+		}
+		.collection-grid__image {
+			flex: none;
+			width: 64px;
+			border-radius: var(--so-radius-sm);
+		}
+		.collection-grid__title {
+			flex: 1 1 auto;
+			min-height: 44px;
 		}
 	}
 </style>

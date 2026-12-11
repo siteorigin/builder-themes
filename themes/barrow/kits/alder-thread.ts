@@ -87,9 +87,10 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           ],
           points: [{ text: 'Cotton twill, merino, lambswool and linen' }, { text: 'Cut for layering, in colours that work together' }, { text: 'Washing and mending guidance on every product' }],
           image: sampleImage('alder-fabric', 'Close view of olive herringbone cotton twill beside oat merino knit'),
-          actionLabel: 'About the label',
-          actionLink: pageLink('about'),
-          linkLabel: ''
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: 'About the label',
+          link: pageLink('about')
         }, { variant: { layout: 'media-end' } }),
         b.place('features.grid', {
           eyebrow: 'Before you buy',
@@ -117,10 +118,10 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
             { label: 'Fabric', value: 'Cotton twill with a washed finish' },
             { label: 'Fit', value: 'Relaxed through the body, made to layer over a knit' },
             { label: 'Size', value: 'Measurements for every size', link: pageLink('size-and-care') },
-            { label: 'Details', value: 'Four flap pockets, horn-effect buttons' }
+            { label: 'Pockets and buttons', value: 'Four flap pockets, horn-effect buttons' }
           ],
           care: 'Machine wash cool, then dry flat or tumble on low. Wash with similar colours; the twill softens with each wash.',
-          moreHeading: 'You may also like'
+          moreHeading: 'Keep browsing'
         })
       ),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} makes its clothes.' }, (b) => [
@@ -148,7 +149,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
             { icon: 'refresh-cw', image: { assetId: null, alt: '' }, title: 'Made again', description: 'We repeat what works instead of chasing the next shape.', linkLabel: '', link: NO_LINK }
           ]
         }, muted),
-        b.place('cta.banner', { heading: 'See what is in the shop', lead: '', primaryLabel: 'Shop all', primaryLink: SHOP_LINK, secondaryLabel: '' })
+        b.place('cta.banner', { eyebrow: '', heading: 'See what is in the shop', lead: '', primaryLabel: 'Shop all', primaryLink: SHOP_LINK, secondaryLabel: '' })
       ]),
       kitPage({ key: 'size-and-care', title: 'Size and care', route: '/size-and-care/', description: 'Sizing and care for {siteName} clothes.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Help', heading: 'Size and care', lead: 'Measure a garment you already like, compare it with the chart, and wash everything the way it asks.' }),

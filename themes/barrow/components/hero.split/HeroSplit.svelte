@@ -35,7 +35,9 @@
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
 	// yet is left out of the published site, so it does not count.
-	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
+	// Barrow keeps one button in its opening: a second route beside the primary is a text link, so the way into the shop
+	// is the only thing that reads as a button.
+	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'text' : 'primary');
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
@@ -300,19 +302,18 @@
 		.hero {
 			padding-block: 0;
 		}
+		/* Twelve equal columns: the copy takes its split (five by default) and the picture the rest, so the merchandise
+		   is the larger half of the first screen. */
 		.hero__inner {
 			display: grid;
-			grid-template-columns: minmax(0, calc(var(--hero-split) * 1fr)) minmax(0, calc((12 - var(--hero-split)) * 1fr));
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			align-items: stretch;
 			gap: 0;
-			min-height: clamp(30rem, 62vh, 40rem);
-		}
-		:where(.hero--layout-media-start) .hero__inner {
-			grid-template-columns: minmax(0, calc((12 - var(--hero-split)) * 1fr)) minmax(0, calc(var(--hero-split) * 1fr));
+			min-height: clamp(32rem, 70vh, 44rem);
 		}
 		.hero__content {
 			grid-row: 1;
-			grid-column: 1;
+			grid-column: 1 / var(--hero-line);
 			justify-content: center;
 			align-self: center;
 			max-width: none;
@@ -322,20 +323,20 @@
 			padding-inline-end: var(--so-space-2xl);
 		}
 		:where(.hero--layout-media-start) .hero__content {
-			grid-column: 2;
+			grid-column: var(--hero-line) / -1;
 			padding-inline-start: var(--so-space-2xl);
 			padding-inline-end: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
 		}
 		.hero__figure {
 			order: 0;
 			grid-row: 1;
-			grid-column: 2;
+			grid-column: var(--hero-line) / -1;
 			aspect-ratio: auto;
 			min-height: 100%;
 			height: 100%;
 		}
 		:where(.hero--layout-media-start) .hero__figure {
-			grid-column: 1;
+			grid-column: 1 / var(--hero-line);
 		}
 		.hero__figure:where(:only-child) {
 			grid-column: 1 / -1;
@@ -353,5 +354,14 @@
 			flex-direction: column;
 			align-items: stretch;
 		}
+	}
+
+	/* The second route is a text link, so on a phone it centres under the full-width button with a full touch target
+	   instead of stretching into a thin line of words. */
+	:where(.hero__actions) :global(.hero__secondary:where(.so-btn--text)) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
 	}
 </style>

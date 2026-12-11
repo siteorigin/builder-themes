@@ -72,26 +72,27 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Small-batch coffee from {siteName}.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Small-batch coffee',
-          heading: 'Coffee roasted in small batches, described plainly',
+          eyebrow: 'Small-batch roaster',
+          heading: 'Coffee for how you brew, ground to match',
           lead: 'Where it grew, how it was processed, how dark we roasted it and what it tastes like, on every bag.',
-          primaryLabel: 'Shop coffee',
+          primaryLabel: 'Shop single origins',
           primaryLink: collectionRoute('single-origin'),
           secondaryLabel: 'How to brew it',
           secondaryLink: pageLink('brewing'),
           image: sampleImage('ember-hero', 'A ceramic dripper brewing into a glass server on a wooden counter beside a kraft coffee bag')
         }, { variant: { tone: 'muted', layout: 'media-start' } }),
-        b.place('shop.product-grid', { heading: 'Current coffees', lead: '', pageSize: 3, showBadge: true }, { variant: { layout: 'three-columns' } }),
-        b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '', count: 3 }, { variant: { tone: 'muted', layout: 'three-columns' } }),
+        b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.product-grid', { heading: 'Current single origins', lead: '', pageSize: 3, showBadge: true }, { variant: { tone: 'muted', layout: 'three-columns' } }),
         b.place('content.media', {
           eyebrow: 'Producers',
           heading: 'Start with the people who grew it',
           body: ['Every coffee we sell starts with a producer. We write down where it grew and who grew it, so you know what you are drinking.', 'Read about the farms behind the current coffees.'],
           points: [{ text: 'Origin and process on every bag' }, { text: 'Roast date printed on the bag' }, { text: 'Tasting notes we actually taste' }],
           image: sampleImage('ember-farm', 'Sloping shaded coffee terraces with green hills and low cloud'),
-          actionLabel: 'Meet the producers',
-          actionLink: collectionLink('producers'),
-          linkLabel: ''
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: 'Meet the producers',
+          link: collectionLink('producers')
         }, { variant: { layout: 'media-end' } }),
         b.place('features.grid', {
           eyebrow: 'Brewing',
@@ -125,7 +126,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { label: 'Brewing', value: 'Ratios and steps by method', link: pageLink('brewing') }
           ],
           care: 'Store in the bag, sealed, away from light and heat, and grind just before brewing. The roast date is printed on the bag.',
-          moreHeading: 'More coffee'
+          moreHeading: 'Shop by kind'
         })
       ),
       kitPage({ key: 'brewing', title: 'Brewing', route: '/brewing/', description: 'How to brew coffee at home, from {siteName}.' }, (b) => [

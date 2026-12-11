@@ -59,10 +59,11 @@ export function shopFooter(b: ContentBuilder, spec: FooterSpec): string[] {
       tagline: spec.tagline,
       linksHeading: 'Shop',
       links2Heading: 'Help',
-      links3Heading: 'About',
-      links: [...column(spec.shop, '1'), ...column(spec.help, '2'), ...column(spec.about, '3')],
-      contactHeading: 'Contact',
-      contact: [{ label: spec.contactEmail, link: email(spec.contactEmail) }],
+      links3Heading: 'Company',
+      // The email closes the company column instead of standing alone in a column of its own.
+      links: [...column(spec.shop, '1'), ...column(spec.help, '2'), ...column([...spec.about, { label: spec.contactEmail, link: email(spec.contactEmail) }], '3')],
+      contactHeading: '',
+      contact: [],
       copyright: '© {year} {siteName}.',
       legal: []
     })
@@ -96,14 +97,15 @@ export function contactPage(b: ContentBuilder, spec: ContactSpec): string[] {
     b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to us', lead: spec.lead }),
     b.place('contact.details', {
       eyebrow: '',
-      heading: '',
+      heading: 'Email us',
       lead: '',
       items: [{ icon: 'mail', label: 'Email', value: spec.email, link: email(spec.email) }, ...spec.extra.map((e) => ({ ...e, link: NO_LINK }))],
       actionLabel: '',
       actionLink: NO_LINK
     }),
-    // Not connected to any form service until the merchant connects one.
-    b.place('contact.form', { eyebrow: '', heading: 'Send a message', lead: 'Include your order number if you have one, and we will reply by email.', endpoint: '', accessKey: '' }, muted)
+    // Not connected to any form service until the merchant connects one. On the same ground as the details above, so
+    // the page reads as one set of ways to reach the shop.
+    b.place('contact.form', { eyebrow: '', heading: 'Or send a message', lead: 'Include your order number if you have one, and we will reply by email.', endpoint: '', accessKey: '' })
   ];
 }
 
@@ -116,12 +118,19 @@ export function collectionBody(b: ContentBuilder, what: { eyebrow: string; title
   ];
 }
 
-/** A product page: the details (gallery, title, price, options, purchase, description) with the product's facts beside them, then the store's policies and more to browse. */
+/**
+ * A product page: the details (gallery, title, price, options, purchase, description) with the product's facts beside
+ * them, then the store's policies and the shop's categories to keep browsing. The categories, not a grid of products: a
+ * grid on a product page cannot leave out the product it sits under, so it would offer the shopper what they are
+ * already looking at.
+ */
 export function productBody(
   b: ContentBuilder,
   what: { facts: Array<{ label: string; value: string; link?: LinkValue }>; care?: string; moreHeading: string }
 ): string[] {
-  const facts = b.place('block.facts', { heading: 'Details', items: what.facts.map((f) => ({ ...f, link: f.link ?? NO_LINK })) }, { variant: { layout: 'stacked' } });
+  // The policy is one row of the facts, beside the buy button, as well as the full answers below the product.
+  const rows = [...what.facts, { label: 'Delivery and returns', value: 'How they work', link: pageLink('delivery-and-returns') }];
+  const facts = b.place('block.facts', { heading: 'Details', items: rows.map((f) => ({ ...f, link: f.link ?? NO_LINK })) });
   return [
     b.place('shop.product-details', { showVendor: false }, { slots: { details: [facts] } }),
     b.place(
@@ -138,7 +147,7 @@ export function productBody(
       },
       muted
     ),
-    b.place('shop.product-grid', { heading: what.moreHeading, lead: '', pageSize: 4, showBadge: true }, { variant: { layout: 'default' } })
+    b.place('shop.collection-grid', { heading: what.moreHeading, lead: '', count: 3 }, { variant: { layout: 'three-columns' } })
   ];
 }
 
@@ -155,11 +164,12 @@ export function table(columns: string[], rows: string[][], alignEnd: number[] = 
 
 /** One category page of a kit, at the storefront's own address for the collection. */
 export function collectionKitPage(handle: string, title: string, lead: string, description: string): KitPage {
-  return kitPage({ key: `collection-${handle}`, title, route: `/collections/${handle}/`, description, inMenu: false }, (b) => collectionBody(b, { eyebrow: 'Collection', title, lead }));
+  return kitPage({ key: `collection-${handle}`, title, route: `/collections/${handle}/`, description, inMenu: false }, (b) => collectionBody(b, { eyebrow: '', title, lead }));
 }
 
 /** The product search page, at the storefront's own address for it. */
 export const searchKitPage = (description: string): KitPage =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description, inMenu: false }, (b) => [
-    b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1', lead: '', pageSize: 12, showBadge: true })
+    b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1', lead: 'Search by a product’s name, or by what you need it for.', pageSize: 12, showBadge: true }),
+    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '', count: 3 }, { variant: { tone: 'muted', layout: 'three-columns' } })
   ]);

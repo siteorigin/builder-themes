@@ -1553,4 +1553,16 @@
 		background: color-mix(in srgb, currentColor 11%, transparent);
 		transition-duration: 80ms;
 	}
+
+	/* Barrow marks the current category in the row the way a shop's tabs do: a short rule under the label, in the ink,
+	   instead of a filled pill, so the row stays a line of words. The drawer keeps the fill. Forced colours still get
+	   the border above. */
+	@media (min-width: 768px) {
+		:where(.so-header:not(.so-header--compact) .so-header__item) > .so-header__link:where([aria-current='page']),
+		:where(.so-header:not(.so-header--compact) .so-header__group--current) > .so-header__link {
+			background: none;
+			box-shadow: inset 0 -2px 0 currentColor;
+			border-radius: 0;
+		}
+	}
 </style>

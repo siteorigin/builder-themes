@@ -46,19 +46,23 @@
 		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if shop.product}
 			<div class={['product-details__columns', so_o?.columns]}>
-				<div class={['product-details__column', so_o?.galleryColumn]}>
-					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
-				</div>
-				<div class={['product-details__column', so_o?.details]}>
+				<!-- The product is named, and priced, before its pictures: first in reading order at every width. From tablet
+				     the name sits at the top of the details column, beside the gallery. -->
+				<div class="product-details__head">
 					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
 					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
+					{#if variant_content !== 'blocks'}<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />{/if}
+				</div>
+				<div class={['product-details__column', 'product-details__column--gallery', so_o?.galleryColumn]}>
+					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
+				</div>
+				<div class={['product-details__column', 'product-details__column--details', so_o?.details]}>
 					{#if variant_content !== 'blocks'}
-						<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />
 						<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
 						<ShopPurchase {showQuantity} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
 					{/if}
-					{@render slot_details?.()}
 					{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
+					{@render slot_details?.()}
 				</div>
 			</div>
 		{/if}
@@ -90,9 +94,9 @@
 		margin-inline: auto;
 	}
 	/* The Columns part. Its split is how many of twelve columns the gallery takes beside the details in the split
-	   layout. */
+	   layout: half in Barrow, so the whole picture and its thumbnails fit the first screen. */
 	.product-details__columns {
-		--product-split: 7;
+		--product-split: 6;
 		display: grid;
 		gap: var(--so-space-lg);
 	}
@@ -125,31 +129,65 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 	}
-	:where(.product-details__column) :global(.product-details__price) {
+	:where(.product-details__head) :global(.product-details__price) {
 		font-family: var(--so-text-price-family, inherit);
 		font-size: var(--so-text-price-size, var(--so-text-lead-size));
 		font-weight: var(--so-text-price-weight, 600);
 		letter-spacing: var(--so-text-price-tracking, inherit);
 	}
-	/* From tablet the split layout sets the gallery beside the details, the gallery taking its share of twelve (half by
-	   default) and the details the rest: a row of two, the shares dividing what the gap leaves. The gap between them is
-	   the layout's own, so the owner spaces the stacked columns only. */
+	.product-details__head {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	/* From tablet the split layout sets the gallery beside the name and the details, the gallery taking its share of
+	   twelve and the details the rest, the shares dividing what the gap leaves. The gap between them is the layout's
+	   own, so the owner spaces the stacked columns only. */
 	@media (min-width: 768px) {
 		:where(.product-details--layout-split) .product-details__columns {
-			display: flex;
-			align-items: flex-start;
-			gap: var(--so-space-2xl);
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+			align-items: start;
+			column-gap: 0;
+			row-gap: var(--so-space-md);
+		}
+		/* The name and the controls take the columns after the gallery's, set off from it by the layout's gap. */
+		:where(.product-details--layout-split .product-details__columns) > .product-details__head,
+		:where(.product-details--layout-split .product-details__columns) > .product-details__column--details {
+			grid-column: calc(var(--product-split) + 1) / -1;
+			padding-inline-start: var(--so-space-2xl);
+		}
+		:where(.product-details--layout-split .product-details__columns) > .product-details__head {
+			grid-row: 1;
 		}
 		/* The gallery stays in view while the long details scroll, so the picture and the buy button are never far apart. */
-		:where(.product-details--layout-split .product-details__columns) > .product-details__column:where(:first-child) {
+		:where(.product-details--layout-split .product-details__columns) > .product-details__column--gallery {
+			grid-row: 1 / span 2;
+			grid-column: 1 / span var(--product-split);
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-md));
 		}
-		:where(.product-details--layout-split .product-details__columns) > .product-details__column {
-			flex: calc(12 - var(--product-split)) 1 0;
+		:where(.product-details--layout-split .product-details__columns) > .product-details__column--details {
+			grid-row: 2;
 		}
-		:where(.product-details--layout-split .product-details__columns) > .product-details__column:where(:first-child) {
-			flex: var(--product-split) 1 0;
-		}
+	}
+
+	/* Barrow's buy column reads as one decision, in source order: title, price, options, the purchase, a short
+	   description of the product, then its facts as a spec sheet. The facts block carries its own hairlines, so the
+	   description needs no rule of its own. */
+	:where(.product-details__column) > :global(.shop-description) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.product-details__column--details) > :global(:not(.shop-options, .shop-buy, .shop-description)) {
+		margin-block-start: var(--so-space-md);
+	}
+	/* On a phone the product's name still leads every heading below it on the page. */
+	.product-details__title {
+		font-size: max(calc(var(--so-text-h2-size) * 1.15), calc(var(--so-text-h1-size) * 0.8));
+	}
+	:where(.product-details__head) :global(.product-details__price) {
+		font-variant-numeric: tabular-nums;
 	}
 </style>

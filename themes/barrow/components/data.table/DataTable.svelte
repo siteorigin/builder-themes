@@ -130,4 +130,11 @@
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
+
+	/* Barrow's tables are reference sheets a shopper reads across (a size chart, a brew ratio): held to a reading
+	   width under their heading, so a row's figures sit close to its name instead of spread across the page. */
+	.so-table__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 52rem);
+	}
 </style>

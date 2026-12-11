@@ -181,4 +181,25 @@
 			gap: var(--so-space-2xl);
 		}
 	}
+
+	/* Barrow's listing: the filters take a narrow rail, so from a wide screen the grid beside them keeps four columns
+	   and a small collection fills its first row instead of stranding a card on the second. Above the grid on smaller
+	   screens the filters lie in a row (base.css.ts) and sit close to the products they filter. */
+	@media (max-width: 1023.98px) {
+		.product-grid__body {
+			gap: var(--so-space-lg);
+		}
+	}
+	@media (min-width: 1024px) {
+		.product-grid__body:where(.product-grid__body--filtered) {
+			grid-template-columns: 12rem minmax(0, 1fr);
+			gap: var(--so-space-xl);
+		}
+	}
+	@media (min-width: 1200px) {
+		:where(.product-grid__body--filtered) .product-grid__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			column-gap: var(--so-space-md);
+		}
+	}
 </style>

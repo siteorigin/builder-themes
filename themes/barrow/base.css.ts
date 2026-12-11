@@ -106,6 +106,9 @@ h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
 /* Narrow boxes that hold a word or two, a submenu link or a table cell, hyphenate long words on the same terms. */
 nav, th, td { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+/* A table's columns are sized to their longest word (an ingredient's INCI name), so a word breaks only where a
+   dictionary hyphenates it or the table truly has no room, never mid-word in a column that could have widened. */
+th, td { overflow-wrap: break-word; }
 /* WebKit (the only engine with the prefixed hyphenation limits) breaks at a word's first hyphenation point even when
    the letters before it are wider than the line, and never wraps those letters, so at an enlarged text size a heading
    ran past the page's edge. Its headings, navigation and table cells wrap long words by the body's overflow-wrap alone. */
@@ -468,60 +471,89 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 /**
  * Barrow's shop skin. The Builder's runtime draws the product card, price, options, purchase row, gallery and filters
  * with its own plain markup and styles; this is how Barrow dresses them wherever a Shop section is placed, so a card
- * looks like Barrow's on any Shop section. Each rule repeats its class to outweigh the runtime's own scoped rule.
+ * looks like Barrow's on any Shop section. Each rule names its class three times: the runtime's own rule is its class plus Svelte's scoping class and comes
+ * later in the page, so a rule must outweigh two classes to win.
  * The product decision reads in order: picture, title, price, state, then the one action. The card's title link covers
  * the whole card (the picture is never a second link), flat, with no shadow and a hairline-quiet picture ground.
  */
 const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
-.shop-card.shop-card { position: relative; gap: var(--so-space-xs); }
-.shop-card__body.shop-card__body { gap: 0.125rem; }
-.shop-card__image.shop-card__image { border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
-.shop-card__link.shop-card__link::after { content: ''; position: absolute; inset: 0; }
-.shop-card__link.shop-card__link { display: inline-block; margin-block: -0.65em; padding-block: 0.65em; text-decoration: none; }
-@media (hover: hover) { .shop-card__link.shop-card__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
-.shop-card__link.shop-card__link:focus-visible { outline: none; }
+.shop-card.shop-card.shop-card { position: relative; gap: var(--so-space-xs); }
+.shop-card__body.shop-card__body.shop-card__body { gap: var(--so-space-2xs); }
+.shop-card__image.shop-card__image.shop-card__image { border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
+.shop-card__link.shop-card__link.shop-card__link::after { content: ''; position: absolute; inset: 0; }
+.shop-card__link.shop-card__link.shop-card__link { display: inline-block; margin-block: -0.65em; padding-block: 0.65em; text-decoration: none; }
+@media (hover: hover) { .shop-card__link.shop-card__link.shop-card__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
+.shop-card__link.shop-card__link.shop-card__link:focus-visible { outline: none; }
 .shop-card:has(.shop-card__link:focus-visible) .shop-card__image { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }
-.shop-card__vendor.shop-card__vendor { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
-.shop-card__status.shop-card__status { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+.shop-card__vendor.shop-card__vendor.shop-card__vendor { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+.shop-card__status.shop-card__status.shop-card__status { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
 .shop-card .shop-price { font-size: var(--so-text-body-size); font-weight: 600; }
+/* Prices line up figure under figure wherever they are drawn: in a grid, on a product page, in the cart. */
+.shop-price.shop-price.shop-price { font-variant-numeric: tabular-nums; }
 .shop-card .shop-price__now { font-weight: 600; }
-.shop-price__was.shop-price__was { color: var(--so-color-muted); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
-.shop-card__badge.shop-card__badge {
+.shop-price__was.shop-price__was.shop-price__was { color: var(--so-color-muted); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
+.shop-card__badge.shop-card__badge.shop-card__badge {
   inset-block-start: var(--so-space-xs); inset-inline-start: var(--so-space-xs); padding: 0.2em 0.55em; border: 1px solid var(--so-color-border);
-  border-radius: var(--so-radius-sm); background: var(--so-color-background); color: var(--so-color-text);
+  border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); border-color: var(--so-color-text);
   font-size: var(--so-text-eyebrow-size); font-weight: 500; letter-spacing: 0.02em; line-height: 1.3;
 }
-.shop-card__add.shop-card__add { position: relative; z-index: 1; width: 100%; min-height: 44px; }
-.shop-card__add.shop-card__add.so-btn--secondary { border-color: var(--so-color-text); color: var(--so-color-text); }
+.shop-card__add.shop-card__add.shop-card__add { position: relative; z-index: 1; width: 100%; min-height: 44px; }
+.shop-card__add.shop-card__add.shop-card__add.so-btn--secondary { border-color: var(--so-color-text); color: var(--so-color-text); }
 
 /* Options: exposed buttons, never hidden in a dropdown. The chosen one is filled and heavier, so it never relies on colour. */
-.shop-options__legend.shop-options__legend { font-size: var(--so-text-small-size); font-weight: 600; }
-.shop-options__chosen.shop-options__chosen { color: var(--so-color-muted); }
-.shop-options__value.shop-options__value { border-color: var(--so-color-muted); border-radius: var(--so-radius-sm); min-width: 44px; justify-content: center; padding: 0.5rem 0.9rem; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
-@media (hover: hover) { .shop-options__value.shop-options__value:hover { border-color: var(--so-color-text); } }
-.shop-options__value.shop-options__value:has(input:checked) { border-color: var(--so-color-text); background: var(--so-color-text); color: var(--so-color-background); box-shadow: none; font-weight: 600; }
-.shop-options__value--off.shop-options__value--off { border-style: dashed; color: var(--so-color-muted); }
-.shop-options__value--off.shop-options__value--off:has(input:checked) { background: var(--so-color-surface-alt); color: var(--so-color-text); border-style: dashed; border-color: var(--so-color-text); }
-.shop-options__swatch.shop-options__swatch { border-radius: var(--so-radius-sm); }
-.shop-options__select.shop-options__select { border-radius: var(--so-radius-sm); }
+.shop-options__legend.shop-options__legend.shop-options__legend { font-size: var(--so-text-small-size); font-weight: 600; }
+.shop-options__chosen.shop-options__chosen.shop-options__chosen { color: var(--so-color-muted); }
+.shop-options__value.shop-options__value.shop-options__value { border-color: var(--so-color-muted); border-radius: var(--so-radius-sm); min-width: 44px; min-height: 44px; justify-content: center; align-items: center; padding: 0.5rem 0.9rem; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+@media (hover: hover) { .shop-options__value.shop-options__value.shop-options__value:hover { border-color: var(--so-color-text); } }
+.shop-options__value.shop-options__value.shop-options__value:has(input:checked) { border-color: var(--so-color-text); background: var(--so-color-text); color: var(--so-color-background); box-shadow: none; font-weight: 600; }
+.shop-options__value--off.shop-options__value--off.shop-options__value--off { border-style: dashed; color: var(--so-color-muted); }
+.shop-options__value--off.shop-options__value--off.shop-options__value--off:has(input:checked) { background: var(--so-color-surface-alt); color: var(--so-color-text); border-style: dashed; border-color: var(--so-color-text); }
+.shop-options__swatch.shop-options__swatch.shop-options__swatch { border-radius: var(--so-radius-sm); }
+.shop-options__select.shop-options__select.shop-options__select { border-radius: var(--so-radius-sm); }
 
-/* The purchase row: the quantity beside one full-width action. */
-.shop-buy__button.shop-buy__button { min-height: 48px; }
-.shop-buy__quantity.shop-buy__quantity { border-radius: var(--so-radius-sm); border-color: var(--so-color-muted); }
-.shop-buy__stock.shop-buy__stock { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+/* The purchase row: the quantity beside one full-width action. The stock line is stated in the text's own ink, since it
+   is part of the decision. */
+.shop-buy__button.shop-buy__button.shop-buy__button { min-height: 48px; }
+.shop-buy__quantity.shop-buy__quantity.shop-buy__quantity { border-radius: var(--so-radius-sm); border-color: var(--so-color-muted); }
+.shop-buy__quantity.shop-buy__quantity.shop-buy__quantity button { font-size: 1.125rem; }
+.shop-buy__quantity.shop-buy__quantity.shop-buy__quantity button:disabled { opacity: 1; color: var(--so-color-muted); }
+.shop-buy__stock.shop-buy__stock.shop-buy__stock { color: var(--so-color-text); font-size: var(--so-text-small-size); font-weight: 500; }
+/* A combination that cannot be bought: the action goes quiet and flat, outlined in dashes like an unavailable option,
+   so it never looks pressable, and the quantity beside it stands down with it. */
+.shop-buy__button.shop-buy__button.shop-buy__button:disabled {
+  border: 1px dashed var(--so-color-muted); background: var(--so-color-surface-alt); color: var(--so-color-text); cursor: not-allowed;
+}
+.shop-buy__row:has(.shop-buy__button:disabled) .shop-buy__quantity { opacity: 0.45; pointer-events: none; }
 
 /* Gallery: the picture on a quiet ground, a thumbnail strip with the current picture ringed. */
-.shop-gallery__image.shop-gallery__image { border-radius: var(--so-radius-sm); }
-.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 64px; height: 80px; border-color: var(--so-color-border); border-radius: var(--so-radius-sm); }
-.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-color-text); outline-offset: 1px; }
+.shop-gallery__image.shop-gallery__image.shop-gallery__image { border-radius: var(--so-radius-sm); }
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 64px; height: 80px; border-color: var(--so-color-border); border-radius: var(--so-radius-sm); }
+/* The chosen thumbnail is edged in ink inside its frame, over the picture; keyboard focus is a ring outside it, so a
+   chosen thumbnail that has focus shows both. */
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-color-text); outline-offset: -2px; }
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail:focus-visible { box-shadow: 0 0 0 2px var(--so-color-background), 0 0 0 4px var(--so-color-focus); }
 
 /* Filters: a quiet column of labelled groups, each set off by a hairline, with counts beside every value. */
-.shop-filters__group.shop-filters__group { padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-color-border); }
-.shop-filters__legend.shop-filters__legend { margin-block-end: var(--so-space-2xs); font-size: var(--so-text-small-size); font-weight: 600; }
-.shop-filters__option.shop-filters__option { min-height: 36px; font-size: var(--so-text-small-size); }
+.shop-filters__group.shop-filters__group.shop-filters__group { padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-color-border); }
+/* The legend floats, so it lies in the group under the rule instead of on the fieldset's border, which would strike
+   it through. The sort's label matches it. */
+.shop-filters__legend.shop-filters__legend.shop-filters__legend { float: left; width: 100%; margin-block-end: var(--so-space-2xs); font-size: var(--so-text-small-size); font-weight: 600; }
+.shop-filters__sort.shop-filters__sort.shop-filters__sort label { font-size: var(--so-text-small-size); font-weight: 600; }
+.shop-filters__option.shop-filters__option.shop-filters__option { min-height: 36px; font-size: var(--so-text-small-size); }
+/* A value no product has is greyed by the runtime; its label greys with it. */
+.shop-filters__option.shop-filters__option.shop-filters__option:has(input:disabled) { color: var(--so-color-muted); }
+/* On a phone and tablet the filters sit above the grid, so they lie in a row (sort, then each group's values side by
+   side) and the products start sooner; every value keeps a full touch target. */
+@media (max-width: 1023.98px) {
+  .shop-filters.shop-filters.shop-filters { flex-direction: row; flex-wrap: wrap; align-items: flex-end; column-gap: var(--so-space-lg); row-gap: var(--so-space-sm); }
+  .shop-filters__sort.shop-filters__sort.shop-filters__sort { width: auto; }
+  .shop-filters__group.shop-filters__group.shop-filters__group { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: var(--so-space-md); row-gap: 0; width: auto; padding-block-start: 0; border-block-start: 0; }
+  .shop-filters__legend.shop-filters__legend.shop-filters__legend { float: left; flex-basis: 100%; margin-block-end: 0; }
+  .shop-filters__option.shop-filters__option.shop-filters__option { min-height: 44px; }
+}
 .shop-filters__option input { accent-color: var(--so-color-brand); width: 1.1rem; height: 1.1rem; }
-.shop-filters__count.shop-filters__count { color: var(--so-color-muted); font-variant-numeric: tabular-nums; }
-.shop-filters__price.shop-filters__price input, .shop-filters__sort.shop-filters__sort select { border-radius: var(--so-radius-sm); border-color: var(--so-color-muted); }
+.shop-filters__count.shop-filters__count.shop-filters__count { color: var(--so-color-muted); font-variant-numeric: tabular-nums; }
+.shop-filters__price.shop-filters__price.shop-filters__price input, .shop-filters__sort.shop-filters__sort.shop-filters__sort select { border-radius: var(--so-radius-sm); border-color: var(--so-color-muted); }
 `;
 
 /** Barrow base stylesheet: reset, document defaults, shared primitive styles and the shop skin. */

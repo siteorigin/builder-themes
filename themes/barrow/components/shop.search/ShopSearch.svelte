@@ -183,4 +183,14 @@
 		padding-block: var(--so-space-sm);
 		color: inherit;
 	}
+
+	/* Barrow's search field is the page's one control, so it stands on the surface with the controls' muted edge, like
+	   the sort and the quantity, instead of a faint outline on the ground. */
+	.shop-search__field {
+		border-color: var(--so-color-muted);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		caret-color: var(--so-color-text);
+	}
 </style>

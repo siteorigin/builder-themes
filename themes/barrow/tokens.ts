@@ -49,9 +49,9 @@ export const BARROW_TOKENS: TokenDef[] = [
 
   // Text styles: one family, three weights (400, 500, 600). Hierarchy comes from size, weight and space; labels and
   // prices carry the shopping information, so they are as readable as the headings.
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.35rem + 3.5vw, 3.5rem)', lineHeight: '1.08', weight: 600, tracking: '-0.03em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.35rem + 3.5vw, 3.75rem)', lineHeight: '1.04', weight: 600, tracking: '-0.035em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(1.875rem, 1.25rem + 2.3vw, 2.75rem)', lineHeight: '1.1', weight: 600, tracking: '-0.025em' } },
-  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.625rem, 1.25rem + 1.2vw, 2.25rem)', lineHeight: '1.2', weight: 600, tracking: '-0.02em' } },
+  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.5rem, 1.2rem + 0.9vw, 2rem)', lineHeight: '1.2', weight: 600, tracking: '-0.02em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: body, size: '1.0625rem', lineHeight: '1.4', weight: 500, tracking: '-0.01em' } },
   // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its
   // font, leading, spacing and case are the surrounding text's until a site sets its own.
@@ -86,7 +86,7 @@ export const BARROW_TOKENS: TokenDef[] = [
     id: 'text.price',
     label: 'Price',
     group: 'text',
-    value: { family: body, size: '1.125rem', lineHeight: '1.3', weight: 600, tracking: '-0.01em' },
+    value: { family: body, size: '1.25rem', lineHeight: '1.3', weight: 600, tracking: '-0.01em' },
     description: 'A price: the runtime formats the amount; this sets how it is drawn.'
   },
 

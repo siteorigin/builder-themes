@@ -69,7 +69,7 @@
 			</ol>
 		{/if}
 		{#if has(actionLabel)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
 </section>

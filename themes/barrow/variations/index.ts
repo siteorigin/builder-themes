@@ -41,9 +41,9 @@ const VARIATIONS: StyleVariation[] = [
     description: 'A near-white cool canvas, pale blue-grey panels and a dark blue brand colour, for beauty, tech and tools.',
     tags: ['cool', 'blue', 'clean', 'beauty'],
     tokens: {
-      'color.background': '#fafbfd',
+      'color.background': '#fafbfc',
       'color.surface': '#ffffff',
-      'color.surface-alt': '#eef2f7',
+      'color.surface-alt': '#f0f2f5',
       'color.text': '#1f2430',
       'color.muted': '#556070',
       'color.brand': '#1f3b66',

@@ -496,4 +496,35 @@
 			display: none;
 		}
 	}
+
+	/* Barrow's footer is a shop's utility footer, not a set of ruled columns: the groups stand on the ground with no
+	   rule over each, headed by small spaced labels a step quieter than their links, and the brand reads as the shop's
+	   name, not a heading. One quiet hairline above the small print is the only line. */
+	.footer__brand,
+	.footer__group {
+		padding-block-start: 0;
+		border-block-start: none;
+	}
+	.footer__heading {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		opacity: 0.72;
+	}
+	/* A link is a name or an address, never hyphenated: an email split as "ex-ample" reads as a different address. */
+	:where(.footer__list) :global(.footer__link) {
+		hyphens: manual;
+	}
+	@media (max-width: 767.98px) {
+		.footer__top {
+			row-gap: var(--so-space-xl);
+		}
+		/* A last group left alone on its row takes the whole row, so an email in it has room to stay on one line. */
+		:where(.footer--columns .footer__top) > .footer__group:where(:last-child:nth-child(even)) {
+			grid-column: 1 / -1;
+		}
+	}
 </style>

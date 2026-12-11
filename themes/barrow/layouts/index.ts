@@ -87,7 +87,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
       ]
     }),
     b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and orders' }, muted),
-    b.place('cta.banner', { heading: 'Still unsure?', lead: 'Write to us and we will reply by email.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' })
+    b.place('cta.banner', { eyebrow: '', heading: 'Still unsure?', lead: 'Write to us and we will reply by email.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' })
   ]),
   pageLayout({ id: 'size-and-care', name: 'Size and care', description: 'A size or specification table, care by material, and the fit questions people ask.', category: 'other', tags: ['size', 'fit', 'care', 'materials', 'dimensions'] }, (b) => [
     intro(b, { eyebrow: 'Help', heading: 'Size and care' }),
@@ -125,6 +125,6 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('content.steps'),
     b.place('shop.product-grid', { heading: 'The products', pageSize: 4 }, { anchor: 'products' }),
     b.place('faq.list', {}, muted),
-    b.place('cta.banner', { primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '' }, dark)
+    b.place('cta.banner', { eyebrow: '', primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '' }, dark)
   ])
 ];
