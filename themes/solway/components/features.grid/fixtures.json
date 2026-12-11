@@ -71,7 +71,7 @@
 						"alt": "A physiotherapist with a patient"
 					},
 					"title": "With a picture",
-					"description": "This panel has a picture; the next two do not. The details still line up along the foot.",
+					"description": "This panel has a picture; the next two do not, so each panel ends where its own words end.",
 					"suits": "Shows how a row copes with a mix.",
 					"duration": "30 minutes",
 					"format": "In person",
@@ -468,6 +468,134 @@
 					"duration": "45 minutes",
 					"format": "In person",
 					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"with-people": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Services",
+			"heading": "Find the kind of help you need",
+			"lead": "Every service starts with a 45-minute first appointment. These are the main reasons people come.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Back, neck and posture",
+					"description": "Pain or stiffness in the back or neck, including pain that comes with long hours at a desk.",
+					"suits": "Adults with back or neck pain, whether it came on suddenly or has been there a while.",
+					"person": "Helen Marsh",
+					"personImage": {
+						"assetId": "@media:physio-3",
+						"alt": "Helen Marsh, smiling, in the clinic"
+					},
+					"duration": "",
+					"format": "",
+					"linkLabel": "About this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Joint and muscle injuries",
+					"description": "A shoulder, knee, hip or ankle that has become painful or stopped moving as freely as it should.",
+					"suits": "Adults with a sore joint after a strain, a fall or day-to-day wear.",
+					"person": "Tomas Varga",
+					"personImage": {
+						"assetId": "@media:physio-1",
+						"alt": "Tomas Varga in the clinic"
+					},
+					"duration": "",
+					"format": "",
+					"linkLabel": "About this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Strength, balance and mobility",
+					"description": "Supported, practical exercise for people who want to feel stronger and steadier.",
+					"suits": "Adults of any age, including older adults.",
+					"person": "Meera Joshi",
+					"personImage": {
+						"assetId": "@media:physio-2",
+						"alt": "Meera Joshi in the clinic"
+					},
+					"duration": "45 minutes",
+					"format": "In the clinic",
+					"linkLabel": "About this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Rehabilitation after surgery",
+					"description": "Steady exercise after an operation, built around what you need to do at home.",
+					"suits": "Adults getting moving again after an operation or a hospital stay.",
+					"person": "Meera Joshi",
+					"personImage": {
+						"assetId": "@media:physio-2",
+						"alt": "Meera Joshi in the clinic"
+					},
+					"duration": "",
+					"format": "",
+					"linkLabel": "About this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Persistent pain",
+					"description": "Time to talk through pain that has lasted, and to find gentle ways of moving that you can keep up.",
+					"suits": "Adults living with pain that has lasted for months.",
+					"person": "Helen Marsh",
+					"personImage": {
+						"assetId": null,
+						"alt": ""
+					},
+					"duration": "45 minutes",
+					"format": "In the clinic or online",
+					"linkLabel": "About this service",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"

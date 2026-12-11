@@ -1,10 +1,12 @@
 <script>
 	/**
-	 * The service guide. A heading, then a panel for each service: a picture (3:2, when it has one), the service's name
-	 * and what it is, then the practical details every visitor wants before they ask: who it suits, how long it takes and
-	 * in what format, and a link to read more. Each detail leaves cleanly when it is empty, so a service with only a
-	 * name and a sentence is still a complete panel. The List layout drops the panels for hairline rows, for a long menu
-	 * of services.
+	 * The service guide. A heading, then a panel for each service, built like a small visit card: a picture (3:2, when it
+	 * has one), the service's name, what it is and who it suits, then a tinted foot holding what a visitor wants before
+	 * they ask: the person they would usually see (a small square portrait and a name), how long it takes and in what
+	 * format (on the theme's accent-washed icon tiles), and the way in. The link's target covers the whole panel. Each
+	 * detail leaves cleanly when it is empty, so a service with only a name and a sentence is still a complete panel. In
+	 * two columns a lone last panel runs the full width, its foot beside its text. The List layout drops the panels for
+	 * hairline rows, for a long menu of services compared by their details.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -15,8 +17,9 @@
 		eyebrow = '',
 		heading = 'How we can help',
 		headingLevel = 'h2',
-		lead = 'Each service is a conversation first. Here is what we offer, who it suits and what a session involves.',
+		lead = 'Each service starts with a conversation. Here is what we offer, who it suits and what to expect.',
 		suitsLabel = 'Who it suits',
+		personLabel = 'Usually with',
 		items,
 		showIcons = false,
 		variant_tone = 'default',
@@ -31,18 +34,19 @@
 	} = $props();
 
 	/** Each service's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const panels = $derived(variant_layout !== 'list');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
-	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00A0\u202F]*[–—-][ \t\u00A0\u202F]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, !hasIntro && 'features--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['features__inner', so_o?.container]}>
@@ -56,35 +60,58 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['features__grid', so_o?.grid]}>
+			<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
+			<ul role="list" class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', panels && 'so-surface', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if panels && has(item.image)}
+					{@const pictured = panels && has(item.image)}
+					{@const linked = has(item.linkLabel) && has(item.link)}
+					{@const facts = has(item.duration) || has(item.format)}
+					{@const footed = facts || has(item.person) || linked}
+					{#if has(item.title) || has(item.description) || has(item.suits) || pictured || footed}
+					<li class={['features__card', panels && 'so-surface', pictured && 'features__card--pictured', linked && 'features__card--linked', !footed && 'features__card--footless', so_o?.card, so_oi?.[item.id]?.card]}>
+						{#if pictured}
 							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{:else if showIcons && panels && has(item.icon)}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 						{/if}
+						{#if has(item.title) || has(item.description) || has(item.suits) || (!pictured && showIcons && panels && has(item.icon))}
 						<div class="features__body">
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+							{#if !pictured && showIcons && panels && has(item.icon)}
+								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+							{/if}
+							{#if has(item.title)}
+								<svelte:element this={itemHeading} id={`${uid}-${item.id}-title`} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+							{/if}
 							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+							{#if has(item.suits)}
+								<p class="features__suits"><span class="features__suits-label">{suitsLabel}</span> <span data-so-text={so_text?.('items.suits', item.id)}>{@render prose(item.suits)}</span></p>
+							{/if}
 						</div>
-						{#if has(item.suits) || has(item.duration) || has(item.format) || has(item.linkLabel)}
+						{/if}
+						{#if footed}
 							<div class={['features__details', so_o?.cardDetails]}>
-								{#if has(item.suits)}
-									<p class="features__suits"><span class="features__suits-label">{suitsLabel}</span> <span data-so-text={so_text?.('items.suits', item.id)}>{@render prose(item.suits)}</span></p>
-								{/if}
-								{#if has(item.duration) || has(item.format)}
-									<ul class="features__facts">
-										{#if has(item.duration)}<li class="features__fact"><SoIcon name="clock" class="features__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)}>{@render prose(item.duration)}</span></li>{/if}
-										{#if has(item.format)}<li class="features__fact"><SoIcon name="layers" class="features__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)}>{@render prose(item.format)}</span></li>{/if}
+								{#if facts}
+									<ul role="list" class="features__facts">
+										{#if has(item.duration)}<li class="features__fact"><SoIcon name="clock" class="features__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="features__fact-label">{@render prose(item.duration)}</span></li>{/if}
+										{#if has(item.format)}<li class="features__fact"><SoIcon name="layers" class="features__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="features__fact-label">{@render prose(item.format)}</span></li>{/if}
 									</ul>
 								{/if}
-								{#if has(item.linkLabel)}
-									<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+								{#if has(item.person) || linked}
+									<div class="features__way">
+										{#if has(item.person)}
+											<p class="features__person">
+												{#if has(item.personImage)}<SoImage image={item.personImage} sizes="96px" class="features__portrait" />{/if}
+												<span class="features__person-text"><span class="features__person-label">{personLabel}</span> <span data-so-text={so_text?.('items.person', item.id)} class="features__person-name">{item.person}</span></span>
+											</p>
+										{/if}
+										{#if linked}
+											<!-- Named by its own words, then the service's name, so a list of links says where each one goes. -->
+											<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link" id={`${uid}-${item.id}-link`} aria-labelledby={has(item.title) ? `${uid}-${item.id}-link ${uid}-${item.id}-title` : undefined}>{item.linkLabel}</SoLink>
+										{/if}
+									</div>
 								{/if}
 							</div>
 						{/if}
 					</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -181,25 +208,30 @@
 		}
 	}
 
-	/* The panels: one column on a phone, two on a tablet, three on a desktop. */
+	/* The panels: one column on a phone, two on a tablet, three on a desktop. Each panel spans three rows of the grid
+	   (picture, words, foot) and takes them as a subgrid, so the feet in a row of panels start on one line whatever
+	   each one holds. */
 	.features__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: var(--so-space-lg);
+		column-gap: var(--so-space-lg);
+		row-gap: 0;
+		margin-block-end: calc(var(--so-space-md) * -1);
+	}
+	:where(.features--bare.features--layout-sticky-split) .features__grid {
+		grid-column: 1 / -1;
 	}
 	@media (min-width: 768px) {
 		.features__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+			margin-block-end: calc(var(--so-space-lg) * -1);
 		}
 	}
 	@media (min-width: 1024px) {
 		.features__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		:where(.features--layout-two-columns) .features__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		:where(.features--layout-sticky-split) .features__grid {
+		:where(.features--layout-two-columns, .features--layout-sticky-split) .features__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
@@ -209,35 +241,65 @@
 		}
 	}
 
-	/* A panel: a framed surface on a tint or the page, hairline rather than shadow. The picture runs to its edges; the
-	   body and the details beneath it are one column, the details settling to the foot so a row of panels shares a
-	   baseline whatever its copy. */
+	/* A panel: a white visit card on a tint or the page, hairline rather than shadow. The picture runs to its edges; the
+	   name, the words and who it suits come first, the tinted foot last. */
 	.features__card {
-		display: flex;
-		flex-direction: column;
+		position: relative;
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		row-gap: 0;
 		min-width: 0;
+		margin-block-end: var(--so-space-md);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 		border: 1px solid var(--so-color-border);
 		border-radius: var(--so-radius-md);
+		transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (min-width: 768px) {
+		.features__card {
+			margin-block-end: var(--so-space-lg);
+		}
 	}
 	:where(.features__card) :global(.features__image) {
+		grid-row: 1;
+		display: block;
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border-start-start-radius: calc(var(--so-radius-md) - 1px);
 		border-start-end-radius: calc(var(--so-radius-md) - 1px);
 	}
-	:where(.features__card) :global(.features__icon) {
-		margin: var(--so-space-lg) var(--so-space-lg) calc(var(--so-space-md) * -1);
-		font-size: 1.5em;
-		color: var(--so-color-brand);
-	}
 	.features__body {
+		grid-row: 2;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		padding: var(--so-space-lg);
+	}
+	/* A panel with no foot ends with its words rather than stretching to its neighbours'; so does every panel in a
+	   guide that pictures some services and not others, where a row of equal heights would leave the unpictured ones
+	   mostly empty. Panels alike (all pictured, or none) keep their feet on one line. */
+	.features__card:where(.features__card--footless, .features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > *) {
+		display: flex;
+		flex-direction: column;
+		align-self: start;
+	}
+	/* Without a picture the words start at the panel's top edge. */
+	.features__body:where(.features__card:not(.features__card--pictured) > *) {
+		grid-row: 1 / span 2;
+	}
+	/* An icon, when the panel shows one, on the same accent-washed tile as the practical facts. */
+	:where(.features__body) :global(.features__icon) {
+		box-sizing: content-box;
+		width: 1.25em;
+		height: 1.25em;
+		padding: 0.5em;
+		margin-block-end: var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		color: var(--so-color-brand-strong);
 	}
 	.features__title {
 		font-family: var(--so-text-h3-family);
@@ -246,22 +308,21 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
+		hyphens: manual;
 	}
 	.features__text {
-		max-width: 30em;
+		max-width: 32em;
 		color: var(--so-color-muted);
+		text-wrap: pretty;
 	}
-	/* The practical details close the panel under a hairline, so a row of panels shares one line for them. */
-	.features__details {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-md);
-		margin: auto var(--so-space-lg) var(--so-space-lg);
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid var(--so-color-border);
-	}
-	/* Who it suits, the same everywhere Solway lists services: a small label in the brand colour over the words at
+	/* Who it suits, the same everywhere Solway lists services: a small label in the brand colour, then the words at
 	   reading size, as weighty as the description above it, since it is what tells one service from the next. */
+	.features__suits {
+		max-width: 32em;
+		margin-block-start: var(--so-space-xs);
+		text-wrap: pretty;
+	}
 	.features__suits-label {
 		display: block;
 		color: var(--so-color-brand);
@@ -269,69 +330,309 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 	}
-	:where(.features--tone-inverse) .features__suits-label {
-		color: var(--so-color-accent);
-	}
-	.features__facts {
+
+	/* The foot: the visit card's practical half, on a soft tint under a hairline. How long and in what format first,
+	   then one line with who you would see at the start and the way in at the end. */
+	.features__details {
+		grid-row: 3;
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
+		justify-content: end;
+		gap: var(--so-space-xs);
+		padding: var(--so-space-sm) var(--so-space-lg);
+		border-block-start: 1px solid var(--so-color-border);
+		border-end-start-radius: calc(var(--so-radius-md) - 1px);
+		border-end-end-radius: calc(var(--so-radius-md) - 1px);
+		background: color-mix(in srgb, var(--so-color-surface-alt) 70%, var(--so-color-surface));
+	}
+	/* With nothing but the way in, the foot is no foot: the link sits under the words, untinted. */
+	.features__details:where(:not(:has(.features__person, .features__facts))) {
+		padding-block-start: 0;
+		border-block-start: 0;
+		background: none;
+	}
+	/* The practical facts: each icon on Solway's small accent-washed tile, the words beside it on the tile's middle.
+	   Side by side when the space allows two 10rem columns, stacked when it does not; since that depends on the width
+	   alone, every panel or row in a section sets them the same way. */
+	.features__facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+		max-width: 30rem;
 		gap: var(--so-space-xs) var(--so-space-md);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		color: var(--so-color-muted);
 	}
 	.features__fact {
-		display: inline-flex;
-		align-items: baseline;
+		display: flex;
+		align-items: start;
 		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.features__fact-label {
+		padding-block-start: max(0px, calc((1.85em - 1lh) / 2));
 	}
 	:where(.features__fact) :global(.features__fact-icon) {
 		flex: none;
-		align-self: center;
-		font-size: 1.1em;
-		color: var(--so-color-brand);
+		box-sizing: content-box;
+		width: 1.05em;
+		height: 1.05em;
+		padding: 0.4em;
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		color: var(--so-color-brand-strong);
 	}
-	/* A fingertip tall, the arrow still on the label's line. */
-	:where(.features__details) :global(.features__link) {
-		display: inline-flex;
+	/* The way in: who you would see (a small square portrait, the theme's 1:1 for a small team entry, beside "Usually
+	   with" and a name) at the start, the link at the end, both a fingertip tall; they wrap onto two lines when the
+	   panel is narrow. */
+	.features__way {
+		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		align-self: flex-start;
+		justify-content: space-between;
+		gap: var(--so-space-xs) var(--so-space-md);
+	}
+	.features__person {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-width: 0;
 		min-height: 2.75rem;
-		margin-block: calc(var(--so-space-xs) * -1) calc(var(--so-space-md) * -1);
+	}
+	:where(.features__person) :global(.features__portrait) {
+		flex: none;
+		width: 2.75rem;
+		height: 2.75rem;
+		object-fit: cover;
+		object-position: 50% 20%;
+		border-radius: var(--so-radius-sm);
+	}
+	.features__person-text {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.features__person-label {
+		color: var(--so-color-muted);
+	}
+	.features__person-name {
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	/* The link's target is stretched over the whole panel (the text link's arrow is its ::after, so the stretch is the
+	   ::before). The focus ring goes round the panel, in the section's own ink on a dark ground. */
+	/* The base keeps a text link inline-block (so a wrapped label keeps its arrow on its last word); the padding makes
+	   it a fingertip tall with its words on the box's middle, level with the portrait beside it, and the negative
+	   margin gives that height back to the layout, so a link on a line of its own sits as close to the foot's edge as
+	   the first fact does to the other. */
+	:where(.features__way) :global(.features__link) {
+		padding-block: max(0px, calc((2.75rem - 1lh) / 2));
+		margin-block: min(0px, calc((1lh - 2.75rem) / 2));
+	}
+	:where(.features__card--linked) :global(.features__link)::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: var(--so-radius-md);
+	}
+	:where(.features__card--linked) :global(.features__link):where(:focus-visible) {
+		outline: none;
+	}
+	:where(.features__card--linked) :global(.features__link):where(:focus-visible)::before {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 3px;
+	}
+	:where(.features--tone-inverse .features__card--linked) :global(.features__link):where(:focus-visible)::before {
+		outline-color: var(--so-color-on-inverse);
+	}
+	@media (hover: hover) {
+		.features__card:where(.features__card--linked:hover) {
+			border-color: color-mix(in srgb, var(--so-color-brand) 45%, var(--so-color-border));
+		}
+		:where(.features__card--linked:hover) :global(.features__link) {
+			text-decoration: underline;
+			text-decoration-thickness: max(1px, 0.0625em);
+			text-underline-offset: 0.2em;
+		}
+	}
+	/* A press shows on the words, without movement (on any theme: a link that shrank mid-press would pull its
+	   stretched target in from the panel's edges); after the hover rule, so it wins while both apply. */
+	:where(.features__card--linked) :global(.features__link:active) {
+		transform: none;
+	}
+	/* The pressed underline comes after the hover rule, so it wins while both apply. */
+	:where(.features__card--linked:active) :global(.features__link) {
+		text-decoration: underline;
+		text-decoration-thickness: max(2px, 0.125em);
+		text-underline-offset: 0.2em;
 	}
 
-	/* The List layout: no panels. Hairline rows, the name and what it is at the start, the details at the end. */
+	/* A lone panel (the only one, or the last of an odd number in the two-column layout) runs the full width. Its words
+	   take two columns, the name and what it is in the first and who it suits in the second, each starting where the
+	   panels above start their words; the foot runs under both, how long and how in the first column, who you would
+	   see and the way in the second. With a picture, the picture takes the first half and the rest the second. */
+	@media (min-width: 768px) {
+		.features__card:where(.features:not(.features--layout-list) .features__card:only-child, .features--layout-two-columns .features__card:last-child:nth-child(odd)) {
+			--features-lone-gap: calc(var(--so-space-lg) * 3 + 2px);
+			grid-column: 1 / -1;
+		}
+		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__body:where(:has(> .features__suits)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-auto-flow: dense;
+			align-content: start;
+			column-gap: var(--features-lone-gap);
+		}
+		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__suits {
+			grid-column: 2;
+			grid-row: 1 / span 3;
+			margin: 0;
+		}
+		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__details {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+			column-gap: var(--features-lone-gap);
+		}
+		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__way {
+			grid-column: 2;
+		}
+		/* With no facts to fill the first column, who you would see starts at the panel's edge. */
+		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__way:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.features:not(.features--layout-list) .features__card:only-child, .features--layout-two-columns .features__card:last-child:nth-child(odd)) :global(.features__link) {
+			margin-inline-start: auto;
+		}
+		/* With a picture: the picture in the first half, the words and the foot in the second. */
+		.features__card:where(.features:not(.features--layout-list) .features__card--pictured:only-child, .features--layout-two-columns .features__card--pictured:last-child:nth-child(odd)) {
+			display: grid;
+			grid-row: span 1;
+			grid-template-rows: 1fr auto;
+			grid-template-columns: calc(50% - var(--so-space-lg) / 2) minmax(0, 1fr);
+		}
+		:where(.features:not(.features--layout-list) .features__card--pictured:only-child, .features--layout-two-columns .features__card--pictured:last-child:nth-child(odd)) :global(.features__image) {
+			grid-row: 1 / -1;
+			grid-column: 1;
+			height: 100%;
+			aspect-ratio: auto;
+			min-height: 14rem;
+			border-start-end-radius: 0;
+			border-end-start-radius: calc(var(--so-radius-md) - 1px);
+		}
+		:where(.features:not(.features--layout-list) .features__card--pictured:only-child, .features--layout-two-columns .features__card--pictured:last-child:nth-child(odd)) .features__body {
+			grid-row: 1;
+			grid-column: 2;
+		}
+		:where(.features:not(.features--layout-list) .features__card--pictured:only-child, .features--layout-two-columns .features__card--pictured:last-child:nth-child(odd)) .features__details {
+			grid-row: 2;
+			grid-column: 2;
+			border-end-start-radius: 0;
+		}
+	}
+
+	/* On a phone the panel tightens a step, so five services are not five screens. */
+	@media (max-width: 479.98px) {
+		.features__body {
+			padding: var(--so-space-md) var(--so-space-md) var(--so-space-md);
+		}
+		.features__details {
+			padding-inline: var(--so-space-md);
+		}
+		.features__details:where(:has(.features__person, .features__facts)) {
+			padding-block: var(--so-space-sm);
+		}
+		/* Who you would see, then the way in beneath, in every panel alike. */
+		.features__way {
+			flex-direction: column;
+			align-items: start;
+		}
+	}
+
+	/* The List layout: no panels. Hairline rows for a longer menu compared by its details: the name, what it is and who
+	   it suits at the start, the facts and the way in in a column at the end, untinted. The whole row is the link. */
 	:where(.features--layout-list) .features__grid {
 		display: block;
+		margin: 0;
 		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
 	:where(.features--layout-list) .features__card {
 		display: grid;
-		gap: var(--so-space-md) var(--so-space-lg);
+		grid-template-rows: none;
+		gap: var(--so-space-sm) var(--so-space-xl);
+		margin: 0;
 		padding-block: var(--so-space-lg);
 		background: none;
+		color: inherit;
 		border: 0;
 		border-radius: 0;
 		border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
 	:where(.features--layout-list) .features__body {
+		grid-row: auto;
 		padding: 0;
 	}
 	:where(.features--layout-list) .features__details {
-		margin: 0;
+		grid-row: auto;
+		gap: var(--so-space-xs);
 		padding: 0;
 		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	:where(.features--layout-list) .features__way {
+		justify-content: start;
+	}
+	:where(.features--layout-list) :global(.features__link)::before {
+		border-radius: 0;
+	}
+	@media (hover: hover) {
+		:where(.features--layout-list) .features__card:where(.features__card--linked:hover) {
+			border-color: color-mix(in srgb, currentColor 16%, transparent);
+			background: color-mix(in srgb, var(--so-color-surface) 45%, transparent);
+		}
+		:where(.features--layout-list.features--tone-inverse) .features__card:where(.features__card--linked:hover) {
+			background: color-mix(in srgb, var(--so-color-on-inverse) 8%, transparent);
+		}
 	}
 	@media (min-width: 768px) {
 		:where(.features--layout-list) .features__card {
-			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			align-items: start;
+		}
+		:where(.features--layout-list) .features__details {
+			padding-block-start: 0.3em;
+		}
+		/* Stacked, so a column of rows lines its lengths and formats up. */
+		:where(.features--layout-list) .features__facts {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
+	@media (max-width: 767.98px) {
+		:where(.features--layout-list) .features__card {
+			padding-block: var(--so-space-md);
+		}
+		/* On a phone a List row's two facts are two fixed columns, the length a little narrower than the format, so every row
+		   puts the format in the same place. */
+		:where(.features--layout-list) .features__facts:where(:has(> li + li)) {
+			grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+		}
+	}
+	/* On a dark ground the rows keep the section's own ink: hairlines a step firmer, the labels, glyphs and tiles in the
+	   light ink rather than the accent. */
+	:where(.features--layout-list.features--tone-inverse) .features__grid,
+	:where(.features--layout-list.features--tone-inverse) .features__card {
+		border-color: color-mix(in srgb, currentColor 26%, transparent);
+	}
 	:where(.features--layout-list.features--tone-inverse) .features__text,
-	:where(.features--layout-list.features--tone-inverse) .features__facts {
+	:where(.features--layout-list.features--tone-inverse) .features__person-label {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
+	:where(.features--layout-list.features--tone-inverse) .features__suits-label {
+		color: var(--so-color-on-inverse);
+	}
 	:where(.features--layout-list.features--tone-inverse) :global(.features__fact-icon) {
-		color: var(--so-color-accent);
+		background: color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
+		color: var(--so-color-on-inverse);
 	}
 </style>

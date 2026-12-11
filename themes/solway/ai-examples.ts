@@ -119,11 +119,11 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
       eyebrow: '',
       heading: 'How we can help',
       lead: 'Each service starts with a conversation, so you can see what suits you before you decide.',
-      showIcons: true,
+      showIcons: false,
       items: [
-        { icon: 'message-circle', title: 'Individual sessions', description: 'One-to-one time to talk through what is on your mind and what you would like to change.', suits: 'Adults who want regular, private support.', duration: '50 minutes', format: 'In person or online', linkLabel: 'Find out more', link: '/services/' },
-        { icon: 'heart', title: 'Couples sessions', description: 'A calm space for two people to be heard and to find a way forward together.', suits: 'Partners who would like help talking.', duration: '60 minutes', format: 'In person', linkLabel: '', link: '' },
-        { icon: 'calendar', title: 'A first conversation', description: 'A short call to say what you are looking for and ask anything before you book.', suits: 'Anyone unsure where to start.', duration: '15 minutes', format: 'Phone or video', linkLabel: '', link: '' }
+        { icon: 'message-circle', title: 'Individual sessions', description: 'One-to-one time to talk through what is on your mind and what you would like to change.', suits: 'Adults who want regular, private support.', person: '', duration: '50 minutes', format: 'In person or online', linkLabel: 'Find out more', link: '/services/' },
+        { icon: 'heart', title: 'Couples sessions', description: 'A calm space for two people to be heard and to find a way forward together.', suits: 'Partners who would like help talking.', person: '', duration: '60 minutes', format: 'In person', linkLabel: '', link: '' },
+        { icon: 'calendar', title: 'A first conversation', description: 'A short call to say what you are looking for and ask anything before you book.', suits: 'Anyone unsure where to start.', person: '', duration: '15 minutes', format: 'Phone or video', linkLabel: '', link: '' }
       ]
     }
   },

@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Service guide",
-	"description": "A heading, then a framed panel for each service: an optional picture, what it is, who it suits, how long it takes and in what format, and a link to read more. Every detail is optional and leaves cleanly. The List layout drops the panels for hairline rows. Use for services, treatments, classes, sessions or programmes.",
+	"description": "A heading, then a panel for each service, built like a small visit card: an optional picture, what it is and who it suits, then a tinted foot with the person you would usually see, how long it takes and in what format, and a link that covers the whole panel. Every detail is optional and leaves cleanly. The List layout drops the panels for hairline rows. Panels in a row keep their feet on one line, so the List suits services whose descriptions differ widely in length. Use for services, treatments, classes, sessions or programmes.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -73,6 +73,12 @@
 			"default": "Who it suits",
 			"description": "The small label before each service’s “who it suits” line. Reword it for the site’s own voice, or in another language."
 		},
+		"personLabel": {
+			"type": "string",
+			"label": "Label before the person",
+			"default": "Usually with",
+			"description": "The small words before the name of the person a visitor would usually see, such as “Usually with” or “Taught by”."
+		},
 		"showIcons": {
 			"type": "boolean",
 			"label": "Show icons",
@@ -119,6 +125,21 @@
 					"multiline": true,
 					"sampleDefault": true,
 					"description": "Who the service is for, in plain words. Not a promise of an outcome."
+				},
+				"person": {
+					"type": "string",
+					"label": "Usually with",
+					"default": "",
+					"description": "The name of the person a visitor would usually see for this, when it is one person. Leave empty when anyone can, or when the whole practice is one person."
+				},
+				"personImage": {
+					"type": "image",
+					"label": "Their portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A portrait of that person, shown small and square beside their name. Without one the name stands alone."
 				},
 				"duration": {
 					"type": "string",
@@ -219,6 +240,8 @@
 		"items.suits",
 		"items.duration",
 		"items.format",
+		"items.person",
+		"items.personImage",
 		"items.linkLabel"
 	],
 	"outline": {
@@ -287,7 +310,10 @@
 											"text": {
 												"$item": "title"
 											},
-											"itemHeading": true
+											"itemHeading": true,
+											"when": {
+												"$item": "title"
+											}
 										},
 										{
 											"kind": "text",
@@ -347,6 +373,32 @@
 											"when": {
 												"$item": "format"
 											}
+										},
+										{
+											"kind": "element",
+											"id": "md-person",
+											"tag": "p",
+											"when": {
+												"$item": "person"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-person-label",
+													"tag": "span",
+													"text": {
+														"$prop": "personLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-person-name",
+													"tag": "span",
+													"text": {
+														"$item": "person"
+													}
+												}
+											]
 										},
 										{
 											"kind": "link",

@@ -81,7 +81,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               link: { type: 'entry', target: areaEntryId(a) }
             }))
           },
-          { variant: { layout: 'list' } }
+          { variant: { layout: 'sticky-split' } }
         ),
         // 3. The practitioner and the way of working, in her own words, beside the room.
         b.place(

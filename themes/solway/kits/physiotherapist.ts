@@ -482,18 +482,21 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'Find the kind of help you need',
-          lead: 'Every service starts with a 45-minute first appointment in the clinic, where we listen, look at how you move and explain what we find. Follow-ups can be in the clinic or online. These are the main reasons people come.',
+          lead: 'First appointments take 45 minutes, in the clinic. Follow-ups can be in the clinic or online.',
           items: SERVICES.map((s) => ({
             icon: s.icon,
             title: s.title,
             description: s.excerpt,
             suits: s.suits,
+            // The physiotherapist who usually sees it, so the visitor meets a person before the team section.
+            person: PEOPLE.find((p) => p.id === s.who)?.name ?? '',
+            personImage: sampleImage(PEOPLE.find((p) => p.id === s.who)?.portrait ?? ''),
             duration: '',
             format: '',
             linkLabel: 'About this service',
             link: entryLink(s.id)
           }))
-        }, { variant: { tone: 'muted', layout: 'list' } }),
+        }, { variant: { tone: 'muted', layout: 'two-columns' } }),
         b.place('team.grid', {
           eyebrow: 'Practitioners',
           heading: 'The people you will see',
