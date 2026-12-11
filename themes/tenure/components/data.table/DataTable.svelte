@@ -223,7 +223,9 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
 	:where(.data-table--tone-muted) {
+		--data-table-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}

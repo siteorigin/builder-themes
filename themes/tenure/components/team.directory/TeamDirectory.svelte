@@ -153,12 +153,12 @@
 		{/if}
 
 		{#if list.length}
-			<ul class={['dir__people', plates && 'dir__people--plates', bare && 'dir__people--bare', so_o?.people]}>
+			<ul class={['dir__people', list.length === 4 && 'dir__people--four', plates && 'dir__people--plates', bare && 'dir__people--bare', so_o?.people]}>
 				{#each list as person (person.id)}
 					<li class={['dir__person', so_o?.person]} hidden={!shown.includes(person)}>
 						<div class={['dir__portrait', so_o?.portrait]}>
 							{#if has(person.portrait)}
-								<SoImage image={person.portrait} sizes={plates ? '(min-width: 768px) 88px, 80px' : '(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw'} class="dir__image" fallbackAlt={person.name} />
+								<SoImage image={person.portrait} sizes={plates ? '(min-width: 768px) 88px, 80px' : '(min-width: 1024px) 280px, (min-width: 560px) 45vw, 96px'} class="dir__image" fallbackAlt={person.name} />
 							{:else}
 								<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
 							{/if}
@@ -198,7 +198,9 @@
 	.dir:where([hidden]) {
 		display: none;
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
 	.dir--tone-muted {
+		--dir-rule: color-mix(in srgb, currentColor 22%, transparent);
 		--dir-ground: var(--so-color-surface-alt);
 		--dir-mat: var(--so-color-background);
 	}
@@ -305,6 +307,31 @@
 		color: inherit;
 		font: inherit;
 	}
+	/* The filter's select draws its own small chevron, inset from the end edge, as the enquiry form's does. */
+	.dir__select {
+		appearance: none;
+		padding-inline-end: calc(var(--so-space-sm) * 2 + 0.75rem);
+		background-image:
+			linear-gradient(45deg, transparent 50%, currentColor 50%),
+			linear-gradient(135deg, currentColor 50%, transparent 50%);
+		background-position:
+			calc(100% - var(--so-space-sm) - 0.375rem) 50%,
+			calc(100% - var(--so-space-sm)) 50%;
+		background-size: 0.375rem 0.375rem;
+		background-repeat: no-repeat;
+	}
+	.dir__select:where(:dir(rtl)) {
+		padding-inline: calc(var(--so-space-sm) * 2 + 0.75rem) var(--so-space-sm);
+		background-position:
+			var(--so-space-sm) 50%,
+			calc(var(--so-space-sm) + 0.375rem) 50%;
+	}
+	@media (forced-colors: active) {
+		.dir__select {
+			appearance: auto;
+			padding-inline-end: var(--so-space-sm);
+		}
+	}
 	.dir__count {
 		color: var(--dir-quiet);
 		font-size: var(--so-text-small-size);
@@ -368,13 +395,32 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 	}
-	/* A linked name carries a faint underline at rest, so a phone visitor sees it leads to the person's page. */
+	/* A linked name closes on an arrow in the action colour, as the principals' names do, so a phone visitor sees it
+	   leads to the person's page; focus rings the whole entry, which the link covers. */
 	:where(.dir__name) :global(.dir__link) {
 		color: inherit;
-		text-decoration: underline;
+		text-decoration: none;
 		text-decoration-thickness: 1px;
-		text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
 		text-underline-offset: 0.18em;
+	}
+	:where(.dir__name) :global(.dir__link::after) {
+		content: '\00a0\2192';
+		display: inline-block;
+		color: var(--dir-mark);
+		font-family: var(--so-text-small-family);
+		font-size: 0.8em;
+		text-decoration: none;
+	}
+	:where(.dir__name:dir(rtl)) :global(.dir__link::after) {
+		content: '\00a0\2190';
+	}
+	:where(.dir__name) :global(.dir__link:where(:focus-visible)) {
+		outline: none;
+	}
+	.dir__person:where(:has(:global(:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+		border-radius: var(--so-radius-sm);
 	}
 	/* The name's link covers the whole entry, portrait included, as the card's hover promises. */
 	:where(.dir__name) :global(.dir__link::before) {
@@ -454,6 +500,34 @@
 	@media (min-width: 1024px) {
 		.dir__people {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		/* Four stand four across rather than three over one; four plates stay two by two. */
+		.dir__people:where(.dir__people--four:not(.dir__people--plates)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.dir__people:where(.dir__people--four.dir__people--plates) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* On a narrow phone two portraits a row leave each name a few words a line: each person becomes a row instead, a
+	   small portrait beside the words, as the plates are. */
+	@media (max-width: 559.98px) {
+		.dir__people:where(:not(.dir__people--plates)) {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 0;
+			border-block-start: 1px solid currentColor;
+		}
+		:where(.dir__people:not(.dir__people--plates)) .dir__person {
+			grid-template-columns: 6rem minmax(0, 1fr);
+			align-items: start;
+			column-gap: var(--so-space-md);
+			padding-block: var(--so-space-md);
+			border-block-end: 1px solid var(--dir-rule);
+		}
+		:where(.dir__people:not(.dir__people--plates)) .dir__areas {
+			margin-block-start: var(--so-space-xs);
+			padding-block-start: 0;
+			border-block-start: 0;
 		}
 	}
 </style>

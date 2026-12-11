@@ -61,6 +61,8 @@
 	let previous = $state(0);
 
 	const rotates = $derived(slides.length > 1 && !reduced && !so_editing);
+	/** Photographs that may take turns once the page runs: the control's row is kept from the first paint, so nothing moves. */
+	const gallery = $derived(slides.length > 1 && !so_editing);
 	// The clock starts with the page, so the first change comes after one interval; the other photographs load at 3s.
 	const moving = $derived(rotates && playing);
 
@@ -145,8 +147,8 @@
 	{/if}
 	<div class={['hero__container', so_o?.container]}>
 		<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
-			{#if has(eyebrow) || rotates}
-				<div class="hero__top">
+			{#if has(eyebrow) || gallery}
+				<div class={['hero__top', gallery && 'hero__top--gallery', rotates && 'hero__top--control']}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if rotates}
 						<button
@@ -280,8 +282,23 @@
 		justify-content: space-between;
 		gap: var(--so-space-md);
 		align-self: stretch;
-		min-height: 2rem;
 		margin-block-end: var(--so-space-sm);
+	}
+	/* Room for the pause control only where there is one, so a still plaque's eyebrow sits as close under its top edge as the
+	   actions sit over its foot. */
+	.hero__top--control {
+		min-height: 2rem;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.hero__top:where(.hero__top--gallery) {
+			min-height: 2rem;
+		}
+	}
+	/* Where the photographs stand still and there is no eyebrow, the row has nothing to hold. */
+	@media (prefers-reduced-motion: reduce) {
+		.hero__top:where(:not(:has(*))) {
+			display: none;
+		}
 	}
 	.hero__eyebrow {
 		color: var(--hero-mark);
@@ -411,6 +428,10 @@
 		}
 		:where(.hero--layout-plaque-end) .hero__panel {
 			grid-column: calc(13 - var(--hero-split)) / -1;
+		}
+		/* Still none with no photograph: the words start on the page's edge, in line with the wordmark and the figures. */
+		:where(.hero:where(:not(.hero--photo))) .hero__panel {
+			padding: 0;
 		}
 	}
 </style>

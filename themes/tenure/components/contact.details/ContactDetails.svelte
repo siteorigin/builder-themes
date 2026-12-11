@@ -209,9 +209,6 @@
 		text-underline-offset: 0.2em;
 		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
 	}
-	:where(.contact__detail--direct) :global(a.contact__value) {
-		text-decoration-color: transparent;
-	}
 	@media (hover: hover) {
 		:where(.contact__detail) :global(a.contact__value:where(:hover)) {
 			text-decoration-color: currentColor;

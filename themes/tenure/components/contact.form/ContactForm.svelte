@@ -453,6 +453,9 @@
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.container]}>
+		<!-- The introduction is one block, so on a wide screen the notice and the form beside it start at its top however
+		     long the heading runs. -->
+		{#if has(eyebrow) || has(heading) || has(lead)}<div class="so-form__intro">
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
@@ -465,6 +468,7 @@
 			{/if}
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>{/if}
 		<!-- A form that cannot send yet says so before its fields, in the reading order too, not after they are filled in. -->
 		{#if !ready}{@render messages()}{/if}
 		<form
@@ -693,6 +697,32 @@
 		min-height: 9rem;
 		resize: vertical;
 	}
+	/* A select keeps the square field and draws its own small chevron in the field's ink, at the end edge. */
+	.so-form__control:where(select) {
+		appearance: none;
+		padding-inline-end: calc(var(--so-space-md) * 2 + 0.75rem);
+		background-image:
+			linear-gradient(45deg, transparent 50%, currentColor 50%),
+			linear-gradient(135deg, currentColor 50%, transparent 50%);
+		background-position:
+			calc(100% - var(--so-space-md) - 0.375rem) 50%,
+			calc(100% - var(--so-space-md)) 50%;
+		background-size: 0.375rem 0.375rem;
+		background-repeat: no-repeat;
+	}
+	/* Forced colours drop the drawn chevron, so the browser's own arrow comes back. */
+	@media (forced-colors: active) {
+		.so-form__control:where(select) {
+			appearance: auto;
+			padding-inline-end: var(--so-space-sm);
+		}
+	}
+	.so-form__control:where(select:dir(rtl)) {
+		padding-inline: calc(var(--so-space-md) * 2 + 0.75rem) var(--so-space-md);
+		background-position:
+			var(--so-space-md) 50%,
+			calc(var(--so-space-md) + 0.375rem) 50%;
+	}
 	.so-form__control:where(:focus) {
 		border-color: var(--form-ink);
 	}
@@ -835,15 +865,16 @@
 	@media (min-width: 1024px) {
 		.so-form__inner {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-			grid-template-rows: auto auto auto 1fr;
+			grid-template-rows: auto auto 1fr;
 			column-gap: var(--so-grid-gutter);
 		}
-		.so-form__inner > :where(.so-form__eyebrow, .so-form__heading, .so-form__lead) {
+		.so-form__intro {
 			grid-column: 1;
+			grid-row: 1 / -1;
 		}
 		.so-form__form {
 			grid-column: 2;
-			grid-row: 1 / 5;
+			grid-row: 1 / 3;
 			margin-block-start: 0;
 		}
 		.so-form__messages {
@@ -856,7 +887,7 @@
 			margin-block-start: 0;
 		}
 		:where(.so-form__inner:has(.so-form__messages--setup)) .so-form__form {
-			grid-row: 2 / 6;
+			grid-row: 2 / -1;
 		}
 	}
 </style>

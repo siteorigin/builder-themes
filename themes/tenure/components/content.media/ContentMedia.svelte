@@ -116,7 +116,8 @@
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
 		column-gap: var(--so-grid-gutter);
-		align-items: center;
+		/* The words and the picture start on one line, so long words never leave the picture floating half-way down. */
+		align-items: start;
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;

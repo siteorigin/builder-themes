@@ -332,9 +332,10 @@
 		:where(.page-list--layout-two-columns) .page-list__cards {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* A door's title a step over a row's, a step under the section's heading, so the two doors never rival it. */
 		:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__title) {
-			font-size: var(--so-text-h2-size);
-			line-height: var(--so-text-h2-line-height);
+			font-size: calc(var(--so-text-h3-size) * 1.3);
+			line-height: 1.2;
 			letter-spacing: var(--so-text-h2-tracking);
 		}
 	}

@@ -78,7 +78,9 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
 	:where(.faq--tone-muted) {
+		--faq-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -174,8 +176,9 @@
 		inset-inline-start: 0;
 		inset-block-start: 50%;
 		width: 1rem;
-		height: 1px;
-		background-color: currentColor;
+		height: 0;
+		/* Drawn as a border, which forced colours keep in the text colour, where a background would be dropped. */
+		border-block-start: 1px solid currentColor;
 	}
 	.faq__toggle-icon::after {
 		transform: rotate(90deg);

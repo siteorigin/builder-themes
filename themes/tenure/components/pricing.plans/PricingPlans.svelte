@@ -108,7 +108,9 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
 	:where(.pricing--tone-muted) {
+		--pricing-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -237,15 +239,17 @@
 	/* The fee and its period are one run of text, so a long fee ("[percentage] to [percentage]") wraps with its period beside its last word. */
 	.pricing__fee {
 		max-inline-size: 100%;
+		text-wrap: balance;
 	}
 	.pricing__period {
 		white-space: nowrap;
 	}
 	/* The fees are compared down the schedule, so their figures are tabular, in the serif like every figure in the theme. */
+	/* A step under the section's heading at every width, so a fee never rivals it. */
 	.pricing__price {
 		color: var(--pricing-ink);
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
+		font-size: min(calc(var(--so-text-h3-size) * 1.35), calc(var(--so-text-h2-size) * 0.9));
 		font-weight: var(--so-text-h2-weight);
 		font-variant-numeric: lining-nums tabular-nums;
 		line-height: var(--so-text-h3-line-height);
@@ -323,10 +327,11 @@
 	/* Desktop: the row reads across, the service, the fee, then what it includes and the action. */
 	@media (min-width: 1024px) {
 		.pricing__plan {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
 		}
 		.pricing__detail {
 			grid-column: auto;
 		}
+
 	}
 </style>

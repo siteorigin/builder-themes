@@ -296,7 +296,7 @@
 							"label": {
 								"$prop": "actionLabel"
 							},
-							"appearance": "primary",
+							"appearance": "text",
 							"when": {
 								"$prop": "actionLabel"
 							}

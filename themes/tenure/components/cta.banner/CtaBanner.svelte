@@ -125,6 +125,10 @@
 		--cta-mark: var(--so-color-brand);
 		--cta-rule: var(--so-color-border);
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as the figures strip's is. */
+	:where(.cta__panel--tone-muted) {
+		--cta-rule: color-mix(in srgb, currentColor 22%, transparent);
+	}
 	:where(.cta__panel--tone-brand, .cta__panel--tone-inverse) {
 		--cta-mark: var(--so-color-accent);
 		--cta-rule: color-mix(in srgb, currentColor 22%, transparent);
@@ -225,11 +229,12 @@
 		}
 	}
 	/* A fingertip-tall row for each number or address that can be tapped, on a phone or on any touch screen. */
-	@media (max-width: 767.98px), (pointer: coarse) {
+	@media (max-width: 767.98px), (any-pointer: coarse) {
+		/* The target grows by the same amount it is pulled back, so linked and plain rows keep one rhythm. */
 		:where(.cta__value) :global(.cta__value-link) {
 			display: inline-block;
-			min-height: 44px;
-			padding-block: var(--so-space-xs);
+			padding-block: max(0px, calc((2.75rem - 1lh) / 2));
+			margin-block: min(0px, calc((1lh - 2.75rem) / 2));
 		}
 	}
 

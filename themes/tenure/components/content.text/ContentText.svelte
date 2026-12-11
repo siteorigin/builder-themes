@@ -107,8 +107,9 @@
 	.text__content {
 		min-width: 0;
 	}
+	/* About 70 characters of 17px Inter a line, the measure docs/DESIGN.md allows. */
 	:where(.text__content) :global(.text__body) {
-		max-width: 38em;
+		max-width: 33em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -130,7 +131,8 @@
 		}
 		:where(.text--layout-default) .text__intro {
 			position: sticky;
-			inset-block-start: var(--so-space-lg);
+			/* Below the sticky site header, which publishes its height, as the FAQ's and the steps' rails do. */
+			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 			align-self: flex-start;
 			flex: var(--text-split) 1 0;
 		}

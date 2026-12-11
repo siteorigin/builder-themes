@@ -305,11 +305,13 @@
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	/* A level's fee in the serif, tabular, as the schedule and every other figure in the theme. */
 	.compare__price {
 		margin-block-start: var(--so-space-xs);
-		font-family: var(--so-text-body-family);
+		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-body-weight);
+		font-weight: var(--so-text-h3-weight);
+		font-variant-numeric: lining-nums tabular-nums;
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}

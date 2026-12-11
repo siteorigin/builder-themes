@@ -83,7 +83,7 @@
 				{/if}
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['steps__note', so_o?.note]}>{note}</p>{/if}
 				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -106,7 +106,9 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
 	:where(.steps--tone-muted) {
+		--steps-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -230,12 +232,6 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
-	@media (max-width: 767.98px) {
-		:where(.steps__body) :global(.steps__action) {
-			justify-self: stretch;
-			width: 100%;
-		}
-	}
 
 	/* In a row: the stages stand side by side, each hung from an ink rule of its own, the numeral above its title. */
 	@media (min-width: 768px) {
@@ -252,6 +248,12 @@
 		}
 		:where(.steps--layout-default) :is(.steps__list--n3, .steps__list--n5) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.steps--layout-default) .steps__list--n1 {
+			grid-template-columns: minmax(0, 32rem);
+		}
+		:where(.steps--layout-default .steps__list--n1) + .steps__note {
+			max-width: 32rem;
 		}
 		:where(.steps--layout-default) .steps__step {
 			grid-template-columns: minmax(0, 1fr);
@@ -273,6 +275,12 @@
 		}
 		:where(.steps--layout-default) .steps__list--n4 {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}		/* One stage keeps a stage's width, its rule no longer than what it heads. */
+		:where(.steps--layout-default) .steps__list--n1 {
+			grid-template-columns: minmax(0, 32rem);
+		}
+		:where(.steps--layout-default .steps__list--n1) + .steps__note {
+			max-width: 32rem;
 		}
 	}
 	@media (min-width: 1240px) {

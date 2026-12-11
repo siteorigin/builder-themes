@@ -115,7 +115,9 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as the figures strip's is. */
 	:where(.features--tone-muted) {
+		--features-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -129,7 +131,8 @@
 	.features__inner {
 		--features-split: 5;
 		display: grid;
-		gap: var(--so-space-2xl);
+		/* The heading sits as close over the list as the people's do on a phone, a step further from the tablet up. */
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -181,7 +184,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		padding-block: var(--so-space-xl);
+		padding-block: var(--so-space-lg);
 		border-block-end: 1px solid var(--features-rule);
 	}
 	:where(.features__card) :global(.features__image) {
@@ -212,7 +215,10 @@
 		height: 1lh;
 		color: var(--features-mark);
 	}
+	/* The sentence takes the row's spare height, so what follows it (who advises, the link) sits on the row's foot and
+	   lines up across a row whatever each sentence's length. */
 	.features__text {
+		flex-grow: 1;
 		max-width: 30em;
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-body-family);
@@ -224,6 +230,7 @@
 	.features__advisers {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: baseline;
 		column-gap: var(--so-space-xs);
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-small-family);
@@ -248,6 +255,13 @@
 		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 		text-underline-offset: 0.2em;
 	}
+	/* On a touch screen the name's target reaches 44px without moving a line. */
+	@media (any-pointer: coarse) {
+		:where(.features__advisers) :global(.features__advisers-link) {
+			padding-block: max(0px, calc((2.75rem - 1lh) / 2));
+			margin-block: min(0px, calc((1lh - 2.75rem) / 2));
+		}
+	}
 	:where(.features__card) :global(.features__link) {
 		margin-block-start: var(--so-space-md);
 	}
@@ -258,12 +272,42 @@
 		position: absolute;
 		inset: 0;
 	}
+	/* A title that is the row's link closes on an arrow in the action colour, as a person's name does, so a phone visitor
+	   sees where it leads. */
 	:where(.features__title) :global(.features__title-link) {
 		color: inherit;
 		text-decoration: none;
 	}
+	:where(.features__title) :global(.features__title-link::after) {
+		content: '\00a0\2192';
+		display: inline-block;
+		color: var(--features-mark);
+		font-family: var(--so-text-small-family);
+		font-size: 0.8em;
+		text-decoration: none;
+	}
+	:where(.features__title:dir(rtl)) :global(.features__title-link::after) {
+		content: '\00a0\2190';
+	}
+	/* Focus on the row's own link rings the whole row it covers; an adviser's name keeps its own ring. */
+	:where(.features__card) :global(:is(.features__title-link, .features__link):where(:focus-visible)) {
+		outline: none;
+	}
+	.features__card:where(:has(:global(:is(.features__title-link, .features__link):focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+		border-radius: var(--so-radius-sm);
+	}
+	@media (min-width: 768px) {
+		.features__inner {
+			gap: var(--so-space-2xl);
+		}
+		.features__card {
+			padding-block: var(--so-space-xl);
+		}
+	}
 	@media (hover: hover) {
-		:where(.features__card--linked:hover) .features__title {
+		:where(.features__card--linked:hover:not(:has(:global(.features__advisers-link:hover)))) .features__title {
 			color: var(--features-mark);
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
@@ -293,6 +337,55 @@
 		:where(.features--layout-sticky-split) .features__grid {
 			grid-column: calc(var(--features-split) + 1) / -1;
 			min-width: 0;
+		}
+	}
+	/* Side by side, each row's parts share five tracks (picture, title, sentence, who advises, link), so the adviser
+	   lines and the links each start level across the row whichever rows carry a link of their own. */
+	@media (min-width: 768px) {
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__card {
+			display: grid;
+			grid-row: span 5;
+			grid-template-rows: subgrid;
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: start;
+			align-content: start;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) :global(.features__image) {
+			grid-row: 1;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__title {
+			grid-row: 2;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__text {
+			grid-row: 3;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__advisers {
+			grid-row: 4;
+			align-self: start;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns .features__card) :global(.features__link) {
+			grid-row: 5;
+			align-self: start;
+		}
+	}
+	/* Two across at every width: an odd row out takes the whole row rather than standing beside an empty cell; its
+	   picture keeps a column's width, so only the rule runs on. */
+	@media (min-width: 768px) {
+		:where(.features--layout-two-columns) .features__card:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd)) :global(.features__image) {
+			max-width: calc(50% - var(--so-grid-gutter) / 2);
+		}
+	}
+	/* Two across on a tablet: an odd row out takes the whole row (its sentence keeps its measure) instead of standing
+	   beside an empty column. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.features--layout-default) .features__card:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-default .features__card:last-child:nth-child(odd)) :global(.features__image) {
+			max-width: calc(50% - var(--so-grid-gutter) / 2);
 		}
 	}
 	@media (min-width: 1024px) {

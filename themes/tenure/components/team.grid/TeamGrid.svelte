@@ -186,10 +186,12 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as the figures strip's is. */
 	:where(.team--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 		--team-mat: var(--so-color-background);
+		--team-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
 	:where(.team--tone-inverse) {
 		background-color: var(--so-color-inverse);
@@ -364,7 +366,8 @@
 		align-content: start;
 		align-items: start;
 		gap: var(--so-space-md);
-		padding-block: var(--so-space-lg);
+		/* On a phone a colleague's row is as close-set as a principal's, both opening up from the tablet. */
+		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--team-rule);
 	}
 	:where(.team__row) :global(.team__face) {
@@ -477,8 +480,11 @@
 		.team__inner {
 			gap: var(--so-space-2xl);
 		}
-		.team__member {
+		.team__member,
+		.team__row {
 			padding-block: var(--so-space-lg);
+		}
+		.team__member {
 			row-gap: var(--so-space-md);
 		}
 		/* A tablet keeps the ruled entries, with a larger plate and the person's own line in a column of its own. */
@@ -508,6 +514,13 @@
 		}
 		.team__roster {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* Two across on a tablet: an odd colleague out takes the whole row, its rule with it, its words at a column's measure. */
+		:where(.team__roster) .team__row:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		:where(.team__roster .team__row:last-child:nth-child(odd)) .team__row-text {
+			max-width: 28rem;
 		}
 		/* One colleague keeps a column's width, rule and all, so nothing stretches to an empty line. */
 		.team__roster:where(.team__roster--one) {
@@ -605,6 +618,9 @@
 		/* The roster keeps the principals' three columns, so the two lists share one grid. */
 		.team__roster {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.team__roster) .team__row:where(:last-child:nth-child(odd)) {
+			grid-column: auto;
 		}
 		.team__roster:where(.team__roster--one) {
 			grid-template-columns: minmax(0, 1fr);
