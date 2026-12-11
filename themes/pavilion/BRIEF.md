@@ -89,7 +89,8 @@ panels**. Three devices recur, and each has a job:
   audience or place and one practical detail.
 - `team`: one portrait ratio (1:1), name and role flush below, a missing portrait becomes a monogram panel.
 - `faq`: a heading rail beside a hairline list, questions at 44 px or more.
-- `cta`: a calm ruled panel with one primary action (Get involved, Register); the inverse tone is the closing band;
+- `cta`: a calm ruled panel with one primary action (Get involved, Register); a page ends on the Closing band layout,
+  the action set right after its copy on a white band under one hairline, never a dark block stacked on the dark footer;
   never a fake progress meter.
 - `contact`: a ruled list of methods; one-column forms with labels above and a plain statement of what happens next.
 - `stats`, `testimonials`, `logos`: kept quiet and optional. Their defaults make no claim; the kits do not place them

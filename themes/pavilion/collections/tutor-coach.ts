@@ -94,7 +94,7 @@ export const PROGRAMME_LAYOUT = collectionLayout(
         secondaryLabel: 'See all programmes',
         secondaryLink: { type: 'collection', target: '@collection:programmes' }
       },
-      { variant: { tone: 'inverse' } }
+      { variant: { layout: 'band' } }
     );
 
     const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
@@ -109,7 +109,8 @@ export const PROGRAMME_LAYOUT = collectionLayout(
       )
     ]);
 
-    return [b.el('article', 'article', { name: 'Programme' }, [band, content]), next, nav];
+    // The neighbours come before the closing band, so the band is the last thing above the footer.
+    return [b.el('article', 'article', { name: 'Programme' }, [band, content]), nav, next];
   }
 );
 
@@ -169,7 +170,7 @@ export const PROGRAMMES_LAYOUT = collectionLayout(
         primaryLabel: 'Ask about lessons',
         primaryLink: pageLink('contact')
       },
-      { variant: { tone: 'inverse' } }
+      { variant: { layout: 'band' } }
     );
 
     return [list, close];

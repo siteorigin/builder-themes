@@ -3,7 +3,11 @@
 	 * Featured entry, in Pavilion's language: one entry of a collection (the next programme, the lead story) shown
 	 * large on a hairline card, its picture inset beside the text or above it, a lime date chip over the picture and
 	 * the full date written out in a `<time>`. With no picture the card is text alone and the chip sits above the
-	 * category. The whole card is the title's link, underlined on hover; no unlabelled arrow stands in for it.
+	 * category. The whole card is the title's link, underlined on hover; no unlabelled arrow stands in for it. The title
+	 * is a heading one level below the section's (and set a step smaller than it when the section has a heading of its
+	 * own), and comes before the picture in the markup, so it is what a screen reader meets first; an optional "more"
+	 * cue (Read the story) names where the card goes. The compact layout keeps the picture to a third of the card beside
+	 * the text from tablets up, and puts the text first on a phone, for a story that supports a page rather than leads it.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it, and nothing when there is none.
@@ -21,6 +25,7 @@
 		category = '',
 		tag = '',
 		entry = '',
+		moreLabel = '',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'image-left',
@@ -47,15 +52,18 @@
 		} catch {
 			// An unknown language tag: the month's number stands in for its letters.
 		}
-		return { month: letters, day: String(day) };
+		return { month: letters, day: String(day), past: item.date.slice(0, 10) < today };
 	};
+	/** Today, as the page is built: a date before it is past, and its chip loses the lime (the date stays written out). */
+	const today = new Date().toISOString().slice(0, 10);
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
 {#snippet chip(when, over)}
-	<span class={['featured-post__chip', over && 'featured-post__chip--over']} aria-hidden="true">
+	<span class={['featured-post__chip', over && 'featured-post__chip--over', when.past && 'featured-post__chip--past']} aria-hidden="true">
 		<span class="featured-post__chip-month">{when.month}</span>
 		<span class="featured-post__chip-day">{when.day}</span>
 	</span>
@@ -77,32 +85,40 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#each entries as item (item.id)}
-			{@const when = chipOf(item)}
-			<article class={['featured-post__card', 'so-surface', so_o?.card]}>
-				{#if has(item.image)}
-					<div class="featured-post__media">
-						<SoImage image={item.image} sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" class={['featured-post__image', so_o?.cardImage]} />
-						{#if when}{@render chip(when, true)}{/if}
-					</div>
-				{:else if when}
-					<div class="featured-post__flag">{@render chip(when, false)}</div>
-				{/if}
-				<div class={['featured-post__body', so_o?.cardBody]}>
-					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
-					{#if has(item.dateLabel) || has(item.byline)}
-						<p class={['featured-post__meta', so_o?.cardMeta]}>
-							{#if has(item.dateLabel)}
-								<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+		{#if entries.length}
+			<ul role="list" class={['featured-post__list', so_o?.list]}>
+				{#each entries as item (item.id)}
+					{@const when = chipOf(item)}
+					<li class="featured-post__item">
+						<article class={['featured-post__card', 'so-surface', so_o?.card]}>
+							<div class={['featured-post__body', so_o?.cardBody]}>
+								{#if !has(item.image) && when}<div class="featured-post__flag">{@render chip(when, false)}</div>{/if}
+								{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+								<svelte:element this={itemHeading} class={['featured-post__name', has(heading) && 'featured-post__name--sub']}>
+									<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+								</svelte:element>
+								{#if has(item.dateLabel) || has(item.byline)}
+									<p class={['featured-post__meta', so_o?.cardMeta]}>
+										{#if has(item.dateLabel)}
+											<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+										{/if}
+										{#if has(item.byline)}<span>{item.byline}</span>{/if}
+									</p>
+								{/if}
+								{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+								{#if has(moreLabel)}<p data-so-text={so_text?.('moreLabel')} class={['featured-post__more', so_o?.cardMore]}>{moreLabel}<span class="featured-post__arrow" aria-hidden="true"></span></p>{/if}
+							</div>
+							{#if has(item.image)}
+								<div class="featured-post__media">
+									<SoImage image={item.image} sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" class={['featured-post__image', so_o?.cardImage]} />
+									{#if when}{@render chip(when, true)}{/if}
+								</div>
 							{/if}
-							{#if has(item.byline)}<span>{item.byline}</span>{/if}
-						</p>
-					{/if}
-					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-				</div>
-			</article>
-		{/each}
+						</article>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 	</div>
 </section>
 
@@ -191,8 +207,13 @@
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-md);
 	}
+	.featured-post__list {
+		display: block;
+	}
+	/* The picture comes after the text in the markup and is drawn first, above it or beside it. */
 	.featured-post__media {
 		position: relative;
+		order: -1;
 		min-width: 0;
 	}
 	:where(.featured-post__card) :global(.featured-post__image) {
@@ -221,6 +242,13 @@
 		font-family: var(--so-text-h3-family);
 		font-variant-numeric: tabular-nums;
 		line-height: 1.1;
+	}
+	/* A past date keeps its chip as a quiet label: the page's surface and the muted ink, on a hairline. */
+	.featured-post__chip--past {
+		background: var(--so-color-surface);
+		color: var(--so-color-muted);
+		outline: 1px solid var(--so-color-border);
+		outline-offset: -1px;
 	}
 	.featured-post__chip-month {
 		font-size: var(--so-text-small-size);
@@ -256,7 +284,11 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
+	.featured-post__name {
+		font: inherit;
+	}
 	:where(.featured-post__body) :global(.featured-post__title) {
+		display: block;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -264,6 +296,15 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		overflow-wrap: break-word;
+	}
+	/* Under a section heading of its own the title is a step smaller, so the section's heading stays the larger. */
+	:where(.featured-post__name--sub) :global(.featured-post__title) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 	}
 	.featured-post__meta {
 		display: flex;
@@ -283,6 +324,25 @@
 		color: var(--so-color-muted);
 		overflow-wrap: break-word;
 	}
+	/* The cue that names where the card goes: in the action's colour, with the arrow that moves on hover. */
+	.featured-post__more {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.featured-post__arrow::before {
+		content: '→';
+		content: '→' / '';
+	}
+	.featured-post__arrow:where(:dir(rtl)) {
+		scale: -1 1;
+	}
 	/* The whole card is its title's link: the link's box is stretched over it, and its focus ring is drawn round the card. */
 	:where(.featured-post__card) :global(a.featured-post__title)::after {
 		content: '';
@@ -293,17 +353,15 @@
 	:where(.featured-post__card) :global(.featured-post__title):where(:focus-visible) {
 		outline: none;
 	}
+	/* The ring is drawn inside the card, on its own surface, so it keeps its contrast whatever the band's tone. */
 	.featured-post__card:where(:has(a:focus-visible)) {
 		outline: 2px solid var(--so-color-focus);
-		outline-offset: 2px;
+		outline-offset: -4px;
 	}
-	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
-	@media (max-width: 767.98px) {
-		:where(.featured-post__body) :global(a.featured-post__title) {
-			display: block;
-			min-height: 44px;
-			align-content: center;
-		}
+	/* The whole card is the title's target, so the title keeps to its own lines: none of the touch padding a heading's
+	   only link gets elsewhere, which would push it away from its category and date. */
+	:where(.featured-post__name) :global(a.featured-post__title) {
+		padding-block: 0;
 	}
 
 	@media (hover: hover) {
@@ -315,6 +373,11 @@
 			text-underline-offset: 4px;
 		}
 	}
+	/* Pressed: the card's line takes the action colour at full strength, on touch as well as with a pointer (after the
+	   hover rule, so it wins while both match). */
+	.featured-post__card:where(:active) {
+		border-color: var(--so-color-brand);
+	}
 	@media (prefers-reduced-motion: no-preference) {
 		.featured-post__card {
 			transition: border-color 160ms cubic-bezier(0.2, 0, 0, 1);
@@ -325,9 +388,40 @@
 	 * Image left: side by side from tablets up, the picture on the left whichever way the text runs; an entry without a
 	 * picture has its text across the whole card. The picture takes exactly its share of what the card's gap leaves.
 	 */
+	/* Compact, on a phone: the text first, the picture after it, wider than tall. */
+	@media (max-width: 767.98px) {
+		.featured-post__card:where(.featured-post--layout-compact *) {
+			gap: var(--so-space-md);
+		}
+		.featured-post__media:where(.featured-post--layout-compact *) {
+			order: 0;
+		}
+		:where(.featured-post--layout-compact) :global(.featured-post__image) {
+			aspect-ratio: 2/1;
+		}
+	}
 	@media (min-width: 768px) {
 		.featured-post__card {
 			padding: var(--so-space-lg);
+		}
+		/* Compact: the picture a third of the card, the text beside it from its top. */
+		.featured-post__card:where(.featured-post--layout-compact *) {
+			--featured-split: 4;
+		}
+		:where(.featured-post--layout-compact) .featured-post__card:where(:has(.featured-post__media)) {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--so-space-xl);
+		}
+		:where(.featured-post--layout-compact) .featured-post__card:where(:has(.featured-post__media):dir(rtl)) {
+			flex-direction: row-reverse;
+		}
+		:where(.featured-post--layout-compact) .featured-post__media {
+			flex: 0 0 calc((100% - var(--so-space-xl)) * var(--featured-split) / 12);
+		}
+		:where(.featured-post--layout-compact .featured-post__card:has(.featured-post__media)) .featured-post__body {
+			flex: 1 1 0;
+			align-self: center;
 		}
 		:where(.featured-post--layout-image-left) .featured-post__card:where(:has(.featured-post__media)) {
 			flex-direction: row;

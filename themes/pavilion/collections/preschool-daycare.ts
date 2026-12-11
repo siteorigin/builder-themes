@@ -130,7 +130,7 @@ export const PRESCHOOL_AGE_GROUPS_LAYOUT = collectionLayout(
         primaryLabel: 'Arrange a visit',
         primaryLink: pageLink('contact')
       },
-      { variant: { tone: 'muted', layout: 'start' } }
+      { variant: { layout: 'band' } }
     );
     return [section, note];
   }

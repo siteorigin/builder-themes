@@ -88,6 +88,18 @@
 					"default": "Take part",
 					"sampleDefault": true
 				},
+				"schedule": {
+					"type": "string",
+					"label": "When it runs",
+					"default": "",
+					"description": "Optional: the days and times, such as Saturdays, 10:00 to 13:00. Shown under the title."
+				},
+				"joining": {
+					"type": "string",
+					"label": "How to join",
+					"default": "",
+					"description": "Optional: whether to book, such as Drop in or Tell us first. Shown under the title, after the time when there is one."
+				},
 				"description": {
 					"type": "string",
 					"label": "Description",
@@ -154,6 +166,8 @@
 		"lead",
 		"items.audience",
 		"items.title",
+		"items.schedule",
+		"items.joining",
 		"items.description",
 		"items.linkLabel"
 	],
@@ -223,6 +237,35 @@
 												"$item": "title"
 											},
 											"itemHeading": true
+										},
+										{
+											"kind": "element",
+											"id": "routeFacts",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "routeSchedule",
+													"tag": "span",
+													"text": {
+														"$item": "schedule"
+													},
+													"when": {
+														"$item": "schedule"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "routeJoining",
+													"tag": "span",
+													"text": {
+														"$item": "joining"
+													},
+													"when": {
+														"$item": "joining"
+													}
+												}
+											]
 										},
 										{
 											"kind": "text",
@@ -328,6 +371,15 @@
 		"routeTitle": {
 			"nodeId": "routeTitle",
 			"label": "Route title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"routeFacts": {
+			"nodeId": "routeFacts",
+			"label": "Route times",
 			"styleControls": [
 				"textStyle",
 				"color"

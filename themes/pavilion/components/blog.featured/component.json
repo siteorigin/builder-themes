@@ -104,6 +104,12 @@
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
 			"group": "Entries shown"
 		},
+		"moreLabel": {
+			"type": "string",
+			"label": "Read more cue",
+			"default": "",
+			"description": "Words under the excerpt that say where the card goes, such as Read the story. Leave empty for none: the title is the link either way."
+		},
 		"items": {
 			"type": "list",
 			"label": "Featured entry",
@@ -167,7 +173,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"moreLabel"
 	],
 	"outline": {
 		"root": {
@@ -205,67 +212,93 @@
 					}
 				},
 				{
-					"kind": "repeat",
-					"id": "md-items",
-					"list": "items",
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
 					"children": [
 						{
-							"kind": "element",
-							"id": "card",
-							"tag": "article",
-							"when": {
-								"$item": "pageLink"
-							},
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
 							"children": [
 								{
-									"kind": "text",
-									"id": "cardCategory",
-									"tag": "p",
-									"text": {
-										"$item": "category"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "cardTitle",
-									"link": {
-										"$item": "pageLink"
-									},
-									"label": {
-										"$item": "title"
-									},
-									"appearance": "plain"
-								},
-								{
 									"kind": "element",
-									"id": "cardMeta",
-									"tag": "p",
+									"id": "md-item",
+									"tag": "li",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardMeta-date",
-											"tag": "span",
-											"text": {
-												"$item": "dateLabel"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "cardMeta-byline",
-											"tag": "span",
-											"text": {
-												"$item": "byline"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "article",
+											"when": {
+												"$item": "pageLink"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardCategory",
+													"tag": "p",
+													"text": {
+														"$item": "category"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "cardTitle",
+													"link": {
+														"$item": "pageLink"
+													},
+													"label": {
+														"$item": "title"
+													},
+													"appearance": "plain",
+													"itemHeading": true
+												},
+												{
+													"kind": "element",
+													"id": "cardMeta",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "cardMeta-date",
+															"tag": "span",
+															"text": {
+																"$item": "dateLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "cardMeta-byline",
+															"tag": "span",
+															"text": {
+																"$item": "byline"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "excerpt"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "cardMore",
+													"tag": "p",
+													"text": {
+														"$prop": "moreLabel"
+													},
+													"when": {
+														"$prop": "moreLabel"
+													}
+												}
+											]
 										}
 									]
-								},
-								{
-									"kind": "text",
-									"id": "cardText",
-									"tag": "p",
-									"text": {
-										"$item": "excerpt"
-									}
 								}
 							]
 						}
@@ -308,6 +341,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"card": {
@@ -407,6 +447,14 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"cardMore": {
+			"nodeId": "cardMore",
+			"label": "Read more cue",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -450,6 +498,9 @@
 				},
 				"standard": {
 					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
 				}
 			}
 		}

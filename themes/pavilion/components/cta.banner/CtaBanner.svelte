@@ -2,8 +2,11 @@
 	/**
 	 * Call to action: a calm ruled panel with an eyebrow, a heading, a line of copy, one primary button and an optional
 	 * text link. Its tone colours the panel rather than the band (the band stays the page's ground); the inverse tone is
-	 * the closing band. By default the copy and the action sit side by side from desktop up; "start" stacks them. There
-	 * is no progress meter or amount: it asks, it does not claim.
+	 * the closing band. By default the copy and the action sit side by side from desktop up; "start" stacks them; "band"
+	 * drops the panel and lets the tone colour the whole band, edge to edge under one hairline, with the action set
+	 * right after the copy (not out at the far edge), which is how a kit's page ends above the dark footer: in the soft
+	 * tone it reads as the last ask of the page, never as a second dark block on the footer. There is no progress
+	 * meter or amount: it asks, it does not claim.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -181,6 +184,48 @@
 			width: fit-content;
 		}
 	}
+	/* The band: no panel, the tone colours the band itself, edge to edge, under one hairline. */
+	.cta:where(.cta--layout-band) {
+		border-block-start: var(--so-border-default);
+	}
+	.cta:where(.cta--layout-band.cta--tone-default) {
+		background: var(--so-color-surface);
+	}
+	.cta:where(.cta--layout-band.cta--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.cta:where(.cta--layout-band.cta--tone-inverse) {
+		border-block-start-color: var(--so-color-inverse);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.cta__panel:where(.cta--layout-band *) {
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		color: inherit;
+	}
+	@media (min-width: 768px) {
+		.cta__panel:where(.cta--layout-band *) {
+			padding: 0;
+		}
+	}
+	/* From desktop the band sets the action right after the copy, both on the copy's last line. */
+	@media (min-width: 1024px) {
+		.cta__panel:where(.cta--layout-band *) {
+			flex-direction: row;
+			align-items: flex-end;
+			justify-content: flex-start;
+			gap: var(--so-space-xl);
+		}
+		/* The copy is as wide as its words (up to a reading measure), so a short ask keeps its action close. */
+		.cta__copy:where(.cta--layout-band *) {
+			flex: 0 1 auto;
+			max-width: 40rem;
+		}
+	}
+
 	/* From desktop the default layout sets the action beside the copy, a hairline between them. */
 	@media (min-width: 1024px) {
 		:where(.cta--layout-default) .cta__panel {

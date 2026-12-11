@@ -20,7 +20,8 @@ import { APPLY_STEPS, JOIN_STEPS, NO_LINK, START_STEPS, VOLUNTEER_STEPS, faq } f
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
 
 const muted = { variant: { tone: 'muted' } };
-const dark = { variant: { tone: 'inverse' } };
+/** How a page ends above the dark footer: the closing call to action as a light band, edge to edge. */
+const band = { variant: { layout: 'band' } };
 
 /** The closing band's buttons: its natural page, and a second way to ask (a site without the page gets no button). */
 const closing = (props: Record<string, unknown> = {}) => ({ primaryLink: pageLink('contact'), secondaryLabel: '', ...props });
@@ -65,7 +66,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       ]
     }, muted),
     b.place('team.grid', { heading: 'The people behind it', lead: '' }),
-    b.place('cta.banner', closing({ eyebrow: '', heading: 'Come and meet us', lead: 'The easiest way to find out what we are like is to visit.', primaryLabel: 'Get in touch' }), dark)
+    b.place('cta.banner', closing({ eyebrow: '', heading: 'Come and meet us', lead: 'The easiest way to find out what we are like is to visit.', primaryLabel: 'Get in touch' }), band)
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch with where and when, and a contact form that says what happens next.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry', 'find us'] }, (b) => [
     intro(b, { lead: 'The quickest ways to reach us, and where to find us.' }),
@@ -113,7 +114,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
         { label: 'Contact', value: 'A phone number or an email address' }
       ]
     }),
-    b.place('cta.banner', closing({ eyebrow: '', heading: 'Take the next step', lead: 'Ask a question, arrange a visit or tell us how you would like to help.', primaryLabel: 'Get in touch' }), dark)
+    b.place('cta.banner', closing({ eyebrow: '', heading: 'Take the next step', lead: 'Ask a question, arrange a visit or tell us how you would like to help.', primaryLabel: 'Get in touch' }), band)
   ]),
   pageLayout({ id: 'home-welcome', name: 'Home: welcome', description: 'A split opening with a statement and one action, the practical information beside it, how to take part in steps, and the questions people ask.', category: 'home', tags: ['home', 'welcome', 'school', 'nursery', 'club', 'visit'] }, (b) => [
     b.place('hero.split', { eyebrow: '', note: '', heading: 'A welcoming place to begin', lead: 'Say who you are for, where you are and what happens on a first visit.', primaryLabel: 'Arrange a visit', primaryLink: pageLink('contact'), secondaryLabel: 'Questions', secondaryLink: pageLink('faq') }),
@@ -133,7 +134,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       ['Can I bring someone with me?', 'Say who is welcome to come along.'],
       ['What if I cannot get there?', 'Say what access there is and who to call for help.']
     ) }, muted),
-    b.place('cta.banner', closing({ eyebrow: '', heading: 'Come and see for yourself', lead: 'A short visit answers more than a long page.', primaryLabel: 'Arrange a visit' }), dark)
+    b.place('cta.banner', closing({ eyebrow: '', heading: 'Come and see for yourself', lead: 'A short visit answers more than a long page.', primaryLabel: 'Arrange a visit' }), band)
   ]),
 
   // Pages an organisation with several kinds of visitor needs.
@@ -160,7 +161,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       ]
     }, muted),
     b.place('content.steps', { eyebrow: '', heading: 'How to join', lead: '', steps: JOIN_STEPS, actionLabel: 'Ask about a place', actionLink: pageLink('contact') }),
-    b.place('cta.banner', closing({ eyebrow: '', heading: 'Want to know more?', lead: 'Ask us about any programme, or come to a session first.', primaryLabel: 'Get in touch' }), dark)
+    b.place('cta.banner', closing({ eyebrow: '', heading: 'Want to know more?', lead: 'Ask us about any programme, or come to a session first.', primaryLabel: 'Get in touch' }), band)
   ]),
   pageLayout({ id: 'events', name: 'Events', description: 'An introduction, a regular timetable of days and times with places, the practical information, and a call to ask.', category: 'services', tags: ['events', 'timetable', 'what is on', 'gatherings', 'services', 'calendar'] }, (b) => [
     intro(b, { lead: 'What happens each week, with the time and the place.' }),
@@ -203,7 +204,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       ['Do I need experience?', 'Say which roles need none and what training is given.'],
       ['Are there checks?', 'Say which roles need checks, who arranges them and how long they take.']
     ) }),
-    b.place('cta.banner', closing({ eyebrow: '', heading: 'Ready to help?', lead: 'Tell us a little about yourself and when you are free.', primaryLabel: 'Get in touch' }), dark)
+    b.place('cta.banner', closing({ eyebrow: '', heading: 'Ready to help?', lead: 'Tell us a little about yourself and when you are free.', primaryLabel: 'Get in touch' }), band)
   ]),
   pageLayout({ id: 'donate', name: 'Ways to give', description: 'An introduction, the ways to give as plain rows, where a gift goes in your own words, and the questions about giving.', category: 'other', tags: ['donate', 'give', 'giving', 'support', 'fundraise', 'charity'] }, (b) => [
     intro(b, { lead: 'Every way to give, and what happens to a gift.' }),
@@ -229,7 +230,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       ['Can I stop a regular gift?', 'Say how, and that it can be done at any time.'],
       ['Can I give in another way?', 'List any other ways, such as by post or in person.']
     ) }),
-    b.place('cta.banner', closing({ eyebrow: '', heading: 'Prefer to talk first?', lead: 'We are glad to answer questions before you give.', primaryLabel: 'Get in touch' }), dark)
+    b.place('cta.banner', closing({ eyebrow: '', heading: 'Prefer to talk first?', lead: 'We are glad to answer questions before you give.', primaryLabel: 'Get in touch' }), band)
   ]),
   pageLayout({ id: 'plan-your-visit', name: 'Plan your visit', description: 'An introduction, the practical information in a ruled panel (where, when, access, cost), what to expect, and the questions newcomers ask.', category: 'other', tags: ['visit', 'plan your visit', 'new here', 'find us', 'directions', 'access', 'newcomers'] }, (b) => [
     intro(b, { lead: 'Everything you need to know before your first visit.' }),
@@ -279,7 +280,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       ['What should my child bring?', 'List the few things to bring, and what is provided.'],
       ['Can we visit first?', 'Yes: say how to arrange it and how long it takes.']
     ) }),
-    b.place('cta.banner', closing({ eyebrow: '', heading: 'Come and see us', lead: 'A visit takes about half an hour, and children are welcome to come too.', primaryLabel: 'Arrange a visit' }), dark)
+    b.place('cta.banner', closing({ eyebrow: '', heading: 'Come and see us', lead: 'A visit takes about half an hour, and children are welcome to come too.', primaryLabel: 'Arrange a visit' }), band)
   ]),
   pageLayout({ id: 'agenda', name: 'Agenda', description: 'An introduction, the agenda by day with time, title and room, the venue and registration facts in a ruled panel, and a call to register.', category: 'services', tags: ['agenda', 'programme', 'schedule', 'conference', 'sessions', 'timetable', 'event'] }, (b) => [
     intro(b, { lead: 'The sessions, in time order, with the room for each.' }),
@@ -307,7 +308,7 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       actionLabel: 'Register',
       actionLink: pageLink('register')
     }, muted),
-    b.place('cta.banner', closing({ eyebrow: '', heading: 'Plan your days', lead: 'Register to take part in the sessions you choose.', primaryLabel: 'Register', primaryLink: pageLink('register') }), dark)
+    b.place('cta.banner', closing({ eyebrow: '', heading: 'Plan your days', lead: 'Register to take part in the sessions you choose.', primaryLabel: 'Register', primaryLink: pageLink('register') }), band)
   ]),
   pageLayout({ id: 'speakers', name: 'Speakers', description: 'An introduction, the people who will speak with their roles, a note on the sessions, and a call to see the agenda.', category: 'team', tags: ['speakers', 'people', 'presenters', 'faculty', 'conference', 'tutors'] }, (b) => [
     intro(b, { lead: 'Who is speaking, and what they will talk about.' }),

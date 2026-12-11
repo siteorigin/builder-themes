@@ -232,7 +232,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             secondaryLabel: 'Contact the organisers',
             secondaryLink: pageLink('contact')
           },
-          { variant: { tone: 'inverse' } }
+          { variant: { layout: 'band' } }
         )
       ]),
       kitPage({ key: 'venue', title: 'Venue', route: '/venue/', description: 'Where {siteName} takes place, how to get there and what access is like.' }, (b) => [
@@ -307,7 +307,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             secondaryLabel: 'View the programme',
             secondaryLink: collectionLink('sessions')
           },
-          { variant: { tone: 'inverse' } }
+          { variant: { layout: 'band' } }
         )
       ]),
       kitPage({ key: 'register', title: 'Register', route: '/register/', description: 'How registration for {siteName} works and what to know before you book.' }, (b) => [

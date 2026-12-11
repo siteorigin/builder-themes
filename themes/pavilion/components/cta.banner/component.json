@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link: a panel on the page's ground, or (Closing band) the whole band in the tone under one hairline, the way a page ends above the footer.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -307,6 +307,9 @@
 				},
 				"start": {
 					"label": "Stacked"
+				},
+				"band": {
+					"label": "Closing band"
 				}
 			}
 		}

@@ -92,9 +92,10 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
         secondaryLabel: 'Other ways to get involved',
         secondaryLink: pageLink('get-involved')
       },
-      { variant: { tone: 'inverse' } }
+      { variant: { layout: 'band' } }
     );
-    return [intro, practical, about, close, neighbours(b, 'programme')];
+    // The neighbours come before the closing band, so the band is the last thing above the footer.
+    return [intro, practical, about, neighbours(b, 'programme'), close];
   }
 );
 
@@ -252,7 +253,7 @@ export const CHARITY_PROGRAMMES_INDEX_LAYOUT = collectionLayout(
     const close = b.place(
       'cta.banner',
       { eyebrow: '', heading: 'Want to help one of them run?', lead: 'Every programme depends on volunteers. See the roles and how volunteering starts.', primaryLabel: 'Get involved', primaryLink: pageLink('get-involved') },
-      { variant: { tone: 'inverse' } }
+      { variant: { layout: 'band' } }
     );
     return [intro, list, close];
   }
@@ -273,7 +274,7 @@ export const CHARITY_STORIES_INDEX_LAYOUT = collectionLayout(
     const close = b.place(
       'cta.banner',
       { eyebrow: '', heading: 'See it for yourself', lead: 'Every programme welcomes first-time visitors.', primaryLabel: 'View the programmes', primaryLink: collectionLink('programmes') },
-      { variant: { tone: 'inverse' } }
+      { variant: { layout: 'band' } }
     );
     return [intro, list, close];
   }
@@ -300,7 +301,7 @@ export const CHARITY_ROLES_INDEX_LAYOUT = collectionLayout(
         primaryLabel: 'Offer to volunteer',
         primaryLink: { ...pageLink('get-involved'), anchor: 'volunteer-form' }
       },
-      { variant: { tone: 'inverse' } }
+      { variant: { layout: 'band' } }
     );
     return [intro, list, close];
   }

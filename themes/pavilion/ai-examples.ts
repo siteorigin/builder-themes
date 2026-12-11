@@ -119,8 +119,8 @@ export const PAVILION_EXAMPLES: AiExample[] = [
     id: 'cta-banner-volunteer',
     componentId: 'cta.banner',
     keywords: ['cta', 'action', 'call', 'banner', 'closing', 'volunteer', 'help', 'join', 'get', 'involved', 'register', 'enquire'],
-    description: 'A calm closing call to action with one primary action, on the dark ground: asks for one clear next step and says what happens after it',
-    variant: 'inverse',
+    description: 'A calm closing call to action with one primary action, as the light band that ends a page above the footer: asks for one clear next step and says what happens after it',
+    variants: { layout: 'band' },
     props: {
       eyebrow: '',
       heading: 'Ready to lend a hand?',

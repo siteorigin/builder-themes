@@ -183,7 +183,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             secondaryLabel: 'Ask about admissions',
             secondaryLink: pageLink('admissions')
           },
-          { variant: { tone: 'inverse' } }
+          { variant: { layout: 'band' } }
         );
         return [hero, routes, day, approach, team, steps, visit, close];
       }),
@@ -256,7 +256,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See a typical day',
           secondaryLink: pageLink('typical-day')
-        })
+        }, { variant: { layout: 'band' } })
       ]),
 
       kitPage({ key: 'typical-day', title: 'Typical day', route: '/typical-day/', description: 'An example day at {siteName}, from arrival to home time.' }, (b) => {
@@ -388,7 +388,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             secondaryLabel: 'See the age groups',
             secondaryLink: collectionLink('age-groups')
           },
-          { variant: { tone: 'inverse' } }
+          { variant: { layout: 'band' } }
         );
         return [intro, steps, facts, faq, close];
       }),

@@ -175,6 +175,8 @@
 	/* The row's padding gives the link its room: it is a fingertip tall without moving the text. */
 	:where(.info__value) :global(.info__link) {
 		display: inline-block;
+		/* A full-strength underline: on the panel it is the only sign that the row can be tapped. */
+		text-decoration-color: currentColor;
 		padding-block: 0.4em;
 		margin-block: -0.4em;
 	}

@@ -10,7 +10,8 @@ import { defaultItems } from '../defaults';
 import { APPLY_STEPS, JOIN_STEPS, NO_LINK, START_STEPS, VOLUNTEER_STEPS, faq } from '../layouts/samples';
 
 const muted = { variant: { tone: 'muted' } };
-const dark = { variant: { tone: 'inverse' } };
+/** How a page ends above the dark footer: the closing call to action as a light band, edge to edge. */
+const band = { variant: { layout: 'band' } };
 
 /** A closing band's buttons: one primary action to Contact, and no second one (a site without the page gets no button). */
 const closing = (props: Record<string, unknown> = {}) => ({ eyebrow: '', primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '', ...props });
@@ -158,9 +159,9 @@ export const PAVILION_PATTERNS: Pattern[] = [
   }),
 
   // Asking people to take part.
-  pattern({ id: 'volunteer-invitation', name: 'Volunteer invitation', description: 'How volunteering works in steps, then a closing call on a dark band.', category: 'conversion', tags: ['volunteer', 'get involved', 'help', 'charity', 'community'] }, (b) => [
+  pattern({ id: 'volunteer-invitation', name: 'Volunteer invitation', description: 'How volunteering works in steps, then a closing call on a light band above the footer.', category: 'conversion', tags: ['volunteer', 'get involved', 'help', 'charity', 'community'] }, (b) => [
     b.place('content.steps', { eyebrow: '', heading: 'How volunteering works', lead: '', steps: VOLUNTEER_STEPS }),
-    b.place('cta.banner', closing({ heading: 'Ready to help?', lead: 'Tell us a little about yourself and when you are free.', primaryLabel: 'Ask about volunteering' }), dark)
+    b.place('cta.banner', closing({ heading: 'Ready to help?', lead: 'Tell us a little about yourself and when you are free.', primaryLabel: 'Ask about volunteering' }), band)
   ]),
   pattern({ id: 'join-steps-and-call', name: 'Joining in steps', description: 'How to join a programme in three steps, then a call to ask.', category: 'conversion', tags: ['join', 'programme', 'steps', 'enquire'] }, (b) => [
     b.place('content.steps', { eyebrow: '', heading: 'How to join', lead: '', steps: JOIN_STEPS }),
@@ -176,10 +177,10 @@ export const PAVILION_PATTERNS: Pattern[] = [
         ['How do I ask something else?', 'Say who to contact and how quickly they reply.']
       )
     }),
-    b.place('cta.banner', closing({ heading: 'Still have a question?', lead: 'Write to us and a person will reply.' }), dark)
+    b.place('cta.banner', closing({ heading: 'Still have a question?', lead: 'Write to us and a person will reply.' }), band)
   ]),
-  pattern({ id: 'closing-call', name: 'Closing call to action', description: 'One calm closing call on a dark band, to end a page.', category: 'conversion', tags: ['cta', 'banner', 'closing', 'get involved'] }, (b) => [
-    b.place('cta.banner', closing({ heading: 'Take the next step', lead: 'Ask a question, arrange a visit or tell us how you would like to help.' }), dark)
+  pattern({ id: 'closing-call', name: 'Closing call to action', description: 'One calm closing call on a light band, edge to edge, to end a page above the footer.', category: 'conversion', tags: ['cta', 'banner', 'closing', 'get involved'] }, (b) => [
+    b.place('cta.banner', closing({ heading: 'Take the next step', lead: 'Ask a question, arrange a visit or tell us how you would like to help.' }), band)
   ]),
   pattern({ id: 'contact-and-form', name: 'Contact details and form', description: 'The ways to get in touch with where and when, then a contact form on a soft ground.', category: 'conversion', tags: ['contact', 'form', 'enquiry', 'find us'] }, (b) => [
     b.place('contact.details', { eyebrow: '' }),

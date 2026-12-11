@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * Audience routes: two to four ways in for different visitors, drawn as one ruled panel. Each route is a label for
-	 * who it is for, a title, one sentence and an arrow, and the whole route is its link (a route with no link still
+	 * who it is for, a title, optional practical lines (when it runs, how to join, in tabular figures so routes
+	 * compare at a glance), one sentence and an arrow, and the whole route is its link (a route with no link still
 	 * shows, as text). Wide screens set the routes side by side in the panel; a phone, and the Rows layout at any width,
 	 * stack them as ruled rows in a clear order with the sentence kept.
 	 */
@@ -46,13 +47,17 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['routes__list', `routes__list--count-${count}`, so_o?.list]}>
+			<ul role="list" class={['routes__list', `routes__list--count-${count}`, so_o?.list]}>
 				{#each items as item (item.id)}
 					<li class={['routes__item', has(item.link) && 'routes__item--linked', has(item.linkLabel) && 'routes__item--labelled']}>
 						<SoLink card="div" link={item.link} class={['routes__route', so_o?.route, so_oi?.[item.id]?.route]}>
 							<div class="routes__text">
 								{#if has(item.audience)}<p data-so-text={so_text?.('items.audience', item.id)} class={['routes__audience', so_o?.routeAudience, so_oi?.[item.id]?.routeAudience]}>{item.audience}</p>{/if}
 								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['routes__title', so_o?.routeTitle, so_oi?.[item.id]?.routeTitle]}>{item.title}</svelte:element>
+								<p class={['routes__facts', so_o?.routeFacts, so_oi?.[item.id]?.routeFacts]}>
+									{#if has(item.schedule)}<span data-so-text={so_text?.('items.schedule', item.id)} class="routes__schedule">{item.schedule}</span>{/if}
+									{#if has(item.joining)}<span data-so-text={so_text?.('items.joining', item.id)} class="routes__joining">{item.joining}</span>{/if}
+								</p>
 								{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['routes__description', so_o?.routeText, so_oi?.[item.id]?.routeText]}>{item.description}</p>{/if}
 							</div>
 							{#if has(item.link) || has(item.linkLabel)}
@@ -219,6 +224,30 @@
 	:where(.routes--tone-inverse) .routes__description {
 		color: var(--so-color-on-inverse);
 	}
+	/* The practical line: when it runs over how to join, close under the title, set as data (tabular figures). */
+	.routes__facts {
+		display: flex;
+		flex-direction: column;
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+	/* A route with neither line keeps no gap for them. */
+	.routes__facts:where(:not(:has(span))) {
+		display: none;
+	}
+	.routes__schedule {
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.routes__joining {
+		color: var(--so-color-muted);
+	}
+	:where(.routes--tone-inverse) .routes__joining {
+		color: var(--so-color-on-inverse);
+	}
 
 	.routes__go {
 		display: flex;
@@ -272,17 +301,56 @@
 		border-radius: 0;
 	}
 
-	/* On wide screens the routes read as columns: the action and arrow rest at the foot of each. */
+	/*
+	 * On wide screens the routes read as columns, and each part keeps to one row across them (a subgrid of five rows:
+	 * who it is for, title, times, sentence, action), so a title that wraps in one column never pushes that route's
+	 * times below its neighbours'. The action and arrow rest at the foot of each.
+	 */
 	@media (min-width: 900px) {
+		.routes__item:where(.routes--layout-panel *) {
+			display: grid;
+			grid-row: span 5;
+			grid-template-rows: subgrid;
+			row-gap: 0;
+		}
 		:where(.routes--layout-panel .routes__item) :global(.routes__route) {
+			grid-row: 1 / -1;
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: 1fr auto;
+			grid-template-rows: subgrid;
+			row-gap: 0;
 			align-items: start;
-			padding: var(--so-space-xl);
+			padding: var(--so-space-xl) var(--so-space-lg);
+		}
+		.routes__text:where(.routes--layout-panel *) {
+			display: contents;
+		}
+		.routes__audience:where(.routes--layout-panel *) {
+			grid-row: 1;
+		}
+		.routes__title:where(.routes--layout-panel *) {
+			grid-row: 2;
+			margin-block-start: var(--so-space-xs);
+		}
+		.routes__facts:where(.routes--layout-panel *) {
+			grid-row: 3;
+			margin-block-start: var(--so-space-xs);
+		}
+		.routes__description:where(.routes--layout-panel *) {
+			grid-row: 4;
+			margin-block-start: var(--so-space-xs);
 		}
 		:where(.routes--layout-panel) .routes__go {
+			grid-row: 5;
 			grid-column: auto;
+			align-self: end;
 			margin-block-start: var(--so-space-xl);
+		}
+	}
+
+	/* From 1200px the columns have room for the full inline padding again. */
+	@media (min-width: 1200px) {
+		:where(.routes--layout-panel .routes__item) :global(.routes__route) {
+			padding-inline: var(--so-space-xl);
 		}
 	}
 
@@ -299,19 +367,26 @@
 		}
 		:where(.routes--layout-rows) .routes__audience {
 			grid-column: 1;
-			grid-row: 1 / span 2;
+			grid-row: 1 / span 3;
 		}
 		:where(.routes--layout-rows) .routes__title {
 			grid-column: 2;
+			grid-row: 1;
+		}
+		:where(.routes--layout-rows) .routes__facts {
+			grid-column: 2;
+			grid-row: 2;
+			margin-block-start: var(--so-space-xs);
 		}
 		:where(.routes--layout-rows) .routes__description {
 			grid-column: 2;
+			grid-row: 3;
 			margin-block-start: var(--so-space-xs);
 		}
 		:where(.routes--layout-rows) .routes__go,
 		:where(.routes--layout-rows .routes__item--labelled) .routes__go {
 			grid-column: 3;
-			grid-row: 1 / span 2;
+			grid-row: 1 / span 3;
 			align-self: center;
 			margin-block-start: 0;
 			gap: var(--so-space-lg);

@@ -497,7 +497,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             secondaryLabel: 'Contact us',
             secondaryLink: pageLink('contact')
           },
-          { variant: { tone: 'inverse' } }
+          { variant: { layout: 'band' } }
         )
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who {siteName} is, what we do and answers to common first-time questions.' }, (b) => [
@@ -545,7 +545,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             items: FAQS.map((f) => ({ question: f.question, answer: answer(f.answer) }))
           }
         ),
-        b.place('cta.banner', { eyebrow: 'Still wondering?', heading: 'Ask us anything before you come', lead: 'A friendly volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'muted', layout: 'start' } })
+        b.place('cta.banner', { eyebrow: 'Still wondering?', heading: 'Ask us anything before you come', lead: 'A friendly volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'band' } })
       ]),
       kitPage({ key: 'gatherings', title: 'Gatherings', route: '/gatherings/', description: 'When and where {siteName} meets each week, and what to expect on a first visit.' }, (b) => [
         b.place('intro.page', {
@@ -604,7 +604,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'split' } }
         ),
-        b.place('cta.banner', { eyebrow: 'Not sure yet?', heading: 'Send us your question first', lead: 'Ask about access, children or anything else. A volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start' } })
+        b.place('cta.banner', { eyebrow: 'Not sure yet?', heading: 'Send us your question first', lead: 'Ask about access, children or anything else. A volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'band' } })
       ]),
       kitPage({ key: 'get-involved', title: 'Get involved', route: '/get-involved/', description: 'Ways to take part in {siteName}: come along, join a group or lend a hand.' }, (b) => [
         b.place('intro.page', {
@@ -662,7 +662,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         b.place(
           'cta.banner',
           { eyebrow: 'Ready when you are', heading: 'Come to the next gathering', lead: 'It is the simplest way to see whether this is for you.', primaryLabel: 'Plan your visit', primaryLink: pageLink('gatherings'), secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') },
-          { variant: { tone: 'inverse' } }
+          { variant: { layout: 'band' } }
         )
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: ask a question, tell us you are coming, or offer to help.' }, (b) => [
