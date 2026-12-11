@@ -163,7 +163,8 @@ export function recordArchiveLayout(o: { id: string; name: string; description: 
       b.el(
         'facts',
         'dl',
-        { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), marginBlock: '0' } } },
+        // An index row does not collapse an emptied wrapper, so a list of one fact is guarded by that fact itself.
+        { name: 'Facts', collapseEmpty: true, ...(o.facts.length === 1 ? { when: { $item: `field.${o.facts[0].field}` } } : {}), styles: { base: { layout: 'stack', gap: tok('space.xs'), marginBlock: '0' } } },
         o.facts.map((f, i) =>
           b.el(`fact-${i}`, 'div', { name: f.label, when: { $item: `field.${f.field}` }, styles: { base: { layout: 'stack', gap: '0', textStyle: tok('text.small'), color: tok('color.muted') } } }, [
             b.text(`fact-${i}-label`, 'dt', f.label, { name: `${f.label} label`, styles: { fontWeight: '600', color: tok('color.text') } }),

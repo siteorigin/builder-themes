@@ -54,7 +54,9 @@ const choices = (...labels: string[]) => labels.map((label, i) => ({ id: `choice
  * so a role leaves every list the moment it is marked closed, and the section leaves the page while none is open.
  */
 function openRoles(b: ContentBuilder, intro: Record<string, string>, limit: number): string {
-  const id = b.place('features.grid', { ...intro, hideEmpty: true }, { variant: { layout: 'index' } });
+  // The list's own item, shown only if the connection is ever removed: the way to every open role, not sample services.
+  const fallback = { icon: 'arrow-right', title: 'All open roles', tag: '', description: 'Each role says where it is, how it is worked and how to apply.', linkLabel: '', link: collectionLink('opportunities') };
+  const id = b.place('features.grid', { ...intro, items: [fallback], hideEmpty: true }, { variant: { layout: 'index' } });
   Object.assign(b.nodes[id], {
     listSources: {
       items: {
