@@ -1,17 +1,16 @@
 <script>
 	/**
-	 * Stat, plain: a description list whose term says what is counted and whose description is the figure with its
-	 * unit, then a footnote on where the figure comes from. Its tone is a modifier class for the theme to design, and it
-	 * has nothing around it for the column, slot or design it is placed in. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Stat: one figure set large, with its unit beside it, what it counts below it, and a footnote at the card's foot
+	 * saying where the number comes from. The label comes first in the source, so a screen reader hears what is counted
+	 * before the number; the figure is moved above it on screen.
 	 */
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '0',
-		unit = '',
-		label = 'What this figure measures',
-		footnote = 'Where the figure comes from, or when it was measured.',
+		value = '6–10',
+		unit = 'weeks',
+		label = 'First meeting to final drawings',
+		footnote = 'For most projects. We agree your schedule with you at the start.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -23,42 +22,97 @@
 </script>
 
 <div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<!-- A figure with a label is a term and its description; without one, the figure stands alone. The value and unit
-	     are written out in each (not a snippet), so the assistant finds their text from a selected part. -->
-	{#if has(label)}
-		<dl class={['stat__figure', so_o?.figure]}>
-			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
-			<dd class="stat__reading">
-				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
-				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
-			</dd>
-		</dl>
-	{:else}
-		<p class={['stat__figure', 'stat__reading', so_o?.figure]}>
+	<dl class={['stat__figure', so_o?.figure]}>
+		{#if has(label)}<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>{/if}
+		<dd class="stat__reading">
 			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
 			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
-		</p>
+		</dd>
+	</dl>
+	{#if has(footnote)}
+		<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>
 	{/if}
-	{#if has(footnote)}<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>{/if}
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.stat--tone-default) {
-		background-color: var(--so-color-background);
+	.stat {
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+		gap: var(--so-space-lg);
+		width: 100%;
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.stat--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.stat:where(.stat--tone-muted) {
+		border: 0;
+		background: var(--so-color-surface-alt);
 	}
-	:where(.stat--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.stat:where(.stat--tone-inverse) {
+		border: 0;
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.stat__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	/* The figure reads first on screen, its unit on the same baseline. */
+	.stat__reading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		order: -1;
+	}
+	.stat__value {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		text-transform: var(--so-text-stat-transform, none);
+		font-variant-numeric: tabular-nums;
+	}
+	.stat__unit {
+		color: var(--so-color-muted);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+	}
+	.stat__label {
+		max-width: 28em;
+		color: var(--so-color-muted);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+		text-wrap: pretty;
+	}
+	.stat__footnote {
+		max-width: 34em;
+		margin-block-start: auto;
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+	}
+	:where(.stat--tone-inverse) .stat__unit,
+	:where(.stat--tone-inverse) .stat__label,
+	:where(.stat--tone-inverse) .stat__footnote {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 </style>

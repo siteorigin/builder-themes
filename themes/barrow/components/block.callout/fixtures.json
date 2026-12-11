@@ -1,25 +1,90 @@
 {
-	"long-copy": {
-		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"actionLabel": "An action",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/action"
-			}
-		}
-	},
-	"no-icon": {
-		"props": {
-			"icon": "",
-			"eyebrow": "Short label"
-		}
-	},
-	"empty": {
-		"props": {
-			"text": ""
-		}
-	}
+  "with-button": {
+    "props": {
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    }
+  },
+  "eyebrow": {
+    "props": {
+      "eyebrow": "Before you book",
+      "heading": "Bring a floor plan if you have one",
+      "text": "A rough sketch with measurements is enough. It lets us spend the first visit on ideas rather than tape measures.",
+      "actionLabel": "",
+      "icon": "ruler"
+    }
+  },
+  "clinic": {
+    "props": {
+      "icon": "stethoscope",
+      "heading": "Note: arrive ten minutes early for your first visit",
+      "text": "We need a few minutes to check your details and medical history. Parking is free behind the practice on Mill Lane, and the entrance has step-free access.",
+      "actionLabel": "Fill in the form before you come",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/new-patient-form"
+      }
+    }
+  },
+  "long-copy": {
+    "props": {
+      "icon": "calendar",
+      "eyebrow": "Spring garden makeovers, booking now",
+      "heading": "Book your spring tidy-up before the end of February to choose a week that suits your garden",
+      "text": "We visit, prune and clear beds, lawns and hedges in March and April. Tell us roughly how big the garden is and what state it is in, and we will send a fixed quote within two working days, with no deposit until we agree a date.",
+      "actionLabel": "Ask for a spring quote for your garden",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/spring"
+      }
+    }
+  },
+  "sparse": {
+    "props": {
+      "icon": "",
+      "eyebrow": "",
+      "heading": "",
+      "text": "Prices include VAT and every site visit.",
+      "actionLabel": ""
+    }
+  },
+  "dark": {
+    "props": {
+      "eyebrow": "This month",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "الاستشارة الأولى مجانية",
+      "text": "أخبرنا عن الغرف التي تفكر فيها وسنقترح الخطوة التالية المناسبة، دون أي التزام.",
+      "actionLabel": "احجز مكالمة",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "ご予約の前に",
+      "heading": "初回のご相談は無料です",
+      "text": "お考えの部屋について教えてください。次に何をすればよいか、無理のない進め方をご提案します。",
+      "actionLabel": "相談を予約する",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    }
+  }
 }

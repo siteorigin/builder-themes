@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A large image with a heading, text, an optional list of check-marked points and up to two actions, the image placed first or last.",
+	"description": "A large framed image beside a heading, text, an optional list of check-marked points and up to two actions. The image side can be swapped.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -20,13 +20,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "Our approach",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Good projects start with listening",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,15 +71,14 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
+							"text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+						},
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "happily leave behind",
+							"strong": true
+						},
+						{
+							"text": "."
 						}
 					]
 				}
@@ -103,15 +102,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "A two-hour first visit at a fixed fee"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "A written list of priorities to keep, whoever you hire"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "The designer you meet sees the project through"
 				}
 			],
 			"max": 6,
@@ -124,7 +123,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": ""
+				"alt": "Two people reviewing plans at a table"
 			},
 			"group": "Media"
 		},
@@ -176,93 +175,107 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "content",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "rich",
-							"id": "body",
-							"text": {
-								"$prop": "body"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "points",
-							"tag": "ul",
+							"id": "content",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-points",
-									"list": "points",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "points",
+									"tag": "ul",
 									"children": [
 										{
-											"kind": "element",
-											"id": "md-point",
-											"tag": "li",
+											"kind": "repeat",
+											"id": "md-points",
+											"list": "points",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-point-text",
-													"tag": "span",
-													"text": {
-														"$item": "text"
-													}
+													"kind": "element",
+													"id": "md-point",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-point-text",
+															"tag": "span",
+															"text": {
+																"$item": "text"
+															}
+														}
+													]
 												}
 											]
 										}
 									]
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "link",
+											"link": {
+												"$prop": "link"
+											},
+											"label": {
+												"$prop": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "linkLabel"
+											}
+										}
+									]
 								}
 							]
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "link"
-							},
-							"label": {
-								"$prop": "linkLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "linkLabel"
-							}
 						}
 					]
 				}
@@ -461,5 +474,28 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A bakery explaining its overnight bread",
+			"props": {
+				"eyebrow": "Hartley’s Bakery",
+				"heading": "Bread that takes its time, ready by seven",
+				"body": "Every loaf is shaped the evening before and proved overnight, so the shop smells of it by the time we open.",
+				"points": [
+					{
+						"text": "Sourdough, rye and a seeded tin every day"
+					},
+					{
+						"text": "Orders taken until 4pm for the next morning"
+					},
+					{
+						"text": "Day-old loaves half price after 3pm"
+					}
+				],
+				"actionLabel": "Order for tomorrow",
+				"linkLabel": "See this week’s bakes"
+			}
+		}
+	]
 }

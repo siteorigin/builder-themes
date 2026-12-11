@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "Site name or logo, navigation links, an optional action, an optional search link to the site's search page (also opened with Cmd+K or Ctrl+K), an optional notice bar shown on every page with the header (a closure, holiday hours or an announcement) and a working mobile menu.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -19,7 +19,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "Studio",
 			"sampleDefault": true
 		},
 		"logo": {
@@ -122,7 +122,7 @@
 			"type": "boolean",
 			"label": "Show search",
 			"default": false,
-			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+			"description": "A search icon in the header that leads to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
 		},
 		"notice": {
 			"type": "string",

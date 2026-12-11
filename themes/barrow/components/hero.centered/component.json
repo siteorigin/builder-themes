@@ -2,7 +2,7 @@
 	"componentId": "hero.centered",
 	"contractVersion": 1,
 	"name": "Centered hero",
-	"description": "A type-only opening for a page: an eyebrow, a large heading, supporting copy, up to two actions and an optional note under them.",
+	"description": "A type-only introduction: a large heading, supporting copy, up to two actions and an optional note under them. Centred, or aligned to the start edge.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -17,14 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Interior design studio",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Designed for living in, not just for photographs",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -81,7 +81,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "We plan homes and small workplaces around the way you use them, with fixed fees and drawings your builder can price.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -119,7 +119,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "A short note under the buttons, such as when you open or what the first step costs.",
+			"default": "The first consultation is free, at the studio or on site.",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
@@ -145,76 +145,83 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "actions",
+							"id": "content",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "action",
-									"link": {
-										"$prop": "primaryLink"
-									},
-									"label": {
-										"$prop": "primaryLabel"
-									},
-									"appearance": "primary",
-									"when": {
-										"$prop": "primaryLabel"
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "secondaryAction",
-									"link": {
-										"$prop": "secondaryLink"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
-									"label": {
-										"$prop": "secondaryLabel"
+									"text": {
+										"$prop": "heading"
 									},
-									"appearance": "secondary",
 									"when": {
-										"$prop": "secondaryLabel"
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
 									}
 								}
 							]
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							}
 						}
 					]
 				}
@@ -366,5 +373,25 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Home page introduction for a design studio",
+			"props": {
+				"heading": "Spaces that feel like home",
+				"primaryLabel": "Book a consultation"
+			}
+		},
+		{
+			"description": "Home page introduction for a dental practice",
+			"props": {
+				"eyebrow": "Harbour Street Dental",
+				"heading": "A dentist that runs on time",
+				"lead": "Check-ups, hygiene visits and same-day emergency appointments for adults and children.",
+				"primaryLabel": "Book an appointment",
+				"secondaryLabel": "See treatment prices",
+				"note": "Open until 8 pm on weekdays and on Saturday mornings."
+			}
+		}
+	]
 }

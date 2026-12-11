@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "\"How it works\" steps in order, each with an icon, a title and a short description, in a row joined by a hairline from desktop and a column on phones, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -19,13 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "How it works",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What happens after you get in touch",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -65,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Four steps from a first call to a finished room. Each has a fixed fee, agreed before it starts.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -97,27 +97,27 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"icon": "phone",
+					"title": "A short call",
+					"description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"icon": "ruler",
+					"title": "A visit to your home",
+					"description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"icon": "pen-tool",
+					"title": "Design and drawings",
+					"description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"icon": "house",
+					"title": "Build and handover",
+					"description": "We manage the trades, send a short update every week and walk you through the finished rooms."
 				}
 			],
 			"max": 6,
@@ -156,85 +156,99 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-steps",
-					"tag": "ol",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-step",
-							"list": "steps",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-step-item",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-steps",
+							"tag": "ol",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-step",
+									"list": "steps",
 									"children": [
 										{
-											"kind": "text",
-											"id": "stepTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "stepText",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
+											"kind": "element",
+											"id": "md-step-item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "stepTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "stepText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -360,5 +374,33 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A physiotherapy clinic's first visit, step by step",
+			"props": {
+				"eyebrow": "New patients",
+				"heading": "Your first visit, step by step",
+				"lead": "No referral needed. Most first visits are booked within the week.",
+				"steps": [
+					{
+						"icon": "calendar",
+						"title": "Book online or call",
+						"description": "Choose a time that suits you. Early and evening slots on weekdays."
+					},
+					{
+						"icon": "mail",
+						"title": "Fill in a short form",
+						"description": "We email it the day before, so your appointment starts with you, not paperwork."
+					},
+					{
+						"icon": "stethoscope",
+						"title": "Assessment and treatment",
+						"description": "Forty-five minutes: we find the cause, start treatment and agree a plan."
+					}
+				],
+				"actionLabel": "Book a first visit"
+			}
+		}
+	]
 }

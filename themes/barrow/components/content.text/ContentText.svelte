@@ -1,15 +1,14 @@
 <script>
 	/**
-	 * Text section, plain: an eyebrow and a heading, then rich text. Its layout (the heading beside the text or above
-	 * it) is a modifier class for the theme to design. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Text section: a heading beside rich text from desktop up (above it when stacked), the text held to a reading
+	 * measure. Without a heading, the text keeps its column so it lines up with the sections around it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A heading for this section',
+		eyebrow = 'The studio',
+		heading = 'How we work',
 		headingLevel = 'h2',
 		body = [],
 		variant_tone = 'default',
@@ -32,11 +31,12 @@
 			<div class={['text__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 			</div>
 		{/if}
 		{#if has(body)}
+			<!-- The text's column: the whole of its share, whatever measure the text keeps inside it. -->
 			<div class={['text__content', so_o?.content]}>
 				<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />
 			</div>
@@ -45,42 +45,94 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.text--tone-default) {
-		background-color: var(--so-color-background);
+	.text {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.text--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.text:where(.text--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.text--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.text:where(.text--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Container's split, outside the stacked layout: how many of twelve columns the heading takes beside the text.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.text__inner) {
+
+	/* The Container part. Its split is how many of twelve columns the heading takes beside the text from desktop up;
+	   the column gap between them is the layout's own, so the owner's gap is the rows' when they stack. */
+	.text__inner {
 		--text-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	@media (min-width: 768px) {
-		:where(.text:not(.text--layout-stacked) .text__inner) {
+	:where(.text--layout-stacked) .text__inner {
+		max-width: 30rem;
+	}
+
+	.text__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.text__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.text--tone-inverse) .text__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.text__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.text__content {
+		min-width: 0;
+	}
+	:where(.text__content) :global(.text__body) {
+		max-width: 30em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+
+	/* From desktop the heading takes its share of twelve (a third by default) and the text the rest, in its own column
+	   whether or not the heading is there. Stacked, the two stay one above the other. */
+	@media (min-width: 1024px) {
+		.text__inner {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--text-split) / 12)) minmax(0, 1fr);
+			align-items: start;
+			column-gap: var(--so-space-3xl);
+		}
+		:where(.text--layout-stacked) .text__inner {
 			display: flex;
 		}
-		:where(.text:not(.text--layout-stacked) .text__inner > .text__intro) {
-			flex: var(--text-split) 1 0;
-			min-width: 0;
+		.text__content {
+			grid-column: 2;
 		}
-		:where(.text:not(.text--layout-stacked) .text__inner > .text__content) {
-			flex: calc(12 - var(--text-split)) 1 0;
-			min-width: 0;
+		/* Beside the text the heading fills its share. */
+		.text__intro {
+			max-width: none;
 		}
 	}
 </style>

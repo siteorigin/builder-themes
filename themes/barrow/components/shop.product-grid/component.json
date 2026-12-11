@@ -376,13 +376,13 @@
 			"default": "default",
 			"options": {
 				"default": {
+					"label": "Four columns"
+				},
+				"three-columns": {
 					"label": "Three columns"
 				},
 				"two-columns": {
 					"label": "Two columns"
-				},
-				"four-columns": {
-					"label": "Four columns"
 				}
 			}
 		}

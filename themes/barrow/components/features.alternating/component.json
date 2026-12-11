@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text with a large picture, each row saying which side its picture takes.",
+	"description": "A tour of features or services under one heading: each row a short title and text beside a large picture, the picture swapping sides from row to row on wide screens. Each row says which side its picture takes.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -21,13 +21,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "How we work",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From the first visit to the last cushion",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Most projects take six to ten weeks from the first meeting to final drawings. This is what happens along the way.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -137,9 +137,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "First row",
-					"text": "A sentence or two about the first row.",
+					"eyebrow": "First visit",
+					"title": "Two hours in your home, at a fixed fee",
+					"text": "We measure every room, photograph what is there and talk through how you use the space. Within the week you get a written summary and honest budget guidance, for $350.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -153,9 +153,9 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Short label",
-					"title": "Second row",
-					"text": "A sentence or two about the second row.",
+					"eyebrow": "Design",
+					"title": "Drawings any builder can price",
+					"text": "Measured plans, elevations and a schedule of finishes, revised with you until they are right. They are yours to keep, whether or not we manage the build.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -169,9 +169,9 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Short label",
-					"title": "Third row",
-					"text": "A sentence or two about the third row.",
+					"eyebrow": "The build",
+					"title": "Samples at home, and a note every Friday",
+					"text": "Take fabrics, tiles and timber home for a week and choose them in your own light. Once work starts, a short note each Friday says what was done and what comes next.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -207,87 +207,108 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "rows",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-row",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "rows",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-eyebrow",
-											"tag": "p",
-											"text": {
-												"$item": "eyebrow"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "rowTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "rowText",
-											"tag": "p",
-											"text": {
-												"$item": "text"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "row",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "rowCopy",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-eyebrow",
+															"tag": "p",
+															"text": {
+																"$item": "eyebrow"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "rowTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "rowText",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -458,5 +479,35 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A physiotherapy clinic walking a new patient through a course of treatment",
+			"props": {
+				"eyebrow": "New patients",
+				"heading": "What a course of treatment looks like",
+				"lead": "No referral needed. Most people need four to six sessions.",
+				"items": [
+					{
+						"eyebrow": "Week one",
+						"title": "An assessment that finds the cause",
+						"text": "Forty-five minutes on how the pain started, how you move and what makes it worse, then treatment the same day.",
+						"side": "end"
+					},
+					{
+						"eyebrow": "Weeks two to four",
+						"title": "Hands-on treatment and a plan for home",
+						"text": "Each session builds on the last, with a few exercises to do between visits, shown on video so you can follow them.",
+						"side": "start"
+					},
+					{
+						"eyebrow": "Afterwards",
+						"title": "A check-in a month later",
+						"text": "A short call to see how you are getting on, at no charge, and a session booked only if you need one.",
+						"side": "end"
+					}
+				]
+			}
+		}
+	]
 }

@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "A heading beside (or above) rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -19,14 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "The studio",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "How we work"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +67,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "We keep the studio deliberately small, so the designer you meet at the first visit is the one who sees your project through to handover."
 						}
 					]
 				},
@@ -76,7 +75,22 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Every project follows the same rhythm: listen, plan, design, deliver. Along the way you will always know what happens next, "
+						},
+						{
+							"text": "what it costs",
+							"strong": true
+						},
+						{
+							"text": " and why."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Most homes take six to ten weeks from the first visit to final drawings."
 						}
 					]
 				}
@@ -97,32 +111,56 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "rich",
-					"id": "body",
-					"text": {
-						"$prop": "body"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"when": {
+								"$prop": "body"
+							},
+							"children": [
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -249,5 +287,129 @@
 				}
 			}
 		}
-	}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"text",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"text__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"text__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__eyebrow"
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"text__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"text__body"
+								],
+								"part": "body",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "A charity explaining where donations go",
+			"props": {
+				"eyebrow": "Riverside Food Bank",
+				"heading": "Where your money goes",
+				"body": "Every pound buys food at wholesale prices from two local suppliers.\n\nOur rent and vans are covered by a grant from the council, so **nothing you give** pays for them."
+			}
+		}
+	]
 }

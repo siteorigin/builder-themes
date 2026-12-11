@@ -1,12 +1,7 @@
 <script>
 	/**
-	 * Carousel, plain: an eyebrow, a heading and supporting copy, then a row of slides, each a picture with an optional
-	 * caption and link. Its options (tone, and three, two or one slides at a time) are modifier classes for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
-	 *
-	 * The site's runtime Carousel draws the list that scrolls sideways, its Previous and Next buttons, the count of the
-	 * slides showing and the keyboard; the list is named by the heading. Each slide's width (and so how many show at
-	 * once) is the theme's to set: until it does, a slide is as wide as its picture.
+	 * Carousel: a row of pictures that scrolls sideways, three, two or one at a time, each with an optional caption and
+	 * link. The site's carousel runtime does the scrolling, the Previous and Next buttons and the keyboard.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoCarousel from '../runtime/Carousel.svelte';
@@ -15,7 +10,7 @@
 
 	let {
 		eyebrow = '',
-		heading = '',
+		heading = 'Featured projects',
 		headingLevel = 'h2',
 		lead = '',
 		slides = [],
@@ -29,19 +24,17 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section
-	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
+<section class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['carousel__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['carousel__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['carousel__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
@@ -52,7 +45,7 @@
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
 							<figure class="carousel__figure">
-								<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+								<SoImage image={item.image} fallbackAlt="Slide" sizes={variant_layout === 'one-column' ? '(min-width: 1280px) 1200px, (min-width: 768px) 93vw, 77vw' : variant_layout === 'two-columns' ? '(min-width: 1280px) 588px, (min-width: 768px) 45vw, 77vw' : '(min-width: 1280px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 77vw'} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
 						</SoLink>
@@ -64,22 +57,131 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.carousel--tone-default) {
-		background-color: var(--so-color-background);
+	.carousel {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.carousel--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.carousel:where(.carousel--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.carousel--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.carousel:where(.carousel--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.carousel__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.carousel__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.carousel__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.carousel--tone-inverse) .carousel__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.carousel__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.carousel__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+
+	/* Most of a slide on phones, with the next one peeking in; two on tablets; the layout's three, two or one from
+	   desktop. */
+	/* The track clips what rises above or drops below it, so it keeps a little room there for a slide lifted on hover
+	   and its shadow, taken back by its margin so the section's spacing stays the same. */
+	:where(.carousel__inner) :global(.carousel__track) {
+		display: flex;
+		gap: var(--so-space-lg);
+		padding-block: var(--so-space-sm);
+		margin-block: calc(-1 * var(--so-space-sm));
+	}
+	.carousel__slide {
+		width: 85%;
+	}
+	:where(.carousel__slide) :global(.carousel__card) {
+		display: flex;
+		flex-direction: column;
+	}
+	.carousel__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+	}
+	:where(.carousel__figure) :global(.carousel__image) {
+		aspect-ratio: 4/3;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+	}
+	.carousel__caption {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+	}
+
+	:where(.carousel--tone-inverse) .carousel__lead,
+	:where(.carousel--tone-inverse) .carousel__caption {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	@media (min-width: 768px) {
+		.carousel__slide {
+			width: calc((100% - var(--so-space-lg)) / 2);
+		}
+	}
+	@media (min-width: 1024px) {
+		.carousel__lead {
+			margin-block-start: var(--so-space-md);
+		}
+		.carousel__slide {
+			width: calc((100% - 2 * var(--so-space-lg)) / 3);
+		}
+		:where(.carousel--layout-two-columns) .carousel__slide {
+			width: calc((100% - var(--so-space-lg)) / 2);
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.carousel--layout-one-column) .carousel__slide {
+			width: 100%;
+		}
 	}
 </style>

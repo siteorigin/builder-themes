@@ -1,21 +1,20 @@
 <script>
 	/**
-	 * Contact details, plain: an eyebrow, a heading, supporting copy and an optional action, then the ways to get in
-	 * touch, each with its icon, a label and its value, the value a link where it has one (an email address, a phone
-	 * number, a map). It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Contact details: the ways to reach the business (email, phone, address, hours), each a small card with its icon,
+	 * beside a heading and one action from desktop up. A method with a link is one generous target, its value the link.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'Contact details',
+		eyebrow = 'Contact',
+		heading = 'Let’s talk about your project',
 		headingLevel = 'h2',
-		lead = 'A sentence on the best way to reach you and how soon you reply.',
-		items,
-		actionLabel = '',
-		actionLink = null,
+		lead = 'The quickest way to reach us is by email or phone. We reply to every inquiry within two working days.',
+		items = [],
+		actionLabel = 'Email us',
+		actionLink = { href: 'mailto:hello@example.com' },
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -25,60 +24,199 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// A value that is one email address, in the parts a narrow card may break it between: its name with the "@", then
+	// each part of its domain from its dot on. Null for any other value.
+	function emailParts(value) {
+		const address = typeof value === 'string' ? value.trim() : '';
+		if (!/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(address)) return null;
+		const at = address.indexOf('@') + 1;
+		return [address.slice(0, at), ...address.slice(at).split(/(?=\.)/)];
+	}
 </script>
 
-<section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
+<!-- An email address too long for its card breaks after its "@" or before a dot, never inside a part, so a line never
+     ends in the middle of ".example". The breaks add nothing to the text a visitor copies. -->
+{#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
+
+<section class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['contact__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
+		{#if hasIntro || has(actionLabel)}
 			<div class={['contact__content', so_o?.content]}>
-				{#if has(eyebrow) || has(heading) || has(lead)}
+				{#if hasIntro}
 					<div class={['contact__intro', so_o?.intro]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
 						{#if has(heading)}
-							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
+							<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
 				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<ul class={['contact__list', so_o?.list]}>
-				{#each items as item (item.id)}
-					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+		<ul class={['contact__list', so_o?.list]}>
+			{#each items as item (item.id)}
+				<li class={['contact__method', 'so-surface', so_o?.method, so_oi?.[item.id]?.method]}>
+					<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+					<div class="contact__text">
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
-					</li>
-				{/each}
-			</ul>
-		{/if}
+						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(item.value)}</SoLink>
+					</div>
+				</li>
+			{/each}
+		</ul>
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.contact--tone-default) {
-		background-color: var(--so-color-background);
+	.contact {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
-	:where(.contact--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.contact:where(.contact--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.contact--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.contact:where(.contact--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.contact__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.contact__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-lg);
+	}
+	.contact__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.contact__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.contact--tone-inverse) .contact__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.contact__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.contact__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.contact--tone-inverse) .contact__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	.contact__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md);
+	}
+	/* Each method its own light card, which keeps the light ground's colours on any tone. */
+	.contact__method {
+		display: flex;
+		align-items: start;
+		gap: var(--so-space-md);
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.contact__icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 40px;
+		min-height: 40px;
+		border-radius: var(--so-radius-pill);
+		background: color-mix(in srgb, var(--so-color-brand) 10%, transparent);
+		color: var(--so-color-brand);
+	}
+	.contact__text {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+	.contact__label {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		color: var(--so-color-muted);
+	}
+	/* The value's link reaches up over its label and a little below, so the whole card's text is one target. */
+	:where(.contact__text) :global(.contact__value) {
+		--so-btn-fg: var(--so-color-text);
+		width: 100%;
+		margin-block: calc(var(--so-space-lg) * -1) calc(var(--so-space-2xs) * -1);
+		padding-block: var(--so-space-lg) var(--so-space-2xs);
+		font-weight: 550;
+		color: var(--so-color-text);
+	}
+
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.contact__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* From desktop the heading and its action take one half, the methods the other. */
+	@media (min-width: 1024px) {
+		.contact__inner {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-3xl);
+		}
+		.contact__lead {
+			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	/* At phone width a short value is still a fingertip wide and tall. */
+	@media (max-width: 767.98px) {
+		:where(.contact__text) :global(a.contact__value) {
+			min-width: 44px;
+			min-height: 44px;
+		}
 	}
 </style>

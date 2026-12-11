@@ -18,7 +18,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Collections"
+			"default": "Shop by collection"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -123,25 +123,32 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
 				}
 			]
 		}
@@ -248,13 +255,13 @@
 			"default": "default",
 			"options": {
 				"default": {
+					"label": "Four columns"
+				},
+				"three-columns": {
 					"label": "Three columns"
 				},
 				"two-columns": {
 					"label": "Two columns"
-				},
-				"four-columns": {
-					"label": "Four columns"
 				}
 			}
 		}

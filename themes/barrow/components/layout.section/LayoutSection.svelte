@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Section, plain: an empty band with one content area for an author's own headings, text, pictures and components.
-	 * Its options (tone, spacing, width, height and where the content sits) are modifier classes on the section for
-	 * the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Section: an empty band with one content area, for an author's own headings, text, pictures and components. Its
+	 * options choose the ground, the room above and below, how wide the content runs, how tall the band stands, and
+	 * where the content sits in a band taller than it (at its top, in its middle or at its foot), whether a named
+	 * height or a Min height in its styles makes the room.
 	 */
 	let {
 		variant_tone = 'default',
@@ -36,32 +37,94 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-	<div class={['section__container', so_o?.container]}>
+	<div class={['section__inner', so_o?.container]}>
 		{@render slot_content?.()}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.section--tone-default) {
-		background-color: var(--so-color-background);
+	.section {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.section--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.section:where(.section--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.section--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.section:where(.section--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	:where(.section--tone-brand) {
-		background-color: var(--so-color-brand);
+	.section:where(.section--tone-brand) {
+		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+
+	.section:where(.section--spacing-compact) {
+		padding-block: max(var(--so-space-2xl), calc(var(--so-space-section) * 0.66));
+	}
+	.section:where(.section--spacing-spacious) {
+		padding-block: calc(var(--so-space-section) * 1.33);
+	}
+	.section:where(.section--spacing-none) {
+		padding-block: 0;
+	}
+
+	/* Full width runs edge to edge: no gutter, no measure. */
+	.section:where(.section--width-full) {
+		padding-inline: 0;
+	}
+
+	/*
+	 * A band that may stand taller than its content is a column, so its content can sit at the foot or in the middle:
+	 * a named height, or a content position chosen for the room a Min height in its styles makes. A band with neither,
+	 * its content at the top, stays a plain block.
+	 */
+	.section:where(
+			.section--height-medium,
+			.section--height-tall,
+			.section--height-screen,
+			.section--position-center,
+			.section--position-end
+		) {
+		display: flex;
+		flex-direction: column;
+	}
+	.section:where(.section--height-medium) {
+		min-height: 28rem;
+	}
+	.section:where(.section--height-tall) {
+		min-height: 32rem;
+	}
+	.section:where(.section--height-screen) {
+		min-height: calc(100svh - var(--so-header-offset, 4.5rem));
+	}
+	.section:where(.section--position-end) {
+		justify-content: end;
+	}
+	.section:where(.section--position-center) {
+		justify-content: center;
+	}
+
+	.section__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	:where(.section--width-reading) > .section__inner {
+		max-width: var(--so-container-reading);
+	}
+	:where(.section--width-full) > .section__inner {
+		max-width: 100%;
+	}
+
+	@media (min-width: 1024px) {
+		.section:where(.section--height-tall) {
+			min-height: 40rem;
+		}
 	}
 </style>

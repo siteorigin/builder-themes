@@ -1,12 +1,10 @@
 <script>
 	/**
-	 * Embed, plain: content from another site and an optional caption, in a figure with nothing around it for the
-	 * column, slot or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
+	 * Compact embed: content from another site in a sandboxed frame with an optional caption, sized to its column.
+	 * Foundation theme code component (a block).
 	 *
-	 * The site's runtime EmbedFrame does the framing: it accepts only an HTTPS address, sandboxes the content at the
-	 * chosen size and, unless the placement turns click-to-load off, loads it only once a visitor presses Show. With no
-	 * address it can use, nothing shows.
+	 * The frame (../runtime/EmbedFrame.svelte) takes only the HTTPS address of the content and, unless the placement
+	 * turns it off, loads it only when a visitor presses Show. An empty or unusable address shows nothing.
 	 */
 	import { has } from '../runtime/util.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
@@ -32,33 +30,45 @@
 	const empty = $derived(!parseEmbedUrl(url));
 </script>
 
-<figure class={['embed-block', `embed-block--tone-${variant_tone}`, empty && `embed-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<figure class={['so-embed-block', `so-embed-block--tone-${variant_tone}`, empty && `so-embed-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={so_o?.frame} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['so-embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.embed-block--tone-default) {
-		background-color: var(--so-color-background);
+	/* Plain has no background of its own: its caption takes the colour of the text around it, so it reads on a dark
+	   section as on a light one, and the root's Color sets it. Card and Dark paint their own and set their text. */
+	.so-embed-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		margin: 0;
+	}
+	.so-embed-block:where(.so-embed-block--tone-card) {
+		padding: var(--so-space-md);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.embed-block--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
-	:where(.embed-block--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.so-embed-block:where(.so-embed-block--tone-inverse) {
+		padding: var(--so-space-md);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.so-embed-block__caption {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: inherit;
+		opacity: 0.78;
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .embed-block--empty {
+	:global(:where(html:not([data-so-editing]))) .so-embed-block--empty {
 		display: none !important;
 	}
 </style>

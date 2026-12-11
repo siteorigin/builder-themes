@@ -18,12 +18,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "What we do"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Services shaped around your project",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -114,13 +114,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "compass",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Design consultation",
+					"description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -129,13 +129,13 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "ruler",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Space planning",
+					"description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -144,13 +144,13 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "pen-tool",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Interior design",
+					"description": "Materials, colour and lighting chosen with you over focused reviews, then set out in one schedule.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -159,13 +159,13 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "house",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Kitchens and bathrooms",
+					"description": "Joinery, tiling and fittings drawn to the millimetre and priced by the trades we work with.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -174,13 +174,13 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "sparkles",
+					"icon": "sofa",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Sourcing",
+					"description": "Furniture, fabrics and lamps ordered at trade prices, with every delivery tracked for you.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -189,13 +189,13 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "sparkles",
+					"icon": "hammer",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
+					"title": "Project management",
+					"description": "We coordinate the builders and makers and send you a short update every week until handover.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -224,79 +224,93 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "cardText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -494,5 +508,218 @@
 				}
 			}
 		}
-	}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"features",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"features__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"features__intro"
+						],
+						"part": "intro",
+						"rules": {
+							"layout-sticky-split@tablet": {
+								"position": "sticky",
+								"top": "calc(var(--so-header-offset, 4.5rem) + 1.5rem)"
+							}
+						},
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"features__eyebrow"
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"features__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"features__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.78
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"features__grid"
+						],
+						"part": "grid",
+						"rules": {
+							"base": {
+								"background": {
+									"token": "color.surface"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"features__card",
+									"so-surface"
+								],
+								"part": "card",
+								"each": "items",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.text"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"features__title"
+										],
+										"part": "cardTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"features__text"
+										],
+										"part": "cardText",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"field": "description"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "Services of a family dental practice",
+			"props": {
+				"eyebrow": "Northgate Dental",
+				"heading": "Care for the whole family, on one street",
+				"lead": "Check-ups, hygiene and emergency appointments, open until 7pm on Tuesdays and Thursdays.",
+				"items": [
+					{
+						"icon": "stethoscope",
+						"title": "Check-ups",
+						"description": "A thirty-minute examination, with X-rays when you need them and a written plan before any treatment."
+					},
+					{
+						"icon": "sparkles",
+						"title": "Hygienist visits",
+						"description": "Scale and polish with our hygienist, Monday to Saturday. No referral needed."
+					},
+					{
+						"icon": "clock",
+						"title": "Emergency appointments",
+						"description": "Slots kept free every weekday morning for pain, swelling or a broken tooth. Call from 8am."
+					}
+				]
+			}
+		}
+	]
 }

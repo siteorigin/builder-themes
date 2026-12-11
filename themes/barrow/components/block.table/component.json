@@ -31,16 +31,16 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_service",
+						"label": "Service"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_time",
+						"label": "Time"
 					},
 					{
-						"id": "col_price",
-						"label": "Price",
+						"id": "col_fee",
+						"label": "Fee",
 						"align": "end"
 					}
 				],
@@ -48,19 +48,19 @@
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_service": [
 								{
-									"text": "First item"
+									"text": "Consultation"
 								}
 							],
-							"col_when": [
+							"col_time": [
 								{
-									"text": "Mondays"
+									"text": "Two hours"
 								}
 							],
-							"col_price": [
+							"col_fee": [
 								{
-									"text": "$10"
+									"text": "$350"
 								}
 							]
 						}
@@ -68,19 +68,19 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_service": [
 								{
-									"text": "Second item"
+									"text": "Room plan"
 								}
 							],
-							"col_when": [
+							"col_time": [
 								{
-									"text": "Wednesdays"
+									"text": "One week"
 								}
 							],
-							"col_price": [
+							"col_fee": [
 								{
-									"text": "$20"
+									"text": "$1,200"
 								}
 							]
 						}
@@ -88,19 +88,19 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_service": [
 								{
-									"text": "Third item"
+									"text": "Full project"
 								}
 							],
-							"col_when": [
+							"col_time": [
 								{
-									"text": "Saturdays"
+									"text": "Eight to twelve weeks"
 								}
 							],
-							"col_price": [
+							"col_fee": [
 								{
-									"text": "$40"
+									"text": "From $4,800"
 								}
 							]
 						}
@@ -192,5 +192,94 @@
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "A dental practice’s opening hours, each day naming its row",
+			"props": {
+				"caption": "Opening hours",
+				"rowHeaders": true,
+				"table": {
+					"columns": [
+						{
+							"id": "col_day",
+							"label": "Day"
+						},
+						{
+							"id": "col_open",
+							"label": "Opens",
+							"align": "end"
+						},
+						{
+							"id": "col_close",
+							"label": "Closes",
+							"align": "end"
+						}
+					],
+					"rows": [
+						{
+							"id": "row_weekdays",
+							"cells": {
+								"col_day": [
+									{
+										"text": "Monday to Thursday"
+									}
+								],
+								"col_open": [
+									{
+										"text": "8am"
+									}
+								],
+								"col_close": [
+									{
+										"text": "8pm"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_friday",
+							"cells": {
+								"col_day": [
+									{
+										"text": "Friday"
+									}
+								],
+								"col_open": [
+									{
+										"text": "8am"
+									}
+								],
+								"col_close": [
+									{
+										"text": "5pm"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_saturday",
+							"cells": {
+								"col_day": [
+									{
+										"text": "Saturday"
+									}
+								],
+								"col_open": [
+									{
+										"text": "9am"
+									}
+								],
+								"col_close": [
+									{
+										"text": "1pm"
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		}
+	],
 	"insertAs": "element"
 }

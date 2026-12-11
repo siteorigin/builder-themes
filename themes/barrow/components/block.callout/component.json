@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A tinted box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "info"
+			"default": "calendar"
 		},
 		"eyebrow": {
 			"type": "string",
@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
+			"default": "Free first consultation",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "Tell us about the rooms you have in mind and we will suggest a sensible next step, with no obligation.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -107,39 +107,46 @@
 					}
 				},
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "text",
-					"tag": "p",
-					"text": {
-						"$prop": "text"
-					}
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
+					"kind": "element",
+					"id": "content",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "text",
+							"tag": "p",
+							"text": {
+								"$prop": "text"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
 				}
 			]
 		}
@@ -226,5 +233,16 @@
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "A dental clinic’s note for new patients",
+			"props": {
+				"icon": "stethoscope",
+				"heading": "Note: arrive ten minutes early for your first visit",
+				"text": "We need a few minutes to check your details. Parking is free behind the practice.",
+				"actionLabel": ""
+			}
+		}
+	],
 	"insertAs": "element"
 }

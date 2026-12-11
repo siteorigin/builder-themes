@@ -1,26 +1,140 @@
 {
-	"long-copy": {
-		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
-			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/primary"
-			},
-			"secondaryLabel": "A secondary action",
-			"secondaryLink": {
-				"type": "url",
-				"target": "https://example.com/secondary"
-			}
-		}
-	},
-	"empty": {
-		"props": {
-			"eyebrow": "",
-			"lead": "",
-			"note": ""
-		}
-	}
+  "studio": {
+    "props": {
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    }
+  },
+  "studio-start": {
+    "props": {
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" }
+    },
+    "variants": { "layout": "start" }
+  },
+  "bakery-one-action": {
+    "props": {
+      "eyebrow": "Bakery and café · Mill Lane",
+      "heading": "Bread out of the oven by seven",
+      "lead": "Sourdough, rye and a short list of pastries, baked on site every morning and sold until they run out.",
+      "primaryLabel": "See this week’s bake",
+      "primaryLink": { "type": "url", "target": "https://example.com/this-week" },
+      "secondaryLabel": "",
+      "note": "Closed Mondays. Order a loaf by 4 pm and it will be waiting tomorrow."
+    }
+  },
+  "clinic-dark": {
+    "props": {
+      "eyebrow": "Harbour Street Dental · Leith",
+      "heading": "A dentist that runs on time",
+      "lead": "Check-ups, hygiene visits and same-day emergency appointments for adults and children.",
+      "primaryLabel": "Book an appointment",
+      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "secondaryLabel": "See treatment prices",
+      "secondaryLink": { "type": "url", "target": "https://example.com/prices" },
+      "note": "Open until 8 pm on weekdays and on Saturday mornings."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "charity-brand": {
+    "props": {
+      "eyebrow": "Northfield Food Bank",
+      "heading": "Nobody in Northfield should go hungry",
+      "lead": "We collect, sort and deliver food parcels across Northfield every week, with help from local shops and volunteers.",
+      "primaryLabel": "Volunteer with us",
+      "primaryLink": { "type": "url", "target": "https://example.com/volunteer" },
+      "secondaryLabel": "Donate food",
+      "secondaryLink": { "type": "url", "target": "https://example.com/donate" },
+      "note": "Collection points are open Tuesday to Saturday, 10 am to 4 pm."
+    },
+    "variants": { "tone": "brand" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Community health clinic for families, students and older patients, open six days a week",
+      "heading": "Family doctors, physiotherapy and mental-health support under one roof, so you can book every appointment in one place",
+      "lead": "Book a same-week appointment online or by phone. We see new patients of every age, with interpreters for twelve languages, step-free access throughout the building and a quiet room for anyone who finds waiting rooms hard.",
+      "primaryLabel": "Book an appointment online today",
+      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "secondaryLabel": "Register as a new patient at the clinic",
+      "secondaryLink": { "type": "url", "target": "https://example.com/register" },
+      "note": "Registration takes about ten minutes. Bring photo ID and, if you have one, a letter from your previous doctor."
+    }
+  },
+  "long-copy-start": {
+    "props": {
+      "eyebrow": "Community health clinic, open six days a week",
+      "heading": "Family doctors, physiotherapy and mental-health support under one roof, so you can book every appointment in one place",
+      "lead": "Book a same-week appointment online or by phone. We see new patients of every age, with interpreters for twelve languages and step-free access throughout the building.",
+      "primaryLabel": "Book an appointment online",
+      "primaryLink": { "type": "url", "target": "https://example.com/book" },
+      "secondaryLabel": "Register as a new patient",
+      "secondaryLink": { "type": "url", "target": "https://example.com/register" },
+      "note": "Registration takes about ten minutes."
+    },
+    "variants": { "layout": "start" }
+  },
+  "unbroken": {
+    "props": {
+      "eyebrow": "bookings.harbourstreetdental.example/new-patients",
+      "heading": "Send referrals to referrals+orthodontics@harbourstreetdental.example",
+      "lead": "Attach the referral-letter-2026-final-signed.pdf and the latest radiographs, or post them to the practice.",
+      "primaryLabel": "referrals+orthodontics@harbourstreetdental.example",
+      "primaryLink": { "type": "email", "target": "referrals+orthodontics@harbourstreetdental.example" },
+      "secondaryLabel": "Download referral-form-2026.pdf",
+      "secondaryLink": { "type": "url", "target": "https://example.com/referral-form-2026.pdf" },
+      "note": "Questions: https://harbourstreetdental.example/referrals/frequently-asked-questions"
+    }
+  },
+  "minimal": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Portraits for people who hate having their photo taken",
+      "lead": "",
+      "primaryLabel": "See available dates",
+      "primaryLink": { "type": "url", "target": "https://example.com/dates" },
+      "secondaryLabel": "",
+      "note": ""
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مصمَّمة للعيش فيها، لا للتصوير فقط",
+      "lead": "نخطط المنازل وأماكن العمل الصغيرة حول طريقة استخدامك لها، بأتعاب ثابتة ومواد صادقة ورسومات يستطيع المقاول تسعيرها.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "شاهد أحدث المشاريع",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "note": "يبدأ كل مشروع باستشارة مجانية، ونتفق على الأتعاب الثابتة قبل بدء العمل."
+    }
+  },
+  "rtl-start": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو تصميم داخلي",
+      "heading": "مصمَّمة للعيش فيها، لا للتصوير فقط",
+      "lead": "نخطط المنازل وأماكن العمل الصغيرة حول طريقة استخدامك لها، بأتعاب ثابتة ومواد صادقة ورسومات يستطيع المقاول تسعيرها.",
+      "primaryLabel": "احجز استشارة",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "شاهد أحدث المشاريع",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "note": "يبدأ كل مشروع باستشارة مجانية، ونتفق على الأتعاب الثابتة قبل بدء العمل."
+    },
+    "variants": { "layout": "start" }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "インテリアデザインスタジオ",
+      "heading": "写真映えより、暮らしやすさを",
+      "lead": "住まいと小さな職場を、使い方に合わせて計画します。固定料金で、誠実な素材を使い、施工会社が見積もれる図面をお渡しします。",
+      "primaryLabel": "相談を予約する",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "最近の事例を見る",
+      "secondaryLink": { "type": "url", "target": "https://example.com/work" },
+      "note": "すべてのプロジェクトは無料相談から始まります。料金は着手前に確定します。"
+    }
+  }
 }

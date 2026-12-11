@@ -1,12 +1,11 @@
 <script>
 	/**
-	 * Video, plain: one video and an optional caption, in a figure with nothing around it for the column, slot or design
-	 * it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Compact video: one video with an optional caption, sized to its column, a YouTube or Vimeo video or an MP4 or
+	 * WebM video file. Foundation theme code component (a block).
 	 *
-	 * The site's runtime VideoPlayer does the playing: a YouTube or Vimeo video waits behind a Play button on its poster
-	 * and loads the host's player only once a visitor presses it, and an MP4 or WebM file plays in the browser's own
-	 * player, with controls or as a muted loop. With no video, or one it cannot play, nothing shows.
+	 * The player (../runtime/VideoPlayer.svelte) shows a hosted video's Play button, naming the video and its host over
+	 * the poster, and loads the host's player only when a visitor presses it; a video file plays in the browser's own
+	 * player, with controls or as a muted loop (playback). An empty or unsupported video shows no player.
 	 */
 	import { has } from '../runtime/util.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
@@ -15,7 +14,7 @@
 	let {
 		title = '',
 		url = '',
-		poster = { src: null, alt: '' },
+		poster = null,
 		playback = 'controls',
 		caption = '',
 		variant_tone = 'default',
@@ -31,33 +30,45 @@
 	const empty = $derived(!parseVideoUrl(url));
 </script>
 
-<figure class={['video-block', `video-block--tone-${variant_tone}`, empty && `video-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<figure class={['so-video-block', `so-video-block--tone-${variant_tone}`, empty && `so-video-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['so-video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.video-block--tone-default) {
-		background-color: var(--so-color-background);
+	/* Plain has no background of its own: its caption takes the colour of the text around it, so it reads on a dark
+	   section as on a light one, and the root's Color sets it. Card and Dark paint their own and set their text. */
+	.so-video-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		margin: 0;
+	}
+	.so-video-block:where(.so-video-block--tone-card) {
+		padding: var(--so-space-md);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.video-block--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
-	:where(.video-block--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.so-video-block:where(.so-video-block--tone-inverse) {
+		padding: var(--so-space-md);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.so-video-block__caption {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: inherit;
+		opacity: 0.78;
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .video-block--empty {
+	:global(:where(html:not([data-so-editing]))) .so-video-block--empty {
 		display: none !important;
 	}
 </style>

@@ -1,19 +1,18 @@
 <script>
 	/**
-	 * Process steps, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps, each a marker with
-	 * its icon, a title and a description, and an optional button after them. Its layout (the steps in a row, or the
-	 * heading beside them) is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Process steps: numbered steps, each a ringed icon over its title and description. From desktop they run in a row,
+	 * a hairline joining each marker to the next, with titles and descriptions lined up across the row; the split
+	 * layout keeps them in a column beside the heading.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How it works',
+		heading = 'What happens after you get in touch',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Four steps from a first call to a finished room. Each has a fixed fee, agreed before it starts.',
 		steps,
 		actionLabel = '',
 		actionLink = null,
@@ -28,8 +27,8 @@
 		class: className = ''
 	} = $props();
 
-	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -47,7 +46,7 @@
 			<div class={['steps__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
@@ -56,11 +55,15 @@
 			<ol class="steps__list">
 				{#each steps as step (step.id)}
 					<li class="steps__step">
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
+						<div class="steps__track">
+							<div class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></div>
+						</div>
+						<div class="steps__body">
+							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+							{#if has(step.description)}
+								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+							{/if}
+						</div>
 					</li>
 				{/each}
 			</ol>
@@ -72,22 +75,193 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.steps--tone-default) {
-		background-color: var(--so-color-background);
+	.steps {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.steps--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.steps:where(.steps--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.steps--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.steps:where(.steps--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.steps__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.steps__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.steps__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.steps--tone-inverse) .steps__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.steps__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.steps__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.steps--tone-inverse) .steps__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* A column of steps, each marker beside its copy: on a phone and tablet, and beside the heading when split. */
+	.steps__list {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		min-width: 0;
+	}
+	.steps__step {
+		display: flex;
+		align-items: start;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	.steps__track {
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+	}
+	.steps__marker {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 40px;
+		min-height: 40px;
+		border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		border-radius: var(--so-radius-pill);
+		font-size: var(--so-text-body-size);
+		color: var(--so-color-brand);
+	}
+	:where(.steps--tone-inverse) .steps__marker {
+		color: var(--so-color-accent);
+	}
+	.steps__body {
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+		min-width: 0;
+	}
+	/* Level with the middle of the marker. */
+	.steps__title {
+		margin-block-start: calc((40px - 1lh) / 2);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.steps__text {
+		margin-block-start: var(--so-space-xs);
+		max-width: 30em;
+		color: var(--so-color-muted);
+	}
+	:where(.steps--tone-inverse) .steps__text {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* The button sits a smaller step below the steps than the steps below the heading. */
+	:where(.steps__inner) :global(.steps__action) {
+		width: fit-content;
+		margin-block-start: calc(var(--so-space-xl) - var(--so-space-2xl));
+	}
+	@media (max-width: 767.98px) {
+		:where(.steps__inner) :global(.steps__action) {
+			width: 100%;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.steps__lead {
+			margin-block-start: var(--so-space-md);
+		}
+
+		/* In a row: each step's marker, title and description are rows shared across the list. */
+		:where(.steps--layout-default) .steps__list {
+			display: grid;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			grid-template-rows: repeat(3, auto);
+			gap: 0 var(--so-space-xl);
+			overflow: hidden;
+		}
+		:where(.steps--layout-default) .steps__step,
+		:where(.steps--layout-default) .steps__body {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			row-gap: 0;
+		}
+		:where(.steps--layout-default) .steps__step {
+			grid-row: span 3;
+		}
+		:where(.steps--layout-default) .steps__body {
+			grid-row: span 2;
+		}
+		:where(.steps--layout-default) .steps__title {
+			margin-block-start: var(--so-space-lg);
+		}
+		/* The hairline from the previous marker to this one; the first step's runs out of the list and is clipped. */
+		:where(.steps--layout-default) .steps__track::before {
+			content: '';
+			flex-shrink: 0;
+			width: calc(100% + var(--so-space-xl) - 40px - 2 * var(--so-space-xs));
+			height: 1px;
+			margin-inline: calc(-100% - var(--so-space-xl) + 40px + var(--so-space-xs)) var(--so-space-xs);
+			background: color-mix(in srgb, currentColor 16%, transparent);
+		}
+
+		/* Split: the heading takes two fifths, the steps run down the rest, the button under the heading. */
+		:where(.steps--layout-split) .steps__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-rows: auto 1fr;
+			align-items: start;
+			column-gap: var(--so-space-3xl);
+		}
+		:where(.steps--layout-split) .steps__list {
+			grid-row: span 2 / span 2;
+		}
 	}
 </style>

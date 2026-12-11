@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"description": "Two to six tabs, each opening an image beside a heading, rich text and an optional action.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -20,13 +20,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "How we work",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From first sketch to finished room",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every project moves through the same three stages. Choose one to see what it involves.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -143,15 +143,22 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First tab",
+					"label": "Design",
 					"icon": "pen-tool",
-					"heading": "What the first tab covers",
+					"heading": "Plans drawn around how you live",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "We measure, listen and sketch until the layout feels right, then turn it into "
+								},
+								{
+									"text": "drawings builders can price",
+									"strong": true
+								},
+								{
+									"text": "."
 								}
 							]
 						}
@@ -163,20 +170,20 @@
 					},
 					"image": {
 						"assetId": null,
-						"alt": ""
+						"alt": "Sketches and material samples spread across a desk"
 					}
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
+					"label": "Build",
 					"icon": "hammer",
-					"heading": "What the second tab covers",
+					"heading": "One team from demolition to handover",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
 								}
 							]
 						}
@@ -188,20 +195,20 @@
 					},
 					"image": {
 						"assetId": null,
-						"alt": ""
+						"alt": "A carpenter fitting a kitchen cabinet"
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
+					"label": "Care",
 					"icon": "shield-check",
-					"heading": "What the third tab covers",
+					"heading": "Looked after long after we leave",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
 								}
 							]
 						}
@@ -213,7 +220,7 @@
 					},
 					"image": {
 						"assetId": null,
-						"alt": ""
+						"alt": "A finished living room in afternoon light"
 					}
 				}
 			],
@@ -239,104 +246,118 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
-					"kind": "repeat",
-					"id": "md-tabs",
-					"list": "tabs",
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "list",
+							"id": "intro",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-tab",
-									"tag": "dt",
-									"children": [
-										{
-											"kind": "text",
-											"id": "md-label",
-											"tag": "span",
-											"text": {
-												"$item": "label"
-											}
-										}
-									]
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
 								}
 							]
 						},
 						{
-							"kind": "element",
-							"id": "panels",
-							"tag": "div",
+							"kind": "repeat",
+							"id": "md-tabs",
+							"list": "tabs",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-panel",
+									"id": "list",
 									"tag": "div",
-									"shownWhenChosen": true,
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-heading",
-											"tag": "h3",
-											"text": {
-												"$item": "heading"
-											},
-											"when": {
-												"$item": "heading"
-											},
-											"itemHeading": true
-										},
+											"kind": "element",
+											"id": "md-tab",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "panels",
+									"tag": "div",
+									"children": [
 										{
-											"kind": "rich",
-											"id": "md-copy",
-											"text": {
-												"$item": "copy"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "actionLabel"
-											}
+											"kind": "element",
+											"id": "md-panel",
+											"tag": "div",
+											"shownWhenChosen": true,
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-heading",
+													"tag": "h3",
+													"text": {
+														"$item": "heading"
+													},
+													"when": {
+														"$item": "heading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "rich",
+													"id": "md-copy",
+													"text": {
+														"$item": "copy"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "actionLabel"
+													}
+												}
+											]
 										}
 									]
 								}

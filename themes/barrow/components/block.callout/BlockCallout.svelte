@@ -1,20 +1,18 @@
 <script>
 	/**
-	 * Callout box, plain: an icon, an optional eyebrow, a heading, a sentence or two and an optional button, set apart
-	 * as one note. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
-	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Callout: a tinted box that sets one note apart from the text around it. An icon heads a thin rule down the gutter
+	 * beside the heading, text and button; an eyebrow, when there is one, sits above them in the text's column.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'info',
+		icon = 'calendar',
 		eyebrow = '',
-		heading = 'A short heading',
+		heading = 'Free first consultation',
 		headingLevel = 'h3',
-		text = 'A sentence or two about the note, offer or next step.',
+		text = 'Tell us about the rooms you have in mind and we will suggest a sensible next step, with no obligation.',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -33,12 +31,17 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
+	<div class={['callout__gutter', so_o?.icon]}>
+		{#if has(icon)}
+			<div class="callout__icon-line"><SoIcon name={icon} class="callout__icon" /></div>
+		{/if}
+		<div class="callout__rail"></div>
+	</div>
 	{#if has(heading) || has(text) || has(actionLabel)}
 		<div class={['callout__content', so_o?.content]}>
 			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
+				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
 			{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
 			{#if has(actionLabel)}
@@ -49,22 +52,97 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.callout--tone-default) {
-		background-color: var(--so-color-background);
+	/* Two columns at every width: the gutter, and the eyebrow over the content. */
+	.callout {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--so-space-xs) var(--so-space-sm);
+		container-type: inline-size;
+		width: 100%;
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: color-mix(in srgb, var(--so-color-brand) 6%, var(--so-color-surface));
 		color: var(--so-color-text);
 	}
-	:where(.callout--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.callout:where(.callout--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.callout--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.callout:where(.callout--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.callout__eyebrow {
+		grid-column: 2;
+		color: var(--so-color-brand);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	:where(.callout--tone-inverse) .callout__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.callout__gutter {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--so-space-2xs);
+		color: var(--so-color-brand);
+	}
+	:where(.callout--tone-inverse) .callout__gutter {
+		color: var(--so-color-accent);
+	}
+	/* One line of the heading tall, so the icon sits level with its first line. */
+	.callout__icon-line {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		height: 1lh;
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+	}
+	.callout__rail {
+		flex-grow: 1;
+		width: 1px;
+		margin-block-end: var(--so-space-2xs);
+		border-radius: var(--so-radius-pill);
+		background: color-mix(in srgb, currentColor 18%, transparent);
+	}
+
+	.callout__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.callout__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.callout__text {
+		max-width: 30em;
+		color: var(--so-color-muted);
+	}
+	:where(.callout--tone-inverse) .callout__text {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+	}
+	:where(.callout__content) :global(.callout__action) {
+		margin-block-start: var(--so-space-md);
+	}
+	/* In a narrow box the button takes the whole line. */
+	@container (width < 480px) {
+		:where(.callout__content) :global(.callout__action) {
+			width: 100%;
+		}
 	}
 </style>

@@ -20,24 +20,24 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "0",
+			"default": "6–10",
 			"sampleDefault": true
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": ""
+			"default": "weeks"
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "What this figure measures",
+			"default": "First meeting to final drawings",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "Where the figure comes from, or when it was measured.",
+			"default": "For most projects. We agree your schedule with you at the start.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -56,11 +56,8 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "md-figure",
+					"id": "figure",
 					"tag": "dl",
-					"when": {
-						"$prop": "label"
-					},
 					"children": [
 						{
 							"kind": "element",
@@ -99,32 +96,6 @@
 									}
 								}
 							]
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "md-reading",
-					"tag": "p",
-					"unless": {
-						"$prop": "label"
-					},
-					"children": [
-						{
-							"kind": "text",
-							"id": "md-value",
-							"tag": "span",
-							"text": {
-								"$prop": "value"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "md-unit",
-							"tag": "span",
-							"text": {
-								"$prop": "unit"
-							}
 						}
 					]
 				},
@@ -221,5 +192,16 @@
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "A dental clinic’s average wait",
+			"props": {
+				"value": "6",
+				"unit": "minutes",
+				"label": "Average wait in reception",
+				"footnote": "Check-in to chair, September 2026."
+			}
+		}
+	],
 	"insertAs": "element"
 }

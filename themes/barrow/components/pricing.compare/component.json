@@ -21,15 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "Compare packages",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"group": "Text",
-			"sampleDefault": true
+			"default": "What each package includes",
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what every plan has in common.",
+			"default": "Every package starts with the same site visit. Fees are fixed and agreed in writing before any work begins.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -79,19 +78,19 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan one",
+					"default": "Consultation",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$20",
+					"default": "$350",
 					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
+					"default": "One session",
 					"sampleDefault": true
 				},
 				"actionLabel": {
@@ -109,9 +108,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan one",
-				"price": "$20",
-				"period": "per month",
+				"name": "Consultation",
+				"price": "$350",
+				"period": "One session",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -128,19 +127,19 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan two",
+					"default": "Design",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$40",
+					"default": "$4,800",
 					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month"
+					"default": "From, per project"
 				},
 				"actionLabel": {
 					"type": "string",
@@ -157,9 +156,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan two",
-				"price": "$40",
-				"period": "per month",
+				"name": "Design",
+				"price": "$4,800",
+				"period": "From, per project",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -176,7 +175,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan three",
+					"default": "Full service",
 					"sampleDefault": true
 				},
 				"price": {
@@ -187,7 +186,7 @@
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
+					"default": "Quoted after the visit",
 					"sampleDefault": true
 				},
 				"actionLabel": {
@@ -205,9 +204,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan three",
+				"name": "Full service",
 				"price": "Custom",
-				"period": "per month",
+				"period": "Quoted after the visit",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -387,8 +386,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"feature": "First feature",
-					"detail": "A short line on what this feature covers",
+					"feature": "Site visit",
+					"detail": "Two hours at your home, with measurements",
 					"one": "included",
 					"oneNote": "",
 					"two": "included",
@@ -400,7 +399,7 @@
 				},
 				{
 					"id": "item-2",
-					"feature": "Second feature",
+					"feature": "Written summary and budget guidance",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -413,7 +412,7 @@
 				},
 				{
 					"id": "item-3",
-					"feature": "Third feature",
+					"feature": "Concept and detailed design",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -426,7 +425,7 @@
 				},
 				{
 					"id": "item-4",
-					"feature": "Fourth feature",
+					"feature": "Materials and finishes schedule",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -439,20 +438,20 @@
 				},
 				{
 					"id": "item-5",
-					"feature": "Fifth feature",
+					"feature": "Review meetings",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "text",
-					"twoNote": "A note",
+					"twoNote": "Three",
 					"three": "text",
-					"threeNote": "A note",
+					"threeNote": "As many as needed",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-6",
-					"feature": "Sixth feature",
+					"feature": "Drawings for builders to quote",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -465,12 +464,12 @@
 				},
 				{
 					"id": "item-7",
-					"feature": "Seventh feature",
+					"feature": "Contractor coordination",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "excluded",
-					"twoNote": "A note",
+					"twoNote": "Introductions only",
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
@@ -478,7 +477,7 @@
 				},
 				{
 					"id": "item-8",
-					"feature": "Eighth feature",
+					"feature": "Weekly site reports",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -511,7 +510,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "A short note on what the prices leave out.",
+			"default": "Fees exclude furniture and building work, which are quoted separately.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
@@ -788,5 +787,93 @@
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "A dog groomer’s three packages compared",
+			"props": {
+				"eyebrow": "Grooming",
+				"heading": "Pick the groom your dog needs",
+				"lead": "Prices are for small dogs. Medium dogs add $15 and large dogs $30; we’ll confirm when you book.",
+				"planOne": {
+					"name": "Bath and tidy",
+					"price": "$45",
+					"period": "Small dogs",
+					"actionLabel": "Book a bath",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"planTwo": {
+					"name": "Full groom",
+					"price": "$75",
+					"period": "Small dogs",
+					"actionLabel": "Book a groom",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"planThree": {
+					"name": "Hand strip",
+					"price": "$110",
+					"period": "Wire coats",
+					"actionLabel": "Ask about hand stripping",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"highlightLabel": "Our usual",
+				"features": [
+					{
+						"id": "g1",
+						"feature": "Bath, blow-dry, nails and ears",
+						"detail": "",
+						"one": "included",
+						"oneNote": "",
+						"two": "included",
+						"twoNote": "",
+						"three": "included",
+						"threeNote": ""
+					},
+					{
+						"id": "g2",
+						"feature": "Haircut",
+						"detail": "",
+						"one": "text",
+						"oneNote": "Face and feet tidy",
+						"two": "included",
+						"twoNote": "",
+						"three": "excluded",
+						"threeNote": "Coat is stripped by hand"
+					},
+					{
+						"id": "g3",
+						"feature": "Hand stripping",
+						"detail": "",
+						"one": "excluded",
+						"oneNote": "",
+						"two": "excluded",
+						"twoNote": "",
+						"three": "included",
+						"threeNote": ""
+					},
+					{
+						"id": "g4",
+						"feature": "Time on the table",
+						"detail": "",
+						"one": "text",
+						"oneNote": "1 hour",
+						"two": "text",
+						"twoNote": "2 hours",
+						"three": "text",
+						"threeNote": "2–3 hours"
+					}
+				],
+				"note": "Every dog gets a quiet room and a break between stages."
+			}
+		}
+	],
 	"fullListingOnly": true
 }

@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"description": "A row of large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "The studio in numbers",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
+			"default": "A small studio with a long record",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -95,31 +95,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"value": "15",
+					"unit": "years",
+					"label": "In practice",
+					"context": "Since the studio opened in 2011"
 				},
 				{
 					"id": "item-2",
 					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"unit": "hours",
+					"label": "First site visit",
+					"context": "At a fixed fee, before any design work"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
-					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"value": "6–10",
+					"unit": "weeks",
+					"label": "Design phase",
+					"context": "First meeting to final drawings, typically"
 				},
 				{
 					"id": "item-4",
-					"value": "4",
-					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"value": "2",
+					"unit": "years",
+					"label": "Workmanship guarantee",
+					"context": "On every build we manage"
 				}
 			],
 			"max": 8,
@@ -129,7 +129,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "Typical figures, not promises: your schedule and fee are agreed in writing before work begins.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -151,108 +151,129 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "dl",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-figure",
-									"tag": "div",
+									"id": "grid",
+									"tag": "dl",
 									"children": [
 										{
-											"kind": "element",
-											"id": "label",
-											"tag": "dt",
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
+													"kind": "element",
+													"id": "figure",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "label",
+															"tag": "dt",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-value-row",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-unit",
+																	"tag": "span",
+																	"text": {
+																		"$item": "unit"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "md-context",
+															"tag": "dd",
+															"text": {
+																"$item": "context"
+															}
+														}
+													]
 												}
 											]
-										},
-										{
-											"kind": "element",
-											"id": "md-value-row",
-											"tag": "dd",
-											"children": [
-												{
-													"kind": "text",
-													"id": "value",
-													"tag": "span",
-													"text": {
-														"$item": "value"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-unit",
-													"tag": "span",
-													"text": {
-														"$item": "unit"
-													}
-												}
-											]
-										},
-										{
-											"kind": "text",
-											"id": "md-context",
-											"tag": "dd",
-											"text": {
-												"$item": "context"
-											}
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
 								}
 							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "md-note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					}
 				}
 			]
 		}
@@ -428,5 +449,35 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "What a food bank did in a year",
+			"props": {
+				"eyebrow": "Annual report 2025",
+				"heading": "What your donations did last year",
+				"items": [
+					{
+						"value": "41,300",
+						"unit": "parcels",
+						"label": "Food parcels handed out",
+						"context": "January to December 2025"
+					},
+					{
+						"value": "186",
+						"unit": "",
+						"label": "Volunteers on the rota",
+						"context": "At the end of December 2025"
+					},
+					{
+						"value": "3",
+						"unit": "days",
+						"label": "Longest wait for a parcel",
+						"context": "After a referral, all year"
+					}
+				],
+				"note": "Counted from our distribution log, January to December 2025."
+			}
+		}
+	]
 }

@@ -177,5 +177,69 @@
 			}
 		}
 	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"split",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"split__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"split__primary"
+						],
+						"part": "primary",
+						"slot": "primary"
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"split__secondary"
+						],
+						"part": "secondary",
+						"slot": "secondary",
+						"rules": {
+							"sticky-pin-secondary@tablet": {
+								"position": "sticky",
+								"top": "calc(var(--so-header-offset, 4.5rem) + 1.5rem)"
+							}
+						}
+					}
+				]
+			}
+		]
+	},
 	"fullListingOnly": true
 }

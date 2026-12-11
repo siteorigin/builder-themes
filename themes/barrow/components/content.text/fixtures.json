@@ -1,58 +1,655 @@
 {
-	"long-copy": {
-		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"body": [
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-						}
-					]
-				},
-				{
-					"type": "h3",
-					"spans": [
-						{
-							"text": "A subheading inside the text"
-						}
-					]
-				},
-				{
-					"type": "ul",
-					"items": [
-						[
-							{
-								"text": "A first point in a list"
-							}
-						],
-						[
-							{
-								"text": "A second point, a little longer than the first"
-							}
-						],
-						[
-							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
-							}
-						]
-					]
-				}
-			]
-		}
-	},
-	"empty": {
-		"props": {
-			"eyebrow": "",
-			"heading": ""
-		}
-	}
+  "policy": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What we keep"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Your name, email address and phone number"
+              }
+            ],
+            [
+              {
+                "text": "Your address, once we arrange a site visit"
+              }
+            ],
+            [
+              {
+                "text": "Drawings, photographs and notes from your project"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "How long we keep it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Asking us to delete it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Write to "
+            },
+            {
+              "text": "privacy@example.com",
+              "link": {
+                "type": "email",
+                "target": "privacy@example.com"
+              }
+            },
+            {
+              "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "charity": {
+    "props": {
+      "eyebrow": "Riverside Food Bank",
+      "heading": "Where your money goes",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Every pound buys food at wholesale prices from two local suppliers. Our rent and vans are covered by a grant from the council, so "
+            },
+            {
+              "text": "nothing you give",
+              "strong": true
+            },
+            {
+              "text": " pays for them."
+            }
+          ]
+        },
+        {
+          "type": "blockquote",
+          "spans": [
+            {
+              "text": "A parcel is three days of meals for one person: tins, pasta, rice, cereal, tea and long-life milk, and fresh bread when the bakery has some left."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "If you would rather give food than money, the list of what we are short of changes every Monday. "
+            },
+            {
+              "text": "See this week’s list",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/needed"
+              }
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "clinic-dark": {
+    "props": {
+      "eyebrow": "Before your first visit",
+      "heading": "What to bring",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Your first appointment at Northgate Physiotherapy lasts an hour. Wear something you can move in, and bring:"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "items": [
+            [
+              {
+                "text": "Any letters or scan results from your doctor"
+              }
+            ],
+            [
+              {
+                "text": "A list of the medicines you take"
+              }
+            ],
+            [
+              {
+                "text": "Trainers, if your pain is in your knees, hips or feet"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "If you need to change the time, ring us at least a day ahead and we will find another slot."
+            }
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "letter-stacked": {
+    "props": {
+      "eyebrow": "A note from the founder",
+      "heading": "Why we started the studio",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "I spent twelve years designing hotel interiors before I realised the rooms I cared about most were the ordinary ones: a kitchen where a family eats, a bedroom someone has to sleep in after a long shift."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "The studio started in 2011 with one rule. "
+            },
+            {
+              "text": "Every room should work before it looks good.",
+              "strong": true
+            },
+            {
+              "text": " We still measure, listen and test layouts long before anyone talks about colour."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What has not changed"
+            }
+          ]
+        },
+        {
+          "type": "ol",
+          "items": [
+            [
+              {
+                "text": "You meet the designer who will do the work."
+              }
+            ],
+            [
+              {
+                "text": "Fees are fixed and agreed before we start."
+              }
+            ],
+            [
+              {
+                "text": "We tell you when something is not worth the money."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Thank you for considering us. I hope we get to walk around your home together."
+            }
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "layout": "stacked"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Terms for renovation projects managed by the studio from survey to handover",
+      "heading": "The terms that apply when we manage the building work on your renovation, from the first survey to the final walk-round",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "These terms apply whenever the studio manages building work on your behalf. They sit alongside the fee letter you sign before work begins, and where the two disagree, the fee letter wins. Please read them before your project starts, and ask us about anything that is not clear."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Fees, deposits and changes to the agreed scope of work once building has started on site"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Design fees are fixed for each stage and invoiced when the stage is complete. Building work is priced by the trades and passed on at cost, with our management fee shown as a separate line. A change you ask for after work has started is priced in writing before anyone carries it out, and nothing extra is charged without your written agreement."
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "A deposit of ten per cent of the building price is due before work starts on site, and is held against the final invoice"
+              }
+            ],
+            [
+              {
+                "text": "Stage payments are due fourteen days after each invoice"
+              }
+            ],
+            [
+              {
+                "text": "Retention of five per cent is held for six months after handover, then released once any snagging has been put right"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Delays"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Old houses hide things. If we find rot, asbestos or a structural problem once walls are opened, we stop, show you, and price the fix before going on. The schedule moves by the time the fix takes; nothing else changes."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Extraordinarilylongunbrokenwordsliketheonesomeonepastesfromaspreadsheetstillneedtowrapwithoutpushingthepagesideways."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Opening hours",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Monday to Friday, 9am to 5pm. Saturday by appointment."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "no-heading": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "A text section whose heading was cleared keeps its text in the reading column, so it still lines up with the text of the sections around it."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "The second paragraph sits one line’s space below the first."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "الاستوديو",
+      "heading": "طريقتنا في العمل",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "نحافظ على فريق صغير عن قصد، حتى يكون المصمم الذي تلتقيه في الزيارة الأولى هو من يتابع مشروعك حتى التسليم."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "ما يمكنك توقعه"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "زيارة أولى مدتها ساعتان برسوم ثابتة"
+              }
+            ],
+            [
+              {
+                "text": "رسومات نهائية خلال ستة إلى عشرة أسابيع"
+              }
+            ],
+            [
+              {
+                "text": "تحديث مكتوب كل أسبوع"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "اتصل بنا على "
+            },
+            {
+              "text": "+1 555 0134",
+              "link": {
+                "type": "tel",
+                "target": "+15550134"
+              }
+            },
+            {
+              "text": " لحجز زيارتك."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "スタジオについて",
+      "heading": "私たちの仕事の進め方",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "スタジオはあえて小さな体制にしています。最初の訪問でお会いするデザイナーが、引き渡しまで同じようにプロジェクトを担当します。"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "すべてのプロジェクトに共通する流れ"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "話を聞き、計画し、設計し、形にする。その途中でも、次に何が起こるのか、費用がいくらかかるのか、そしてその理由をいつでもお伝えします。初回訪問から最終図面までは、通常六週間から十週間です。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What we keep"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Your name, email address and phone number"
+              }
+            ],
+            [
+              {
+                "text": "Your address, once we arrange a site visit"
+              }
+            ],
+            [
+              {
+                "text": "Drawings, photographs and notes from your project"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "How long we keep it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Asking us to delete it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Write to "
+            },
+            {
+              "text": "privacy@example.com",
+              "link": {
+                "type": "email",
+                "target": "privacy@example.com"
+              }
+            },
+            {
+              "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it."
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 3
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What we keep"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Your name, email address and phone number"
+              }
+            ],
+            [
+              {
+                "text": "Your address, once we arrange a site visit"
+              }
+            ],
+            [
+              {
+                "text": "Drawings, photographs and notes from your project"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "How long we keep it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Asking us to delete it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Write to "
+            },
+            {
+              "text": "privacy@example.com",
+              "link": {
+                "type": "email",
+                "target": "privacy@example.com"
+              }
+            },
+            {
+              "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it."
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 6
+        }
+      }
+    }
+  }
 }

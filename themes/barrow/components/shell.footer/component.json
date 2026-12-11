@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s footer on every page: its name, tagline and social links, up to four titled columns of page links and one of contact details, and the small print with the copyright and policy links. Each link’s Column says which column shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
+	"description": "Site name, tagline and social links, up to four titled columns of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. Each link’s Column says which column shows it. Its Newsletter sign-up slot holds one Signup form, shown across the footer above the small print on every page that shows the footer: a newsletter sign-up for the whole site goes there, not in a section above the footer.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -20,7 +20,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "Studio",
 			"sampleDefault": true
 		},
 		"showLogo": {
@@ -47,7 +47,7 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "A line about what this site is for.",
+			"default": "Thoughtful design for homes and small workplaces.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -163,7 +163,7 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Street address, Town",
+					"label": "12 Harbor Lane, Millbrook",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -177,7 +177,7 @@
 		"copyright": {
 			"type": "string",
 			"label": "Copyright",
-			"default": "© {year} Site name. All rights reserved.",
+			"default": "© {year} Studio. All rights reserved.",
 			"description": "{year} after the © shows the year the site is built in.",
 			"sampleDefault": true
 		},
@@ -220,7 +220,7 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Instagram",
-					"description": "What screen readers say for the mark, such as “Site name on Instagram”.",
+					"description": "What screen readers say for the icon, such as “Studio on Instagram”.",
 					"required": true
 				},
 				"link": {
@@ -235,7 +235,7 @@
 			"default": [],
 			"max": 12,
 			"titleField": "label",
-			"description": "Your profiles, as one-colour marks under the tagline."
+			"description": "Your profiles, as one-colour icons under the tagline."
 		}
 	},
 	"copyFields": [
@@ -352,5 +352,168 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A bakery’s footer with its opening hours and an Instagram profile",
+			"props": {
+				"siteName": "Hartley’s Bakery",
+				"tagline": "Sourdough, rye and seeded loaves, baked overnight on Market Street.",
+				"linksHeading": "Visit",
+				"links": [
+					{
+						"label": "Order for tomorrow",
+						"link": {
+							"type": "url",
+							"target": "/order/"
+						}
+					},
+					{
+						"label": "This week’s bakes",
+						"link": {
+							"type": "url",
+							"target": "/bakes/"
+						}
+					},
+					{
+						"label": "Wholesale",
+						"link": {
+							"type": "url",
+							"target": "/wholesale/"
+						}
+					}
+				],
+				"contactHeading": "Find us",
+				"contact": [
+					{
+						"label": "14 Market Street",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"label": "Tuesday to Saturday, 7am – 2pm",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"copyright": "© {year} Hartley’s Bakery.",
+				"social": [
+					{
+						"icon": "instagram",
+						"label": "Hartley’s Bakery on Instagram",
+						"link": {
+							"type": "url",
+							"target": "https://www.instagram.com/"
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "A software product’s footer with three titled columns of links and its policies",
+			"props": {
+				"siteName": "Ledgerly",
+				"tagline": "Bookkeeping for small teams, from invoices to year-end.",
+				"linksHeading": "Product",
+				"links2Heading": "Company",
+				"links3Heading": "Help",
+				"links": [
+					{
+						"label": "Features",
+						"link": {
+							"type": "url",
+							"target": "/features/"
+						},
+						"column": "1"
+					},
+					{
+						"label": "Pricing",
+						"link": {
+							"type": "url",
+							"target": "/pricing/"
+						},
+						"column": "1"
+					},
+					{
+						"label": "Integrations",
+						"link": {
+							"type": "url",
+							"target": "/integrations/"
+						},
+						"column": "1"
+					},
+					{
+						"label": "About",
+						"link": {
+							"type": "url",
+							"target": "/about/"
+						},
+						"column": "2"
+					},
+					{
+						"label": "Careers",
+						"link": {
+							"type": "url",
+							"target": "/careers/"
+						},
+						"column": "2"
+					},
+					{
+						"label": "Press",
+						"link": {
+							"type": "url",
+							"target": "/press/"
+						},
+						"column": "2"
+					},
+					{
+						"label": "Help centre",
+						"link": {
+							"type": "url",
+							"target": "/help/"
+						},
+						"column": "3"
+					},
+					{
+						"label": "Status",
+						"link": {
+							"type": "url",
+							"target": "/status/"
+						},
+						"column": "3"
+					},
+					{
+						"label": "Contact us",
+						"link": {
+							"type": "url",
+							"target": "/contact/"
+						},
+						"column": "3"
+					}
+				],
+				"contact": [],
+				"copyright": "© {year} Ledgerly.",
+				"legal": [
+					{
+						"label": "Privacy",
+						"link": {
+							"type": "url",
+							"target": "/privacy/"
+						}
+					},
+					{
+						"label": "Terms",
+						"link": {
+							"type": "url",
+							"target": "/terms/"
+						}
+					}
+				]
+			}
+		}
+	]
 }

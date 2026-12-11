@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "An opening for a page with a large image: an eyebrow, a heading, supporting copy and up to two actions, the image placed first or last.",
+	"description": "Heading, supporting copy and actions beside a large image. The image side can be swapped.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -18,14 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Interior design studio",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Calm, considered rooms for the way you actually live",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,7 +82,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "We plan, design and furnish homes and small workplaces, from the first measured drawing to the last cushion.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -122,7 +122,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": ""
+				"alt": "A calm, light-filled studio workspace"
 			},
 			"group": "Media"
 		}
@@ -416,5 +416,119 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__content"
+						],
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"hero__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h1",
+								"classes": [
+									"hero__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h1"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"hero__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.78
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						],
+						"part": "content"
+					}
+				]
+			}
+		]
 	}
 }

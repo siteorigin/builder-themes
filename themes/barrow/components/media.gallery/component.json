@@ -17,12 +17,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Selected work"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "Recent projects"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -126,7 +126,7 @@
 					"label": "Settle in"
 				}
 			],
-			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+			"description": "How the images come in the first time they scroll into view. Settle in fades each one in while it eases to its size inside its frame, one after another when several come into view together. Images already on screen when the page opens simply show."
 		}
 	},
 	"copyFields": [
@@ -141,67 +141,81 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-images",
-							"list": "images",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-image",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-images",
+									"list": "images",
 									"children": [
 										{
 											"kind": "element",
-											"id": "item",
-											"tag": "figure",
-											"link": {
-												"$item": "link"
-											},
-											"action": {
-												"$item": "action"
-											},
+											"id": "md-image",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "caption",
-													"tag": "figcaption",
-													"text": {
-														"$item": "caption"
-													}
+													"kind": "element",
+													"id": "item",
+													"tag": "figure",
+													"link": {
+														"$item": "link"
+													},
+													"action": {
+														"$item": "action"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "caption",
+															"tag": "figcaption",
+															"text": {
+																"$item": "caption"
+															}
+														}
+													]
 												}
 											]
 										}

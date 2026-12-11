@@ -17,12 +17,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "The team"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "The people you will work with",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A small, experienced team who care about getting the details right.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -112,9 +112,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Hannah Wells",
+					"role": "Founder & lead designer",
+					"bio": "Leads the first visit and reviews every drawing with you.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +126,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Marcus Lee",
+					"role": "Project manager",
+					"bio": "Keeps every schedule, budget and contractor on track.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +140,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Sofia Alvarez",
+					"role": "Interior designer",
+					"bio": "Specializes in materials, color and lighting.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -170,98 +170,112 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-people",
-							"list": "people",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-people",
+									"list": "people",
 									"children": [
 										{
 											"kind": "element",
-											"id": "name",
-											"tag": "div",
+											"id": "card",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-name",
-													"tag": "h3",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"kind": "element",
+													"id": "name",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "h3",
+															"text": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "link",
+															"id": "md-name-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															},
+															"itemHeading": true
+														}
+													]
 												},
 												{
-													"kind": "link",
-													"id": "md-name-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "name"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													},
-													"itemHeading": true
+													"kind": "text",
+													"id": "md-role",
+													"tag": "p",
+													"text": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-bio",
+													"tag": "p",
+													"text": {
+														"$item": "bio"
+													}
 												}
 											]
-										},
-										{
-											"kind": "text",
-											"id": "md-role",
-											"tag": "p",
-											"text": {
-												"$item": "role"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-bio",
-											"tag": "p",
-											"text": {
-												"$item": "bio"
-											}
 										}
 									]
 								}

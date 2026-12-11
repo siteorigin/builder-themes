@@ -1,45 +1,78 @@
 {
-	"own-words": {
-		"props": {
-			"eyebrow": "Short label",
-			"heading": "A heading for this search",
-			"lead": "A sentence that says what this search finds.",
-			"label": "Words to look for",
-			"placeholder": "A word or phrase",
-			"buttonLabel": "Find",
-			"clearLabel": "Empty the box",
-			"emptyMessage": "Type something to search for first.",
-			"noResultsMessage": "Try another word, or a shorter one."
-		}
-	},
-	"long-copy": {
-		"props": {
-			"eyebrow": "A longer label that runs on past a few words",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"label": "A longer label for the search box that names what the visitor can type into it",
-			"placeholder": "A longer placeholder that may not fit the box on a phone",
-			"buttonLabel": "A longer button label"
-		}
-	},
-	"page-title": {
-		"props": {
-			"heading": "Search",
-			"headingLevel": "h1",
-			"lead": ""
-		}
-	},
-	"box-only": {
-		"props": {
-			"eyebrow": "",
-			"heading": "",
-			"lead": ""
-		}
-	},
-	"muted": {
-		"variants": { "tone": "muted" }
-	},
-	"inverse": {
-		"variants": { "tone": "inverse" }
-	}
+  "studio": {
+    "props": {
+      "eyebrow": "Journal and projects",
+      "heading": "Find a room, a material or a project",
+      "lead": "Every project write-up and journal note we have published, searchable by the words in it.",
+      "label": "Search for",
+      "placeholder": "Try “oak flooring”",
+      "buttonLabel": "Search"
+    }
+  },
+  "clinic": {
+    "variants": { "tone": "muted" },
+    "props": {
+      "eyebrow": "Exercise guides",
+      "heading": "Search our home exercise guides",
+      "lead": "Each guide is written by one of our physiotherapists. Search by the joint or the problem.",
+      "label": "Joint, problem or exercise",
+      "placeholder": "Knee, lower back, shoulder…",
+      "buttonLabel": "Find guides"
+    }
+  },
+  "bakery-inverse": {
+    "variants": { "tone": "inverse" },
+    "props": {
+      "eyebrow": "",
+      "heading": "Look up an allergen",
+      "lead": "Search any bake by name or ingredient to see what it contains.",
+      "label": "Bake or ingredient",
+      "placeholder": "Sesame, rye, walnut loaf…",
+      "buttonLabel": "Look up"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Parish council records, minutes and planning notices",
+      "heading": "Search every set of minutes, planning notice and newsletter the council has published since 2009",
+      "lead": "Records are added within a week of each meeting. If you cannot find a document you need, the clerk can send you a copy on request, free of charge, within ten working days.",
+      "label": "Words to look for in the council's minutes, planning notices and newsletters",
+      "placeholder": "For example, a street name, a planning reference or a meeting date",
+      "buttonLabel": "Search the records"
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "label": "Search",
+      "placeholder": "",
+      "buttonLabel": "Go"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "المشاريع والمقالات",
+      "heading": "ابحث في مشاريعنا ومقالاتنا",
+      "lead": "كل ما نشرناه عن المشاريع والمواد، قابل للبحث بالكلمات الواردة فيه.",
+      "label": "ابحث عن",
+      "placeholder": "مثلًا: أرضيات البلوط",
+      "buttonLabel": "بحث",
+      "clearLabel": "مسح البحث"
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "施工事例とコラム",
+      "heading": "施工事例とコラムを検索",
+      "lead": "これまでに公開したすべての施工事例とコラムを、本文の言葉で検索できます。",
+      "label": "検索キーワード",
+      "placeholder": "例：オーク材の床、小さなキッチン",
+      "buttonLabel": "検索",
+      "clearLabel": "検索語を消去"
+    }
+  }
 }

@@ -1,24 +1,25 @@
 <script>
 	/**
-	 * Split hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large image (before them
-	 * with Image first). The copy takes the share of twelve columns its split sets beside the picture. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, each across whole
+	 * columns of the site's grid (five and seven of twelve by default, or the split the owner drags), so its edges meet
+	 * the sections around it; stacked on smaller screens with the picture last. The media-start layout puts the picture
+	 * first.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Interior design studio',
+		heading = 'Calm, considered rooms for the way you actually live',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'We plan, design and furnish homes and small workplaces, from the first measured drawing to the last cushion.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: '' },
+		image = { src: null, alt: 'A calm, light-filled studio workspace' },
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -30,13 +31,13 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
-</script>
 
-{#snippet picture()}
-	<figure class={['hero__figure', so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-	</figure>
-{/snippet}
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
+	// yet is left out of the published site, so it does not count.
+	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
+	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
+</script>
 
 <section
 	class={[
@@ -49,74 +50,236 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['hero__container', so_o?.container]}>
-		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+	<div class={['hero__inner', so_o?.container]}>
+		{#if hasContent}
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
-						this={headingLevel}
 						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
+						this={headingLevel}
 						class={['hero__heading', so_o?.heading]}
+						data-appear={headingEntrance === 'words' ? 'words' : undefined}
 					>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
+				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
 						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
 						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}
 			</div>
 		{/if}
-		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
+		<figure class={['hero__figure', so_o?.figure]}>
+			<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
+			     up (the default split), capped by the 1200px container, and the whole width below. Written out as it
+			     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
+			     another split and a picture with no copy beside it show within a column or two of it. -->
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 690px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		</figure>
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.hero--tone-default) {
-		background-color: var(--so-color-background);
+	.hero {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.hero--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.hero:where(.hero--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.hero--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.hero:where(.hero--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Container's split: how many of twelve columns the copy takes beside the picture. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.hero__container) {
+
+	/* The Container part: the copy and the picture, a column on a phone. Its row gap spaces them stacked at every size;
+	   from tablet up its column gap is the site grid's gutter. Its split is how many of twelve columns the copy takes
+	   beside the picture from desktop up: the owner drags it between the two. */
+	.hero__inner {
 		--hero-split: 5;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
+
+	/* The Copy part: as wide as its place, whatever the container aligns, until a maximum width narrows it. */
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
+		width: 100%;
+	}
+
+	.hero__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.hero__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+
+	.hero__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 560px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.hero--tone-inverse) .hero__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* Stacked full width on a phone; from tablet up, a row. */
+	.hero__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-sm);
+		width: 100%;
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.hero__actions) :global(.hero__primary),
+	:where(.hero__actions) :global(.hero__secondary) {
+		width: 100%;
+	}
+
+	/* The Image container part: its width, height and aspect ratio are the picture's, which fills it. */
+	.hero__figure {
+		width: 100%;
+		max-width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	/* The picture sits in a soft frame, a faint tint showing until it loads. An unset one keeps its own ground and ink.
+	   It takes its container's ratio, fit and focus, so a container sized by height or ratio is filled, and one left
+	   at its picture's own ratio shows the picture whole. */
+	:where(.hero__figure) :global(.hero__media) {
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		aspect-ratio: inherit;
+		object-fit: inherit;
+		object-position: inherit;
+		border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+		border-radius: var(--so-radius-lg);
+		box-shadow: var(--so-shadow-md);
+	}
+	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
+		background: color-mix(in srgb, currentColor 4%, transparent);
+	}
+
+	/* From tablet up the copy and the picture sit on the site's grid, each across all of it and on a row of its own
+	   until desktop. */
 	@media (min-width: 768px) {
-		:where(.hero__container) {
+		.hero__inner {
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			align-items: center;
+			column-gap: var(--so-grid-gutter);
 		}
-		:where(.hero__container > .hero__content) {
-			grid-column: span var(--hero-split);
-			min-width: 0;
+		.hero__content {
+			grid-row: 1;
+			grid-column: 1 / -1;
 		}
-		:where(.hero__container > .hero__figure) {
-			grid-column: span calc(12 - var(--hero-split));
-			min-width: 0;
+		.hero__figure {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+		.hero__figure:where(:only-child) {
+			grid-row: 1;
+		}
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		:where(.hero__actions) :global(.hero__primary),
+		:where(.hero__actions) :global(.hero__secondary) {
+			width: fit-content;
+		}
+	}
+
+	/* From desktop the copy and the picture sit side by side across whole columns, the copy's share of twelve scaled to
+	   the site's column count and rounded once, never all of it: five and seven by default, so their outer and inner
+	   edges meet the grid's lines. The media-start layout puts the copy's columns last, the same count. */
+	@media (min-width: 1024px) {
+		.hero__inner {
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			--hero-line: calc(var(--hero-span) + 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+		}
+		:where(.hero--layout-media-start) .hero__inner {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+		}
+		.hero__content {
+			grid-row: 1;
+			grid-column: 1 / var(--hero-line);
+		}
+		.hero__figure {
+			grid-row: 1;
+			grid-column: var(--hero-line) / -1;
+		}
+		:where(.hero--layout-media-start) .hero__content {
+			grid-column: var(--hero-line) / -1;
+		}
+		:where(.hero--layout-media-start) .hero__figure {
+			grid-column: 1 / var(--hero-line);
+		}
+		/* With no copy, the picture alone spans the frame at a reading width rather than leaving a column empty. */
+		.hero__figure:where(:only-child) {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: min(100%, var(--so-container-reading));
+		}
+		.hero__lead {
+			margin-block-start: var(--so-space-sm);
+		}
+	}
+
+	/* Printed stacked, the copy and the picture are a column, not a one-column grid. Chromium never breaks between a
+	   grid's rows when only the section's padding below them runs past the sheet, so a hero that just misses the first
+	   sheet with the header moved whole to the next one and left the site name alone on the first (#1432). A column
+	   breaks between the copy and the picture. The side-by-side layout stays a grid. */
+	@media print and (not (min-width: 1024px)) {
+		.hero__inner {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
 		}
 	}
 </style>

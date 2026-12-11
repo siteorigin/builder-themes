@@ -1,21 +1,23 @@
 <script>
 	/**
-	 * Data table, plain: an eyebrow, a heading and supporting copy, then a table property drawn by the site's runtime
-	 * Table, with an optional caption and the first column naming each row. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Data table: a heading, supporting text and a table, its columns and rows of cells each a line of words that may be
+	 * bold, italic or linked, on a section of its own.
 	 *
-	 * The runtime Table gives every column heading its scope, scrolls a wide table inside its own focusable region (named
-	 * by the caption, else the heading) and prints every column.
+	 * The table is the site's runtime Table: each column's name is a header cell, so a screen reader announces it with
+	 * every cell below it; with row headings on, the first column names its row the same way and stays pinned at the
+	 * region's start while the values scroll past. A column aligned to the end lines its figures up on their last
+	 * digit, figures alone keep their own reading order on a right-to-left page, and a table wider than the screen
+	 * scrolls sideways inside its own focusable region, so the page itself never does. That region is named by the
+	 * caption, else the heading. Printed, every column is on the sheet.
 	 */
-	import { has } from '../runtime/util.js';
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'A table with named columns',
+		heading = 'Workshop timetable',
 		headingLevel = 'h2',
 		lead = '',
-		caption = 'What the table lists',
+		caption = 'Weekly workshops',
 		table,
 		rowHeaders = false,
 		variant_tone = 'default',
@@ -27,44 +29,105 @@
 		class: className = ''
 	} = $props();
 
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const text = (v) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
+	const headingText = $derived(text(heading).trim());
 </script>
 
-<section
-	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['data-table__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['data-table__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="data-table__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['data-table__heading', so_o?.heading]}>{heading}</svelte:element>
+<section class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['so-table__inner', so_o?.container]}>
+		{#if eyebrow || headingText || lead}
+			<div class={['so-table__intro', so_o?.intro]}>
+				{#if eyebrow}<p data-so-text={so_text?.('eyebrow')} class="so-table__eyebrow">{eyebrow}</p>{/if}
+				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
+				{#if headingText}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-table__heading', so_o?.heading]}>{heading}</h2>
+					{/if}
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if lead}<p data-so-text={so_text?.('lead')} class={['so-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+		<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.data-table--tone-default) {
-		background-color: var(--so-color-background);
+	/* Inside a row or grid the section may shrink to its container: only the table's own region scrolls. */
+	.so-table {
+		min-width: 0;
+		max-width: 100%;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.data-table--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.so-table:where(.so-table--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.data-table--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.so-table:where(.so-table--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* The runtime Table paints pinned row headings on the tone's own ground in its own text colour, whichever theme's
+	   stylesheet the site loads and whatever colours a placement gives the section. */
+	.so-table {
+		--so-table-pin-fill: var(--so-color-background);
+		--so-table-pin-text: var(--so-color-text);
+	}
+	.so-table:where(.so-table--tone-muted) {
+		--so-table-pin-fill: var(--so-color-surface-alt);
+	}
+	.so-table:where(.so-table--tone-inverse) {
+		--so-table-pin-fill: var(--so-color-inverse);
+		--so-table-pin-text: var(--so-color-on-inverse);
+	}
+	.so-table__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		max-width: var(--so-container-content);
+		min-width: 0;
+		margin-inline: auto;
+	}
+	.so-table__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		max-width: 760px;
+	}
+	.so-table__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		line-height: var(--so-text-eyebrow-line-height);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.so-table--tone-inverse) .so-table__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.so-table__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		line-height: var(--so-text-h2-line-height);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.so-table__lead {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.so-table--tone-inverse) .so-table__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
 	}
 </style>

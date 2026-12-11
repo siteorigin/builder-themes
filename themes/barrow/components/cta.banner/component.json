@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "A closing band with a large heading, a short line of copy, one button and an optional text link.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -19,14 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Consultations",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A closing line that asks for the next step",
+			"default": "Bring us the room that isn’t working",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what happens when someone gets in touch.",
+			"default": "A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -74,15 +74,15 @@
 		"primaryLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "",
+			"default": "Book a consultation",
 			"group": "Actions"
 		},
 		"primaryLink": {
 			"type": "link",
 			"label": "Button link",
 			"default": {
-				"type": "none",
-				"target": ""
+				"type": "email",
+				"target": "hello@example.com"
 			},
 			"group": "Actions"
 		},
@@ -118,65 +118,86 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "panel",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "primaryLink"
-							},
-							"label": {
-								"$prop": "primaryLabel"
-							},
-							"appearance": "light",
-							"when": {
-								"$prop": "primaryLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "secondaryLink"
-							},
-							"label": {
-								"$prop": "secondaryLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "secondaryLabel"
-							}
+							"kind": "element",
+							"id": "panel",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "content",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "light",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "link",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -310,5 +331,150 @@
 				}
 			}
 		}
-	}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"cta",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"cta__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"cta__panel"
+						],
+						"part": "panel",
+						"rules": {
+							"base": {
+								"background": {
+									"token": "color.brand"
+								},
+								"color": {
+									"token": "color.on-brand"
+								}
+							},
+							"tone-muted": {
+								"background": {
+									"token": "color.surface-alt"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-inverse": {
+								"background": {
+									"token": "color.inverse"
+								},
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"cta__copy"
+								],
+								"part": "content",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"cta__eyebrow"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											},
+											"tone-muted": {
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"cta__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h1"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"cta__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											},
+											"tone-muted": {
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "Closing band for a bakery taking cake orders",
+			"props": {
+				"eyebrow": "Celebration cakes",
+				"heading": "Order a cake five days ahead",
+				"lead": "Choose the sponge, filling and lettering online, then collect it from the shop from 8am.",
+				"primaryLabel": "Order a cake",
+				"secondaryLabel": "See this week’s flavours"
+			}
+		}
+	]
 }

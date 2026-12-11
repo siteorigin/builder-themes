@@ -464,6 +464,67 @@ ${ALL_PANELS()}
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
-/** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
-export const BARROW_BASE_CSS = `/* Foundation theme base styles */
-${SHARED_BASE_CSS}`;
+
+/**
+ * Barrow's shop skin. The Builder's runtime draws the product card, price, options, purchase row, gallery and filters
+ * with its own plain markup and styles; this is how Barrow dresses them wherever a Shop section is placed, so a card
+ * looks like Barrow's on any Shop section. Each rule repeats its class to outweigh the runtime's own scoped rule.
+ * The product decision reads in order: picture, title, price, state, then the one action. The card's title link covers
+ * the whole card (the picture is never a second link), flat, with no shadow and a hairline-quiet picture ground.
+ */
+const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
+.shop-card.shop-card { position: relative; gap: var(--so-space-xs); }
+.shop-card__body.shop-card__body { gap: 0.125rem; }
+.shop-card__image.shop-card__image { border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
+.shop-card__link.shop-card__link::after { content: ''; position: absolute; inset: 0; }
+.shop-card__link.shop-card__link { text-decoration: none; }
+@media (hover: hover) { .shop-card__link.shop-card__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
+.shop-card__link.shop-card__link:focus-visible { outline: none; }
+.shop-card:has(.shop-card__link:focus-visible) .shop-card__image { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }
+.shop-card__vendor.shop-card__vendor { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+.shop-card__status.shop-card__status { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+.shop-card .shop-price { font-size: var(--so-text-body-size); font-weight: 600; }
+.shop-card .shop-price__now { font-weight: 600; }
+.shop-price__was.shop-price__was { color: var(--so-color-muted); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
+.shop-card__badge.shop-card__badge {
+  inset-block-start: var(--so-space-xs); inset-inline-start: var(--so-space-xs); padding: 0.2em 0.55em; border: 1px solid var(--so-color-border);
+  border-radius: var(--so-radius-sm); background: var(--so-color-background); color: var(--so-color-text);
+  font-size: var(--so-text-eyebrow-size); font-weight: 500; letter-spacing: 0.02em; line-height: 1.3;
+}
+.shop-card__add.shop-card__add { position: relative; z-index: 1; width: 100%; min-height: 44px; }
+.shop-card__add.shop-card__add.so-btn--secondary { border-color: var(--so-color-text); color: var(--so-color-text); }
+
+/* Options: exposed buttons, never hidden in a dropdown. The chosen one is filled and heavier, so it never relies on colour. */
+.shop-options__legend.shop-options__legend { font-size: var(--so-text-small-size); font-weight: 600; }
+.shop-options__chosen.shop-options__chosen { color: var(--so-color-muted); }
+.shop-options__value.shop-options__value { border-color: var(--so-color-muted); border-radius: var(--so-radius-sm); min-width: 44px; justify-content: center; padding: 0.5rem 0.9rem; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+@media (hover: hover) { .shop-options__value.shop-options__value:hover { border-color: var(--so-color-text); } }
+.shop-options__value.shop-options__value:has(input:checked) { border-color: var(--so-color-text); background: var(--so-color-text); color: var(--so-color-background); box-shadow: none; font-weight: 600; }
+.shop-options__value--off.shop-options__value--off { border-style: dashed; color: var(--so-color-muted); }
+.shop-options__value--off.shop-options__value--off:has(input:checked) { background: var(--so-color-surface-alt); color: var(--so-color-text); border-style: dashed; border-color: var(--so-color-text); }
+.shop-options__swatch.shop-options__swatch { border-radius: var(--so-radius-sm); }
+.shop-options__select.shop-options__select { border-radius: var(--so-radius-sm); }
+
+/* The purchase row: the quantity beside one full-width action. */
+.shop-buy__button.shop-buy__button { min-height: 48px; }
+.shop-buy__quantity.shop-buy__quantity { border-radius: var(--so-radius-sm); border-color: var(--so-color-muted); }
+.shop-buy__stock.shop-buy__stock { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+
+/* Gallery: the picture on a quiet ground, a thumbnail strip with the current picture ringed. */
+.shop-gallery__image.shop-gallery__image { border-radius: var(--so-radius-sm); }
+.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 64px; height: 80px; border-color: var(--so-color-border); border-radius: var(--so-radius-sm); }
+.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-color-text); outline-offset: 1px; }
+
+/* Filters: a quiet column of labelled groups, each set off by a hairline, with counts beside every value. */
+.shop-filters__group.shop-filters__group { padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-color-border); }
+.shop-filters__legend.shop-filters__legend { margin-block-end: var(--so-space-2xs); font-size: var(--so-text-small-size); font-weight: 600; }
+.shop-filters__option.shop-filters__option { min-height: 36px; font-size: var(--so-text-small-size); }
+.shop-filters__option input { accent-color: var(--so-color-brand); width: 1.1rem; height: 1.1rem; }
+.shop-filters__count.shop-filters__count { color: var(--so-color-muted); font-variant-numeric: tabular-nums; }
+.shop-filters__price.shop-filters__price input, .shop-filters__sort.shop-filters__sort select { border-radius: var(--so-radius-sm); border-color: var(--so-color-muted); }
+`;
+
+/** Barrow base stylesheet: reset, document defaults, shared primitive styles and the shop skin. */
+export const BARROW_BASE_CSS = `/* Barrow theme base styles */
+${SHARED_BASE_CSS}
+${SHOP_SKIN}`;

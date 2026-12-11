@@ -20,7 +20,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Downloads"
+			"default": "Before your first visit",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,7 +63,7 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "File name",
+					"default": "Price list",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -70,7 +71,7 @@
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP."
+					"description": "Shown in the file’s tile, such as PDF, DOCX or ZIP. Four letters fit."
 				},
 				"size": {
 					"type": "string",
@@ -97,10 +98,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First file",
+					"title": "Fees and stages, 2026",
 					"format": "PDF",
 					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"description": "What each stage costs, what it includes and when it is invoiced.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -108,10 +109,10 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second file",
+					"title": "Room-by-room brief",
 					"format": "DOCX",
 					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
+					"description": "Fill it in before the visit, or bring it with you.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -119,7 +120,7 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third file",
+					"title": "A sample set of drawings",
 					"format": "PDF",
 					"size": "2.4 MB",
 					"description": "",
@@ -178,6 +179,21 @@
 									"children": [
 										{
 											"kind": "element",
+											"id": "tile",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-format",
+													"tag": "span",
+													"text": {
+														"$item": "format"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
 											"id": "md-card",
 											"tag": "div",
 											"link": {
@@ -191,21 +207,6 @@
 													"text": {
 														"$item": "title"
 													}
-												},
-												{
-													"kind": "element",
-													"id": "tile",
-													"tag": "p",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-format",
-															"tag": "span",
-															"text": {
-																"$item": "format"
-															}
-														}
-													]
 												},
 												{
 													"kind": "text",
@@ -317,5 +318,33 @@
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "A restaurant’s menus, beside its opening hours",
+			"props": {
+				"heading": "Menus",
+				"files": [
+					{
+						"title": "Lunch, Tuesday to Saturday",
+						"format": "PDF",
+						"size": "220 KB",
+						"description": ""
+					},
+					{
+						"title": "Dinner",
+						"format": "PDF",
+						"size": "310 KB",
+						"description": "Changes with the season; this one runs to the end of March."
+					},
+					{
+						"title": "Allergens for every dish",
+						"format": "PDF",
+						"size": "95 KB",
+						"description": ""
+					}
+				]
+			}
+		}
+	],
 	"insertAs": "element"
 }

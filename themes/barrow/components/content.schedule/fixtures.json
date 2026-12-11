@@ -1,374 +1,701 @@
 {
-	"long-copy": {
-		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"items": [
-				{
-					"id": "item-1",
-					"day": "",
-					"time": "10:00 am – 12:30 pm",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"details": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"place": "A much longer place name"
-				},
-				{
-					"id": "item-2",
-					"day": "First day",
-					"time": "9:00",
-					"title": "Second item",
-					"details": "A sentence or two about the second item.",
-					"place": ""
-				}
-			]
-		}
-	},
-	"one-item": {
-		"props": {
-			"items": [
-				{
-					"id": "item-1",
-					"day": "",
-					"time": "9:00",
-					"title": "Only item",
-					"details": "",
-					"place": ""
-				}
-			]
-		}
-	},
-	"full-list": {
-		"props": {
-			"items": [
-				{
-					"id": "item-1",
-					"day": "First day",
-					"time": "8:00",
-					"title": "Item 1",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-2",
-					"day": "First day",
-					"time": "8:30",
-					"title": "Item 2",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-3",
-					"day": "First day",
-					"time": "9:00",
-					"title": "Item 3",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-4",
-					"day": "First day",
-					"time": "9:30",
-					"title": "Item 4",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-5",
-					"day": "First day",
-					"time": "10:00",
-					"title": "Item 5",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-6",
-					"day": "First day",
-					"time": "10:30",
-					"title": "Item 6",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-7",
-					"day": "First day",
-					"time": "11:00",
-					"title": "Item 7",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-8",
-					"day": "First day",
-					"time": "11:30",
-					"title": "Item 8",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-9",
-					"day": "First day",
-					"time": "12:00",
-					"title": "Item 9",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-10",
-					"day": "First day",
-					"time": "12:30",
-					"title": "Item 10",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-11",
-					"day": "First day",
-					"time": "13:00",
-					"title": "Item 11",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-12",
-					"day": "First day",
-					"time": "13:30",
-					"title": "Item 12",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-13",
-					"day": "First day",
-					"time": "14:00",
-					"title": "Item 13",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-14",
-					"day": "First day",
-					"time": "14:30",
-					"title": "Item 14",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-15",
-					"day": "First day",
-					"time": "15:00",
-					"title": "Item 15",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-16",
-					"day": "First day",
-					"time": "15:30",
-					"title": "Item 16",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-17",
-					"day": "First day",
-					"time": "16:00",
-					"title": "Item 17",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-18",
-					"day": "First day",
-					"time": "16:30",
-					"title": "Item 18",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-19",
-					"day": "First day",
-					"time": "17:00",
-					"title": "Item 19",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-20",
-					"day": "First day",
-					"time": "17:30",
-					"title": "Item 20",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-21",
-					"day": "Second day",
-					"time": "8:00",
-					"title": "Item 21",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-22",
-					"day": "Second day",
-					"time": "8:30",
-					"title": "Item 22",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-23",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Item 23",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-24",
-					"day": "Second day",
-					"time": "9:30",
-					"title": "Item 24",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-25",
-					"day": "Second day",
-					"time": "10:00",
-					"title": "Item 25",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-26",
-					"day": "Second day",
-					"time": "10:30",
-					"title": "Item 26",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-27",
-					"day": "Second day",
-					"time": "11:00",
-					"title": "Item 27",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-28",
-					"day": "Second day",
-					"time": "11:30",
-					"title": "Item 28",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-29",
-					"day": "Second day",
-					"time": "12:00",
-					"title": "Item 29",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-30",
-					"day": "Second day",
-					"time": "12:30",
-					"title": "Item 30",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-31",
-					"day": "Second day",
-					"time": "13:00",
-					"title": "Item 31",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-32",
-					"day": "Second day",
-					"time": "13:30",
-					"title": "Item 32",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-33",
-					"day": "Second day",
-					"time": "14:00",
-					"title": "Item 33",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-34",
-					"day": "Second day",
-					"time": "14:30",
-					"title": "Item 34",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-35",
-					"day": "Second day",
-					"time": "15:00",
-					"title": "Item 35",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-36",
-					"day": "Second day",
-					"time": "15:30",
-					"title": "Item 36",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-37",
-					"day": "Second day",
-					"time": "16:00",
-					"title": "Item 37",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-38",
-					"day": "Second day",
-					"time": "16:30",
-					"title": "Item 38",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-39",
-					"day": "Second day",
-					"time": "17:00",
-					"title": "Item 39",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-40",
-					"day": "Second day",
-					"time": "17:30",
-					"title": "Item 40",
-					"details": "",
-					"place": ""
-				}
-			]
-		}
-	},
-	"empty": {
-		"props": {
-			"eyebrow": "",
-			"lead": "",
-			"items": []
-		}
-	}
+  "conference-one-day": {
+    "props": {
+      "eyebrow": "Programme",
+      "heading": "Agenda",
+      "lead": "All talks are in the main hall and are recorded.",
+      "items": [
+        {
+          "time": "8:30",
+          "title": "Registration and coffee",
+          "place": "Foyer"
+        },
+        {
+          "time": "9:15–9:30",
+          "title": "Welcome",
+          "details": "Housekeeping and the day ahead."
+        },
+        {
+          "time": "9:30–10:15",
+          "title": "Opening talk: what a small museum learned from its visitors"
+        },
+        {
+          "time": "10:30–12:00",
+          "title": "Workshops",
+          "details": "Choose one when you register.",
+          "place": "Rooms 1 to 3"
+        },
+        {
+          "time": "12:00–13:00",
+          "title": "Lunch",
+          "place": "Courtyard"
+        },
+        {
+          "time": "13:00–14:30",
+          "title": "Panel: running events on a small budget"
+        },
+        {
+          "time": "15:00",
+          "title": "Close"
+        }
+      ],
+      "actionLabel": "Register"
+    }
+  },
+  "wedding-inverse": {
+    "props": {
+      "eyebrow": "Saturday 6 September",
+      "heading": "Order of the day",
+      "lead": "",
+      "items": [
+        {
+          "time": "13:30",
+          "title": "Guests arrive",
+          "place": "St Mary's Church"
+        },
+        {
+          "time": "14:00",
+          "title": "Ceremony"
+        },
+        {
+          "time": "15:00",
+          "title": "Drinks and photographs",
+          "place": "The Old Barn, garden"
+        },
+        {
+          "time": "17:00",
+          "title": "Wedding breakfast",
+          "place": "The Old Barn"
+        },
+        {
+          "time": "20:00",
+          "title": "Evening guests and dancing"
+        },
+        {
+          "time": "Midnight",
+          "title": "Carriages"
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "heading": "Everything that happens across the long weekend of the annual neighbourhood arts and makers festival",
+      "items": [
+        {
+          "day": "Saturday, the first day of the festival weekend",
+          "time": "10:00 am – 12:30 pm, then again from 2:00 pm",
+          "title": "An unusually long session title that runs over two or three lines on a phone to check the rail holds",
+          "details": "A long description that keeps going so the details wrap several times and the hairline beside it keeps running down the side of the item without a break.",
+          "place": "The large marquee on the village green, beside the church"
+        },
+        {
+          "day": "Saturday, the first day of the festival weekend",
+          "time": "All day",
+          "title": "Stalls"
+        },
+        {
+          "time": "",
+          "title": "An item with no time"
+        }
+      ]
+    }
+  },
+  "one-item": {
+    "props": {
+      "items": [
+        {
+          "time": "19:00",
+          "title": "Opening night",
+          "place": "Main stage"
+        }
+      ]
+    }
+  },
+  "empty": {
+    "props": {
+      "items": []
+    }
+  },
+  "japanese": {
+    "props": {
+      "eyebrow": "オープンスタジオ",
+      "heading": "週末のスケジュール",
+      "lead": "トーク、素材の展示、デザイナーとの無料相談を二日間にわたって行います。",
+      "items": [
+        {
+          "day": "6月14日（土）",
+          "time": "10:00",
+          "title": "開場",
+          "place": "フロントルーム"
+        },
+        {
+          "day": "6月14日（土）",
+          "time": "10:30–11:15",
+          "title": "小さな部屋を広く使う",
+          "details": "収納、光、家具の選び方についての短いトークです。",
+          "place": "スタジオ"
+        },
+        {
+          "day": "6月15日（日）",
+          "time": "11:00–11:45",
+          "title": "キッチンの計画",
+          "place": "スタジオ"
+        }
+      ]
+    }
+  },
+  "muted": {
+    "props": {},
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "full-eighty": {
+    "props": {
+      "heading": "Festival programme",
+      "lead": "",
+      "items": [
+        {
+          "day": "Friday",
+          "time": "8:00",
+          "title": "Session 1",
+          "place": "Hall A"
+        },
+        {
+          "day": "Friday",
+          "time": "8:30",
+          "title": "Session 2",
+          "place": "Hall B"
+        },
+        {
+          "day": "Friday",
+          "time": "9:00",
+          "title": "Session 3",
+          "place": "Hall C"
+        },
+        {
+          "day": "Friday",
+          "time": "9:30",
+          "title": "Session 4",
+          "place": "Hall A"
+        },
+        {
+          "day": "Friday",
+          "time": "10:00",
+          "title": "Session 5",
+          "place": "Hall B"
+        },
+        {
+          "day": "Friday",
+          "time": "10:30",
+          "title": "Session 6",
+          "place": "Hall C"
+        },
+        {
+          "day": "Friday",
+          "time": "11:00",
+          "title": "Session 7",
+          "place": "Hall A"
+        },
+        {
+          "day": "Friday",
+          "time": "11:30",
+          "title": "Session 8",
+          "place": "Hall B"
+        },
+        {
+          "day": "Friday",
+          "time": "12:00",
+          "title": "Session 9",
+          "place": "Hall C"
+        },
+        {
+          "day": "Friday",
+          "time": "12:30",
+          "title": "Session 10",
+          "place": "Hall A"
+        },
+        {
+          "day": "Friday",
+          "time": "13:00",
+          "title": "Session 11",
+          "place": "Hall B"
+        },
+        {
+          "day": "Friday",
+          "time": "13:30",
+          "title": "Session 12",
+          "place": "Hall C"
+        },
+        {
+          "day": "Friday",
+          "time": "14:00",
+          "title": "Session 13",
+          "place": "Hall A"
+        },
+        {
+          "day": "Friday",
+          "time": "14:30",
+          "title": "Session 14",
+          "place": "Hall B"
+        },
+        {
+          "day": "Friday",
+          "time": "15:00",
+          "title": "Session 15",
+          "place": "Hall C"
+        },
+        {
+          "day": "Friday",
+          "time": "15:30",
+          "title": "Session 16",
+          "place": "Hall A"
+        },
+        {
+          "day": "Friday",
+          "time": "16:00",
+          "title": "Session 17",
+          "place": "Hall B"
+        },
+        {
+          "day": "Friday",
+          "time": "16:30",
+          "title": "Session 18",
+          "place": "Hall C"
+        },
+        {
+          "day": "Friday",
+          "time": "17:00",
+          "title": "Session 19",
+          "place": "Hall A"
+        },
+        {
+          "day": "Friday",
+          "time": "17:30",
+          "title": "Session 20",
+          "place": "Hall B"
+        },
+        {
+          "day": "Friday",
+          "time": "18:00",
+          "title": "Session 21",
+          "place": "Hall C"
+        },
+        {
+          "day": "Friday",
+          "time": "18:30",
+          "title": "Session 22",
+          "place": "Hall A"
+        },
+        {
+          "day": "Friday",
+          "time": "19:00",
+          "title": "Session 23",
+          "place": "Hall B"
+        },
+        {
+          "day": "Friday",
+          "time": "19:30",
+          "title": "Session 24",
+          "place": "Hall C"
+        },
+        {
+          "day": "Friday",
+          "time": "20:00",
+          "title": "Session 25",
+          "place": "Hall A"
+        },
+        {
+          "day": "Friday",
+          "time": "20:30",
+          "title": "Session 26",
+          "place": "Hall B"
+        },
+        {
+          "day": "Friday",
+          "time": "21:00",
+          "title": "Session 27",
+          "place": "Hall C"
+        },
+        {
+          "day": "Saturday",
+          "time": "8:00",
+          "title": "Session 28",
+          "place": "Hall A"
+        },
+        {
+          "day": "Saturday",
+          "time": "8:30",
+          "title": "Session 29",
+          "place": "Hall B"
+        },
+        {
+          "day": "Saturday",
+          "time": "9:00",
+          "title": "Session 30",
+          "place": "Hall C"
+        },
+        {
+          "day": "Saturday",
+          "time": "9:30",
+          "title": "Session 31",
+          "place": "Hall A"
+        },
+        {
+          "day": "Saturday",
+          "time": "10:00",
+          "title": "Session 32",
+          "place": "Hall B"
+        },
+        {
+          "day": "Saturday",
+          "time": "10:30",
+          "title": "Session 33",
+          "place": "Hall C"
+        },
+        {
+          "day": "Saturday",
+          "time": "11:00",
+          "title": "Session 34",
+          "place": "Hall A"
+        },
+        {
+          "day": "Saturday",
+          "time": "11:30",
+          "title": "Session 35",
+          "place": "Hall B"
+        },
+        {
+          "day": "Saturday",
+          "time": "12:00",
+          "title": "Session 36",
+          "place": "Hall C"
+        },
+        {
+          "day": "Saturday",
+          "time": "12:30",
+          "title": "Session 37",
+          "place": "Hall A"
+        },
+        {
+          "day": "Saturday",
+          "time": "13:00",
+          "title": "Session 38",
+          "place": "Hall B"
+        },
+        {
+          "day": "Saturday",
+          "time": "13:30",
+          "title": "Session 39",
+          "place": "Hall C"
+        },
+        {
+          "day": "Saturday",
+          "time": "14:00",
+          "title": "Session 40",
+          "place": "Hall A"
+        },
+        {
+          "day": "Saturday",
+          "time": "14:30",
+          "title": "Session 41",
+          "place": "Hall B"
+        },
+        {
+          "day": "Saturday",
+          "time": "15:00",
+          "title": "Session 42",
+          "place": "Hall C"
+        },
+        {
+          "day": "Saturday",
+          "time": "15:30",
+          "title": "Session 43",
+          "place": "Hall A"
+        },
+        {
+          "day": "Saturday",
+          "time": "16:00",
+          "title": "Session 44",
+          "place": "Hall B"
+        },
+        {
+          "day": "Saturday",
+          "time": "16:30",
+          "title": "Session 45",
+          "place": "Hall C"
+        },
+        {
+          "day": "Saturday",
+          "time": "17:00",
+          "title": "Session 46",
+          "place": "Hall A"
+        },
+        {
+          "day": "Saturday",
+          "time": "17:30",
+          "title": "Session 47",
+          "place": "Hall B"
+        },
+        {
+          "day": "Saturday",
+          "time": "18:00",
+          "title": "Session 48",
+          "place": "Hall C"
+        },
+        {
+          "day": "Saturday",
+          "time": "18:30",
+          "title": "Session 49",
+          "place": "Hall A"
+        },
+        {
+          "day": "Saturday",
+          "time": "19:00",
+          "title": "Session 50",
+          "place": "Hall B"
+        },
+        {
+          "day": "Saturday",
+          "time": "19:30",
+          "title": "Session 51",
+          "place": "Hall C"
+        },
+        {
+          "day": "Saturday",
+          "time": "20:00",
+          "title": "Session 52",
+          "place": "Hall A"
+        },
+        {
+          "day": "Saturday",
+          "time": "20:30",
+          "title": "Session 53",
+          "place": "Hall B"
+        },
+        {
+          "day": "Saturday",
+          "time": "21:00",
+          "title": "Session 54",
+          "place": "Hall C"
+        },
+        {
+          "day": "Sunday",
+          "time": "8:00",
+          "title": "Session 55",
+          "place": "Hall A"
+        },
+        {
+          "day": "Sunday",
+          "time": "8:30",
+          "title": "Session 56",
+          "place": "Hall B"
+        },
+        {
+          "day": "Sunday",
+          "time": "9:00",
+          "title": "Session 57",
+          "place": "Hall C"
+        },
+        {
+          "day": "Sunday",
+          "time": "9:30",
+          "title": "Session 58",
+          "place": "Hall A"
+        },
+        {
+          "day": "Sunday",
+          "time": "10:00",
+          "title": "Session 59",
+          "place": "Hall B"
+        },
+        {
+          "day": "Sunday",
+          "time": "10:30",
+          "title": "Session 60",
+          "place": "Hall C"
+        },
+        {
+          "day": "Sunday",
+          "time": "11:00",
+          "title": "Session 61",
+          "place": "Hall A"
+        },
+        {
+          "day": "Sunday",
+          "time": "11:30",
+          "title": "Session 62",
+          "place": "Hall B"
+        },
+        {
+          "day": "Sunday",
+          "time": "12:00",
+          "title": "Session 63",
+          "place": "Hall C"
+        },
+        {
+          "day": "Sunday",
+          "time": "12:30",
+          "title": "Session 64",
+          "place": "Hall A"
+        },
+        {
+          "day": "Sunday",
+          "time": "13:00",
+          "title": "Session 65",
+          "place": "Hall B"
+        },
+        {
+          "day": "Sunday",
+          "time": "13:30",
+          "title": "Session 66",
+          "place": "Hall C"
+        },
+        {
+          "day": "Sunday",
+          "time": "14:00",
+          "title": "Session 67",
+          "place": "Hall A"
+        },
+        {
+          "day": "Sunday",
+          "time": "14:30",
+          "title": "Session 68",
+          "place": "Hall B"
+        },
+        {
+          "day": "Sunday",
+          "time": "15:00",
+          "title": "Session 69",
+          "place": "Hall C"
+        },
+        {
+          "day": "Sunday",
+          "time": "15:30",
+          "title": "Session 70",
+          "place": "Hall A"
+        },
+        {
+          "day": "Sunday",
+          "time": "16:00",
+          "title": "Session 71",
+          "place": "Hall B"
+        },
+        {
+          "day": "Sunday",
+          "time": "16:30",
+          "title": "Session 72",
+          "place": "Hall C"
+        },
+        {
+          "day": "Sunday",
+          "time": "17:00",
+          "title": "Session 73",
+          "place": "Hall A"
+        },
+        {
+          "day": "Sunday",
+          "time": "17:30",
+          "title": "Session 74",
+          "place": "Hall B"
+        },
+        {
+          "day": "Sunday",
+          "time": "18:00",
+          "title": "Session 75",
+          "place": "Hall C"
+        },
+        {
+          "day": "Sunday",
+          "time": "18:30",
+          "title": "Session 76",
+          "place": "Hall A"
+        },
+        {
+          "day": "Sunday",
+          "time": "19:00",
+          "title": "Session 77",
+          "place": "Hall B"
+        },
+        {
+          "day": "Sunday",
+          "time": "19:30",
+          "title": "Session 78",
+          "place": "Hall C"
+        },
+        {
+          "day": "Sunday",
+          "time": "20:00",
+          "title": "Session 79",
+          "place": "Hall A"
+        },
+        {
+          "day": "Sunday",
+          "time": "20:30",
+          "title": "Session 80",
+          "place": "Hall B"
+        }
+      ]
+    }
+  },
+  "reordered-days": {
+    "props": {
+      "heading": "The late shift",
+      "lead": "",
+      "items": [
+        {
+          "day": "Saturday",
+          "time": "23:30",
+          "title": "Last set"
+        },
+        {
+          "day": "Sunday",
+          "time": "00:15",
+          "title": "Silent disco"
+        },
+        {
+          "day": "",
+          "time": "After the talk",
+          "title": "Questions in the bar"
+        },
+        {
+          "day": "Saturday",
+          "time": "23:45",
+          "title": "An item moved after Sunday's"
+        }
+      ]
+    }
+  },
+  "arabic": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "البرنامج",
+      "heading": "جدول اليوم",
+      "lead": "تقام جميع الجلسات في القاعة الرئيسية.",
+      "items": [
+        {
+          "day": "السبت",
+          "time": "10:30–11:15",
+          "title": "افتتاح المعرض وجولة قصيرة مع المصممين في الاستوديو",
+          "details": "تعرف على المشاريع الأخيرة واطرح أسئلتك.",
+          "place": "القاعة الرئيسية بجانب المدخل الشرقي"
+        },
+        {
+          "day": "السبت",
+          "time": "12:00",
+          "title": "استراحة الغداء"
+        },
+        {
+          "day": "الأحد",
+          "time": "9:00–9:45",
+          "title": "تخطيط المطبخ",
+          "place": "الاستوديو"
+        }
+      ]
+    }
+  }
 }

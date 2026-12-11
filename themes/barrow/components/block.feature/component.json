@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link pinned to its foot, so the links in a row of cards line up. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": "ruler"
 		},
 		"image": {
 			"type": "image",
@@ -33,7 +33,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
+			"default": "Two-hour site visit",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,13 +71,13 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
+			"default": "Fixed fee",
 			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "We measure every room, photograph what is there and talk through how you use the space, then send a written summary within the week.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -247,6 +247,9 @@
 			"label": "Link"
 		}
 	},
+	"clippedPictures": [
+		"image"
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -265,5 +268,17 @@
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "A bakery explaining next-day collection, in a row of three services",
+			"props": {
+				"icon": "clock",
+				"title": "Order by 2pm, collect tomorrow",
+				"badge": "",
+				"description": "Choose loaves and pastries online before 2pm and we bake them overnight. Collect from Market Street from 7am.",
+				"linkLabel": "Start an order"
+			}
+		}
+	],
 	"insertAs": "element"
 }

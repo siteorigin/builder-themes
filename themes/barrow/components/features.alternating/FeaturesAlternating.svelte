@@ -1,20 +1,18 @@
 <script>
 	/**
-	 * Alternating rows, plain: an eyebrow, a heading and supporting copy, then a list of rows, each an eyebrow, a title,
-	 * text and an optional link with a large picture after them, or before them where the row puts its picture at the
-	 * start (a modifier class on the row as well). The picture shape is a modifier class on the section for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Alternating rows: each feature a framed picture beside its copy, the copy taking five of twelve columns (or the
+	 * share the owner sets) and the picture the rest, on the side the row chooses, so a page of them zigzags. On a phone the picture always follows the text.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How we work',
+		heading = 'From the first visit to the last cushion',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
-		items,
+		lead = 'Most projects take six to ten weeks from the first meeting to final drawings. This is what happens along the way.',
+		items = [],
 		variant_tone = 'default',
 		variant_shape = 'default',
 		so_text,
@@ -26,8 +24,8 @@
 		class: className = ''
 	} = $props();
 
-	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -37,7 +35,14 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, so_o?.root, className]}
+	class={[
+		'alternating',
+		'so-section',
+		`alternating--tone-${variant_tone}`,
+		`alternating--shape-${variant_shape}`,
+		so_o?.root,
+		className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['alternating__inner', so_o?.container]}>
@@ -45,74 +50,222 @@
 			<div class={['alternating__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<ul class={['alternating__rows', so_o?.rows]}>
-				{#each items as item (item.id)}
-					{@const pictureFirst = item.side === 'start'}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+		<ul class={['alternating__rows', so_o?.rows]}>
+			{#each items as item (item.id)}
+				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start', so_o?.row, so_oi?.[item.id]?.row]}>
+					<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
+						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+						{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+						{#if has(item.linkLabel)}
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 						{/if}
-						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-							{#if has(item.linkLabel)}
-								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
-							{/if}
-						</div>
-						{#if !pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-						{/if}
-					</li>
-				{/each}
-			</ul>
-		{/if}
+					</div>
+					<figure class="alternating__frame">
+						<SoImage
+							image={item.image}
+							sizes="(min-width: 1024px) 700px, (min-width: 768px) 100vw, 100vw"
+							fallbackAlt=""
+							class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}
+						/>
+					</figure>
+				</li>
+			{/each}
+		</ul>
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.alternating--tone-default) {
-		background-color: var(--so-color-background);
+	.alternating {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.alternating--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.alternating:where(.alternating--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.alternating--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.alternating:where(.alternating--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Rows' split: how many of twelve columns each row's copy takes beside its picture. Plainly: side by side from
-	 * tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.alternating__rows) {
-		--alternating-split: 5;
+
+	.alternating__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-3xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
+
+	.alternating__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.alternating__eyebrow,
+	.alternating__row-eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.alternating--tone-inverse) .alternating__eyebrow,
+	:where(.alternating--tone-inverse) .alternating__row-eyebrow {
+		color: var(--so-color-accent);
+	}
+	.alternating__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.alternating__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.alternating--tone-inverse) .alternating__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+	}
+
+	/* The Rows part. Its split is how many of twelve columns each row's copy takes beside its picture from desktop up. */
+	.alternating__rows {
+		--alternating-split: 5;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-3xl);
+	}
+	.alternating__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		row-gap: var(--so-space-lg);
+	}
+
+	.alternating__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		min-width: 0;
+	}
+	.alternating__row-eyebrow {
+		margin-block-end: var(--so-space-xs);
+	}
+	.alternating__title {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.alternating__text {
+		margin-block-start: var(--so-space-sm);
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+		white-space: pre-line;
+	}
+	:where(.alternating--tone-inverse) .alternating__text {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+	}
+	:where(.alternating__copy) :global(.alternating__link) {
+		justify-content: start;
+		width: fit-content;
+		min-height: 44px;
+		margin-block-start: var(--so-space-sm);
+		text-align: start;
+	}
+
+	/* The picture sits in a faint frame of the text colour, which shows while it loads and round a transparent one. */
+	.alternating__frame {
+		min-width: 0;
+		overflow: clip;
+		border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+		border-radius: var(--so-radius-lg);
+		background: color-mix(in srgb, currentColor 4%, transparent);
+	}
+	:where(.alternating__frame) :global(.alternating__picture) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+	:where(.alternating--shape-square .alternating__frame) :global(.alternating__picture) {
+		aspect-ratio: 1 / 1;
+	}
+	:where(.alternating--shape-wide .alternating__frame) :global(.alternating__picture) {
+		aspect-ratio: 16 / 9;
+	}
+
 	@media (min-width: 768px) {
-		:where(.alternating__row) {
-			display: flex;
+		.alternating__rows {
+			gap: var(--so-space-section);
 		}
-		:where(.alternating__row > .alternating__copy) {
-			flex: var(--alternating-split) 1 0;
-			min-width: 0;
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.alternating__row {
+			row-gap: var(--so-space-xl);
 		}
-		:where(.alternating__row) :global(:where(.alternating__picture)) {
-			flex: calc(12 - var(--alternating-split)) 1 0;
-			min-width: 0;
+	}
+
+	/* From desktop the row lies on the site's grid: the copy takes its share of twelve of its columns (five by default)
+	   and the picture the rest, on the side the row chose, a grid gutter apart, so both edges fall on the page's grid
+	   lines. The copy's share is rounded once to whole columns, never all of them, and the picture takes the rest
+	   beside it, so on any column count the two fill one row (a one-column site splits in halves). */
+	@media (min-width: 1024px) {
+		.alternating__lead {
+			margin-block-start: var(--so-space-md);
+		}
+		.alternating__row {
+			--alternating-columns: max(2, var(--so-grid-columns));
+			--alternating-span: round(max(1, min(var(--alternating-columns) - 1, var(--alternating-columns) * var(--alternating-split) / 12)), 1);
+			--alternating-line: calc(var(--alternating-span) + 1);
+			grid-template-columns: repeat(var(--alternating-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.alternating__row:where(.alternating__row--frame-start) {
+			--alternating-line: calc(var(--alternating-columns) - var(--alternating-span) + 1);
+		}
+		.alternating__copy {
+			grid-column: 1 / var(--alternating-line);
+		}
+		.alternating__frame {
+			grid-column: var(--alternating-line) / -1;
+		}
+		:where(.alternating__row--frame-start) > .alternating__frame {
+			order: -1;
+			grid-column: 1 / var(--alternating-line);
+		}
+		:where(.alternating__row--frame-start) > .alternating__copy {
+			grid-column: var(--alternating-line) / -1;
 		}
 	}
 </style>

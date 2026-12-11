@@ -1,103 +1,670 @@
 {
-	"long-copy": {
-		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"body": [
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-						}
-					]
-				},
-				{
-					"type": "h3",
-					"spans": [
-						{
-							"text": "A subheading inside the text"
-						}
-					]
-				},
-				{
-					"type": "ul",
-					"items": [
-						[
-							{
-								"text": "A first point in a list"
-							}
-						],
-						[
-							{
-								"text": "A second point, a little longer than the first"
-							}
-						],
-						[
-							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
-							}
-						]
-					]
-				}
-			],
-			"actionLabel": "An action",
-			"actionLink": {
-				"type": "url",
-				"target": "https://example.com/action"
-			},
-			"linkLabel": "A text link",
-			"link": {
-				"type": "url",
-				"target": "https://example.com/link"
-			},
-			"points": [
-				{
-					"id": "item-1",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				},
-				{
-					"id": "item-2",
-					"text": "Second point worth checking off"
-				},
-				{
-					"id": "item-3",
-					"text": "Third point worth checking off"
-				},
-				{
-					"id": "item-4",
-					"text": "Fourth point worth checking off"
-				},
-				{
-					"id": "item-5",
-					"text": "Fifth point worth checking off"
-				},
-				{
-					"id": "item-6",
-					"text": "Sixth point worth checking off"
-				}
-			]
-		}
-	},
-	"one-item": {
-		"props": {
-			"points": [
-				{
-					"id": "item-1",
-					"text": "First point worth checking off"
-				}
-			]
-		}
-	},
-	"empty": {
-		"props": {
-			"points": []
-		}
-	}
+  "photo": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    }
+  },
+  "photo-end": {
+    "props": {
+      "eyebrow": "Kitchens",
+      "heading": "A kitchen drawn to the millimetre before a cabinet is ordered",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We measure twice, draw every run of units and price the joinery with the makers we trust, so the plan you approve is the kitchen you get."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Elevations of every wall, with sockets and lighting marked"
+        },
+        {
+          "text": "Samples of each finish to hold in your own light"
+        },
+        {
+          "text": "One fixed price for joinery, worktops and fitting"
+        }
+      ],
+      "image": {
+        "assetId": "@media:kitchen",
+        "alt": "A calm kitchen with timber cabinets and a stone worktop"
+      },
+      "actionLabel": "Plan your kitchen",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/kitchens"
+      },
+      "linkLabel": "See finished kitchens",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/work"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    }
+  },
+  "sized": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 6
+        }
+      },
+      "media": {
+        "base": {
+          "aspectRatio": "1/1"
+        }
+      },
+      "body": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      }
+    }
+  },
+  "clinic": {
+    "props": {
+      "eyebrow": "Emergency appointments",
+      "heading": "Toothache? Ring us first thing and we will fit you in.",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Brook Street Dental keeps time aside for emergency appointments every weekday, for registered patients and anyone passing through. Ring when we open at 8am and we will tell you when to come in."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Pain relief and a diagnosis at the first visit"
+        },
+        {
+          "text": "X-rays on site, with no referral needed"
+        },
+        {
+          "text": "£45 for the assessment, taken off any treatment that follows"
+        }
+      ],
+      "image": {
+        "assetId": "@media:person-2",
+        "alt": "Tom Reyes, one of the dentists at Brook Street Dental"
+      },
+      "actionLabel": "Call 020 7946 0321",
+      "actionLink": {
+        "type": "tel",
+        "target": "+442079460321"
+      },
+      "linkLabel": "What an emergency visit costs",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/fees"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    }
+  },
+  "workshop-dark": {
+    "props": {
+      "eyebrow": "Hartley & Sons, furniture makers",
+      "heading": "A table made to the size of your room",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Every table is drawn for the room it will stand in, then made by hand in our workshop outside Ludlow."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Oak, ash or walnut from managed English woods"
+        },
+        {
+          "text": "Benches and chairs made to match"
+        },
+        {
+          "text": "Eight to ten weeks from drawing to delivery"
+        }
+      ],
+      "image": {
+        "assetId": "@media:dining",
+        "alt": "A long oak dining table with rush-seated chairs under a linen pendant"
+      },
+      "actionLabel": "Ask for a drawing",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/commission"
+      },
+      "linkLabel": "See tables we have made",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/tables"
+      }
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "soft-bookshop": {
+    "props": {
+      "eyebrow": "Marlow Books",
+      "heading": "A chair by the window is yours for the afternoon",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Take any book from the shelves to the reading room upstairs. Buy it if you finish it; put it back if you do not."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Open until 8pm on Thursdays"
+        },
+        {
+          "text": "Tea and coffee from the counter downstairs"
+        }
+      ],
+      "image": {
+        "assetId": "@media:reading",
+        "alt": "A rust armchair beside a bookcase and a brass reading lamp"
+      },
+      "actionLabel": "Find the shop",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/visit"
+      },
+      "linkLabel": "",
+      "link": {
+        "type": "none",
+        "target": ""
+      }
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Renovations for listed and older homes, from survey to sign-off",
+      "heading": "We work with conservation officers, structural engineers and specialist plasterers so that an old house keeps its character while it gets the kitchen, heating and storage a family needs",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Older houses rarely have a straight wall or a standard window. We start with a measured survey and a conversation about what has to stay, then draw every change so it can be discussed with the council before anyone lifts a floorboard."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Where consent is needed we prepare the drawings and heritage statement, attend the site meeting and keep the schedule moving while the application is decided. "
+            },
+            {
+              "text": "Most applications take eight to ten weeks.",
+              "strong": true
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Measured surveys of every room, including the loft and cellar where they can be reached safely"
+        },
+        {
+          "text": "Drawings and a heritage statement prepared for listed building consent, with changes made until the conservation officer is satisfied"
+        },
+        {
+          "text": "Lime plaster, sash window and joinery repairs by specialists we have worked with for years"
+        },
+        {
+          "text": "Underfloor heating and insulation chosen so the old fabric can still breathe"
+        },
+        {
+          "text": "A weekly written update from the site lead, with photographs"
+        },
+        {
+          "text": "A final walk-round and a written list of anything still to finish"
+        }
+      ],
+      "image": {
+        "assetId": "@media:bedroom",
+        "alt": "A bedroom with linen bedding, a tall window behind sheer curtains and a brass wall lamp"
+      },
+      "actionLabel": "Arrange a survey of your house this spring",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/survey"
+      },
+      "linkLabel": "Read how listed building consent works",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/guides/consent"
+      }
+    }
+  },
+  "one-point": {
+    "props": {
+      "eyebrow": "Site visits",
+      "heading": "We come to you",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "A two-hour visit to walk each room with you, at a fixed fee."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Within twenty miles of the studio, with no travel charge"
+        }
+      ],
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A living room with a linen sofa and an oak coffee table"
+      },
+      "actionLabel": "Book a visit",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "linkLabel": "",
+      "link": {
+        "type": "none",
+        "target": ""
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "A room we finished last spring",
+      "body": [],
+      "points": [],
+      "actionLabel": "",
+      "linkLabel": "",
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A living room with a linen sofa, an oak coffee table and two abstract prints"
+      }
+    }
+  },
+  "no-image": {
+    "props": {
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "أسلوبنا",
+      "heading": "المشاريع الجيدة تبدأ بالإصغاء",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "قبل أن نرسم أي شيء نقضي صباحًا في منزلك، نتعرّف على طريقة عيشك وما يهمّك أكثر وما "
+            },
+            {
+              "text": "يسعدك الاستغناء عنه",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "زيارة أولى مدتها ساعتان برسوم ثابتة"
+        },
+        {
+          "text": "قائمة مكتوبة بالأولويات تحتفظ بها أيًّا كان من تختار"
+        },
+        {
+          "text": "المصمم الذي تلتقيه يتابع المشروع حتى التسليم"
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "عينات مواد ورسومات على طاولة الاستوديو"
+      },
+      "actionLabel": "احجز زيارة أولى",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "linkLabel": "المزيد عنّا",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "私たちの進め方",
+      "heading": "良い住まいづくりは、話を聞くことから始まります",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "図面を描く前に、まずご自宅で半日を過ごし、暮らし方や大切にしたいこと、手放してもよいものを伺います。"
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "固定料金で二時間の初回訪問"
+        },
+        {
+          "text": "どこに依頼されても使える優先事項のリスト"
+        },
+        {
+          "text": "最初に会う担当者が引き渡しまで担当します"
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "スタジオの机に広げた素材サンプルと図面"
+      },
+      "actionLabel": "初回訪問を予約する",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "linkLabel": "私たちについて",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    }
+  },
+  "split-least": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 4
+        }
+      }
+    }
+  },
+  "split-most-end": {
+    "props": {
+      "eyebrow": "Renovations for listed and older homes, from survey to sign-off",
+      "heading": "We work with conservation officers, structural engineers and specialist plasterers so that an old house keeps its character while it gets the kitchen, heating and storage a family needs",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Older houses rarely have a straight wall or a standard window. We start with a measured survey and a conversation about what has to stay, then draw every change so it can be discussed with the council before anyone lifts a floorboard."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Where consent is needed we prepare the drawings and heritage statement, attend the site meeting and keep the schedule moving while the application is decided. "
+            },
+            {
+              "text": "Most applications take eight to ten weeks.",
+              "strong": true
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Measured surveys of every room, including the loft and cellar where they can be reached safely"
+        },
+        {
+          "text": "Drawings and a heritage statement prepared for listed building consent, with changes made until the conservation officer is satisfied"
+        },
+        {
+          "text": "Lime plaster, sash window and joinery repairs by specialists we have worked with for years"
+        },
+        {
+          "text": "Underfloor heating and insulation chosen so the old fabric can still breathe"
+        },
+        {
+          "text": "A weekly written update from the site lead, with photographs"
+        },
+        {
+          "text": "A final walk-round and a written list of anything still to finish"
+        }
+      ],
+      "image": {
+        "assetId": "@media:bedroom",
+        "alt": "A bedroom with linen bedding, a tall window behind sheer curtains and a brass wall lamp"
+      },
+      "actionLabel": "Arrange a survey of your house this spring",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/survey"
+      },
+      "linkLabel": "Read how listed building consent works",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/guides/consent"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 8
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 8
+        }
+      }
+    }
+  },
+  "split-least-end": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
+            },
+            {
+              "text": "happily leave behind",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "Material samples and drawings spread across a studio table"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 4
+        }
+      }
+    }
+  }
 }

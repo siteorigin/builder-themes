@@ -18,20 +18,20 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "A short quote from a client, in their own words.",
+			"default": "We had a narrow terrace and no idea what to do with the back room. After the site visit we had a plan and a fixed fee, and ten weeks later a kitchen we actually cook in.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Client name",
+			"default": "Amelia Hart",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "What they had done",
+			"default": "Kitchen and dining room, Ashford",
 			"sampleDefault": true
 		},
 		"portrait": {
@@ -45,8 +45,8 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "CN",
-			"description": "Shown in place of the portrait when there is none.",
+			"default": "AH",
+			"description": "Shown in a disc in place of the portrait when there is none.",
 			"sampleDefault": true
 		},
 		"sourceLabel": {
@@ -66,7 +66,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quote: replace it with a client’s own words, used with their permission.",
+			"default": "A sample testimonial: replace it with a client’s own words, used with their permission.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -235,5 +235,16 @@
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "A bakery customer’s note about a wedding cake",
+			"props": {
+				"quote": "The lemon and elderflower cake fed sixty guests, arrived on time and perfectly level, and three people asked for the bakery’s name before the speeches.",
+				"name": "Ellie Marsh",
+				"role": "Wedding cake, June 2026",
+				"initials": "EM"
+			}
+		}
+	],
 	"insertAs": "element"
 }

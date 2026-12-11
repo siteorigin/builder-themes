@@ -1,17 +1,13 @@
 <script>
 	/**
-	 * Collection grid, plain: a heading and supporting copy, then the collections chosen (else the store's own list, up
-	 * to the number set), each with its picture and its title linked to its page. While the store is read, or when
-	 * nothing is found or it cannot be reached, it says so, with a button to try again. Its options (tone, and two,
-	 * three or four columns) are modifier classes for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Collection grid: the collections chosen, or the store’s own list, each linked to its page.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
 
 	let {
-		heading = 'Collections',
+		heading = 'Shop by collection',
 		headingLevel = 'h2',
 		lead = '',
 		collections = [],
@@ -31,25 +27,23 @@
 	} = $props();
 
 	const list = collectionList(() => ({ collections, count }));
-	const found = $derived(list.value ?? []);
+	const collections_ = $derived(list.value ?? []);
 </script>
 
-<section
-	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
+<section class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['collection-grid__inner', so_o?.container]}>
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+		{#if has(heading) || has(lead)}
+			<div class="collection-grid__intro">
+				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-		<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if found.length}
+		<ShopNote status={list.status} empty={!collections_.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		{#if collections_.length}
 			<ul class={['collection-grid__grid', so_o?.grid]}>
-				{#each found as item (item.id)}
+				{#each collections_ as item (item.id)}
 					{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
 					<li class={['collection-grid__card', so_o?.card]}>
-						<!-- The title names the link, so the picture beside it is decorative. -->
 						{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
 						<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
 					</li>
@@ -60,22 +54,111 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.collection-grid--tone-default) {
-		background-color: var(--so-color-background);
+	.collection-grid {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
-	:where(.collection-grid--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.collection-grid:where(.collection-grid--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.collection-grid--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.collection-grid:where(.collection-grid--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.collection-grid__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.collection-grid__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.collection-grid__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.collection-grid__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.collection-grid--tone-inverse) .collection-grid__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+	.collection-grid__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-md) var(--so-space-sm);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 768px) {
+		.collection-grid__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--so-space-lg) var(--so-space-md);
+		}
+		:where(.collection-grid--layout-two-columns) .collection-grid__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1100px) {
+		.collection-grid__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		:where(.collection-grid--layout-three-columns) .collection-grid__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.collection-grid--layout-two-columns) .collection-grid__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	.collection-grid__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+	}
+	.collection-grid__image {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface-alt);
+	}
+	.collection-grid__title {
+		color: inherit;
+		text-decoration: none;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	@media (hover: hover) {
+		.collection-grid__title:where(:hover) {
+			text-decoration: underline;
+		}
 	}
 </style>

@@ -21,7 +21,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key facts"
+			"default": "A consultation at a glance",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -87,8 +88,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "Fee",
+					"value": "$350, fixed",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,8 +97,8 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"label": "Time in your home",
+					"value": "Two hours",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,8 +106,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"label": "What you receive",
+					"value": "A written summary and budget guidance, within the week",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,8 +115,8 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"label": "Studio hours",
+					"value": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -331,5 +332,39 @@
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "A dental practice’s opening hours beside its address",
+			"props": {
+				"heading": "Opening hours",
+				"items": [
+					{
+						"label": "Monday to Thursday",
+						"value": "8am – 8pm"
+					},
+					{
+						"label": "Friday",
+						"value": "8am – 5pm"
+					},
+					{
+						"label": "Saturday",
+						"value": "9am – 1pm"
+					},
+					{
+						"label": "Sunday",
+						"value": "Closed"
+					},
+					{
+						"label": "Emergencies",
+						"value": "+1 555 0177",
+						"link": {
+							"type": "tel",
+							"target": "+15550177"
+						}
+					}
+				]
+			}
+		}
+	],
 	"insertAs": "element"
 }

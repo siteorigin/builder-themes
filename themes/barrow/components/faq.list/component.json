@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. The section heading sits beside the rows on wide screens.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -21,12 +21,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Questions"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What clients ask before we start",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "If yours is not here, email the studio and we will reply within two working days.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -101,13 +101,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "What happens at a consultation visit?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "After a free first call, we spend two hours in your home, looking at the space and how you use it. Within the week you get a written summary and guidance on budget, for a fixed $350."
 								}
 							]
 						}
@@ -115,13 +115,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second question?",
+					"question": "How long does a typical project take?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
+									"text": "Most design projects take six to ten weeks from the first meeting to final drawings. We agree a schedule with you at the start."
 								}
 							]
 						}
@@ -129,13 +129,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third question?",
+					"question": "How are your fees calculated?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the third question."
+									"text": "We quote a fixed fee for each stage once we understand the scope, so you always know the cost before work begins."
 								}
 							]
 						}
@@ -143,13 +143,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth question?",
+					"question": "Do you work outside the local area?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fourth question."
+									"text": "Yes. We regularly work across the region and can arrange remote consultations for early planning."
 								}
 							]
 						}
@@ -157,13 +157,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Fifth question?",
+					"question": "Can you recommend builders?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fifth question."
+									"text": "We work with a small group of trusted contractors and are happy to introduce them, or to work with your own builder."
 								}
 							]
 						}
@@ -195,70 +195,84 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-list",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "item",
-									"tag": "details",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-summary",
-											"tag": "summary",
+											"id": "item",
+											"tag": "details",
 											"children": [
 												{
-													"kind": "text",
-													"id": "question",
-													"tag": "span",
+													"kind": "element",
+													"id": "summary",
+													"tag": "summary",
+													"children": [
+														{
+															"kind": "text",
+															"id": "question",
+															"tag": "span",
+															"text": {
+																"$item": "question"
+															}
+														}
+													]
+												},
+												{
+													"kind": "rich",
+													"id": "answer",
 													"text": {
-														"$item": "question"
+														"$item": "answer"
 													}
 												}
 											]
-										},
-										{
-											"kind": "rich",
-											"id": "answer",
-											"text": {
-												"$item": "answer"
-											}
 										}
 									]
 								}
@@ -416,5 +430,43 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Questions a physiotherapy clinic is asked before a first visit",
+			"props": {
+				"eyebrow": "First visits",
+				"heading": "Before your first appointment",
+				"items": [
+					{
+						"question": "Do I need a referral?",
+						"answer": "No. You can book directly, and we will write to your doctor afterwards if you would like us to."
+					},
+					{
+						"question": "What should I wear?",
+						"answer": "Something you can move in. We may need to see the joint we are treating, so shorts help for knees and hips."
+					}
+				]
+			}
+		},
+		{
+			"description": "A pottery school's course outline, week by week",
+			"props": {
+				"eyebrow": "Course outline",
+				"heading": "What you will make in six weeks",
+				"lead": "",
+				"structuredData": false,
+				"items": [
+					{
+						"question": "Weeks 1 and 2: Hand building",
+						"answer": "You start with **pinch pots and coils**, and finish with a lidded jar.\n\n- Wedging and preparing clay\n- Joining with slip\n- Smoothing and burnishing"
+					},
+					{
+						"question": "Weeks 3 to 6: Throwing on the wheel",
+						"answer": "Centering first, then cylinders and bowls. You choose two pieces for the [kiln](/kiln/)."
+					}
+				]
+			}
+		}
+	]
 }

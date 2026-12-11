@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time, a title, optional details and place, grouped under day headings, in the order the author sets.",
+	"description": "An event's running order: each item with its time beside its title, optional details and place, grouped under day headings such as Saturday and Sunday, in the order the author sets. For a conference agenda, a wedding day, a retreat's itinerary or a day of classes; for \"how it works\" steps without times use Process steps.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -25,14 +25,16 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Open studio",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Schedule",
-			"group": "Text"
+			"default": "The weekend, hour by hour",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +72,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what the schedule covers and where it happens.",
+			"default": "Two days of short talks, sample browsing and free fifteen-minute sessions with a designer. Come for an hour or stay all day.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -97,7 +99,7 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Item title",
+					"default": "Session title",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -117,43 +119,67 @@
 			"default": [
 				{
 					"id": "item-1",
-					"day": "First day",
-					"time": "9:00",
-					"title": "First item",
-					"details": "A sentence or two about the first item.",
-					"place": "First place"
+					"day": "Saturday 14 June",
+					"time": "10:00",
+					"title": "Doors open",
+					"details": "Coffee in the front room, and the floor plans of this year's projects laid out to browse.",
+					"place": "Front room"
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
-					"time": "10:00–11:00",
-					"title": "Second item",
-					"details": "A sentence or two about the second item.",
-					"place": ""
+					"day": "Saturday 14 June",
+					"time": "10:30–11:15",
+					"title": "Small rooms, more space",
+					"details": "A short talk on storage, light and furniture that earns its floor area, with questions after.",
+					"place": "Studio"
 				},
 				{
 					"id": "item-3",
-					"day": "First day",
-					"time": "11:30",
-					"title": "Third item",
-					"details": "",
-					"place": ""
+					"day": "Saturday 14 June",
+					"time": "11:30–13:00",
+					"title": "Ask a designer",
+					"details": "Bring a photo or a rough plan of your room. Fifteen minutes each, first come, first served.",
+					"place": "Studio"
 				},
 				{
 					"id": "item-4",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Fourth item",
-					"details": "A sentence or two about the fourth item.",
-					"place": "Second place"
+					"day": "Saturday 14 June",
+					"time": "14:00–15:30",
+					"title": "Fabric and finish library",
+					"details": "Handle the samples behind our recent projects and take swatches home.",
+					"place": "Library"
 				},
 				{
 					"id": "item-5",
-					"day": "Second day",
-					"time": "10:00–11:00",
-					"title": "Fifth item",
+					"day": "Saturday 14 June",
+					"time": "16:00",
+					"title": "Doors close",
 					"details": "",
 					"place": ""
+				},
+				{
+					"id": "item-6",
+					"day": "Sunday 15 June",
+					"time": "11:00–11:45",
+					"title": "Planning a kitchen",
+					"details": "How a kitchen project runs from the first visit to handover, and where its budget goes.",
+					"place": "Studio"
+				},
+				{
+					"id": "item-7",
+					"day": "Sunday 15 June",
+					"time": "12:00–13:30",
+					"title": "Ask a designer",
+					"details": "Fifteen-minute sessions, as on Saturday.",
+					"place": "Studio"
+				},
+				{
+					"id": "item-8",
+					"day": "Sunday 15 June",
+					"time": "14:00–15:00",
+					"title": "Walk-through of a finished home",
+					"details": "A guided visit to a finished home nearby, with the owners' permission. Sign up at the front desk on the day.",
+					"place": "Meet at the front room"
 				}
 			],
 			"max": 80,
@@ -336,5 +362,88 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A small one-day conference's agenda",
+			"props": {
+				"eyebrow": "Programme",
+				"heading": "Agenda",
+				"lead": "All talks are in the main hall and are recorded.",
+				"items": [
+					{
+						"time": "8:30",
+						"title": "Registration and coffee",
+						"place": "Foyer"
+					},
+					{
+						"time": "9:15–9:30",
+						"title": "Welcome",
+						"details": "Housekeeping and the day ahead."
+					},
+					{
+						"time": "9:30–10:15",
+						"title": "Opening talk: what a small museum learned from its visitors"
+					},
+					{
+						"time": "10:30–12:00",
+						"title": "Workshops",
+						"details": "Choose one when you register.",
+						"place": "Rooms 1 to 3"
+					},
+					{
+						"time": "12:00–13:00",
+						"title": "Lunch",
+						"place": "Courtyard"
+					},
+					{
+						"time": "13:00–14:30",
+						"title": "Panel: running events on a small budget"
+					},
+					{
+						"time": "15:00",
+						"title": "Close"
+					}
+				],
+				"actionLabel": "Register"
+			}
+		},
+		{
+			"description": "A wedding day's order of the day",
+			"props": {
+				"eyebrow": "Saturday 6 September",
+				"heading": "Order of the day",
+				"lead": "",
+				"items": [
+					{
+						"time": "13:30",
+						"title": "Guests arrive",
+						"place": "St Mary's Church"
+					},
+					{
+						"time": "14:00",
+						"title": "Ceremony"
+					},
+					{
+						"time": "15:00",
+						"title": "Drinks and photographs",
+						"place": "The Old Barn, garden"
+					},
+					{
+						"time": "17:00",
+						"title": "Wedding breakfast",
+						"place": "The Old Barn"
+					},
+					{
+						"time": "20:00",
+						"title": "Evening guests and dancing"
+					},
+					{
+						"time": "Midnight",
+						"title": "Carriages"
+					}
+				]
+			}
+		}
+	]
 }

@@ -2,7 +2,7 @@
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
 	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"description": "Simple static pricing plans with features and a call to action, the recommended plan lifted. There is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -17,12 +17,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Packages"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Clear packages, fixed fees",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -109,7 +109,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
 				},
 				"features": {
 					"type": "richtext",
@@ -147,10 +147,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "Consultation",
+					"price": "$350",
+					"period": "one visit",
+					"description": "Two hours in your home to explore ideas and priorities.",
 					"badge": "",
 					"features": [
 						{
@@ -158,23 +158,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Two-hour site visit"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Written summary"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Budget guidance"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Book a visit",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -182,10 +182,10 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
+					"name": "Design",
+					"price": "$4,800",
+					"period": "fixed fee",
+					"description": "A complete design package, ready for builders to quote.",
 					"badge": "Recommended",
 					"features": [
 						{
@@ -193,28 +193,28 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Concept and detailed design"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Materials and finishes"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Drawings for tender"
 									}
 								],
 								[
 									{
-										"text": "Fourth feature"
+										"text": "Three review meetings"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Start a project",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -222,10 +222,10 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
+					"name": "Full service",
 					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"period": "fixed after a visit",
+					"description": "Design plus coordination through to handover.",
 					"badge": "",
 					"features": [
 						{
@@ -233,23 +233,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Everything in Design"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Contractor coordination"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Weekly site reports"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Talk to us",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -281,133 +281,147 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-plans",
-							"list": "plans",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "plan",
-									"tag": "li",
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-plans",
+									"list": "plans",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-name",
-											"tag": "h3",
-											"text": {
-												"$item": "name"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-badge",
-											"tag": "span",
-											"text": {
-												"$item": "badge"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
 											"kind": "element",
-											"id": "md-price",
-											"tag": "p",
+											"id": "plan",
+											"tag": "li",
 											"children": [
 												{
 													"kind": "text",
-													"id": "md-prefix",
+													"id": "md-name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-badge",
 													"tag": "span",
 													"text": {
-														"$item": "pricePrefix"
+														"$item": "badge"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "price",
-													"tag": "span",
+													"id": "md-description",
+													"tag": "p",
 													"text": {
-														"$item": "price"
+														"$item": "description"
 													}
 												},
 												{
-													"kind": "text",
-													"id": "md-period",
-													"tag": "span",
+													"kind": "element",
+													"id": "md-price",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-prefix",
+															"tag": "span",
+															"text": {
+																"$item": "pricePrefix"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "price",
+															"tag": "span",
+															"text": {
+																"$item": "price"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-period",
+															"tag": "span",
+															"text": {
+																"$item": "period"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-price-note",
+															"tag": "span",
+															"text": {
+																"$item": "priceNote"
+															}
+														}
+													]
+												},
+												{
+													"kind": "rich",
+													"id": "md-features",
 													"text": {
-														"$item": "period"
+														"$item": "features"
 													}
 												},
 												{
-													"kind": "text",
-													"id": "md-price-note",
-													"tag": "span",
-													"text": {
-														"$item": "priceNote"
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$item": "actionLabel"
 													}
 												}
 											]
-										},
-										{
-											"kind": "rich",
-											"id": "md-features",
-											"text": {
-												"$item": "features"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$item": "actionLabel"
-											}
 										}
 									]
 								}
@@ -531,5 +545,40 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Two lawn-care plans for a garden service",
+			"props": {
+				"eyebrow": "Garden care",
+				"heading": "A tidy garden, every fortnight",
+				"plans": [
+					{
+						"name": "Lawn",
+						"price": "$45",
+						"period": "per visit",
+						"description": "Mowing, edging and clippings taken away.",
+						"features": [
+							"Fortnightly visits",
+							"Edges trimmed"
+						],
+						"actionLabel": "Book a first visit"
+					},
+					{
+						"name": "Lawn and beds",
+						"price": "$70",
+						"period": "per visit",
+						"description": "The lawn, plus weeding and pruning.",
+						"badge": "Recommended",
+						"features": [
+							"Everything in Lawn",
+							"Beds weeded",
+							"Seasonal pruning"
+						],
+						"actionLabel": "Book a first visit"
+					}
+				]
+			}
+		}
+	]
 }

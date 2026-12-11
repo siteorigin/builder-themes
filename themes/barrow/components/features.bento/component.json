@@ -2,7 +2,7 @@
 	"componentId": "features.bento",
 	"contractVersion": 1,
 	"name": "Feature bento",
-	"description": "A featured card with a large picture and smaller cards around it, each with a title, a description and an optional picture and link.",
+	"description": "A grid of cards in two sizes: a featured card two columns wide and two rows tall with a large picture, and smaller cards around it, each with a title, description and optional picture and link. Two or five cards beside the featured one fill whole rows.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -20,13 +20,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
+			"default": "Working with us",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "One studio, from first sketch to last cushion",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "What every project with us includes, whichever rooms you start with.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -78,13 +78,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "The featured item",
+					"default": "One designer, start to finish",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
+					"default": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -93,7 +93,7 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": ""
+						"alt": "A designer laying fabric and tile samples out on a table"
 					}
 				},
 				"linkLabel": {
@@ -111,11 +111,11 @@
 				}
 			},
 			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
+				"title": "One designer, start to finish",
+				"description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
 				"image": {
 					"assetId": null,
-					"alt": ""
+					"alt": "A designer laying fabric and tile samples out on a table"
 				},
 				"linkLabel": "",
 				"link": {
@@ -123,7 +123,7 @@
 					"target": ""
 				}
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"description": "Two columns wide and two rows tall, with its picture filling the foot of the card."
 		},
 		"items": {
 			"type": "list",
@@ -168,8 +168,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Fixed fees",
+					"description": "Each stage is priced before it starts, so the figure you agree is the figure you pay.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -182,8 +182,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Drawings any builder can price",
+					"description": "Measured plans and elevations that are yours to keep, whether or not we manage the build.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -196,8 +196,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Samples at home",
+					"description": "Take fabrics, tiles and timber home for a week and choose them in your own light.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -210,8 +210,8 @@
 				},
 				{
 					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Trade prices",
+					"description": "Furniture and lighting ordered at trade prices, with every delivery tracked for you.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -224,8 +224,8 @@
 				},
 				{
 					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "A note every Friday",
+					"description": "Through the build: what was done, what comes next and anything we need from you.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -259,122 +259,150 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "ul",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
-							"id": "featured",
-							"tag": "li",
+							"id": "intro",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
-									"id": "md-featured-title",
-									"tag": "h3",
-									"text": {
-										"$prop": "featured",
-										"field": "title"
-									},
-									"itemHeading": true
-								},
-								{
-									"kind": "text",
-									"id": "md-featured-description",
+									"id": "eyebrow",
 									"tag": "p",
 									"text": {
-										"$prop": "featured",
-										"field": "description"
+										"$prop": "eyebrow"
 									}
 								},
 								{
-									"kind": "link",
-									"id": "md-featured-link",
-									"link": {
-										"$prop": "featured",
-										"field": "link"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
-									"label": {
-										"$prop": "featured",
-										"field": "linkLabel"
+									"text": {
+										"$prop": "heading"
 									},
-									"appearance": "text",
 									"when": {
-										"$prop": "featured",
-										"field": "linkLabel"
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
 									}
 								}
 							]
 						},
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
 							"children": [
 								{
 									"kind": "element",
-									"id": "card",
+									"id": "featured",
 									"tag": "li",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
+											"kind": "element",
+											"id": "featuredBody",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-featured-title",
+													"tag": "h3",
+													"text": {
+														"$prop": "featured",
+														"field": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-featured-description",
+													"tag": "p",
+													"text": {
+														"$prop": "featured",
+														"field": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-featured-link",
+													"link": {
+														"$prop": "featured",
+														"field": "link"
+													},
+													"label": {
+														"$prop": "featured",
+														"field": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "featured",
+														"field": "linkLabel"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
 										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "cardBody",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "cardTitle",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true
+														},
+														{
+															"kind": "text",
+															"id": "md-description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$item": "linkLabel"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -523,6 +551,10 @@
 			"list": "items"
 		}
 	},
+	"clippedPictures": [
+		"featuredImage",
+		"cardImage"
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -553,5 +585,44 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "What a garden centre offers, its café leading",
+			"props": {
+				"eyebrow": "Fernhill Garden Centre",
+				"heading": "More than plants, and open every day",
+				"featured": {
+					"title": "The glasshouse café",
+					"description": "Breakfast from 9, lunch until 3, and cakes baked in our own kitchen each morning.",
+					"image": {
+						"assetId": null,
+						"alt": "Tables among the plants in the glasshouse café"
+					}
+				},
+				"items": [
+					{
+						"title": "Plant clinic",
+						"description": "Bring a sick plant to the help desk on Saturday mornings."
+					},
+					{
+						"title": "Free local delivery",
+						"description": "On orders over 50 within eight miles, most days of the week."
+					},
+					{
+						"title": "Workshops",
+						"description": "Pruning, potting and seed sowing, two hours each, all tools provided."
+					},
+					{
+						"title": "Children’s corner",
+						"description": "A covered play area beside the café, in sight of the tables."
+					},
+					{
+						"title": "Parking",
+						"description": "Free, with spaces by the door for blue badge holders."
+					}
+				]
+			}
+		}
+	]
 }
