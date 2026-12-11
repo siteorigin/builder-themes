@@ -137,7 +137,6 @@
 </section>
 
 <style>
-	/* design-lint-allow-component spacing-budget: the switch track's 4px inset is the control's own, beside the layout's five steps */
 	/* The tone sets the ground and the colours the rest reads: muted text, the panel's ground, its hairlines. */
 	:where(.billing--tone-default) {
 		--billing-muted: var(--so-color-muted);
@@ -248,10 +247,6 @@
 		min-height: 2.75rem;
 		padding-inline: var(--so-space-lg);
 	}
-	/* The focus ring is drawn inside the option, so it never touches the filled neighbour a few pixels away; on the
-	   filled option it takes the fill's text colour. */
-	:where(.billing__switch) :global(.billing__option:focus-visible) { outline-offset: -5px; }
-	:where(.billing__switch) :global(.billing__option[aria-pressed='true']:focus-visible) { outline-color: currentColor; }
 	/* Without scripts the buttons do nothing and every price shows; nor does a printed page need the switch. */
 	:where(:root:not(.so-js)) .billing__switch { display: none; }
 	@media print { .billing__switch { display: none; } }
@@ -341,8 +336,11 @@
 	}
 
 	:where(.billing__plan) :global(.billing__features) {
-		/* The checks are marks, not actions: the plan's ink, not the brand colour. */
+		/* The checks are marks, not actions: the plan's ink, not the brand colour (with the secondary button's pair, as
+		   every ground that sets its own ink does). */
 		--so-surface-ink: currentColor;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		grid-row: 6;
 		margin-block-start: var(--so-space-lg);
 		font-size: var(--so-text-small-size);

@@ -160,7 +160,6 @@
 </section>
 
 <style>
-	/* design-lint-allow-component spacing-budget: the phone's value line sits a 2xs step under its feature name, beside the table's own steps */
 	/*
 	 * The tone sets the ground and the few colours the rest reads. The frame is the surface the comparison sits on; the
 	 * recommended column is marked with a faint ink tint (brand blue stays for actions), and checks are ink.

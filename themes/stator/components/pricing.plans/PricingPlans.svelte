@@ -250,8 +250,11 @@
 	}
 
 	:where(.pricing__plan) :global(.pricing__features) {
-		/* The checks are marks, not actions: the plan's ink, not the brand colour. */
+		/* The checks are marks, not actions: the plan's ink, not the brand colour (with the secondary button's pair, as
+		   every ground that sets its own ink does). */
 		--so-surface-ink: currentColor;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		grid-row: 5;
 		margin-block-start: var(--so-space-lg);
 		font-size: var(--so-text-small-size);

@@ -417,6 +417,10 @@ ${ALL_PANELS()}
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
   border-color: transparent; background: var(--so-btn-bg); color: var(--so-btn-fg);
 }
+/* Its focus ring is drawn inside the option, so it never touches the filled neighbour a few pixels away, and on the
+   filled option it takes the fill's text colour. */
+.so-choice-group > .so-btn:focus-visible { outline-offset: -5px; }
+.so-choice-group > .so-btn--secondary[aria-pressed='true']:focus-visible { outline-color: var(--so-btn-fg); }
 
 /* Rich text's rhythm (from PageSugar's rich-text display, with the Text section): a heading inside the text takes
    more space above than below, so it belongs to what follows it rather than to what came before. Kept apart from the
