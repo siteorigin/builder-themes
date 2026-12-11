@@ -99,5 +99,149 @@
 		"props": {
 			"points": []
 		}
+	},
+	"actions": {
+		"props": {
+			"eyebrow": "Visit us",
+			"heading": "Come and see the hall",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read the access guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"image-last-muted": {
+		"props": {
+			"heading": "Image last",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {
+			"eyebrow": "Visit us",
+			"heading": "On the dark band",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Step-free entrance and accessible toilets"
+				},
+				{
+					"id": "item-2",
+					"text": "Free tea and coffee at every session"
+				},
+				{
+					"id": "item-3",
+					"text": "A named person to welcome you"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read the access guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"widest-picture": {
+		"props": {
+			"heading": "Copy and points only",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
+						}
+					]
+				}
+			],
+			"points": []
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
 	}
 }

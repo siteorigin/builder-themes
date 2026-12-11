@@ -144,7 +144,7 @@
 				{
 					"id": "item-1",
 					"label": "First tab",
-					"icon": "pen-tool",
+					"icon": "calendar",
 					"heading": "What the first tab covers",
 					"copy": [
 						{
@@ -169,7 +169,7 @@
 				{
 					"id": "item-2",
 					"label": "Second tab",
-					"icon": "hammer",
+					"icon": "users",
 					"heading": "What the second tab covers",
 					"copy": [
 						{
@@ -194,7 +194,7 @@
 				{
 					"id": "item-3",
 					"label": "Third tab",
-					"icon": "shield-check",
+					"icon": "map-pin",
 					"heading": "What the third tab covers",
 					"copy": [
 						{

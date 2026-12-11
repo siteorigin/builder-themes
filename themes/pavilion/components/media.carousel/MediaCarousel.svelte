@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Carousel, plain: an eyebrow, a heading and supporting copy, then a row of slides, each a picture with an optional
-	 * caption and link. Its options (tone, and three, two or one slides at a time) are modifier classes for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * A carousel for pictures: an intro, then a row of slides that scrolls sideways and stops at each slide, each a 3:2
+	 * picture on 10px corners with an optional caption and link. Nothing moves by itself: the visitor scrolls, or uses
+	 * the runtime's Previous and Next buttons, drawn here as 44px squares beside the count of what is showing. A phone
+	 * shows one slide with the next one peeking in; the options show three, two or one slide at a time from desktop.
 	 *
 	 * The site's runtime Carousel draws the list that scrolls sideways, its Previous and Next buttons, the count of the
 	 * slides showing and the keyboard; the list is named by the heading. Each slide's width (and so how many show at
@@ -64,22 +65,153 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.carousel--tone-default) {
-		background-color: var(--so-color-background);
+	/* The section: the theme's ground, one inner column at the content width, the intro above it. */
+	.carousel {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.carousel--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.carousel:where(.carousel--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.carousel--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.carousel:where(.carousel--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.carousel__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.carousel__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
+	}
+	.carousel__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.carousel--tone-inverse) .carousel__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.carousel__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.carousel__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.carousel--tone-inverse) .carousel__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+	}
+
+	/* The row: the runtime makes it a scrolling flex box; the slide widths and the space between are set here. */
+	.carousel__inner {
+		--carousel-gap: var(--so-space-md);
+		--carousel-slide: 82%;
+	}
+	:where(.carousel--layout-one-column) .carousel__inner {
+		--carousel-slide: 100%;
+	}
+	:where(.carousel__inner) :global(.carousel__track) {
+		gap: var(--carousel-gap);
+		padding-block-end: var(--so-space-2xs);
+	}
+	.carousel__slide {
+		flex: 0 0 var(--carousel-slide);
+		min-width: 0;
+	}
+	:where(.carousel__slide) :global(.carousel__card) {
+		display: block;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+	}
+	.carousel__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		margin: 0;
+	}
+	:where(.carousel__figure) :global(.carousel__image) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+	}
+	.carousel__caption {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		color: var(--so-color-muted);
+	}
+	:where(.carousel--tone-inverse) .carousel__caption {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+	}
+	/* The runtime's buttons and count: 44px squares on a hairline in the text's own colour, so they read on any tone. */
+	:where(.carousel__inner) :global(.so-carousel__step) {
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		border-radius: var(--so-radius-button);
+		background: transparent;
+		color: inherit;
+		transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (hover: hover) {
+		:where(.carousel__inner) :global(.so-carousel__step):where(:not([aria-disabled='true']):hover) {
+			border-color: currentColor;
+		}
+	}
+	:where(.carousel__inner) :global(.so-carousel__status) {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		color: var(--so-color-muted);
+	}
+	:where(.carousel--tone-inverse) :global(.so-carousel__status) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+	}
+	@media (min-width: 768px) {
+		.carousel__inner {
+			--carousel-slide: calc((100% - var(--carousel-gap)) / 2);
+		}
+		:where(.carousel--layout-one-column) .carousel__inner {
+			--carousel-slide: min(100%, 48rem);
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.carousel--layout-default) .carousel__inner {
+			--carousel-slide: calc((100% - 2 * var(--carousel-gap)) / 3);
+		}
+		.carousel__inner {
+			--carousel-gap: var(--so-space-lg);
+		}
 	}
 </style>

@@ -1,10 +1,9 @@
 <script>
 	/**
-	 * Testimonial, plain: a figure holding the quote, then a caption with who said it (a portrait, or their initials when
-	 * there is none, their name and what they had done), an optional link to where the quote first appeared and a
-	 * disclosure. Its size and tone are modifier classes for the theme to design, and it has nothing around it for the
-	 * column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Testimonial: a quote on a hairline panel, then its attribution under a rule: a square portrait (or a monogram when
+	 * there is none), the name and what they had done, an optional link to where it first appeared and a disclosure. The
+	 * quote is the owner's, with the speaker's permission: the theme seeds no quotes of its own. Featured sets the
+	 * quote larger. Nothing sits around it for the column or slot it is in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -29,6 +28,7 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+	const hasMark = $derived(has(portrait) || has(initials));
 </script>
 
 <figure
@@ -41,7 +41,7 @@
 		</blockquote>
 	{/if}
 	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
-		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
+		<figcaption class={['testimonial__attribution', hasMark && 'testimonial__attribution--mark', so_o?.attribution]}>
 			{#if has(portrait)}
 				<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
 			{:else if has(initials)}
@@ -58,22 +58,119 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.testimonial--tone-default) {
-		background-color: var(--so-color-background);
+	.testimonial {
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+		gap: var(--so-space-lg);
+		width: 100%;
+		margin: 0;
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.testimonial--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.testimonial:where(.testimonial--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.testimonial--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.testimonial:where(.testimonial--tone-inverse) {
+		border-color: color-mix(in srgb, currentColor 18%, transparent);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.testimonial:where(.testimonial--size-featured) {
+		padding: var(--so-space-xl);
+	}
+
+	.testimonial__body {
+		margin: 0;
+	}
+	.testimonial__quote {
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	:where(.testimonial--size-featured) .testimonial__quote {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: 1.4;
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+
+	/* Under its own rule; the portrait or monogram takes the first column, the words the second. */
+	.testimonial__attribution {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		gap: var(--so-space-2xs) var(--so-space-md);
+		margin-block-start: auto;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	}
+	.testimonial__attribution:where(.testimonial__attribution--mark) {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+	:where(.testimonial__attribution--mark) > :is(.testimonial__name, .testimonial__role) {
+		grid-column: 2;
+	}
+	:where(.testimonial__attribution--mark) > .testimonial__initials {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+	}
+	:where(.testimonial__attribution--mark) :global(.testimonial__source) {
+		grid-column: 2;
+	}
+	:where(.testimonial__attribution--mark) :global(.testimonial__portrait) {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+	}
+	:where(.testimonial__attribution) :global(.testimonial__portrait) {
+		width: 3rem;
+		height: 3rem;
+		border-radius: var(--so-radius-sm);
+		object-fit: cover;
+	}
+	.testimonial__initials {
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, currentColor 6%, transparent);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.testimonial__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1.3;
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.testimonial__role,
+	.testimonial__disclosure {
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.testimonial--tone-inverse) :is(.testimonial__role, .testimonial__disclosure) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+	}
+	:where(.testimonial__attribution) :global(.testimonial__source) {
+		justify-self: start;
+		min-height: 44px;
+		padding-block: var(--so-space-xs);
+	}
+	/* The disclosure is the foot of the panel: a plain statement, its own line across both columns. */
+	.testimonial__disclosure {
+		grid-column: 1 / -1;
+		margin-block-start: var(--so-space-xs);
+		max-width: 36em;
 	}
 </style>

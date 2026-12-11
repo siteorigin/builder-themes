@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Callout box, plain: an icon, an optional eyebrow, a heading, a sentence or two and an optional button, set apart
-	 * as one note. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
-	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Callout: one note set apart on a hairline panel: a plain brand icon, an optional eyebrow, a heading, a sentence or
+	 * two and one primary action. The icon takes the first column and the words the second, so the heading and text
+	 * share one start edge. Its tone paints the panel's own ground; nothing sits around it for the column or slot it is in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -27,12 +26,13 @@
 	} = $props();
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const hasIcon = $derived(has(icon));
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['callout', hasIcon && 'callout--icon', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
 	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
 	{#if has(heading) || has(text) || has(actionLabel)}
@@ -49,22 +49,71 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.callout--tone-default) {
-		background-color: var(--so-color-background);
+	.callout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		gap: var(--so-space-xs) var(--so-space-md);
+		width: 100%;
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.callout--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.callout:where(.callout--icon) {
+		grid-template-columns: auto minmax(0, 1fr);
 	}
-	:where(.callout--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.callout:where(.callout--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.callout:where(.callout--tone-inverse) {
+		border-color: color-mix(in srgb, currentColor 18%, transparent);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The icon stands in the first column over the eyebrow and heading; everything else keeps the second. */
+	:where(.callout) :global(.callout__icon) {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		width: 1.75rem;
+		height: 1.75rem;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.callout--icon) > :is(.callout__eyebrow, .callout__content) {
+		grid-column: 2;
+	}
+	.callout__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	.callout__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+	}
+	.callout__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.callout__text {
+		max-width: 36em;
+	}
+	:where(.callout--tone-default, .callout--tone-muted) .callout__text {
+		color: var(--so-color-muted);
+	}
+	:where(.callout__content) :global(.callout__action) {
+		margin-block-start: var(--so-space-2xs);
 	}
 </style>

@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
+			"default": "Good to know",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "Put the practical detail here: what to bring, where to go, who to ask.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -226,5 +226,20 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A newcomer note on a community group’s visit page",
+			"props": {
+				"eyebrow": "First visit",
+				"heading": "Arrive a few minutes early",
+				"text": "Someone at the door will welcome you and show you where to sit. Children are welcome.",
+				"actionLabel": "Plan your visit",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/visit"
+				}
+			}
+		}
+	]
 }

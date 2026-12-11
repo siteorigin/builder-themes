@@ -146,6 +146,19 @@
 					"label": "Bottom"
 				}
 			}
+		},
+		"frame": {
+			"label": "Frame",
+			"prop": "variant_frame",
+			"default": "none",
+			"options": {
+				"none": {
+					"label": "None"
+				},
+				"panel": {
+					"label": "Ruled panel"
+				}
+			}
 		}
 	}
 }

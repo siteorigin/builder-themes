@@ -19,14 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Get involved",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A closing line that asks for the next step",
+			"default": "Come to a welcome session",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what happens when someone gets in touch.",
+			"default": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -159,7 +159,7 @@
 							"label": {
 								"$prop": "primaryLabel"
 							},
-							"appearance": "light",
+							"appearance": "primary",
 							"when": {
 								"$prop": "primaryLabel"
 							}
@@ -303,12 +303,27 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Action beside the copy"
 				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "Stacked"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A tutor's closing enquiry",
+			"props": {
+				"eyebrow": "Next step",
+				"heading": "Book a trial lesson",
+				"lead": "Forty-five minutes to see whether we are a good fit. You decide afterwards.",
+				"primaryLabel": "Book a trial",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/book"
+				}
+			}
+		}
+	]
 }

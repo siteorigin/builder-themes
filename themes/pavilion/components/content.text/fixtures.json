@@ -54,5 +54,148 @@
 			"eyebrow": "",
 			"heading": ""
 		}
+	},
+	"long-form": {
+		"props": {
+			"eyebrow": "Our approach",
+			"heading": "How we run sessions",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Every session follows the same pattern, so that people know what to expect when they arrive."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Before you arrive"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Nothing to bring"
+							}
+						],
+						[
+							{
+								"text": "Step-free entrance on the east side"
+							}
+						],
+						[
+							{
+								"text": "Tell us about any access needs in advance"
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "The notice at the door says everyone is welcome, and so far that has been true."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Read more on the "
+						},
+						{
+							"text": "visit page",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/visit"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		}
+	},
+	"stacked": {
+		"props": {
+			"eyebrow": "Our approach",
+			"heading": "How we run sessions",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Every session follows the same pattern, so that people know what to expect when they arrive."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Before you arrive"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Nothing to bring"
+							}
+						],
+						[
+							{
+								"text": "Step-free entrance on the east side"
+							}
+						],
+						[
+							{
+								"text": "Tell us about any access needs in advance"
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "The notice at the door says everyone is welcome, and so far that has been true."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Read more on the "
+						},
+						{
+							"text": "visit page",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/visit"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
 	}
 }

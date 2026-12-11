@@ -19,13 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "About us",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Who we are and what we do",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "We are a small, volunteer-run group that meets in the village hall. We started as a few neighbours who wanted somewhere to talk, and we still keep things simple."
 						}
 					]
 				},
@@ -76,7 +76,15 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Anyone is welcome. You do not need to book, bring anything or explain why you came. If you would like to help, say hello to whoever is on the door."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The hall has step-free access, an accessible toilet and a quiet room. Tell us in advance if there is anything else we can do to make a visit easier."
 						}
 					]
 				}
@@ -249,5 +257,32 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A privacy summary",
+			"props": {
+				"eyebrow": "Your information",
+				"heading": "How we use what you tell us",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "We keep the details you give us on the enquiry form for as long as it takes to answer you. We do not sell them or share them with other organisations."
+							}
+						]
+					},
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "You can ask to see, correct or delete what we hold by writing to the address on the contact page."
+							}
+						]
+					}
+				]
+			}
+		}
+	]
 }

@@ -23,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A title for this page",
+			"default": "Volunteering with Open Hands",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence that says what this page covers.",
+			"default": "What the roles involve, how much time they take, and how to start.",
 			"multiline": true,
 			"sampleDefault": true
 		},

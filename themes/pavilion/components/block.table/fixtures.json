@@ -1,3 +1,319 @@
 {
-	"default": {}
+	"timetable-row-headings": {
+		"props": {
+			"caption": "Spring term timetable",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Class"
+					},
+					{
+						"id": "c1",
+						"label": "Day"
+					},
+					{
+						"id": "c2",
+						"label": "Time"
+					},
+					{
+						"id": "c3",
+						"label": "Room"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Beginners piano"
+								}
+							],
+							"c1": [
+								{
+									"text": "Monday"
+								}
+							],
+							"c2": [
+								{
+									"text": "16:00 to 16:45"
+								}
+							],
+							"c3": [
+								{
+									"text": "Music room"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Essay writing"
+								}
+							],
+							"c1": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"c2": [
+								{
+									"text": "17:00 to 18:00"
+								}
+							],
+							"c3": [
+								{
+									"text": "Room 2"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Chess club"
+								}
+							],
+							"c1": [
+								{
+									"text": "Friday"
+								}
+							],
+							"c2": [
+								{
+									"text": "15:30 to 16:30"
+								}
+							],
+							"c3": [
+								{
+									"text": "Library"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"compact": {
+		"variants": {
+			"density": "compact"
+		},
+		"props": {
+			"caption": "Fees by session",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Session"
+					},
+					{
+						"id": "c1",
+						"label": "Length"
+					},
+					{
+						"id": "c2",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Single lesson"
+								}
+							],
+							"c1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"c2": [
+								{
+									"text": "£34"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Block of six"
+								}
+							],
+							"c1": [
+								{
+									"text": "45 minutes each"
+								}
+							],
+							"c2": [
+								{
+									"text": "£186"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Exam preparation day"
+								}
+							],
+							"c1": [
+								{
+									"text": "6 hours"
+								}
+							],
+							"c2": [
+								{
+									"text": "£120"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Family session"
+								}
+							],
+							"c1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"c2": [
+								{
+									"text": "£48"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"long-copy-and-wide": {
+		"props": {
+			"caption": "A much longer caption that runs over two or three lines on a phone to show how the title bar holds it",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Programme"
+					},
+					{
+						"id": "c1",
+						"label": "Who it is for"
+					},
+					{
+						"id": "c2",
+						"label": "Where it meets and how people get there"
+					},
+					{
+						"id": "c3",
+						"label": "What to bring"
+					},
+					{
+						"id": "c4",
+						"label": "Cost",
+						"align": "end"
+					},
+					{
+						"id": "c5",
+						"label": "Contact"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Community kitchen and shared Sunday lunch for neighbours"
+								}
+							],
+							"c1": [
+								{
+									"text": "Anyone in the neighbourhood, including families with young children"
+								}
+							],
+							"c2": [
+								{
+									"text": "Cedar Hall, 14 Market Lane, first floor, step-free entrance on the side street"
+								}
+							],
+							"c3": [
+								{
+									"text": "Just yourself; we provide everything"
+								}
+							],
+							"c4": [
+								{
+									"text": "Free"
+								}
+							],
+							"c5": [
+								{
+									"text": "hello@example.org"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Evening language conversation circle"
+								}
+							],
+							"c1": [
+								{
+									"text": "Adults learning English at any level"
+								}
+							],
+							"c2": [
+								{
+									"text": "Library meeting room 2"
+								}
+							],
+							"c3": [
+								{
+									"text": "A notebook"
+								}
+							],
+							"c4": [
+								{
+									"text": "£3"
+								}
+							],
+							"c5": [
+								{
+									"text": "Call 01632 960123"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	}
 }

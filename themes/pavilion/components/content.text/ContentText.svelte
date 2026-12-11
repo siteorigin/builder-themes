@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Text section, plain: an eyebrow and a heading, then rich text. Its layout (the heading beside the text or above
-	 * it) is a modifier class for the theme to design. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Text section: rich text in a 720px reading column. By default the eyebrow and heading sit in a rail beside it
+	 * (from desktop; above it on smaller screens); the stacked layout puts them above the column.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -45,12 +44,6 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
 	:where(.text--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -63,24 +56,72 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+
+	.text {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
 	/*
-	 * The Container's split, outside the stacked layout: how many of twelve columns the heading takes beside the text.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 * The Container's split, outside the stacked layout: how many of twelve columns the heading takes beside the text,
+	 * from desktop up. The rail has a fixed basis and the text takes the rest, so the text's own padding never moves it.
 	 */
-	:where(.text__inner) {
+	.text__inner {
 		--text-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.text__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	.text__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		margin-block-end: calc(var(--so-space-xs) - var(--so-space-sm));
+	}
+	.text__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+		max-width: 20em;
+	}
+	.text__content {
+		min-width: 0;
+	}
+	/* The reading column: 720px at most, started at the content's own edge. */
+	:where(.text__content) :global(.text__body) {
+		max-width: var(--so-container-reading);
+	}
+	@media (min-width: 1024px) {
+		:where(.text:not(.text--layout-stacked)) .text__inner {
+			flex-direction: row;
+			column-gap: var(--so-space-xl);
+			align-items: flex-start;
+		}
+		:where(.text:not(.text--layout-stacked)) .text__intro {
+			flex: 0 0 calc((100% - var(--so-space-xl)) * var(--text-split) / 12);
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+		:where(.text:not(.text--layout-stacked)) .text__content {
+			flex: 1 1 0;
+		}
 	}
 	@media (min-width: 768px) {
-		:where(.text:not(.text--layout-stacked) .text__inner) {
-			display: flex;
-		}
-		:where(.text:not(.text--layout-stacked) .text__inner > .text__intro) {
-			flex: var(--text-split) 1 0;
-			min-width: 0;
-		}
-		:where(.text:not(.text--layout-stacked) .text__inner > .text__content) {
-			flex: calc(12 - var(--text-split)) 1 0;
-			min-width: 0;
+		.text__inner {
+			gap: var(--so-space-xl);
 		}
 	}
 </style>

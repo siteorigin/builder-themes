@@ -2,7 +2,7 @@
 	"componentId": "hero.centered",
 	"contractVersion": 1,
 	"name": "Centered hero",
-	"description": "A type-only opening for a page: an eyebrow, a large heading, supporting copy, up to two actions and an optional note under them.",
+	"description": "A type-first opening for a page: a start-aligned statement with the routes beneath it (one primary action and a quiet route) and one practical line on a hairline. No picture.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -17,14 +17,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Open Hands Initiative",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Help with food, bills and company",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -81,7 +81,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "Drop in, ask a question, and we will help you find the next step.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -103,13 +103,13 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Secondary button label",
+			"label": "Secondary route label",
 			"default": "",
 			"group": "Actions"
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Secondary button link",
+			"label": "Secondary route link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -118,8 +118,8 @@
 		},
 		"note": {
 			"type": "string",
-			"label": "Note",
-			"default": "A short note under the buttons, such as when you open or what the first step costs.",
+			"label": "Practical line",
+			"default": "Drop-in sessions run Tuesday to Saturday, 9:00 to 16:00.",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
@@ -201,7 +201,7 @@
 									"label": {
 										"$prop": "secondaryLabel"
 									},
-									"appearance": "secondary",
+									"appearance": "plain",
 									"when": {
 										"$prop": "secondaryLabel"
 									}
@@ -306,7 +306,7 @@
 		},
 		"secondaryAction": {
 			"nodeId": "secondaryAction",
-			"label": "Secondary button",
+			"label": "Secondary route",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -325,7 +325,7 @@
 		},
 		"note": {
 			"nodeId": "note",
-			"label": "Note",
+			"label": "Practical line",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -359,10 +359,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Statement above routes"
 				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "Statement beside routes"
 				}
 			}
 		}

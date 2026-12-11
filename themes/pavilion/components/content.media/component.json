@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A large image with a heading, text, an optional list of check-marked points and up to two actions, the image placed first or last.",
+	"description": "A framed picture beside a heading, text, a ruled list of check-marked points and up to two actions, the picture first or last. A missing picture leaves a quiet panel in the frame.",
 	"category": "content",
 	"tags": [
 		"image",
@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Come and see the hall",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,7 +71,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "The hall is open to everyone in the neighbourhood. Come for a cup of tea first, look around and ask anything you like before you decide to join in."
 						}
 					]
 				},
@@ -79,7 +79,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Someone will meet you at the door and show you where things are."
 						}
 					]
 				}
@@ -103,15 +103,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "Step-free entrance and accessible toilets"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Free tea and coffee at every session"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "A named person to welcome you"
 				}
 			],
 			"max": 6,
@@ -367,7 +367,7 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Image frame",
+			"label": "Picture frame",
 			"styleControls": [
 				"background",
 				"border",
@@ -461,5 +461,36 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "About a tutoring practice",
+			"props": {
+				"eyebrow": "Clear Path Learning",
+				"heading": "Lessons built around one learner",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Every learner starts with a short conversation and a diagnostic task, so the first lesson begins where they actually are."
+							}
+						]
+					}
+				],
+				"points": [
+					{
+						"text": "One named tutor for the whole term"
+					},
+					{
+						"text": "A written note to parents after every lesson"
+					},
+					{
+						"text": "Lessons online or at the learner's home"
+					}
+				],
+				"actionLabel": "Arrange a first lesson"
+			}
+		}
+	]
 }

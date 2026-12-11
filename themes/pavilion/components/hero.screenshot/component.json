@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "An opening for a page that shows the product: a heading, supporting copy and up to two actions with a large framed picture, such as a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"description": "An opening for a page with one framed view of what a visitor will use (a programme, a form, a timetable): the statement above, a ruled frame with its own title, and a caption. With no picture it is the introduction alone.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -22,14 +22,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "This term",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"default": "Every session on one page",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +86,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "Dates, rooms and who each session is for, so you can plan the week.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -108,13 +108,13 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Secondary button label",
+			"label": "Secondary route label",
 			"default": "",
 			"group": "Actions"
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Secondary button link",
+			"label": "Secondary route link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -133,8 +133,8 @@
 		},
 		"frameTitle": {
 			"type": "string",
-			"label": "Window title",
-			"default": "Window title",
+			"label": "Frame title",
+			"default": "Autumn programme",
 			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -142,7 +142,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
+			"default": "The autumn programme as it appears on this site.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -231,7 +231,7 @@
 											"label": {
 												"$prop": "secondaryLabel"
 											},
-											"appearance": "secondary",
+											"appearance": "plain",
 											"when": {
 												"$prop": "secondaryLabel"
 											}
@@ -389,7 +389,7 @@
 		},
 		"secondaryAction": {
 			"nodeId": "secondaryAction",
-			"label": "Secondary button",
+			"label": "Secondary route",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -480,10 +480,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Split introduction"
+					"label": "Heading beside copy"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Stacked introduction"
 				}
 			}
 		},

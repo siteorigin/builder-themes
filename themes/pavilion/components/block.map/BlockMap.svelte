@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Map, plain: one place on a map and an optional caption, in a figure with nothing around it for the column, slot or
-	 * design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Map: one place on a map and an optional caption, in a figure for a column, a slot or a design to place. Plain sits
+	 * on the page; Card is a white ruled panel (frame to its edges, the address and Get directions under a hairline, the
+	 * caption beneath); Dark is the inverse ground. Before a visitor presses Show map the frame is a ruled surface naming
+	 * the place, so nothing is fetched and nothing is a blank box.
 	 *
 	 * The site's runtime MapFrame does the mapping: it loads the OpenStreetMap or Google Maps frame only once a visitor
 	 * presses Show map, and gives the address and a directions link before then too. With no place named, nothing
@@ -38,24 +39,153 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.map-block--tone-default) {
-		background-color: var(--so-color-background);
+	/* design-lint-allow-component selector-weight: the runtime's own map elements are styled by two-class rules (their class and Svelte's scope class), so reaching them from this block takes the block's class too; none of them is a part, and the block's own parts are one class. */
+	.map-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+	}
+	/* Plain sits straight on the page; Card and Dark are one ruled panel, clipped to its corners. */
+	.map-block:where(.map-block--tone-default) {
 		color: var(--so-color-text);
 	}
-	:where(.map-block--tone-card) {
+	.map-block:where(.map-block--tone-card, .map-block--tone-inverse) {
+		gap: 0;
+		overflow: hidden;
+		border-radius: var(--so-radius-md);
+	}
+	.map-block:where(.map-block--tone-card) {
+		border: var(--so-border-default);
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.map-block--tone-inverse) {
+	.map-block:where(.map-block--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* The runtime's box keeps its column's width and drops its own gap inside a panel, where the panel's rows are ruled. */
+	.map-block :global(.so-map) {
+		gap: var(--so-space-xs);
+	}
+	.map-block:where(.map-block--tone-card, .map-block--tone-inverse) :global(.so-map) {
+		gap: 0;
+	}
+
+	/*
+	 * The idle frame is the designed state: the runtime's street plan drawn on the theme's soft ground, with the place named on it and a real
+	 * button to press, so nothing is fetched until a visitor asks and the box is never a blank rectangle. In a panel the
+	 * frame runs to the edges over a hairline.
+	 */
+	.map-block :global(.so-map__frame) {
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-surface-alt);
+	}
+	.map-block:where(.map-block--tone-card, .map-block--tone-inverse) :global(.so-map__frame) {
+		border-width: 0;
+		border-block-end-width: 1px;
+		border-radius: 0;
+	}
+	.map-block:where(.map-block--tone-inverse) :global(.so-map__frame) {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
+		background-color: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+	}
+	.map-block :global(.so-map__links) {
+		column-gap: var(--so-space-md);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-text);
+	}
+	.map-block:where(.map-block--tone-inverse) :global(.so-map__links) {
+		color: var(--so-color-on-inverse);
+	}
+	.map-block :global(.so-map__directions) {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-weight: var(--so-text-eyebrow-weight);
+		text-underline-offset: 0.2em;
+	}
+	.map-block :global(.so-map__show) {
+		gap: var(--so-space-xs);
+		padding: var(--so-space-md);
+	}
+	/* The mark is a plain glyph in the brand colour (the lime cue on the dark ground), not a badge. */
+	.map-block :global(.so-map__icon) {
+		width: 2.25rem;
+		height: 2.25rem;
+		margin-block-end: 0;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.map-block:where(.map-block--tone-inverse) :global(.so-map__icon) {
+		color: var(--so-color-accent);
+	}
+	.map-block :global(.so-map__title) {
+		order: 1;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+	}
+	.map-block :global(.so-map__note) {
+		order: 2;
+		max-width: 34em;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+		opacity: 1;
+	}
+	.map-block:where(.map-block--tone-inverse) :global(.so-map__note) {
+		color: var(--so-color-on-inverse);
+	}
+	/* The label is drawn as the theme's primary button: the whole frame is the one target, this is what it says. */
+	.map-block :global(.so-map__label) {
+		order: 3;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block-start: var(--so-space-xs);
+		padding-inline: var(--so-space-md);
+		border-radius: var(--so-radius-button);
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		font-weight: var(--so-text-button-weight);
+		line-height: var(--so-text-button-line-height);
+		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (hover: hover) {
+		.map-block :global(.so-map__show:hover .so-map__label) {
+			background: var(--so-surface-ink-hover, var(--so-color-brand-strong));
+		}
+	}
+
+	/* Beneath the frame: the address and the way to it, read as a plain row. */
+	.map-block:where(.map-block--tone-card, .map-block--tone-inverse) :global(.so-map__links) {
+		padding: var(--so-space-sm) var(--so-space-md);
+	}
+
+	/* The caption: small and muted, under the picture; inside a panel it takes the panel's inset. */
+	.map-block__caption {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.map-block--tone-card, .map-block--tone-inverse) .map-block__caption {
+		padding: var(--so-space-sm) var(--so-space-md);
+	}
+	:where(.map-block--tone-card) .map-block__caption {
+		border-block-start: var(--so-border-default);
+	}
+	:where(.map-block--tone-inverse) .map-block__caption {
+		color: var(--so-color-on-inverse);
+	}
+
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */
 	:global(:where(html:not([data-so-editing]))) .map-block--empty {

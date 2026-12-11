@@ -20,5 +20,25 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"pinned": {
+		"props": {
+			"heading": "Next up",
+			"collection": "posts",
+			"entry": "an-entry-id"
+		},
+		"variants": {
+			"layout": "standard"
+		}
+	},
+	"inverse": {
+		"props": {
+			"eyebrow": "Next programme",
+			"heading": "Coming up"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-left"
+		}
 	}
 }

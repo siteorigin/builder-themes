@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "The newest entries of a collection (the blog unless you choose another) in the layout you choose, filled in automatically. Use it for programmes, events, sessions, stories and news. Grid draws programme cards (a 4:3 picture, the category as a label, the title, a short excerpt and an arrow); Text only draws ruled date rows; Featured first leads with one larger card beside compact rows; Standard, Image left, Image right, Alternating and Masonry are cards in other arrangements. A date shows as a small chip with the full date written out beside it, and an entry with no picture gets a panel with its first letter. Each whole card is its title's link. Choose a category or tag, and how many to show. Drafts are left out; on an entry's own page that entry is left out, so it works as “Related entries”.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -30,7 +30,13 @@
 		"archive",
 		"masonry",
 		"featured first",
-		"text only"
+		"text only",
+		"programmes",
+		"events",
+		"sessions",
+		"stories",
+		"date rows",
+		"programme cards"
 	],
 	"icon": "layout-grid",
 	"properties": {
@@ -130,7 +136,7 @@
 					"label": "Four"
 				}
 			],
-			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
+			"description": "How many columns on a wide screen, for Grid and Masonry. Fewer where the section is narrow.",
 			"group": "Layout options"
 		},
 		"imageShape": {
@@ -163,7 +169,7 @@
 					"label": "Portrait (3:4)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
+			"description": "The shape every featured image is cropped to. Layout default: classic (4:3) for Grid, Featured first and Masonry, landscape (3:2) beside the text, wide for Standard. Masonry keeps each picture's own shape, and Text only shows none.",
 			"group": "Layout options"
 		},
 		"showExcerpt": {

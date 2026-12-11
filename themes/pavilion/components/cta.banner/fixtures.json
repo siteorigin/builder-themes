@@ -20,5 +20,82 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"with-actions": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		}
+	},
+	"with-actions-stacked": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"with-actions-inverse": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"with-actions-muted": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

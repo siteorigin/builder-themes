@@ -21,7 +21,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key facts"
+			"default": "Practical details"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -87,8 +87,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"label": "Where",
+					"value": "The Old Schoolroom, Mill Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,8 +96,8 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"label": "When",
+					"value": "Saturdays\nTen o’clock to noon",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,8 +105,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"label": "Cost",
+					"value": "Free; donations welcome",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,8 +114,8 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"label": "Access",
+					"value": "Step-free entrance at the side door",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -331,5 +331,42 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A tutor’s group-session details beside a booking button",
+			"props": {
+				"heading": "Session details",
+				"items": [
+					{
+						"id": "item-1",
+						"label": "Format",
+						"value": "In person or online",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-2",
+						"label": "Length",
+						"value": "50 minutes",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-3",
+						"label": "Group size",
+						"value": "Up to six learners",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

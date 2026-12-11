@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Key facts, plain: a heading, then a description list of labels and their values, a value linking somewhere when it
-	 * has a link and showing a dash when it is empty. Its tone and layout (labels beside, above or in a grid) are
-	 * modifier classes for the theme to design, and it has nothing around it for the column, slot or design it is placed
-	 * in. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Key facts: the practical detail (where, when, fees, access) as a description list on a hairline panel. Each fact
+	 * is a ruled row, the label beside its value once the panel is wide enough, above it when narrow; "Labels above
+	 * values" always stacks them and "Grid of pairs" sets the facts in columns. A value can link somewhere (a phone
+	 * number, a map), and its line breaks are kept. An empty value shows a dash, so a row never reads as a gap.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -51,22 +51,92 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.facts--tone-default) {
-		background-color: var(--so-color-background);
+	/* The panel is its own container, so a row stacks by the panel's width, not the screen's. */
+	.facts {
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+		gap: var(--so-space-md);
+		container-type: inline-size;
+		width: 100%;
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.facts--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.facts:where(.facts--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.facts--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.facts:where(.facts--tone-inverse) {
+		border-color: color-mix(in srgb, currentColor 18%, transparent);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.facts__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+
+	.facts__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		margin: 0;
+	}
+	/* A hairline across the top of every row. */
+	.facts__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: var(--so-space-2xs);
+		min-height: 44px;
+		padding-block: var(--so-space-sm);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	}
+	.facts__label {
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.facts--tone-inverse) .facts__label {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+	}
+	.facts__value {
+		margin: 0;
+		white-space: pre-line;
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* A linked value is a 44 px target that takes no more room than its line. */
+	:where(.facts__value) :global(a) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block: calc(-1 * var(--so-space-sm));
+	}
+
+	/* Beside: the label in a fixed column of its own once the panel is wide enough. */
+	@container (min-width: 28rem) {
+		:where(.facts--layout-default) .facts__row {
+			grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			align-items: baseline;
+		}
+		:where(.facts--layout-grid) .facts__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+	}
+	@container (min-width: 48rem) {
+		:where(.facts--layout-grid) .facts__list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 </style>

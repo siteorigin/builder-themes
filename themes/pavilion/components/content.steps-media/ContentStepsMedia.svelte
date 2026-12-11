@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Steps with pictures, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps and a picture
-	 * for each (the pictures first with Picture first). It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Steps with pictures: the steps are one ruled panel of numbered rows beside one framed picture (4:3, the picture
+	 * first with Picture first). The chosen row's number fills in brand colour and opens its description; a step with
+	 * no picture shows a typographic plate of its number and title instead of an empty box.
 	 *
 	 * One step is open at a time, the first until the visitor chooses another: its title is a button that opens its
 	 * description and shows its picture. The closed ones take so-state-off rather than leaving the page, so they still
@@ -49,9 +49,16 @@
 
 {#snippet pictures()}
 	<div class={['tour__stage', so_o?.stage]}>
-		{#each steps as step (step.id)}
+		{#each steps as step, index (step.id)}
 			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
-				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+				{#if has(step.image)}
+					<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+				{:else}
+					<div class={['tour__picture', 'tour__plate', so_o?.picture]} aria-hidden="true">
+						<span class="tour__plate-number">{index + 1}</span>
+						<span class="tour__plate-title">{step.title}</span>
+					</div>
+				{/if}
 			</figure>
 		{/each}
 	</div>
@@ -103,12 +110,6 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
 	:where(.tour--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -121,24 +122,195 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Steps and picture part's split: how many of twelve columns the steps take beside the picture. Plainly: side
-	 * by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.tour__layout) {
+
+	:where(.tour) {
+		--tour-rule: var(--so-color-border);
+		--tour-panel: var(--so-color-surface);
+	}
+	.tour {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
+	:where(.tour--tone-inverse) {
+		--tour-rule: color-mix(in srgb, currentColor 16%, transparent);
+		--tour-panel: color-mix(in srgb, currentColor 6%, transparent);
+	}
+	.tour__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.tour__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 40rem;
+	}
+	.tour__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		margin-block-end: calc(var(--so-space-xs) - var(--so-space-sm));
+	}
+	.tour__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.tour__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		max-width: 34em;
+	}
+
+	/* The Steps and picture part's split: how many of twelve columns the steps take beside the picture. */
+	.tour__layout {
 		--tour-split: 6;
+		display: grid;
+		gap: var(--so-space-lg);
 	}
 	@media (min-width: 768px) {
-		:where(.tour__layout) {
+		.tour__layout {
 			display: flex;
+			align-items: flex-start;
+			gap: var(--so-space-xl);
 		}
-		:where(.tour__layout > .tour__steps) {
+		.tour__steps:where(.tour__layout > *) {
 			flex: var(--tour-split) 1 0;
 			min-width: 0;
 		}
-		:where(.tour__layout > .tour__stage) {
+		.tour__stage:where(.tour__layout > *) {
 			flex: calc(12 - var(--tour-split)) 1 0;
 			min-width: 0;
+		}
+	}
+
+	/* The ruled panel: one hairline round the list and between its rows. */
+	.tour__steps {
+		counter-reset: tour;
+		overflow: hidden;
+		border: 1px solid var(--tour-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--tour-panel);
+	}
+	.tour__step {
+		position: relative;
+		counter-increment: tour;
+		padding-block-end: var(--so-space-xs);
+	}
+	.tour__step:where(:not(:first-child)) {
+		border-block-start: 1px solid var(--tour-rule);
+	}
+	/* The number sits beside the title, filled once its step is the open one. */
+	.tour__step::before {
+		content: counter(tour);
+		position: absolute;
+		inset-block-start: var(--so-space-sm);
+		inset-inline-start: var(--so-space-md);
+		display: grid;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		border-radius: var(--so-radius-sm);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-h3-weight);
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		pointer-events: none;
+	}
+	.tour__step:where(:has(:global([aria-expanded='true'])))::before {
+		border-color: var(--so-surface-ink, var(--so-color-brand));
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+	}
+	:where(.tour__steps) :global(.tour__trigger) {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		min-height: calc(2rem + 2 * var(--so-space-sm));
+		padding-block: var(--so-space-sm);
+		padding-inline: calc(var(--so-space-md) + 2rem + var(--so-space-sm)) var(--so-space-md);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-align: start;
+		text-decoration: none;
+	}
+	.tour__text {
+		padding-inline: calc(var(--so-space-md) + 2rem + var(--so-space-sm)) var(--so-space-md);
+		padding-block-end: var(--so-space-sm);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		max-width: 32em;
+	}
+	:where(.tour--tone-default, .tour--tone-muted) .tour__text {
+		color: var(--so-color-muted);
+	}
+
+	/* The picture: one frame, 4:3, so choosing a step never moves the page. */
+	.tour__figure {
+		overflow: hidden;
+		border: 1px solid var(--tour-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface-alt);
+	}
+	:where(.tour__figure) :global(.tour__picture) {
+		width: 100%;
+		min-height: 0;
+		aspect-ratio: 4 / 3;
+		height: auto;
+		border: 0;
+		object-fit: cover;
+	}
+	/* A step with no picture: its number and title, on a quiet panel. */
+	.tour__plate {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-end;
+		gap: var(--so-space-sm);
+		padding: var(--so-space-lg);
+		color: var(--so-color-text);
+		background: var(--so-color-surface-alt);
+	}
+	:where(.tour--tone-muted) .tour__plate {
+		background: var(--so-color-surface);
+	}
+	.tour__plate-number {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+		font-family: var(--so-text-h3-family);
+		font-weight: var(--so-text-h3-weight);
+		font-variant-numeric: tabular-nums;
+	}
+	.tour__plate-title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	@media (min-width: 768px) {
+		:where(.tour--layout-media-first) .tour__stage {
+			order: -1;
 		}
 	}
 </style>

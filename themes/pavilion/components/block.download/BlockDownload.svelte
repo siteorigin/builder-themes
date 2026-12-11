@@ -1,10 +1,9 @@
 <script>
 	/**
-	 * Downloads, plain: a heading, then a list of files, each with its name, its format, its size and a line about it.
-	 * A file with a document behind it is one link that downloads it under its own file name, through the site's
-	 * runtime Link. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
-	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Downloads: a hairline panel with a heading and one ruled row for each file. A file with a document behind it is
+	 * one link that downloads it under its own file name, through the site's runtime Link: its row has the format in a
+	 * small tile, the name, the size and a line about it, and a down arrow at the end. Nothing sits around it for the
+	 * column or slot it is in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -49,22 +48,131 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.download--tone-default) {
-		background-color: var(--so-color-background);
+	.download {
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+		gap: var(--so-space-md);
+		width: 100%;
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.download--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.download:where(.download--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.download--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.download:where(.download--tone-inverse) {
+		border-color: color-mix(in srgb, currentColor 18%, transparent);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.download__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+
+	/* Ruled rows: a hairline across the top of each one, the heading's own space above the first. */
+	.download__list {
+		display: flex;
+		flex-direction: column;
+	}
+	.download__item {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+	}
+	/*
+	 * The row: the format tile in the first column, the name, size and line about it stacked in the second, the arrow at
+	 * the end. Placed by line, so a file with no format simply starts at the first column.
+	 */
+	:where(.download__item) :global(.download__row) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		column-gap: 0;
+		align-items: start;
+		min-height: 44px;
+		padding-block: var(--so-space-md);
+	}
+	:where(.download__item) :global(.download__row)::after {
+		content: '↓';
+		content: '↓' / '';
+		grid-column: 3;
+		grid-row: 1;
+		align-self: center;
+		padding-inline-start: var(--so-space-md);
+		color: var(--so-color-muted);
+		font-size: var(--so-text-lead-size);
+		line-height: 1;
+	}
+	.download__tile {
+		grid-column: 1;
+		grid-row: 1 / span 3;
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		margin-inline-end: var(--so-space-md);
+		border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, currentColor 6%, transparent);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-size: var(--so-text-small-size);
+		line-height: 1;
+		font-weight: var(--so-text-eyebrow-weight);
+			}
+	.download__title {
+		grid-column: 2;
+		grid-row: 1;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1.35;
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.download__size {
+		grid-column: 2;
+		grid-row: 2;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-variant-numeric: tabular-nums;
+	}
+	.download__description {
+		grid-column: 2;
+		grid-row: 3;
+		max-width: 32em;
+		margin-block-start: var(--so-space-2xs);
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.download--tone-inverse) :is(.download__size, .download__description),
+	:where(.download--tone-inverse .download__item) :global(.download__row)::after {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+	}
+
+	/* A row with a file is a link: pointing at it or focusing it lights its name and arrow. */
+	@media (prefers-reduced-motion: no-preference) {
+		.download__title {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	@media (hover: hover) {
+		:where(:global(a.download__row:hover)) .download__title {
+			color: var(--so-color-brand);
+		}
+		:where(.download--tone-inverse :global(a.download__row:hover)) .download__title {
+			color: var(--so-color-accent);
+		}
+	}
+	:where(:global(a.download__row:focus-within)) .download__title {
+		color: var(--so-color-brand);
+	}
+	:where(.download--tone-inverse :global(a.download__row:focus-within)) .download__title {
+		color: var(--so-color-accent);
 	}
 </style>

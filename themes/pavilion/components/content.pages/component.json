@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "Find what you need"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -64,8 +64,9 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "",
-			"multiline": true
+			"default": "Each link goes to a page on this site, with a short summary of what is there.",
+			"multiline": true,
+			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
@@ -341,7 +342,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "One column"
 				},
 				"two-columns": {
 					"label": "Two columns"

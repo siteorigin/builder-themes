@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Testimonials, plain: an eyebrow, a heading and supporting copy, then a list of quotes, each signed with a name, a
-	 * role, where it was given and an optional portrait. A quote set large is a featured card, its card and quote
-	 * taking the featured parts' classes and a modifier class for the theme to design. It keeps the contract and
-	 * carries no design: redesign it in the theme's own language.
+	 * Testimonials, in Pavilion's language, and quiet: each quote on a hairline card, signed with a name, a role, where it
+	 * was given and an optional small portrait. A quote set large is a featured card across the whole grid, its quote in
+	 * the heading face. Optional by design: it is placed only with words someone has given leave to use, and its
+	 * defaults are placeholders that claim nothing.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -57,10 +57,16 @@
 								]}
 							>{item.quote}</p>
 						</blockquote>
-						{#if has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 100vw" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
-						{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</p>{/if}
-						{#if has(item.role)}<p data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</p>{/if}
-						{#if has(item.source)}<p data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</p>{/if}
+						{#if has(item.name) || has(item.role) || has(item.source) || has(item.portrait)}
+							<div class="testimonials__person">
+								{#if has(item.portrait)}<SoImage image={item.portrait} sizes="64px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
+								<div class="testimonials__who">
+									{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}
+									{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
+									{#if has(item.source)}<span data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</span>{/if}
+								</div>
+							</div>
+						{/if}
 					</li>
 				{/each}
 			</ul>
@@ -69,22 +75,164 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.testimonials--tone-default) {
-		background-color: var(--so-color-background);
+	.testimonials {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
-	:where(.testimonials--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.testimonials:where(.testimonials--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.testimonials--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.testimonials:where(.testimonials--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* Measured by its own width, so a narrow column of a page lays the cards out as a phone does. */
+	.testimonials__inner {
+		container: testimonials / inline-size;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.testimonials__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.testimonials__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.testimonials--tone-inverse) .testimonials__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.testimonials__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		overflow-wrap: break-word;
+	}
+	.testimonials__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.testimonials--tone-inverse) .testimonials__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
+	}
+	@media (min-width: 1024px) {
+		.testimonials__lead {
+			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	.testimonials__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md);
+	}
+	/* A card is a white surface on a hairline: the quote, then who said it. */
+	.testimonials__card {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: var(--so-space-lg);
+		min-width: 0;
+		padding: var(--so-space-lg);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+	}
+	.testimonials__blockquote {
+		margin: 0;
+	}
+	.testimonials__quote {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		overflow-wrap: break-word;
+	}
+	.testimonials__card--featured {
+		padding: var(--so-space-xl) var(--so-space-lg);
+	}
+	:where(.testimonials__card--featured) .testimonials__quote {
+		max-width: 40em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+
+	.testimonials__person {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	:where(.testimonials__person) :global(.testimonials__portrait) {
+		flex: none;
+		width: 3.5rem;
+		height: auto;
+		aspect-ratio: 1/1;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	.testimonials__who {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	.testimonials__name {
+		font-style: normal;
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-color-text);
+	}
+	.testimonials__role,
+	.testimonials__source {
+		overflow-wrap: break-word;
+	}
+
+	@container testimonials (min-width: 704px) {
+		.testimonials__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-lg);
+		}
+		.testimonials__card--featured {
+			grid-column: 1 / -1;
+			padding: var(--so-space-2xl);
+		}
+	}
+	@container testimonials (min-width: 944px) {
+		.testimonials__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 </style>

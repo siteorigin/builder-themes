@@ -18,13 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Contact",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Contact details",
+			"default": "How to reach us",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -63,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on the best way to reach you and how soon you reply.",
+			"default": "Email is the quickest way to reach us. We usually reply within two working days.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -81,7 +82,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Email"
+					"default": "Email",
+					"sampleDefault": true
 				},
 				"value": {
 					"type": "string",
@@ -102,27 +104,27 @@
 					"id": "item-1",
 					"icon": "mail",
 					"label": "Email",
-					"value": "hello@example.com",
+					"value": "hello@example.org",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "hello@example.org"
 					}
 				},
 				{
 					"id": "item-2",
 					"icon": "phone",
 					"label": "Phone",
-					"value": "+1 555 0134",
+					"value": "01632 960 123",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "01632960123"
 					}
 				},
 				{
 					"id": "item-3",
 					"icon": "map-pin",
-					"label": "Address",
-					"value": "Street address, Town",
+					"label": "Visit",
+					"value": "The Old School Hall, Mill Lane, Oakford",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -132,7 +134,7 @@
 					"id": "item-4",
 					"icon": "clock",
 					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
+					"value": "Tuesday to Friday, 10:00 to 15:00",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -388,5 +390,36 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A tutor's enquiry details",
+			"props": {
+				"heading": "Contact",
+				"lead": "Tell us the subject and level and we will suggest a time.",
+				"items": [
+					{
+						"id": "a",
+						"icon": "mail",
+						"label": "Email",
+						"value": "lessons@example.org",
+						"link": {
+							"type": "email",
+							"target": "lessons@example.org"
+						}
+					},
+					{
+						"id": "b",
+						"icon": "clock",
+						"label": "Replies",
+						"value": "Within one working day",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

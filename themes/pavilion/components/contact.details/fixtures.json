@@ -171,5 +171,61 @@
 			},
 			"items": []
 		}
+	},
+	"inverse": {
+		"props": {
+			"heading": "Contact",
+			"lead": "We reply within two working days.",
+			"actionLabel": "Write to us",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@example.org"
+			},
+			"items": [
+				{
+					"id": "a",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.org",
+					"link": {
+						"type": "email",
+						"target": "hello@example.org"
+					}
+				},
+				{
+					"id": "b",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "01632 960 123",
+					"link": {
+						"type": "tel",
+						"target": "01632960123"
+					}
+				},
+				{
+					"id": "c",
+					"icon": "map-pin",
+					"label": "Visit",
+					"value": "The Old School Hall, Mill Lane, Oakford",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "d",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

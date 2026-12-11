@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Compare fees",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what every plan has in common.",
+			"default": "What each option includes. Add your own amounts and a way to enquire.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -79,19 +79,19 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan one",
+					"default": "Single session",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$20",
+					"default": "Set a fee",
 					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
+					"default": "per session",
 					"sampleDefault": true
 				},
 				"actionLabel": {
@@ -109,9 +109,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan one",
-				"price": "$20",
-				"period": "per month",
+				"name": "Single session",
+				"price": "Set a fee",
+				"period": "per session",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -128,19 +128,19 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan two",
+					"default": "Full term",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$40",
+					"default": "Set a fee",
 					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month"
+					"default": "per session"
 				},
 				"actionLabel": {
 					"type": "string",
@@ -157,9 +157,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan two",
-				"price": "$40",
-				"period": "per month",
+				"name": "Full term",
+				"price": "Set a fee",
+				"period": "per term",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -176,7 +176,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan three",
+					"default": "Group booking",
 					"sampleDefault": true
 				},
 				"price": {
@@ -187,8 +187,7 @@
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"default": "per session"
 				},
 				"actionLabel": {
 					"type": "string",
@@ -205,9 +204,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan three",
-				"price": "Custom",
-				"period": "per month",
+				"name": "Group booking",
+				"price": "Ask us",
+				"period": "",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -266,7 +265,7 @@
 		"highlightLabel": {
 			"type": "string",
 			"label": "Recommended label",
-			"default": "Recommended",
+			"default": "",
 			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
 			"group": "Plans"
 		},
@@ -387,7 +386,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"feature": "First feature",
+					"feature": "What this option includes",
 					"detail": "A short line on what this feature covers",
 					"one": "included",
 					"oneNote": "",
@@ -400,7 +399,7 @@
 				},
 				{
 					"id": "item-2",
-					"feature": "Second feature",
+					"feature": "Another thing it includes",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -413,7 +412,7 @@
 				},
 				{
 					"id": "item-3",
-					"feature": "Third feature",
+					"feature": "A third thing it includes",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -511,7 +510,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "A short note on what the prices leave out.",
+			"default": "A short note on what the fees leave out.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
@@ -768,7 +767,7 @@
 		"highlight": {
 			"label": "Recommended plan",
 			"prop": "variant_highlight",
-			"default": "two",
+			"default": "none",
 			"options": {
 				"none": {
 					"label": "None"

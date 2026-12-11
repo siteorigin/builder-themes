@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "The site’s header on every page: a quiet bar with the site name or logo, five to seven links (a link can hold a submenu), one action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice carrying one practical line, and a menu that opens below desktop width.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -19,7 +19,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "Open Hands Initiative",
 			"sampleDefault": true
 		},
 		"logo": {
@@ -159,7 +159,7 @@
 		"surface": {
 			"type": "enum",
 			"label": "Background",
-			"default": "background",
+			"default": "surface",
 			"options": [
 				{
 					"value": "background",

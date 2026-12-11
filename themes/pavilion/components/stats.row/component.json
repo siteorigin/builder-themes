@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"description": "A quiet ruled panel of figures, each with what it measures, a value and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from. Place it only with figures you can stand behind.",
 	"category": "social-proof",
 	"tags": [
 		"stats",

@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Process steps, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps, each a marker with
-	 * its icon, a title and a description, and an optional button after them. Its layout (the steps in a row, or the
-	 * heading beside them) is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Participation steps: the strong move is one hairline that runs through numbered markers (across them on desktop,
+	 * down their side on a phone), so the order reads at a glance. A marker shows the step's number, or its icon when
+	 * Markers is set to Icons. The "split" layout puts the heading in a rail beside a vertical list.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -15,6 +14,7 @@
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
 		steps,
+		markers = 'number',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -43,41 +43,43 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['steps__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(steps)}
-			<ol class="steps__list">
-				{#each steps as step (step.id)}
-					<li class="steps__step">
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-		{/if}
-		{#if has(actionLabel)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
-		{/if}
+		<div class="steps__head">
+			{#if hasIntro}
+				<div class={['steps__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+		</div>
+		<div class="steps__body">
+			{#if has(steps)}
+				<ol class="steps__list">
+					{#each steps as step, index (step.id)}
+						<li class="steps__step">
+							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
+								{#if markers === 'icon' && has(step.icon)}<SoIcon name={step.icon} />{:else}{index + 1}{/if}
+							</span>
+							<div class="steps__content">
+								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+								{#if has(step.description)}
+									<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+								{/if}
+							</div>
+						</li>
+					{/each}
+				</ol>
+			{/if}
+			{#if has(actionLabel)}
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			{/if}
+		</div>
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.steps--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -89,5 +91,160 @@
 	:where(.steps--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	:where(.steps) {
+		--steps-rule: color-mix(in srgb, var(--so-color-text) 22%, transparent);
+	}
+	.steps {
+		--steps-marker: 2.5rem;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
+	:where(.steps--tone-inverse) {
+		--steps-rule: color-mix(in srgb, currentColor 28%, transparent);
+	}
+	.steps__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.steps__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 40rem;
+	}
+	.steps__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		margin-block-end: calc(var(--so-space-xs) - var(--so-space-sm));
+	}
+	.steps__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.steps__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		max-width: 34em;
+	}
+	.steps__body {
+		display: grid;
+		gap: var(--so-space-xl);
+		justify-items: start;
+		min-width: 0;
+	}
+
+	/* One rule through the markers: down their side on a phone and tablet, across them on desktop. */
+	.steps__list {
+		--steps-gap: var(--so-space-lg);
+		display: grid;
+		gap: var(--steps-gap);
+		width: 100%;
+	}
+	/* Each step draws the rule from its own marker to the next one, so together they are one line. */
+	.steps__step:where(:not(:last-child))::before {
+		content: '';
+		position: absolute;
+		inset-block: var(--steps-marker) calc(-1 * var(--steps-gap));
+		inset-inline-start: calc(var(--steps-marker) / 2);
+		border-inline-start: 1px solid var(--steps-rule);
+	}
+	.steps__step {
+		position: relative;
+		display: grid;
+		grid-template-columns: var(--steps-marker) minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: start;
+	}
+	.steps__marker {
+		display: grid;
+		place-items: center;
+		width: var(--steps-marker);
+		height: var(--steps-marker);
+		border-radius: var(--so-radius-md);
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+	}
+	.steps__content {
+		display: grid;
+		gap: var(--so-space-xs);
+		padding-block-start: var(--so-space-xs);
+		min-width: 0;
+		max-width: 32em;
+	}
+	.steps__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.steps__text {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: inherit;
+	}
+	:where(.steps--tone-default, .steps--tone-muted) .steps__text {
+		color: var(--so-color-muted);
+	}
+
+	@media (min-width: 768px) {
+		.steps__list {
+			--steps-gap: var(--so-space-xl);
+		}
+	}
+
+	/* Default layout, desktop: the steps side by side under the rule, which runs behind the markers. */
+	@media (min-width: 1024px) {
+		.steps__inner {
+			gap: var(--so-space-2xl);
+		}
+		:where(.steps--layout-default) .steps__list {
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			--steps-gap: var(--so-space-lg);
+		}
+		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::before {
+			inset-block: calc(var(--steps-marker) / 2) auto;
+			inset-inline: var(--steps-marker) calc(-1 * var(--steps-gap));
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--steps-rule);
+		}
+		:where(.steps--layout-default) .steps__step {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-md);
+		}
+		:where(.steps--layout-default) .steps__content {
+			padding-block-start: 0;
+		}
+
+		/* Split: the heading in a rail, the steps as one vertical rule beside it. */
+		:where(.steps--layout-split) .steps__inner {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		:where(.steps--layout-split) .steps__head {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
 	}
 </style>

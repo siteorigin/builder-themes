@@ -62,22 +62,42 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.product-feature--tone-default) {
-		background-color: var(--so-color-background);
+	/* The section: the theme's ground, one inner column at the content width, the intro above it. */
+	.product-feature {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.product-feature--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.product-feature:where(.product-feature--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.product-feature--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.product-feature:where(.product-feature--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.product-feature__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* Cards and controls inside this section: the card title in the heading face, control edges a step stronger than a hairline. */
+	.product-feature__inner {
+		--so-text-card-title-family: var(--so-text-h3-family);
+		--so-text-card-title-size: var(--so-text-body-size);
+		--so-text-card-title-line-height: var(--so-text-small-line-height);
+		--so-text-card-title-weight: var(--so-text-h3-weight);
+		--so-text-card-title-tracking: var(--so-text-h3-tracking);
+		--so-color-control-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	/* A single card keeps a card's width; the featured layout uses the runtime's own two-column arrangement. */
+	:where(.product-feature--layout-card) :global(.shop-card) {
+		max-width: 22rem;
 	}
 </style>

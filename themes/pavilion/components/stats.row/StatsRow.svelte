@@ -1,9 +1,10 @@
 <script>
 	/**
-	 * Stats, plain: an eyebrow, a heading and supporting copy, then a list of figures, each a label, a value with an
-	 * optional unit and an optional line of context, and a note on where the figures come from. Its layout (four or
-	 * three across, or the heading beside the figures) is a modifier class for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Stats, in Pavilion's language, and quiet: the figures as one ruled panel divided by hairlines (a row on a wide
+	 * screen, a stack on a phone), each a small label, a value in the statistic style with an optional unit, and an
+	 * optional line of context, then a plain note on where the figures come from. Optional by design: a site places it
+	 * only with figures its owner can stand behind, and its defaults are placeholders that claim nothing.
+	 * Three layouts: four across, three across (wrapping), and the heading as a rail beside the figures in two columns.
 	 */
 	import { has } from '../runtime/util.js';
 
@@ -63,42 +64,219 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.stats--tone-default) {
-		background-color: var(--so-color-background);
+	.stats {
+		--stats-rule: var(--so-color-border);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
-	:where(.stats--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.stats:where(.stats--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.stats--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.stats:where(.stats--tone-inverse) {
+		--stats-rule: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+
 	/*
-	 * The Container's split, in the split layout: how many of twelve columns the heading takes beside the figures and note.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 * The Container's split, in the split layout: how many of twelve columns the heading rail takes beside the figures
+	 * and note, from tablets up; each its share of what the gap leaves. Stacked, the heading comes first.
 	 */
-	:where(.stats__inner) {
+	.stats__inner {
 		--stats-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl) var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
+	.stats__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+		min-width: 0;
+	}
+	.stats__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.stats--tone-inverse) .stats__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.stats__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		overflow-wrap: break-word;
+	}
+	.stats__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.stats--tone-inverse) .stats__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
+	}
+
+	/* The figures and their note; measured by their own width, so the panel lays out by the room it has. */
+	.stats__body {
+		container: statsbody / inline-size;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	/* One ruled panel: a hairline round it and between the figures, a stack on a phone. */
+	.stats__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		margin: 0;
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		border: 1px solid var(--stats-rule);
+		border-radius: var(--so-radius-md);
+	}
+	:where(.stats--tone-inverse) .stats__grid {
+		background: none;
+		color: var(--so-color-on-inverse);
+	}
+	.stats__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+		padding: var(--so-space-lg);
+	}
+	:where(.stats__figure) + .stats__figure {
+		border-block-start: 1px solid var(--stats-rule);
+	}
+	:where(.stats__figure) dd {
+		margin: 0;
+	}
+	.stats__label {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-color-muted);
+		overflow-wrap: break-word;
+	}
+	:where(.stats--tone-inverse) .stats__label,
+	:where(.stats--tone-inverse) .stats__context {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
+	}
+	.stats__value {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+	}
+	.stats__unit {
+		margin-inline-start: 0.2em;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-color-muted);
+	}
+	:where(.stats--tone-inverse) .stats__unit {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
+	}
+	.stats__context {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+		overflow-wrap: break-word;
+	}
+	.stats__note {
+		max-width: 62ch;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.stats--tone-inverse) .stats__note {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
+	}
+
 	@media (min-width: 768px) {
-		:where(.stats--layout-split .stats__inner) {
-			display: flex;
+		:where(.stats--layout-split) .stats__inner {
+			flex-direction: row;
+			align-items: flex-start;
 		}
 		:where(.stats--layout-split .stats__inner > .stats__intro) {
 			flex: var(--stats-split) 1 0;
-			min-width: 0;
 		}
 		:where(.stats--layout-split .stats__inner > .stats__body) {
 			flex: calc(12 - var(--stats-split)) 1 0;
-			min-width: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.stats__lead {
+			margin-block-start: var(--so-space-md);
+		}
+	}
+
+	/* From 704 px of the panel's own width the figures sit side by side, the hairlines upright between them. */
+	@container statsbody (min-width: 704px) {
+		:where(.stats--layout-default) .stats__grid {
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			grid-template-columns: none;
+		}
+		:where(.stats--layout-default .stats__figure) + .stats__figure {
+			border-block-start: 0;
+			border-inline-start: 1px solid var(--stats-rule);
+		}
+		:where(.stats--layout-three-columns) .stats__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.stats--layout-three-columns) .stats__figure {
+			border-block-start: 0;
+		}
+		:where(.stats--layout-three-columns) .stats__figure:where(:nth-child(n + 4)) {
+			border-block-start: 1px solid var(--stats-rule);
+		}
+		:where(.stats--layout-three-columns) .stats__figure:where(:not(:nth-child(3n + 1))) {
+			border-inline-start: 1px solid var(--stats-rule);
+		}
+	}
+	/* The split layout's panel is narrower, so its figures go two across from 480 px. */
+	@container statsbody (min-width: 480px) {
+		:where(.stats--layout-split) .stats__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.stats--layout-split) .stats__figure {
+			border-block-start: 0;
+		}
+		:where(.stats--layout-split) .stats__figure:where(:nth-child(n + 3)) {
+			border-block-start: 1px solid var(--stats-rule);
+		}
+		:where(.stats--layout-split) .stats__figure:where(:nth-child(2n)) {
+			border-inline-start: 1px solid var(--stats-rule);
 		}
 	}
 </style>

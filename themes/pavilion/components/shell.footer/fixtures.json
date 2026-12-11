@@ -1,49 +1,58 @@
 {
 	"full": {
 		"props": {
-			"linksHeading": "Pages",
-			"links2Heading": "More pages",
-			"links3Heading": "Help",
+			"linksHeading": "Our work",
+			"links2Heading": "Get involved",
+			"links3Heading": "About us",
 			"links4Heading": "Policies",
 			"links": [
 				{
 					"id": "l1",
-					"label": "About",
+					"label": "Food and advice",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/food-and-advice"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l2",
-					"label": "Services",
+					"label": "Home visits",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/home-visits"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l3",
-					"label": "Work",
+					"label": "Community lunches",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/community-lunches"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l4",
-					"label": "News",
+					"label": "Volunteer",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/news"
+						"target": "https://example.com/volunteer"
 					},
 					"column": "2"
 				},
 				{
 					"id": "l5",
+					"label": "Donate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/donate"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
 					"label": "Events",
 					"link": {
 						"type": "url",
@@ -52,16 +61,16 @@
 					"column": "2"
 				},
 				{
-					"id": "l6",
-					"label": "Questions",
+					"id": "l7",
+					"label": "Our story",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/questions"
+						"target": "https://example.com/our-story"
 					},
 					"column": "3"
 				},
 				{
-					"id": "l7",
+					"id": "l8",
 					"label": "Contact",
 					"link": {
 						"type": "url",
@@ -70,11 +79,20 @@
 					"column": "3"
 				},
 				{
-					"id": "l8",
+					"id": "l9",
 					"label": "Accessibility",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l10",
+					"label": "Safeguarding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/safeguarding"
 					},
 					"column": "4"
 				}
@@ -82,26 +100,34 @@
 			"contact": [
 				{
 					"id": "c1",
-					"label": "hello@example.com",
+					"label": "Community Hall, 14 Orchard Road",
 					"link": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "c2",
-					"label": "+1 555 0134",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
 					"link": {
-						"type": "tel",
-						"target": "+15550134"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "c3",
-					"label": "Street address, Town",
+					"label": "hello@example.org",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "hello@example.org"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
 					}
 				}
 			],
@@ -135,7 +161,7 @@
 				{
 					"id": "s1",
 					"icon": "instagram",
-					"label": "Site name on Instagram",
+					"label": "Open Hands on Instagram",
 					"link": {
 						"type": "url",
 						"target": "https://www.instagram.com/"
@@ -144,7 +170,7 @@
 				{
 					"id": "s2",
 					"icon": "facebook",
-					"label": "Site name on Facebook",
+					"label": "Open Hands on Instagram",
 					"link": {
 						"type": "url",
 						"target": "https://www.facebook.com/"
@@ -153,7 +179,7 @@
 				{
 					"id": "s3",
 					"icon": "linkedin",
-					"label": "Site name on LinkedIn",
+					"label": "Open Hands on Instagram",
 					"link": {
 						"type": "url",
 						"target": "https://www.linkedin.com/"
@@ -202,7 +228,42 @@
 						"target": "https://example.com/privacy"
 					}
 				}
-			]
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "Community Hall, 14 Orchard Road",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"label": "hello@example.org",
+					"link": {
+						"type": "email",
+						"target": "hello@example.org"
+					}
+				},
+				{
+					"id": "c4",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			],
+			"linksHeading": "Our work"
 		}
 	},
 	"one-row": {
@@ -319,18 +380,26 @@
 			"contact": [
 				{
 					"id": "c1",
-					"label": "a-much-longer-address@an-example-domain.example.com",
+					"label": "Community Hall, 14 Orchard Road, on the corner of the high street, next to the library, Millbrook",
 					"link": {
-						"type": "email",
-						"target": "a-much-longer-address@an-example-domain.example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "c2",
-					"label": "Building name, a longer street address, District, Town, Postcode",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00, closed on public holidays and the first Saturday of each month",
 					"link": {
 						"type": "none",
 						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"label": "a-long-email-address-for-the-volunteer-coordinator@example.org",
+					"link": {
+						"type": "email",
+						"target": "a@example.org"
 					}
 				}
 			],
@@ -362,10 +431,18 @@
 			"contact": [
 				{
 					"id": "c1",
-					"label": "hello@example.com",
+					"label": "Community Hall, 14 Orchard Road",
 					"link": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -383,7 +460,7 @@
 				{
 					"id": "s1",
 					"icon": "instagram",
-					"label": "Site name on Instagram",
+					"label": "Open Hands on Instagram",
 					"link": {
 						"type": "url",
 						"target": "https://www.instagram.com/"

@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "One entry of a collection (the next programme, the lead story) shown large on a hairline card: its featured image with a date chip, category, title, date written out, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on an entry's own page that entry is left out, so it works as “Related entries”.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -21,7 +21,10 @@
 		"featured post",
 		"hero",
 		"lead story",
-		"highlight"
+		"highlight",
+		"programme",
+		"event",
+		"next event"
 	],
 	"icon": "star",
 	"properties": {

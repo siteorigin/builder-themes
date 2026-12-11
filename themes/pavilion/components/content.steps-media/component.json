@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "A typical session",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What a first visit looks like",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Choose a step to see where it happens. Every step is described in text as well.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -79,13 +80,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Step title",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "A sentence on what happens at this step.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -94,15 +95,15 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "Arrive and sign in",
+					"description": "A volunteer meets you at the door, shows you where to leave your coat and gives you a name badge.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -110,8 +111,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "Join a small group",
+					"description": "Groups of six or fewer sit together with a facilitator. You can listen first and speak when you feel ready.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -119,8 +120,17 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "Take a break",
+					"description": "Tea and coffee are on hand halfway through, and the room has step-free access and a quiet corner.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Decide what happens next",
+					"description": "Before you go, tell us whether you would like to come again. There is no obligation either way.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -388,5 +398,44 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "A tutor's trial lesson",
+			"props": {
+				"eyebrow": "Trial lesson",
+				"heading": "How a trial lesson works",
+				"lead": "Forty-five minutes, no commitment.",
+				"steps": [
+					{
+						"id": "a",
+						"title": "We talk about the goal",
+						"description": "A short conversation about what the learner wants to get better at.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"id": "b",
+						"title": "We try some work together",
+						"description": "One or two tasks at the right level, so we can see how the learner thinks.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"id": "c",
+						"title": "We agree a plan",
+						"description": "You hear what we saw and choose whether to book more lessons.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

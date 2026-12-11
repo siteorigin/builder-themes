@@ -1,4 +1,74 @@
-/** Pavilion's style variations: none yet (docs/CONTENT.md). */
+/**
+ * Pavilion's style variations: other values for some of its tokens, the same civic design in another look, chosen in
+ * Site styles. Each sets only Pavilion's own tokens, and every pair in contrast.ts still reads in each of them.
+ *
+ * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what
+ * the first set and the second leaves out (Quiet's slate action under Learning's cream ground). Each variation is
+ * therefore completed below with Pavilion's own value for every token any of them sets: Civic, the look the theme
+ * ships with, is exactly that, so applying it over another variation puts every token back.
+ */
 import type { StyleVariation } from '@catalogue/content';
+import { styleVariation } from '@catalogue/content-dsl';
+import { PAVILION_TOKENS } from '../tokens';
 
-export const PAVILION_VARIATIONS: StyleVariation[] = [];
+/** Plus Jakarta Sans' stack, as the Builder's bundled font list names it (builtin-fonts.ts). */
+const JAKARTA = "'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif";
+
+const VARIATIONS: StyleVariation[] = [
+  styleVariation({
+    id: 'civic',
+    name: 'Civic',
+    description: 'Soft neutral grounds, white information panels, a deep blue action and one lime highlight: the look Pavilion starts with.',
+    tags: ['civic', 'blue', 'neutral', 'community', 'default'],
+    tokens: {}
+  }),
+  styleVariation({
+    id: 'learning',
+    name: 'Learning',
+    description: 'A warm cream ground, a teal-blue action, a small warm-yellow highlight and rounder Plus Jakarta Sans headings: for schools, nurseries and tutors.',
+    tags: ['warm', 'cream', 'teal', 'friendly', 'school', 'nursery', 'learning'],
+    tokens: {
+      'color.background': '#fbf6ec',
+      'color.surface': '#ffffff',
+      'color.surface-alt': '#f3ebda',
+      'color.text': '#1f3a40',
+      'color.muted': '#49595c',
+      'color.brand': '#1f6f78',
+      'color.brand-strong': '#165760',
+      'color.on-brand': '#ffffff',
+      'color.accent': '#f2c14e',
+      'color.inverse': '#1b3a40',
+      'color.on-inverse': '#fbf6ec',
+      'color.border': '#e3d9c4',
+      'color.focus': '#a8470a',
+      'font.display': JAKARTA
+    }
+  }),
+  styleVariation({
+    id: 'quiet',
+    name: 'Quiet',
+    description: 'Nearly white grounds, ink text, one subdued slate action and a pale grey highlight: a plain page that leaves the information to lead.',
+    tags: ['quiet', 'minimal', 'slate', 'grey', 'plain', 'conference'],
+    tokens: {
+      'color.background': '#fcfcfb',
+      'color.surface': '#ffffff',
+      'color.surface-alt': '#f1f2f1',
+      'color.text': '#1f2933',
+      'color.muted': '#4d5b67',
+      'color.brand': '#3b5568',
+      'color.brand-strong': '#2a3f4f',
+      'color.on-brand': '#ffffff',
+      'color.accent': '#d6dce0',
+      'color.inverse': '#1f2933',
+      'color.on-inverse': '#fcfcfb',
+      'color.border': '#dcdfe2'
+    }
+  })
+];
+
+/** Every token any variation sets, at Pavilion's own value: what a variation that leaves one out goes back to. */
+const RESET = Object.fromEntries(
+  [...new Set(VARIATIONS.flatMap((v) => Object.keys(v.tokens)))].map((id) => [id, PAVILION_TOKENS.find((t) => t.id === id)!.value])
+);
+
+export const PAVILION_VARIATIONS: StyleVariation[] = VARIATIONS.map((v) => ({ ...v, tokens: { ...RESET, ...v.tokens } }));

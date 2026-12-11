@@ -9,7 +9,7 @@
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Item"
+						"label": "Programme"
 					},
 					{
 						"id": "col_1",
@@ -50,7 +50,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$125"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -60,7 +60,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$375"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -70,7 +70,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$625"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -90,7 +90,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$250"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -118,7 +118,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$750"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -128,7 +128,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$1,250"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -148,7 +148,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$375"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -158,7 +158,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$1,125"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -168,7 +168,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$1,875"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -188,7 +188,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$500"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -198,7 +198,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$1,500"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -208,7 +208,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$2,500"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -228,7 +228,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$625"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -238,7 +238,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$1,875"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -248,7 +248,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$3,125"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -269,7 +269,7 @@
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Item"
+						"label": "Programme"
 					},
 					{
 						"id": "col_1",
@@ -310,7 +310,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$125"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -320,7 +320,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$375"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -330,7 +330,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$625"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -350,7 +350,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$250"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -378,7 +378,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$750"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -388,7 +388,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$1,250"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -408,7 +408,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$375"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -418,7 +418,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$1,125"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -428,7 +428,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$1,875"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -448,7 +448,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$500"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -458,7 +458,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$1,500"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -468,7 +468,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$2,500"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -488,7 +488,7 @@
 							],
 							"col_1": [
 								{
-									"text": "$625"
+									"text": "Set a fee"
 								}
 							],
 							"col_2": [
@@ -498,7 +498,7 @@
 							],
 							"col_3": [
 								{
-									"text": "$1,875"
+									"text": "Set a fee"
 								}
 							],
 							"col_4": [
@@ -508,7 +508,7 @@
 							],
 							"col_5": [
 								{
-									"text": "$3,125"
+									"text": "Set a fee"
 								}
 							],
 							"col_6": [
@@ -528,7 +528,7 @@
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Item"
+						"label": "Programme"
 					},
 					{
 						"id": "col_when",
@@ -536,7 +536,7 @@
 					},
 					{
 						"id": "col_price",
-						"label": "Price",
+						"label": "Fee",
 						"align": "end"
 					}
 				],
@@ -546,17 +546,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "First item"
+									"text": "First programme"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Mondays"
+									"text": "Day and time"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$10"
+									"text": "Set a fee"
 								}
 							]
 						}
@@ -579,7 +579,7 @@
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Item"
+						"label": "Programme"
 					},
 					{
 						"id": "col_when",
@@ -587,7 +587,7 @@
 					},
 					{
 						"id": "col_price",
-						"label": "Price",
+						"label": "Fee",
 						"align": "end"
 					}
 				],

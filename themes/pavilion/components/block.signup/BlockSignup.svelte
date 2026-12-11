@@ -1,9 +1,11 @@
 <script>
 	/**
-	 * Signup form, plain: a block for a column, a grid cell or a slot, with an eyebrow, a heading and supporting copy,
-	 * then the form's fields (an email address to start with), an optional privacy notice and the send button, with the
-	 * form's own messages under it. It is the contact form's code in a block, and its tone options are modifier classes
-	 * for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Signup form: a block for a column, a grid cell or a slot, with an eyebrow, a heading and supporting copy, then the
+	 * form's fields (an email address to start with), an optional privacy notice and the send button, with the form's
+	 * own messages under it. It is the contact form's code in a block, drawn as one ruled panel: one column, labels
+	 * above their fields, a plain line on what happens next. While no form service is connected the button is disabled
+	 * and the form says so in words (never a send that goes nowhere); where the block is wide the offer sits beside the
+	 * form. Its tone options (Card, Soft background, Dark) are modifier classes.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -526,22 +528,314 @@
 </div>
 
 <style>
+	/* design-lint-allow-component spacing-budget: a form has its own rhythm of label to field, field to field, option rows, and the wide layout's panel inset and column gap; each is a step of the space scale, and the narrow layout uses five. */
+	/* design-lint-allow-component selector-weight: the privacy notice is the runtime's rich text, a child component's element, so it is reached through :global() from the form's own element. */
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * The colours a form draws its controls in, each from core tokens, so a tone retones every field by setting these
+	 * on .so-form.
 	 */
-	:where(.so-form--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	.so-form {
+		--so-form-ink: var(--so-color-text);
+		--so-form-muted: var(--so-color-muted);
+		--so-form-field: var(--so-color-surface);
+		/* A control's edge, not a hairline: 3:1 against the field and the panel. */
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 80%, transparent);
+		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
+		--so-form-rule: var(--so-color-border);
+		--so-form-tick: var(--so-color-brand);
+		--so-form-error: var(--so-color-error);
+		/* Measured by the block, not the screen: it is as narrow as the column it sits in. */
+		container: so-form / inline-size;
+		width: 100%;
+		min-width: 0;
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-form-ink);
 	}
-	:where(.so-form--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.so-form:where(.so-form--tone-muted) {
+		border-color: transparent;
+		background: var(--so-color-surface-alt);
+		--so-form-raised: color-mix(in srgb, var(--so-color-text) 8%, var(--so-color-surface-alt));
+		--so-form-rule: color-mix(in srgb, var(--so-color-text) 18%, transparent);
 	}
-	:where(.so-form--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.so-form:where(.so-form--tone-inverse) {
+		--so-form-ink: var(--so-color-on-inverse);
+		--so-form-muted: var(--so-color-on-inverse);
+		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent);
+		--so-form-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 80%, transparent);
+		--so-form-raised: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
+		--so-form-rule: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
+		--so-form-tick: var(--so-color-accent);
+		--so-form-error: var(--so-color-error-on-inverse);
+		border-color: transparent;
+		background: var(--so-color-inverse);
+		color-scheme: dark;
+	}
+
+	/* One column: the offer, the fields, then what happens next. Wide, the offer sits at the start beside the form. */
+	.so-form__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+		padding: var(--so-space-lg);
+	}
+	.so-form__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.so-form__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		line-height: var(--so-text-eyebrow-line-height);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.so-form__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		line-height: var(--so-text-h3-line-height);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.so-form__lead {
+		max-width: 30em;
+		color: var(--so-form-muted);
+	}
+	@container so-form (min-width: 46rem) {
+		.so-form__inner {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+			padding: var(--so-space-xl);
+		}
+		.so-form__intro {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		.so-form__form,
+		.so-form__messages {
+			grid-column: 2;
+		}
+		.so-form__inner:where(:not(:has(> .so-form__intro))) {
+			grid-template-columns: minmax(0, 34rem);
+		}
+		:where(.so-form__inner:not(:has(> .so-form__intro))) > :is(.so-form__form, .so-form__messages) {
+			grid-column: 1;
+		}
+	}
+
+	/* The form is one column of fields, 24px apart; a label sits 8px over its field. */
+	.so-form__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		max-width: 34rem;
+		min-width: 0;
+	}
+	.so-form__field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.so-form__label {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-form-ink);
+	}
+	.so-form__required {
+		margin-inline-start: 0.2em;
+		font-weight: var(--so-text-body-weight);
+		color: var(--so-form-muted);
+	}
+
+	.so-form__control {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		min-height: 48px;
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-field);
+		color: var(--so-form-ink);
+		font: inherit;
+		transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1), background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	.so-form__control::placeholder {
+		color: var(--so-form-muted);
+	}
+	.so-form__control:where(textarea) {
+		min-height: calc(5lh + 2 * var(--so-space-xs) + 2px);
+		resize: vertical;
+	}
+	@media (hover: hover) {
+		.so-form__control:where(:hover:not([readonly], :disabled, [aria-invalid='true'])) {
+			border-color: var(--so-form-edge-hover);
+		}
+	}
+	.so-form__control:where(:focus-visible) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	/* Read-only while a message sends: a raised fill, the words still at full strength. */
+	.so-form__control:where([readonly], :disabled) {
+		background: var(--so-form-raised);
+		opacity: 1;
+	}
+	/* Wrong: a heavier edge in the error colour, with the words under it, so it never rests on colour alone. */
+	.so-form__control:where([aria-invalid='true']) {
+		border-color: var(--so-form-error);
+		box-shadow: inset 0 0 0 1px var(--so-form-error);
+	}
+	/* Email addresses, phone numbers and web addresses are typed left to right whichever way the page runs. */
+	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
+		direction: ltr;
+	}
+	:where(.so-form__field:dir(rtl)) .so-form__control:where([type='email'], [type='tel'], [type='url']) {
+		text-align: end;
+	}
+	.so-form__control:where([type='file']) {
+		padding-block: var(--so-space-xs);
+		cursor: pointer;
+	}
+	.so-form__hint {
+		margin: 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+	}
+	.so-form__error {
+		margin: 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-form-error);
+	}
+
+	/* A group of choices: the question, then each option a row at least 44px tall with its whole line the target. */
+	.so-form__choices {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	.so-form__label:where(legend) {
+		padding: 0;
+		margin-block-end: var(--so-space-2xs);
+	}
+	.so-form__option {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-height: 44px;
+		cursor: pointer;
+	}
+	.so-form__toggle {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin: 0;
+		accent-color: var(--so-form-tick);
+		cursor: inherit;
+	}
+	.so-form__toggle:where(:focus-visible) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	.so-form__option-text {
+		min-width: 0;
+	}
+
+	/* The privacy notice sits above the button: small and quiet, its links the theme's own. */
+	.so-form__form > :global(.so-form__privacy) {
+		margin: 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+	}
+	.so-form__form > :global(.so-form__privacy) :global(p) {
+		margin: 0;
+	}
+
+	.so-form__trap {
+		position: absolute;
+		inset-inline-start: -10000px;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+	}
+
+	/* The button: the theme's primary, one step from the last field. Without a connected service it is disabled and
+	   looks it: a flat neutral fill with the muted ink, never the live brand colour. */
+	.so-form__actions {
+		display: flex;
+		margin-block-start: var(--so-space-xs);
+	}
+	.so-form__send:where(:disabled) {
+		--so-btn-bg: var(--so-form-raised);
+		--so-btn-bg-hover: var(--so-form-raised);
+		--so-btn-fg: var(--so-form-muted);
+		border-color: var(--so-form-rule);
+		background: var(--so-form-raised);
+		color: var(--so-form-muted);
+		box-shadow: none;
+		cursor: not-allowed;
+	}
+	.so-form__send:where([aria-disabled='true']) {
+		cursor: progress;
+	}
+
+	/*
+	 * What happens next, always in words, in the live regions that stay in the page. "Not connected" is a quiet ruled
+	 * note, not an error: the owner has something to set up. Empty regions take no room.
+	 */
+	.so-form__messages {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 34rem;
+	}
+	.so-form__status {
+		margin: 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-ink);
+	}
+	.so-form__status:where(:empty) {
+		display: none;
+	}
+	.so-form__status:where(.so-form__status--setup) {
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px solid var(--so-form-rule);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-raised);
+	}
+	.so-form__status:where(.so-form__status--sent) {
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.so-form__status:where(.so-form__status--error) {
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-form-error);
+	}
+
+	@media (forced-colors: active) {
+		.so-form__control:where([aria-invalid='true']:not(:focus-visible)) {
+			outline: 1px solid CanvasText;
+			outline-offset: -2px;
+		}
 	}
 </style>

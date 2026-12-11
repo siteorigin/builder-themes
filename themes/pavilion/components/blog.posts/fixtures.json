@@ -27,6 +27,37 @@
 			"showReadMore": true
 		}
 	},
+	"text-inverse": {
+		"props": {
+			"heading": "What is on",
+			"count": 6
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "inverse"
+		}
+	},
+	"featured-muted": {
+		"props": {
+			"heading": "What is on",
+			"count": 4
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "muted"
+		}
+	},
+	"alternating-read-more": {
+		"props": {
+			"heading": "Stories",
+			"count": 3,
+			"showReadMore": true,
+			"readMoreLabel": "Read the story"
+		},
+		"variants": {
+			"layout": "alternating"
+		}
+	},
 	"filtered": {
 		"props": {
 			"collection": "posts",

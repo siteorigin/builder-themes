@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Page introduction, plain: an inner page's title with an eyebrow and a line of copy, and with Breadcrumbs on, the
-	 * trail from Home to the page above them. It keeps the contract and carries no design: redesign it in the theme's
-	 * own language.
+	 * Page introduction. The strong move: compactness. An inner page opens the way a noticeboard heading does: a quiet
+	 * trail (or a sentence-case label) above the title, one lead underneath, all on the page's start edge in a short soft band
+	 * instead of a banner, so the content the visitor came for starts high on the first screen. With
+	 * Breadcrumbs on, the trail from Home to the page sits above the eyebrow.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -11,9 +12,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A title for this page',
+		heading = 'Volunteering with Open Hands',
 		headingLevel = 'h1',
-		lead = 'A sentence that says what this page covers.',
+		lead = 'What the roles involve, how much time they take, and how to start.',
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
 		so_text,
@@ -50,7 +51,7 @@
 									{#if i < steps.length - 1}
 										<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
 									{:else}
-										<span aria-current="page">{step.name}</span>
+										<span class="intro__crumb-here" aria-current="page">{step.name}</span>
 									{/if}
 								</li>
 							{/each}
@@ -68,22 +69,145 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.intro--tone-default) {
-		background-color: var(--so-color-background);
+	/* A deliberately compact band (docs/DESIGN.md §3.3: a page introduction may set its own padding): half a
+	   section's air above and below, and no more height than its words need. */
+	.intro {
+		padding-block: var(--so-space-xl);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.intro--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.intro:where(.intro--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.intro--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.intro:where(.intro--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The Container part: the page's content width; the words hold a narrower measure of their own. */
+	.intro__inner {
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The Content part: a column on the start edge. Its gap is the label to title step; the lead's own top margin is
+	   the step after it. */
+	.intro__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
+		max-width: 46rem;
+	}
+
+	/* The trail: small, muted, with a chevron between steps drawn by CSS (so it mirrors and is never read aloud). Each
+	   link is a 44 px target, pulled back into the band's air so the compact band stays compact. */
+	.intro__breadcrumb {
+		margin-block: calc(-1 * var(--so-space-xs)) 0;
+	}
+	.intro__crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-2xs);
+	}
+	.intro__crumb {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		color: var(--so-color-muted);
+	}
+	:where(.intro--tone-inverse) .intro__crumb {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+	.intro__crumb:where(:not(:first-child))::before {
+		content: '›';
+		content: '›' / '';
+		margin-inline-end: var(--so-space-2xs);
+	}
+	.intro__crumb:where(:not(:first-child):dir(rtl))::before {
+		content: '‹';
+		content: '‹' / '';
+	}
+	.intro__crumb-link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-inline: calc(-1 * var(--so-space-xs));
+		padding-inline: var(--so-space-xs);
+		color: inherit;
+		text-decoration: none;
+	}
+	.intro__crumb-here {
+		color: var(--so-color-text);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.intro--tone-inverse) .intro__crumb-here {
+		color: var(--so-color-on-inverse);
+	}
+	@media (hover: hover) {
+		.intro__crumb-link:where(:hover) {
+			color: var(--so-color-brand);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+		:where(.intro--tone-inverse) .intro__crumb-link:where(:hover) {
+			color: var(--so-color-on-inverse);
+		}
+	}
+
+	.intro__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.intro--tone-inverse) .intro__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	/* The title is the page's h1 in outline and the section-title style in size (docs/DESIGN.md §3.1: a page title
+	   40 to 60 px, a section title 30 to 44): an inner page opens at the scale of its own content, which keeps the
+	   introduction compact and leaves the first screen to what the visitor came for. */
+	.intro__heading {
+		max-width: 24em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+
+	.intro__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.intro--tone-inverse) .intro__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+
+	@media (min-width: 768px) {
+		.intro {
+			padding-block: var(--so-space-2xl);
+		}
 	}
 </style>

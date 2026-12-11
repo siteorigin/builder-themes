@@ -18,20 +18,20 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "A short quote from a client, in their own words.",
+			"default": "A short quote from a parent, volunteer or member, in their own words.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Client name",
+			"default": "Name",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "What they had done",
+			"default": "How they take part",
 			"sampleDefault": true
 		},
 		"portrait": {
@@ -45,7 +45,7 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "CN",
+			"default": "NM",
 			"description": "Shown in place of the portrait when there is none.",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample quote: replace it with a client’s own words, used with their permission.",
+			"default": "A sample quote: replace it with a person’s own words, used with their permission.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -235,5 +235,17 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A parent’s own words about a preschool, used with permission",
+			"props": {
+				"quote": "Write the parent’s own words here.",
+				"name": "Parent’s name",
+				"role": "Parent of a child in the Robins room",
+				"initials": "PN",
+				"disclosure": "Quoted with permission."
+			}
+		}
+	]
 }

@@ -19,13 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "How to take part",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Getting started takes four steps",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -65,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "There is nothing to prepare. We tell you what to bring and who will meet you.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -78,18 +79,19 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "circle-check"
+					"default": "circle-check",
+					"description": "Drawn in the marker when Markers is set to Icons."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Step title",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the client gets from it.",
+					"default": "A sentence on what happens at this step and what the person needs to do.",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -97,33 +99,50 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"icon": "mail",
+					"title": "Say hello",
+					"description": "Tell us a little about yourself and what you would like to do. A short form or a phone call both work."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"icon": "users",
+					"title": "Come to a welcome session",
+					"description": "Meet the team, look around and ask questions. You do not have to commit to anything."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"icon": "calendar",
+					"title": "Choose a role or group",
+					"description": "We suggest a few options that fit your time and interests, and you pick the one you prefer."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"icon": "heart",
+					"title": "Start at your own pace",
+					"description": "Begin with one session. A named person is there to answer questions as you settle in."
 				}
 			],
 			"max": 6,
 			"titleField": "title",
 			"min": 2,
 			"sampleDefault": true
+		},
+		"markers": {
+			"type": "enum",
+			"label": "Markers",
+			"default": "number",
+			"group": "Steps",
+			"options": [
+				{
+					"value": "number",
+					"label": "Step numbers"
+				},
+				{
+					"value": "icon",
+					"label": "Icons"
+				}
+			],
+			"description": "What the marker beside each step shows: its number, or the icon chosen for it."
 		},
 		"actionLabel": {
 			"type": "string",
@@ -288,7 +307,8 @@
 			"styleControls": [
 				"color",
 				"background",
-				"border"
+				"border",
+				"radius"
 			],
 			"list": "steps"
 		},
@@ -360,5 +380,35 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "How a tutor explains a first lesson",
+			"props": {
+				"eyebrow": "Your first lesson",
+				"heading": "What happens before and after you book",
+				"lead": "A short trial lesson comes first, so you can decide whether we are a good fit.",
+				"steps": [
+					{
+						"id": "a",
+						"icon": "circle-check",
+						"title": "Tell us the subject and level",
+						"description": "The form asks for subject, year group and whether you prefer online or in person."
+					},
+					{
+						"id": "b",
+						"icon": "circle-check",
+						"title": "Book a trial lesson",
+						"description": "Choose a time that suits you. The trial lasts 45 minutes."
+					},
+					{
+						"id": "c",
+						"icon": "circle-check",
+						"title": "Agree a plan",
+						"description": "We talk through what we saw and suggest how often to meet."
+					}
+				]
+			}
+		}
+	]
 }

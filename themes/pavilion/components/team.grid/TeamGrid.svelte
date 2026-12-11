@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Team, plain: an eyebrow, a heading and supporting copy, then a list of people, each an optional portrait, a name
-	 * (a link to their profile when they have one), a role and a short bio. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Team, in Pavilion's language: people as one even grid of square portraits with the name and role flush below.
+	 * A person with no portrait gets a monogram panel in the portrait's place (their initials on a soft ground), never a
+	 * stand-in photograph, so a team with some pictures and some without stays in line. A person with a link has the
+	 * whole figure (portrait, name) as that link.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -26,6 +27,15 @@
 
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+
+	/** The first letters of the first and last words of a name, for the monogram panel. */
+	const initialsOf = (name) => {
+		const words = String(name ?? '').trim().split(/\s+/).filter(Boolean);
+		if (!words.length) return '';
+		const first = [...words[0]][0];
+		const last = words.length > 1 ? [...words[words.length - 1]][0] : '';
+		return (first + last).toLocaleUpperCase();
+	};
 </script>
 
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -42,9 +52,11 @@
 		{#if has(people)}
 			<ul class={['team__grid', so_o?.grid]}>
 				{#each people as person (person.id)}
-					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
+					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
-							<SoImage image={person.portrait} sizes="auto, 100vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+							<SoImage image={person.portrait} sizes="(min-width: 1024px) 280px, (min-width: 600px) 33vw, 50vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+						{:else}
+							<div class={['team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true"><span>{initialsOf(person.name)}</span></div>
 						{/if}
 						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
 							{#if has(person.link)}
@@ -63,22 +75,203 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.team--tone-default) {
-		background-color: var(--so-color-background);
+	.team {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
-	:where(.team--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.team:where(.team--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.team--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.team:where(.team--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* Measured by its own width, so a narrow column of a page lays the people out as a phone does. */
+	.team__inner {
+		container: team / inline-size;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.team__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.team__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	.team__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		overflow-wrap: break-word;
+	}
+	.team__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.team--tone-inverse) .team__eyebrow {
+		color: var(--so-color-accent);
+	}
+	:where(.team--tone-inverse) .team__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
+	}
+
+	/* Two across on a phone, three from a tablet's width, four from a desktop's. */
+	.team__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-md);
+	}
+	.team__member {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+
+	/* One portrait shape for everyone: square, with the theme's middle radius. */
+	:where(.team__member) :global(.team__portrait) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1/1;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+	}
+	/* No portrait: the initials on a soft ground, the portrait's own shape. */
+	.team__monogram {
+		display: flex;
+		align-items: flex-end;
+		width: 100%;
+		aspect-ratio: 1/1;
+		padding: var(--so-space-md);
+		background: color-mix(in srgb, var(--so-color-brand) 9%, var(--so-color-surface-alt));
+		border-radius: var(--so-radius-md);
+	}
+	.team__monogram span {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: 1;
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		color: color-mix(in srgb, var(--so-color-brand) 62%, transparent);
+	}
+	:where(.team--tone-inverse) .team__monogram {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
+	}
+	:where(.team--tone-inverse) .team__monogram span {
+		color: var(--so-color-accent);
+	}
+
+	/* The name and role sit flush below the portrait. */
+	.team__name {
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		overflow-wrap: break-word;
+	}
+	.team__role {
+		margin-block-start: var(--so-space-2xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	.team__bio {
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		color: var(--so-color-muted);
+		overflow-wrap: break-word;
+	}
+	:where(.team--tone-inverse) .team__role,
+	:where(.team--tone-inverse) .team__bio {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
+	}
+
+	/* A person with a link: the figure is the link, its box stretched over portrait and name. */
+	:where(.team__member--linked) :global(a.team__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	:where(.team__member--linked) :global(.team__link):where(:focus-visible) {
+		outline: none;
+	}
+	.team__member:where(:has(a:focus-visible)) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 4px;
+		border-radius: var(--so-radius-md);
+	}
+	/* At phone width the name is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px) {
+		:where(.team__name) :global(a.team__link) {
+			display: block;
+			min-height: 44px;
+			align-content: center;
+		}
+	}
+	@media (hover: hover) {
+		:where(.team__member--linked:hover) :global(a.team__link) {
+			text-decoration: underline;
+			text-underline-offset: 4px;
+		}
+	}
+
+	@container team (min-width: 560px) {
+		.team__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--so-space-2xl) var(--so-space-lg);
+		}
+	}
+	@container team (min-width: 944px) {
+		.team__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.team__lead {
+			margin-block-start: var(--so-space-md);
+		}
 	}
 </style>

@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Services grid, plain: an eyebrow, a heading and supporting copy, then a list of cards, each with its own picture
-	 * or an icon, a title, a description and an optional link. Its layout options (two, three or four columns, or the
-	 * heading beside the cards) are modifier classes for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Features as one ruled panel of columns: an eyebrow, a heading and supporting copy, then a white panel divided by
+	 * hairlines into cells, each with an icon (or a small picture), a title, a description and an optional text link.
+	 * Two, three or four columns, or the heading pinned beside a two-column panel. A phone stacks the cells as ruled
+	 * rows; a last row that does not fill the panel stretches its cells across it, so no cell is left empty.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -63,7 +63,7 @@
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
 						{/if}
 					</li>
 				{/each}
@@ -73,43 +73,202 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.features--tone-default) {
+	/* The band: its own ground, from the core tokens. The panel's lines are the 1px gaps between its cells. */
+	.features {
+		--features-cell: var(--so-color-surface);
+		--features-rule: var(--so-color-border);
+		--features-label: var(--so-surface-ink, var(--so-color-brand));
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.features--tone-muted) {
+	.features:where(.features--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.features--tone-inverse) {
+	.features:where(.features--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--features-cell: color-mix(in srgb, var(--so-color-on-inverse) 5%, var(--so-color-inverse));
+		--features-rule: color-mix(in srgb, var(--so-color-on-inverse) 20%, var(--so-color-inverse));
+		--features-label: var(--so-color-accent);
 	}
-	/*
-	 * The Container's split, in the sticky-split layout: how many of twelve columns the heading takes beside the
-	 * cards. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.features__inner) {
+
+	.features__inner {
+		/* The Container's split, in the sticky-split layout: how many of twelve columns the heading takes. */
 		--features-split: 5;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	@media (min-width: 768px) {
-		:where(.features--layout-sticky-split .features__inner) {
+	.features__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 44em;
+	}
+	.features__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--features-label);
+	}
+	.features__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+		max-width: 22em;
+	}
+	.features__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+		max-width: 34em;
+	}
+	:where(.features--tone-inverse) .features__lead {
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The panel: one hairline round it, one between every pair of cells. */
+	.features__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1px;
+		background: var(--features-rule);
+		border: 1px solid var(--features-rule);
+		border-radius: var(--so-radius-md);
+		overflow: hidden;
+		min-width: 0;
+	}
+	.features__card {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		padding: var(--so-space-lg);
+		background: var(--features-cell);
+	}
+	:where(.features__card) :global(.features__icon) {
+		font-size: 1.4em;
+		color: var(--features-label);
+	}
+	:where(.features__card) :global(.features__image) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	/* No picture chosen: a quiet frame, not an empty box. */
+	:where(.features__card) :global(.features__image:where(.so-img--placeholder)) {
+		min-height: 0;
+		background: var(--so-color-surface-alt);
+		border: 1px solid var(--features-rule);
+		color: var(--so-color-muted);
+	}
+	.features__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform);
+	}
+	.features__text {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		color: var(--so-color-muted);
+		max-width: 34em;
+	}
+	:where(.features--tone-inverse) .features__text {
+		color: var(--so-color-on-inverse);
+	}
+	/* The text link rests at the foot of its cell, so cells of different lengths keep their actions level. */
+	:where(.features__card) :global(.features__link) {
+		margin-block-start: auto;
+		padding-block: 0.8em;
+		margin-block-end: -0.6em;
+	}
+
+	/* Two columns from 640px; a last cell alone in its row stretches across it. */
+	@media (min-width: 640px) {
+		.features__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.features__card {
+			padding: var(--so-space-xl);
+		}
+		:where(.features--layout-two-columns, .features--layout-sticky-split) .features__card:where(:last-child:nth-child(odd)) {
+			grid-column: span 2;
+		}
+	}
+	@media (min-width: 640px) and (max-width: 1023.98px) {
+		:where(.features--layout-default) .features__card:where(:last-child:nth-child(odd)) {
+			grid-column: span 2;
+		}
+	}
+	@media (min-width: 640px) and (max-width: 1199.98px) {
+		:where(.features--layout-four-columns) .features__card:where(:last-child:nth-child(odd)) {
+			grid-column: span 2;
+		}
+	}
+
+	/* Three columns from 1024px. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-default) .features__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.features--layout-default) .features__card:where(:last-child:nth-child(3n + 1)) {
+			grid-column: span 3;
+		}
+		:where(.features--layout-default) .features__card:where(:last-child:nth-child(3n + 2)) {
+			grid-column: span 2;
+		}
+	}
+
+	/* Four columns from 1200px, when a cell still has room for a sentence. */
+	@media (min-width: 1200px) {
+		:where(.features--layout-four-columns) .features__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		:where(.features--layout-four-columns) .features__card:where(:last-child:nth-child(4n + 1)) {
+			grid-column: span 4;
+		}
+		:where(.features--layout-four-columns) .features__card:where(:last-child:nth-child(4n + 2)) {
+			grid-column: span 3;
+		}
+		:where(.features--layout-four-columns) .features__card:where(:last-child:nth-child(4n + 3)) {
+			grid-column: span 2;
+		}
+	}
+
+	/* Sticky split: the heading stays beside the panel while it is read, on the site's twelve columns. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-sticky-split) .features__inner {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
 		}
-		:where(.features--layout-sticky-split .features__inner > .features__intro) {
+		:where(.features--layout-sticky-split .features__inner) > .features__intro {
 			grid-column: span var(--features-split);
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			min-width: 0;
 		}
-		:where(.features--layout-sticky-split .features__inner > .features__grid) {
+		:where(.features--layout-sticky-split .features__inner) > .features__grid {
 			grid-column: span calc(12 - var(--features-split));
-			min-width: 0;
 		}
 	}
 </style>

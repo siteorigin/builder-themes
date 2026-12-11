@@ -192,5 +192,97 @@
 			"lead": "",
 			"people": []
 		}
+	},
+	"many-no-portraits": {
+		"props": {
+			"heading": "Our team",
+			"lead": "Staff and trustees.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Director",
+					"bio": "Leads the organisation day to day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Novak",
+					"role": "Programme lead",
+					"bio": "Plans each term's sessions.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Grace Okafor",
+					"role": "Volunteer coordinator",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mei Lin",
+					"role": "Finance",
+					"bio": "Looks after the accounts.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Leo",
+					"role": "Trustee",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Marguerite Delacroix-Hartwell",
+					"role": "Chair of trustees and a very long job title that wraps",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

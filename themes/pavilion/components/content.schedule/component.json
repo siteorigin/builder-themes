@@ -25,8 +25,9 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Programme",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
@@ -70,7 +71,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what the schedule covers and where it happens.",
+			"default": "Doors open half an hour before the first session. Rooms are step-free and signed from the entrance.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -89,7 +90,7 @@
 				"time": {
 					"type": "string",
 					"label": "Time or time range",
-					"default": "09:00",
+					"default": "9:30",
 					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
 					"sampleDefault": true,
 					"required": true
@@ -97,7 +98,7 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Item title",
+					"default": "Session title",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -117,43 +118,51 @@
 			"default": [
 				{
 					"id": "item-1",
-					"day": "First day",
-					"time": "9:00",
-					"title": "First item",
-					"details": "A sentence or two about the first item.",
-					"place": "First place"
+					"day": "Saturday 13 March",
+					"time": "9:30",
+					"title": "Welcome and registration",
+					"details": "Collect your badge and programme. Tea and coffee are available.",
+					"place": "Main hall"
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
-					"time": "10:00–11:00",
-					"title": "Second item",
-					"details": "A sentence or two about the second item.",
-					"place": ""
+					"day": "Saturday 13 March",
+					"time": "10:15–11:15",
+					"title": "Opening talk",
+					"details": "An introduction to the day, followed by questions from the room.",
+					"place": "Main hall"
 				},
 				{
 					"id": "item-3",
-					"day": "First day",
-					"time": "11:30",
-					"title": "Third item",
-					"details": "",
-					"place": ""
+					"day": "Saturday 13 March",
+					"time": "11:30–12:30",
+					"title": "Small group workshops",
+					"details": "Choose one workshop when you arrive.",
+					"place": "Rooms 1 to 3"
 				},
 				{
 					"id": "item-4",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Fourth item",
-					"details": "A sentence or two about the fourth item.",
-					"place": "Second place"
+					"day": "Saturday 13 March",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Garden room"
 				},
 				{
 					"id": "item-5",
-					"day": "Second day",
-					"time": "10:00–11:00",
-					"title": "Fifth item",
+					"day": "Sunday 14 March",
+					"time": "10:00",
+					"title": "Open conversation",
+					"details": "A relaxed session with no set agenda. Bring a question.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-6",
+					"day": "Sunday 14 March",
+					"time": "11:30",
+					"title": "Close and next steps",
 					"details": "",
-					"place": ""
+					"place": "Main hall"
 				}
 			],
 			"max": 80,
@@ -280,7 +289,8 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"time": {
@@ -317,6 +327,31 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Day panels",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Places",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -336,5 +371,32 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A short evening course timetable",
+			"props": {
+				"heading": "Term timetable",
+				"lead": "Classes run for six weeks.",
+				"items": [
+					{
+						"id": "a",
+						"day": "Tuesdays",
+						"time": "18:00–19:00",
+						"title": "Beginners",
+						"details": "No experience needed.",
+						"place": "Studio 2"
+					},
+					{
+						"id": "b",
+						"day": "Tuesdays",
+						"time": "19:15–20:15",
+						"title": "Improvers",
+						"details": "",
+						"place": "Studio 2"
+					}
+				]
+			}
+		}
+	]
 }

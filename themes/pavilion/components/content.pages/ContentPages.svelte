@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Page list, plain: an eyebrow, a heading and supporting copy, then a card for each page of this site the author
-	 * chose, in their order: its picture, its title as the link and its description. The Builder fills each card from its
-	 * page unless the card has its own. Its options (tone, three or two columns) are modifier classes for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Page list: a ruled panel of linked pages, in the author's order. Each row is one link (title, summary, an arrow,
+	 * and a small picture when the page has one; rows without a picture stay typographic). The Builder fills each row
+	 * from its page unless the row has its own. The "default" layout is one column of rows, "two-columns" splits the
+	 * panel into two with a hairline between.
 	 *
 	 * A card shows once it links somewhere and has a title. Once the cards name two categories or more, a row of filter
 	 * buttons above them shows one category at a time: the cards of the others stay in the page with `so-state-off`,
@@ -88,7 +88,7 @@
 			<ul class={['page-list__cards', so_o?.grid]}>
 				{#each items as item (item.id)}
 					{#if has(item.pageLink) && has(item.title)}
-						<li class={['page-list__card', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
+						<li class={['page-list__card', has(item.image) && 'page-list__card--picture', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
 							{#if has(item.image)}
 								<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
@@ -103,12 +103,6 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.page-list--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -120,5 +114,176 @@
 	:where(.page-list--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	:where(.page-list) {
+		--page-list-rule: var(--so-color-border);
+		--page-list-panel: var(--so-color-surface);
+	}
+	:where(.page-list--tone-inverse) {
+		--page-list-rule: color-mix(in srgb, currentColor 16%, transparent);
+		--page-list-panel: color-mix(in srgb, currentColor 6%, transparent);
+	}
+	.page-list {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
+	.page-list__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.page-list__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 40rem;
+	}
+	.page-list__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		margin-block-end: calc(var(--so-space-xs) - var(--so-space-sm));
+	}
+	.page-list__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.page-list__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		max-width: 34em;
+	}
+	.page-list__filter {
+		margin-block-end: calc(var(--so-space-xl) * -1 + var(--so-space-lg));
+	}
+
+	/* The ruled panel: one hairline round the list, one between rows. */
+	.page-list__cards {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow: hidden;
+		border: 1px solid var(--page-list-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--page-list-panel);
+	}
+	.page-list__card {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: var(--so-space-md);
+		row-gap: var(--so-space-2xs);
+		align-content: center;
+		align-items: start;
+		min-height: 4.5rem;
+		padding: var(--so-space-md);
+		/* A rule under every row; the panel clips the last one, so it never doubles the panel's own edge. */
+		border-block-end: 1px solid var(--page-list-rule);
+		margin-block-end: -1px;
+	}
+	.page-list__card:where(.page-list__card--picture) {
+		grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+	}
+	/* The row's arrow, and the title's own link stretched over the whole row. */
+	.page-list__card::after {
+		content: '→';
+		content: '→' / '';
+		grid-column: -2;
+		grid-row: 1 / span 2;
+		align-self: center;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-h3-family);
+		font-weight: var(--so-text-h3-weight);
+		transition: transform 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	.page-list__card:where(:dir(rtl))::after {
+		content: '←';
+		content: '←' / '';
+	}
+	:where(.page-list__cards) :global(.page-list__title) {
+		grid-column: 1;
+		grid-row: 1;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration: none;
+		/* The link's own box is a full 44px target; the negative margin gives the room back to the row. */
+		padding-block: 0.7rem;
+		margin-block: -0.7rem;
+	}
+	:where(.page-list__cards) :global(.page-list__title)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	:where(.page-list__card--picture) :global(.page-list__title) {
+		grid-column: 2;
+	}
+	.page-list__text {
+		grid-column: 1;
+		grid-row: 2;
+		max-width: 38em;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.page-list__card--picture) .page-list__text {
+		grid-column: 2;
+	}
+	:where(.page-list--tone-default, .page-list--tone-muted) .page-list__text {
+		color: var(--so-color-muted);
+	}
+	:where(.page-list__card) :global(.page-list__image) {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		width: 100%;
+		min-height: 0;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	@media (hover: hover) {
+		.page-list__card:where(:hover) {
+			background: color-mix(in srgb, currentColor 5%, transparent);
+		}
+		.page-list__card:where(:hover)::after {
+			transform: translateX(3px);
+		}
+		.page-list__card:where(:dir(rtl):hover)::after {
+			transform: translateX(-3px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.page-list__card::after {
+			transition: none;
+		}
+	}
+	@media (min-width: 768px) {
+		.page-list__card {
+			padding: var(--so-space-lg);
+		}
+		.page-list__card:where(.page-list__card--picture) {
+			grid-template-columns: 8rem minmax(0, 1fr) auto;
+		}
+		/* Two columns: the same panel, divided down the middle. */
+		:where(.page-list--layout-two-columns) .page-list__cards {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			background-image: linear-gradient(var(--page-list-rule), var(--page-list-rule));
+			background-size: 1px 100%;
+			background-position: center;
+			background-repeat: no-repeat;
+			background-color: var(--page-list-panel);
+		}
 	}
 </style>

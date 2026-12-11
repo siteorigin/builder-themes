@@ -124,6 +124,28 @@ Research (Ask Google, December 2026) that shaped the choices, and what was adopt
 | Imagery: consistent grade, fixed aspect ratios, 8 to 12 px corners, typography-first fallbacks when pictures are missing | Adopted throughout. |
 | Audience routing: task-based labels with verbs, two to four blocks stacked on phones, no mega-menus | Adopted as `routes.audience`; headers stay at five to seven items. |
 
+## Trend research (December 2026 package) classified
+
+Input from the supplied design-trends package (`COM-01` to `COM-07` and the cross-theme signals). The specification and
+the one-way overlap contract win where they conflict. Evidence is cases, live examples and official guidance, not market
+prevalence, and no outcome claim is used as a reason.
+
+| Recommendation | Class | What Pavilion does |
+| --- | --- | --- |
+| Distinct routes for distinct reasons to visit (COM-01, COM-02) | Adopt | `routes.audience` after the first statement on every kit's home; labels are plain destinations (For families, Volunteer); a solo tutor routes by level, not by persona. |
+| A small modular vocabulary: date labels, programme tags, framed image areas (COM-03) | Adopt | The lime date chip and category label are the only coloured marks; each carries information; no patch, badge or per-card colour. |
+| Accessibility and content simplification as design; a concise "Before you start" block (COM-01, COM-07) | Adopt | `info.panel` ("Before you start", "Plan your visit", "At a glance") on programme, group, session, age-group and role detail pages and on every kit home: who it is for, format, place, when, cost, what to bring; empty rows hide. |
+| Programme and schedule information as the main content (COM-05) | Adopt | Programme cards carry audience, format, place and date in the feed excerpt; detail pages expand to participation steps; news stays a secondary strip. Available places stay owner-supplied or absent. |
+| Reliable event structure: session and speaker relations, compact agenda and phone list mode, day, time zone, track, room not by colour alone (COM-06) | Adopt | Sessions and speakers are collections with references; the agenda is a ruled day list with the time first; track and room are text labels. Date refresh plan in `kits/dates.ts`. |
+| Design the whole mobile participation path (COM-04) | Adopt | Header primary action per kit (Get involved, Plan your visit, Ask about lessons, Arrange a visit, Register); detail pages keep the facts beside the action; no unconnected amount selector or payment form; forms say honestly when not connected. |
+| Dignity and verifiable detail; no invented evidence (COM-01, COM-02) | Adopt | No impact numbers, logos, testimonials or ratings; each kit is complete without proof; sample pictures are fictional, described as illustrative. |
+| Three density modes (welcome, browsing, practical detail) | Adopt | Spacious home intros, compact ruled lists for browsing, panels for practical detail. |
+| Expressive illustration or highlight variations for preschool and conference | Experiment | The preschool kit uses gouache-style illustration and the Learning variation; the conference kit stays type-led with the lime cue. |
+| Oversized display type, scene-based motion, animated identity | Reject for this theme | Studio's territory; essential dates and times stay at reading size and nothing moves on its own. |
+| Disclosure for secondary detail only | Already satisfied | FAQ accordions only; fees, hours, venue and routes are always visible. |
+| Payment wallets, recurring giving, account, LMS, membership, live availability | Defer | Provider features: kits link to a setup state, never imitate the provider. |
+| Real impact evidence, accessibility conformance badges | Defer | Owner-supplied only. |
+
 ## Own components
 
 `routes.audience` (audience route group) and `info.panel` (practical-information panel). Programme cards, date rows and

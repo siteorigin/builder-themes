@@ -43,7 +43,7 @@
 					"min": 3,
 					"max": 9,
 					"step": 1,
-					"default": 6,
+					"default": 7,
 					"presets": [
 						{
 							"value": 4,
@@ -147,6 +147,9 @@
 				},
 				"line": {
 					"label": "Hairline between"
+				},
+				"panel": {
+					"label": "Secondary in a ruled panel"
 				}
 			}
 		},

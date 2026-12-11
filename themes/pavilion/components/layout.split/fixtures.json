@@ -118,5 +118,70 @@
 			],
 			"secondary": []
 		}
+	},
+	"ruled-panel-on-muted": {
+		"variants": {
+			"tone": "muted",
+			"divider": "panel"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Visiting the community hall"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The hall is on the first floor, with a lift at the side entrance. Tea and coffee are always on, and a volunteer is at the desk whenever the doors are open."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Opening times"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Tuesday to Saturday, 9:00 to 16:00."
+				}
+			]
+		}
+	},
+	"ruled-panel-inverse-end": {
+		"variants": {
+			"tone": "inverse",
+			"divider": "panel",
+			"side": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Getting here"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Buses 14 and 22 stop outside. There are two accessible parking bays behind the hall."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Contact"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "hello@example.org"
+				}
+			]
+		}
 	}
 }

@@ -370,5 +370,44 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"agenda-inverse": {
+		"props": {
+			"heading": "Programme",
+			"items": [
+				{
+					"id": "1",
+					"day": "Friday 12 March",
+					"time": "18:30",
+					"title": "Doors open",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "2",
+					"day": "Friday 12 March",
+					"time": "19:00–20:30",
+					"title": "Keynote conversation, with questions from the audience and a break halfway through the evening",
+					"details": "A longer description that runs over several lines on a phone to show how the row holds it together.",
+					"place": "Auditorium, ground floor"
+				},
+				{
+					"id": "3",
+					"day": "Saturday 13 March",
+					"time": "Morning",
+					"title": "Walking tour",
+					"details": "",
+					"place": ""
+				}
+			],
+			"actionLabel": "Register",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/register"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

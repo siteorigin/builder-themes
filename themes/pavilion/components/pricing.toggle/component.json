@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Membership and fees",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Choose how often to pay. Add your own amounts and a way to enquire.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -170,12 +170,12 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
+					"name": "Individual",
+					"description": "Who this option suits and what it covers.",
 					"badge": "",
-					"monthlyPrice": "$10",
+					"monthlyPrice": "Set a fee",
 					"monthlyNote": "per month",
-					"annualPrice": "$100",
+					"annualPrice": "Set a fee",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -183,23 +183,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "What this option includes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Another thing it includes"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "A third thing it includes"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Enquire",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -207,12 +207,12 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"monthlyPrice": "$20",
+					"name": "Household",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"monthlyPrice": "Set a fee",
 					"monthlyNote": "per month",
-					"annualPrice": "$200",
+					"annualPrice": "Set a fee",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -220,28 +220,28 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "What this option includes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Another thing it includes"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "A third thing it includes"
 									}
 								],
 								[
 									{
-										"text": "Fourth feature"
+										"text": "A fourth thing it includes"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Enquire",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -249,12 +249,12 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"name": "Group",
+					"description": "Who this option suits and what it covers.",
 					"badge": "",
-					"monthlyPrice": "$40",
+					"monthlyPrice": "Set a fee",
 					"monthlyNote": "per month",
-					"annualPrice": "$400",
+					"annualPrice": "Set a fee",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -262,23 +262,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "What this option includes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Another thing it includes"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "A third thing it includes"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Enquire",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

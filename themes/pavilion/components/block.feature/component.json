@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One panel with a picture or an icon, a tag, a title, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": "clock"
 		},
 		"image": {
 			"type": "image",
@@ -33,7 +33,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
+			"default": "Saturday walking group",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,13 +71,13 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
+			"default": "Weekly",
 			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "A relaxed two-hour walk with tea afterwards. Meet at the hall at ten; all paces are welcome.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -265,5 +265,20 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "An adult-learning course in a row of programmes, with a level tag and a link to its page",
+			"props": {
+				"title": "Maths for adults, level 2",
+				"badge": "Evenings",
+				"description": "Ten weekly sessions for adults returning to maths. Small group, no exam at the end.",
+				"linkLabel": "See the course",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/maths"
+				}
+			}
+		}
+	]
 }

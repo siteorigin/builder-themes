@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Tabbed showcase, plain: an eyebrow, a heading and supporting copy, then a list of tabs over their panels, each
-	 * panel a heading, rich text, an optional action and a picture. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Tabbed showcase, in Pavilion's language: the tabs as a ruled row on a hairline (the base stylesheet's tab list marks
+	 * the chosen tab with a bar on it) over their panels, all one white panel: each panel a heading, rich text, an
+	 * optional action and a picture beside the copy. The row scrolls sideways on a phone rather than wrapping.
 	 *
 	 * The tabs follow the WAI-ARIA tabs pattern: the first is open until the visitor chooses another, the arrow keys,
 	 * Home and End move between them, and a closed panel takes so-state-off rather than leaving the page, so it still
@@ -57,91 +57,239 @@
 		{/if}
 		<!-- With no tabs there is no tab list to name, only the section's own words. -->
 		{#if has(tabs)}
-			<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
-				{#each tabs as tab, i (tab.id)}
-					<SoLink
-						appearance="plain"
-						so_control
-						class="tabs__tab"
-						role="tab"
-						id={tabId(tab)}
-						aria-selected={open === tab.id}
-						aria-controls={panelId(tab)}
-						tabindex={open === tab.id ? 0 : -1}
-						onclick={() => (chosen = tab.id)}
-						onkeydown={tabKey}
-					>
-						{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
-					</SoLink>
-				{/each}
-			</div>
-			<div class={['tabs__panels', so_o?.panels]}>
-				{#each tabs as tab, i (tab.id)}
-					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
-					<div
-						class={['tabs__panel', open !== tab.id && 'so-state-off']}
-						id={panelId(tab)}
-						role="tabpanel"
-						aria-labelledby={tabId(tab)}
-						tabindex="0"
-						data-tab-label={label(tab, i)}
-					>
-						<div class="tabs__content">
-							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
-							{#if has(tab.actionLabel)}
-								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+			<div class="tabs__showcase so-surface">
+				<div class="tabs__rail">
+					<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
+						{#each tabs as tab, i (tab.id)}
+							<SoLink
+								appearance="plain"
+								so_control
+								class="tabs__tab"
+								role="tab"
+								id={tabId(tab)}
+								aria-selected={open === tab.id}
+								aria-controls={panelId(tab)}
+								tabindex={open === tab.id ? 0 : -1}
+								onclick={() => (chosen = tab.id)}
+								onkeydown={tabKey}
+							>
+								{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
+							</SoLink>
+						{/each}
+					</div>
+				</div>
+				<div class={['tabs__panels', so_o?.panels]}>
+					{#each tabs as tab, i (tab.id)}
+						<!-- data-tab-label names the panel where every panel shows at once (in print). -->
+						<div
+							class={['tabs__panel', !has(tab.image) && 'tabs__panel--text', open !== tab.id && 'so-state-off']}
+							id={panelId(tab)}
+							role="tabpanel"
+							aria-labelledby={tabId(tab)}
+							tabindex="0"
+							data-tab-label={label(tab, i)}
+						>
+							<div class="tabs__content">
+								{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
+								{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+								{#if has(tab.actionLabel)}
+									<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+								{/if}
+							</div>
+							{#if has(tab.image)}
+								<figure class={['tabs__frame', so_o?.frame]}>
+									<SoImage image={tab.image} eager={so_eager} sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" class={['tabs__image', so_o?.image]} />
+								</figure>
 							{/if}
 						</div>
-						{#if has(tab.image)}
-							<figure class={['tabs__frame', so_o?.frame]}>
-								<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', so_o?.image]} />
-							</figure>
-						{/if}
-					</div>
-				{/each}
+					{/each}
+				</div>
 			</div>
 		{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.tabs--tone-default) {
-		background-color: var(--so-color-background);
+	.tabs {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 	}
-	:where(.tabs--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.tabs:where(.tabs--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.tabs--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.tabs:where(.tabs--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Panels' split: how many of twelve columns each panel's copy takes beside its picture. Plainly: side by side
-	 * from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.tabs__panels) {
-		--tabs-split: 5;
+
+	.tabs__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.tabs__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.tabs__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.tabs--tone-inverse) .tabs__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.tabs__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		overflow-wrap: break-word;
+	}
+	.tabs__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.tabs--tone-inverse) .tabs__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
+	}
+
+	/* One white panel on a hairline: the tab row on its own rule, then the chosen tab's panel. */
+	.tabs__showcase {
+		min-width: 0;
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+	}
+	/* The rule the chosen tab's bar sits on; a row too long for the screen scrolls sideways. */
+	.tabs__rail {
+		padding-inline: var(--so-space-md);
+		border-block-end: 1px solid var(--so-color-border);
+	}
+	.tabs__list {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: stretch;
+		margin-block-end: -1px;
+		margin-inline: calc(-1 * var(--so-space-xs));
+		overflow-x: auto;
+	}
+	:where(.tabs__list) :global(.tabs__tab) {
+		--so-btn-fg: var(--so-color-muted);
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+		min-height: 48px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		white-space: nowrap;
+		color: var(--so-color-muted);
 	}
 	@media (min-width: 768px) {
-		:where(.tabs__panel) {
-			display: flex;
+		.tabs__rail {
+			padding-inline: var(--so-space-lg);
+		}
+		.tabs__list {
+			gap: var(--so-space-md);
+		}
+	}
+
+	/* The Panels part. Its split is how many of twelve columns each panel's copy takes beside its picture from tablets up. */
+	.tabs__panels {
+		--tabs-split: 5;
+		padding: var(--so-space-lg) var(--so-space-md);
+	}
+	.tabs__panel {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+	}
+	.tabs__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+	}
+	.tabs__title {
+		margin-block-end: var(--so-space-sm);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		overflow-wrap: break-word;
+	}
+	:where(.tabs__content) :global(.tabs__copy) {
+		max-width: 34em;
+		color: var(--so-color-muted);
+	}
+	:where(.tabs__content) :global(.tabs__action) {
+		min-height: 44px;
+		margin-block-start: var(--so-space-sm);
+	}
+	.tabs__frame {
+		min-width: 0;
+		margin: 0;
+	}
+	:where(.tabs__frame) :global(.tabs__image) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4/3;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+
+	@media (min-width: 768px) {
+		.tabs__panels {
+			padding: var(--so-space-xl) var(--so-space-lg);
+		}
+		.tabs__panel {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--so-space-xl);
 		}
 		:where(.tabs__panel > .tabs__content) {
 			flex: var(--tabs-split) 1 0;
-			min-width: 0;
 		}
 		:where(.tabs__panel > .tabs__frame) {
 			flex: calc(12 - var(--tabs-split)) 1 0;
-			min-width: 0;
+		}
+		/* A panel with no picture keeps its copy to a reading width rather than the whole panel. */
+		:where(.tabs__panel--text) > .tabs__content {
+			flex: 1 1 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.tabs__lead {
+			margin-block-start: var(--so-space-md);
 		}
 	}
 </style>

@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Audio player, plain: an eyebrow, a heading and supporting copy, then one recording in the browser's own player,
-	 * with its title, an artist or subtitle, a transcript to open and a download link. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * An audio recording: an intro, then one panel (a white surface on a hairline) holding the recording's title and
+	 * artist or subtitle, the browser's own player, a transcript to open and a download link.
 	 *
 	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"). A library
 	 * recording is a file of the site, under its base path; an https:// address plays from where it is; with nothing to
@@ -81,22 +80,124 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.audio--tone-default) {
-		background-color: var(--so-color-background);
+	/* The section: the theme's ground, one inner column at the content width, the intro above it. */
+	.audio {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.audio--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.audio:where(.audio--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.audio--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.audio:where(.audio--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.audio__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.audio__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
+	}
+	.audio__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.audio--tone-inverse) .audio__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.audio__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.audio__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.audio--tone-inverse) .audio__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+	}
+
+	/* One panel: the title and artist, the player, then the transcript and download under hairlines. */
+	.audio__recording {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		max-width: 48rem;
+		margin: 0;
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.audio__caption {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+	}
+	.audio__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.audio__artist {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	.audio__player {
+		width: 100%;
+		accent-color: var(--so-color-brand);
+	}
+	.audio__transcript {
+		padding-block-start: var(--so-space-xs);
+		border-block-start: var(--so-border-default);
+	}
+	.audio__summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: var(--so-text-eyebrow-weight);
+		cursor: pointer;
+	}
+	:where(.audio__transcript) :global(.audio__transcript-text) {
+		padding-block: var(--so-space-xs) var(--so-space-xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.audio__recording) :global(.audio__download) {
+		align-self: start;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 </style>

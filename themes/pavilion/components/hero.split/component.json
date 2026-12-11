@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "An opening for a page with a large image: an eyebrow, a heading, supporting copy and up to two actions, the image placed first or last.",
+	"description": "An opening for a page: a restrained statement beside one picture at 3:2, a primary action with a quiet route after it, and one practical line. With no picture it becomes a type-first statement across the page.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -18,14 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Open Hands Initiative",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Practical help, close to home",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,7 +82,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "Food, advice and company for neighbours, run by local volunteers.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -104,18 +104,27 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Secondary button label",
+			"label": "Secondary route label",
 			"default": "",
 			"group": "Actions"
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Secondary button link",
+			"label": "Secondary route link",
 			"default": {
 				"type": "none",
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Practical line",
+			"default": "Open Tuesday to Saturday, 9:00 to 16:00. No appointment needed.",
+			"multiline": true,
+			"description": "One line of practical detail under the actions: when it is open, where, or what the first step costs. Leave it empty to hide it.",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"image": {
 			"type": "image",
@@ -131,6 +140,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"note",
 		"primaryLabel",
 		"secondaryLabel",
 		"image"
@@ -208,12 +218,20 @@
 											"label": {
 												"$prop": "secondaryLabel"
 											},
-											"appearance": "secondary",
+											"appearance": "plain",
 											"when": {
 												"$prop": "secondaryLabel"
 											}
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
 								}
 							]
 						}
@@ -250,12 +268,8 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 5,
+					"default": 6,
 					"presets": [
-						{
-							"value": 4,
-							"label": "Widest picture"
-						},
 						{
 							"value": 5,
 							"label": "Wide picture"
@@ -336,7 +350,7 @@
 		},
 		"secondaryAction": {
 			"nodeId": "secondaryAction",
-			"label": "Secondary button",
+			"label": "Secondary route",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -353,9 +367,18 @@
 				"minHeight"
 			]
 		},
+		"note": {
+			"nodeId": "note",
+			"label": "Practical line",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Image container",
+			"label": "Picture frame",
 			"styleControls": [
 				"aspectRatio"
 			]
@@ -409,10 +432,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Image last on wide screens"
+					"label": "Picture last on wide screens"
 				},
 				"media-start": {
-					"label": "Image first on wide screens"
+					"label": "Picture first on wide screens"
 				}
 			}
 		}

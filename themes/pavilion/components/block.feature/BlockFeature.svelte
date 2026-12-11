@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Feature card, plain: a picture, or an icon when there is none, then a title with an optional badge, a short
-	 * description and an optional link. Its tone is a modifier class for the theme to design, and it has nothing around
-	 * it for the column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Feature card: one hairline panel on a white surface. A framed picture (or a plain brand icon when there is none),
+	 * a lime tag for the badge, the title, a short description and a text link pinned to the foot, so the links in a row
+	 * of cards line up. The tone paints the panel's own ground; nothing sits around it for the column or slot it is in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -11,7 +10,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'sparkles',
+		icon = 'clock',
 		image = { src: null, alt: '' },
 		title = 'A short title',
 		headingLevel = 'h3',
@@ -37,7 +36,7 @@
 
 <div class={['feature', `feature--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(image)}
-		<SoImage {image} eager={so_eager} sizes="auto, 100vw" class={['feature__image', so_o?.image]} />
+		<div class="feature__media"><SoImage {image} eager={so_eager} sizes="auto, 100vw" class={['feature__image', so_o?.image]} /></div>
 	{:else if has(icon)}
 		<SoIcon name={icon} class={['feature__icon', so_o?.icon]} />
 	{/if}
@@ -47,27 +46,98 @@
 	{#if has(badge)}<p data-so-text={so_text?.('badge')} class={['feature__badge', so_o?.badge]}>{badge}</p>{/if}
 	{#if has(description)}<p data-so-text={so_text?.('description')} class={['feature__description', so_o?.description]}>{@render prose(description)}</p>{/if}
 	{#if has(link) && has(linkLabel)}
-		<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['feature__link', so_o?.link]}>{linkLabel}</SoLink>
+		<div class="feature__foot">
+			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['feature__link', so_o?.link]}>{linkLabel}</SoLink>
+		</div>
 	{/if}
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.feature--tone-default) {
-		background-color: var(--so-color-background);
+	/* One ruled panel: a white surface on a hairline, no shadow. The muted and dark tones keep the same edge and size. */
+	.feature {
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+		gap: var(--so-space-sm);
+		width: 100%;
+		padding: var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.feature--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.feature:where(.feature--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.feature--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.feature:where(.feature--tone-inverse) {
+		border-color: color-mix(in srgb, currentColor 18%, transparent);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The picture, framed inside the panel; its corners one step tighter than the panel's. */
+	.feature__media {
+		overflow: clip;
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface-alt);
+	}
+	:where(.feature__media) :global(.feature__image) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+	/* Without a picture: a plain icon in the brand colour, never in a tinted tile. */
+	:where(.feature) :global(.feature__icon) {
+		width: 1.75rem;
+		height: 1.75rem;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+
+	/* The tag reads before the title: it comes first on screen and second in the source, so the title stays the heading. */
+	.feature__badge {
+		order: -1;
+		align-self: start;
+		padding-block: var(--so-space-2xs);
+		padding-inline: var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-accent);
+		color: var(--so-color-text);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.feature__media,
+	:where(.feature) :global(.feature__icon) {
+		order: -2;
+	}
+
+	.feature__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.feature__description {
+		max-width: 34em;
+		color: var(--so-color-muted);
+	}
+	:where(.feature--tone-inverse) .feature__description {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+	}
+
+	/* Pinned to the foot, a 44 px target that takes no more room than its line. */
+	.feature__foot {
+		margin-block-start: auto;
+		padding-block-start: var(--so-space-xs);
+	}
+	:where(.feature__foot) :global(.feature__link) {
+		justify-content: start;
+		min-height: 44px;
+		margin-block: calc(-1 * var(--so-space-sm));
+		padding-block: var(--so-space-sm);
+		padding-inline: 0;
 	}
 </style>

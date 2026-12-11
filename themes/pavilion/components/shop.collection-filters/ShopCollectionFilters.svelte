@@ -27,3 +27,14 @@
 		<ShopHint needs="Product grid (showing a collection)" />
 	{/if}
 </div>
+
+<style>
+	/* The sort and filters in one ruled panel above the grid. */
+	.collection-filters {
+		padding: var(--so-space-md) var(--so-space-lg);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+</style>

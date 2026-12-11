@@ -1,19 +1,633 @@
-/** The Common Ground Forum kit (stub: its owner writes it). */
-import type { SiteKit } from '@catalogue/content';
-import { kitPage, siteKit } from '@catalogue/content-dsl';
+/**
+ * The Common Ground Forum kit: a small two-day professional and community forum in a fictional city (Alder Bridge).
+ * The programme, speakers and venue are real content; registration is an external ticketing provider the owner
+ * connects, so the Register page says so honestly and keeps the programme, venue and contact pages complete.
+ *
+ * Route plan
+ *   /                          Home (kit page): hero, facts panel, programme highlights, tracks, speakers, venue, FAQs, closing band
+ *   /programme/                the sessions collection's index (conference-programme), upcoming sessions by start time
+ *   /programme/<slug>/         a session (conference-session): facts panel, speaker links, description, Register
+ *   /programme/category/<id>/  one track's sessions (the same layout; the term archive of "categories")
+ *   /speakers/                 the speakers collection's index (conference-speakers)
+ *   /speakers/<slug>/          a speaker (conference-speaker)
+ *   /venue/                    Venue (kit page): practical facts, arriving, rooms
+ *   /register/                 Register (kit page): registration provider not connected yet, what to know
+ *   /contact/                  Contact (kit page): details and a form that says it is not connected
+ * Collections own /programme/ and /speakers/, so no kit page claims either.
+ *
+ * Dates are all counted from the demo anchor (dates.ts). The programme's upcoming filter (`archiveDates`) is evaluated
+ * when the site is generated: a published site keeps that day's list until it is published again, so after the forum
+ * the owner replaces the sessions (nothing here is a scheduling feature). A session's day is its `start` date-time;
+ * its entry date (`publishedAt`) is the same day, because a collection feed shows an entry's own date and cannot read a
+ * date field (docs/builder-gaps.md): change both together.
+ *
+ * Setup the owner completes: the ticketing provider's link (Register), the contact form's service, the venue's real
+ * address, access and transport details, and the people and sessions. Nothing here claims a provider is connected.
+ */
+import type { KitCollection, SiteKit } from '@catalogue/content';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
+import { demoDate, demoDateTime } from './dates';
+
+/** Day one and two of the forum, as offsets from the demo anchor: a Thursday and Friday in the spring. */
+const DAY1 = 97;
+const DAY2 = 98;
+
+const longDay = (offset: number): string =>
+  new Date(`${demoDate(offset)}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const year = demoDate(DAY1).slice(0, 4);
+const DATE_RANGE = `${longDay(DAY1).split(' ').slice(0, 2).join(' ')} and ${longDay(DAY2)} ${year}`;
+
+const NO_LINK = { type: 'none', target: '' };
+const EMAIL = 'hello@commonground.example';
+const PHONE = '+1 555 0142';
+const ADDRESS = 'The Quay Hall, 12 Cedar Lane, Alder Bridge';
+const ZONE = 'Central European Time';
+const DESCRIPTION = '{siteName} is a two-day forum for people who run community halls, neighbourhood groups and local services.';
+
+const SESSIONS = '@collection:sessions';
+
+const trackLink = (term: string) => ({ type: 'collection', target: SESSIONS, term: { taxonomy: 'categories', id: term } });
+
+/** The forum's questions, shared by Home (all five) and Register (the ones about registering). */
+const FAQ = [
+  {
+    question: 'How do I register?',
+    answer: ['Registration goes through an external ticketing provider. The organisers add its link to the Register page once it is confirmed; until then, write to us and we will tell you when it opens.']
+  },
+  {
+    question: 'What do tickets cost?',
+    answer: ['Ticket types and fees are set by the organisers and shown on the Register page once they are added. Nothing is priced on this site until then.']
+  },
+  {
+    question: 'Which time zone are the sessions in?',
+    answer: [`Every time on this site is ${ZONE}, the time in Alder Bridge. If you travel from another zone, check the start of your first session against your own clock.`]
+  },
+  {
+    question: 'Is the venue accessible?',
+    answer: ['The Quay Hall has a step-free entrance and lifts to every floor. Tell us about seating, a quiet room, sign language or anything else you need on the contact page, and we will reply before the forum.']
+  },
+  {
+    question: 'What if my plans change?',
+    answer: ['Changes and transfers follow the terms of the ticketing provider, shown with the ticket options once they are added. For anything else, write to the organisers.']
+  }
+];
+
+/** The facts shared by Home's glance panel and the Register page. */
+const WHEN = `${longDay(DAY1)} ${year}, 9:30 to 17:30\n${longDay(DAY2)} ${year}, 9:30 to 16:30\nAll times are ${ZONE}`;
+
+/**
+ * Connect a placed list to a collection: it shows the entries the query finds, each field read from its entry (the
+ * placement's own `listSources`, which `place` has no option for).
+ */
+function connectSpeakers(b: ContentBuilder, id: string): string {
+  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
+    people: {
+      query: { collectionId: 'speakers', sort: [{ field: 'title', direction: 'asc' }] },
+      fields: { name: 'title', role: 'field.organisation', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' }
+    }
+  };
+  return id;
+}
+
+/** The speakers' entry IDs: fixed so a session can name its speakers (a reference field holds entry IDs). */
+const IMANI = 'en_cgfimani';
+const TOMAS = 'en_cgftomas';
+const PRIYA = 'en_cgfpriya';
+const ELENA = 'en_cgfelena';
+
+/** A sample entry with a fixed ID, which the kit's entry type leaves out but the Builder's entry.create takes. */
+const entry = (entryId: string, fields: Record<string, unknown>): KitCollection['entries'][number] => ({ entryId, ...fields }) as unknown as KitCollection['entries'][number];
+
+const session = (fields: {
+  title: string;
+  day: number;
+  time: string;
+  track: 'community-practice' | 'shared-spaces';
+  duration: string;
+  room: string;
+  speakers: string[];
+  excerpt: string;
+  body: string[];
+}): KitCollection['entries'][number] => ({
+  title: fields.title,
+  publishedAt: demoDate(fields.day),
+  draft: false,
+  terms: { categories: [fields.track] },
+  excerpt: fields.excerpt,
+  values: { start: demoDateTime(fields.day, fields.time), duration: fields.duration, room: fields.room, speakers: fields.speakers },
+  body: fields.body.join('\n\n')
+});
 
 export const CONFERENCE_KIT: SiteKit = siteKit(
   {
     id: 'conference',
     name: 'Common Ground Forum',
-    description: 'Common Ground Forum starter.',
-    siteTypes: ['community'],
-    tags: ['community'],
-    siteDescription: '{siteName}.',
-    pages: [kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [b.place('intro.page', { heading: '{siteName}' })])]
+    description:
+      'A two-day professional and community forum: a programme of sessions in two tracks, speakers who link to their sessions, venue and access information, and a registration page for an external ticketing provider. Registration, the contact form and the venue details are owner setup.',
+    siteTypes: ['community', 'business'],
+    tags: ['conference', 'forum', 'event', 'programme', 'speakers', 'community', 'setup incomplete: ticketing link'],
+    siteDescription: DESCRIPTION,
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: two days of sessions on running shared places, in Alder Bridge.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: `${DATE_RANGE} · Alder Bridge`,
+          heading: 'Two days on running places people share',
+          lead: '{siteName} is a small forum for people who run community halls, neighbourhood groups and local services: talks, workshops and time to talk, at The Quay Hall.',
+          primaryLabel: 'Register',
+          primaryLink: pageLink('register'),
+          secondaryLabel: 'View the programme',
+          secondaryLink: collectionLink('sessions'),
+          note: '',
+          image: sampleImage('conference-hall')
+        }),
+        b.place(
+          'info.panel',
+          {
+            eyebrow: '',
+            heading: 'The forum at a glance',
+            lead: `Dates, place and tickets. All times are ${ZONE}.`,
+            items: [
+              { label: 'When', value: WHEN, link: NO_LINK },
+              { label: 'Where', value: 'The Quay Hall\n12 Cedar Lane, Alder Bridge', link: pageLink('venue') },
+              { label: 'Tickets', value: 'Ticket types and fees are set by the organisers and shown on the Register page once added.', link: NO_LINK },
+              { label: 'Questions', value: EMAIL, link: { type: 'email', target: EMAIL } }
+            ],
+            actionLabel: 'Register',
+            actionLink: pageLink('register')
+          },
+          { variant: { tone: 'muted', layout: 'beside' } }
+        ),
+        b.place('blog.posts', {
+          eyebrow: 'Programme',
+          heading: 'Programme highlights',
+          lead: `Open a session for its start time, room and speakers. All times are ${ZONE}.`,
+          collection: '@collection:sessions',
+          count: 4,
+          showAuthor: false
+        }, { variant: { layout: 'text' } }),
+        b.place(
+          'routes.audience',
+          {
+            eyebrow: 'Two tracks',
+            heading: 'Choose the sessions that fit your work',
+            lead: 'Each track runs across both days, so you can follow one or move between them.',
+            items: [
+              {
+                audience: 'Track one',
+                title: 'Community practice',
+                description: 'Running groups, working with volunteers and keeping a neighbourhood forum useful to the people who come.',
+                linkLabel: 'See the sessions',
+                link: trackLink('community-practice')
+              },
+              {
+                audience: 'Track two',
+                title: 'Shared spaces',
+                description: 'Designing, opening up and funding halls and rooms so more people can use them well.',
+                linkLabel: 'See the sessions',
+                link: trackLink('shared-spaces')
+              },
+              {
+                audience: 'Both tracks',
+                title: 'The people speaking',
+                description: 'Four practitioners from community venues, local groups and public services.',
+                linkLabel: 'Meet the speakers',
+                link: collectionLink('speakers')
+              }
+            ]
+          },
+          { variant: { tone: 'muted' } }
+        ),
+        connectSpeakers(b, b.place('team.grid', { eyebrow: 'Speakers', heading: 'Who is speaking', lead: 'Each speaker has a page with their biography.' })),
+        b.place(
+          'info.panel',
+          {
+            eyebrow: 'Venue',
+            heading: 'The Quay Hall, Alder Bridge',
+            lead: 'A civic hall a short walk from the tram stop.',
+            items: [
+              { label: 'Address', value: 'The Quay Hall\n12 Cedar Lane\nAlder Bridge', link: NO_LINK },
+              { label: 'Getting there', value: 'Tram 4 to Cedar Lane, then two minutes on foot. Bicycle racks by the main entrance.', link: NO_LINK },
+              { label: 'Access', value: 'Step-free entrance and lifts to every floor. Ask us about a quiet room or any other need.', link: NO_LINK },
+              { label: 'Doors', value: `8:30 on both days, ${ZONE}`, link: NO_LINK }
+            ],
+            actionLabel: 'Venue and travel',
+            actionLink: pageLink('venue')
+          },
+          { variant: { tone: 'muted' } }
+        ),
+        b.place('faq.list', { eyebrow: 'Questions', heading: 'Before you register', lead: '', items: FAQ }),
+        b.place(
+          'cta.banner',
+          {
+            eyebrow: DATE_RANGE,
+            heading: 'Join us in Alder Bridge',
+            lead: 'Registration opens through our ticketing provider. Questions first? Write to the organisers.',
+            primaryLabel: 'Register',
+            primaryLink: pageLink('register'),
+            secondaryLabel: 'Contact the organisers',
+            secondaryLink: pageLink('contact')
+          },
+          { variant: { tone: 'inverse' } }
+        )
+      ]),
+      kitPage({ key: 'venue', title: 'Venue', route: '/venue/', description: 'Where {siteName} takes place, how to get there and what access is like.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Venue',
+          heading: 'The Quay Hall',
+          lead: 'Everything you need to find us, get in and feel at home for two days.'
+        }),
+        b.place(
+          'info.panel',
+          {
+            eyebrow: '',
+            heading: 'Practical information',
+            lead: `All times are ${ZONE}.`,
+            items: [
+              { label: 'Address', value: 'The Quay Hall\n12 Cedar Lane\nAlder Bridge', link: NO_LINK },
+              { label: 'Doors and hours', value: `Doors at 8:30. Sessions run 9:30 to 17:30 on ${longDay(DAY1)} and 9:30 to 16:30 on ${longDay(DAY2)}.`, link: NO_LINK },
+              { label: 'Tram and bus', value: 'Tram 4 to Cedar Lane, two minutes on foot. Buses 12 and 31 stop on the quay.', link: NO_LINK },
+              { label: 'Bicycles', value: 'Racks by the main entrance.', link: NO_LINK },
+              { label: 'Access', value: 'Step-free entrance, lifts to every floor and accessible toilets on each level.', link: NO_LINK },
+              { label: 'Contact', value: EMAIL, link: { type: 'email', target: EMAIL } }
+            ],
+            actionLabel: 'Ask about access',
+            actionLink: pageLink('contact')
+          },
+          { variant: { tone: 'default', layout: 'stacked' } }
+        ),
+        b.place(
+          'content.media',
+          {
+            eyebrow: 'Arriving',
+            heading: 'A short walk from the tram',
+            body: [
+              'The Quay Hall stands at the end of Cedar Lane, on a pedestrian street with tram tracks and a bus shelter.',
+              'Walk along the lane from the stop and you will see the hall entrance ahead.'
+            ],
+            points: [{ text: 'Tram 4 to Cedar Lane' }, { text: 'Bicycle racks by the main entrance' }, { text: 'Step-free from the street' }],
+            image: sampleImage('conference-street'),
+            actionLabel: '',
+            actionLink: NO_LINK,
+            linkLabel: '',
+            link: NO_LINK
+          },
+          { variant: { tone: 'muted', layout: 'default' } }
+        ),
+        b.place(
+          'content.media',
+          {
+            eyebrow: 'Inside',
+            heading: 'Two rooms and a foyer',
+            body: [
+              'Sessions run in the Main hall and the Lecture room. Coffee and conversation happen in the foyer between them.',
+              'Each session page names its room, so you always know where to go next.'
+            ],
+            points: [{ text: 'Main hall: keynotes and larger sessions' }, { text: 'Lecture room: workshops and smaller sessions' }, { text: 'Foyer: registration, coffee and quiet corners' }],
+            image: sampleImage('conference-foyer'),
+            actionLabel: 'View the programme',
+            actionLink: collectionLink('sessions'),
+            linkLabel: '',
+            link: NO_LINK
+          },
+          { variant: { tone: 'default', layout: 'media-end' } }
+        ),
+        b.place(
+          'cta.banner',
+          {
+            eyebrow: DATE_RANGE,
+            heading: 'Plan your two days',
+            lead: 'See the sessions, then register through our ticketing provider.',
+            primaryLabel: 'Register',
+            primaryLink: pageLink('register'),
+            secondaryLabel: 'View the programme',
+            secondaryLink: collectionLink('sessions')
+          },
+          { variant: { tone: 'inverse' } }
+        )
+      ]),
+      kitPage({ key: 'register', title: 'Register', route: '/register/', description: 'How registration for {siteName} works and what to know before you book.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Register',
+          heading: 'Register for the forum',
+          lead: `Tickets for ${DATE_RANGE} are sold through an external ticketing provider.`
+        }),
+        b.place('layout.section', {}, { variant: { width: 'default', spacing: 'compact' }, slots: { content: [b.place('block.callout', {
+          icon: 'info',
+          eyebrow: 'Registration',
+          heading: 'The ticketing link has not been added yet',
+          text: 'The organisers will add their ticketing provider’s link to this page once it is confirmed. The programme, speakers, venue and contact details are complete, and you can write to us to hear when registration opens.',
+          actionLabel: 'Contact the organisers',
+          actionLink: pageLink('contact')
+        })] } }),
+        b.place(
+          'info.panel',
+          {
+            eyebrow: '',
+            heading: 'Before you register',
+            lead: '',
+            items: [
+              { label: 'Dates', value: WHEN, link: NO_LINK },
+              { label: 'Ticket types', value: 'Set by the organisers: shown here once added.', link: NO_LINK },
+              { label: 'Fees', value: 'Set by the organisers: shown here once added.', link: NO_LINK },
+              { label: 'Group bookings', value: 'Write to the organisers to ask.', link: pageLink('contact') },
+              { label: 'Venue', value: ADDRESS, link: pageLink('venue') }
+            ],
+            actionLabel: 'View the programme',
+            actionLink: collectionLink('sessions')
+          },
+          { variant: { tone: 'muted', layout: 'beside' } }
+        ),
+        b.place('content.steps', {
+          eyebrow: 'When registration opens',
+          heading: 'How it will work',
+          lead: 'The steps once the ticketing link is added.',
+          steps: [
+            { icon: 'calendar', title: 'Choose your days', description: 'Pick the ticket that fits, from the options the organisers list here.' },
+            { icon: 'external-link', title: 'Book with the provider', description: 'Registration and any payment happen on the ticketing provider’s own page, not on this site.' },
+            { icon: 'mail', title: 'Keep your confirmation', description: 'The provider sends it. Bring it to the registration desk in the foyer.' }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }),
+        b.place(
+          'content.media',
+          {
+            eyebrow: 'On the day',
+            heading: 'Check in at the foyer desk',
+            body: ['The registration desk opens at 8:30 each morning, before the first session.'],
+            points: [],
+            image: sampleImage('conference-registration'),
+            actionLabel: '',
+            actionLink: NO_LINK,
+            linkLabel: '',
+            link: NO_LINK
+          },
+          { variant: { tone: 'default', layout: 'media-end' } }
+        ),
+        b.place('faq.list', { eyebrow: 'Questions', heading: 'About registering', lead: '', items: [FAQ[0], FAQ[1], FAQ[4]] }, { variant: { tone: 'muted' } })
+      ]),
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the organisers of {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to the organisers', lead: 'Questions about sessions, access, group bookings or when registration opens.' }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Contact details',
+          lead: 'The quickest way to reach us is by email.',
+          items: [
+            { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+            { icon: 'phone', label: 'Telephone', value: PHONE, link: { type: 'tel', target: '+15550142' } },
+            { icon: 'map-pin', label: 'Venue', value: ADDRESS, link: pageLink('venue') }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }),
+        b.place(
+          'contact.form',
+          {
+            eyebrow: '',
+            heading: 'Send a message',
+            lead: 'This form is not connected to a mailbox yet, so it cannot send. Until it is, use the email address or telephone number above.',
+            endpoint: '',
+            accessKey: ''
+          },
+          { variant: { tone: 'muted' } }
+        )
+      ])
+    ],
+    collections: [
+      {
+        key: 'speakers',
+        settings: {
+          name: 'Speakers',
+          singularName: 'Speaker',
+          route: '/speakers/',
+          kind: 'structured',
+          description: 'The people speaking at the forum.',
+          fields: {
+            role: { type: 'string', label: 'Role' },
+            organisation: { type: 'string', label: 'Organisation' }
+          },
+          archiveSort: { field: 'title', direction: 'asc' },
+          termArchives: false,
+          authorArchives: false,
+          rss: false,
+          pageSize: 24
+        },
+        entryLayout: 'conference-speaker',
+        archiveLayout: 'conference-speakers',
+        inMenu: true,
+        entries: [
+          entry(IMANI, {
+            title: 'Imani Adeyemi',
+            publishedAt: demoDate(-30),
+            draft: false,
+            excerpt: 'Manages a volunteer-run community hall and writes about keeping it open to everyone.',
+            featuredImage: sampleRef('conference-speaker-imani'),
+            values: { role: 'Hall manager', organisation: 'Harbour Lane Community Trust' },
+            body: [
+              'Imani manages a volunteer-run community hall and has spent years working out how a shared building stays open, useful and affordable.',
+              'She opens the forum with a talk on what makes a place feel like it belongs to the people who use it.'
+            ].join('\n\n')
+          }),
+          entry(TOMAS, {
+            title: 'Tomas Brandt',
+            publishedAt: demoDate(-30),
+            draft: false,
+            excerpt: 'Coordinates a neighbourhood forum and the volunteers who keep it going.',
+            featuredImage: sampleRef('conference-speaker-tomas'),
+            values: { role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum' },
+            body: [
+              'Tomas coordinates a neighbourhood forum that meets every month, and the small team of volunteers behind it.',
+              'He leads two sessions: one on running a forum people return to, and one on how volunteers and paid staff share the work.'
+            ].join('\n\n')
+          }),
+          entry(PRIYA, {
+            title: 'Priya Raman',
+            publishedAt: demoDate(-30),
+            draft: false,
+            excerpt: 'Leads access and inclusion at a busy community centre.',
+            featuredImage: sampleRef('conference-speaker-priya'),
+            values: { role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre' },
+            body: [
+              'Priya leads access and inclusion at a community centre that hosts classes, meetings and events every day of the week.',
+              'She speaks in two sessions: a conversation with Tomas on running a forum, and her own on keeping a venue accessible and affordable.'
+            ].join('\n\n')
+          }),
+          entry(ELENA, {
+            title: 'Elena Voss',
+            publishedAt: demoDate(-30),
+            draft: false,
+            excerpt: 'Manages shared rooms and the partnerships that fund them.',
+            featuredImage: sampleRef('conference-speaker-elena'),
+            values: { role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative' },
+            body: [
+              'Elena manages a cooperative’s shared rooms and the local partnerships that help pay for them.',
+              'She leads a session on designing a public room that works for everyone, and another on building partnerships around shared spaces.'
+            ].join('\n\n')
+          })
+        ]
+      },
+      {
+        key: 'sessions',
+        settings: {
+          name: 'Programme',
+          singularName: 'Session',
+          route: '/programme/',
+          kind: 'structured',
+          description: `Every session of the forum, in time order. All times are ${ZONE}.`,
+          taxonomies: {
+            categories: {
+              label: 'Track',
+              terms: {
+                'community-practice': { label: 'Community practice', description: 'Running groups, volunteers and neighbourhood forums.' },
+                'shared-spaces': { label: 'Shared spaces', description: 'Designing, opening up and funding halls and rooms.' }
+              }
+            }
+          },
+          fields: {
+            start: { type: 'date', time: true, label: 'Starts', description: `Date and start time in ${ZONE}.` },
+            duration: { type: 'string', label: 'Length', description: 'For example 60 minutes.' },
+            room: { type: 'string', label: 'Room' },
+            speakers: { type: 'reference', collection: 'speakers', multiple: true, label: 'Speakers' }
+          },
+          // Time order, and only upcoming sessions: worked out when the site is generated (a published site keeps that
+          // day's list until it is published again).
+          archiveSort: { field: 'field.start', direction: 'asc' },
+          archiveDates: { field: 'field.start', show: 'upcoming' },
+          termArchives: true,
+          authorArchives: false,
+          rss: false,
+          pageSize: 24,
+          structuredData: { type: 'Event', byPublisher: true, fields: { Event: { startDate: 'start' } } }
+        },
+        entryLayout: 'conference-session',
+        archiveLayout: 'conference-programme',
+        inMenu: true,
+        entries: [
+          session({
+            title: 'Opening keynote: building places people share',
+            day: DAY1,
+            time: '09:30',
+            track: 'community-practice',
+            duration: '45 minutes',
+            room: 'Main hall',
+            speakers: [IMANI],
+            excerpt: 'What makes a shared building feel like it belongs to the people who use it, and what keeps it that way.',
+            body: [
+              'The forum opens with a talk on the everyday decisions that decide who a shared building is for: who holds the keys, who sets the prices, who is asked what they need.',
+              'Expect examples from a hall run by volunteers, and time for questions at the end.'
+            ]
+          }),
+          session({
+            title: 'Running a neighbourhood forum people come back to',
+            day: DAY1,
+            time: '11:15',
+            track: 'community-practice',
+            duration: '60 minutes',
+            room: 'Lecture room',
+            speakers: [TOMAS, PRIYA],
+            excerpt: 'A conversation about agendas, accessibility and follow-up that make a forum worth a second visit.',
+            body: [
+              'Tomas and Priya compare notes on how a monthly forum stays useful: how an agenda is set, how people who cannot attend still shape it, and what is done after the meeting.',
+              'Bring a forum of your own to think through. The second half of the hour is a working discussion.'
+            ]
+          }),
+          session({
+            title: 'Designing a public room that works for everyone',
+            day: DAY1,
+            time: '14:00',
+            track: 'shared-spaces',
+            duration: '60 minutes',
+            room: 'Main hall',
+            speakers: [ELENA],
+            excerpt: 'Light, seating, sound and layout choices that make one room work for many different groups.',
+            body: [
+              'A room that hosts a toddler group at ten and a planning meeting at seven has to work for both. Elena walks through the choices that matter most: light, sound, seating and storage.',
+              'There is a short exercise on a plan of your own room.'
+            ]
+          }),
+          session({
+            title: 'Keeping a community venue accessible and affordable',
+            day: DAY2,
+            time: '09:45',
+            track: 'shared-spaces',
+            duration: '60 minutes',
+            room: 'Lecture room',
+            speakers: [PRIYA],
+            excerpt: 'Practical access changes that cost little, and how to set prices people can afford.',
+            body: [
+              'Priya shares practical access changes that cost little and are often missed, and a way of setting hire prices that keeps the building open to small groups.',
+              'The session ends with questions about your own venue.'
+            ]
+          }),
+          session({
+            title: 'Volunteers, staff and the work in between',
+            day: DAY2,
+            time: '11:30',
+            track: 'community-practice',
+            duration: '60 minutes',
+            room: 'Main hall',
+            speakers: [TOMAS],
+            excerpt: 'Sharing the work fairly between volunteers and paid staff, and what to write down so it lasts.',
+            body: [
+              'Where does a volunteer’s job end and a staff member’s begin? Tomas describes how one neighbourhood organisation draws the line, what it writes down, and what it revisits each year.',
+              'Time is set aside for you to compare how your own group does it.'
+            ]
+          }),
+          session({
+            title: 'Local partnerships for shared spaces',
+            day: DAY2,
+            time: '14:15',
+            track: 'shared-spaces',
+            duration: '75 minutes',
+            room: 'Lecture room',
+            speakers: [ELENA],
+            excerpt: 'How to build partnerships with local organisations that help fund and fill a shared space.',
+            body: [
+              'Elena explains how a cooperative builds partnerships that bring in both funding and regular users, and what both sides expect from each other.',
+              'The forum closes straight after this session, at 16:30.'
+            ]
+          })
+        ]
+      }
+    ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}' })],
-    footer: (b) => [b.place('shell.footer', { siteName: '{siteName}', copyright: '© {year} {siteName}.' })]
+    header: (b) => [
+      b.place('shell.header', {
+        siteName: '{siteName}',
+        links: [
+          { label: 'Programme', link: collectionLink('sessions') },
+          { label: 'Speakers', link: collectionLink('speakers') },
+          { label: 'Venue', link: pageLink('venue') },
+          { label: 'Contact', link: pageLink('contact') }
+        ],
+        ctaLabel: 'Register',
+        ctaLink: pageLink('register'),
+        notice: `${DATE_RANGE} · ${ZONE} · The Quay Hall, Alder Bridge`,
+        noticeLabel: 'Venue and travel',
+        noticeLink: pageLink('venue')
+      })
+    ],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: `Two days on running places people share. ${DATE_RANGE}, Alder Bridge.`,
+        linksHeading: 'The forum',
+        links: [
+          { label: 'Programme', link: collectionLink('sessions'), column: '1' },
+          { label: 'Speakers', link: collectionLink('speakers'), column: '1' },
+          { label: 'Venue', link: pageLink('venue'), column: '1' },
+          { label: 'Register', link: pageLink('register'), column: '1' }
+        ],
+        contactHeading: 'Contact',
+        contact: [
+          { label: EMAIL, link: { type: 'email', target: EMAIL } },
+          { label: PHONE, link: { type: 'tel', target: '+15550142' } },
+          { label: ADDRESS, link: pageLink('venue') },
+          { label: `Doors open at 8:30 on both days, ${ZONE}`, link: NO_LINK }
+        ],
+        copyright: '© {year} {siteName}.'
+      })
+    ]
   }
 );

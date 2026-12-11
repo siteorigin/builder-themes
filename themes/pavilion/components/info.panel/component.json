@@ -1,16 +1,34 @@
 {
 	"componentId": "info.panel",
 	"contractVersion": 1,
-	"name": "Panel",
-	"description": "Panel: describe what this section is for, in a sentence an author choosing it would read.",
+	"name": "Practical information",
+	"description": "The practical facts a visitor needs, in one ruled panel of label and value rows (where, when, cost, access, contact), with an optional action. A row with no value is left out, and a value can be a link.",
 	"category": "content",
-	"tags": [],
-	"icon": "type",
+	"tags": [
+		"practical",
+		"information",
+		"visit",
+		"plan your visit",
+		"where",
+		"when",
+		"access",
+		"opening hours",
+		"key facts",
+		"details",
+		"contact"
+	],
+	"icon": "info",
 	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Panel"
+			"default": "Plan your visit",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -44,11 +62,204 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
-		"body": {
-			"type": "richtext",
-			"label": "Text",
-			"default": [],
-			"codeForm": "blocks"
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "What you need to know before you come.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Rows",
+			"itemLabel": "Row",
+			"titleField": "label",
+			"max": 10,
+			"sampleDefault": true,
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Detail",
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"multiline": true,
+					"description": "A new line starts a new line in the panel. A row with no value is left out."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional: makes the value a link, such as an email address or a map."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Riverside Hall\nMill Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Sundays from 10:30 to 12:00\nDoors open at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "Free to attend. Tea and coffee are on us.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Access",
+					"value": "Step-free entrance from the car park. Accessible toilets on the ground floor.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "office@riverside-hall.example",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": ""
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.label",
+		"items.value",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "row",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "rowLabel",
+											"tag": "dt",
+											"text": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "rowValue",
+											"tag": "dd",
+											"text": {
+												"$item": "value"
+											}
+										}
+									],
+									"when": {
+										"$item": "value"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
 		}
 	},
 	"parts": {
@@ -57,7 +268,25 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"columnGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -65,16 +294,70 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
-		"body": {
-			"nodeId": "body",
-			"label": "Text",
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
 			"styleControls": [
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Information panel",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"rowLabel": {
+			"nodeId": "rowLabel",
+			"label": "Row label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"rowValue": {
+			"nodeId": "rowValue",
+			"label": "Row value",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
@@ -94,7 +377,48 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Heading beside the panel"
+				},
+				"stacked": {
+					"label": "Heading above the panel"
+				}
+			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "Visiting a community library",
+			"props": {
+				"eyebrow": "Eastgate Library",
+				"heading": "Before you visit",
+				"lead": "Everything is free to use. You do not need to book unless the row says so.",
+				"items": [
+					{
+						"label": "Address",
+						"value": "22 Station Road\nEastgate"
+					},
+					{
+						"label": "Opening hours",
+						"value": "Monday to Friday, 9:00 to 18:00\nSaturday, 10:00 to 14:00"
+					},
+					{
+						"label": "Access",
+						"value": "Level entrance and a lift to the first floor. Assistance dogs are welcome."
+					},
+					{
+						"label": "Parking",
+						"value": ""
+					}
+				],
+				"actionLabel": "Get directions"
+			}
+		}
+	]
 }

@@ -1,8 +1,27 @@
 {
+	"trail-and-label": {
+		"props": {
+			"eyebrow": "Get involved",
+			"showBreadcrumbs": true,
+			"heading": "Volunteering with Open Hands",
+			"lead": "What the roles involve, how much time they take, and how to start."
+		}
+	},
 	"long-copy": {
 		"props": {
+			"eyebrow": "Get involved, for people who can spare a morning a month",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"dark-and-plain": {
+		"props": {
+			"eyebrow": "Events",
+			"heading": "What is on this autumn",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"empty": {

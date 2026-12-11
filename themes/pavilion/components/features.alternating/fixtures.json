@@ -130,5 +130,186 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"linked-four": {
+		"props": {
+			"eyebrow": "The week",
+			"heading": "Four rows, both sides",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Mornings",
+					"title": "Drop-in cafe",
+					"text": "Weekday mornings are for sitting down. Hot drinks, a quiet table and a volunteer at the counter.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Afternoons",
+					"title": "Learning together",
+					"text": "Short classes and drop-in help with reading, computers and forms.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Evenings",
+					"title": "Groups that meet weekly",
+					"text": "Choir, youth club and a walking group, each with a named contact.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Weekends",
+					"title": "Hire the hall",
+					"text": "Rooms for celebrations, classes and meetings, at a fair rate for local groups.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"square-inverse": {
+		"props": {
+			"heading": "Square pictures on the dark band",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Mornings",
+					"title": "Drop-in cafe",
+					"text": "Weekday mornings are for sitting down. Hot drinks, a quiet table and a volunteer at the counter.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Afternoons",
+					"title": "Learning together",
+					"text": "Short classes and drop-in help with reading, computers and forms.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "square",
+			"tone": "inverse"
+		}
+	},
+	"wide-muted": {
+		"props": {
+			"heading": "Wide pictures",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Mornings",
+					"title": "Drop-in cafe",
+					"text": "Weekday mornings are for sitting down. Hot drinks, a quiet table and a volunteer at the counter.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Afternoons",
+					"title": "Learning together",
+					"text": "Short classes and drop-in help with reading, computers and forms.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide",
+			"tone": "muted"
+		}
+	},
+	"no-label-long": {
+		"props": {
+			"heading": "Long copy, no labels",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "",
+					"title": "A much longer row title that runs over two or three lines on a phone, to show how the row holds it",
+					"text": "A longer passage that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
 	}
 }

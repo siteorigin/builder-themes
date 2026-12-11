@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Contact details, plain: an eyebrow, a heading, supporting copy and an optional action, then the ways to get in
-	 * touch, each with its icon, a label and its value, the value a link where it has one (an email address, a phone
-	 * number, a map). It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Contact details: practical contact methods as one ruled list (icon, label, value; the value a link where it has
+	 * one), the heading, lead and optional action in a rail beside it from desktop and above it before that. Rows never
+	 * show an empty method: a method with no value is left out.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -25,6 +25,9 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	/** A method with no value has nothing to show, so it is left out rather than drawn as an empty row. */
+	const methods = $derived((items ?? []).filter((item) => has(item.value)));
 </script>
 
 <section
@@ -48,11 +51,11 @@
 				{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if methods.length > 0}
 			<ul class={['contact__list', so_o?.list]}>
-				{#each items as item (item.id)}
+				{#each methods as item (item.id)}
 					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} /></div>
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
 					</li>
@@ -63,12 +66,6 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.contact--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -80,5 +77,144 @@
 	:where(.contact--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	:where(.contact) {
+		--contact-rule: var(--so-color-border);
+		--contact-panel: var(--so-color-surface);
+	}
+	:where(.contact--tone-inverse) {
+		--contact-rule: color-mix(in srgb, currentColor 16%, transparent);
+		--contact-panel: color-mix(in srgb, currentColor 6%, transparent);
+	}
+	.contact {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
+	.contact__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.contact__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-lg);
+		min-width: 0;
+	}
+	.contact__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 32rem;
+	}
+	.contact__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		margin-block-end: calc(var(--so-space-xs) - var(--so-space-sm));
+	}
+	.contact__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.contact__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* The ruled list: one hairline round it, one between methods. */
+	.contact__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow: hidden;
+		border: 1px solid var(--contact-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--contact-panel);
+		min-width: 0;
+	}
+	.contact__method {
+		display: grid;
+		grid-template-columns: 1.5rem minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		row-gap: var(--so-space-2xs);
+		align-items: center;
+		padding: var(--so-space-md);
+	}
+	.contact__method:where(:not(:first-child)) {
+		border-block-start: 1px solid var(--contact-rule);
+	}
+	.contact__icon {
+		grid-column: 1;
+		grid-row: 1;
+		display: grid;
+		place-items: center;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.contact__label {
+		grid-column: 2;
+		grid-row: 1;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.contact--tone-default, .contact--tone-muted) .contact__label {
+		color: var(--so-color-muted);
+	}
+	:where(.contact__list) :global(.contact__value) {
+		grid-column: 2;
+		grid-row: 2;
+		display: inline-flex;
+		align-items: center;
+		justify-self: start;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* A value with a destination reads as a link; the rest is plain text. */
+	:where(.contact__list) :global(a.contact__value) {
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+		/* A full 44px target; the negative margin hands the room back to the row. */
+		min-height: 44px;
+		margin-block: -0.4rem;
+	}
+
+	@media (min-width: 768px) {
+		.contact__method {
+			grid-template-columns: 1.5rem 9rem minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			padding-inline: var(--so-space-lg);
+		}
+		.contact__label {
+			grid-column: 2;
+		}
+		:where(.contact__list) :global(.contact__value) {
+			grid-column: 3;
+			grid-row: 1;
+		}
+	}
+	/* From desktop the heading, lead and action are a rail beside the list. */
+	@media (min-width: 1024px) {
+		.contact__inner {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
 	}
 </style>

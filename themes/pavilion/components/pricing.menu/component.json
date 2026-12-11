@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"description": "A fee schedule: items grouped by category, each with its price, a short description and small labels such as 45 min or Online, in ruled panels.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Prices"
+			"default": "Fee schedule"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on how prices are set and what they include.",
+			"default": "What each option costs and what it includes. Add your own amounts.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -111,50 +111,50 @@
 			"default": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
+					"category": "Sessions",
+					"name": "Single session",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
 					"tags": "45 min"
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
+					"category": "Sessions",
+					"name": "Full term",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
 					"tags": "Online"
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$30",
-					"description": "A sentence or two about the third item.",
+					"category": "Sessions",
+					"name": "Taster visit",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
 					"tags": ""
 				},
 				{
 					"id": "item-4",
-					"category": "Second group",
-					"name": "Fourth item",
-					"price": "$40",
-					"description": "A sentence or two about the fourth item.",
+					"category": "Groups and events",
+					"name": "Group booking",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
 					"tags": ""
 				},
 				{
 					"id": "item-5",
-					"category": "Second group",
-					"name": "Fifth item",
-					"price": "$50",
-					"description": "A sentence or two about the fifth item.",
+					"category": "Groups and events",
+					"name": "Family morning",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
 					"tags": ""
 				},
 				{
 					"id": "item-6",
-					"category": "Second group",
-					"name": "Sixth item",
-					"price": "By quote",
-					"description": "A sentence or two about the sixth item.",
+					"category": "Groups and events",
+					"name": "Hall hire",
+					"price": "Ask us",
+					"description": "What it covers and who it is for.",
 					"tags": ""
 				}
 			],

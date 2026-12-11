@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Content with image, plain: a large picture, then an eyebrow, a heading, rich text, a list of check-marked points
-	 * and up to two actions (the picture after them with Image last). It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Content with a framed picture: a picture in a thin white frame beside an eyebrow, a heading, rich text, a ruled
+	 * list of check-marked points and up to two actions (the picture on the other side with Image last). The two share
+	 * the site's twelve columns; a phone stacks them in reading order. A missing picture leaves a quiet panel in the
+	 * frame, never an empty box.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -56,7 +57,7 @@
 				<ul class={['media__points', so_o?.points]}>
 					{#each points as point (point.id)}
 						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"><SoIcon name="check" /></span>
 							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
 						</li>
 					{/each}
@@ -78,43 +79,158 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.media--tone-default) {
+	.media {
+		--media-rule: var(--so-color-border);
+		--media-frame: var(--so-color-surface);
+		--media-label: var(--so-surface-ink, var(--so-color-brand));
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.media--tone-muted) {
+	.media:where(.media--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.media--tone-inverse) {
+	.media:where(.media--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--media-rule: color-mix(in srgb, var(--so-color-on-inverse) 20%, var(--so-color-inverse));
+		--media-frame: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+		--media-label: var(--so-color-accent);
 	}
-	/*
-	 * The Container's split: how many of twelve columns the picture takes beside the copy. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.media__inner) {
+
+	/* The Container's split: how many of twelve columns the picture takes beside the copy, from tablet up, on the
+	   site grid. The picture first by default; Image last moves the picture's columns to the end. */
+	.media__inner {
 		--media-split: 7;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
+	.media__frame {
+		margin: 0;
+		padding: var(--so-space-xs);
+		background: var(--media-frame);
+		border: 1px solid var(--media-rule);
+		border-radius: var(--so-radius-lg);
+		min-width: 0;
+	}
+	/* The picture's own corners sit a frame's padding inside the frame's: nested radii share a centre. */
+	:where(.media__frame) :global(.media__image) {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
+	}
+	:where(.media__frame) :global(.media__image:where(.so-img--placeholder)) {
+		min-height: 0;
+		border: 0;
+		background: var(--so-color-surface-alt);
+		color: var(--so-color-muted);
+	}
+	:where(.media--tone-muted .media__frame) :global(.media__image:where(.so-img--placeholder)) {
+		background: var(--so-color-background);
+	}
+	:where(.media--tone-inverse .media__frame) :global(.media__image:where(.so-img--placeholder)) {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
+
+	.media__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	.media__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--media-label);
+		margin-block-end: calc(var(--so-space-xs) - var(--so-space-md));
+	}
+	.media__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+		max-width: 20em;
+	}
+	:where(.media__content) :global(.media__body) {
+		max-width: 32em;
+	}
+
+	/* The points: a ruled list, a check mark at each one's start. */
+	.media__points {
+		align-self: stretch;
+		max-width: 32em;
+		margin-block-start: var(--so-space-xs);
+		border-block-end: 1px solid var(--media-rule);
+	}
+	.media__point {
+		display: flex;
+		align-items: baseline;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-sm);
+		border-block-start: 1px solid var(--media-rule);
+	}
+	.media__mark {
+		display: inline-flex;
+		flex: none;
+		color: var(--media-label);
+		transform: translateY(0.2em);
+	}
+
+	.media__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-lg);
+		row-gap: var(--so-space-xs);
+		margin-block-start: var(--so-space-sm);
+	}
+
+	/* A fingertip tall without moving the line. */
+	:where(.media__actions) :global(.media__link) {
+		padding-block: 0.8em;
+	}
+
 	@media (min-width: 768px) {
-		:where(.media__inner) {
+		.media__inner {
+			--media-columns: max(2, var(--so-grid-columns));
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
+			--media-line: calc(var(--media-span) + 1);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: center;
 		}
-		:where(.media__inner > .media__frame) {
-			grid-column: span var(--media-split);
-			min-width: 0;
+		.media__frame {
+			grid-row: 1;
+			grid-column: 1 / var(--media-line);
 		}
-		:where(.media__inner > .media__content) {
-			grid-column: span calc(12 - var(--media-split));
-			min-width: 0;
+		.media__content {
+			grid-row: 1;
+			grid-column: var(--media-line) / -1;
+		}
+		/* Image last: the picture keeps its columns, at the end. */
+		:where(.media--layout-media-end) .media__inner {
+			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
+		}
+		:where(.media--layout-media-end) .media__frame {
+			grid-column: var(--media-line) / -1;
+		}
+		:where(.media--layout-media-end) .media__content {
+			grid-column: 1 / var(--media-line);
 		}
 	}
 </style>

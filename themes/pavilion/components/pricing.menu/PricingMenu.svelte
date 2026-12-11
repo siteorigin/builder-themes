@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Menu / price list, plain: an eyebrow, a heading and supporting copy, then the items grouped under their course or
-	 * category, each with its name, its price, a short description and badges, and a note after them. Its options (tone,
-	 * and the categories beside their items or in columns) are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * A fee schedule: an intro, then the items grouped under their category, each group one ruled panel of rows (the
+	 * name and its price on one line, a short description and small labels under them), and a note after them. By
+	 * default the category names sit in a rail beside its panel from tablet width; the Two columns layout puts the
+	 * category above and the rows in two columns.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
@@ -95,22 +95,171 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.menu--tone-default) {
-		background-color: var(--so-color-background);
+	/* The section: the theme's ground, one inner column at the content width, the intro above it. */
+	.menu {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.menu--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.menu:where(.menu--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.menu--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.menu:where(.menu--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.menu__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.menu__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
+	}
+	.menu__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.menu--tone-inverse) .menu__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.menu__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.menu__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.menu--tone-inverse) .menu__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+	}
+
+	/* A group: its category, then its rows in one ruled panel. */
+	.menu__group {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md);
+	}
+	.menu__group:where(:not(:first-child)) {
+		padding-block-start: var(--so-space-xl);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	}
+	.menu__category {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.menu__items {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		overflow: hidden;
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.menu__item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-md);
+		padding: var(--so-space-md) var(--so-space-lg);
+		background: var(--so-color-surface);
+	}
+	.menu__item:where(:not(:first-child)) {
+		border-block-start: var(--so-border-default);
+	}
+	.menu__name {
+		grid-column: 1;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.menu__price {
+		grid-column: 2;
+		grid-row: 1;
+		font-weight: var(--so-text-eyebrow-weight);
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+	}
+	.menu__description {
+		grid-column: 1 / -1;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	.menu__badges {
+		grid-column: 1 / -1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs);
+		margin-block-start: var(--so-space-2xs);
+	}
+	.menu__badge {
+		padding: 0 var(--so-space-xs);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	.menu__note {
+		max-width: var(--so-container-reading);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.menu--tone-inverse) .menu__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+	}
+	/* Beside: the category in a rail, the panel taking the rest. */
+	@media (min-width: 768px) {
+		:where(.menu--layout-default) .menu__group {
+			grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+			gap: var(--so-space-lg);
+		}
+		:where(.menu--layout-default) .menu__category {
+			padding-block-start: var(--so-space-md);
+		}
+		:where(.menu--layout-columns) .menu__items {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.menu--layout-columns) .menu__item:where(:nth-child(even)) {
+			border-inline-start: var(--so-border-default);
+		}
+		:where(.menu--layout-columns) .menu__item:where(:nth-child(2)) {
+			border-block-start: 0;
+		}
 	}
 </style>

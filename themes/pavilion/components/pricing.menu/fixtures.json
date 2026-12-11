@@ -10,47 +10,47 @@
 					"id": "item-1",
 					"category": "",
 					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"price": "$1,250",
+					"price": "Set a fee",
 					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"tags": "First badge, Second badge, A longer third badge, 45 min"
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "From $85",
-					"description": "A sentence or two about the second item.",
+					"category": "Sessions",
+					"name": "Full term",
+					"price": "From a set fee",
+					"description": "What it covers and who it is for.",
 					"tags": "Online"
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$12–$15",
-					"description": "A sentence or two about the third item.",
+					"category": "Sessions",
+					"name": "Taster visit",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
 					"tags": ""
 				},
 				{
 					"id": "item-4",
 					"category": "A category with a much longer name than the others",
-					"name": "Fourth item",
-					"price": "By quote",
-					"description": "A sentence or two about the fourth item.",
+					"name": "Group booking",
+					"price": "Ask us",
+					"description": "What it covers and who it is for.",
 					"tags": "45 min"
 				},
 				{
 					"id": "item-5",
 					"category": "A category with a much longer name than the others",
-					"name": "Fifth item",
+					"name": "Family morning",
 					"price": "",
-					"description": "A sentence or two about the fifth item.",
+					"description": "What it covers and who it is for.",
 					"tags": ""
 				},
 				{
 					"id": "item-6",
 					"category": "first group ",
-					"name": "Sixth item",
-					"price": "$60",
+					"name": "Hall hire",
+					"price": "Set a fee",
 					"description": "",
 					"tags": ""
 				},
@@ -58,7 +58,7 @@
 					"id": "item-7",
 					"category": "Third group",
 					"name": "Seventh item",
-					"price": "$70",
+					"price": "Set a fee",
 					"description": "A sentence or two about the seventh item.",
 					"tags": ""
 				},
@@ -66,7 +66,7 @@
 					"id": "item-8",
 					"category": "Third group",
 					"name": "Eighth item",
-					"price": "$80",
+					"price": "Set a fee",
 					"description": "A sentence or two about the eighth item.",
 					"tags": "Online, 45 min"
 				}
@@ -79,25 +79,25 @@
 				{
 					"id": "item-1",
 					"category": "",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
+					"name": "Single session",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
 					"tags": "45 min"
 				},
 				{
 					"id": "item-2",
 					"category": "",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
+					"name": "Full term",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
 					"tags": ""
 				},
 				{
 					"id": "item-3",
 					"category": "",
-					"name": "Third item",
-					"price": "By quote",
-					"description": "A sentence or two about the third item.",
+					"name": "Taster visit",
+					"price": "Ask us",
+					"description": "What it covers and who it is for.",
 					"tags": ""
 				}
 			]
@@ -108,10 +108,10 @@
 			"items": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
+					"category": "Sessions",
+					"name": "Single session",
+					"price": "Set a fee",
+					"description": "What it covers and who it is for.",
 					"tags": ""
 				}
 			]

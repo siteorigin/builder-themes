@@ -2,7 +2,7 @@
 	"componentId": "features.bento",
 	"contractVersion": 1,
 	"name": "Feature bento",
-	"description": "A featured card with a large picture and smaller cards around it, each with a title, a description and an optional picture and link.",
+	"description": "One ruled panel: a featured cell (a picture over its text, or a statement on a dark ground when there is no picture) beside two-up text cells, each with a title, a description, an optional picture and an optional text link.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A busy building",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A few of the things that go on here most weeks.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -111,8 +111,8 @@
 				}
 			},
 			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
+				"title": "The community cafe",
+				"description": "A warm, quiet place to sit on weekday mornings, with hot drinks and someone to talk to if you would like it.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -168,8 +168,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Repair workshop",
+					"description": "Bring a broken lamp, bike or jumper and learn to mend it alongside a volunteer.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -182,8 +182,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Garden group",
+					"description": "Seasonal work on the shared beds, with tools and tea provided.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -196,8 +196,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Advice desk",
+					"description": "A friendly first conversation about forms, housing or money, and who can help next.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -210,22 +210,8 @@
 				},
 				{
 					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Hall hire",
+					"description": "Rooms for celebrations, classes and meetings, at a fair rate for local groups.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -431,7 +417,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Bento panel",
 			"styleControls": [
 				"columns",
 				"gridAutoFlow",
@@ -440,7 +426,7 @@
 		},
 		"featured": {
 			"nodeId": "featured",
-			"label": "Featured card",
+			"label": "Featured cell",
 			"styleControls": [
 				"background",
 				"border",
@@ -475,7 +461,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Text cell",
 			"styleControls": [
 				"rowSpan",
 				"background",
@@ -553,5 +539,33 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Spaces at a village hall",
+			"props": {
+				"eyebrow": "Ashby Village Hall",
+				"heading": "Rooms for what the village needs",
+				"lead": "The hall is run by volunteers and used almost every day.",
+				"featured": {
+					"title": "The main hall",
+					"description": "Seats up to a hundred and ten, with a stage, a kitchen hatch and a hearing loop."
+				},
+				"items": [
+					{
+						"title": "The meeting room",
+						"description": "A small room for committees, classes and private meetings."
+					},
+					{
+						"title": "The kitchen",
+						"description": "A fully equipped kitchen that can be hired with either room."
+					},
+					{
+						"title": "The garden",
+						"description": "A walled garden used by the toddler group and the allotment society."
+					}
+				]
+			}
+		}
+	]
 }

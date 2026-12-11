@@ -20,24 +20,24 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "0",
+			"default": "6",
 			"sampleDefault": true
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": ""
+			"default": "weeks"
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "What this figure measures",
+			"default": "Length of the course",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "Where the figure comes from, or when it was measured.",
+			"default": "A sample figure: replace it with your own, and say where it comes from.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -221,5 +221,16 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A fact about a programme, in a row beside others",
+			"props": {
+				"label": "Length of the programme",
+				"value": "12",
+				"unit": "weeks",
+				"footnote": "Starts in January; sessions are on Thursday evenings."
+			}
+		}
+	]
 }

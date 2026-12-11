@@ -72,10 +72,14 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['shop-search__inner', so_o?.container]}>
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
+		{#if has(heading) || has(lead)}
+			<div class="shop-search__intro">
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
 		<form class="shop-search__form" role="search" onsubmit={submit}>
 			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
 			<input
@@ -129,22 +133,132 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.shop-search--tone-default) {
-		background-color: var(--so-color-background);
+	/* The section: the theme's ground, one inner column at the content width, the intro above it. */
+	.shop-search {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.shop-search--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.shop-search:where(.shop-search--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.shop-search--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.shop-search:where(.shop-search--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.shop-search__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.shop-search__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
+	}
+	.shop-search__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.shop-search__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.shop-search--tone-inverse) .shop-search__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+	}
+
+	/* Cards and controls inside this section: the card title in the heading face, control edges a step stronger than a hairline. */
+	.shop-search__inner {
+		--so-text-card-title-family: var(--so-text-h3-family);
+		--so-text-card-title-size: var(--so-text-body-size);
+		--so-text-card-title-line-height: var(--so-text-small-line-height);
+		--so-text-card-title-weight: var(--so-text-h3-weight);
+		--so-text-card-title-tracking: var(--so-text-h3-tracking);
+		--so-color-control-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	.shop-search__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		width: 100%;
+		max-width: 44rem;
+	}
+	.shop-search__label {
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.shop-search__field {
+		width: 100%;
+		min-height: 48px;
+		padding: 0 var(--so-space-md);
+		border: 1px solid var(--so-color-control-edge);
+		border-radius: var(--so-radius-button);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		font: inherit;
+	}
+	.shop-search__field::placeholder {
+		color: var(--so-color-muted);
+	}
+	.shop-search__found {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+	}
+	/* Suggestions: plain links in one ruled panel, a finger tall. */
+	.shop-search__suggestions {
+		overflow: hidden;
+		width: 100%;
+		max-width: 44rem;
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	:where(.shop-search__suggestions) li:where(:not(:first-child)) {
+		border-block-start: var(--so-border-default);
+	}
+	:where(.shop-search__suggestions) a {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		padding: var(--so-space-xs) var(--so-space-lg);
+		color: var(--so-color-brand);
+		text-decoration: none;
+	}
+	@media (hover: hover) {
+		:where(.shop-search__suggestions) a:hover {
+			color: var(--so-color-brand-strong);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+	/* Two across on a phone, three from tablet. */
+	.shop-search__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-lg) var(--so-space-md);
+	}
+	@media (min-width: 768px) {
+		.shop-search__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--so-space-xl) var(--so-space-lg);
+		}
 	}
 </style>

@@ -1,1 +1,232 @@
-{}
+{
+	"with-action": {
+		"props": {
+			"eyebrow": "Riverside Hall",
+			"heading": "Plan your visit",
+			"lead": "What you need to know before you come.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Riverside Hall\nMill Lane, Ashford",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Sundays from 10:30 to 12:00\nDoors open at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "Free to attend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Parking",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "office@riverside-hall.example",
+					"link": {
+						"type": "url",
+						"target": "mailto:office@riverside-hall.example"
+					}
+				}
+			],
+			"actionLabel": "Get directions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"stacked-with-action": {
+		"props": {
+			"heading": "Plan your visit",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Riverside Hall\nMill Lane, Ashford",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Sundays from 10:30 to 12:00\nDoors open at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "Free to attend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Parking",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "office@riverside-hall.example",
+					"link": {
+						"type": "url",
+						"target": "mailto:office@riverside-hall.example"
+					}
+				}
+			],
+			"actionLabel": "Register for a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"inverse": {
+		"props": {
+			"heading": "Plan your visit",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Riverside Hall\nMill Lane, Ashford",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Sundays from 10:30 to 12:00\nDoors open at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "Free to attend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Parking",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "office@riverside-hall.example",
+					"link": {
+						"type": "url",
+						"target": "mailto:office@riverside-hall.example"
+					}
+				}
+			],
+			"actionLabel": "Get directions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "A rather long label for a row that wraps",
+					"value": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.\nA longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Contact",
+					"value": "averyveryverylongemailaddressthatshouldwrapnicely@riverside-hall-community-association.example",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "A long action label that wraps on a phone",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"one-row-no-heading": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Riverside Hall\nMill Lane, Ashford",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				}
+			]
+		}
+	}
+}

@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Site search, plain: an eyebrow, a heading and supporting copy, then a search form (its label, the box, a button
-	 * that clears it while something is typed, and the submit button), a status line that says what the search found,
-	 * and the pages it found, each a link with a passage, the searched words marked. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * Site search: an intro, then a search form (its label above the box, the box, a button that clears it while
+	 * something is typed, and the submit button), a status line that says what the search found, and the pages it
+	 * found as one ruled panel of rows, each a link with a passage, the searched words marked in the highlight.
 	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),
@@ -174,6 +173,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['site-search__inner', so_o?.container]}>
+		<div class="site-search__intro">
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 		{#if has(heading)}
@@ -186,6 +186,7 @@
 			{/if}
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>
 		<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
 		{#if !live}
 			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
@@ -224,7 +225,7 @@
 		<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
 		<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{noResultsMessage || text().searchAdvice}{/if}{/if}</p>
 		{#if status === 'done' && found && shown}
-			<ol class="site-search__results" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
+			<ol class="site-search__results so-surface" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
 				{#each found.results as result (result.route)}
 					<li class="site-search__result">
 						<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
@@ -244,22 +245,187 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.site-search--tone-default) {
-		background-color: var(--so-color-background);
+	/* The section: the theme's ground, one inner column at the content width, the intro above it. */
+	.site-search {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.site-search--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.site-search:where(.site-search--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.site-search--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.site-search:where(.site-search--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.site-search__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.site-search__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
+	}
+	.site-search__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.site-search--tone-inverse) .site-search__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.site-search__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.site-search__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.site-search--tone-inverse) .site-search__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+	}
+
+	.site-search__form,
+	.site-search__status,
+	.site-search__results {
+		width: 100%;
+		max-width: 44rem;
+	}
+	/* The inner column is a flex stack: the intro, the form, the status and the results sit a little closer than sections do. */
+	.site-search__inner {
+		gap: var(--so-space-md);
+	}
+	.site-search__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
+		margin-block-end: var(--so-space-md);
+	}
+	.site-search__unavailable {
+		max-width: 44rem;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.site-search__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.site-search__label {
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	/* The box, then Clear while there is something to clear, then Search: one row that wraps only on the narrowest phone. */
+	.site-search__field {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: var(--so-space-xs);
+	}
+	.site-search__input {
+		flex: 1 1 12rem;
+		min-width: 0;
+		min-height: 48px;
+		padding: 0 var(--so-space-md);
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		border-radius: var(--so-radius-button);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		font: inherit;
+	}
+	.site-search__input::placeholder {
+		color: var(--so-color-muted);
+	}
+	.site-search__clear {
+		min-height: 48px;
+		padding-inline: var(--so-space-sm);
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	.site-search__status {
+		min-height: 1.5em;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.site-search--tone-inverse) .site-search__status {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+	}
+	.site-search__results {
+		overflow: hidden;
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.site-search__result {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		padding: var(--so-space-md) var(--so-space-lg);
+	}
+	.site-search__result:where(:not(:first-child)) {
+		border-block-start: var(--so-border-default);
+	}
+	.site-search__link {
+		display: inline-flex;
+		align-items: center;
+		align-self: start;
+		min-height: 44px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: var(--so-color-brand);
+		text-decoration: none;
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (hover: hover) {
+		.site-search__link:where(:hover) {
+			color: var(--so-color-brand-strong);
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+	.site-search__excerpt {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	/* The words searched for, in the highlight with dark text. */
+	:where(.site-search__result) mark {
+		padding-inline: var(--so-space-2xs);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-accent);
+		color: var(--so-color-text);
 	}
 </style>

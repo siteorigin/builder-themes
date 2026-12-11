@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. Labels sit above one-column fields in a ruled panel, with a plain line under the button saying what happens next. It cannot send until it is connected to a service, and says so rather than pretending. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -69,6 +69,15 @@
 			"default": "A sentence on what to include in a message and how soon you reply.",
 			"multiline": true,
 			"group": "Text",
+			"sampleDefault": true
+		},
+		"nextStep": {
+			"type": "string",
+			"label": "What happens next",
+			"default": "Your message goes to the team, who reply by email.",
+			"multiline": true,
+			"group": "Text",
+			"description": "One plain line under the send button saying what happens once a message is sent. Say only what is true for your organisation, or clear it.",
 			"sampleDefault": true
 		},
 		"fields": {
@@ -342,7 +351,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"nextStep"
 	],
 	"parts": {
 		"root": {
@@ -392,7 +402,7 @@
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"label": {

@@ -157,5 +157,381 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"linked-five": {
+		"props": {
+			"eyebrow": "Ashby Village Hall",
+			"heading": "Five things on this week",
+			"featured": {
+				"title": "The community cafe",
+				"description": "A warm, quiet place to sit on weekday mornings, with hot drinks and someone to talk to if you would like it.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See opening times",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/link"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Repair workshop",
+					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Garden group",
+					"description": "Seasonal work on the shared beds, with tools and tea provided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Advice desk",
+					"description": "A friendly first conversation about forms, housing or money.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Hall hire",
+					"description": "Rooms for celebrations, classes and meetings.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Youth club",
+					"description": "Friday evenings for ages 11 to 16.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"featured-end-six": {
+		"props": {
+			"heading": "Featured cell at the end",
+			"featured": {
+				"title": "The community cafe",
+				"description": "A warm, quiet place to sit on weekday mornings, with hot drinks and someone to talk to if you would like it.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See opening times",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/link"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Repair workshop",
+					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Garden group",
+					"description": "Seasonal work on the shared beds, with tools and tea provided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Advice desk",
+					"description": "A friendly first conversation about forms, housing or money.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Hall hire",
+					"description": "Rooms for celebrations, classes and meetings.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Youth club",
+					"description": "Friday evenings for ages 11 to 16.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Choir",
+					"description": "Wednesday evenings, no audition.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"inverse-three": {
+		"props": {
+			"heading": "On the dark band",
+			"featured": {
+				"title": "The community cafe",
+				"description": "A warm, quiet place to sit on weekday mornings, with hot drinks and someone to talk to if you would like it.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See opening times",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/link"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Repair workshop",
+					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Garden group",
+					"description": "Seasonal work on the shared beds, with tools and tea provided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Advice desk",
+					"description": "A friendly first conversation about forms, housing or money.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"muted-two": {
+		"props": {
+			"heading": "Two cells",
+			"featured": {
+				"title": "The community cafe",
+				"description": "A warm, quiet place to sit on weekday mornings, with hot drinks and someone to talk to if you would like it.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Repair workshop",
+					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Garden group",
+					"description": "Seasonal work on the shared beds, with tools and tea provided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-featured": {
+		"props": {
+			"heading": "Long copy",
+			"featured": {
+				"title": "A much longer featured title that runs over two or three lines on a phone, to show how the cell holds it",
+				"description": "A longer passage that runs to three or four sentences, to show how the cell holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "A long link label that wraps",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/link"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Repair workshop",
+					"description": "Bring a broken lamp, bike or jumper and learn to mend it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Garden group",
+					"description": "Seasonal work on the shared beds, with tools and tea provided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Advice desk",
+					"description": "A friendly first conversation about forms, housing or money.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Find out more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
 	}
 }

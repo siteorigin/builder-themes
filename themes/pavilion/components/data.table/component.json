@@ -28,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A table with named columns",
+			"default": "Programmes and fees",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,9 +72,8 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "What the table lists",
-			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
-			"sampleDefault": true
+			"default": "",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area."
 		},
 		"table": {
 			"type": "table",
@@ -84,7 +83,7 @@
 				"columns": [
 					{
 						"id": "col_item",
-						"label": "Item"
+						"label": "Programme"
 					},
 					{
 						"id": "col_when",
@@ -92,7 +91,7 @@
 					},
 					{
 						"id": "col_price",
-						"label": "Price",
+						"label": "Fee",
 						"align": "end"
 					}
 				],
@@ -102,17 +101,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "First item"
+									"text": "First programme"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Mondays"
+									"text": "Day and time"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$10"
+									"text": "Set a fee"
 								}
 							]
 						}
@@ -122,17 +121,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Second item"
+									"text": "Second programme"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Wednesdays"
+									"text": "Day and time"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$20"
+									"text": "Set a fee"
 								}
 							]
 						}
@@ -142,17 +141,17 @@
 						"cells": {
 							"col_item": [
 								{
-									"text": "Third item"
+									"text": "Third programme"
 								}
 							],
 							"col_when": [
 								{
-									"text": "Saturdays"
+									"text": "Day and time"
 								}
 							],
 							"col_price": [
 								{
-									"text": "$40"
+									"text": "Set a fee"
 								}
 							]
 						}
@@ -211,6 +210,17 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Table panel",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"columnHead": {

@@ -2,7 +2,7 @@
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
 	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"description": "Fees and options as one ruled panel, a column for each plan with its price, what it includes and an action. A plan can carry a label to point at it. There is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -22,7 +22,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Fees and options",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "What each option costs and what it includes. Add your own amounts and a way to enquire.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -84,7 +84,7 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$0",
+					"default": "Set a fee",
 					"sampleDefault": true
 				},
 				"period": {
@@ -147,10 +147,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "Single session",
+					"price": "Set a fee",
+					"period": "per session",
+					"description": "Who this option suits and what it covers.",
 					"badge": "",
 					"features": [
 						{
@@ -158,23 +158,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "What this option includes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Another thing it includes"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "A third thing it includes"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Enquire",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -182,50 +182,10 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-3",
-					"name": "Third plan",
-					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"name": "Full term",
+					"price": "Set a fee",
+					"period": "per term",
+					"description": "Who this option suits and what it covers.",
 					"badge": "",
 					"features": [
 						{
@@ -233,23 +193,63 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "What this option includes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Another thing it includes"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "A third thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A fourth thing it includes"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Group booking",
+					"price": "Ask us",
+					"period": "",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
