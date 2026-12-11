@@ -31,7 +31,7 @@ const PROPERTIES = [
       kicker: 'Harbour, terraced cottage',
       excerpt: 'A stone cottage on the quay with a blue front door, beams in the sitting room and a view of the boats.',
       image: 'hh-p1-1',
-      card: ['2 bedrooms', '1 bathroom', '82 m²'],
+      card: ['2', '1', '82 m²', 'Freehold'],
       price: 'Guide price £395,000',
       priceNote: NOTE,
       status: 'Available',
@@ -56,7 +56,7 @@ const PROPERTIES = [
       kicker: 'Hill, detached house',
       excerpt: 'A detached stone villa on a tree-lined hill, with a long kitchen, garden doors and four bedrooms.',
       image: 'hh-p2-1',
-      card: ['4 bedrooms', '3 bathrooms', '188 m²'],
+      card: ['4', '3', '188 m²', 'Freehold'],
       price: 'Guide price £925,000',
       priceNote: NOTE,
       status: 'Available',
@@ -79,7 +79,7 @@ const PROPERTIES = [
       kicker: 'Harbour, apartment',
       excerpt: 'A modern two-bedroom apartment with a balcony over the harbour roofs.',
       image: 'hh-p3-1',
-      card: ['2 bedrooms', '1 bathroom', '74 m²'],
+      card: ['2', '1', '74 m²', 'Leasehold'],
       price: 'Guide price £340,000',
       priceNote: NOTE,
       status: 'Under offer',
@@ -88,7 +88,7 @@ const PROPERTIES = [
       extra: { action: 'Book a viewing' },
       body: ['An open-plan living room opens to a balcony that looks over the harbour. The building has a lift and secure entry.']
     },
-    2
+    4
   ),
   listing(
     {
@@ -102,7 +102,7 @@ const PROPERTIES = [
       kicker: 'Village, converted mill',
       excerpt: 'A converted stone mill beside a stream, with a double-height living space and a stone fireplace.',
       image: 'hh-p4-1',
-      card: ['5 bedrooms', '3 bathrooms', '240 m²'],
+      card: ['5', '3', '240 m²', 'Freehold'],
       price: 'Guide price £1,150,000',
       priceNote: NOTE,
       status: 'Available',
@@ -111,7 +111,7 @@ const PROPERTIES = [
       extra: { action: 'Book a viewing' },
       body: ['The mill keeps its arched windows and its beams. The living space rises through two floors, and the bedrooms look onto the stream.']
     },
-    3
+    2
   ),
   listing(
     {
@@ -126,7 +126,7 @@ const PROPERTIES = [
       kicker: 'Hill, contemporary house',
       excerpt: 'A single-storey house with a green roof, an open-plan kitchen and sliding doors to the orchard.',
       image: 'hh-p6-1',
-      card: ['3 bedrooms', '2 bathrooms', '165 m²'],
+      card: ['3', '2', '165 m²', 'Freehold'],
       price: 'Guide price £780,000',
       priceNote: NOTE,
       status: 'Available',
@@ -135,7 +135,7 @@ const PROPERTIES = [
       extra: { action: 'Book a viewing' },
       body: ['Orchard House is on one level, with an open-plan kitchen and living space that looks to the orchard.']
     },
-    4
+    3
   ),
   listing(
     {
@@ -145,10 +145,10 @@ const PROPERTIES = [
         ['', 'Bright kitchen'],
         ['', 'Small yard behind']
       ],
-      kicker: 'Sold: village, terraced house',
+      kicker: 'Village, terraced house',
       excerpt: 'A bright three-bedroom terrace on a sloping street, with a small yard behind.',
       image: 'hh-p5-1',
-      card: ['3 bedrooms', '1 bathroom', '110 m²'],
+      card: ['3', '1', '110 m²', ''],
       price: '',
       priceNote: '',
       status: 'Sold',
@@ -197,7 +197,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         ),
         listFrom(
           b,
-          b.place('listing.cards', { eyebrow: 'Properties', heading: 'Six properties', headingLevel: 'h2', lead: 'Guide prices are illustrative. Each page has the full facts and the floorplan where we have one.', columns: '3', cardCue: 'View the property' }),
+          b.place('listing.cards', { eyebrow: 'Properties', heading: 'Six properties', headingLevel: 'h2', lead: 'Guide prices are illustrative. Each page has the full facts and the floorplan where we have one.', columns: '3', cardCue: 'View the property', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure' }),
           'properties',
           { limit: 6 }
         ),
@@ -253,7 +253,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'properties', title: 'Properties', route: '/properties/', description: 'The properties of {siteName}, with price, area, type, size and status.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Properties', heading: 'Our properties', headingLevel: 'h1', lead: 'Guide prices are illustrative. A sold property stays on the page so you can see what we have handled.', showBreadcrumbs: false }),
-        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', columns: '3', cardCue: 'View the property' }), 'properties')
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '3', cardCue: 'View the property', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure' }, { variant: { layout: 'rows' } }), 'properties')
       ]),
       kitPage({ key: 'sell', title: 'Sell with us', route: '/sell/', description: 'How {siteName} sells a home, in four steps.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Sell with us', heading: 'Selling, in four steps', headingLevel: 'h1', lead: 'What happens, in order, from the first conversation to the keys.', showBreadcrumbs: false }),

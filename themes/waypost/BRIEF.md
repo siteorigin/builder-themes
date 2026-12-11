@@ -66,8 +66,10 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   ruled introduction over a hairline plate.
 - `intro`: a ruled compact title, lead in a side rail from 1024 px.
 - `facts`: `facts.band`, a ruled `<dl>` of three to five label-over-value facts, optionally lifted onto the hero.
-- `listing`: `listing.cards`, picture over a ledger of kind and status, title, summary, three facts, price with basis, a
-  visible cue; one link per card.
+- `listing`: `listing.cards`, built to compare: a picture (or, for a home, its whole plan) with its status in words and a
+  square mark, title and summary, then up to four labelled facts in fixed columns (a missing value keeps its place),
+  price with basis and a visible cue; one link per entry. Photo-led cards on the home bands; on the index pages a ruled
+  row per entry, so each fact reads down its column (four facts go one line wide from 1200 px).
 - `features`, `content`: groups of ruled amenity lists; a rail beside a reading column; a place story with a 4:3 picture;
   numbered steps on one rule; alternating, bento and tabs stay in the same ruled language.
 - `trip`, `place`, `area`: an itinerary on a time rail; arrival text on a sand panel; nearby places with distances at the
@@ -104,7 +106,9 @@ site, for portability):
 ## Kits
 
 Each kit file names its route plan; every kit has an explicit one. Collections are structured, with listing pages that
-read them (`docs/CONTENT.md`; `.tmp/handoff/builder-gaps.md`, gaps 1, 2, 5).
+read them (`docs/CONTENT.md`; `.tmp/handoff/builder-gaps.md`, gaps 1, 2, 5). Each index labels the facts its trade
+decides on: rooms by Sleeps, Bed and Size; tours by Length, Pace, Start and Suits; properties by Bedrooms, Bathrooms,
+Size and Tenure; the development's homes lead with their plans, by Bedrooms, Size and Outside.
 
 Detail pages are composed per kind (`collections/index.ts`), not one template: a room opens on the panorama with its
 facts lifted onto it, then its pictures and particulars; the cottage record opens on its living room beside the title,

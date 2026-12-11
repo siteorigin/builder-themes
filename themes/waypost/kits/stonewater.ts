@@ -12,8 +12,8 @@
  * guarantees, no scarcity: prices are on request and the sale position is not shown.
  */
 import type { SiteKit } from '@catalogue/content';
-import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, pictureList, pictures } from './shared';
+import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { listFrom, listing, listingFields, pictureList, pictures, PLAN_CARD_FIELDS } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const RENDER = 'Illustrative rendering';
@@ -24,9 +24,9 @@ const HOMES = [
       title: 'Quay One',
       slug: 'quay-one',
       kicker: 'One-bedroom apartment',
-      excerpt: 'A one-bedroom apartment with a balcony facing the water.',
+      excerpt: 'A one-bedroom apartment: the living room and its balcony on one side of the hall, the bedroom on the other.',
       image: 'sr-unit-a',
-      card: ['1 bedroom', '54 m²', 'Balcony'],
+      card: ['1', '54 m²', 'Balcony'],
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
@@ -34,7 +34,7 @@ const HOMES = [
       gallery: [['sr-unit-a', `${RENDER}: the living space and balcony`]],
       galleryKeepsImage: true,
       body: ['Quay One is the smallest home in the development. The living space and kitchen share one room that opens to the balcony.'],
-      extra: { plans: pictures([['sr-plan-a', 'Quay One, one floor', 'The front door opens into a hall. The open-plan living, kitchen and dining room is to one side, with the balcony off it; the bedroom, the bathroom and a store are on the other.']]) }
+      extra: { plan: { assetId: sampleRef('sr-plan-a'), alt: 'Plan of Quay One, one floor' }, plans: pictures([['sr-plan-a', 'Quay One, one floor', 'The front door opens into a hall. The open-plan living, kitchen and dining room is to one side, with the balcony off it; the bedroom, the bathroom and a store are on the other.']]) }
     },
     0
   ),
@@ -43,9 +43,9 @@ const HOMES = [
       title: 'Quay Two',
       slug: 'quay-two',
       kicker: 'Two-bedroom apartment',
-      excerpt: 'A two-bedroom apartment with a combined living and dining space.',
+      excerpt: 'A two-bedroom apartment; the main bedroom has an en-suite and a walk-in wardrobe.',
       image: 'sr-unit-b',
-      card: ['2 bedrooms', '76 m²', 'Balcony'],
+      card: ['2', '76 m²', 'Balcony'],
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
@@ -53,7 +53,7 @@ const HOMES = [
       gallery: [['sr-unit-b', `${RENDER}: the living and dining space`]],
       galleryKeepsImage: true,
       body: ['The front door opens into a hall and the living, kitchen and dining room, which leads out to the balcony. Bedroom 1, with its en-suite and wardrobe, is off the hall; a short passage leads to bedroom 2 and the bathroom.'],
-      extra: { plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The hall opens into the living, kitchen and dining room, with the balcony off it. Bedroom 1, with its en-suite and a walk-in wardrobe, is off the hall; a passage leads to bedroom 2, the bathroom and a store.']]) }
+      extra: { plan: { assetId: sampleRef('sr-plan-b'), alt: 'Plan of Quay Two, one floor' }, plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The hall opens into the living, kitchen and dining room, with the balcony off it. Bedroom 1, with its en-suite and a walk-in wardrobe, is off the hall; a passage leads to bedroom 2, the bathroom and a store.']]) }
     },
     1
   ),
@@ -62,9 +62,9 @@ const HOMES = [
       title: 'Terrace Three',
       slug: 'terrace-three',
       kicker: 'Three-bedroom townhouse',
-      excerpt: 'A townhouse on two floors, with a kitchen that opens to a garden terrace.',
+      excerpt: 'A townhouse on two floors: the kitchen, living room and garden terrace below, three bedrooms above.',
       image: 'sr-unit-c',
-      card: ['3 bedrooms', '104 m²', 'Garden terrace'],
+      card: ['3', '104 m²', 'Garden terrace'],
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
@@ -72,7 +72,7 @@ const HOMES = [
       gallery: [['sr-unit-c', `${RENDER}: the kitchen and garden terrace`]],
       galleryKeepsImage: true,
       body: ['Terrace Three has its own front door, with the kitchen and living space on the ground floor and three bedrooms above.'],
-      extra: { plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'Ground floor: the hall leads to the kitchen and dining room, the living room with the garden terrace beyond, a cloakroom and a utility room. First floor: three bedrooms, the bathroom and a store off the landing.']]) }
+      extra: { plan: { assetId: sampleRef('sr-plan-c'), alt: 'Plan of Terrace Three, both floors' }, plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'Ground floor: the hall leads to the kitchen and dining room, the living room with the garden terrace beyond, a cloakroom and a utility room. First floor: three bedrooms, the bathroom and a store off the landing.']]) }
     },
     2
   ),
@@ -81,9 +81,9 @@ const HOMES = [
       title: 'Roof Four',
       slug: 'roof-four',
       kicker: 'Three-bedroom penthouse',
-      excerpt: 'A penthouse on the top floor, with a planted terrace facing the water.',
+      excerpt: 'A top-floor penthouse; the living room opens onto the roof terrace, and the main bedroom has an en-suite.',
       image: 'sr-unit-d',
-      card: ['3 bedrooms', '128 m²', 'Roof terrace'],
+      card: ['3', '128 m²', 'Roof terrace'],
       price: 'Price on request',
       priceNote: '',
       status: 'Under construction',
@@ -91,7 +91,7 @@ const HOMES = [
       gallery: [['sr-unit-d', `${RENDER}: the roof terrace`]],
       galleryKeepsImage: true,
       body: ['Roof Four takes the top floor, with a lift to its own lobby and a roof terrace that faces the water.'],
-      extra: { plans: pictures([['sr-plan-d', 'Roof Four, top floor', 'The entrance hall leads into the living, kitchen and dining room, which opens onto the roof terrace. A gallery serves three bedrooms (the first with an en-suite) and the bathroom; a utility room and a store are off the hall.']]) }
+      extra: { plan: { assetId: sampleRef('sr-plan-d'), alt: 'Plan of Roof Four, top floor' }, plans: pictures([['sr-plan-d', 'Roof Four, top floor', 'The entrance hall leads into the living, kitchen and dining room, which opens onto the roof terrace. A gallery serves three bedrooms (the first with an en-suite) and the bathroom; a utility room and a store are off the hall.']]) }
     },
     3
   )
@@ -151,7 +151,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         }),
         listFrom(
           b,
-          b.place('listing.cards', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h2', lead: 'The same facts, in the same order, for every home. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home', imageLabel: 'Illustrative rendering' }, { variant: { tone: 'muted' } }),
+          b.place('listing.cards', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h2', lead: 'The same facts, in the same order, for every home. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and its full plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside' }, { variant: { tone: 'muted' } }),
           'homes'
         ),
         b.place('area.guide', {
@@ -208,8 +208,8 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         b.place('notice.status', { kind: 'illustrative', label: 'Renderings', text: 'Pictures of the building are illustrative renderings. They show the design intent and may differ from the finished homes.', updated: '', linkLabel: '', link: NONE })
       ]),
       kitPage({ key: 'homes', title: 'Homes', route: '/homes/', description: 'The four types of home at {siteName}, with size, bedrooms and outdoor space.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h1', lead: 'The same facts, in the same order, for every home. Where we do not yet know a fact, we leave it out.', showBreadcrumbs: false }),
-        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', columns: '2', cardCue: 'See the home', imageLabel: 'Illustrative rendering' }, { variant: { layout: 'rows' } }), 'homes'),
+        b.place('intro.page', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h1', lead: 'Prices are on request while the homes are built. Plans are not to scale, and a fact we do not yet know is left out.', showBreadcrumbs: false }),
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the home and its full plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', leadWith: 'plan' }, { variant: { layout: 'rows' } }), 'homes', { fields: PLAN_CARD_FIELDS }),
         b.place('notice.status', { kind: 'illustrative', label: 'Pictures', text: 'Pictures are illustrative renderings and plans are not to scale.', updated: '', linkLabel: '', link: NONE })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'Where {siteName} is and how far everything else is.' }, (b) => [
@@ -285,7 +285,10 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           route: '/homes/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields({ plans: pictureList('Floorplans') })
+          fields: listingFields({
+            plan: { type: 'image', label: 'Plan on the card', default: { assetId: null, alt: '' }, description: 'The plan the homes list shows for this home, whole, in place of its picture.' },
+            plans: pictureList('Floorplans')
+          })
         },
         entryLayout: 'unit',
         entries: HOMES

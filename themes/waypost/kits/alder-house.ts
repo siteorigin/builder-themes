@@ -24,7 +24,7 @@ const ROOMS = [
       kicker: 'First floor, valley side',
       excerpt: 'A calm double on the valley side, with a window seat over the alders and the river beyond.',
       image: 'alder-valley-1',
-      card: ['Sleeps 2', 'King bed', '28 m²'],
+      card: ['2 adults', 'King', '28 m²'],
       price: 'From £165 a night',
       priceNote: RATE,
       facts: [['Sleeps', '2 adults'], ['Bed', 'King, 180 cm'], ['Size', '28 m²'], ['Outlook', 'River valley']],
@@ -50,9 +50,9 @@ const ROOMS = [
       title: 'Loft Suite',
       slug: 'loft-suite',
       kicker: 'Top floor, two rooms',
-      excerpt: 'Two rooms under the old roof beams: a bedroom, a sitting area and a view down the whole valley.',
+      excerpt: 'Two rooms under the old roof beams, with a view down the whole valley. Steep stairs and no lift.',
       image: 'alder-loft-1',
-      card: ['Sleeps 3', 'King and single', '42 m²'],
+      card: ['2 adults, 1 child', 'King and a single', '42 m²'],
       price: 'From £245 a night',
       priceNote: RATE,
       facts: [['Sleeps', '2 adults and 1 child'], ['Beds', 'King and a single'], ['Size', '42 m²'], ['Access', 'Steep stairs, no lift']],
@@ -77,9 +77,9 @@ const ROOMS = [
       title: 'Garden Room',
       slug: 'garden-room',
       kicker: 'Ground floor, garden side',
-      excerpt: 'A ground-floor room with its own door to the walled garden and a bed that can be made up as two singles.',
+      excerpt: 'A ground-floor room with its own door to the walled garden. Step-free from the car park.',
       image: 'alder-garden-room-1',
-      card: ['Sleeps 2', 'Twin or super-king', '24 m²'],
+      card: ['2 adults', 'Twin or super-king', '24 m²'],
       price: 'From £145 a night',
       priceNote: RATE,
       facts: [['Sleeps', '2 adults'], ['Bed', 'Twin or super-king'], ['Size', '24 m²'], ['Access', 'Step-free from the car park']],
@@ -105,7 +105,7 @@ const ROOMS = [
       kicker: 'Separate building',
       excerpt: 'A small double in the old gatehouse, across the courtyard from the main house.',
       image: 'alder-gatehouse-1',
-      card: ['Sleeps 2', 'Double bed', '22 m²'],
+      card: ['2 adults', 'Double', '22 m²'],
       price: 'From £135 a night',
       priceNote: RATE,
       facts: [['Sleeps', '2 adults'], ['Bed', 'Double'], ['Size', '22 m²'], ['Where', 'Gatehouse, across the courtyard']],
@@ -156,7 +156,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'panel-below', shape: 'wide' } }),
         listFrom(
           b,
-          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'Every room has its own page with its facts and pictures. Rates shown are illustrative.', columns: '2', cardCue: 'View the room' }, { variant: { tone: 'muted' } }),
+          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'Every room has its own page with its facts and pictures. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { tone: 'muted' } }),
           'rooms'
         ),
         b.place('content.media', {
@@ -216,8 +216,8 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'rooms', title: 'Rooms', route: '/rooms/', description: 'The rooms at {siteName}: what each one has, how many it sleeps and what it looks onto.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h1', lead: 'The rate shown is illustrative and includes breakfast. The page for each room has its pictures and what it has.', showBreadcrumbs: false }),
-        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', columns: '2', cardCue: 'View the room' }, { variant: { layout: 'rows' } }), 'rooms'),
+        b.place('intro.page', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h1', lead: 'Each rate shown is illustrative and includes breakfast.', showBreadcrumbs: false }),
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { layout: 'rows' } }), 'rooms'),
         b.place('notice.status', { kind: 'illustrative', label: 'Rates', text: 'Rates are illustrative. We confirm the rate for your dates when you ask.', updated: '', linkLabel: 'Request availability', link: pageLink('book') }),
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Check-in', value: 'From 3pm' }, { id: 'd2', label: 'Check-out', value: 'By 11am' }, { id: 'd3', label: 'Breakfast', value: 'Included in the rate' }], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),

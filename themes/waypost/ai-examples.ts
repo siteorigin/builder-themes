@@ -120,7 +120,7 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
     id: 'listing-rooms',
     componentId: 'listing.cards',
     keywords: ['rooms', 'suites', 'accommodation', 'hotel', 'rates', 'listing', 'index', 'stay'],
-    description: 'Room types with capacity, bed and size on every card; a rate is shown only with its basis',
+    description: 'Room types with Sleeps, Bed and Size as labelled facts on every card, values only, in the same order; a rate is shown only with its basis',
     props: {
       eyebrow: 'Rooms',
       heading: 'Four kinds of room',
@@ -128,9 +128,12 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
       lead: 'Each room has its own page with its facts and pictures.',
       columns: '2',
       cardCue: 'View the room',
+      factLabel1: 'Sleeps',
+      factLabel2: 'Bed',
+      factLabel3: 'Size',
       items: [
-        { id: 'room-1', image: NO_IMAGE, title: 'Valley Room', kicker: 'First floor', summary: 'A calm double with a window seat over the river.', fact1: 'Sleeps 2', fact2: 'King bed', fact3: '28 m²', price: 'From £165 a night', priceNote: 'Rate supplied by the hotel', status: '', link: '/rooms/valley-room/' },
-        { id: 'room-2', image: NO_IMAGE, title: 'Garden Room', kicker: 'Ground floor', summary: 'A step-free room with its own door to the garden.', fact1: 'Sleeps 2', fact2: 'Twin or super-king', fact3: '24 m²', price: '', priceNote: '', status: '', link: '/rooms/garden-room/' }
+        { id: 'room-1', image: NO_IMAGE, title: 'Valley Room', kicker: 'First floor', summary: 'A calm double with a window seat over the river.', fact1: '2 adults', fact2: 'King', fact3: '28 m²', price: 'From £165 a night', priceNote: 'Rate supplied by the hotel', status: '', link: '/rooms/valley-room/' },
+        { id: 'room-2', image: NO_IMAGE, title: 'Garden Room', kicker: 'Ground floor', summary: 'A step-free room with its own door to the garden.', fact1: '2 adults', fact2: 'Twin or super-king', fact3: '24 m²', price: '', priceNote: '', status: '', link: '/rooms/garden-room/' }
       ]
     }
   },
@@ -138,7 +141,7 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
     id: 'listing-properties',
     componentId: 'listing.cards',
     keywords: ['properties', 'for sale', 'estate agent', 'homes', 'listings', 'houses', 'status', 'sold'],
-    description: 'Properties for sale with type, bedrooms and size, a guide price with its qualifier, and a text status',
+    description: 'Properties for sale with Bedrooms, Bathrooms, Size and Tenure as labelled facts (four stand two by two), a guide price with its qualifier, and a status whose meaning (open, pending, closed) sets its mark',
     props: {
       eyebrow: 'Properties',
       heading: 'Homes we are selling',
@@ -146,9 +149,13 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
       lead: 'Guide prices are set by the owner and the agent.',
       columns: '3',
       cardCue: 'View the property',
+      factLabel1: 'Bedrooms',
+      factLabel2: 'Bathrooms',
+      factLabel3: 'Size',
+      factLabel4: 'Tenure',
       items: [
-        { id: 'property-1', image: NO_IMAGE, title: 'Quay Cottage', kicker: 'Harbour, terraced cottage', summary: 'A stone cottage on the quay.', fact1: '2 bedrooms', fact2: '1 bathroom', fact3: '82 m²', price: 'Guide price £395,000', priceNote: 'Guide price', status: 'Available', link: '/properties/quay-cottage/' },
-        { id: 'property-2', image: NO_IMAGE, title: 'Chapel Row', kicker: 'Village, terraced house', summary: 'A bright three-bedroom terrace.', fact1: '3 bedrooms', fact2: '1 bathroom', fact3: '110 m²', price: '', priceNote: '', status: 'Sold', link: '/properties/chapel-row/' }
+        { id: 'property-1', image: NO_IMAGE, title: 'Quay Cottage', kicker: 'Harbour, terraced cottage', summary: 'A stone cottage on the quay.', fact1: '2', fact2: '1', fact3: '82 m²', fact4: 'Freehold', price: 'Guide price £395,000', priceNote: 'Illustrative guide price', status: 'Available', statusKind: 'open', link: '/properties/quay-cottage/' },
+        { id: 'property-2', image: NO_IMAGE, title: 'Chapel Row', kicker: 'Village, terraced house', summary: 'A bright three-bedroom terrace.', fact1: '3', fact2: '1', fact3: '110 m²', fact4: '', price: '', priceNote: '', status: 'Sold', statusKind: 'closed', link: '/properties/chapel-row/' }
       ]
     }
   },

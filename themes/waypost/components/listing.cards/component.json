@@ -2,7 +2,7 @@
 	"componentId": "listing.cards",
 	"contractVersion": 1,
 	"name": "Listing cards",
-	"description": "An index of rooms, tours, homes or units. Each card is a 3:2 picture over a ruled ledger: kind and status, title, summary, up to three facts on one line, then the price and a visible cue, and the whole card links to its page. Choose Grid (three columns on a desktop) or Rows (a ruled list with the facts in a column). The entries can come from a collection. Use for a rooms page, a tour list, properties for sale or the units of a development.",
+	"description": "An index of rooms, tours, homes or units, built to be compared. Each card is a picture (or a home's plan, whole on a white sheet) with its status on a solid tag, the title and a summary, then the same labelled facts in the same order on every card (a small fact band, such as Sleeps, Bed and Size), then the price with its basis and a visible cue; the whole card links to its page. Choose Grid (three columns on a desktop) or Rows (a ruled comparison: picture, text, facts in fixed columns, price). The entries can come from a collection. Use for a rooms page, a tour list, properties for sale or the homes of a development.",
 	"category": "content",
 	"tags": [
 		"rooms",
@@ -26,10 +26,23 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"cardCue",
+		"imageLabel",
+		"factLabel1",
+		"factLabel2",
+		"factLabel3",
+		"factLabel4",
 		"items.title",
 		"items.kicker",
 		"items.summary",
-		"items.image"
+		"items.image",
+		"items.plan",
+		"items.fact1",
+		"items.fact2",
+		"items.fact3",
+		"items.fact4",
+		"items.price",
+		"items.priceNote"
 	],
 	"outline": {
 		"root": {
@@ -93,18 +106,18 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "kicker",
-											"tag": "p",
-											"text": {
-												"$item": "kicker"
-											}
-										},
-										{
-											"kind": "text",
 											"id": "status",
 											"tag": "p",
 											"text": {
 												"$item": "status"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "kicker",
+											"tag": "p",
+											"text": {
+												"$item": "kicker"
 											}
 										},
 										{
@@ -145,79 +158,182 @@
 										{
 											"kind": "element",
 											"id": "facts",
-											"tag": "ul",
+											"tag": "dl",
 											"children": [
 												{
 													"kind": "element",
 													"id": "fact",
-													"tag": "li",
+													"tag": "div",
 													"when": {
-														"$item": "fact1"
+														"$prop": "factLabel1"
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-fact1",
-															"tag": "span",
-															"text": {
+															"kind": "element",
+															"id": "md-fact-pair1",
+															"tag": "div",
+															"when": {
 																"$item": "fact1"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label1",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "factLabel1"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact1",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact1"
+																	}
+																}
+															]
 														}
 													]
 												},
 												{
 													"kind": "element",
 													"id": "md-fact-2",
-													"tag": "li",
+													"tag": "div",
 													"when": {
-														"$item": "fact2"
+														"$prop": "factLabel2"
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-fact2",
-															"tag": "span",
-															"text": {
+															"kind": "element",
+															"id": "md-fact-pair2",
+															"tag": "div",
+															"when": {
 																"$item": "fact2"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label2",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "factLabel2"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact2",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact2"
+																	}
+																}
+															]
 														}
 													]
 												},
 												{
 													"kind": "element",
 													"id": "md-fact-3",
-													"tag": "li",
+													"tag": "div",
 													"when": {
-														"$item": "fact3"
+														"$prop": "factLabel3"
 													},
 													"children": [
 														{
-															"kind": "text",
-															"id": "md-fact3",
-															"tag": "span",
-															"text": {
+															"kind": "element",
+															"id": "md-fact-pair3",
+															"tag": "div",
+															"when": {
 																"$item": "fact3"
-															}
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label3",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "factLabel3"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact3",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact3"
+																	}
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-fact-4",
+													"tag": "div",
+													"when": {
+														"$prop": "factLabel4"
+													},
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-fact-pair4",
+															"tag": "div",
+															"when": {
+																"$item": "fact4"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-fact-label4",
+																	"tag": "dt",
+																	"text": {
+																		"$prop": "factLabel4"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-fact4",
+																	"tag": "dd",
+																	"text": {
+																		"$item": "fact4"
+																	}
+																}
+															]
 														}
 													]
 												}
 											]
 										},
 										{
-											"kind": "text",
-											"id": "price",
-											"tag": "p",
-											"text": {
+											"kind": "element",
+											"id": "md-cost",
+											"tag": "div",
+											"when": {
 												"$item": "price"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "priceNote",
-											"tag": "p",
-											"text": {
-												"$item": "priceNote"
-											}
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "price",
+													"tag": "p",
+													"text": {
+														"$item": "price"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "priceNote",
+													"tag": "p",
+													"text": {
+														"$item": "priceNote"
+													},
+													"when": {
+														"$item": "priceNote"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -308,6 +424,46 @@
 			"default": "",
 			"description": "Optional words shown on every card's picture, such as Illustrative rendering. Empty shows none."
 		},
+		"factLabel1": {
+			"type": "string",
+			"label": "Fact 1 label",
+			"default": "Sleeps",
+			"description": "The label over every card's first fact, such as Sleeps, Length or Bedrooms. A fact is shown only under a label."
+		},
+		"factLabel2": {
+			"type": "string",
+			"label": "Fact 2 label",
+			"default": "Bed",
+			"description": "The label over every card's second fact. An empty label leaves the column out."
+		},
+		"factLabel3": {
+			"type": "string",
+			"label": "Fact 3 label",
+			"default": "Size",
+			"description": "The label over every card's third fact. An empty label leaves the column out."
+		},
+		"factLabel4": {
+			"type": "string",
+			"label": "Fact 4 label",
+			"default": "",
+			"description": "Optional. The label over a fourth fact, such as Tenure or Start. Four facts stand two by two in a card."
+		},
+		"leadWith": {
+			"type": "enum",
+			"label": "Lead with",
+			"default": "picture",
+			"options": [
+				{
+					"value": "picture",
+					"label": "The picture"
+				},
+				{
+					"value": "plan",
+					"label": "The plan, where there is one"
+				}
+			],
+			"description": "Plan shows each entry's plan whole on a white sheet in place of its picture, for homes chosen by their layout."
+		},
 		"items": {
 			"type": "list",
 			"label": "Entries",
@@ -320,6 +476,15 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"plan": {
+					"type": "image",
+					"label": "Plan",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. A floorplan, shown whole in place of the picture when the list leads with plans."
 				},
 				"title": {
 					"type": "string",
@@ -356,6 +521,11 @@
 					"label": "Fact 3",
 					"default": ""
 				},
+				"fact4": {
+					"type": "string",
+					"label": "Fact 4",
+					"default": ""
+				},
 				"price": {
 					"type": "string",
 					"label": "Price",
@@ -373,6 +543,34 @@
 					"label": "Status",
 					"default": "",
 					"description": "A word for where the entry stands: “Available”, “Under offer”, “Sold”. Sold, Let, Unavailable and Fully booked mute the card."
+				},
+				"statusKind": {
+					"type": "enum",
+					"label": "Status means",
+					"default": "auto",
+					"options": [
+						{
+							"value": "auto",
+							"label": "Read it from the words (no mark unless they say)"
+						},
+						{
+							"value": "open",
+							"label": "Can be had (a solid mark)"
+						},
+						{
+							"value": "pending",
+							"label": "Pending, such as under offer (a half mark)"
+						},
+						{
+							"value": "closed",
+							"label": "Closed, such as sold or let (an outline, the card muted)"
+						},
+						{
+							"value": "stage",
+							"label": "A stage, such as under construction (no mark)"
+						}
+					],
+					"description": "What the status says about whether the entry can be had. The words are always shown too."
 				},
 				"link": {
 					"type": "link",
@@ -394,8 +592,8 @@
 					"title": "Valley Room",
 					"kicker": "Double room",
 					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
-					"fact1": "Sleeps 2",
-					"fact2": "King bed",
+					"fact1": "2 adults",
+					"fact2": "King",
 					"fact3": "34 m²",
 					"price": "From £165 a night",
 					"priceNote": "Illustrative rate",
@@ -403,7 +601,13 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"statusKind": "auto",
+					"fact4": ""
 				},
 				{
 					"id": "item-2",
@@ -414,8 +618,8 @@
 					"title": "Loft Suite",
 					"kicker": "Suite",
 					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
-					"fact1": "Sleeps 3",
-					"fact2": "Super-king bed",
+					"fact1": "2 adults, 1 child",
+					"fact2": "King and single",
 					"fact3": "52 m²",
 					"price": "From £240 a night",
 					"priceNote": "Illustrative rate",
@@ -423,7 +627,13 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"statusKind": "auto",
+					"fact4": ""
 				},
 				{
 					"id": "item-3",
@@ -434,8 +644,8 @@
 					"title": "Garden Room",
 					"kicker": "Double room",
 					"summary": "Doors to a small terrace and the walled garden, on the ground floor.",
-					"fact1": "Sleeps 2",
-					"fact2": "Double bed",
+					"fact1": "2 adults",
+					"fact2": "Double",
 					"fact3": "28 m²",
 					"price": "From £140 a night",
 					"priceNote": "Illustrative rate",
@@ -443,7 +653,13 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"statusKind": "auto",
+					"fact4": ""
 				}
 			],
 			"max": 24,
@@ -610,6 +826,14 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Plan",
+			"styleControls": [
+				"radius"
+			],
+			"list": "items"
 		}
 	},
 	"variantAxes": {
@@ -645,7 +869,7 @@
 	},
 	"examples": [
 		{
-			"description": "A tour operator's day walks, with the length and group size as facts",
+			"description": "A tour operator's day walks, with the length, group size and what is included as labelled facts",
 			"props": {
 				"eyebrow": "Guided walks",
 				"heading": "Choose a day on the coast path",
@@ -657,11 +881,12 @@
 						"kicker": "Easy, 9 miles",
 						"summary": "Open headland, a lunch stop above the bay and a bus back to the start.",
 						"fact1": "6 hours",
-						"fact2": "Groups of up to 8",
-						"fact3": "Lunch included",
+						"fact2": "Up to 8",
+						"fact3": "Lunch",
 						"price": "£58 a person",
-						"priceNote": "",
-						"status": "Dates on request"
+						"priceNote": "Illustrative price, per person",
+						"status": "Dates on request",
+						"statusKind": "stage"
 					},
 					{
 						"title": "Estuary Paddle",
@@ -669,13 +894,18 @@
 						"summary": "Sea kayaks on the flat water between the reed beds, with a guide in each pair.",
 						"fact1": "3 hours",
 						"fact2": "Ages 12 and over",
-						"price": "£46 a person"
+						"price": "£46 a person",
+						"statusKind": "auto",
+						"priceNote": "Illustrative price, per person"
 					}
-				]
+				],
+				"factLabel1": "Length",
+				"factLabel2": "Group",
+				"factLabel3": "Included"
 			}
 		},
 		{
-			"description": "An estate agent's index, with a Sold property muted but still listed",
+			"description": "An estate agent's index with bedrooms, bathrooms, size and tenure as labelled facts, and a Sold property muted but still listed",
 			"props": {
 				"eyebrow": "Harbour & Hill Property",
 				"heading": "Homes on the hill and by the quay",
@@ -687,24 +917,33 @@
 						"title": "Hillside Villa",
 						"kicker": "Detached house, Upper Hill",
 						"summary": "A detached stone villa with a gravel drive and a mature garden.",
-						"fact1": "4 bedrooms",
-						"fact2": "2 bathrooms",
-						"fact3": "EPC rating C",
+						"fact1": "4",
+						"fact2": "2",
+						"fact3": "188 m²",
 						"price": "£725,000",
-						"priceNote": "Guide price",
-						"status": "Available"
+						"priceNote": "Illustrative guide price",
+						"status": "Available",
+						"statusKind": "open",
+						"fact4": "Freehold"
 					},
 					{
 						"title": "Quay Cottage",
 						"kicker": "Terraced cottage, Harbour",
 						"summary": "A stone harbour cottage with a blue front door and low beams.",
-						"fact1": "2 bedrooms",
-						"fact2": "1 bathroom",
+						"fact1": "2",
+						"fact2": "1",
 						"price": "£385,000",
-						"priceNote": "Guide price",
-						"status": "Sold"
+						"priceNote": "Illustrative guide price",
+						"status": "Sold",
+						"statusKind": "closed",
+						"fact3": "82 m²",
+						"fact4": "Freehold"
 					}
-				]
+				],
+				"factLabel1": "Bedrooms",
+				"factLabel2": "Bathrooms",
+				"factLabel3": "Size",
+				"factLabel4": "Tenure"
 			}
 		}
 	]

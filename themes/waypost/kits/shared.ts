@@ -4,7 +4,9 @@
  *
  * A listing's cards read these fields, so a kit's own words live in the entries, and every card, entry page and
  * collection layout below reads the same names:
- *   kicker, fact1..fact3, price, priceNote, status  one line each, shown on the card
+ *   kicker, fact1..fact4, price, priceNote, status  one line each, shown on the card; the facts are values only, in
+ *                                                   the same order in every entry, under labels the card list sets
+ *   statusKind                                      what the status means: open, pending, closed or a stage
  *   facts                                           the entry page's fact band (label and value rows)
  *   particulars                                     the entry page's practical sheet: rows (a label and an optional
  *                                                   detail) under group names, such as In the room or Included
@@ -40,9 +42,23 @@ export function listingFields(extra: Fields = {}): NonNullable<Fields> {
     fact1: text('Card fact 1'),
     fact2: text('Card fact 2'),
     fact3: text('Card fact 3'),
+    fact4: text('Card fact 4'),
     price: text('Price line', { description: 'As the owner states it, for example "From £150 a night". Leave empty to show none.' }),
     priceNote: text('Price note', { description: 'What the price is, such as "Illustrative rate"; shown with the price.' }),
     status: text('Status', { description: 'For example Available or Under offer. Leave empty when the entry has none.' }),
+    statusKind: {
+      type: 'enum',
+      label: 'Status means',
+      default: 'auto',
+      options: [
+        { value: 'auto', label: 'Read it from the words' },
+        { value: 'open', label: 'Can be had' },
+        { value: 'pending', label: 'Pending, such as under offer' },
+        { value: 'closed', label: 'Closed, such as sold or let' },
+        { value: 'stage', label: 'A stage, such as under construction' }
+      ],
+      description: 'What the status says about whether the entry can be had: it sets the mark beside the words, and a closed entry is muted.'
+    },
     facts: {
       type: 'list',
       label: 'Facts',
@@ -79,11 +95,16 @@ export const CARD_FIELDS = {
   fact1: 'field.fact1',
   fact2: 'field.fact2',
   fact3: 'field.fact3',
+  fact4: 'field.fact4',
   price: 'field.price',
   priceNote: 'field.priceNote',
   status: 'field.status',
+  statusKind: 'field.statusKind',
   link: 'entryLink'
 };
+
+/** The card fields of a collection whose entries have a plan for the card, for a list that leads with plans. */
+export const PLAN_CARD_FIELDS = { ...CARD_FIELDS, plan: 'field.plan' };
 
 /** Connect a placed listing's `items` to a collection, in the collection's own order. */
 export function listFrom(b: ContentBuilder, nodeId: string, collection: string, opts: { limit?: number; prop?: string; fields?: Record<string, string> } = {}): string {
@@ -112,10 +133,13 @@ export interface ListingEntry {
   image: string;
   kicker?: string;
   facts?: Array<[string, string]>;
-  card?: [string, string, string];
+  /** The card's facts, values only, in the order of the card list's labels (three or four). */
+  card?: [string, string, string] | [string, string, string, string];
   price?: string;
   priceNote?: string;
   status?: string;
+  /** What the status means (open, pending, closed or stage); left out, it is read from the words. */
+  statusKind?: 'open' | 'pending' | 'closed' | 'stage';
   gallery?: Array<string | [string, string] | [string, string, string]>;
   /** The practical sheet: [group, item, detail?] rows, in order. */
   particulars?: Array<[string, string] | [string, string, string]>;
@@ -128,7 +152,7 @@ export interface ListingEntry {
 
 /** One sample entry of a listing collection; earlier entries carry later dates, so the newest-first order is the order written. */
 export function listing(entry: ListingEntry, n: number): Entry {
-  const { title, excerpt, image, kicker = '', facts = [], card = ['', '', ''], price = '', priceNote = '', status = '', gallery = [], particulars = [], body, extra = {}, slug, galleryKeepsImage = false } = entry;
+  const { title, excerpt, image, kicker = '', facts = [], card = ['', '', '', ''], price = '', priceNote = '', status = '', statusKind = 'auto', gallery = [], particulars = [], body, extra = {}, slug, galleryKeepsImage = false } = entry;
   return {
     title,
     ...(slug ? { slug } : {}),
@@ -142,9 +166,11 @@ export function listing(entry: ListingEntry, n: number): Entry {
       fact1: card[0],
       fact2: card[1],
       fact3: card[2],
+      fact4: card[3] ?? '',
       price,
       priceNote,
       status,
+      statusKind,
       facts: rows(facts.map(([label, value]) => ({ label, value }))),
       particulars: rows(particulars.map(([group, label, detail = '']) => ({ group, label, detail }))),
       // An entry page that opens on the featured picture leaves it out of the gallery rather than show it twice.
