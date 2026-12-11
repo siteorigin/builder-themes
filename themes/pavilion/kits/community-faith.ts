@@ -746,8 +746,9 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Plan your visit',
         ctaLink: pageLink('gatherings'),
-        notice: 'Sundays at 10:30 am, Cedar Hall.',
-        noticeLabel: 'Details',
+        noticeTag: 'Sundays',
+        notice: '10:30 am at Cedar Hall. Newcomers welcome, no need to book.',
+        noticeLabel: 'What to expect',
         noticeLink: pageLink('gatherings')
       })
     ],
@@ -757,10 +758,10 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         tagline: 'A friendly local community: a weekly gathering, small groups and shared events.',
         contactHeading: 'Visit and contact',
         contact: [
-          { label: ADDRESS, link: NO_LINK },
-          { label: 'Sundays, 10:30 am to 11:45 am', link: NO_LINK },
-          { label: PHONE, link: tel(PHONE_LINK) },
-          { label: EMAIL, link: email(EMAIL) }
+          { term: 'Where', label: ADDRESS, link: NO_LINK },
+          { term: 'Gathering', label: 'Sundays, 10:30 am to 11:45 am', link: NO_LINK },
+          { term: 'Phone', label: PHONE, link: tel(PHONE_LINK) },
+          { term: 'Email', label: EMAIL, link: email(EMAIL) }
         ],
         linksHeading: 'Explore',
         links2Heading: 'Take part',
@@ -768,7 +769,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           { label: 'Gatherings', link: pageLink('gatherings'), column: '1' },
           { label: 'Events', link: collectionLink('events'), column: '1' },
           { label: 'Groups', link: collectionLink('groups'), column: '1' },
-          { label: 'About', link: pageLink('about'), column: '2' },
+          { label: 'About', link: pageLink('about'), column: '1' },
           { label: 'Get involved', link: pageLink('get-involved'), column: '2' },
           { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],

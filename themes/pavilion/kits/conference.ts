@@ -36,6 +36,12 @@ const longDay = (offset: number): string =>
   new Date(`${demoDate(offset)}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 const year = demoDate(DAY1).slice(0, 4);
 const DATE_RANGE = `${longDay(DAY1).split(' ').slice(0, 2).join(' ')} and ${longDay(DAY2)} ${year}`;
+/** The two days as the header's notice tag gives them: "18–19 March 2027" (or across a month's end, "31 March – 1 April 2027"). */
+const SHORT_RANGE = (() => {
+  const [d1, m1] = longDay(DAY1).split(' ').slice(1);
+  const [d2, m2] = longDay(DAY2).split(' ').slice(1);
+  return m1 === m2 ? `${d1}–${d2} ${m2} ${year}` : `${d1} ${m1} – ${d2} ${m2} ${year}`;
+})();
 
 const NO_LINK = { type: 'none', target: '' };
 const EMAIL = 'hello@commonground.example';
@@ -607,9 +613,10 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Register',
         ctaLink: pageLink('register'),
-        notice: 'Questions?',
-        noticeLabel: 'Write to the organisers',
-        noticeLink: pageLink('contact')
+        noticeTag: SHORT_RANGE,
+        notice: 'Two days at the Quay Hall, Alder Bridge.',
+        noticeLabel: 'View the programme',
+        noticeLink: collectionLink('sessions')
       })
     ],
     footer: (b) => [
@@ -622,14 +629,15 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           { label: 'Programme', link: collectionLink('sessions'), column: '1' },
           { label: 'Speakers', link: collectionLink('speakers'), column: '1' },
           { label: 'Venue', link: pageLink('venue'), column: '2' },
-          { label: 'Register', link: pageLink('register'), column: '2' }
+          { label: 'Register', link: pageLink('register'), column: '2' },
+          { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         contactHeading: 'Contact',
         contact: [
-          { label: EMAIL, link: { type: 'email', target: EMAIL } },
-          { label: PHONE, link: { type: 'tel', target: '+15550142' } },
-          { label: ADDRESS, link: pageLink('venue') },
-          { label: `Doors open at 8:30 on both days, ${ZONE}`, link: NO_LINK }
+          { term: 'Where', label: ADDRESS, link: pageLink('venue') },
+          { term: 'Doors open', label: `8:30 on both days, ${ZONE}`, link: NO_LINK },
+          { term: 'Phone', label: PHONE, link: { type: 'tel', target: '+15550142' } },
+          { term: 'Email', label: EMAIL, link: { type: 'email', target: EMAIL } }
         ],
         copyright: '© {year} {siteName}.'
       })

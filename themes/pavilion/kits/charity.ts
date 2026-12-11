@@ -779,8 +779,9 @@ export const CHARITY_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Get involved',
         ctaLink: pageLink('get-involved'),
-        notice: 'Programmes run every week.',
-        noticeLabel: 'See the times',
+        noticeTag: 'Saturdays',
+        notice: 'Garden day, 10:00 to 13:00 at the hall. Drop in, no booking.',
+        noticeLabel: 'All times',
         noticeLink: collectionLink('programmes')
       })
     ],
@@ -790,9 +791,10 @@ export const CHARITY_KIT: SiteKit = siteKit(
         tagline: 'Practical help, shared between neighbours.',
         contactHeading: 'Contact and location',
         contact: [
-          { label: 'Millbrook Community Hall, 12 Cedar Lane', link: NO_LINK },
-          { label: PHONE, link: { type: 'tel', target: '+15550134' } },
-          { label: EMAIL, link: { type: 'email', target: EMAIL } }
+          { term: 'Where', label: 'Millbrook Community Hall, 12 Cedar Lane', link: NO_LINK },
+          { term: 'Sessions', label: 'Wednesdays, Thursdays and Saturdays', link: collectionLink('programmes') },
+          { term: 'Phone', label: PHONE, link: { type: 'tel', target: '+15550134' } },
+          { term: 'Email', label: EMAIL, link: { type: 'email', target: EMAIL } }
         ],
         linksHeading: 'Explore',
         links2Heading: 'Take part',

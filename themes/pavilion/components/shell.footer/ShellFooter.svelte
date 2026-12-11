@@ -1,7 +1,9 @@
 <script>
 	/**
 	 * Footer. The strong move: what a visitor came to a footer for comes first. The identity and its tagline, then
-	 * the contact details as one ruled panel (where, when, how to reach us), then up to four columns of page links,
+	 * the contact details as ruled facts under their heading, each row labelled (Where, When, Phone, Email) as the
+	 * theme's key facts are elsewhere, as a description list (a row left without a label stays a plain row of its own, in
+	 * its place, never filed under the label above it); then up to four columns of page links,
 	 * each under its heading (a link shows in the column its Column names), then the copyright, the policy links and
 	 * the social links on one hairline. With One row, every page link is in one list, in list order, with no column
 	 * headings or contact details. A Signup form in the Newsletter sign-up slot comes before the small print. A link
@@ -70,6 +72,18 @@
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
 	const logoShown = $derived(!!showLogo && !!logo?.src);
+	// The contact rows in runs, in their order: labelled rows are a description list (each label, then what it labels),
+	// and rows with no label a plain list, so a detail is never read as belonging to the label above it.
+	const runs = $derived.by(() => {
+		const out = [];
+		for (const item of Array.isArray(contact) ? contact : []) {
+			const labelled = has(item?.term);
+			const last = out.at(-1);
+			if (last?.labelled === labelled) last.items.push(item);
+			else out.push({ id: item.id, labelled, items: [item] });
+		}
+		return out;
+	});
 	const named = $derived(has(siteName));
 </script>
 
@@ -85,11 +99,24 @@
 				{#if has(contact) && !oneRow}
 					<div class="footer__contact-panel">
 						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-						<ul class="footer__contact">
-							{#each contact as item (item.id)}
-								<li class="footer__contact-row"><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-							{/each}
-						</ul>
+						{#each runs as run (run.id)}
+							{#if run.labelled}
+								<dl class="footer__contact footer__contact--facts">
+									{#each run.items as item (item.id)}
+										<div class="footer__contact-row">
+											<dt data-so-text={so_text?.('contact.term', item.id)} class="footer__term">{item.term}</dt>
+											<dd class="footer__detail">{@render contactLink(item)}</dd>
+										</div>
+									{/each}
+								</dl>
+							{:else}
+								<ul class="footer__contact">
+									{#each run.items as item (item.id)}
+										<li class="footer__contact-row">{@render contactLink(item)}</li>
+									{/each}
+								</ul>
+							{/if}
+						{/each}
 					</div>
 				{/if}
 			</div>
@@ -139,6 +166,12 @@
 		</div>
 	</div>
 </footer>
+
+<!-- A detail that leads somewhere (a phone number, an email address) is a text link, underlined at rest, so it reads as
+     one beside a detail that is only words (an address, the hours). -->
+{#snippet contactLink(item)}
+	<SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance={item.link?.href ? 'link' : 'plain'} aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink>
+{/snippet}
 
 <style>
 	/* The Dark tone (the default) is the inverse ground, with the dark ground's colours for what is drawn on it; Light is
@@ -222,23 +255,62 @@
 		font-weight: var(--so-text-small-weight);
 	}
 
-	/* The contact panel: a ruled panel of its own, first in the footer after the identity: its rows (where, when, how to
-	   reach us) divided by hairlines under a heading. The ground's own colour on a hairline, never a white card. */
+	/* The contact details: first in the footer after the identity, ruled facts as the theme's key facts are, open on the
+	   ground (no box): a heading, then each row between hairlines, its label in a column of its own and the detail
+	   beside it, the label over the detail on the narrowest phones. */
 	.footer__contact-panel {
 		align-self: stretch;
-		margin-block-start: var(--so-space-sm);
-		border: 1px solid var(--so-footer-line);
-		border-radius: var(--so-radius-md);
+		margin-block-start: var(--so-space-md);
 	}
 	:where(.footer__contact-panel) > .footer__heading {
-		padding: var(--so-space-sm) var(--so-space-md);
-		border-block-end: 1px solid var(--so-footer-line);
+		margin-block-end: var(--so-space-xs);
+	}
+	.footer__contact {
+		border-block-start: 1px solid var(--so-footer-line);
 	}
 	.footer__contact-row {
-		padding-inline: var(--so-space-md);
+		border-block-end: 1px solid var(--so-footer-line);
 	}
-	:where(.footer__contact-row) + .footer__contact-row {
-		border-block-start: 1px solid var(--so-footer-line);
+	:where(.footer__contact--facts) > .footer__contact-row {
+		display: grid;
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: baseline;
+	}
+	/* Runs of labelled and unlabelled rows follow on as one ruled list. */
+	:where(.footer__contact) + .footer__contact {
+		border-block-start: 0;
+	}
+	.footer__term {
+		padding-block: var(--so-space-xs);
+		color: var(--so-footer-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+	}
+	@media (min-width: 600px) {
+		:where(.footer__contact--facts) > .footer__contact-row {
+			grid-template-columns: 6.5rem minmax(0, 1fr);
+		}
+	}
+	/* On a phone an email address takes the whole width under its label, so a long one is never split mid-word; below
+	   360 px every row does. */
+	@media (max-width: 479.98px) {
+		:where(.footer__contact--facts) > .footer__contact-row:where(:has(:global(a[href^='mailto:']))) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.footer__contact-row:has(:global(a[href^='mailto:']))) > .footer__term {
+			padding-block-end: 0;
+		}
+	}
+	@media (max-width: 359.98px) {
+		:where(.footer__contact--facts) > .footer__contact-row {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.footer__term {
+			padding-block-end: 0;
+		}
 	}
 
 	/* A column's heading: the sentence-case label of the theme, in the ground's own ink. */
@@ -278,21 +350,29 @@
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
 		line-height: 1.35;
-		text-decoration: none;
 		text-underline-offset: 0.2em;
+	}
+	/* Page and policy links have no resting underline; a contact detail that leads somewhere keeps the text link's. */
+	:where(.footer__list, .footer__legal) :global(.footer__link) {
+		text-decoration: none;
 	}
 	:where(.footer__contact-row) :global(.footer__link) {
 		font-size: var(--so-text-body-size);
 		font-family: var(--so-text-body-family);
 		line-height: 1.4;
 	}
-	:where(.footer__list, .footer__contact-row, .footer__legal) :global(.footer__link):where([aria-current='page']) {
+	/* The link to the page shown: the shell's "you are here" tab, a 3 px bar at its start (the highlight on the dark
+	   ground, the brand on the light), and the button weight. */
+	:where(.footer__list, .footer__contact-row, .footer__legal) :global(.footer__link:where([aria-current='page'])) {
+		padding-inline-start: var(--so-space-xs);
+		border-inline-start: 3px solid var(--so-color-accent);
 		font-weight: var(--so-text-button-weight);
-		text-decoration-line: underline;
-		text-decoration-thickness: 2px;
+	}
+	:where(.footer--tone-light) :global(.footer__link:where([aria-current='page'])) {
+		border-color: var(--so-color-brand);
 	}
 	@media (hover: hover) {
-		:where(.footer__list, .footer__contact-row, .footer__legal) :global(.footer__link):where([href]:hover) {
+		:where(.footer__list, .footer__contact-row, .footer__legal) :global(.footer__link:where([href]:hover)) {
 			text-decoration-line: underline;
 		}
 	}
@@ -301,7 +381,7 @@
 		font-size: var(--so-text-small-size);
 	}
 	/* A contact row that is only words (an address, the hours) reads as text, not as a link. */
-	:where(.footer__contact-row) :global(.footer__link):where(:not([href])) {
+	:where(.footer__contact-row) :global(.footer__link:where(:not([href]))) {
 		color: inherit;
 	}
 
@@ -342,7 +422,7 @@
 		font-size: var(--so-text-body-size);
 	}
 	@media (hover: hover) {
-		:where(.footer__social) :global(.footer__social-link):where(:hover) {
+		:where(.footer__social) :global(.footer__social-link:where(:hover)) {
 			border-color: currentColor;
 		}
 	}

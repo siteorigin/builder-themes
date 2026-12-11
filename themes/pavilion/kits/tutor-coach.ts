@@ -467,7 +467,8 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Ask about lessons',
         ctaLink: pageLink('contact'),
-        notice: 'Lessons after school and at weekends, online or in person.',
+        noticeTag: 'Lessons',
+        notice: 'After school and at weekends, online or in person.',
         noticeLabel: '',
         noticeLink: NO_LINK
       })
@@ -478,10 +479,10 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         tagline: 'Independent tutoring in maths, reading and writing, and study skills.',
         contactHeading: 'Contact',
         contact: [
-          { label: 'lessons@example.com', link: { type: 'email', target: 'lessons@example.com' } },
-          { label: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
-          { label: '12 Cedar Lane, or online', link: NO_LINK },
-          { label: 'After school and weekends, by arrangement', link: NO_LINK }
+          { term: 'Where', label: '12 Cedar Lane, or online', link: NO_LINK },
+          { term: 'When', label: 'After school and weekends, by arrangement', link: NO_LINK },
+          { term: 'Phone', label: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
+          { term: 'Email', label: 'lessons@example.com', link: { type: 'email', target: 'lessons@example.com' } }
         ],
         linksHeading: 'Lessons',
         links2Heading: 'Questions',

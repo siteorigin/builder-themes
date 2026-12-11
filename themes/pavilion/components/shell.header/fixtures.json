@@ -190,6 +190,40 @@
 			}
 		}
 	},
+	"notice-tag": {
+		"props": {
+			"notice": "Two days at the Quay Hall, Alder Bridge.",
+			"noticeLabel": "View the programme",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"noticeTag": "18–19 March 2027"
+		}
+	},
 	"notice-long": {
 		"props": {
 			"notice": "A longer notice that runs to the most the field allows, to show how the header holds two or three lines of it on a phone with its link after.",

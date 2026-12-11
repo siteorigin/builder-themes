@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: a quiet bar with the site name or logo, five to seven links (a link can hold a submenu), one action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice carrying one practical line, and a menu that opens below desktop width.",
+	"description": "The site’s header on every page: a quiet bar with the site name or logo, five to seven links (a link can hold a submenu) with the page shown, or the section it belongs to, marked, one action that stays on the bar at every width, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice carrying one practical line led by a short highlighted tag, and a menu that opens below desktop width.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -130,6 +130,14 @@
 			"default": "",
 			"maxLength": 160,
 			"description": "A sentence or two, shown in a bar above the header on every page that shows the header. Clear it to remove the notice and its link.",
+			"group": "Notice"
+		},
+		"noticeTag": {
+			"type": "string",
+			"label": "Notice tag",
+			"default": "",
+			"maxLength": 32,
+			"description": "A few words on the highlight before the notice, such as the dates, the day or the term (“18–19 March 2027”, “Sundays”). Leave it empty for none.",
 			"group": "Notice"
 		},
 		"noticeLabel": {

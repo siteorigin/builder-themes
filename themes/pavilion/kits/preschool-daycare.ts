@@ -718,7 +718,10 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Arrange a visit',
         ctaLink: pageLink('contact'),
-        notice: 'Looking for a place? Ask about your child’s age group when you arrange a visit.'
+        noticeTag: 'Visits',
+        notice: 'Come and see the rooms, by arrangement.',
+        noticeLabel: 'See the age groups',
+        noticeLink: collectionLink('age-groups')
       })
     ],
     footer: (b) => [
@@ -737,10 +740,10 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         ],
         contactHeading: 'Visit and contact',
         contact: [
-          { label: '12 Cedar Lane, Maplewood', link: NO_LINK },
-          { label: '+1 555 0148', link: PHONE },
-          { label: 'hello@littleoaks.example', link: EMAIL },
-          { label: 'Visits by arrangement', link: NO_LINK }
+          { term: 'Where', label: '12 Cedar Lane, Maplewood', link: NO_LINK },
+          { term: 'Visits', label: 'By arrangement', link: NO_LINK },
+          { term: 'Phone', label: '+1 555 0148', link: PHONE },
+          { term: 'Email', label: 'hello@littleoaks.example', link: EMAIL }
         ],
         copyright: '© {year} {siteName}.'
       })

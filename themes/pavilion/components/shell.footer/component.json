@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s footer on every page: the name and tagline, the contact details first as one ruled panel (where, when, how to reach you), up to four columns of page links, and one row for the copyright, the policy links and social links. On the dark ground by default, with a slot for one newsletter sign-up.",
+	"description": "The site’s footer on every page: the name and tagline, the contact details first as labelled, ruled facts (where, when, how to reach you), up to four columns of page links, and one row for the copyright, the policy links and social links. On the dark ground by default, with a slot for one newsletter sign-up.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -130,6 +130,13 @@
 			"label": "Contact details",
 			"itemLabel": "Contact detail",
 			"fields": {
+				"term": {
+					"type": "string",
+					"label": "Label",
+					"default": "",
+					"maxLength": 24,
+					"description": "A word or two before the detail, such as Where, Open, Phone or Email. Once any detail has one, the details show as labelled rows."
+				},
 				"label": {
 					"type": "string",
 					"label": "Text shown",
@@ -147,6 +154,7 @@
 			"default": [
 				{
 					"id": "item-1",
+					"term": "Where",
 					"label": "Community Hall, 14 Orchard Road",
 					"link": {
 						"type": "none",
@@ -155,6 +163,7 @@
 				},
 				{
 					"id": "item-2",
+					"term": "Open",
 					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
 					"link": {
 						"type": "none",
@@ -163,6 +172,7 @@
 				},
 				{
 					"id": "item-3",
+					"term": "Email",
 					"label": "hello@example.org",
 					"link": {
 						"type": "email",
@@ -171,6 +181,7 @@
 				},
 				{
 					"id": "item-4",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
