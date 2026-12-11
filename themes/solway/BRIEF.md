@@ -132,9 +132,9 @@ kit ids below.
 | CSV | Kit id | Business | Default variation | Static pages | Collections (route) |
 | --- | --- | --- | --- | --- | --- |
 | 33 | `solway-therapist` | Willow Counselling | Sage Practice | Home `/`, Approach `/approach/`, About `/about/`, Fees and practical information `/fees/`, Contact `/contact/` | Areas of support `/support/` (4, archive + detail) |
-| 34 | `solway-physiotherapist` | Move Well Practice | Sage Practice | Home `/`, First appointment `/first-appointment/`, Fees `/fees/`, Location and booking `/location/` | Practitioners `/team/` (3), Services `/services/` (5, references practitioners) |
+| 34 | `solway-physiotherapist` | Move Well Practice | Clear Clinic | Home `/`, First appointment `/first-appointment/`, Fees `/fees/`, Location and booking `/location/` | Practitioners `/team/` (3), Services `/services/` (5, references practitioners) |
 | 35 | `solway-dental` | Parkside Dental | Clear Clinic | Home `/`, New patients `/new-patients/`, Location and booking `/location/` | Treatments `/treatments/` (6), Team `/team/` (3) |
-| 36 | `solway-yoga-pilates` | Open Form Studio | Warm Studio | Home `/`, Timetable `/timetable/`, Pricing `/pricing/`, Book `/book/` | Classes `/classes/` (5), Instructors `/instructors/` (3) |
+| 36 | `solway-yoga-pilates` | Open Form Studio | Warm Studio | Home `/`, Timetable `/timetable/`, Pricing `/pricing/`, Book `/book/` | Classes `/classes/` (5), Instructors `/instructors/` (3); data-only Sessions (8, feeds both timetables) and Passes (3) |
 | 37 | `solway-personal-trainer` | Steady Strength | Warm Studio | Home `/`, Coaching `/coaching/`, About `/about/`, Client stories `/client-stories/`, FAQs `/faqs/`, Contact `/contact/` | Programmes `/programmes/` (4) |
 | 38 | `solway-salon` | Kindred Salon | Warm Studio | Home `/`, Services and prices `/services/`, Gallery `/gallery/`, Location and hours `/location/`, Book `/book/` | Stylists `/team/` (3) |
 
@@ -152,3 +152,12 @@ Original, fictional, AI-generated pictures declared CC0-1.0, registered in `medi
 - Gate A1 (brief): approved by the supplied specification.
 - Gate A2 (foundations): approved by the supplied specification; sheet drawn at `npm run foundations -- --theme solway`.
 - Gate B (showcase and kits): approved by the supplied specification.
+- Components (62): redesigned in three lanes (frame; guidance and people; practical information and media). Additive
+  contract changes are in each `component.json`; `features.grid` and `content.steps` gained `showIcons` (default off)
+  because the Builder refuses an empty icon in placed list items.
+- Media: 46 original fictional CC0 pictures (portraits 4:5, places 3:2, salon gallery 1:1), checked one by one.
+- Content: 18 page layouts, 13 patterns, 3 variations, 5 collection layouts, assistant guidance and 22 executable examples.
+- Kits: all six built with explicit route plans (table above), shared figures held once per kit so pages agree.
+- Trends package classified above; the one experiment (a restrained original illustration for a non-clinical kit) is deferred.
+- Checks: typecheck, `build` with thumbnails (360 drawn), portability / content / style-controls / sample-defaults / themes /
+  scaffold tests, `lint:design` (0 errors, 6 spacing-budget warnings). `builder:check` was not run: no Builder checkout.
