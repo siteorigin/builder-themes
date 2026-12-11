@@ -2,7 +2,7 @@
 	"componentId": "notice.status",
 	"contractVersion": 1,
 	"name": "Status note",
-	"description": "A slim, honest note between hairlines about availability, prices or a change, with where the information comes from said in words: maintained by the owner, from the booking provider, or illustrative. Never an alert box. The updated line and the link show only when supplied. The Decision emphasis is the line a detail page decides on: the status, the price with its basis, and the one action with its honest note.",
+	"description": "A slim, honest note between hairlines about availability, prices or a change, with where the information comes from said in words: maintained by the owner, from the booking provider, or illustrative. Never an alert box. The updated line and the link show only when supplied. The Decision emphasis is the line a detail page decides on: the status with a mark that says what it means (can be had, pending, closed or a stage), the price with its basis, and the one action with its honest note.",
 	"category": "content",
 	"tags": [
 		"notice",
@@ -75,6 +75,34 @@
 			"label": "Note under the action",
 			"default": "",
 			"description": "Decision emphasis only. One honest line under the action, such as: A request is not a confirmed booking."
+		},
+		"statusKind": {
+			"type": "enum",
+			"label": "Status means",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Read it from the words (no mark unless they say)"
+				},
+				{
+					"value": "open",
+					"label": "Can be had (a solid mark)"
+				},
+				{
+					"value": "pending",
+					"label": "Pending, such as under offer (a half mark)"
+				},
+				{
+					"value": "closed",
+					"label": "Closed, such as sold or let (an outline, the line muted)"
+				},
+				{
+					"value": "stage",
+					"label": "A stage, such as under construction (no mark)"
+				}
+			],
+			"description": "Decision emphasis only. What the status (the label) says about whether the place can be had, marked as Listing cards marks it. The words are always shown too."
 		}
 	},
 	"copyFields": [

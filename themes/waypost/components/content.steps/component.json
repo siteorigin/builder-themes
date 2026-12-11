@@ -208,7 +208,23 @@
 											"text": {
 												"$item": "title"
 											},
-											"itemHeading": true
+											"itemHeading": true,
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-step-title-lead",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$item": "title"
+											},
+											"unless": {
+												"$prop": "heading"
+											}
 										},
 										{
 											"kind": "text",

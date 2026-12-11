@@ -9,7 +9,10 @@
 	 * is left out, and the basis is never drawn without the figure. The decision emphasis is the line a detail page
 	 * decides on: the status beside its mark, the price with its basis, and the one action (the link, drawn as the
 	 * primary button) with its honest note under it, in three columns from tablet and stacked on a phone. Each part is
-	 * drawn only when supplied, so a home with no price shows its status and the action alone.
+	 * drawn only when supplied, so a home with no price shows its status and the action alone. There the mark says what
+	 * the status means, as a listing's card does: solid when the place can be had, half filled while it is pending (under
+	 * offer), an outline with the line muted once it is closed (sold, let), and no mark for a stage that says neither
+	 * (under construction). Left on `auto`, the status's own words decide it, by the same reading as Listing cards.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -22,6 +25,7 @@
 		linkLabel = '',
 		link = null,
 		note = '',
+		statusKind = 'auto',
 		variant_tone = 'default',
 		variant_emphasis = 'statement',
 		so_text,
@@ -36,17 +40,30 @@
 	// drawn without the figure. A figure note with neither a label nor a figure is not drawn.
 	const figure = $derived(variant_emphasis === 'figure');
 	const decision = $derived(variant_emphasis === 'decision');
+	/**
+	 * What a decision line's status says: open, pending, closed or a stage (no mark). Left on `auto`, English words decide
+	 * it as Listing cards reads them: "Under offer" and "Sold STC" are pending (read before "Sold", which closes), only
+	 * "Available", "For sale" or "To let" on its own opens, and any other words claim nothing and show with no mark.
+	 */
+	const CLOSED = /^(sold|let\b|fully booked|unavailable|not available|no availability|withdrawn)/i;
+	const PENDING = /^(under offer|sold subject to contract|sold stc|sstc|reserved|let agreed)/i;
+	const OPEN = /^(available|for sale|to let)$/i;
+	const status = $derived.by(() => {
+		if (['open', 'pending', 'closed', 'stage'].includes(statusKind)) return statusKind;
+		const words = String(label ?? '').trim();
+		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
+	});
 	const shown = $derived(
 		figure ? has(label) || has(text) : decision ? has(label) || has(text) || has(linkLabel) : has(label) || has(text) || has(updated) || has(linkLabel)
 	);
 </script>
 
 {#if shown && decision}
-	<section class={['notice', 'so-section', `notice--tone-${variant_tone}`, 'notice--emphasis-decision', `notice--kind-${kind}`, so_o?.root, className]} id={so_id} aria-label={has(label) ? label : undefined}>
+	<section class={['notice', 'so-section', `notice--tone-${variant_tone}`, 'notice--emphasis-decision', `notice--kind-${kind}`, `notice--status-${status}`, so_o?.root, className]} id={so_id} aria-label={has(label) ? label : undefined}>
 		<div class={['notice__inner', so_o?.inner]}>
 			{#if has(label)}
 				<div class="notice__head">
-					<span class={['notice__mark', so_o?.mark]} aria-hidden="true"></span>
+					{#if status !== 'stage'}<span class={['notice__mark', so_o?.mark]} aria-hidden="true"></span>{/if}
 					<p data-so-text={so_text?.('label')} class={['notice__label', so_o?.label]}>{label}</p>
 				</div>
 			{/if}
@@ -242,6 +259,27 @@
 	}
 	:where(.notice--emphasis-decision) .notice__mark {
 		margin-block-start: 0;
+	}
+	/*
+	 * On a decision line the mark says what the status means, not where it came from: solid while it can be had, half
+	 * filled while pending, an outline once closed. A closed line reads muted, as a sold card does in a listing.
+	 */
+	:where(.notice--status-open) .notice__mark {
+		border-style: solid;
+		background: var(--so-color-brand);
+	}
+	:where(.notice--status-pending) .notice__mark {
+		border-style: solid;
+		background: linear-gradient(135deg, var(--so-color-brand) 50%, transparent 50%);
+	}
+	:where(.notice--status-closed) .notice__mark {
+		border-style: solid;
+		border-color: var(--notice-muted);
+		background: transparent;
+	}
+	:where(.notice--status-closed) .notice__label,
+	:where(.notice--status-closed) .notice__text {
+		color: var(--notice-muted);
 	}
 	:where(.notice--emphasis-decision) .notice__text {
 		font-family: var(--so-text-h3-family);

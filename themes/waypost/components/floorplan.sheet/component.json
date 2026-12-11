@@ -2,7 +2,7 @@
 	"componentId": "floorplan.sheet",
 	"contractVersion": 1,
 	"name": "Floorplan sheet",
-	"description": "Floorplans drawn as a sheet: each plan on white at its natural shape, one tab per plan when there is more than one, and a title block beneath with the plan's name, caption and a download link. Suits flats, cottages, new developments and rooms.",
+	"description": "Floorplans drawn as a sheet: each plan on white at its natural shape, one tab per plan when there is more than one, and a title block beneath with the plan's name, caption and a download link, which saves the plan's own picture unless the plan names another file. Suits flats, cottages, new developments and rooms.",
 	"category": "media",
 	"tags": [
 		"floorplan",
@@ -101,12 +101,13 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "A PDF or image of the plan. The link shows when it has both a destination and a label."
+					"description": "Another file of the plan, such as a PDF, shown with the download label below. Without one, the link saves the plan's own picture under the section's download words."
 				},
 				"downloadLabel": {
 					"type": "string",
 					"label": "Download label",
-					"default": ""
+					"default": "",
+					"description": "The words for this plan's own file. Leave both empty to offer the plan's picture instead."
 				}
 			},
 			"default": [
@@ -147,6 +148,12 @@
 			"default": "Plans are illustrative, not to scale, and may change.",
 			"sampleDefault": true,
 			"description": "A small honest line under the sheet."
+		},
+		"downloadLabel": {
+			"type": "string",
+			"label": "Download words",
+			"default": "Download plan",
+			"description": "The words of each plan's download link, which saves the plan's own picture. A screen reader hears the plan's name after them. Leave empty to offer no download, except a file a plan names itself."
 		}
 	},
 	"copyFields": [
@@ -156,6 +163,7 @@
 		"items.label",
 		"items.caption",
 		"items.downloadLabel",
+		"downloadLabel",
 		"note"
 	],
 	"outline": {
@@ -230,6 +238,20 @@
 									},
 									"appearance": "text",
 									"when": {
+										"$item": "downloadLabel"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "md-download",
+									"tag": "span",
+									"text": {
+										"$prop": "downloadLabel"
+									},
+									"when": {
+										"$prop": "downloadLabel"
+									},
+									"unless": {
 										"$item": "downloadLabel"
 									}
 								}

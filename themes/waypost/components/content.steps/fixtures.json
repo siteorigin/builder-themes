@@ -152,5 +152,12 @@
 				}
 			]
 		}
+	},
+	"heading-less": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
 	}
 }

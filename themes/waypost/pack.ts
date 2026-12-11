@@ -12,7 +12,7 @@ export const WAYPOST = createPack({
   name: "Waypost",
   version: '0.1.0',
   license: "MIT-0",
-  description: "Place-led sites for hotels, holiday rentals, tour operators, estate agents and property developments: a wide panorama of the place, a ruled band of the facts that decide a visit, and a deliberate path from overview to detail to an honest enquiry. Square, cool stone and teal, Playfair Display over Inter.",
+  description: "Calm and architectural, for places people stay in, tour or buy: wide panoramas with a solid title panel, ruled bands of facts, square corners and hairlines on cool stone and teal, with Playfair Display serif headings over Inter. Fits boutique hotels, B&Bs, holiday cottages, tour operators, estate agents and new-build property developments.",
   tokens: WAYPOST_TOKENS,
   contrastPairs: WAYPOST_CONTRAST_PAIRS,
   baseCss: WAYPOST_BASE_CSS,

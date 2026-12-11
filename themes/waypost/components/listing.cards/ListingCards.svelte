@@ -77,6 +77,12 @@
 		const words = item.status.trim();
 		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	};
+	/** The cue's last word goes with its arrow, so a cue that wraps never leaves the arrow, or one word and it, alone. */
+	const cueWords = $derived.by(() => {
+		const words = String(cardCue ?? '').trim();
+		const at = words.lastIndexOf(' ');
+		return at < 0 ? ['', words] : [words.slice(0, at + 1), words.slice(at + 1)];
+	});
 	/** A home's index can lead with its plan, shown whole on a drawing sheet; an entry with no plan keeps its picture. */
 	const showsPlan = (item) => leadWith === 'plan' && has(item.plan);
 </script>
@@ -166,7 +172,7 @@
 									</div>
 								{/if}
 								{#if showCue}
-									<span class={['listing__cue', so_o?.cue]}>{cardCue}<SoIcon name="arrow-right" class="listing__cue-icon" /></span>
+									<span class={['listing__cue', so_o?.cue]}><span class="listing__cue-text">{cueWords[0]}<span class="listing__cue-end">{cueWords[1]}<SoIcon name="arrow-right" class="listing__cue-icon" /></span></span></span>
 								{/if}
 							</div>
 						</SoLink>
@@ -523,8 +529,13 @@
 		gap: var(--so-space-xs) var(--so-space-md);
 		padding-block: var(--so-space-md) 0;
 	}
-	/* In a grid the space between cards belongs to the foot, so the gaps inside a card stay its own. */
+	/*
+	 * In a grid the space between cards belongs to the foot, so the gaps inside a card stay its own. The cue always
+	 * stands under the price, at the start edge, so every card in a row ends the same way however wide its price is.
+	 */
 	:where(.listing--layout-grid) .listing__foot {
+		flex-direction: column;
+		align-items: flex-start;
 		padding-block-end: var(--so-space-xl);
 	}
 	.listing__price {
@@ -546,7 +557,6 @@
 	.listing__cue {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--so-space-xs);
 		align-self: flex-end;
 		min-height: 44px;
 		margin-inline-start: auto;
@@ -557,10 +567,23 @@
 		letter-spacing: var(--so-text-button-tracking);
 		color: var(--listing-accent);
 	}
+	:where(.listing--layout-grid) .listing__cue {
+		align-self: flex-start;
+		margin-inline-start: 0;
+	}
+	/* A cue that wraps splits into even lines, and its last word never leaves the arrow. */
+	.listing__cue-text {
+		text-wrap: balance;
+	}
+	.listing__cue-end {
+		white-space: nowrap;
+	}
 	:where(.listing__cue) :global(.listing__cue-icon) {
-		flex: none;
+		display: inline-block;
 		width: 1.1em;
 		height: 1.1em;
+		margin-inline-start: var(--so-space-xs);
+		vertical-align: -0.2em;
 	}
 	:where(.listing__cue:dir(rtl)) :global(.listing__cue-icon) {
 		transform: scaleX(-1);

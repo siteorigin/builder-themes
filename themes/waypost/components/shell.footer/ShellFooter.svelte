@@ -293,7 +293,9 @@
 		gap: var(--so-space-2xs) var(--so-space-lg);
 	}
 
-	@media (pointer: coarse) {
+	/* On a touch screen, and on any phone-width window, each link is a full 44px row: the padding of the target, not
+	   bigger type. */
+	@media (pointer: coarse), (max-width: 599.98px) {
 		:where(.footer__list, .footer__legal) :global(.footer__link) {
 			display: flex;
 			align-items: center;
@@ -301,6 +303,13 @@
 		}
 		.footer__list {
 			gap: 0;
+		}
+	}
+	/* On a phone the page links run in two columns, so a long list stays short; the contact details keep one. */
+	@media (max-width: 599.98px) {
+		.footer__list:where(:not(.footer__contact)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
 		}
 	}
 

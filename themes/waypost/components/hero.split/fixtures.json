@@ -194,5 +194,16 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"property-short-lead": {
+		"props": {
+			"eyebrow": "Upper Hill, Harbourside",
+			"heading": "Hillside Villa",
+			"lead": "A detached stone villa with a gravel drive and a mature garden.",
+			"image": {
+				"assetId": "@media:hh-p2-1",
+				"alt": "Hillside Villa, a detached stone villa with a gravel drive"
+			}
+		}
 	}
 }

@@ -2,7 +2,9 @@
 	/**
 	 * Floorplans drawn as a sheet: each plan on white at its own shape (never cropped), a quiet tab row above when
 	 * there are two or more, and a title block below it holding the plan's name, its caption and a visible download
-	 * link. Plans without an image are left out, and with none the section draws nothing.
+	 * link. The link downloads the plan's own picture, unless the plan names another file (a PDF) and words for it, and
+	 * its words carry the plan's name for a screen reader. Plans without an image are left out, and with none the
+	 * section draws nothing.
 	 *
 	 * The tabs follow the WAI-ARIA tabs pattern (as the Tabbed showcase does): the first plan is open until the
 	 * visitor chooses another, the arrow keys, Home and End move between them, and a closed plan takes so-state-off
@@ -21,6 +23,7 @@
 		lead = '',
 		items = [],
 		note = 'Plans are illustrative, not to scale, and may change.',
+		downloadLabel = 'Download plan',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -44,6 +47,17 @@
 	const tabId = (plan) => `${uid}-tab-${itemKey(plan.id)}`;
 	const panelId = (plan) => `${uid}-panel-${itemKey(plan.id)}`;
 	const label = (plan, i) => (has(plan.label) ? plan.label : `Plan ${i + 1}`);
+
+	/**
+	 * A plan's download: the file and words the plan names, or else its own picture under the section's words, saved
+	 * under the picture's file name. With neither, no link is drawn.
+	 */
+	const downloadOf = (plan) => {
+		if (has(plan.downloadLink) && has(plan.downloadLabel)) return { link: plan.downloadLink, own: true };
+		const src = typeof plan.image?.src === 'string' ? plan.image.src : '';
+		if (!src || !has(downloadLabel)) return null;
+		return { link: { href: src, download: src.split(/[?#]/)[0].split('/').pop() }, own: false };
+	};
 </script>
 
 {#if has(plans)}
@@ -83,6 +97,7 @@
 					</div>
 				{/if}
 				{#each plans as plan, i (plan.id)}
+					{@const download = downloadOf(plan)}
 					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
 					<div
 						class={['floorplan__panel', plans.length > 1 && open !== plan.id && 'so-state-off', so_o?.panel]}
@@ -110,9 +125,13 @@
 								{#if has(plan.caption)}
 									<p data-so-text={so_text?.('items.caption', plan.id)} class={['floorplan__cell', 'floorplan__caption', so_o?.caption]}>{plan.caption}</p>
 								{/if}
-								{#if has(plan.downloadLink) && has(plan.downloadLabel)}
+								{#if download}
 									<div class="floorplan__cell floorplan__cell--download">
-										<SoLink data-so-text={so_text?.('items.downloadLabel', plan.id)} link={plan.downloadLink} appearance="text" class={['floorplan__download', so_o?.download]}>{plan.downloadLabel}</SoLink>
+										{#if download.own}
+											<SoLink data-so-text={so_text?.('items.downloadLabel', plan.id)} link={download.link} appearance="text" class={['floorplan__download', so_o?.download]}>{plan.downloadLabel}</SoLink>
+										{:else}
+											<SoLink link={download.link} appearance="text" class={['floorplan__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{downloadLabel}</span><span class="so-visually-hidden">: {label(plan, i)}</span></SoLink>
+										{/if}
 									</div>
 								{/if}
 							</figcaption>

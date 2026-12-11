@@ -11,7 +11,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, pictureList, pictures } from './shared';
+import { listFrom, listing, listingFields, pictureList, pictures, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const NOTE = 'Illustrative guide price';
@@ -62,7 +62,7 @@ const PROPERTIES = [
       status: 'Available',
       facts: [['Type', 'Detached house'], ['Bedrooms', '4'], ['Bathrooms', '3'], ['Floor area', '188 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p2-1', 'hh-p2-2', 'hh-p2-3'],
-      body: ['Hillside Villa stands in a mature garden at the top of the hill, with a gravel drive and space for two cars. The ground floor is built around a long kitchen and dining room that opens through garden doors.', 'The principal bedroom has a bay window over the hill gardens. The floorplan is below.'],
+      body: ['Hillside Villa stands in a mature garden at the top of the hill, with a gravel drive and space for two cars. The ground floor is built around a long kitchen and dining room that opens through garden doors.', 'The principal bedroom has a bay window over the hill gardens. The floorplan is above, with every room on both floors.'],
       extra: { action: 'Book a viewing', plans: pictures([['hh-plan-p2', 'Hillside Villa, all floors', 'Ground floor: the hall leads to the kitchen and diner, the sitting room, a study, a utility room and a WC. First floor: the main bedroom with its en-suite, three more bedrooms, the bathroom and a linen store off the landing.']]) }
     },
     1
@@ -84,7 +84,7 @@ const PROPERTIES = [
       priceNote: NOTE,
       status: 'Under offer',
       facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Bathrooms', '1'], ['Floor area', '74 m²'], ['Tenure', 'Leasehold']],
-      gallery: ['hh-p3-1', 'hh-p3-3'],
+      gallery: ['hh-p3-1', 'hh-p3-2'],
       extra: { action: 'Book a viewing' },
       body: ['An open-plan living room opens to a balcony that looks over the harbour. The building has a lift and secure entry.']
     },
@@ -154,7 +154,7 @@ const PROPERTIES = [
       status: 'Sold',
       facts: [['Type', 'Terraced house'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Floor area', '110 m²']],
       gallery: ['hh-p5-1', 'hh-p5-2', 'hh-p5-3'],
-      extra: { action: 'Ask about similar homes' },
+      extra: { action: 'Ask about similar homes', closeLead: 'This home has sold. Tell us what you are looking for and an agent will send details of homes like it as they come to market.' },
       body: ['A sold example from our recent work: a three-bedroom terrace with a bright kitchen and a small yard.']
     },
     5
@@ -165,9 +165,9 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
   {
     id: 'harbour-hill',
     name: 'Harbour & Hill Property',
-    description: 'An estate agent: properties with price, area, type and status on every card, floorplans beside the pictures, a request to view, and a calm editorial feel instead of a feed.',
+    description: 'For an independent estate agent: it leads with the town and routes for buyers and sellers, then properties for sale with guide price, status (available, under offer, sold) and floorplans, a selling guide, the agents and a viewing request page.',
     siteTypes: ['business'],
-    tags: ['estate agent', 'real estate', 'property', 'homes for sale', 'listings', 'letting', 'agent'],
+    tags: ['estate agent', 'real estate', 'realtor', 'property for sale', 'homes for sale', 'property listings', 'valuation', 'floorplans'],
     siteDescription: '{siteName} is an independent estate agent for the harbour, the hill and the village. See the properties and book a viewing.',
     variation: 'city',
     pages: [
@@ -253,7 +253,8 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'properties', title: 'Properties', route: '/properties/', description: 'The properties of {siteName}, with price, area, type, size and status.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Properties', heading: 'Our properties', headingLevel: 'h1', lead: 'Guide prices are illustrative. A sold property stays on the page so you can see what we have handled.', showBreadcrumbs: false }),
-        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '3', cardCue: 'View the property', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure' }, { variant: { layout: 'rows' } }), 'properties')
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '3', cardCue: 'View the property', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure' }, { variant: { layout: 'rows' } }), 'properties'),
+        b.place('booking.panel', { eyebrow: '', heading: 'See a home in person', lead: 'Tell us the property and the times that suit, or what you are looking for. An agent rings or writes to agree a time.', primaryLabel: 'Book a viewing', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE, details: [{ id: 'd1', label: 'The office', value: '4 Quay Street, The Harbour' }, { id: 'd2', label: 'Office hours', value: 'Monday to Friday 9am\u00a0to\u00a05:30pm, Saturday 9am\u00a0to\u00a01pm' }], phone: '+44 1632 960482', email: 'office@harbourandhill.example', note: 'A viewing request is not an offer.' })
       ]),
       kitPage({ key: 'sell', title: 'Sell with us', route: '/sell/', description: 'How {siteName} sells a home, in four steps.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Sell with us', heading: 'Selling, in four steps', headingLevel: 'h1', lead: 'What happens, in order, from the first conversation to the keys.', showBreadcrumbs: false }),
@@ -283,7 +284,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
               { id: 'q2', question: 'What do you charge?', answer: ['We agree our fee in writing before we start, and explain what it covers.'] },
               { id: 'q3', question: 'How long does a sale take?', answer: ['It varies with the buyer’s position and the chain. We give you a realistic idea once we know more.'] },
               { id: 'q4', question: 'Do you show a floorplan?', answer: ['Yes, for every property where we can measure one.'] },
-              { id: 'q5', question: 'Can I see a property first?', answer: ['You are welcome to ask about any of our properties and visit it with an agent.'] },
+              { id: 'q5', question: 'Who shows buyers round my home?', answer: ['An agent accompanies every viewing, so you do not need to be in. We tell you who came and what they said.'] },
               { id: 'q6', question: 'What if my home is under offer?', answer: ['We mark it plainly as under offer and keep it listed until the sale completes.'] }
             ],
             structuredData: true
@@ -299,10 +300,11 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           headingLevel: 'h2',
           lead: '',
           people: [
-            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen looks after homes on the quay and the hill, and shows most of them herself.', link: NONE },
-            { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes.', link: NONE }
+            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen looks after homes on the quay and the hill, and shows most of them herself. She handles the sales of flats in older buildings, where leases and shared repairs need explaining.', link: NONE },
+            { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes. He measures and draws the floorplans for the homes we sell.', link: NONE }
           ]
-        })
+        }),
+        b.place('booking.panel', { eyebrow: '', heading: 'Talk to Imogen or Callum', lead: 'Ring or write to the office and the agent for your part of town replies, usually the same working day.', primaryLabel: 'Book a viewing', primaryLink: pageLink('book'), secondaryLabel: 'How selling works', secondaryLink: pageLink('sell'), details: [{ id: 'd1', label: 'The office', value: '4 Quay Street, The Harbour' }, { id: 'd2', label: 'Office hours', value: 'Monday to Friday 9am\u00a0to\u00a05:30pm, Saturday 9am\u00a0to\u00a01pm' }], phone: '+44 1632 960482', email: 'office@harbourandhill.example', note: 'A request is not an offer or an instruction to sell.' })
       ]),
       kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Book a viewing or talk to {siteName} about selling.' }, (b) => [
         b.place('contact.form', {
@@ -349,7 +351,10 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           route: '/properties/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields({ action: { type: 'string', label: 'Action', default: 'Book a viewing', description: 'The words on this property’s request button, for example Ask about similar homes once it has sold.' }, plans: pictureList('Floorplans') })
+          fields: listingFields({ action: { type: 'string', label: 'Action', default: 'Book a viewing', description: 'The words on this property’s request button, for example Ask about similar homes once it has sold.' }, plans: pictureList('Floorplans'),
+            closeLead: { type: 'string', label: 'Closing lead', default: 'Tell us when you could view and an agent will arrange a time with you.', description: 'What the closing band asks for, for example details of similar homes once this one has sold.' },
+            ...contactFields('+44 1632 960482', 'office@harbourandhill.example')
+          })
         },
         entryLayout: 'property',
         entries: PROPERTIES

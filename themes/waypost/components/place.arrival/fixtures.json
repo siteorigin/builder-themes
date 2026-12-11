@@ -219,5 +219,16 @@
 			],
 			"mapNote": "تفتح الخريطة في تطبيق الخرائط ولا يحتاجها هذا الموضع."
 		}
+	},
+	"no-image-note": {
+		"props": {
+			"directionsLabel": "Full directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/location"
+			},
+			"mapNote": "The address and directions are written out above: no map is needed to read them.",
+			"caption": "The house from the river bridge."
+		}
 	}
 }

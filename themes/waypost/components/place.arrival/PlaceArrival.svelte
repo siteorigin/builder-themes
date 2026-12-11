@@ -1,8 +1,10 @@
 <script>
 	/**
 	 * Arrival and location in text first. A sand panel holds the address and a ruled list of ways to arrive (by road, by
-	 * rail, on foot), with a directions link; beside it sits a picture, or Waypost's contour artwork without one. A map
-	 * is never needed to read the arrival information: the map is the optional Compact map elsewhere on the page.
+	 * rail, on foot), with a directions link, and beside it a picture with its caption. Without a picture nothing stands
+	 * in for one (an empty frame would read as a map that failed to load): the panel spans the band, the address at its
+	 * start and the ways to arrive beside it, and the map note follows the panel. A map is never needed to read the
+	 * arrival information: the map is the optional Compact map elsewhere on the page.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -36,24 +38,12 @@
 	const ways = $derived((items ?? []).filter((item) => has(item.text)));
 	const showDirections = $derived(has(directionsLink) && has(directionsLabel));
 	const hasPanel = $derived(has(address) || ways.length > 0 || showDirections);
-	const showMedia = $derived(has(image) || variant_layout === 'split');
+	/** The picture, with its caption, only when there is one: no artwork stands in for a missing picture. */
+	const showMedia = $derived(has(image));
 </script>
 
-{#snippet contour()}
-	<svg class="arrival__contour" viewBox="0 0 300 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-		<path d="M150 30C204 24 252 62 250 112C248 168 198 196 142 192C86 188 52 150 56 106C60 62 100 34 150 30Z" />
-		<path d="M150 52C190 48 224 76 222 112C220 150 186 170 146 168C106 166 80 140 84 108C88 78 112 56 150 52Z" />
-		<path d="M150 74C176 72 196 90 194 112C192 134 172 146 148 144C124 142 110 128 112 110C114 92 128 76 150 74Z" />
-		<path d="M150 96C162 95 172 102 171 112C170 122 161 128 150 127C139 126 133 119 134 111C135 103 141 97 150 96Z" />
-		<path d="M-10 190C40 168 90 196 150 182S250 200 310 176" />
-		<path d="M-10 212C50 192 100 216 160 204S260 220 310 198" />
-		<path d="M-10 44C40 58 80 30 130 40S230 24 310 52" />
-		<path d="M-10 22C30 30 70 12 110 18" />
-	</svg>
-{/snippet}
-
 <section
-	class={['arrival', 'so-section', `arrival--tone-${variant_tone}`, `arrival--layout-${variant_layout}`, so_o?.root, className]}
+	class={['arrival', 'so-section', `arrival--tone-${variant_tone}`, `arrival--layout-${variant_layout}`, !showMedia && 'arrival--no-media', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class="arrival__inner">
@@ -91,11 +81,7 @@
 						{#if showMedia}
 							<figure class="arrival__figure">
 								<div class={['arrival__media', so_o?.media]}>
-									{#if has(image)}
-										<SoImage {image} sizes="(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw" class={['arrival__image', so_o?.image]} />
-									{:else}
-										{@render contour()}
-									{/if}
+									<SoImage {image} sizes="(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw" class={['arrival__image', so_o?.image]} />
 								</div>
 								{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['arrival__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 							</figure>
@@ -229,6 +215,11 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
+	/* Without a picture the map note belongs to the panel above it, so it sits closer than a picture would. */
+	:where(.arrival--no-media) .arrival__body {
+		gap: var(--so-space-md);
+	}
+
 	.arrival__aside {
 		display: flex;
 		flex-direction: column;
@@ -254,19 +245,6 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-	}
-	.arrival__contour {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 1;
-		opacity: 0.45;
-	}
-	.arrival__contour :global(path) {
-		vector-effect: non-scaling-stroke;
 	}
 	.arrival__caption,
 	.arrival__map-note {
@@ -302,22 +280,28 @@
 		:where(.arrival--layout-split) .arrival__media {
 			flex: 1 1 auto;
 		}
-		/* Stacked: the address sits at the start of the panel and the ways to arrive beside it. */
-		:where(.arrival--layout-stacked) .arrival__panel {
+		/* With no picture beside it the panel takes the band, the map note under it. */
+		:where(.arrival--layout-split.arrival--no-media) .arrival__body {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		/* Stacked, or with the band to itself: the address sits at the start of the panel and the ways to arrive beside it. */
+		:where(.arrival--layout-stacked, .arrival--no-media) .arrival__panel {
 			display: grid;
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			/* The directions button stays under the address, however long the list beside them runs. */
+			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
-		:where(.arrival--layout-stacked) .arrival__address {
+		:where(.arrival--layout-stacked, .arrival--no-media) .arrival__address {
 			grid-column: 1;
 			grid-row: 1;
 		}
-		:where(.arrival--layout-stacked) .arrival__list {
+		:where(.arrival--layout-stacked, .arrival--no-media) .arrival__list {
 			grid-column: 2;
 			grid-row: 1 / span 2;
 		}
-		:where(.arrival--layout-stacked) :global(.arrival__directions) {
+		:where(.arrival--layout-stacked, .arrival--no-media) :global(.arrival__directions) {
 			grid-column: 1;
 			grid-row: 2;
 		}

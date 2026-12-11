@@ -2027,5 +2027,262 @@
 			"layout": "rows",
 			"tone": "muted"
 		}
+	},
+	"wide-price": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "View the property",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "£1,250,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "£385,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "pending"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£2,475,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating"
+		}
+	},
+	"long-cue-rows": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Four homes beside the water",
+			"lead": "",
+			"cardCue": "See the home and its full plan",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:sr-unit-a",
+						"alt": ""
+					},
+					"title": "Quay One",
+					"kicker": "One bedroom",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "1",
+					"fact2": "54 m²",
+					"fact3": "Balcony",
+					"price": "From £325,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/0"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": "@media:sr-plan-a",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"title": "Quay Two",
+					"kicker": "Two bedrooms",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "2",
+					"fact2": "78 m²",
+					"fact3": "Balcony",
+					"price": "From £435,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/1"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": "@media:sr-plan-b",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:sr-unit-c",
+						"alt": ""
+					},
+					"title": "Terrace Three",
+					"kicker": "Three-bedroom townhouse",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "3",
+					"fact2": "124 m²",
+					"fact3": "Garden terrace",
+					"price": "From £690,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/2"
+					},
+					"statusKind": "pending",
+					"plan": {
+						"assetId": "@media:sr-plan-c",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:sr-unit-d",
+						"alt": ""
+					},
+					"title": "Roof Four",
+					"kicker": "Penthouse",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "3",
+					"fact2": "146 m²",
+					"fact3": "Roof terrace",
+					"price": "On application",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Reserved",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/3"
+					},
+					"statusKind": "pending",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Size",
+			"factLabel3": "Outside",
+			"leadWith": "plan"
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
 	}
 }

@@ -172,5 +172,57 @@
 			"emphasis": "decision",
 			"tone": "sand"
 		}
+	},
+	"decision-under-offer": {
+		"props": {
+			"kind": "owner",
+			"label": "Under offer",
+			"text": "£385,000",
+			"updated": "Illustrative guide price",
+			"linkLabel": "Book a viewing",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "A viewing request is not an offer."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"decision-sold-price": {
+		"props": {
+			"kind": "owner",
+			"label": "Sold",
+			"text": "£610,000",
+			"updated": "Illustrative guide price",
+			"linkLabel": "Ask about similar homes",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "A request is not an offer. We reply by phone or email."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"decision-kind-set": {
+		"props": {
+			"kind": "owner",
+			"label": "Ready to move in",
+			"statusKind": "open",
+			"text": "From £435,000",
+			"updated": "Illustrative, subject to contract",
+			"linkLabel": "Enquire about this home",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"note": "An enquiry is not a reservation."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
 	}
 }

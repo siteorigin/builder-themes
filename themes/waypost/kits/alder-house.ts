@@ -10,7 +10,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields } from './shared';
+import { listFrom, listing, listingFields, contactFields } from './shared';
 
 const RATE = 'Illustrative rate';
 const ROOM = 'In the room';
@@ -65,7 +65,7 @@ const ROOMS = [
         [ROOM, 'King bed and a single day bed'],
         [ROOM, 'Separate sitting area', 'Under the original beams'],
         [ROOM, 'Roof window above the bed'],
-        [ROOM, 'Bath with a shower over'],
+        [ROOM, 'Walk-in rain shower', 'And a stone basin'],
         [HOUSE, 'Top floor, stairs only', 'The stairs are steep and there is no lift'],
         [HOUSE, 'Another room if stairs are hard', 'Please ask when you request dates']
       ]
@@ -127,9 +127,9 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
   {
     id: 'alder-house',
     name: 'Alder House',
-    description: 'A boutique hotel: the house and its valley first, rooms with their facts, experiences, a gallery, the location and an honest request for availability.',
+    description: 'For a boutique or country-house hotel, guest house or B&B: it leads with the house in its valley and its facts, then the rooms (each with a page of beds, size, rates and pictures), experiences, a gallery, the location and a request-for-availability page.',
     siteTypes: ['hospitality'],
-    tags: ['hotel', 'boutique hotel', 'country house', 'rooms', 'guest house', 'bed and breakfast'],
+    tags: ['hotel', 'boutique hotel', 'country house hotel', 'guest house', 'bed and breakfast', 'b&b', 'inn', 'rooms'],
     siteDescription: '{siteName} is a small country-house hotel in a river valley. See the rooms, the house and how to ask about a stay.',
     variation: 'countryside',
     pages: [
@@ -156,7 +156,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'panel-below', shape: 'wide' } }),
         listFrom(
           b,
-          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'Every room has its own page with its facts and pictures. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { tone: 'muted' } }),
+          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'From a small double in the old gatehouse to a two-room suite under the beams. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { tone: 'muted' } }),
           'rooms'
         ),
         b.place('content.media', {
@@ -174,7 +174,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           eyebrow: 'Experiences',
           heading: 'Four things we can arrange',
           body: ['Each is arranged for guests of the house, with a local guide or maker. Ask when you request your dates and we will say what runs when.'],
-          points: [{ text: 'A morning on the river' }, { text: 'Breakfast at the market' }, { text: 'An evening under the stars' }, { text: 'An afternoon at the pottery' }],
+          points: [{ text: 'A morning on the river: a guided walk along the alders' }, { text: 'Breakfast at the market: bread, cheese and coffee from the stalls' }, { text: 'An evening under the stars: rugs on the lawn on clear nights' }, { text: 'An afternoon at the pottery: throw a bowl with a local potter' }],
           image: { assetId: null, alt: '' },
           actionLabel: '',
           linkLabel: 'See the experiences',
@@ -216,18 +216,19 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
       kitPage({ key: 'rooms', title: 'Rooms', route: '/rooms/', description: 'The rooms at {siteName}: what each one has, how many it sleeps and what it looks onto.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h1', lead: 'Each rate shown is illustrative and includes breakfast.', showBreadcrumbs: false }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { layout: 'rows' } }), 'rooms'),
-        b.place('notice.status', { kind: 'illustrative', label: 'Rates', text: 'Rates are illustrative. We confirm the rate for your dates when you ask.', updated: '', linkLabel: 'Request availability', link: pageLink('book') }),
+        b.place('notice.status', { kind: 'illustrative', label: 'Rates', text: 'Rates are illustrative. We confirm the rate for your dates when you ask.', updated: '', linkLabel: '', link: { type: 'none', target: '' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Check-in', value: 'From 3pm' }, { id: 'd2', label: 'Check-out', value: 'By 11am' }, { id: 'd3', label: 'Breakfast', value: 'Included in the rate' }], phone: '+44 1632 960120', email: 'stay@alderhouse.example', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'experiences', title: 'Experiences', route: '/experiences/', description: 'What guests of {siteName} can arrange: the river, the market, the night sky and the pottery.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Experiences', heading: 'Four ways to spend a day', headingLevel: 'h1', lead: 'Each is arranged for the guests of the house. Ask when you request your dates and we will tell you what runs when.', showBreadcrumbs: false }),
-        b.place('content.media', { eyebrow: 'On the water', heading: 'A morning on the river', body: ['A guide takes up to six guests along the quiet stretch below the house in a canoe. You do not need experience, and we supply buoyancy aids.'], points: [{ text: 'About three hours' }, { text: 'Up to six guests' }, { text: 'Not suitable for non-swimmers' }], image: sampleImage('alder-exp-river'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }),
-        b.place('content.media', { eyebrow: 'In the village', heading: 'Breakfast at the market', body: ['On market mornings we walk guests into the village for coffee and pastries from the stalls, then carry the shopping back.'], points: [{ text: 'Market mornings only' }, { text: 'A ten-minute walk each way' }], image: sampleImage('alder-exp-market'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } }),
+        b.place('content.media', { eyebrow: 'By the water', heading: 'A morning on the river', body: ['A guide walks up to six guests along the quiet stretch of river below the house, under the alders, pointing out the herons and the old mill race. The path is flat and easy.'], points: [{ text: 'About three hours' }, { text: 'Up to six guests' }, { text: 'Stout shoes; we lend boots' }], image: sampleImage('alder-exp-river'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }),
+        b.place('content.media', { eyebrow: 'In the village', heading: 'Breakfast at the market', body: ['On market mornings we walk guests into the village to the stalls for bread, cheese and jam, and a coffee on the way back.'], points: [{ text: 'Market mornings only' }, { text: 'A ten-minute walk each way' }], image: sampleImage('alder-exp-market'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } }),
         b.place('content.media', { eyebrow: 'After dark', heading: 'An evening under the stars', body: ['The valley is far from street lights. On clear nights we lay out rugs on the lawn, hand round blankets and point out what is overhead.'], points: [{ text: 'Clear nights only' }, { text: 'Blankets and hot drinks provided' }], image: sampleImage('alder-exp-stars'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }),
-        b.place('content.media', { eyebrow: 'Making', heading: 'An afternoon at the pottery', body: ['A potter in the next village runs a small afternoon class for guests: you throw one bowl, and she fires and posts it to you.'], points: [{ text: 'About two hours' }, { text: 'Small groups, booked in advance' }], image: sampleImage('alder-exp-pottery'), actionLabel: 'Ask about experiences', actionLink: pageLink('book'), link: { type: 'none', target: '' }, linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } })
+        b.place('content.media', { eyebrow: 'Making', heading: 'An afternoon at the pottery', body: ['A potter in the next village runs a small afternoon class for guests: you throw one bowl, and she fires and posts it to you.'], points: [{ text: 'About two hours' }, { text: 'Small groups, booked in advance' }], image: sampleImage('alder-exp-pottery'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } }),
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about experiences', lead: 'Tell us which you would like and when you are staying. We will say what runs on your dates.', primaryLabel: 'Ask about experiences', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'For', value: 'Guests of the house' }, { id: 'd2', label: 'Arranged', value: 'When you request your dates' }], phone: '+44 1632 960120', email: 'stay@alderhouse.example', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of the house, the garden and the rooms at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Gallery', heading: 'The house and its garden', headingLevel: 'h1', lead: 'Pictures are illustrative samples. A hotel would show its own.', showBreadcrumbs: false }),
+        b.place('intro.page', { eyebrow: 'Gallery', heading: 'The house and its garden', headingLevel: 'h1', lead: 'The house from the valley, the walled garden, the lounge, the breakfast room and two of the rooms.', showBreadcrumbs: false }),
         b.place('media.gallery', {
           eyebrow: '', heading: '', lead: '',
           images: [
@@ -238,7 +239,8 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
             { id: 'g5', image: sampleImage('alder-valley-1'), caption: 'Valley Room', action: 'image', link: { type: 'none', target: '' } },
             { id: 'g6', image: sampleImage('alder-loft-2'), caption: 'Loft Suite', action: 'image', link: { type: 'none', target: '' } }
           ]
-        })
+        }),
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: 'See the rooms', secondaryLink: pageLink('rooms'), details: [{ id: 'd1', label: 'Check-in', value: 'From 3pm' }, { id: 'd2', label: 'Check-out', value: 'By 11am' }, { id: 'd3', label: 'Breakfast', value: 'Included in the rate' }], phone: '+44 1632 960120', email: 'stay@alderhouse.example', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'How to reach {siteName} and what is nearby.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Location', heading: 'Finding the house', headingLevel: 'h1', lead: 'In a river valley, at the end of a lane. Arrival details are written down here so you never need to call to find us.', showBreadcrumbs: false }),
@@ -253,17 +255,18 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
             { id: 'p2', label: 'By train', text: 'The nearest station is in the market town. We can arrange a taxi from there: ask when you request your dates.' },
             { id: 'p3', label: 'On foot', text: 'A footpath leads from the village along the river to the garden gate.' }
           ],
-          directionsLabel: '', directionsLink: { type: 'none', target: '' }, mapNote: 'The address and directions are written out above: no map is needed to read them.', caption: ''
+          directionsLabel: '', directionsLink: { type: 'none', target: '' }, mapNote: '', caption: ''
         }),
         b.place('area.guide', {
-          eyebrow: 'Nearby', heading: 'Within reach of the house', headingLevel: 'h2', lead: 'Distances are as the house gives them, from the front door.',
+          eyebrow: 'Nearby', heading: 'Within reach of the house', headingLevel: 'h2', lead: '',
           items: [
             { id: 'n1', name: 'The village market', kind: 'Market', distance: '10 min walk', text: 'Stalls on Thursday and Saturday mornings.', link: { type: 'none', target: '' } },
             { id: 'n2', name: 'The river path', kind: 'Walk', distance: 'From the garden gate', text: 'A flat path along the water, good for an hour before breakfast.', link: { type: 'none', target: '' } },
             { id: 'n3', name: 'The market town', kind: 'Town', distance: '20 min by car', text: 'Shops, the station and a cinema.', link: { type: 'none', target: '' } }
           ],
-          note: 'Distances are owner-supplied.'
-        }, { variant: { tone: 'muted' } })
+          note: 'Times are approximate, from the front door.'
+        }, { variant: { tone: 'muted' } }),
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Check-in', value: 'From 3pm' }, { id: 'd2', label: 'Check-out', value: 'By 11am' }, { id: 'd3', label: 'Breakfast', value: 'Included in the rate' }], phone: '+44 1632 960120', email: 'stay@alderhouse.example', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask {siteName} about your dates.' }, (b) => [
         b.place('contact.form', {
@@ -320,7 +323,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           route: '/rooms/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields()
+          fields: listingFields(contactFields('+44 1632 960120', 'stay@alderhouse.example'))
         },
         entryLayout: 'stay',
         entries: ROOMS

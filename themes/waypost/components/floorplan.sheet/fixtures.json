@@ -122,7 +122,8 @@
 					},
 					"downloadLabel": ""
 				}
-			]
+			],
+			"downloadLabel": ""
 		}
 	},
 	"eight-plans": {
@@ -381,6 +382,43 @@
 				}
 			],
 			"note": "المخططات توضيحية وليست بمقياس."
+		}
+	},
+	"picture-download": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"downloadLink": {
+						"type": "none",
+						"target": ""
+					},
+					"downloadLabel": ""
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "none",
+						"target": ""
+					},
+					"downloadLabel": ""
+				}
+			]
 		}
 	}
 }

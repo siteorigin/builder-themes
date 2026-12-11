@@ -1,8 +1,9 @@
 <script>
 	/**
 	 * Split hero: the copy hangs from a rule at the start of the row, the picture runs out to the page's end edge, square
-	 * and uncropped by any frame. From desktop up the copy is as tall as the picture, the heading at its top and the lead
-	 * and actions at its foot; below that the copy comes first and the picture bleeds across the full width. The copy takes
+	 * and uncropped by any frame. From desktop up the copy is one block hung from the rule at the picture's top edge, the
+	 * lead and actions close under the heading however tall the picture is; below that the copy comes first and the
+	 * picture bleeds across the full width. The copy takes
 	 * the share of twelve columns its split sets, and Image first moves it to the end of the row. With no picture the
 	 * frame shows quiet contour lines, so the opening still reads as designed.
 	 */
@@ -231,10 +232,11 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: stretch;
 		}
+		/* The copy stays one block under its rule, level with the picture's top edge, never spread down its height. */
 		.hero__content {
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
-			padding-block-end: var(--so-space-sm);
+			align-self: start;
 		}
 		.hero__figure {
 			grid-row: 1;
@@ -243,10 +245,6 @@
 			aspect-ratio: 5 / 4;
 			max-height: 46rem;
 			align-self: start;
-		}
-		/* The lead, or the actions without one, drop to the foot of the copy: the copy is as tall as the picture. */
-		.hero__heading + :where(.hero__lead, .hero__actions) {
-			margin-block-start: auto;
 		}
 		/* The picture first: the copy keeps its columns, at the end, and the picture runs out to the start edge. */
 		:where(.hero--layout-media-start) .hero__container {

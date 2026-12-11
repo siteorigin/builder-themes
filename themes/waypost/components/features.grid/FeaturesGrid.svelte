@@ -3,7 +3,8 @@
 	 * Amenities and specifications: groups of ruled lists. Each group hangs from a heavy rule under its title (the
 	 * optional `group` of its items; items with none form one untitled list), and each item is a hairline-ruled row with
 	 * an optional icon or small picture, a label, a line of detail and an optional link. The layout options set how many
-	 * groups sit across (two, three or four), or put the heading in a pinned rail beside groups laid out as a sheet.
+	 * groups sit across (two, three or four, Four never more than there are groups), or put the heading in a pinned rail
+	 * beside groups laid out as a sheet.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -27,9 +28,13 @@
 		class: className = ''
 	} = $props();
 
-	/** A group's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/**
+	 * A group's title sits one level below the section's heading (Heading 6 at most), so the outline skips none; with no
+	 * heading shown, the titles take the heading's own level and head the section themselves.
+	 */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const groupHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const level = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const groupHeading = $derived(`h${Math.min(has(heading) ? level + 1 : level, 6)}`);
 	const uid = $props.id();
 	// The groups in the order their names first appear; items with no group are one untitled list where the first of them is.
 	const groupOf = (item) => String(item?.group ?? '').trim();
@@ -60,7 +65,7 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<div class={['features__grid', groups.length === 1 && 'features__grid--one', so_o?.grid]}>
+			<div class={['features__grid', groups.length === 1 && 'features__grid--one', so_o?.grid]} style:--features-groups={groups.length}>
 				{#each groups as name, g (name)}
 					<div class="features__group" role={name ? 'group' : undefined} aria-labelledby={name ? `${uid}-group-${g}` : undefined}>
 						{#if name}
@@ -267,6 +272,10 @@
 	@media (min-width: 1024px) {
 		.features__grid {
 			grid-template-columns: repeat(var(--features-cols), minmax(0, 1fr));
+		}
+		/* Four across never leaves a column empty: three groups share the row in thirds. */
+		:where(.features--layout-four-columns) .features__grid {
+			grid-template-columns: repeat(max(1, min(var(--features-cols), var(--features-groups, 4))), minmax(0, 1fr));
 		}
 		.features__list:where(.features__grid--one *) {
 			grid-template-columns: repeat(var(--features-cols), minmax(0, 1fr));

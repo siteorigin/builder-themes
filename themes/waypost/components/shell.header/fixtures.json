@@ -1202,5 +1202,72 @@
 				"target": "https://example.com/request"
 			}
 		}
+	},
+	"action-on-its-page": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Offers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/offers"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "page",
+				"target": "pg_capture22"
+			}
+		},
+		"after": [
+			{
+				"component": "hero.panorama",
+				"props": {
+					"eyebrow": "A country house hotel in the river valley",
+					"heading": "A quiet base beside the river",
+					"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House beside the river at dusk"
+					}
+				}
+			}
+		]
 	}
 }

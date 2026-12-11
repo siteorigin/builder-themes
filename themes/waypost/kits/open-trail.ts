@@ -10,7 +10,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, rows } from './shared';
+import { listFrom, listing, listingFields, rows, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const PRICE_NOTE = 'Illustrative price';
@@ -197,9 +197,9 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
   {
     id: 'open-trail',
     name: 'Open Trail Experiences',
-    description: 'A tour operator: guided days led by place, five tours with their duration and meeting point on every card, an itinerary on a time rail and an enquiry that says what happens next.',
-    siteTypes: ['hospitality'],
-    tags: ['tours', 'guided walks', 'experiences', 'activities', 'tour operator', 'outdoor', 'itinerary'],
+    description: 'For a small tour operator or outdoor guide: it leads with the coast and a rail of tours, then each tour’s page with its duration, pace, meeting point and a step-by-step itinerary, the guides, FAQs and a tour enquiry page.',
+    siteTypes: ['hospitality', 'business'],
+    tags: ['tour operator', 'guided tours', 'walking tours', 'outdoor activities', 'adventure', 'kayaking', 'cycling tours', 'itinerary', 'travel'],
     siteDescription: '{siteName} runs guided walks, paddles and rides on the coast and in the hills. See each tour and ask about dates.',
     variation: 'coastal',
     pages: [
@@ -231,7 +231,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           ]
         // The path is the rail: the five days out run down it beside the picture and the title.
         }, { variant: { layout: 'index', shape: 'wide' } }),
-        listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Five days out', headingLevel: 'h2', lead: 'Each card shows where it starts, how long it takes, its pace and who it suits. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }), 'tours'),
+        listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Five days out', headingLevel: 'h2', lead: 'On foot, by bike and on the water, for half a day or a whole one, with a local guide. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }), 'tours'),
         b.place('content.media', {
           eyebrow: 'Who leads the day',
           heading: 'Two local guides, ten guests at most',
@@ -241,7 +241,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end' } }),
         b.place('trip.itinerary', {
           eyebrow: 'A day out, step by step', heading: 'The Headland Walk', headingLevel: 'h2',
-          lead: 'About six hours and 11 km on uneven ground, for ages ten and over. Every tour is written down like this, from the meeting point to the way back.',
+          lead: 'About six hours and 11 km on uneven ground, for ages ten and over, from the harbour car park and back.',
           items: [
             { id: 'h1', time: '09:30', title: 'Meet at the harbour car park', place: 'Harbour car park', text: 'A short welcome and a check of boots and weather.' },
             { id: 'h2', time: '10:00', title: 'Up onto the headland', place: 'South headland', text: 'A steady climb, then the path runs level along the cliff.' },
@@ -262,7 +262,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         b.place('booking.panel', {
           eyebrow: 'Plan a day', heading: 'Tell us which tour and when',
           lead: 'Tell us the tour, the dates you have in mind and who is coming.',
-          primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '',
+          primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'Read all the FAQs', secondaryLink: pageLink('faqs'),
           details: [{ id: 'd1', label: 'We reply', value: 'With the dates we run it and the price for your group' }, { id: 'd2', label: 'Once agreed', value: 'The guide writes with the meeting point and what to bring' }],
           phone: '+44 1632 960371', email: 'hello@opentrail.example',
           note: 'An enquiry is not a booking.'
@@ -302,7 +302,8 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
             { id: 'q7', question: 'Can you run a private tour?', answer: ['Yes. Tell us who is coming and what you would like to do, and we will plan a day to suit.'] }
           ],
           structuredData: true
-        })
+        }),
+        b.place('booking.panel', { eyebrow: '', heading: 'Tell us which tour and when', lead: 'Tell us the tour, the dates you have in mind and who is coming.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See the tours', secondaryLink: pageLink('tours'), details: [{ id: 'd1', label: 'We reply', value: 'With the dates we run it and the price for your group' }, { id: 'd2', label: 'Once agreed', value: 'The guide writes with the meeting point and what to bring' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' })
       ]),
       kitPage({ key: 'book', title: 'Contact and booking', route: '/contact/', description: 'Ask {siteName} about a tour.' }, (b) => [
         b.place('contact.form', {
@@ -359,6 +360,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
               default: [],
               max: 16
             },
+            ...contactFields('+44 1632 960371', 'hello@opentrail.example')
           })
         },
         entryLayout: 'tour',

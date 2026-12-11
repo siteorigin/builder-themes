@@ -15,7 +15,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'coastal',
     name: 'Coastal',
-    description: 'Cool stone grounds, a deep teal brand colour and a sand accent: the light of a sea-facing house.',
+    description: 'Light, cool stone and sea-glass grounds with deep teal ink and buttons and a sand accent; Playfair Display serif headings over Inter, as in every variation.',
     tags: ['coastal', 'teal', 'cool', 'sea', 'light'],
     tokens: {
       'color.background': '#f4f3ed',
@@ -34,7 +34,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'countryside',
     name: 'Countryside',
-    description: 'Warm oat and linen grounds, an olive brand colour and a clay accent: stone barns, hedgerows and woodsmoke.',
+    description: 'Light, warm oat and linen grounds with an olive brand colour and a clay accent, for rural and country places; the same Playfair Display serif headings over Inter.',
     tags: ['countryside', 'olive', 'warm', 'rural', 'earthy'],
     tokens: {
       'color.background': '#f5f1e6',
@@ -53,7 +53,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'city',
     name: 'City Residence',
-    description: 'White and stone grounds, charcoal ink and a restrained blue, with tighter section spacing for dense listings.',
+    description: 'Light, near-white and pale stone grounds with charcoal ink, a restrained navy blue and tighter section spacing for dense listings; the same Playfair Display serif headings over Inter.',
     tags: ['city', 'urban', 'charcoal', 'blue', 'stone', 'compact'],
     tokens: {
       'color.background': '#f7f7f5',

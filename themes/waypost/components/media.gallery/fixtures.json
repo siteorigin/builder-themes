@@ -840,5 +840,19 @@
 				}
 			]
 		}
+	},
+	"empty-no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"images": []
+		},
+		"after": [
+			{
+				"component": "content.text",
+				"props": {}
+			}
+		]
 	}
 }

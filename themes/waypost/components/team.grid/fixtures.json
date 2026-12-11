@@ -672,5 +672,79 @@
 				}
 			]
 		}
+	},
+	"two-people": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-people-no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

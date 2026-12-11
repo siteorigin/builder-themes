@@ -14,8 +14,10 @@
  *   unit      a ruled title, the facts, the decision line with the build status, then the plan first, the labelled
  *             renderings and the description
  *
- * The decision line (notice.status, decision emphasis) puts the status, the price with its basis and the one action
- * together after the facts; the closing band repeats the action with what happens next. Nothing is shown for a field
+ * The decision line (notice.status, decision emphasis) puts the status with its mark, the price with its basis and the
+ * one action together after the facts; links to the previous and next entries follow the content, and the closing band
+ * repeats the action with what happens next and the kit's telephone and email (the collection's `phone` and `email`
+ * fields). Nothing is shown for a field
  * the entry leaves empty: the components drop an empty fact, picture or list themselves, and the sections that read
  * one list alone (itinerary, particulars, plans, pictures) are placed only when the entry has rows in it.
  *
@@ -23,6 +25,7 @@
  * words it), so a kit that uses one gives its enquiry page that key.
  */
 import type { CollectionLayout } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 
 const e = (field: string, fields?: Record<string, string>) => ({ $entry: field, ...(fields ? { fields } : {}) });
@@ -38,7 +41,8 @@ interface Cues {
   action: string | Bound;
   note: string;
   bookHeading: string | Bound;
-  bookLead: string;
+  /** The closing lead, or a binding to the entry's own (a sold property asks about similar homes, not a viewing). */
+  bookLead: string | Bound;
   /** What happens after the visitor asks, as label and value rows beside the closing action. */
   next: Array<[string, string]>;
 }
@@ -60,7 +64,16 @@ const facts = (b: ContentBuilder, layout: 'overlap' | 'ruled') =>
 const decision = (b: ContentBuilder, c: Cues) =>
   b.place(
     'notice.status',
-    { kind: 'owner', label: e('field.status'), text: e('field.price'), updated: e('field.priceNote'), linkLabel: c.action, link: pageLink('book'), note: c.note },
+    {
+      kind: 'owner',
+      label: e('field.status'),
+      statusKind: e('field.statusKind'),
+      text: e('field.price'),
+      updated: e('field.priceNote'),
+      linkLabel: c.action,
+      link: pageLink('book'),
+      note: c.note
+    },
     { variant: { emphasis: 'decision' } }
   );
 
@@ -90,6 +103,49 @@ const panorama = (b: ContentBuilder, layout: 'panel-overlap' | 'panel-below', ca
 const split = (b: ContentBuilder) =>
   b.place('hero.split', { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), primaryLabel: '', secondaryLabel: '' });
 
+/** A link that fills a 44px tap target, its words centred in it however short they are. */
+const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
+
+/**
+ * The previous and next entries in the collection's order, as one ruled row before the close, so a visitor comparing
+ * rooms, tours or homes moves on without going back to the list. Each link shows only while there is an entry that way.
+ */
+function entryNav(b: ContentBuilder): string {
+  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: e('entryNavLabel'), collapseEmpty: true, styles: { base: { paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
+    b.el(
+      'more-row',
+      'div',
+      {
+        name: 'Links',
+        collapseEmpty: true,
+        styles: {
+          base: {
+            layout: 'row',
+            wrap: true,
+            justify: 'space-between',
+            gap: tok('space.md'),
+            width: 'fill',
+            maxWidth: tok('container.content'),
+            marginInline: 'auto',
+            paddingBlock: tok('space.sm'),
+            borderBlockStart: tok('border.default'),
+            borderBlockEnd: tok('border.default'),
+            textStyle: tok('text.small')
+          }
+        }
+      },
+      [
+        b.link('prev', e('prevEntry'), e('prevEntry.label'), 'link', { name: 'Previous entry', when: e('prevEntry'), styles: { customCss: TAP_TARGET } }),
+        b.link('next', e('nextEntry'), e('nextEntry.label'), 'link', { name: 'Next entry', when: e('nextEntry'), styles: { customCss: TAP_TARGET } })
+      ]
+    )
+  ]);
+}
+
+/**
+ * The close: the action again with what happens next, and the kit's telephone and email (the collection's `phone` and
+ * `email` fields, which each kit defaults to its own), so a detail page offers the same direct route as the home page.
+ */
 function closing(b: ContentBuilder, c: Cues): string {
   return b.place('booking.panel', {
     eyebrow: '',
@@ -99,8 +155,8 @@ function closing(b: ContentBuilder, c: Cues): string {
     primaryLink: pageLink('book'),
     secondaryLabel: '',
     details: c.next.map(([label, value], i) => ({ id: `n${i + 1}`, label, value })),
-    phone: '',
-    email: '',
+    phone: e('field.phone'),
+    email: e('field.email'),
     note: c.note
   });
 }
@@ -128,6 +184,7 @@ export const STAY_LAYOUT = layout(
       pictures(b, 'The room'),
       particulars(b, 'The room in detail', 'two-columns'),
       about(b, 'About this room'),
+      entryNav(b),
       closing(b, c)
     ];
   }
@@ -153,6 +210,7 @@ export const RENTAL_LAYOUT = layout(
       particulars(b, 'Planning your stay', 'default'),
       pictures(b, 'Room by room'),
       about(b, 'About the cottage', 'muted'),
+      entryNav(b),
       closing(b, c)
     ];
   }
@@ -183,6 +241,7 @@ export const TOUR_LAYOUT = layout(
       particulars(b, 'Before you go', 'four-columns', 'default'),
       about(b, 'About this tour', 'muted'),
       pictures(b, 'On the trail', 'muted'),
+      entryNav(b),
       closing(b, c)
     ];
   }
@@ -198,8 +257,8 @@ export const PROPERTY_LAYOUT = layout(
       action: e('field.action'),
       note: 'A request is not an offer. An agent replies by phone or email.',
       bookHeading: 'Talk to an agent',
-      bookLead: 'Tell us which property, and whether you would like to see it or hear about homes like it. An agent replies to arrange it.',
-      next: [['You send', 'The property, and whether you would like to see it or homes like it'], ['We reply', 'By phone or email, within a working day'], ['Then', 'A time to view, or details of homes like it']]
+      bookLead: e('field.closeLead'),
+      next: [['You send', 'The property and what you would like'], ['We reply', 'By phone or email, within a working day'], ['Then', 'Nothing is agreed until you decide']]
     };
     return [
       split(b),
@@ -213,6 +272,7 @@ export const PROPERTY_LAYOUT = layout(
         'field.plans'
       ),
       about(b, 'About the property'),
+      entryNav(b),
       closing(b, c)
     ];
   }
@@ -232,7 +292,7 @@ export const UNIT_LAYOUT = layout(
       next: [['You send', 'The home and what you would like to know'], ['We reply', 'With the current price and plans'], ['Then', 'A visit to the sales suite, if you would like one']]
     };
     return [
-      b.place('intro.page', { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: false }),
+      b.place('intro.page', { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: true }),
       facts(b, 'ruled'),
       decision(b, c),
       only(
@@ -242,6 +302,7 @@ export const UNIT_LAYOUT = layout(
       ),
       pictures(b, 'Illustrative renderings'),
       about(b, 'About this home', 'muted'),
+      entryNav(b),
       closing(b, c)
     ];
   }
@@ -250,12 +311,20 @@ export const UNIT_LAYOUT = layout(
 export const UPDATE_LAYOUT = layout(
   'update',
   'Dated progress update',
-  'A dated update: its title and date, the text in a reading column, and the pictures taken that month.',
+  'A dated update: its title and date under a breadcrumb back to the log, the text beside the photograph of the month, any further pictures, the previous and next updates, then an enquiry.',
   ['progress', 'update', 'news', 'construction'],
   (b) => [
-    b.place('intro.page', { eyebrow: e('publishedAt'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: false }),
-    b.place('content.text', { eyebrow: '', heading: '', headingLevel: 'h2', body: e('body') }),
-    b.place('media.gallery', { eyebrow: '', heading: 'Photographs', lead: '', images: PICTURES }, { variant: { tone: 'muted' } })
+    b.place('intro.page', { eyebrow: e('publishedAt'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: true }),
+    b.place('content.media', { eyebrow: '', heading: '', headingLevel: 'h2', body: e('body'), points: [], image: e('featuredImage'), caption: '', actionLabel: '', linkLabel: '' }),
+    only(b, b.place('media.gallery', { eyebrow: '', heading: 'More photographs', lead: '', images: PICTURES }, { variant: { tone: 'muted' } }), 'field.gallery'),
+    entryNav(b),
+    closing(b, {
+      action: 'Enquire about a home',
+      note: 'An enquiry is not a reservation.',
+      bookHeading: 'Ask about the homes',
+      bookLead: 'Tell us what you would like to know and we will reply with the current prices, the plans and what is still available.',
+      next: [['You send', 'What you would like to know'], ['We reply', 'With the current prices and plans'], ['Then', 'A visit to the sales suite, if you would like one']]
+    })
   ],
   'editorial'
 );

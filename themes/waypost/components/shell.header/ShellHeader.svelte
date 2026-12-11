@@ -10,7 +10,7 @@
 	 * it. With no styles of its own the header shows its navigation at every width, so the disclosure is hidden: a theme
 	 * that folds the navigation into it on a narrow screen shows it there and hides the navigation while it is closed.
 	 * Each submenu opens from the button beside its link, as the disclosure navigation pattern does, and lies open (its
-	 * button hidden) until the script starts. The current page's link is marked, Cmd+K or Ctrl+K follows the search
+	 * button hidden) until the script starts. The current page's link is marked, and so is the link to the section it sits in, Cmd+K or Ctrl+K follows the search
 	 * link, and a header that stays at the top publishes how far down it reaches (--so-header-offset), so links to a
 	 * section land below it; Stick to top is the so-header--sticky class, which the theme positions. The so-header
 	 * classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the menu
@@ -85,6 +85,12 @@
 	const current = $derived(page.route.id);
 	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) === current;
+	// A link to a page the current one sits under (/rooms/ on /rooms/valley-room/) marks the section the visitor is in:
+	// the same bar as the current page, announced as the current item of the set (aria-current="true") rather than as
+	// the page itself. Home sits above every page, so it is never marked this way.
+	const isWithin = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) !== '/' && !!current?.startsWith(route(link.href) + '/');
+	const marked = (link) => isCurrent(link) || isWithin(link);
+	const ariaCurrent = (link) => (isCurrent(link) ? 'page' : isWithin(link) ? 'true' : undefined);
 
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once; a
 	// logo shown alone names the link by its own alternative text.
@@ -96,6 +102,9 @@
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
+	// On the page it leads to, the action is marked as the current page and quietened to an outline with the current bar:
+	// a filled button that only reloads the page would still ask to be pressed.
+	const ctaHere = $derived(ctaShown && isCurrent(ctaLink));
 	// Only a header with links or an action has a menu: a button that opens nothing is left out.
 	const hasMenu = $derived(groups.length > 0 || ctaShown);
 	// The bar from 1100px needs room for the brand, every link and the action on one line. The words are measured by their
@@ -401,7 +410,7 @@
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
 								<li
-									class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__item--current']}
+									class={['so-header__item', 'so-header__group', (marked(item.link) || children.some((c) => marked(c.link))) && 'so-header__item--current']}
 									onfocusout={(e) => onGroupFocusout(e, item.id)}
 								>
 									{@render menuLink(item)}
@@ -420,12 +429,12 @@
 									</button>
 									<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
 										{#each children as child (child.id)}
-											<li class={['so-header__item', isCurrent(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
+											<li class={['so-header__item', marked(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
 										{/each}
 									</ul>
 								</li>
 							{:else}
-								<li class={['so-header__item', isCurrent(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
+								<li class={['so-header__item', marked(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
 							{/if}
 						{/each}
 					</ul>
@@ -434,7 +443,8 @@
 					<SoLink
 						data-so-text={so_text?.('ctaLabel')}
 						link={ctaLink}
-						appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+						appearance={ctaStyle === 'secondary' || ctaHere ? 'secondary' : 'primary'}
+						aria-current={ctaHere ? 'page' : undefined}
 						data-siteorigin-event={ctaLink.event}
 						onclick={chose}
 						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
@@ -451,7 +461,7 @@
 		data-so-text={so_text?.('links.label', item.id)}
 		link={item.link}
 		appearance="plain"
-		aria-current={isCurrent(item.link) ? 'page' : undefined}
+		aria-current={ariaCurrent(item.link)}
 		lang={item.lang}
 		hreflang={item.lang}
 		dir={item.dir}
@@ -466,7 +476,7 @@
 	 * An opaque location header. From 1100px the bar is the brand at the start, then the links as small labels, and the
 	 * one action at the end, set off by a full-height hairline; the current page's link carries a 2px bar that sits on
 	 * the header's own hairline. Below that, and on every phone, the links fold into the menu button, but the action
-	 * stays beside it. Square throughout, with no shadow except on an open submenu.
+	 * stays beside it. Square throughout, with no shadow except on an open submenu and the open phone menu.
 	 */
 	.so-header {
 		--so-header-ground: var(--so-color-background);
@@ -726,6 +736,10 @@
 		padding-inline: 0.9em;
 		font-size: calc(var(--so-text-button-size) * 0.88);
 	}
+	/* The action on its own page: the outline, with the current page's bar along its foot. */
+	:where(.so-header__nav) :global(.so-header__cta:where([aria-current='page'])) {
+		box-shadow: inset 0 -2px 0 var(--so-header-mark);
+	}
 
 	/* On a phone the place line gives its room to the action. */
 	@media (max-width: 599.98px) {
@@ -752,6 +766,9 @@
 			padding-inline: var(--so-header-edge);
 			border-block-end: 1px solid var(--so-color-border);
 			background: var(--so-header-ground);
+			/* The one shadow the bar allows: the open panel lifts off the page it covers, so its edge never reads as a rule
+			   drawn across the text underneath. */
+			box-shadow: var(--so-shadow-md);
 		}
 		.so-header__list:where(.so-header__menu[open] ~ .so-header__nav *) {
 			display: flex;
@@ -771,7 +788,7 @@
 			font-weight: var(--so-text-h3-weight);
 			letter-spacing: var(--so-text-h3-tracking);
 		}
-		:where(.so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current='page'])) {
+		:where(.so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current])) {
 			box-shadow: inset 3px 0 0 var(--so-header-mark);
 			padding-inline-start: var(--so-space-md);
 		}
@@ -813,6 +830,7 @@
 			padding-inline: var(--so-header-edge);
 			border-block-end: 1px solid var(--so-color-border);
 			background: var(--so-header-ground);
+			box-shadow: var(--so-shadow-md);
 	}
 	:where(.so-header--menu) .so-header__list:where(.so-header__menu[open] ~ .so-header__nav *) {
 			display: flex;
@@ -832,7 +850,7 @@
 			font-weight: var(--so-text-h3-weight);
 			letter-spacing: var(--so-text-h3-tracking);
 	}
-	:where(.so-header--menu) :where(.so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current='page'])) {
+	:where(.so-header--menu) :where(.so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current])) {
 			box-shadow: inset 3px 0 0 var(--so-header-mark);
 			padding-inline-start: var(--so-space-md);
 	}

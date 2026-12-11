@@ -86,6 +86,17 @@ export function listingFields(extra: Fields = {}): NonNullable<Fields> {
   };
 }
 
+/**
+ * The direct contact an entry page's closing band shows under its action: the kit's own telephone and email as the
+ * defaults, so every entry page offers the same route as the home page, and an entry can give its own.
+ */
+export function contactFields(phone: string, email: string): NonNullable<Fields> {
+  return {
+    phone: text('Telephone', { default: phone, description: 'The number the page’s closing band links to. Leave empty to show none.' }),
+    email: text('Email', { default: email, description: 'The address the page’s closing band links to. Leave empty to show none.' })
+  };
+}
+
 /** How a card list's fields read an entry of a listing collection. */
 export const CARD_FIELDS = {
   image: 'cardImage',

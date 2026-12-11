@@ -3,7 +3,8 @@
 	 * Team, drawn as a roster of hosts: from desktop the intro takes the start rail and the people the wide column
 	 * beside it, portraits all at one 4:5 shape with the name flush below a hairline, then the role in small caps and a
 	 * short line about them. A person without a portrait keeps their place as quiet contour artwork. On a phone each
-	 * person is a row, the portrait beside their words. Few people (up to four) share two columns; more, three.
+	 * person is a row, the portrait beside their words. Few people (up to four) share two columns; more, three. One or two
+	 * keep the width a person has among three from desktop, at the start, so a pair never grows into posters.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -25,10 +26,14 @@
 		class: className = ''
 	} = $props();
 
-	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none; with
+	 * no heading shown, the names take the heading's own level and head the section themselves.
+	 */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const crowd = $derived((people ?? []).length > 4 ? 'many' : 'few');
+	const count = $derived((people ?? []).length);
+	const crowd = $derived(count > 4 ? 'many' : count > 2 ? 'few' : 'pair');
 </script>
 
 {#snippet contour()}
@@ -266,6 +271,9 @@
 		}
 		.team__grid:where(.team--rail *) {
 			grid-column: 5 / -1;
+		}
+		.team:where(.team--pair) {
+			--team-columns: 3;
 		}
 	}
 </style>

@@ -2,9 +2,10 @@
 	/**
 	 * Gallery, drawn as a detail sequence: the first picture is the large one (3:2) and the rest follow as a ruled
 	 * mosaic of 4:3 pictures, each under a hairline with its caption beneath. The mosaic adapts to how many pictures
-	 * there are: one is a panorama, two sit as a large and a smaller picture, and from three the rest share rows of
-	 * two, three or four. From desktop, with three or more pictures, the intro takes the rail beside the large one.
-	 * Pictures without an image are left out, and with none the section draws nothing.
+	 * there are: one is a panorama, two sit side by side as an even pair at one 3:2 shape (stacked on a phone), and from
+	 * three the rest share rows of two, three or four. From desktop, with three or more pictures, the intro takes the
+	 * rail beside the large one. Pictures without an image are left out, and no empty frame is ever drawn: with none,
+	 * the section shows its intro alone, and with no intro either it draws nothing.
 	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
@@ -40,7 +41,7 @@
 	const shown = $derived((images ?? []).filter((item) => has(item.image)));
 
 	/**
-	 * The mosaic's shape from the picture count: `solo` (one panorama), `pair` (a large and a smaller picture) or
+	 * The mosaic's shape from the picture count: `solo` (one panorama), `pair` (two at one shape, side by side) or
 	 * `many` (the large picture, then the others in rows of two to four, shared out as evenly as they go).
 	 */
 	const shape = $derived(shown.length <= 1 ? 'solo' : shown.length === 2 ? 'pair' : 'many');
@@ -63,7 +64,7 @@
 	];
 </script>
 
-{#if has(shown)}
+{#if has(shown) || hasIntro}
 	<section
 		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${shape}`, hasIntro && 'gallery--intro', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -78,24 +79,26 @@
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each shown as item, i (item.id)}
-					<li class={itemClass(i)}>
-						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-								<SoImage
-									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									sizes="auto, 100vw"
-									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-									data-appear={settle ? 'settle' : undefined}
-									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-								/>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-							</figure>
-						</SoAction>
-					</li>
-				{/each}
-			</ul>
+			{#if has(shown)}
+				<ul class={['gallery__grid', so_o?.grid]}>
+					{#each shown as item, i (item.id)}
+						<li class={itemClass(i)}>
+							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+									<SoImage
+										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										sizes="auto, 100vw"
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={settle ? 'settle' : undefined}
+										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+									/>
+									{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								</figure>
+							</SoAction>
+						</li>
+					{/each}
+				</ul>
+			{/if}
 		</div>
 	</section>
 {/if}
@@ -204,7 +207,8 @@
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
-	:where(.gallery__item--lead) :global(.gallery__image) {
+	/* A pair is two pictures at one shape, the large picture's, so neither leaves a gap beside the other. */
+	:where(.gallery__item--lead, .gallery__item--side) :global(.gallery__image) {
 		aspect-ratio: 3 / 2;
 	}
 	/* On a phone a last odd picture takes the whole row, so it takes the large picture's shape too. */
@@ -242,14 +246,13 @@
 		.gallery__item:where(.gallery__item--span-3) {
 			grid-column: span 3;
 		}
-		/* Two pictures side by side, the large one and a smaller one, level along their top edge: with nothing above it
-		   to rule off, the smaller one drops its rule. */
+		/* Two pictures side by side as an even pair, the same shape and height: with nothing above it to rule off, the
+		   second drops its rule. */
 		:where(.gallery--shape-pair) .gallery__item--lead {
-			grid-column: span 7;
+			grid-column: span 6;
 		}
 		:where(.gallery--shape-pair) .gallery__item--side {
-			grid-column: span 5;
-			align-self: start;
+			grid-column: span 6;
 			padding-block-start: 0;
 			border-block-start: 0;
 		}

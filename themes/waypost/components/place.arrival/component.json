@@ -2,7 +2,7 @@
 	"componentId": "place.arrival",
 	"contractVersion": 1,
 	"name": "Arrival and location",
-	"description": "How to get there, in text first: an address and a ruled list of ways to arrive (by road, by rail, on foot, parking, step-free access) on a sand panel, with an optional directions button, beside a picture or quiet contour artwork. The arrival information never depends on a map or a script. Use for a hotel, rental, tour meeting point, sales suite or property viewing.",
+	"description": "How to get there, in text first: an address and a ruled list of ways to arrive (by road, by rail, on foot, parking, step-free access) on a sand panel, with an optional directions button, beside a picture when there is one. Without a picture the panel spans the band, with nothing standing in for a map. The arrival information never depends on a map or a script. Use for a hotel, rental, tour meeting point, sales suite or property viewing.",
 	"category": "content",
 	"tags": [
 		"location",
@@ -147,6 +147,9 @@
 					"kind": "element",
 					"id": "figure",
 					"tag": "figure",
+					"when": {
+						"$prop": "image"
+					},
 					"children": [
 						{
 							"kind": "text",
@@ -294,7 +297,7 @@
 			"type": "string",
 			"label": "Note under the picture",
 			"default": "",
-			"description": "A small line, for example about where the map is or what it shows."
+			"description": "A small line, for example about where the map is or what it shows. It follows the picture, or the panel when there is no picture."
 		},
 		"image": {
 			"type": "image",
@@ -303,12 +306,13 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A picture of the entrance, the approach or the area. Without one, the section draws contour artwork."
+			"description": "A picture of the entrance, the approach or the area. Without one, the panel spans the band and nothing stands in for the picture."
 		},
 		"caption": {
 			"type": "string",
 			"label": "Picture caption",
-			"default": ""
+			"default": "",
+			"description": "Shown under the picture, and only when there is one."
 		}
 	},
 	"parts": {
