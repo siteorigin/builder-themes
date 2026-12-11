@@ -1,0 +1,192 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"beside-with-actions": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"beside-no-lead": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"lead": "",
+			"note": ""
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"brand-beside": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"variants": {
+			"tone": "brand",
+			"layout": "start"
+		}
+	},
+	"inverse-actions": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"no-note-one-action": {
+		"props": {
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/consult"
+			},
+			"note": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"eyebrow": "Independent advisers to owner-managed businesses across the north of England",
+			"heading": "A considered, independent view of the decisions that growth puts in front of the owner of an established business",
+			"lead": "We work alongside owners through the decisions that matter most: how to price new work, when to hire, how much cash to hold and which services to stop offering. Every engagement has a fixed scope, a named adviser and a written summary, so you always know what you are paying for and what you have got.",
+			"note": "The first conversation is free and lasts forty-five minutes. We will tell you plainly if we are not the right firm for what you need."
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"long-copy-stacked": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"heading": "A considered, independent view of the decisions that growth puts in front of the owner of an established business",
+			"note": "The first conversation is free and lasts forty-five minutes. We will tell you plainly if we are not the right firm for what you need."
+		}
+	},
+	"law-firm": {
+		"props": {
+			"eyebrow": "Alder Practice",
+			"heading": "We act for people and families, not for the other side",
+			"lead": "Wills, property and family matters handled by a named solicitor, with a fixed fee quoted in writing before any work begins.",
+			"primaryLabel": "Contact the firm",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "Sending an enquiry does not create a client relationship. Please do not include confidential detail."
+		}
+	},
+	"japanese": {
+		"props": {
+			"primaryLabel": "ご相談はこちら",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"eyebrow": "私たちの進め方",
+			"heading": "今の事業規模に合った、実務的な助言",
+			"lead": "最初に事業の現状をうかがい、最後に調査結果と次の一手を文書にまとめてお渡しします。",
+			"note": "初回のご相談は無料です。"
+		},
+		"lang": "ja"
+	},
+	"rtl": {
+		"props": {
+			"primaryLabel": "ناقش احتياجاتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			},
+			"eyebrow": "طريقة عملنا",
+			"heading": "نصائح تناسب حجم عملك اليوم",
+			"lead": "تبدأ كل مهمة بحوار حول ما يجري في العمل، وتنتهي بملخص مكتوب لما وجدناه وما نقترح فعله بعد ذلك.",
+			"note": "المحادثة الأولى مجانية دون أي التزام."
+		},
+		"lang": "ar"
+	}
+}

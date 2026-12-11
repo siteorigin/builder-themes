@@ -1,0 +1,456 @@
+{
+	"first-open-rich": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"question": "What does a scope include?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We scope each engagement in writing. The scope names:"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "the questions we will answer"
+									}
+								],
+								[
+									{
+										"text": "what we need from you, and by when"
+									}
+								],
+								[
+									{
+										"text": "the fee, and what is outside it"
+									}
+								]
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Read the "
+								},
+								{
+									"text": "engagement terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								},
+								{
+									"text": " before you decide."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "How is the work priced?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each engagement is scoped in writing before it starts, with a fixed fee or a day rate agreed up front."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "c",
+					"question": "Who do you work with?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Owner-managed businesses that are growing and need senior advice without hiring full time."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over several lines on a phone to show how the rail holds it",
+			"lead": "A longer passage of three or four sentences to show how the rail holds more text than its default. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "l1",
+					"question": "A much longer question that runs over two or three lines on a phone, to show how the numbered row holds it without crowding its toggle?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer answer that runs to several sentences to show how the opened row holds more text than its default. It names a figure such as 1,250 and a second clause, so wrapping is visible at every width. Nothing here describes a real firm, and the answer is bounded to a comfortable measure."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "l2",
+					"question": "A short one?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "o",
+					"question": "Is there only one question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, and the section still holds together with a single row."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"twelve-items": {
+		"props": {
+			"items": [
+				{
+					"id": "m0",
+					"question": "Question number 1 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 1, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m1",
+					"question": "Question number 2 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 2, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m2",
+					"question": "Question number 3 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 3, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m3",
+					"question": "Question number 4 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 4, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m4",
+					"question": "Question number 5 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 5, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m5",
+					"question": "Question number 6 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 6, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m6",
+					"question": "Question number 7 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 7, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m7",
+					"question": "Question number 8 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 8, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m8",
+					"question": "Question number 9 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 9, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m9",
+					"question": "Question number 10 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 10, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m10",
+					"question": "Question number 11 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 11, a sentence or two long."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "m11",
+					"question": "Question number 12 about how the firm works and what it needs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer to question 12, a sentence or two long."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"muted-set": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {}
+	},
+	"law": {
+		"props": {
+			"eyebrow": "Before you call",
+			"heading": "What to expect from a first meeting",
+			"lead": "Sending a message does not create a client relationship. Please leave out confidential detail until we have confirmed we can act.",
+			"items": [
+				{
+					"id": "l1",
+					"question": "Do you charge for a first meeting?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The first call is free and lasts up to twenty minutes. If we go further, we confirm the fee basis in writing before any work begins."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "l2",
+					"question": "Which matters do you not take on?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We do not act in criminal defence or immigration matters. If yours falls outside our practice areas we will point you to someone who can help."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "l3",
+					"question": "How quickly will I hear back?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We reply to every enquiry within two working days."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "よくある質問",
+			"heading": "ご相談の前に",
+			"lead": "進め方、準備していただくもの、料金についてお答えします。",
+			"items": [
+				{
+					"id": "j1",
+					"question": "最初の相談はどのように始まりますか。",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "まず短い面談で事業の状況と課題、望ましい成果をうかがい、その後、お手伝いできるかどうかを書面でお知らせします。"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "j2",
+					"question": "料金はどのように決まりますか。",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "作業を始める前に範囲を書面で定め、固定報酬または日額を事前にお伝えします。"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "أسئلة",
+			"heading": "قبل أن تتواصل معنا",
+			"lead": "إجابات مباشرة عن طريقة عملنا وما نحتاجه منك وكيف تُسعَّر الأعمال.",
+			"items": [
+				{
+					"id": "r1",
+					"question": "كيف يبدأ الارتباط؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يبدأ بمحادثة تمهيدية قصيرة دون مقابل نسأل فيها عن النشاط وما يعيقه وما النتيجة المرجوّة."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "r2",
+					"question": "كيف تُحسب الأتعاب؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يُحدَّد نطاق كل ارتباط كتابةً قبل أن يبدأ، مع أتعاب ثابتة أو أجر يومي متفق عليه مسبقًا."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,268 @@
+{
+	"picture": {
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "A ledger, calculator and pen on a desk"
+			}
+		}
+	},
+	"picture-plain": {
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "A ledger, calculator and pen on a desk"
+			}
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"picture-stacked": {
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "A ledger, calculator and pen on a desk"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"picture-inverse": {
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "A ledger, calculator and pen on a desk"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-picture-plain": {
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			}
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"no-actions": {
+		"props": {
+			"image": {
+				"assetId": "@media:planning-table",
+				"alt": "A planning table with drawings"
+			}
+		}
+	},
+	"no-caption-no-title": {
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"caption": "",
+			"frameTitle": "",
+			"image": {
+				"assetId": "@media:planning-table",
+				"alt": "A planning table with drawings"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"caption": "",
+			"image": {
+				"assetId": "@media:technical-drawings",
+				"alt": "Technical drawings on a bench"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"eyebrow": "Management reporting for owner-managed businesses across the north of England",
+			"heading": "A monthly summary of cash, margin and the three things that changed, written so that the owner can read it before the first meeting of the day",
+			"lead": "Every month we send a short written summary: where cash stands, how margin moved by service line, what is due to HMRC and when, and the one decision we think you should make before the next report. We go through it with you by phone if you would like to, and we never send a report we would not be happy to explain.",
+			"frameTitle": "Monthly summary for a sample business with a very long name, March",
+			"caption": "A sample summary. The business, the names and every figure in it are illustrative and do not describe a real client.",
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "A ledger on a desk"
+			}
+		}
+	},
+	"engineering": {
+		"props": {
+			"eyebrow": "Stonebridge Engineering",
+			"heading": "An inspection record with every batch",
+			"lead": "Measured dimensions are logged against the drawing and supplied with the parts, ready for your goods-in team.",
+			"primaryLabel": "Request a quotation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"frameTitle": "Inspection record, sample",
+			"caption": "A sample record. Part numbers and measurements are illustrative.",
+			"image": {
+				"assetId": "@media:inspection-bench",
+				"alt": "Parts laid out on an inspection bench"
+			}
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "月次報告",
+			"heading": "五分で読める月次の数字",
+			"lead": "現金、利益率、前月からの変化を一枚にまとめ、平易な言葉で第五営業日にお届けします。",
+			"primaryLabel": "サンプルを見る",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"frameTitle": "月次サマリー（サンプル）",
+			"caption": "サンプルです。企業名や数字は架空のものです。",
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "元帳と電卓が置かれた机"
+			}
+		},
+		"lang": "ja"
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "التقارير",
+			"heading": "أرقام نهاية الشهر تقرؤها في خمس دقائق",
+			"lead": "ملخص من صفحة واحدة عن السيولة والهامش وما تغير منذ الشهر الماضي، بلغة واضحة.",
+			"primaryLabel": "اطلع على نموذج",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"frameTitle": "ملخص شهري، نموذج",
+			"caption": "نموذج توضيحي: الأسماء والأرقام افتراضية.",
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "دفتر حسابات على مكتب"
+			}
+		},
+		"lang": "ar"
+	},
+	"split-wide-copy": {
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "A ledger on a desk"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-wide-heading": {
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "A ledger on a desk"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	}
+}

@@ -10,6 +10,7 @@
  */
 import type { AuthoredPack } from '@catalogue/pack';
 import { BUNDLED_THEMES } from './bundled';
+import { BRAMWELL_PACK } from './bramwell';
 import { BROADSHEET_PACK } from './broadsheet';
 import { CRUET_PACK } from './cruet';
 import { FOUNDATION_PACK } from './foundation';
@@ -34,6 +35,7 @@ export const IN_PROGRESS_THEMES: AuthoredPack[] = [
   OCTAVO_PACK,
   CRUET_PACK,
   TENURE_PACK,
+  BRAMWELL_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */

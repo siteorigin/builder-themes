@@ -1,0 +1,218 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Terms of engagement",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Northline Advisory is engaged by written agreement for a defined scope. This page explains what that agreement covers, how fees are set and what happens if the work changes shape part-way through. It is written to be read once and kept."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Scope and changes"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Every engagement begins with a scope: the questions we will answer, the people we will speak to, and what you will have at the end. If the scope needs to change, we say so before the work does, and agree the change in writing. Figures such as 1,250 hours or 12 weeks are always estimates until stated otherwise."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What you can expect from us"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A named lead who is your first point of contact"
+							}
+						],
+						[
+							{
+								"text": "A written summary at the close of each stage, in plain language"
+							}
+						],
+						[
+							{
+								"text": "Notice before any cost is incurred that was not in the estimate, see our "
+							},
+							{
+								"text": "fee terms",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/fees"
+								}
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "We would rather tell you an engagement is not the right fit than begin it and find out together."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we ask of you"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Access to the people and papers we agree we need"
+							}
+						],
+						[
+							{
+								"text": "A single contact who can make decisions on your side"
+							}
+						],
+						[
+							{
+								"text": "Prompt notice if priorities change"
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Questions about any of this are welcome before you sign, and after."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-eyebrow": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Privacy"
+		}
+	},
+	"stacked-muted": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"law-firm": {
+		"props": {
+			"eyebrow": "Alder Practice",
+			"heading": "Acting for you, and not for you",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We act for individuals and owner-managed businesses in employment, property and dispute matters. We do not act in criminal or immigration matters, and will say so at the first call."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Sending a message through this site does not create a client relationship. Please do not include confidential detail until we have confirmed that we can act."
+						}
+					]
+				}
+			]
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "Policies",
+			"body": []
+		}
+	},
+	"text-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": ""
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "進め方",
+			"heading": "最初の相談から、使える計画まで",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ノースライン・アドバイザリーは、独立して事業を営む方の経営相談に応じています。まず現状と課題について一度お話をうかがい、作業に入る前に範囲を合意します。"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "各案件には担当者を置き、範囲を明記し、終了時に書面で要点をお渡しします。"
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "طريقة العمل",
+			"heading": "من الاستشارة الأولى إلى خطة قابلة للتنفيذ",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تعمل نورثلاين مع أصحاب الأعمال المستقلة الذين تجاوزوا مرحلة الارتجال. نبدأ بمحادثة واحدة حول وضع العمل وما يعيقه، ثم نتفق على نطاق العمل قبل البدء."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "مسؤول مسمى للتواصل"
+							}
+						],
+						[
+							{
+								"text": "ملخص مكتوب في نهاية كل مرحلة"
+							}
+						]
+					]
+				}
+			]
+		}
+	}
+}
