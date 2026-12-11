@@ -8,7 +8,8 @@
 	 *
 	 * Services that name the same category are listed together under it, in the order each is first named; services
 	 * that name none come first, under the section's own heading. A service's badges are the words between the commas of
-	 * its Badges field.
+	 * its Badges field. A service with nothing to show is left out, and a menu with none is left out of the page; the
+	 * editor's Edit (so_editing) keeps them, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -25,6 +26,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -32,22 +34,29 @@
 		class: className = ''
 	} = $props();
 
-	/** Each category's heading sits one level below the section's (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * Each category's heading sits one level below the section's (Heading 6 at most), so the outline skips none; with no
+	 * section heading the categories take its level themselves.
+	 */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/** A service's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
 	const badges = (tags) => words(tags).split(/[,،，、]/).map(words).filter(Boolean);
+	/** A service with words of its own to show: a name, a price, a description, a duration or a badge. */
+	const usable = (item) =>
+		has(words(item?.name)) || has(words(item?.price)) || has(words(item?.description)) || has(words(item?.duration)) || has(badges(item?.tags));
+	/** The services a visitor sees; in the editor's Edit every entry stays, so an empty one can be filled. */
+	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || usable(item)));
 	/**
 	 * The services by category, each category once, in the order the items first name it and spelt as it is there
-	 * ("Mains" and " mains" are one). Items that name none come first. An item with no words of its own shows nothing.
+	 * ("Mains" and " mains" are one). Items that name none come first.
 	 */
 	const groups = $derived.by(() => {
 		const named = [];
 		const plain = { key: '', label: '', items: [] };
-		for (const item of Array.isArray(items) ? items : []) {
-			if (!has(words(item?.name)) && !has(words(item?.price)) && !has(words(item?.description)) && !has(words(item?.duration)) && !has(badges(item?.tags))) continue;
-			const label = words(item.category);
+		for (const item of shown) {
+			const label = words(item?.category);
 			const key = label.toLowerCase();
 			let group = key ? named.find((g) => g.key === key) : plain;
 			if (!group) named.push((group = { key, label, items: [] }));
@@ -60,6 +69,8 @@
 	const books = (item) => has(words(item.linkLabel)) && has(item.link);
 </script>
 
+<!-- A menu with no service to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
+{#if shown.length || so_editing}
 <section
 	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -94,12 +105,11 @@
 												{#if has(words(item.duration))}<span data-so-text={so_text?.('items.duration', item.id)} class={['menu__duration', so_o?.duration]}>{item.duration}</span>{/if}
 												{#if has(words(item.price))}
 													<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. The
-													     qualifier and the price never part; the unit may drop under them when a phone's row is tight. -->
+													     qualifier's last word is held to the price by a no-break space, so "from" and the price never part,
+													     while a long qualifier wraps onto the lines before it; the unit may drop under them when the row is
+													     tight. -->
 													<span class="menu__cost">
-														<span class="menu__amount">
-															{#if has(words(item.qualifier))}<span data-so-text={so_text?.('items.qualifier', item.id)} class="menu__qualifier">{item.qualifier}</span>{/if}
-															<bdi data-so-text={so_text?.('items.price', item.id)} class={['menu__price', so_o?.price]}>{item.price}</bdi>
-														</span>
+														<span class="menu__amount">{#if has(words(item.qualifier))}<span data-so-text={so_text?.('items.qualifier', item.id)} class="menu__qualifier">{item.qualifier}</span>&nbsp;{/if}<bdi data-so-text={so_text?.('items.price', item.id)} class={['menu__price', so_o?.price]}>{item.price}</bdi></span>
 														{#if has(words(item.unit))}<span data-so-text={so_text?.('items.unit', item.id)} class="menu__unit">{item.unit}</span>{/if}
 													</span>
 												{/if}
@@ -115,7 +125,7 @@
 												</ul>
 											{/if}
 											{#if books(item)}
-												<SoLink link={item.link} appearance="link" class={['menu__book', so_o?.book]}><span data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</span><span class="so-visually-hidden">: {item.name}</span></SoLink>
+												<SoLink link={item.link} appearance="text" class={['menu__book', so_o?.book]}><span data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</span><span class="so-visually-hidden">: {item.name}</span></SoLink>
 											{/if}
 										</div>
 									{/if}
@@ -130,29 +140,31 @@
 		{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['menu__more', so_o?.more]}>{linkLabel}</SoLink>{/if}
 	</div>
 </section>
+{/if}
 
 <style>
+	.menu {
+		--menu-quiet: var(--so-color-muted);
+		--menu-rule: var(--so-color-border);
+		padding-block: var(--so-space-section);
+	}
+
 	/* Each tone paints its ground; the quiet text, hairline and dotted leader follow it. */
-	:where(.menu--tone-default) {
+	.menu:where(.menu--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.menu--tone-muted) {
+	.menu:where(.menu--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.menu--tone-inverse) {
+	.menu:where(.menu--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		--menu-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		--menu-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 	}
 
-	.menu {
-		--menu-quiet: var(--so-color-muted);
-		--menu-rule: var(--so-color-border);
-		padding-block: var(--so-space-section);
-	}
 
 	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
 	.menu__intro {
@@ -259,24 +271,31 @@
 		justify-content: space-between;
 		gap: var(--so-space-md);
 	}
-	/* The name, then a dotted leader that runs out to the terms (it stops short of them, and hides on a phone). */
+	/* The name, then a dotted leader that runs out to the terms (it stops short of them, and hides on a phone). The
+	   leader is the name's line or nothing: when the name wraps, or leaves less than a hand's width of room, the leader
+	   wraps to a line of its own under the name, which takes no height and is clipped, so no stub of dots is left on
+	   a line the terms are not on. */
 	.menu__title {
 		display: flex;
 		flex: 1 1 auto;
+		flex-wrap: wrap;
 		align-items: baseline;
-		gap: var(--so-space-xs);
+		gap: 0 var(--so-space-xs);
 		min-width: 0;
+		overflow-y: clip;
 	}
 	.menu__name {
 		font-weight: var(--so-text-button-weight);
 		min-width: 0;
+		overflow-wrap: break-word;
 	}
+	/* Drawn 0.35em above the name's baseline, its margins giving back all its height, so on a line of its own it sits
+	   below the name's box and out of sight. */
 	.menu__leader {
 		flex: 1 1 var(--so-space-lg);
-		align-self: end;
+		align-self: start;
 		min-width: var(--so-space-lg);
-		position: relative;
-		inset-block-end: 0.35em;
+		margin-block: calc(1lh - 0.35em - 2px) calc(0.35em - 1lh);
 		border-block-end: 2px dotted color-mix(in srgb, currentColor 34%, transparent);
 	}
 	.menu__terms {
@@ -293,12 +312,13 @@
 		line-height: var(--so-text-small-line-height);
 		text-align: end;
 	}
+	/* The cost takes one width in every row, so the durations beside it stand in one column down the list. A longer
+	   one puts its unit under the price, kept to the end, and a long qualifier wraps onto lines before it; the price
+	   never breaks, and one wider than the column widens it rather than spill. */
 	.menu__cost {
-		min-width: 7rem;
+		inline-size: 11rem;
+		min-inline-size: min-content;
 		text-align: end;
-	}
-	.menu__amount {
-		white-space: nowrap;
 	}
 	/* The words either side of the price are quiet and smaller, a word space from it: "from" before it, "per session"
 	   after it. */
@@ -348,15 +368,14 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	/* The row's own way in: the theme's arrow text link at the small size, a fingertip tall, its words on the box's
+	   middle; the negative margin gives the height back so the row keeps its rhythm. */
 	:global(.menu__book) {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-width: 2.75rem;
-		min-height: 2.75rem;
+		margin-block: min(0px, calc((1lh - 2.75rem) / 2));
 		margin-inline-start: auto;
+		padding-block: max(0px, calc((2.75rem - 1lh) / 2));
 		font-size: var(--so-text-small-size);
-		font-weight: var(--so-text-button-weight);
+		line-height: var(--so-text-small-line-height);
 	}
 	.menu__note {
 		max-width: 40rem;
@@ -376,9 +395,15 @@
 
 	/*
 	 * A phone: the price sits beside the name, with its qualifier, its unit and the duration, so nothing that
-	 * belongs to a service drifts from it. The leader would only crowd the name, so it goes.
+	 * belongs to a service drifts from it. A name too long for one line beside its terms takes the row's width, and the
+	 * terms go under it at the end, rather than squeezing the name into a narrow column. The leader would only crowd
+	 * the name, so it goes.
 	 */
 	@media (max-width: 767.98px) {
+		.menu__head {
+			flex-wrap: wrap;
+			row-gap: var(--so-space-2xs);
+		}
 		.menu__leader {
 			display: none;
 		}
@@ -386,12 +411,13 @@
 			flex-direction: column;
 			align-items: flex-end;
 			gap: 0;
+			margin-inline-start: auto;
 			text-align: end;
 		}
 		/* Wide enough for "£65 per session" on one line; a longer price and unit put the unit on the line under it. */
 		.menu__cost {
 			order: -1;
-			min-width: 0;
+			inline-size: auto;
 			max-inline-size: 9rem;
 		}
 		.menu__duration {

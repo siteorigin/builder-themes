@@ -7,7 +7,8 @@
 	 * prepare; across a page's width the whens take a column of their own before the line, like an itinerary's times.
 	 * Beside the heading puts the introduction in a rail at the start; Across sets three or four short stages side by side
 	 * from desktop, their notes on one line at the foot. A closing action follows the last stage. The numbers are the
-	 * list's own (an ordered list), drawn in a marker; a step may give an icon instead.
+	 * list's own (an ordered list), drawn in a marker; a step may give an icon instead. A stage with nothing to show is
+	 * left out, and steps with none are left out of the page; the editor's Edit (so_editing) keeps them, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -27,6 +28,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -35,9 +37,16 @@
 		class: className = ''
 	} = $props();
 
-	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none; with no
+	 * section heading the titles take its level themselves.
+	 */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	/** A stage with something to show: a when, a title, words or a note. */
+	const usable = (step) => has(step?.when) || has(step?.title) || has(step?.description) || has(step?.note);
+	/** The stages a visitor sees, numbered among themselves; in the editor's Edit every stage stays, so an empty one can be filled. */
+	const shown = $derived((Array.isArray(steps) ? steps : []).filter((step) => so_editing || usable(step)));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -45,6 +54,9 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- Steps with no stage to show are left out of the page, introduction and action and all; in Edit they stay to be
+     filled. -->
+{#if shown.length || so_editing}
 <section
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -59,12 +71,12 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(steps) || has(actionLabel)}
+		{#if shown.length || has(actionLabel)}
 			<div class={['steps__body', so_o?.body]}>
-				{#if has(steps)}
+				{#if shown.length}
 					<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
-					<ol role="list" class={['steps__list', steps.some((step) => has(step.note)) && 'steps__list--noted', steps.some((step) => has(step.when)) && 'steps__list--timed']}>
-						{#each steps as step, i (step.id)}
+					<ol role="list" class={['steps__list', shown.some((step) => has(step.note)) && 'steps__list--noted', shown.some((step) => has(step.when)) && 'steps__list--timed']}>
+						{#each shown as step, i (step.id)}
 							<li class={['steps__step', has(step.note) && 'steps__step--noted']}>
 								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
 									{#if showIcons && has(step.icon)}<SoIcon name={step.icon} />{:else}<span class="steps__number" aria-hidden="true">{i + 1}</span>{/if}
@@ -95,6 +107,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 /* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
@@ -214,6 +227,7 @@
 		/* The same accent wash as the hero's fact tiles: the steps and the practical strip read as one family. */
 		color: var(--so-color-brand-strong);
 		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
 		border: 1px solid color-mix(in srgb, var(--so-color-brand) 30%, transparent);
 		border-radius: calc(var(--so-radius-lg) * 4);
 		font-size: var(--so-text-lead-size);
@@ -415,10 +429,12 @@
 				grid-row: 2;
 				padding-block-start: 0;
 			}
+			/* The notes in the row share one height, the tallest's, their words at the top, so the cells end on one line. */
 			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__note {
 				grid-column: 1;
 				grid-row: 3;
-				align-self: start;
+				align-self: stretch;
+				justify-content: start;
 			}
 			:where(.steps--layout-row .steps__list:has(> :nth-child(3)):not(:has(> :nth-child(5)))) .steps__step:where(:not(:last-child))::after {
 				inset-block: calc(var(--steps-marker) / 2 - 0.5px) auto;

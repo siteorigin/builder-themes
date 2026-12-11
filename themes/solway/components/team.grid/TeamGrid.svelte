@@ -8,6 +8,8 @@
 	 * beside the name, so three people are not three screens and no name sits a portrait's height below another's. The profile layout sets one person's portrait beside their name, then the same
 	 * practical details as one framed panel, then the full biography, for a solo practice or a lead practitioner. Every
 	 * detail leaves cleanly when it is empty; a person without a portrait starts with their name, with no empty frame.
+	 * A person with nothing to show is left out, and a team with no one is left out of the page; the editor's Edit
+	 * (so_editing) keeps them, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -24,6 +26,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -33,15 +36,22 @@
 	} = $props();
 
 	const uid = $props.id();
-	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
-	/** Up to four per row, never more columns than people, so three people do not leave a gap. */
-	const count = $derived(Math.min(Array.isArray(people) ? people.length : 0, 4));
+	/** Each person's name sits one level below the section's heading (Heading 6 at most); with
+	 * the section's heading cleared it takes that heading's level itself, so the outline skips none either way. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	/** A portrait is shown when something names it: its own description, or else the person's name. */
-	const pictures = (person) => has(person.portrait) && (has(person.portrait?.alt) || has(person.name));
-	const pictured = $derived(Array.isArray(people) ? people.filter(pictures).length : 0);
+	const pictures = (person) => has(person?.portrait) && (has(person.portrait?.alt) || has(person.name));
+	/** A person with something to show: a name, a role, words, a detail or a portrait. */
+	const usable = (person) =>
+		has(person?.name) || has(person?.role) || has(person?.bio) || has(person?.credentials) || has(person?.focus) || has(person?.days) || pictures(person);
+	/** The people a visitor sees; in the editor's Edit every entry stays, so an empty one can be filled. The count and
+	 * the portrait classes are taken from this one list. */
+	const shown = $derived((Array.isArray(people) ? people : []).filter((person) => so_editing || usable(person)));
+	/** Up to four per row, never more columns than people, so three people do not leave a gap. */
+	const count = $derived(Math.min(shown.length, 4));
+	const pictured = $derived(shown.filter(pictures).length);
 	/** Portraits for everyone, for no one, or for some: only cards alike share their rows. */
-	const portraits = $derived(pictured === 0 ? 'none' : pictured === people.length ? 'all' : 'some');
+	const portraits = $derived(pictured === 0 ? 'none' : pictured === shown.length ? 'all' : 'some');
 	const profile = $derived(variant_layout === 'profile');
 </script>
 
@@ -70,6 +80,8 @@
 	</div>
 {/snippet}
 
+<!-- A team with no one to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
+{#if shown.length || so_editing}
 <section
 	class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, `team--count-${count}`, `team--portraits-${portraits}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -84,10 +96,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['team__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(people)}
+		{#if shown.length}
 			<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
 			<ul role="list" class={['team__grid', so_o?.grid]}>
-				{#each people as person (person.id)}
+				{#each shown as person (person.id)}
 					{@const named = has(person.link) && has(person.linkLabel) && has(person.name)}
 					{@const nameLinked = has(person.link) && !has(person.linkLabel) && has(person.name)}
 					{@const facts = has(person.focus) || has(person.days)}
@@ -128,6 +140,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 /* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
@@ -463,13 +476,14 @@
 	/* The compact card: a small square portrait (the theme's 1:1 for a small team entry) beside the name and role, the
 	   words and the foot the full width beneath. In a narrow place every card is compact, so three people are not three
 	   screens; where only some people have portraits it is compact at every width, so no one's name sits a portrait's
-	   height below another's, and a person without one starts with the name. Each card ends with its own content. */
+	   height below another's, and a person without one starts with the name. The cards of a row still stretch to one
+	   height: the head, the words and the foot each take a row of the list's grid (a subgrid, as the cards alike do),
+	   so the words share a height and the tinted feet start and end on one line. */
 	.team__member:where(.team--layout-default.team--portraits-some *) {
 		display: grid;
-		grid-row: auto;
-		grid-template-rows: none;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
 		grid-template-columns: 4.5rem minmax(0, 1fr);
-		align-self: start;
 	}
 	.team__member:where(.team--layout-default.team--portraits-some .team__member--unpictured) {
 		grid-template-columns: minmax(0, 1fr);
@@ -502,11 +516,12 @@
 	}
 	.team__body:where(.team--layout-default.team--portraits-some *) {
 		grid-column: 1 / -1;
+		grid-row: 2;
 		padding: var(--so-space-md);
 	}
 	.team__visit:where(.team--layout-default.team--portraits-some *) {
 		grid-column: 1 / -1;
-		grid-row: auto;
+		grid-row: 3;
 		grid-template-rows: none;
 		padding: var(--so-space-sm) var(--so-space-md);
 	}
@@ -627,28 +642,24 @@
 	:where(.team--layout-profile) .team__credentials {
 		max-inline-size: none;
 	}
-	/* The panel: a white card with a hairline, the details side by side when there is room for two 12rem columns, the
-	   way in on its own line under a hairline. */
+	/* The panel: a white card with a hairline, the details side by side when there is room for each to be 12rem wide
+	   (sharing the whole width, however many there are), the way in on its own line under a hairline. */
 	.team__visit:where(.team--layout-profile *) {
 		grid-template-rows: none;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-		column-gap: var(--so-space-lg);
+		grid-template-columns: minmax(0, 1fr);
 		padding: var(--so-space-md) var(--so-space-lg);
 		border: 1px solid var(--so-color-border);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	/* In the panel the details sit side by side as its own grid's items. */
 	.team__facts:where(.team--layout-profile *) {
-		display: contents;
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm) var(--so-space-lg);
 	}
 	.team__fact:where(.team--layout-profile *) {
-		grid-row: auto;
-	}
-	/* One detail alone takes the panel's whole width. */
-	.team__fact:where(.team--layout-profile .team__fact:only-child) {
-		grid-column: 1 / -1;
+		flex: 1 1 12rem;
 	}
 	:where(.team--layout-profile .team__visit) :global(.team__link--way) {
 		grid-column: 1 / -1;
@@ -693,6 +704,11 @@
 		}
 		:where(.team--layout-profile) :is(.team__head, .team__visit, .team__body) {
 			grid-column: -2;
+		}
+		/* Beside the portrait the panel fills its column, so a wide band has no empty third beside it; the biography
+		   under it keeps its reading measure. */
+		.team__visit:where(.team--layout-profile .team__member--pictured *) {
+			max-inline-size: none;
 		}
 		.team__head:where(.team--layout-profile *) {
 			align-self: start;

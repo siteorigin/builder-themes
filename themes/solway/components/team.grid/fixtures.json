@@ -1082,6 +1082,127 @@
 			"daysLabel": "الأيام"
 		}
 	},
+	"blank-records": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-blank-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "",
+					"role": "",
+					"bio": "",
+					"credentials": "",
+					"focus": "",
+					"days": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam Reid beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"focus": "Getting back to sport and activity",
+					"days": "Tuesday to Saturday",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-blank-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "",
+					"role": "",
+					"bio": "",
+					"credentials": "",
+					"focus": "",
+					"days": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-one-to-show": {
+		"props": {
+			"lead": "A heading with only blank records under it is left out of the page.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "",
+					"role": "",
+					"bio": "",
+					"credentials": "",
+					"focus": "",
+					"days": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "",
+					"role": "",
+					"bio": "",
+					"credentials": "",
+					"focus": "",
+					"days": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"empty": {
 		"props": {
 			"lead": "",

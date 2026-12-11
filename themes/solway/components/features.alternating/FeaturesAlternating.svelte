@@ -2,7 +2,9 @@
 	/**
 	 * Alternating rows: a service paired with a human photograph, the sides taking turns down the page. Each row is the
 	 * name and what the service is, the practical details (who it suits, how long, what format) and one action. A row
-	 * without a picture keeps its copy in a reading column of its own, so no empty half is left behind.
+	 * without a picture keeps its copy in a reading column of its own, so no empty half is left behind. A row with
+	 * nothing to show is left out, and a section with none is left out of the page; the editor's Edit (so_editing) keeps
+	 * them, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -19,6 +21,7 @@
 		variant_tone = 'default',
 		variant_shape = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -27,9 +30,16 @@
 		class: className = ''
 	} = $props();
 
-	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Each row's title sits one level below the section's heading (Heading 6 at most); with the section's heading
+	 * cleared it takes that heading's level itself, so the outline skips none either way. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	/** A row with something to show: a name, words, a picture, a detail or an action. */
+	const usable = (item) =>
+		has(item?.eyebrow) || has(item?.title) || has(item?.text) || has(item?.suits) || has(item?.duration) ||
+		has(item?.format) || has(item?.image) || (has(item?.linkLabel) && has(item?.link));
+	/** The rows a visitor sees; in the editor's Edit every entry stays, so an empty one can be filled. */
+	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || usable(item)));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -41,6 +51,8 @@
 	<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 {/snippet}
 
+<!-- A section with no row to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
+{#if shown.length || so_editing}
 <section
 	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -55,9 +67,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if shown.length}
 			<ul class={['alternating__rows', so_o?.rows]}>
-				{#each items as item (item.id)}
+				{#each shown as item (item.id)}
 					{@const pictureFirst = item.side === 'start' && has(item.image)}
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !has(item.image) && 'alternating__row--text', so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if pictureFirst}{@render picture(item)}{/if}
@@ -89,6 +101,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 /* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */

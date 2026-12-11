@@ -252,7 +252,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               lead: 'Five classes, on the mat and on the reformer. Each says who it suits, how long it is and what level it expects, in words.',
               suitsLabel: 'Who it suits',
               items: classRows()
-            }, { variant: { layout: 'list' } }),
+            }, { variant: { layout: 'list', tone: 'muted' } }),
             'items',
             {
               query: classQuery,
@@ -281,7 +281,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
                 actionLabel: 'See the full timetable',
                 actionLink: pageLink('timetable')
               },
-              { variant: { tone: 'muted', layout: 'week' } }
+              { variant: { layout: 'week' } }
             ),
             'items',
             {
@@ -346,7 +346,8 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             'layout.section',
             {},
             {
-              variant: { tone: 'muted', spacing: 'compact' },
+              // Standard spacing on the page's own ground: the panel joins the steps' band above, as on the counselling home.
+              variant: {},
               slots: { content: [b.place('block.facts', { heading: 'The practical details', items: FIRST_CLASS_FACTS }, { variant: { layout: 'grid' } })] }
             }
           );
@@ -366,7 +367,9 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             altLabel: `Call ${PHONE_TEXT}`,
             altLink: PHONE_LINK
           });
-          return [hero, newHere, classGuide, beginnerTimes, teachers, passes, steps, facts, closing];
+          // The beginner timetable straight after the welcome for newcomers: what a beginner can come to, and when, before the
+          // full guide to every class.
+          return [hero, newHere, beginnerTimes, classGuide, teachers, passes, steps, facts, closing];
         }
       ),
 
@@ -437,7 +440,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { tone: 'muted', layout: 'list' } }
+          { variant: { tone: 'muted' } }
         ),
         b.place(
           'content.media',
@@ -450,12 +453,27 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             ],
             points: [],
             image: sampleImage('studio-reformer'),
-            actionLabel: 'Ask which to try',
+            actionLabel: '',
             actionLink: pageLink('book'),
             linkLabel: ''
           },
           { variant: { layout: 'media-end' } }
-        )
+        ),
+        // The timetable ends as every other page does, on the one appointment panel, with the number a tap away.
+        b.place('cta.banner', {
+          eyebrow: 'Not sure where to start?',
+          heading: 'Ask which class suits you',
+          lead: 'Tell us whether you are new to it and which days suit you, and we will suggest a class to begin with.',
+          primaryLabel: 'Enquire about classes',
+          primaryLink: pageLink('book'),
+          secondaryLabel: '',
+          facts: [
+            { icon: 'calendar', label: 'Change a class with twelve hours’ notice' }
+          ],
+          altNote: 'Prefer to talk?',
+          altLabel: `Call ${PHONE_TEXT}`,
+          altLink: PHONE_LINK
+        })
       ]),
 
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Passes, memberships and single-class fees at {siteName}.' }, (b) => [

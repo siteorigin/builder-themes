@@ -343,6 +343,16 @@
 					}
 				},
 				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Opening hours",
+					"value": "Monday to Friday, 8:00 am – 6:00 pm\n10 am–2 pm on the first Saturday of each month",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
 					"id": "item-2",
 					"icon": "mail",
 					"label": "Email",
@@ -577,10 +587,67 @@
 			]
 		}
 	},
+	"no-values": {
+		"props": {
+			"heading": "The practical details",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"empty": {
 		"props": {
 			"heading": "",
 			"items": []
+		}
+	},
+	"urgent-short-number": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "If you need help now",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Emergency services",
+					"value": "999",
+					"link": {
+						"type": "tel",
+						"target": "999"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Urgent, but not an emergency",
+					"value": "111",
+					"link": {
+						"type": "tel",
+						"target": "111"
+					}
+				}
+			]
 		}
 	}
 }

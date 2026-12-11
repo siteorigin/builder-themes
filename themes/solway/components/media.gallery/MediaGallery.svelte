@@ -2,7 +2,9 @@
 	/**
 	 * A quiet gallery: every picture on one ratio, in a grid of four across from desktop, three on a tablet and two on
 	 * a phone, each with its caption beneath in small text. The tight layout is a square, closely set contact sheet for
-	 * pictures that speak for themselves. Captions are the picture's own description, never decoration.
+	 * pictures that speak for themselves. Captions are the picture's own description, never decoration. An entry whose
+	 * picture is not chosen yet is left out, and a gallery with none chosen is left out of the page; the editor's Edit
+	 * (so_editing) keeps them, to be filled.
 	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
@@ -23,6 +25,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,8 +37,12 @@
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** The pictures a visitor sees: those chosen. In the editor's Edit every entry stays, so an empty one can be filled. */
+	const shown = $derived((Array.isArray(images) ? images : []).filter((item) => so_editing || has(item?.image)));
 </script>
 
+<!-- A gallery with no picture to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
+{#if shown.length || so_editing}
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -50,9 +57,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(images)}
+		{#if shown.length}
 			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each images as item (item.id)}
+				{#each shown as item (item.id)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
@@ -72,6 +79,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.gallery) {

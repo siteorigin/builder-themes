@@ -68,7 +68,28 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               ],
               image: sampleImage('trainer-strength')
             },
-            { variant: { frame: 'space', layout: 'media-start' } }
+            { variant: { frame: 'space', layout: 'default' } }
+          ),
+          b.place(
+            'team.grid',
+            {
+              eyebrow: 'Your coach',
+              heading: 'Meet Nia',
+              focusLabel: 'Coaches',
+              people: [
+                {
+                  portrait: sampleImage('trainer-portrait', 'Nia Hargreaves, personal trainer, in the studio'),
+                  name: 'Nia Hargreaves',
+                  role: 'Personal trainer and strength coach',
+                  bio: 'I started training in my thirties, mostly because I was tired of feeling stiff at my desk, and I have coached people one to one ever since.\n\nI work with adults of all ages and starting points, many of whom have never thought of themselves as gym people. I explain what we are doing and why, I keep sessions unhurried, and I would rather you leave feeling capable than flattened.\n\nYou will always train with me, never with someone I have handed you to.',
+                  focus: 'Adults new to strength training, or coming back to it',
+                  credentials: '',
+                  linkLabel: 'More about Nia',
+                  link: pageLink('about')
+                }
+              ]
+            },
+            { variant: { tone: 'muted', layout: 'profile' } }
           ),
           b.place(
             'features.grid',
@@ -115,7 +136,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                 }
               ]
             },
-            { variant: { tone: 'muted' } }
+            { variant: { tone: 'default' } }
           ),
           b.place(
             'content.steps',
@@ -161,28 +182,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               actionLink: pageLink('contact'),
               actionStyle: 'primary'
             },
-            { variant: { layout: 'split' }, anchor: 'how-it-works' }
-          ),
-          b.place(
-            'team.grid',
-            {
-              eyebrow: 'Your coach',
-              heading: 'Meet Nia',
-              focusLabel: 'Coaches',
-              people: [
-                {
-                  portrait: sampleImage('trainer-portrait', 'Nia Hargreaves, personal trainer, in the studio'),
-                  name: 'Nia Hargreaves',
-                  role: 'Personal trainer and strength coach',
-                  bio: 'I started training in my thirties, mostly because I was tired of feeling stiff at my desk, and I have coached people one to one ever since.\n\nI work with adults of all ages and starting points, many of whom have never thought of themselves as gym people. I explain what we are doing and why, I keep sessions unhurried, and I would rather you leave feeling capable than flattened.\n\nYou will always train with me, never with someone I have handed you to.',
-                  focus: 'Adults new to strength training, or coming back to it',
-                  credentials: '',
-                  linkLabel: 'More about Nia',
-                  link: pageLink('about')
-                }
-              ]
-            },
-            { variant: { tone: 'muted', layout: 'profile' } }
+            { variant: { layout: 'split', tone: 'muted' }, anchor: 'how-it-works' }
           ),
           b.place(
             'features.grid',

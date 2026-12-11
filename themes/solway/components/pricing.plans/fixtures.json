@@ -606,5 +606,45 @@
 		"props": {
 			"plans": []
 		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "Passes and memberships",
+			"lead": "Every plan below has been cleared.",
+			"plans": [
+				{
+					"id": "c1",
+					"name": "",
+					"badge": "",
+					"description": "",
+					"pricePrefix": "",
+					"price": "",
+					"period": "",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"name": "",
+					"badge": "Most chosen",
+					"description": "",
+					"pricePrefix": "from",
+					"price": "",
+					"period": "per month",
+					"priceNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
 	}
 }

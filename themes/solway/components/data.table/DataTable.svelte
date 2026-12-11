@@ -122,7 +122,7 @@
 		--so-table-cell-padding-inline: var(--so-space-md);
 		--so-table-pin-text: var(--so-color-text);
 	}
-	:where(.data-table--tone-inverse) {
+	.data-table:where(.data-table--tone-inverse) {
 		--so-table-pin-text: var(--so-color-on-inverse);
 	}
 	.data-table__inner {

@@ -2,7 +2,7 @@
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
 	"name": "Passes and memberships",
-	"description": "Class passes, memberships or packages as plain, softly framed panels: each with a name, description, price with its qualifier and a note beside it, what it includes and an action. Nothing is marked as most chosen unless the owner gives one a badge.",
+	"description": "Class passes, memberships or packages as plain, softly framed panels: each with a name, description, price with its qualifier and a note beside it, what it includes and an action. Nothing is marked as most chosen unless the owner gives one a badge. A plan with nothing to show is left out.",
 	"category": "conversion",
 	"tags": [
 		"passes",

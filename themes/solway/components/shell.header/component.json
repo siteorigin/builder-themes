@@ -101,7 +101,7 @@
 			"label": "Action label on a phone",
 			"default": "",
 			"group": "Action",
-			"description": "A shorter label for the action in a phone's header bar, such as Request or Book. Without one, a label longer than 18 characters moves into the open menu on a phone."
+			"description": "A shorter label for the action in a phone's header bar, such as Request or Book. Without one, a label too long for the bar (more than 18 characters, or 8 beside the telephone or search icon) shows its first word there; the full label stays the link's name."
 		},
 		"ctaLink": {
 			"type": "link",
@@ -133,7 +133,7 @@
 			"label": "Telephone number",
 			"default": "",
 			"group": "Action",
-			"description": "The practice number as it should read, shown beside the action on a wide screen with room for it, and as a telephone icon otherwise, so the call link is in the header at every width. It shows only when it also has a link."
+			"description": "The practice number as it should read, shown beside the action on a tablet or wider screen with room for it, and as a telephone icon otherwise, so the call link is in the header at every width. It shows only when it also has a link."
 		},
 		"phoneLink": {
 			"type": "link",

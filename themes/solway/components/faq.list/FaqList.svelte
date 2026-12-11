@@ -4,7 +4,8 @@
 	 * a native disclosure (`details` and `summary`), the whole row the target, with a chevron that turns when it opens;
 	 * it opens with the keyboard and reads correctly without any script, and the answer is set at a comfortable
 	 * measure. Whether the rows are offered to search engines as questions and answers (`structuredData`) is the
-	 * placement's choice, which the Builder reads from it: the markup is the same either way.
+	 * placement's choice, which the Builder reads from it: the markup is the same either way. A question or an answer
+	 * left empty leaves its entry out, and a list with none is left out of the page; the editor's Edit (so_editing) keeps them, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -18,6 +19,7 @@
 		structuredData = true,
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -27,8 +29,20 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Whether rich text says anything: a word in a paragraph, list or table, or a picture. */
+	const said = (value) =>
+		typeof value === 'string'
+			? value.trim() !== ''
+			: Array.isArray(value)
+				? value.some(said)
+				: !!value && typeof value === 'object' && (value.type === 'image' || said(value.text) || said(value.spans) || said(value.items) || said(value.rows));
+	/** The questions a visitor sees: those with both a question and an answer, so no disclosure opens on nothing. In the
+	 * editor's Edit every entry stays, so an empty one can be filled. */
+	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || (has(item?.question) && said(item?.answer))));
 </script>
 
+<!-- A list with no question to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
+{#if shown.length || so_editing}
 <section
 	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -43,9 +57,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if shown.length}
 			<div class={['faq__list', so_o?.list]}>
-				{#each items as item (item.id)}
+				{#each shown as item (item.id)}
 					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
@@ -60,6 +74,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 /* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */

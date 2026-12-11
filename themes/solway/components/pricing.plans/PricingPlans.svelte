@@ -4,7 +4,9 @@
 	 * description, its price with the words before and after it, a note kept beside the price (what it covers, how to
 	 * cancel), what it includes and an action. The plan with a badge is the one the owner marked as most chosen: it takes
 	 * a modifier class, a brand edge and the primary button. Nothing is marked unless the owner does it. Rows of the
-	 * panels share their lines (subgrid), so prices and actions sit level whatever the copy length.
+	 * panels share their lines (subgrid), so prices and actions sit level whatever the copy length. A plan with nothing to
+	 * show is left out, and a section with none is left out of the page; the editor's Edit (so_editing) keeps them, to be
+	 * filled.
 	 */
 
 	import { has } from '../runtime/util.js';
@@ -19,6 +21,7 @@
 		plans,
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -27,8 +30,15 @@
 		class: className = ''
 	} = $props();
 
-	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Each plan's name sits one level below the section's heading (Heading 6 at most); with the section's heading
+	 * cleared it takes that heading's level itself, so the outline skips none either way. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
+	/** A plan with something to show: a name, words, a price, what it includes or an action. */
+	const usable = (plan) =>
+		has(plan?.name) || has(plan?.description) || has(plan?.price) || has(plan?.priceNote) || has(plan?.features) ||
+		has(plan?.actionLabel);
+	/** The plans a visitor sees; in the editor's Edit every entry stays, so an empty one can be filled. */
+	const shown = $derived((Array.isArray(plans) ? plans : []).filter((plan) => so_editing || usable(plan)));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -37,6 +47,8 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- A section with no plan to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
+{#if shown.length || so_editing}
 <section
 	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -51,9 +63,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pricing__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(plans)}
-			<ul class={['pricing__plans', so_o?.grid]} style:--pricing-count={Math.min(plans.length, 4)}>
-				{#each plans as plan (plan.id)}
+		{#if shown.length}
+			<ul class={['pricing__plans', so_o?.grid]} style:--pricing-count={Math.min(shown.length, 4)}>
+				{#each shown as plan (plan.id)}
 					{@const featured = has(plan.badge)}
 					<li class={['pricing__plan', variant_tone !== 'inverse' && 'so-surface', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<div class="pricing__top">
@@ -80,6 +92,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.pricing) {

@@ -120,8 +120,6 @@ const PEOPLE = [
   }
 ] as const;
 
-/** The picture each treatment's page and index row shows: the room it happens in, or who you will see. */
-const TREATMENT_PICTURE: Record<string, string> = { hygiene: 'dental-3', children: 'dental-reception' };
 
 /** The set fees, stated once: the fees list on the New patients page and each treatment's panel both read them. */
 const FEE = { newPatient: '£58', checkup: '£42', child: '£28', hygiene: '£62', fillingFrom: '£75' };
@@ -357,7 +355,8 @@ const TREATMENTS: KitCollection = {
       slug: t.slug,
       terms: { categories: [t.group] },
       excerpt: t.excerpt,
-      featuredImage: sampleRef(TREATMENT_PICTURE[t.slug] ?? 'dental-surgery'),
+      // No picture: the practice has no photograph that tells one treatment from another (the same room down every
+      // row would only push the words aside), so the index reads as a list and each page opens straight on the facts.
       values: {
         suits: t.suits,
         duration: t.duration,
@@ -404,7 +403,16 @@ export const DENTAL_KIT: SiteKit = siteKit(
             ])
           }
         ),
-        // 2. Treatment navigation: the six treatments, each to its own page.
+        // 2. The people who will see you, straight after the opening: the practice opens without a picture, so the faces come next.
+        b.place('team.grid', {
+          eyebrow: 'The team',
+          heading: 'The people you will see',
+          lead: 'Three people look after most visits. You will usually see the same faces each time.',
+          focusLabel: 'Sees people for',
+          daysLabel: 'In the practice',
+          people: PEOPLE.map((p) => ({ id: `person-${p.slug}`, portrait: sampleImage(p.image, `${p.name}, ${p.role.toLowerCase()}, at the practice`), name: p.name, role: p.role, bio: p.how, focus: p.specialisms, days: p.days, credentials: '', linkLabel: `About ${p.name.replace(/^Dr /, '').split(' ')[0]}`, link: entryLink(p.id) }))
+        }, { variant: { tone: 'muted' } }),
+        // 3. Treatment navigation: the six treatments, each to its own page.
         b.place(
           'features.grid',
           {
@@ -426,15 +434,6 @@ export const DENTAL_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'list' } }
         ),
-        // 3. The people who will see you, before the route through a first visit.
-        b.place('team.grid', {
-          eyebrow: 'The team',
-          heading: 'The people you will see',
-          lead: 'Three people look after most visits. You will usually see the same faces each time.',
-          focusLabel: 'Sees people for',
-          daysLabel: 'In the practice',
-          people: PEOPLE.map((p) => ({ id: `person-${p.slug}`, portrait: sampleImage(p.image, `${p.name}, ${p.role.toLowerCase()}, at the practice`), name: p.name, role: p.role, bio: p.how, focus: p.specialisms, days: p.days, credentials: '', linkLabel: `About ${p.name.replace(/^Dr /, '').split(' ')[0]}`, link: entryLink(p.id) }))
-        }, { variant: { tone: 'muted' } }),
         // 4. The new-patient route, as steps, with the facts that go with it.
         b.place(
           'content.steps',
@@ -474,7 +473,8 @@ export const DENTAL_KIT: SiteKit = siteKit(
             ]),
             actionLabel: 'Read the new patient guide',
             actionLink: pageLink('new-patients')
-          }
+          },
+          { variant: { tone: 'muted' } }
         ),
         // 5. The environment: a quiet look at the rooms.
         b.place(
@@ -666,9 +666,10 @@ export const DENTAL_KIT: SiteKit = siteKit(
           ]),
           note: 'Fees are paid at the end of each visit, by card or cash.'
         }),
+        // On the page's own ground, so the note reads as part of the fees above rather than a half-empty band of its own.
         section(
           b,
-          'muted',
+          'default',
           b.place('block.callout', {
             icon: 'info',
             eyebrow: '',

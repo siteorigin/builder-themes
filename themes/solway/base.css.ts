@@ -59,6 +59,12 @@ const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-defaul
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
+/**
+ * A Call to action after a section on the page's own ground: its band is always that ground (its tone colours only its
+ * panel), so the two would otherwise spend two section gaps between the last line above and the panel. The panel joins
+ * the band above, as a same-tone neighbour does, under the same rule for an author's own spacing.
+ */
+const CTA_JOIN = `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], ${EXPLICIT_SPACING})`;
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
@@ -293,9 +299,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Colours come from --so-btn-bg / --so-btn-fg, which the generator sets wherever a button's colours are styled
    (resetting --so-btn-bg-hover), so the hover state follows the colour actually shown. */
 /* Not a text link: one whose target is stretched over a card would shrink to its label mid-press and miss the click. */
-:is(a, button).so-btn:not(.so-btn--text):active { transform: scale(0.98); transition-duration: 80ms; }
-/* Pressing still answers with its colour, without the movement. */
-@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
+/* Only where motion is welcome: with reduced motion, pressing still answers with its colour, without the movement. */
+@media (prefers-reduced-motion: no-preference) { :is(a, button).so-btn:not(.so-btn--text):active { transform: scale(0.98); transition-duration: 80ms; } }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
@@ -468,7 +473,8 @@ ${ALL_PANELS()}
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
-${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+${SAME_TONE},
+${CTA_JOIN} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
 /** Solway's base stylesheet: reset, document defaults and the shared primitives. */

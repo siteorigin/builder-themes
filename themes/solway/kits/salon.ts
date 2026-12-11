@@ -65,7 +65,8 @@ export const SALON_KIT: SiteKit = siteKit(
             ],
             image: sampleImage('salon-hero')
           },
-          { variant: { frame: 'space' } }
+          // Six of twelve columns for the words, so the photograph of the room and the conversation gets the wider half.
+          { variant: { frame: 'space' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }
         ),
         b.place(
           'features.grid',

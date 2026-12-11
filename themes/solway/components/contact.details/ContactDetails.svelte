@@ -39,7 +39,19 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	const directions = $derived(has(words(directionsLabel)) && has(directionsLink));
 	const uid = $props.id();
+	/**
+	 * A clock range: a time ("9", "9am", "10 am", "8:00", "8.30 pm"), a dash or "to", and another time. Split on it, a
+	 * day's hours alternate between the words around the ranges and the ranges themselves.
+	 */
+	const CLOCK_RANGE =
+		/((?<![\p{N}:.])\p{Nd}{1,2}(?:[:.]\p{Nd}{2})?(?:[ \u00a0\u202f]?[AaPp]\.?[Mm]\.?)?(?:[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*|[ \t\u00a0\u202f]+to[ \t\u00a0\u202f]+)\p{Nd}{1,2}(?:[:.]\p{Nd}{2})?(?:[ \u00a0\u202f]?[AaPp]\.?[Mm]\.?)?(?![\p{L}\p{N}:]))/u;
+	const ranges = (time) => String(time).trim().split(CLOCK_RANGE);
+	/** An email address: a mailto: link, or one word with an @ in it. */
+	const emailish = (value, link) => String(link?.href ?? '').startsWith('mailto:') || /^[^\s@]+@[^\s@]+$/.test(words(value));
 </script>
+
+<!-- An email address may break after its @ and before each dot, never mid-word; the text stays the same to copy or hear. -->
+{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{value}{/if}{/snippet}
 
 <section
 	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
@@ -70,7 +82,7 @@
 							<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
 								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
 								{#if has(words(item.label))}<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>{/if}
-								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
+								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render address(item.value, item.link)}</SoLink>
 							</li>
 						{/each}
 					</ul>
@@ -82,7 +94,7 @@
 							{#each rows as row (row.id)}
 								<div class="contact__row">
 									<dt data-so-text={so_text?.('hours.day', row.id)} class="contact__day">{row.day}</dt>
-									<dd data-so-text={so_text?.('hours.time', row.id)} class="contact__time"><bdi>{row.time}</bdi></dd>
+									<dd data-so-text={so_text?.('hours.time', row.id)} class="contact__time"><bdi>{#each ranges(row.time) as part, i (i)}{#if i % 2}<span class="contact__range">{part}</span>{:else}{part}{/if}{/each}</bdi></dd>
 								</div>
 							{/each}
 						</dl>
@@ -184,30 +196,45 @@
 	}
 	.contact__method {
 		display: grid;
-		grid-template-columns: 1.5rem minmax(0, 1fr);
+		grid-template-columns: 2.25rem minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-items: start;
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--sx-rule);
 	}
+	/* The icon on the theme's accent-washed tile, as in the practical facts panel: the same mark wherever practical
+	   facts are listed. */
 	.contact__icon {
 		grid-row: span 2;
 		display: grid;
 		place-items: center;
-		height: 1.5rem;
-		color: var(--so-surface-ink, var(--so-color-brand));
-		font-size: var(--so-text-lead-size);
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
+		color: var(--so-color-brand-strong);
+		font-size: 1.1em;
+	}
+	:where(.contact--tone-inverse) .contact__icon {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
+		color: var(--so-color-accent);
 	}
 	.contact__label {
 		color: var(--sx-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	/* Values at reading weight; a number to call or an address to write to keeps the weight of a thing to tap. As wide
+	   as its words and at the line's start, so a number set left to right still starts where the page's lines do. */
 	:global(.contact__value) {
 		display: block;
+		justify-self: start;
 		padding-block: var(--so-space-xs);
-		font-weight: var(--so-text-button-weight);
 		overflow-wrap: anywhere;
+	}
+	:global(.contact__value:where([href^='tel:'], [href^='mailto:'])) {
+		font-weight: var(--so-text-button-weight);
 	}
 	:global(a.contact__value) {
 		min-height: 2.75rem;
@@ -218,6 +245,7 @@
 	/* The hours: day and time kept together on each row, times set in tabular figures. */
 	.contact__hours {
 		width: 100%;
+		container: contact-hours / inline-size;
 	}
 	.contact__hours-label {
 		margin-block-end: var(--so-space-xs);
@@ -231,10 +259,11 @@
 		border-block-start: 1px solid var(--sx-rule);
 	}
 	/* Day and times keep their sides on every row: a long day wraps within its own column, so the times stay one
-	   right-aligned column down the list. */
+	   right-aligned column down the list. The day always keeps a fair share of the row; hours with more to say wrap
+	   between their words, and each range of times ("10 am–2 pm") stays on one line. */
 	.contact__row {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(min(9rem, 40%), 1fr) minmax(min-content, max-content);
 		align-items: baseline;
 		gap: var(--so-space-xs) var(--so-space-md);
 		padding-block: var(--so-space-md);
@@ -248,7 +277,19 @@
 		margin: 0;
 		color: var(--sx-quiet);
 		text-align: end;
+	}
+	.contact__range {
 		white-space: nowrap;
+	}
+	/* Too narrow for two fair columns (a phone, a sidebar): each row's times sit under its day, at the line's start. */
+	@container contact-hours (max-width: 21rem) {
+		.contact__row {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 0;
+		}
+		.contact__time {
+			text-align: start;
+		}
 	}
 	:global(.contact__directions) {
 		display: inline-flex;

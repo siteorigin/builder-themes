@@ -45,6 +45,7 @@
 		--sx-quiet: var(--so-color-muted);
 		--sx-rule: var(--so-color-border);
 		--sx-panel: var(--so-color-surface);
+		--sx-link: var(--so-color-brand);
 	}
 	:where(.map-block--tone-card) {
 		padding: var(--so-space-md);
@@ -55,6 +56,7 @@
 		--sx-quiet: var(--so-color-muted);
 		--sx-rule: var(--so-color-border);
 		--sx-panel: var(--so-color-surface-alt);
+		--sx-link: var(--so-color-brand);
 	}
 	:where(.map-block--tone-inverse) {
 		padding: var(--so-space-md);
@@ -64,6 +66,7 @@
 		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+		--sx-link: var(--so-color-on-inverse);
 	}
 	.map-block {
 		display: grid;
@@ -74,6 +77,34 @@
 		color: var(--sx-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+	}
+	/* The directions link in the theme's arrow text link: the link colour, no underline, an arrow after its words that
+	   moves on a pointer's hover. The map frame's own styles weigh two classes, so this weighs one more element. */
+	/* design-lint-allow selector-weight: the runtime map frame styles its directions link at two classes, which one class cannot override */
+	:where(.map-block) :global(.so-map__links > a.so-map__directions) {
+		color: var(--sx-link);
+		text-decoration: none;
+	}
+	:where(.map-block) :global(.so-map__directions)::after {
+		content: '\2192';
+		content: '\2192' / '';
+		position: relative;
+		inset-inline-start: 0;
+		margin-inline-start: 0.4em;
+	}
+	:where(.map-block) :global(.so-map__directions:where(:dir(rtl)))::after {
+		content: '\2190';
+		content: '\2190' / '';
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.map-block) :global(.so-map__directions)::after {
+			transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		:where(.map-block) :global(.so-map__directions:where(:hover))::after {
+			inset-inline-start: 3px;
+		}
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */

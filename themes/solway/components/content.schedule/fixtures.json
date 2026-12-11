@@ -735,5 +735,44 @@
 			"items": [],
 			"note": ""
 		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "Class timetable",
+			"lead": "Every session below has been cleared.",
+			"note": "Book through the studio.",
+			"items": [
+				{
+					"id": "c1",
+					"day": "",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"day": "",
+					"time": "",
+					"title": "",
+					"details": "",
+					"place": "",
+					"level": "",
+					"format": "",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/class"
+					}
+				}
+			]
+		}
 	}
 }

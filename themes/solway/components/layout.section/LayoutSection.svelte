@@ -101,8 +101,12 @@
 	:where(.section__container) > :global(*) {
 		min-width: 0;
 	}
+	/* A reading column starts on the content's start edge, where every other section's heading and text start, rather
+	   than centring and floating off the page's rail. */
 	.section__container:where(.section--width-reading .section__container) {
 		max-width: var(--so-container-reading);
+		margin-inline-start: max(0px, calc((100% - var(--so-container-content)) / 2));
+		margin-inline-end: auto;
 	}
 	.section:where(.section--width-full) {
 		padding-inline: 0;

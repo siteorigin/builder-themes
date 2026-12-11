@@ -6,7 +6,8 @@
 	 * format (on the theme's accent-washed icon tiles), and the way in. The link's target covers the whole panel. Each
 	 * detail leaves cleanly when it is empty, so a service with only a name and a sentence is still a complete panel. In
 	 * two columns a lone last panel runs the full width, its foot beside its text. The List layout drops the panels for
-	 * hairline rows, for a long menu of services compared by their details.
+	 * hairline rows, for a long menu of services compared by their details. An entry with nothing to show is left out,
+	 * and a guide with none is left out of the page; the editor's Edit (so_editing) keeps them, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -25,6 +26,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -33,11 +35,18 @@
 		class: className = ''
 	} = $props();
 
-	/** Each service's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/** Each service's title sits one level below the section's heading (Heading 6 at most); with
+	 * the section's heading cleared it takes that heading's level itself, so the outline skips none either way. */
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	const panels = $derived(variant_layout !== 'list');
+	/** A service with something to show: a name, words, a picture or a detail. */
+	const usable = (item) =>
+		has(item?.title) || has(item?.description) || has(item?.suits) || (panels && has(item?.image)) ||
+		has(item?.duration) || has(item?.format) || has(item?.person) || (has(item?.linkLabel) && has(item?.link));
+	/** The services a visitor sees; in the editor's Edit every entry stays, so an empty one can be filled. */
+	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => so_editing || usable(item)));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00A0\u202F]*[–—-][ \t\u00A0\u202F]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -45,6 +54,8 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- A guide with no service to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
+{#if shown.length || so_editing}
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, !hasIntro && 'features--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -59,15 +70,14 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if shown.length}
 			<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
 			<ul role="list" class={['features__grid', so_o?.grid]}>
-				{#each items as item (item.id)}
+				{#each shown as item (item.id)}
 					{@const pictured = panels && has(item.image)}
 					{@const linked = has(item.linkLabel) && has(item.link)}
 					{@const facts = has(item.duration) || has(item.format)}
 					{@const footed = facts || has(item.person) || linked}
-					{#if has(item.title) || has(item.description) || has(item.suits) || pictured || footed}
 					<li class={['features__card', panels && 'so-surface', pictured && 'features__card--pictured', linked && 'features__card--linked', !footed && 'features__card--footless', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if pictured}
 							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
@@ -111,12 +121,12 @@
 							</div>
 						{/if}
 					</li>
-					{/if}
 				{/each}
 			</ul>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 /* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
@@ -278,13 +288,24 @@
 		gap: var(--so-space-xs);
 		padding: var(--so-space-lg);
 	}
-	/* A panel with no foot ends with its words rather than stretching to its neighbours'; so does every panel in a
-	   guide that pictures some services and not others, where a row of equal heights would leave the unpictured ones
-	   mostly empty. Panels alike (all pictured, or none) keep their feet on one line. */
-	.features__card:where(.features__card--footless, .features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > *) {
+	/* A panel with no foot still stretches to its neighbours', so a row keeps one bottom edge; its words sit at the top. */
+	.features__card:where(.features__card--footless) {
 		display: flex;
 		flex-direction: column;
-		align-self: start;
+	}
+	/* A guide that pictures some services and not others gives up the shared rows (a picture's row would leave the
+	   unpictured panels' words floating under an empty band): each panel stacks its own picture, words and foot, and
+	   the panels of a row still stretch to one height, the white words taking the slack, so the tinted feet end on one
+	   line. Panels alike (all pictured, or none) keep the shared rows. */
+	.features__card:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > :not(.features__card--footless)) {
+		display: flex;
+		flex-direction: column;
+	}
+	.features__body:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > * > *) {
+		flex: 1 0 auto;
+	}
+	.features__details:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > * > *) {
+		margin-block-start: auto;
 	}
 	/* Without a picture the words start at the panel's top edge. */
 	.features__body:where(.features__card:not(.features__card--pictured) > *) {
@@ -299,6 +320,7 @@
 		margin-block-end: var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
 		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
 		color: var(--so-color-brand-strong);
 	}
 	.features__title {
@@ -339,7 +361,7 @@
 		flex-direction: column;
 		justify-content: end;
 		gap: var(--so-space-xs);
-		padding: var(--so-space-sm) var(--so-space-lg);
+		padding: var(--so-space-md) var(--so-space-lg);
 		border-block-start: 1px solid var(--so-color-border);
 		border-end-start-radius: calc(var(--so-radius-md) - 1px);
 		border-end-end-radius: calc(var(--so-radius-md) - 1px);
@@ -379,6 +401,7 @@
 		padding: 0.4em;
 		border-radius: var(--so-radius-sm);
 		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
 		color: var(--so-color-brand-strong);
 	}
 	/* The way in: who you would see (a small square portrait, the theme's 1:1 for a small team entry, beside "Usually
@@ -466,6 +489,48 @@
 		text-decoration: underline;
 		text-decoration-thickness: max(2px, 0.125em);
 		text-underline-offset: 0.2em;
+	}
+
+	/* Side by side, a pictured panel in such a guide opens with its picture small (the theme's 1:1 for a small entry, as
+	   a team's compact card does) beside the service's name, so every name in a row starts on one line and no
+	   unpictured panel is left with a picture's height of white. The words run the full width beneath; the tinted
+	   foot still ends on the row's line. On a phone, one panel to a row, the picture keeps its full width. */
+	@media (min-width: 768px) {
+		.features__card:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd))) {
+			display: grid;
+			grid-template-columns: var(--so-space-lg) 4.5rem minmax(0, 1fr) var(--so-space-lg);
+			grid-template-rows: var(--so-space-lg) auto auto auto minmax(var(--so-space-lg), 1fr) auto;
+		}
+		:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd))) :global(.features__image) {
+			grid-column: 2;
+			grid-row: 2;
+			align-self: start;
+			aspect-ratio: 1;
+			border-radius: var(--so-radius-sm);
+		}
+		.features__body:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) > *) {
+			display: contents;
+		}
+		.features__title:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) *) {
+			grid-column: 3 / -2;
+			grid-row: 2;
+			align-self: start;
+			padding-inline-start: var(--so-space-md);
+		}
+		.features__text:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) *) {
+			grid-column: 2 / -2;
+			grid-row: 3;
+			margin-block-start: var(--so-space-md);
+		}
+		.features__suits:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) *) {
+			grid-column: 2 / -2;
+			grid-row: 4;
+			margin-block-start: var(--so-space-md);
+		}
+		.features__details:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) > *) {
+			grid-column: 1 / -1;
+			grid-row: 6;
+		}
 	}
 
 	/* A lone panel (the only one, or the last of an odd number in the two-column layout) runs the full width. Its words
@@ -596,10 +661,23 @@
 			background: color-mix(in srgb, var(--so-color-on-inverse) 8%, transparent);
 		}
 	}
+	/* From tablet the rows share two columns: the words, and the details at the end, as wide as the widest row's details
+	   need (up to 20rem), so the lengths and formats line up down the list with no empty strip beside them. A row with
+	   no details gives its words both columns. */
 	@media (min-width: 768px) {
+		:where(.features--layout-list) .features__grid {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) fit-content(20rem);
+			column-gap: var(--so-space-xl);
+		}
 		:where(.features--layout-list) .features__card {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+			grid-column: 1 / -1;
+			grid-row: auto;
+			grid-template-columns: subgrid;
 			align-items: start;
+		}
+		.features__body:where(.features--layout-list .features__card--footless > *) {
+			grid-column: 1 / -1;
 		}
 		:where(.features--layout-list) .features__details {
 			padding-block-start: 0.3em;
@@ -613,8 +691,16 @@
 		:where(.features--layout-list) .features__card {
 			padding-block: var(--so-space-md);
 		}
-		/* On a phone a List row's two facts are two fixed columns, the length a little narrower than the format, so every row
-		   puts the format in the same place. */
+	}
+	/* On a phone a List row's facts stand one to a line, so a long format is not squeezed beside a short length; from
+	   480px they are two fixed columns, the length a little narrower than the format, so every row puts the format in
+	   the same place. */
+	@media (max-width: 479.98px) {
+		:where(.features--layout-list) .features__facts {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (min-width: 480px) and (max-width: 767.98px) {
 		:where(.features--layout-list) .features__facts:where(:has(> li + li)) {
 			grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
 		}

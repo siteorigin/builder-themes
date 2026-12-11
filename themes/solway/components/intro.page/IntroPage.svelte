@@ -323,6 +323,7 @@
 		padding: 0.45em;
 		border-radius: var(--so-radius-sm);
 		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
 		color: var(--so-color-brand-strong);
 	}
 	:where(.intro--tone-inverse .intro__facts--note) :global(.intro__fact-icon) {

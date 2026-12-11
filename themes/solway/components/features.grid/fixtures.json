@@ -71,7 +71,7 @@
 						"alt": "A physiotherapist with a patient"
 					},
 					"title": "With a picture",
-					"description": "This panel has a picture; the next two do not, so each panel ends where its own words end.",
+					"description": "This panel has a picture and the next two do not, so side by side its picture sits small beside its name and every name starts on one line.",
 					"suits": "Shows how a row copes with a mix.",
 					"duration": "30 minutes",
 					"format": "In person",
@@ -916,6 +916,126 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"blank-entries": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you and agree a plan together.",
+					"suits": "",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A name only, still a panel",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"nothing-to-show": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			]

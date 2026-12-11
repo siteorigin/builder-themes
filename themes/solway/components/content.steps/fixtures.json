@@ -565,5 +565,34 @@
 			"steps": [],
 			"actionLabel": ""
 		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "What to expect",
+			"lead": "Every stage below has been cleared.",
+			"actionLabel": "Ask a question",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"steps": [
+				{
+					"id": "c1",
+					"icon": "",
+					"when": "",
+					"title": "",
+					"description": "",
+					"note": ""
+				},
+				{
+					"id": "c2",
+					"icon": "",
+					"when": "",
+					"title": "",
+					"description": "",
+					"note": ""
+				}
+			]
+		}
 	}
 }

@@ -149,12 +149,13 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'split' } }
         ),
-        // Practical facts straight after the steps: where, how long, how much, how to reach me.
+        // Practical facts straight after the steps: where, how long, how much, how to reach me. Standard spacing, so the
+        // panel joins the steps' band above (the same ground) and keeps a full section's room before the tinted band below.
         b.place(
           'layout.section',
           {},
           {
-            variant: { spacing: 'compact' },
+            variant: {},
             slots: {
               content: [
                 b.place(

@@ -20,9 +20,10 @@ export const PERSON_ENTRY_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const portrait = b.el('portrait', 'figure', { name: 'Portrait', when: entry('featuredImage'), styles: { base: { width: 'fill', maxWidth: '24rem', marginInline: '0', flexShrink: 0 }, phone: { maxWidth: '13rem' }, desktop: { width: '38%', maxWidth: '26rem' } } }, [
-      // On a phone the portrait is a modest 13rem, so it does not push the details a whole screen down.
-      b.image('portrait-image', entry('featuredImage'), { name: 'Portrait picture', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.lg') } } })
+    const portrait = b.el('portrait', 'figure', { name: 'Portrait', when: entry('featuredImage'), styles: { base: { width: 'fill', maxWidth: '24rem', marginInline: '0', flexShrink: 0 }, phone: { maxWidth: 'none' }, desktop: { width: '38%', maxWidth: '26rem' } } }, [
+      // On a phone the portrait runs the column's width in a landscape 4:3 crop held to the face, so it neither strands a
+      // narrow frame at the start of the screen nor pushes the details a whole screen down.
+      b.image('portrait-image', entry('featuredImage'), { name: 'Portrait picture', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.lg') }, phone: { aspectRatio: '4/3', customCss: 'object-position: 50% 25%' } } })
     ]);
 
     const details = b.el('details', 'ul', { name: 'Details', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.md'), borderBlockStart: tok('border.default'), borderBlockEnd: tok('border.default'), customCss: 'list-style-type: none; margin: 0; padding-inline: 0' } } }, [
@@ -35,7 +36,9 @@ export const PERSON_ENTRY_LAYOUT = collectionLayout(
     const text = b.el('text', 'div', { name: 'Details and biography', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexGrow: 1, minWidth: '0', ...READING } } }, [
       details,
       b.rich('biography', entry('body'), { name: 'Biography', when: entry('body') }),
-      b.el('action', 'div', { name: 'Next step', styles: { base: { layout: 'row', wrap: true, gap: tok('space.md') } } }, nextStep(b, 'next', pageLink('contact'), 'Request an appointment'))
+      // The one next step closes the biography under a hairline, as the service page's explanation closes, so the page
+      // ends on the action rather than running from the last paragraph into the footer.
+      b.el('action', 'div', { name: 'Next step', styles: { base: { layout: 'row', wrap: true, gap: tok('space.md'), paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') } } }, nextStep(b, 'next', pageLink('contact'), 'Request an appointment'))
     ]);
 
     // The opening is the theme's inner-page opening (intro.page), as on every static inner page: the soft rounded panel

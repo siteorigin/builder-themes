@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Services with photographs",
-	"description": "A service paired with a human photograph, the sides taking turns down the page. Each row has a name and what it is, practical details (who it suits, how long, what format) and one action. A row without a picture keeps a reading column of its own. Use for the two to four services that deserve a closer look.",
+	"description": "A service paired with a human photograph, the sides taking turns down the page. Each row has a name and what it is, practical details (who it suits, how long, what format) and one action. A row without a picture keeps a reading column of its own, and a row with nothing to show is left out. Use for the two to four services that deserve a closer look.",
 	"category": "content",
 	"tags": [
 		"services",

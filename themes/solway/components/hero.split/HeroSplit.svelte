@@ -256,6 +256,7 @@
 		padding: 0.45em;
 		border-radius: var(--so-radius-sm);
 		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
 		color: var(--so-color-brand-strong);
 	}
 	:where(.hero--tone-inverse:not(.hero--carded)) :global(.hero__fact-icon) {
@@ -289,6 +290,17 @@
 		min-inline-size: 44px;
 		min-block-size: 44px;
 		padding-block: max(0.2em, calc((44px - 1lh) / 2));
+	}
+
+	/* On a phone the card tightens a step, so the photograph's subject comes up the first screen: the fact rows (words,
+	   not targets) take a smaller step apart and the two actions sit closer, each still a fingertip tall. */
+	@media (max-width: 479.98px) {
+		:where(.hero--carded) .hero__fact {
+			padding-block: var(--so-space-2xs);
+		}
+		.hero__actions {
+			gap: var(--so-space-xs);
+		}
 	}
 
 	/* A card wide enough sets its facts side by side as equal columns, a hairline between them, and its actions in a
@@ -451,9 +463,10 @@
 		:where(.hero:not(.hero--carded) .hero__actions) :global(.hero__action) {
 			width: fit-content;
 		}
+		/* On a tablet the panel keeps a step less air, so a three-column visit card keeps its facts to a line or two. */
 		:where(.hero--bare:not(.hero--plain)) .hero__container {
-			--hero-pad-end: var(--so-space-2xl);
-			padding: var(--so-space-2xl);
+			--hero-pad-end: var(--so-space-xl);
+			padding: var(--so-space-xl);
 		}
 	}
 

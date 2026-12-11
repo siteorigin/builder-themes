@@ -278,11 +278,27 @@
 					"id": "h",
 					"day": "Monday to Friday, except bank holidays and the week between Christmas and New Year",
 					"time": "8:00 am – 6:00 pm"
+				},
+				{
+					"id": "h2",
+					"day": "Saturday",
+					"time": "9am to 1pm, 2pm to 6pm"
+				},
+				{
+					"id": "h4",
+					"day": "Saturday clinic",
+					"time": "10 am–2 pm on the first Saturday of each month"
+				},
+				{
+					"id": "h3",
+					"day": "Sunday",
+					"time": "Closed, but we answer messages in the evening"
 				}
 			]
 		}
 	},
 	"rtl": {
+		"lang": "ar",
 		"props": {
 			"heading": "معلومات الاتصال",
 			"lead": "اتصل بنا أو راسلنا.",

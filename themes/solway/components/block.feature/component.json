@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with a picture, or an icon in a tinted circle when there is none, a title with an optional small badge, a short description and an optional text link. White with a hairline by default; soft and dark tones. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One card with a picture, or an icon on an accent-washed tile when there is none, a title with an optional small badge, a short description and an optional text link. White with a hairline by default; soft and dark tones. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "content",
 	"tags": [
 		"feature",

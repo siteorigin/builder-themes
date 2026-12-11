@@ -35,23 +35,38 @@ export const PERSON_ARCHIVE_LAYOUT = collectionLayout(
       tablet: { width: '13rem', customCss: 'object-position: 50% 30%; grid-column: 1; grid-row: 1 / -1; height: 100%; min-height: 16.25rem' },
       desktop: { width: 'fill', aspectRatio: '4/5', customCss: 'object-position: 50% 30%; grid-column: 1; grid-row: 1' }
     } });
-    const head = b.el('card-head', 'div', { name: 'Name and role', styles: {
-      base: { layout: 'stack', gap: '0', minWidth: '0', paddingInline: tok('space.lg'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.sm') },
-      phone: { paddingBlockStart: '0', customCss: 'grid-column: 2; grid-row: 1; align-self: center' },
-      tablet: { customCss: 'grid-column: 2; grid-row: 1' },
-      desktop: { customCss: 'grid-column: 1; grid-row: 2' }
-    } }, [
-      // The name is the card's one link: it says whose page it opens, and a link reading "Read their profile" under every
-      // card would not. Underlined at rest, as team.grid's linked names are, since nothing else on the card says it leads on.
-      linkText(b, b.text('card-name', 'h2', item('title'), { name: 'Name', styles: { base: { textStyle: tok('text.h3'), customCss: LINKED_TITLE } } }), item('entryLink')),
-      b.text('card-role', 'p', item('field.role'), { name: 'Role', when: item('field.role'), styles: { base: { textStyle: tok('text.small'), color: tok('color.muted'), fontWeight: '600' } } })
-    ]);
-    const intro = b.text('card-intro', 'p', item('excerpt'), { name: 'Introduction', when: item('excerpt'), styles: {
-      base: { color: tok('color.muted'), paddingInline: tok('space.lg'), paddingBlockEnd: tok('space.lg') },
-      phone: { paddingBlockStart: tok('space.md'), customCss: 'grid-column: 1 / -1; grid-row: 2' },
-      tablet: { customCss: 'grid-column: 2; grid-row: 2' },
-      desktop: { customCss: 'grid-column: 1; grid-row: 3' }
-    } });
+    // The name and role, then the short introduction. With a portrait they take the card's second and third rows, under
+    // it; without one (an owner who has pictures for only some people) they start at the top of the card instead, so a
+    // row that mixes the two never leaves a portrait-tall gap above a name: the white card takes the slack above the
+    // foot, and the feet still share a line.
+    const words = (suffix: string, pictured: boolean) => {
+      const head = b.el(`card-head${suffix}`, 'div', { name: 'Name and role', styles: {
+        base: { layout: 'stack', gap: '0', minWidth: '0', paddingInline: tok('space.lg'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.sm') },
+        phone: { paddingBlockStart: '0', customCss: 'grid-column: 2; grid-row: 1; align-self: center' },
+        tablet: { customCss: 'grid-column: 2; grid-row: 1' },
+        desktop: { customCss: pictured ? 'grid-column: 1; grid-row: 2' : 'grid-column: auto; grid-row: auto' }
+      } }, [
+        // The name is the card's one link: it says whose page it opens, and a link reading "Read their profile" under
+        // every card would not. Underlined at rest, as team.grid's linked names are, since nothing else on the card says
+        // it leads on.
+        linkText(b, b.text(`card-name${suffix}`, 'h2', item('title'), { name: 'Name', styles: { base: { textStyle: tok('text.h3'), customCss: LINKED_TITLE } } }), item('entryLink')),
+        b.text(`card-role${suffix}`, 'p', item('field.role'), { name: 'Role', when: item('field.role'), styles: { base: { textStyle: tok('text.small'), color: tok('color.muted'), fontWeight: '600' } } })
+      ]);
+      const intro = b.text(`card-intro${suffix}`, 'p', item('excerpt'), { name: 'Introduction', when: item('excerpt'), styles: {
+        base: { color: tok('color.muted'), paddingInline: tok('space.lg'), paddingBlockEnd: tok('space.lg') },
+        phone: { paddingBlockStart: tok('space.md'), customCss: 'grid-column: 1 / -1; grid-row: 2' },
+        tablet: { customCss: 'grid-column: 2; grid-row: 2' },
+        desktop: { customCss: pictured ? 'grid-column: 1; grid-row: 3' : 'grid-column: auto; grid-row: auto' }
+      } });
+      return [head, intro];
+    };
+    const pictured = b.el('card-words', 'div', { name: 'Name, role and introduction', when: item('cardImage'), styles: { base: { customCss: 'display: contents' } } }, words('', true));
+    // Without a portrait the name and introduction are one block across the card's first three rows on desktop, so the
+    // row's shared portrait height becomes space under the introduction, not a gap above or inside the words.
+    const unpictured = b.el('card-words-plain', 'div', { name: 'Name, role and introduction (no portrait)', unless: item('cardImage'), styles: {
+      base: { customCss: 'display: contents' },
+      desktop: { customCss: 'display: flex; flex-direction: column; grid-column: 1; grid-row: 1 / span 3; align-self: start; min-width: 0' }
+    } }, words('-plain', false));
     // The foot: the practical half of the visit card on a soft tint under a hairline, each detail a small label over
     // its words. It goes with its details, and the card then ends on the introduction's own padding.
     const fact = (id: string, label: string, field: string) =>
@@ -88,7 +103,7 @@ export const PERSON_ARCHIVE_LAYOUT = collectionLayout(
       phone: { customCss: 'display: grid; overflow: hidden; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; padding-block-start: var(--so-space-lg)' },
       tablet: { customCss: 'display: grid; overflow: hidden; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr' },
       desktop: { customCss: 'display: grid; overflow: hidden; grid-template-columns: minmax(0, 1fr); grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; margin-block-end: var(--so-space-lg)' }
-    } }, [portrait, head, intro, foot]);
+    } }, [portrait, pictured, unpictured, foot]);
     const loop = archiveLoop(b, 'loop', [card], 'People on this page');
     // At most three across, each a third of the row: three people fill it, and a fourth starts the next row rather than
     // squeezing four portraits in.

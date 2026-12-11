@@ -450,5 +450,43 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "What a visit involves",
+			"lead": "Every row below has been cleared.",
+			"items": [
+				{
+					"id": "c1",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

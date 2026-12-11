@@ -7,12 +7,13 @@
 	 * appointment action.
 	 *
 	 * The action is an outlined button by default, so the page's own appointment button (the hero's, a panel's) is the
-	 * one filled action on the screen. A short label stays in the phone bar beside the menu button, one touch from
-	 * anywhere. A long one would need a row of its own and push a second full-width button above the hero's, so on a
-	 * phone it closes the open menu instead. The call link stays in the bar at every width. Wider than a tablet the
-	 * links sit in the row while it holds them on one line: the number gives up its words first, and where the links
-	 * still do not fit they fold into the menu, as on a tablet, so the row never wraps. Every target is 44px. The ground
-	 * is solid and the header rests on a hairline, never a shadow.
+	 * one filled action on the screen. It stays in the phone bar beside the menu button at every width, one touch from
+	 * anywhere: a label too long for the bar shows its shorter label there, or with none its first word, and the whole
+	 * label stays the link's name. The call link stays in the bar at every width, with its number beside the icon on a
+	 * tablet while the bar holds it on one line. Wider than a tablet the links sit in the row while it holds them on one
+	 * line: the number gives up its words first, and where the links still do not fit they fold into the menu, as on a
+	 * tablet, so the row never wraps. Every target is 44px. The ground is solid and the header rests on a hairline,
+	 * never a shadow.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -131,10 +132,23 @@
 	// The telephone link needs a number to read and somewhere to go; a number with no link would be a dead end.
 	const phoneShown = $derived(has(phoneLabel) && !!phoneLink?.href);
 	// On a phone the bar can carry a shorter label of the same action ("Request"); its full label stays the link's name.
-	const ctaShort = $derived(ctaShown && has(ctaShortLabel));
-	// A long label with no short one moves into the open menu on a phone, so it never crowds the brand or takes a row
-	// of its own.
-	const ctaLong = $derived(ctaShown && (ctaShort ? ctaShortLabel : ctaLabel).trim().length > 18);
+	const shortWords = $derived(ctaShown && has(ctaShortLabel) ? ctaShortLabel.trim() : '');
+	// A label longer than 18 characters takes two short lines on a tablet and wider.
+	const ctaLong = $derived(ctaShown && (shortWords || ctaLabel.trim()).length > 18);
+	// The words the phone bar shows: the short label (else the label), or where that is longer than the bar holds
+	// beside the brand and the menu button (18 characters, or 8 beside the call or search icon too), its first word, so
+	// the action never leaves the bar and the bar never takes a second row.
+	const barRoom = $derived(phoneShown || searchRoute ? 8 : 18);
+	const barWords = $derived.by(() => {
+		if (!ctaShown) return '';
+		const words = shortWords || ctaLabel.trim();
+		return words.length > barRoom ? words.split(/\s+/)[0] : words;
+	});
+	// Whether the bar shows other words than the label.
+	const ctaShort = $derived(ctaShown && barWords !== ctaLabel.trim());
+	// The bar's words are read from the full label when it holds them; otherwise they are read too, so the link's name
+	// always contains what it shows.
+	const barWordsInLabel = $derived(ctaShown && ctaLabel.toLocaleLowerCase().includes(barWords.toLocaleLowerCase()));
 	// Only a header with links has a menu: a button that opens nothing is left out. The action stays out in the bar.
 	const hasMenu = $derived(groups.length > 0);
 
@@ -157,6 +171,9 @@
 	// What the row measured as, once the script has measured it: 'row' (everything on one line), 'icon' (on one line
 	// with the phone link as its icon) or 'menu' (folded); null until then.
 	let fit = $state(null);
+	// On a tablet, whether the folded bar holds the phone number's words beside its icon on one line; until the script
+	// has measured, and wherever it never runs, the icon alone.
+	let phoneWords = $state(false);
 	const compact = $derived(hasMenu && (fit === null ? crowded : fit === 'menu'));
 	const phoneIcon = $derived(fit === 'icon');
 
@@ -330,16 +347,37 @@
 		return row.scrollWidth <= row.clientWidth + 1 && (!nav || nav.scrollWidth <= nav.clientWidth + 1);
 	}
 
+	/** Whether the folded bar holds its items on one line, the open menu's links aside, and nothing spills. */
+	function barFits(row) {
+		const brand = row.querySelector(':scope > .so-header__brand')?.getBoundingClientRect();
+		if (!brand) return true;
+		const items = [...row.children].filter((item) => item !== nav && item.getClientRects().length > 0);
+		return items.every((item) => item.getBoundingClientRect().top < brand.bottom - 1) && row.scrollWidth <= row.clientWidth + 1;
+	}
+
+	/** On a tablet, lays the bar out for a moment with the number's words and keeps them while it still holds one line. */
+	function measureWords(el, row, win) {
+		let next = false;
+		if (phoneShown && win.matchMedia('(min-width: 768px)').matches) {
+			const had = el.classList.contains('so-header--phone-words');
+			el.classList.add('so-header--phone-words');
+			next = barFits(row);
+			if (!had) el.classList.remove('so-header--phone-words');
+		}
+		if (phoneWords !== next) phoneWords = next;
+	}
+
 	/**
 	 * Measures how much the row holds at the width it has. For a moment within one task (nothing is painted, and focus
 	 * stays where it is) the header lays the row out unfolded, with the number's words and then without them; the row's
 	 * width does not depend on which arrangement shows, so the answer does not either, and the two never take turns. A
-	 * phone or a tablet always has the menu, by its width.
+	 * phone or a tablet always has the menu, by its width; a tablet measures only whether the number's words fit.
 	 */
 	function measureFit(el) {
 		const row = el.querySelector(':scope > .so-header__inner');
 		const win = el.ownerDocument.defaultView;
-		if (!row || win.matchMedia('(max-width: 1023.98px)').matches) return;
+		if (!row) return;
+		if (win.matchMedia('(max-width: 1023.98px)').matches) return measureWords(el, row, win);
 		// An open submenu hangs below the row and can spill past it; it says nothing about whether the row fits.
 		if (openSub !== null) return;
 		const had = ['so-header--compact', 'so-header--phone-icon'].filter((name) => el.classList.contains(name));
@@ -491,7 +529,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', phoneIcon && 'so-header--phone-icon', ctaLong && 'so-header--cta-long', ctaShort && 'so-header--cta-short', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', phoneIcon && 'so-header--phone-icon', phoneWords && 'so-header--phone-words', ctaLong && 'so-header--cta-long', ctaShort && 'so-header--cta-short', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -511,8 +549,35 @@
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
+		{#if searchRoute}
+			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
+				<SoIcon name="search" class="so-header__icon" />
+				<span class="so-header__search-label" lang={textLang('searchLink')}>{text().searchLink}</span>
+			</a>
+		{/if}
+		{#if phoneShown}
+			<SoLink link={phoneLink} appearance="plain" data-siteorigin-event={phoneLink.event} class={['so-header__phone', so_o?.phone]}>
+				<SoIcon name="phone" class="so-header__icon" />
+				<span data-so-text={so_text?.('phoneLabel')} class="so-header__phone-label">{phoneLabel}</span>
+			</SoLink>
+		{/if}
+		{#if ctaShown}
+			<!-- The whole label is the link's name; a phone's bar shows its own words for it (barWords). -->
+			<SoLink
+				link={ctaLink}
+				appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+				data-siteorigin-event={ctaLink.event}
+				class={['so-header__cta', so_o?.action]}
+				><span data-so-text={so_text?.('ctaLabel')} class="so-header__cta-full">{ctaLabel}</span><span
+					data-so-text={shortWords && barWords === shortWords ? so_text?.('ctaShortLabel') : undefined}
+					class="so-header__cta-short"
+					aria-hidden={barWordsInLabel ? 'true' : undefined}>{barWords}</span
+				></SoLink
+			>
+		{/if}
 		{#if hasMenu}
-			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way; its drawing
+			<!-- After the bar's other controls, as they are drawn, and just before the links it opens, so focus meets them in
+			     the order the eye does. The browser says whether the menu is expanded, so the button's name stays the same either way; its drawing
 			     turns from three bars to a cross while the menu is open, so the way to close it is plain to see. -->
 			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
 				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}
@@ -559,41 +624,6 @@
 					</ul>
 				{/if}
 			</nav>
-		{/if}
-		{#if searchRoute}
-			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
-				<SoIcon name="search" class="so-header__icon" />
-				<span class="so-header__search-label" lang={textLang('searchLink')}>{text().searchLink}</span>
-			</a>
-		{/if}
-		{#if phoneShown}
-			<SoLink link={phoneLink} appearance="plain" data-siteorigin-event={phoneLink.event} class={['so-header__phone', so_o?.phone]}>
-				<SoIcon name="phone" class="so-header__icon" />
-				<span data-so-text={so_text?.('phoneLabel')} class="so-header__phone-label">{phoneLabel}</span>
-			</SoLink>
-		{/if}
-		{#if ctaShown}
-			{#if ctaShort}
-				<SoLink
-					link={ctaLink}
-					appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
-					data-siteorigin-event={ctaLink.event}
-					class={['so-header__cta', so_o?.action]}
-					><span data-so-text={so_text?.('ctaLabel')} class="so-header__cta-full">{ctaLabel}</span><span
-						data-so-text={so_text?.('ctaShortLabel')}
-						class="so-header__cta-short"
-						aria-hidden="true">{ctaShortLabel}</span
-					></SoLink
-				>
-			{:else}
-				<SoLink
-					data-so-text={so_text?.('ctaLabel')}
-					link={ctaLink}
-					appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
-					data-siteorigin-event={ctaLink.event}
-					class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
-				>
-			{/if}
 		{/if}
 	</div>
 </header>
@@ -683,30 +713,31 @@
 	/* The row. On a phone or a tablet: the brand, then the phone link, the action and the menu button, the menu's links
 	   dropping under them when it is open. Wider: the brand, the links, then the search, the phone and the action. */
 	.so-header__inner {
+		/* The bar's own height, which the menu button holds open, so nothing in it moves as the menu's links drop in. */
+		--header-bar: 4rem;
+		--header-gap: var(--so-space-sm);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		column-gap: var(--so-space-sm);
+		column-gap: var(--header-gap);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		min-height: 4rem;
+		min-height: var(--header-bar);
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* Whatever the Builder adds to the row (the light and dark switch, a cart) sits just after the brand's end. */
-	:where(.so-header__inner) > :where(*) {
-		order: 2;
-	}
-
+	/* The row is laid out in its source order: whatever the Builder adds to it (the light and dark switch, a cart) sits
+	   where the Builder puts it, before the menu button. Only the brand and, wider, the links are moved first. */
 	.so-header__brand {
-		order: 1;
+		order: -1;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-sm);
 		min-height: 44px;
 		margin-inline-end: auto;
-		/* On a phone the name may wrap to a second line, so the action and the menu button always fit beside it. */
-		flex: 1 1 7rem;
+		/* On a phone it takes the room the controls leave, its name wrapping inside it, so it never pushes them onto a
+		   second row. */
+		flex: 1 1 0;
 		min-width: 0;
 		color: inherit;
 		text-decoration: none;
@@ -717,11 +748,13 @@
 		line-height: 1.2;
 		font-weight: var(--so-text-button-weight);
 		overflow-wrap: anywhere;
+		hyphens: auto;
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		display: block;
 		inline-size: auto;
-		max-inline-size: 12rem;
+		min-inline-size: 0;
+		max-inline-size: min(12rem, 100%);
 		block-size: 2.25rem;
 		object-fit: contain;
 		object-position: start;
@@ -747,11 +780,7 @@
 		font-weight: var(--so-text-h3-weight);
 		text-decoration: none;
 	}
-	.so-header__search {
-		order: 2;
-	}
 	:where(.so-header__inner) :global(.so-header__phone) {
-		order: 2;
 		font-variant-numeric: tabular-nums;
 	}
 	.so-header__search-label,
@@ -780,7 +809,6 @@
 
 	/* The action: compact, one filled button. */
 	:where(.so-header__inner) :global(.so-header__cta) {
-		order: 3;
 		min-height: 44px;
 		padding: 0.5em 1.05em;
 		font-size: var(--so-text-small-size);
@@ -790,7 +818,6 @@
 	/* The menu button: a fingertip square with three bars (a cross while open), its word (read aloud) not drawn, the
 	   browser's marker gone. */
 	.so-header__menu {
-		order: 3;
 		display: block;
 	}
 	.so-header__toggle {
@@ -798,8 +825,10 @@
 		place-items: center;
 		inline-size: 44px;
 		block-size: 44px;
+		margin-block: calc((var(--header-bar) - 44px) / 2);
 		padding: 0;
-		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		/* The secondary button's edge, as the action beside it has. */
+		border: 1px solid var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge, color-mix(in srgb, currentColor 66%, transparent)));
 		border-radius: var(--so-radius-button);
 		color: inherit;
 		list-style: none;
@@ -845,6 +874,14 @@
 	.so-header__list {
 		display: flex;
 		flex-direction: column;
+	}
+	/* The folded list scrolls, so an outward focus ring on a full-width link would be clipped at its sides: drawn
+	   inside the link instead, in the same colour. */
+	@media (max-width: 1023.98px) {
+		:where(.so-header__list) :global(.so-header__link):where(:focus-visible),
+		.so-header__sub-toggle:where(:focus-visible) {
+			outline-offset: -2px;
+		}
 	}
 	.so-header__item {
 		position: relative;
@@ -930,14 +967,11 @@
 	}
 	/* The folded bar (a phone's, a tablet's, and the compact header wider): the brand and what stays in it, the search
 	   link, the phone link, then the action, then the menu button; with the menu shut, its links are not in the row. */
-	.so-header__menu {
-		order: 4;
-	}
 	.so-header__nav:where(.so-header__inner:has(> .so-header__menu:not([open])) > *) {
 		display: none;
 	}
 	/* A tablet's folded bar keeps the full label beside the phone and the menu button: a long one takes two short lines
-	   there rather than pushing the bar onto a second row. */
+	   there rather than pushing the bar onto a second row. The number shows its words while the bar holds them. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		:where(.so-header--cta-long .so-header__inner) > :global(.so-header__cta) {
 			flex: 0 1 auto;
@@ -945,23 +979,46 @@
 			line-height: 1.25;
 			white-space: normal;
 		}
+		.so-header__phone-label:where(.so-header--phone-words *) {
+			position: static;
+			width: auto;
+			height: auto;
+			overflow: visible;
+			clip-path: none;
+		}
+		:where(.so-header--phone-words .so-header__inner) :global(.so-header__phone) {
+			padding-inline: var(--so-space-xs);
+		}
 	}
 	@media (max-width: 767.98px) {
 		:where(.so-header__inner) :global(.so-header__cta) {
 			padding-inline: 0.85em;
 		}
-		/* A long label: out of the bar, and a full-width button closing the open menu, after the links as it is in the
-		   source, so the eye and the keyboard meet it in the same place. */
-		:where(.so-header--cta-long .so-header__inner) > :global(.so-header__cta) {
-			order: 10;
-			flex: 1 0 100%;
-			margin-block: var(--so-space-sm) var(--so-space-xs);
-			white-space: normal;
+		/* A long name keeps to two lines beside the controls, ending in an ellipsis; the link still reads it whole. */
+		.so-header__name {
+			display: -webkit-box;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
+			overflow: hidden;
 		}
-		:where(.so-header--cta-long .so-header__inner:has(> .so-header__menu:not([open]))) > :global(.so-header__cta) {
-			display: none;
+		/* What the bar leaves the action's words: the width less 5rem kept for the brand, each control the bar holds
+		   and its gap, and the button's own padding and edge. Past it the words end in an ellipsis, so the bar keeps one
+		   row; the brand gives up room below 5rem only where even the shortest words need it. */
+		.so-header__inner {
+			--header-room: calc(100vw - 2 * var(--so-container-gutter) - 5rem - var(--header-gap) - var(--header-menu, 0px) - var(--header-phone, 0px) - var(--header-search, 0px) - 1.7em - 2px);
 		}
-		/* A short label: the bar shows it, and the full label stays in the link for a screen reader. */
+		.so-header__inner:where(:has(> .so-header__menu)) {
+			--header-menu: calc(44px + var(--header-gap));
+		}
+		.so-header__inner:where(:global(:has(> .so-header__phone))) {
+			--header-phone: calc(44px + var(--header-gap));
+		}
+		.so-header__inner:where(:has(> .so-header__search)) {
+			--header-search: calc(44px + var(--header-gap));
+		}
+		/* A short label (or a long label's first word): the bar shows it, and the full label stays in the link for a
+		   screen reader. */
 		.so-header__cta-full {
 			position: absolute;
 			width: 1px;
@@ -971,21 +1028,33 @@
 			white-space: nowrap;
 		}
 		.so-header__cta-short {
-			display: inline;
+			display: block;
+			max-inline-size: max(2.5em, min(9rem, var(--header-room)));
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+	}
+	/* The narrowest phones close the bar's gaps a little, so a short label still fits beside the call link. */
+	@media (max-width: 399.98px) {
+		.so-header__inner {
+			--header-gap: var(--so-space-xs);
 		}
 	}
 
 	@media (min-width: 768px) {
 		.so-header__inner {
-			min-height: 4.5rem;
+			--header-bar: 4.5rem;
 		}
 	}
 	/* A tablet keeps the folded bar, with room for the action's full label. From a small laptop up, unless the row
 	   cannot hold them on one line (the compact header), the menu button is gone and the links sit in the row. Every
 	   rule here is the row's, so the compact header keeps the folded bar above. */
 	@media (min-width: 1024px) {
+		/* The links come after the brand on screen but last in the source, after the controls the folded bar draws
+		   before its menu button; where the browser can, focus follows the row as it is drawn. */
 		.so-header__inner:where(.so-header:not(.so-header--compact) > *) {
 			flex-wrap: nowrap;
+			reading-flow: flex-visual;
 		}
 		.so-header__brand:where(.so-header:not(.so-header--compact) *) {
 			flex: none;
@@ -996,7 +1065,7 @@
 		}
 		.so-header__nav:where(.so-header:not(.so-header--compact) *) {
 			display: block;
-			order: 1;
+			order: -1;
 			flex: 1 1 auto;
 			min-width: 0;
 			max-height: none;
@@ -1063,6 +1132,13 @@
 		}
 	}
 
+	/* A dropdown's button is a fingertip square on a touch screen, at every width. */
+	@media (min-width: 1024px) and (pointer: coarse) {
+		.so-header__sub-toggle:where(.so-header:not(.so-header--compact) *) {
+			inline-size: 44px;
+		}
+	}
+
 	/* A wide screen has the room for the words beside the search and phone icons, while the row holds them. */
 	@media (min-width: 1100px) {
 		.so-header__search-label:where(.so-header:not(.so-header--compact) *),
@@ -1078,7 +1154,7 @@
 			padding-inline: var(--so-space-xs);
 		}
 		.so-header__inner {
-			column-gap: var(--so-space-md);
+			--header-gap: var(--so-space-md);
 		}
 	}
 </style>

@@ -14,6 +14,8 @@ import type { ContrastPair } from '@shared/contrast';
  */
 /** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
+/** The soft inset panel of a page's opening and a picture-free hero: a little brand in the alternate-section colour (components/intro.page, hero.split). */
+const insetTint = { mix: ['color.brand', 7, 'color.surface-alt'] as [string, number, string] };
 
 const grounds: Array<[token: string, label: string]> = [
   ['color.background', 'the page'],
@@ -42,6 +44,8 @@ export const SOLWAY_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
+  // Quieter text in dark sections (fee and timetable details): the dark-section text mixed 80% into the ground.
+  { id: 'dark-quiet', use: 'Quiet text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text', opacity: 0.8 },
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
@@ -50,5 +54,12 @@ export const SOLWAY_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },
-  { id: 'callout-focus', use: 'Keyboard focus outline in callout boxes', fg: 'color.focus', bg: calloutTint, state: 'rest', group: 'focus', fixable: false, min: 3 }
+  { id: 'callout-focus', use: 'Keyboard focus outline in callout boxes', fg: 'color.focus', bg: calloutTint, state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'inset-text', use: 'Headings in the soft opening panels', fg: 'color.text', bg: insetTint, state: 'rest', group: 'text' },
+  { id: 'inset-muted', use: 'Lead text in the soft opening panels', fg: 'color.muted', bg: insetTint, state: 'rest', group: 'muted' },
+  { id: 'inset-brand', use: 'Brand-colored eyebrows and links in the soft opening panels', fg: 'color.brand', bg: insetTint, state: 'rest', group: 'brand-text', fixable: false },
+  { id: 'inset-focus', use: 'Keyboard focus outline in the soft opening panels', fg: 'color.focus', bg: insetTint, state: 'rest', group: 'focus', fixable: false, min: 3 },
+  // A form field's edge: the text colour at 66% (components/contact.form), against the field's white and the grounds
+  // the form sits on. An edge needs 3:1.
+  ...grounds.map(([bg, label]): ContrastPair => ({ id: `field-edge-${bg.slice(6)}`, use: `Form field edges on ${label}`, fg: 'color.text', bg, state: 'rest', group: 'field-edge', fixable: false, min: 3, opacity: 0.66 }))
 ];

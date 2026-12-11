@@ -477,6 +477,40 @@
 			]
 		}
 	},
+	"no-chosen-pictures": {
+		"props": {
+			"heading": "Our rooms",
+			"lead": "A look around before you visit.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A picture not yet chosen",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Another",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"empty": {
 		"props": {
 			"images": []

@@ -4,7 +4,9 @@
 	 * fields with their labels above, a quiet note (such as "please do not send medical details"), the privacy line
 	 * directly above the send button, and the form's own messages under it. From desktop the introduction hangs in a
 	 * rail beside the form. Until it is connected, a notice above the fields says so in a visitor's words, with the
-	 * practice's phone and email where the form is given them, and the send button is drawn as plainly unavailable.
+	 * practice's phone and email where the form is given them. On the published site a form that cannot send (not
+	 * connected, or set up so it cannot be answered) shows only that notice, with the reason, under its introduction:
+	 * no fields to fill in for nothing. In the editor's Edit the fields stay, with the send button drawn as unavailable.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -50,6 +52,7 @@
 		redirect = null,
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -119,6 +122,12 @@
 	const email = $derived(String(offlineEmail ?? '').trim());
 	const phoneLink = $derived(/\d/.test(phoneDigits) ? { href: 'tel:' + phoneDigits } : null);
 	const emailLink = $derived(/^[^\s@]+@[^\s@]+$/.test(email) ? { href: 'mailto:' + email.replace(/[#?%]/g, encodeURIComponent) } : null);
+	// A form that cannot send shows visitors only its notice and the ways to ask instead, so nobody writes out a message
+	// that cannot go; in the editor's Edit the owner still sees its fields as they are.
+	const fallback = $derived(!ready && !so_editing);
+	// What the notice says: the setting's words (else the site's own) while the form is not connected, else why its
+	// setup keeps it from sending.
+	const offlineText = $derived(!connected ? (has(offlineMessage) ? offlineMessage : text().formNotConnected) : ambiguous ? text().formDuplicateNames : text().formNoChoices);
 	// What the disabled send button is explained by: the notice above the fields, or the setup line under the form.
 	const sendDescribedBy = $derived(!connected ? uid + '-offline' : !ready ? uid + '-status' : undefined);
 
@@ -481,10 +490,10 @@
 			</div>
 		{/if}
 		<div class="so-form__body">
-		{#if !connected}
-			<!-- Said before the fields, so nobody writes out a message first; the setting's words, else the site's own. -->
+		{#if !connected || fallback}
+			<!-- Said before the fields, so nobody writes out a message first; on the published site, in their place. -->
 			<div class="so-form__offline" id={uid + '-offline'}>
-				<p data-so-text={so_text?.('offlineMessage')} class="so-form__offline-text">{has(offlineMessage) ? offlineMessage : text().formNotConnected}</p>
+				<p data-so-text={connected ? undefined : so_text?.('offlineMessage')} class="so-form__offline-text">{offlineText}</p>
 				{#if phoneLink || emailLink}
 					<ul class="so-form__ways">
 						{#if phoneLink}<li class="so-form__way"><SoIcon name="phone" class="so-form__way-icon" /><SoLink link={phoneLink} appearance="link" class="so-form__way-link"><bdi>{phone}</bdi></SoLink></li>{/if}
@@ -493,6 +502,7 @@
 				{/if}
 			</div>
 		{/if}
+		{#if !fallback}
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -599,6 +609,7 @@
 			<p class={['so-form__status', `so-form__status--${noticeKind}`]} id={uid + '-status'} role="status">{notice}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
+		{/if}
 		</div>
 	</div>
 </section>
@@ -696,13 +707,16 @@
 		margin-inline-start: var(--so-space-xs);
 		color: var(--so-color-error);
 	}
+	:where(.so-form--tone-inverse) .so-form__required {
+		color: var(--so-color-error-on-inverse);
+	}
 	.so-form__control {
 		display: block;
 		box-sizing: border-box;
 		width: 100%;
 		min-height: 3rem;
 		padding: var(--so-space-xs) var(--so-space-md);
-		border: 1px solid color-mix(in srgb, var(--so-color-text) 52%, transparent);
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 66%, transparent);
 		border-radius: var(--so-radius-md);
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
@@ -717,7 +731,7 @@
 		border-color: var(--so-color-error);
 	}
 	.so-form__control:where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.so-form__hint {

@@ -44,7 +44,12 @@
 	const hasDetails = $derived(shownFacts.length > 0 || hasAlt);
 	// The alternative's icon says what it does: a call, a message, or just onwards.
 	const altIcon = $derived(String(altLink?.href ?? '').startsWith('tel:') ? 'phone' : String(altLink?.href ?? '').startsWith('mailto:') ? 'mail' : 'arrow-right');
+	/** An email address: a mailto: link, or one word with an @ in it. */
+	const emailish = (value, link) => String(link?.href ?? '').startsWith('mailto:') || /^[^\s@]+@[^\s@]+$/.test(String(value ?? '').trim());
 </script>
+
+<!-- An email address may break after its @ and before each dot, never mid-word; the text stays the same to copy or hear. -->
+{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{value}{/if}{/snippet}
 
 <section
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, !hasDetails && 'cta--plain', so_o?.root, className]}
@@ -93,7 +98,8 @@
 							{#if has(altNote)}<span data-so-text={so_text?.('altNote')} class="cta__alt-note">{altNote}</span>{/if}
 							<SoLink data-so-text={so_text?.('altLabel')} link={altLink} appearance="plain" class="cta__alt-link">
 								<SoIcon name={altIcon} class="cta__alt-icon" />
-								{altLabel}
+								<!-- Isolated, so a number reads in its own order on a right-to-left page. -->
+								<bdi>{@render address(altLabel, altLink)}</bdi>
 							</SoLink>
 						</p>
 					{/if}
@@ -206,11 +212,18 @@
 	:where(.cta__actions) :global(.cta__action) {
 		width: 100%;
 	}
+	/* The quiet link is a fingertip tall, its words on the box's middle however many lines they take. */
 	:where(.cta__actions) :global(.cta__link) {
 		align-self: flex-start;
-		min-height: 44px;
-		display: inline-flex;
-		align-items: center;
+		min-height: 2.75rem;
+		padding-block: max(0px, calc((2.75rem - 1lh) / 2));
+	}
+	/* Stacked under the button, it gives the box's extra height back below its words, so the space down to the details'
+	   hairline is the same as under a button alone. */
+	@media (max-width: 639.98px) {
+		:where(.cta__actions) :global(.cta__link:where(:last-child)) {
+			margin-block-end: min(0px, calc((1lh - 2.75rem) / 2));
+		}
 	}
 
 	/* The practical details: hairline rows, each an icon and its words, then the alternative under its own hairline. */
@@ -260,11 +273,14 @@
 	:where(.cta--tone-brand, .cta--tone-inverse) .cta__alt {
 		color: color-mix(in srgb, currentColor 88%, transparent);
 	}
+	/* A fingertip tall, its words on the box's middle; the icon sits on the first line when the words wrap, as the
+	   facts' icons do. */
 	:where(.cta__alt) :global(.cta__alt-link) {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: var(--so-space-xs);
-		min-height: 44px;
+		min-height: 2.75rem;
+		padding-block: max(0px, calc((2.75rem - 1lh) / 2));
 		color: var(--so-surface-ink, var(--so-color-brand));
 		font-weight: var(--so-text-button-weight);
 	}
@@ -276,6 +292,7 @@
 	}
 	:where(.cta__alt-link) :global(.cta__alt-icon) {
 		flex: none;
+		height: 1lh;
 	}
 
 	@media (min-width: 640px) {
