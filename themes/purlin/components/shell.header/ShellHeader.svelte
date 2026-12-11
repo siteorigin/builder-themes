@@ -648,7 +648,9 @@
 		inset-block-end: 2px;
 		height: 3px;
 		background: transparent;
-		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:global(.so-header__link)::after { transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 	}
 	:where(.so-header__item--current) > :global(.so-header__link)::after { background: var(--so-color-brand); }
 	:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link)::after { background: var(--so-color-accent); }
@@ -724,6 +726,15 @@
 	.so-header__sub:where([hidden]) { display: none; }
 	/* Before the script starts, a submenu opens under the pointer or focus. */
 	:where(.so-header__group:has(> .so-header__sub-toggle[hidden])) > .so-header__sub { display: none; }
+	/* A group whose parent is not a link has nothing to focus until its links can be: they stay in the tab order,
+	   clipped out of sight, and the panel shows as soon as one of them takes focus. */
+	@media (min-width: 1024px) {
+		:where(.so-header__group:has(> .so-header__sub-toggle[hidden]):not(:has(> a))) > .so-header__sub { display: flex; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+		:where(.so-header__group:has(> .so-header__sub-toggle[hidden]):not(:has(> a)):focus-within) > .so-header__sub { clip-path: none; opacity: 1; pointer-events: auto; }
+	}
+	@media (min-width: 1024px) and (hover: hover) {
+		:where(.so-header__group:has(> .so-header__sub-toggle[hidden]):not(:has(> a)):hover) > .so-header__sub { clip-path: none; opacity: 1; pointer-events: auto; }
+	}
 	@media (min-width: 1024px) {
 		:where(.so-header__group:has(> .so-header__sub-toggle[hidden]):focus-within) > .so-header__sub { display: flex; }
 	}
@@ -763,7 +774,9 @@
 			align-items: stretch;
 			justify-content: flex-start;
 			gap: var(--so-space-lg);
-			max-height: calc(100dvh - 100% - var(--so-header-notice, 0px));
+			/* Open, the panel reaches the foot of the screen: the page behind it, and its own actions, are covered, so the
+			   panel's filled action is the only one in view. */
+			height: calc(100dvh - 100% - var(--so-header-notice, 0px));
 			overflow-y: auto;
 			padding-block: var(--so-space-sm) var(--so-space-lg);
 			padding-inline: var(--so-container-gutter);
@@ -788,6 +801,8 @@
 		:global(.so-header__link)::after { display: none; }
 		:where(.so-header__item--current) > :global(.so-header__link) { box-shadow: inset 3px 0 0 var(--so-color-brand); padding-inline-start: var(--so-space-sm); }
 		:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link) { box-shadow: inset 3px 0 0 var(--so-color-accent); }
+		:where(.so-header__item--current) > :global(.so-header__link):where(:dir(rtl)) { box-shadow: inset -3px 0 0 var(--so-color-brand); }
+		:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link):where(:dir(rtl)) { box-shadow: inset -3px 0 0 var(--so-color-accent); }
 		.so-header__sub-toggle { width: 44px; height: 44px; }
 		.so-header__sub {
 			position: static;
@@ -805,6 +820,14 @@
 			box-shadow: none;
 		}
 		:where(.so-header__group:has(> .so-header__sub-toggle[hidden])) > .so-header__sub { display: flex; }
+		/* Folded, the submenu sits on the bar's own ground again, so it takes the bar's inks back (focus ring included). */
+		.so-header__sub {
+			--so-surface-ink: inherit;
+			--so-surface-ink-text: inherit;
+			--so-surface-ink-hover: inherit;
+			--so-surface-ink-secondary: inherit;
+			--so-surface-ink-secondary-edge: inherit;
+		}
 		:where(.so-header__sub) .so-header__item { border-block-end: 0; }
 		:where(.so-header__sub) :global(.so-header__link) { min-height: 44px; padding-inline: 0; font-size: var(--so-text-body-size); }
 		:global(.so-header__cta) { align-self: stretch; justify-content: center; min-height: 52px; }

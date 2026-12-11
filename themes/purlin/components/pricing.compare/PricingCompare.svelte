@@ -109,7 +109,7 @@
 						{#each plans as plan (plan.key)}
 							<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__cell--highlight']}>
 								{#if has(plan.actionLabel)}
-									<SoLink link={plan.actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
+									<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
 								{/if}
 							</td>
 						{/each}
@@ -225,9 +225,8 @@
 	@media (max-width: 599.98px) {
 		.compare__plan, .compare__cell, .compare__action-cell { padding-inline: var(--so-space-2xs); }
 		.compare__corner { width: 34%; }
-		/* A narrow column has no room for the words: the flag shrinks to its amber marker above the bar (the words stay for screen readers). */
-		.compare__flag { font-size: 0; line-height: 0; }
-		.compare__flag::before { width: var(--so-space-xs); height: var(--so-space-xs); }
+		/* A narrow column keeps the flag's words, free to wrap under the marker, so the marked plan still says why. */
+		.compare__flag { flex-wrap: wrap; gap: var(--so-space-2xs); overflow-wrap: anywhere; }
 		.compare__plan-name { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: var(--so-text-stat-weight); }
 		.compare__price { font-size: var(--so-text-body-size); }
 		.compare__period { font-size: 0.85em; }

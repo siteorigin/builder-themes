@@ -30,6 +30,8 @@
 		class: className = ''
 	} = $props();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Published, a slide with no picture is left out (a carousel of pictures has nothing to show for it); the editor keeps it to fill. */
+	const shown = $derived(so_text ? slides : (slides ?? []).filter((item) => item.image?.src));
 </script>
 
 <section
@@ -46,9 +48,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['carousel__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(slides)}
+		{#if has(shown)}
 			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
-				{#each slides as item (item.id)}
+				{#each shown as item (item.id)}
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
 							<figure class="carousel__figure">

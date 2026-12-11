@@ -2,8 +2,8 @@
 	/**
 	 * Pricing with billing switch: an eyebrow, a heading and supporting copy, a Monthly and Annual switch, then a
 	 * list of plans, each with its name, a badge, a description, a monthly and an annual price with their billing notes,
-	 * what it includes and an action. The plan with a badge is the recommended one: it takes a modifier class and the
-	 * primary button.
+	 * what it includes and an action. The plan with a badge is the recommended one: it takes a modifier class, and the
+	 * first such plan the primary button (one per section).
 	 *
 	 * The switch is a pair of toggle buttons (aria-pressed) in a named group. The prices of the period not chosen stay
 	 * in the page with `so-choice-off`, which the theme hides while scripts run: without them every price shows with
@@ -41,6 +41,8 @@
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Every package with a badge is marked, but only the first of them takes the filled action: one primary per section. */
+	const leadPlan = $derived((plans ?? []).find((plan) => has(plan.badge))?.id);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -92,15 +94,18 @@
 			<ul class={['billing__plans', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
+					{@const lead = plan.id === leadPlan}
 					<li class={['billing__plan', 'so-surface', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
 						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
 						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
-						{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
-						{@render price('annual', plan.annualPrice, plan.annualNote)}
+						<div class="billing__prices">
+							{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
+							{@render price('annual', plan.annualPrice, plan.annualNote)}
+						</div>
 						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
 						{#if has(plan.actionLabel)}
-							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={lead ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
 						{/if}
 					</li>
 				{/each}
@@ -255,11 +260,26 @@
 		.billing__switch { width: 100%; }
 		:where(.billing__switch) :global(.billing__option) { min-width: 0; }
 	}
+	.billing__prices { display: grid; }
 	@media (min-width: 768px) {
 		.billing__plans { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+		/* One package is a card of its own width, not a band across the container. */
+		.billing__plans:where(:has(> .billing__plan:only-child)) { grid-template-columns: minmax(0, 32rem); }
+		/* As in the plans section, packages side by side share their rows, so names, prices, inclusions and actions line
+		   up across a row however long one package's description runs. */
+		@supports (grid-template-rows: subgrid) {
+			.billing__plan { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--so-space-sm); align-content: start; }
+			.billing__name { grid-row: 1; align-self: start; }
+			.billing__description { grid-row: 2; }
+			.billing__prices { grid-row: 3; align-self: start; }
+			:where(.billing__plan) :global(.billing__features) { grid-row: 4; align-self: start; }
+			:where(.billing__plan) :global(.billing__action) { grid-row: 5; align-self: end; }
+		}
 	}
 	@media (min-width: 1024px) {
 		.billing__plans { column-gap: var(--so-grid-gutter); }
+		/* Five or six packages go three to a row (3 + 2, 3 + 3), never four narrow ones over a short second row. */
+		.billing__plans:where(:has(> .billing__plan:nth-child(5)):not(:has(> .billing__plan:nth-child(7)))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
 	@media (forced-colors: active) {
 		.billing__eyebrow::before, .billing__badge::before { background: Highlight; }

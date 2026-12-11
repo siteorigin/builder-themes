@@ -210,7 +210,7 @@
 	.contact:where(.contact--layout-desk) { border-radius: var(--so-radius-lg); }
 	/* A link to the call card (the form's way back to the contact details) moves focus onto it, so the next Tab reaches its phone. */
 	.contact:where(.contact--layout-desk:focus:not(:focus-visible)) { outline: none; }
-	.contact:where(.contact--layout-desk:focus-visible) { outline: 3px solid var(--so-color-focus); outline-offset: 3px; }
+	.contact:where(.contact--layout-desk:focus-visible) { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
 	:where(.contact--layout-desk.contact--tone-default) { background-color: var(--so-color-surface); border: 1px solid var(--so-color-border); }
 	:where(.contact--layout-desk) .contact__inner { gap: var(--so-space-md); padding: clamp(var(--so-space-md), 4cqi, var(--so-space-lg)); }
 	:where(.contact--layout-desk) .contact__content { gap: var(--so-space-sm); }

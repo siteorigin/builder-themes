@@ -702,7 +702,7 @@
 		background-repeat: no-repeat;
 		opacity: 1;
 	}
-	.so-form__control:where(select:dir(rtl)) { background-position: 1.1rem 50%, 0.8rem 50%; }
+	.so-form__control:where(select:dir(rtl)) { background-position: 0.8rem 50%, 1.1rem 50%; }
 	@media (forced-colors: active) { .so-form__control:where(select) { appearance: auto; background-image: none; } }
 	@media (hover: hover) {
 		.so-form__control:where(:hover:not([readonly], :disabled, [aria-invalid='true'])) { border-color: var(--so-form-edge-hover); }

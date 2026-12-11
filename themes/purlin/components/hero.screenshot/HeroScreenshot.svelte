@@ -79,6 +79,8 @@
 				{/if}
 			</div>
 		{/if}
+		<!-- Published without a picture, the hero is its copy alone; the editor keeps the frame to fill. -->
+		{#if image?.src || so_text}
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
@@ -88,6 +90,7 @@
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
+		{/if}
 	</div>
 </section>
 

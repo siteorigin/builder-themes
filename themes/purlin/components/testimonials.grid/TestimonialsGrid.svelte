@@ -25,6 +25,8 @@
 	} = $props();
 </script>
 
+<!-- Published with no quotes, the section leaves nothing behind; the editor keeps it to fill. -->
+{#if has(items) || so_text}
 <section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['testimonials__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
@@ -67,6 +69,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -138,5 +141,13 @@
 	.testimonials__card > :where(.testimonials__name, .testimonials__role, .testimonials__source):where(:first-child) { grid-column: 1 / -1; }
 	@media (min-width: 768px) { .testimonials__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .testimonials__card--featured { grid-column: 1 / -1; } }
 	@media (min-width: 1024px) { .testimonials__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); } .testimonials__card--featured { grid-column: span 2; } }
+	/* One quote keeps a reading width rather than a third of the row; two share the row. */
+	@media (min-width: 768px) {
+		.testimonials__grid:where(:has(> :only-child)) { grid-template-columns: minmax(0, 44rem); }
+		:where(.testimonials__grid:has(> :only-child)) > .testimonials__card--featured { grid-column: auto; }
+	}
+	@media (min-width: 1024px) {
+		.testimonials__grid:where(:has(> :nth-child(2):last-child):not(:has(> .testimonials__card--featured))) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
 	@media (forced-colors: active) { .testimonials__eyebrow::before { background: Highlight; } }
 </style>

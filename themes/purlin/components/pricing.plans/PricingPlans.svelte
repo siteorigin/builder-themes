@@ -2,7 +2,7 @@
 	/**
 	 * Pricing, plans: an eyebrow, a heading and supporting copy, then a list of plans, each with its name, a badge, a
 	 * description, its price (with the words before and after it), what it includes and an action. The plan with a badge
-	 * is the recommended one: it takes a modifier class and the primary button.
+	 * is the recommended one: it takes a modifier class, and the first such plan the primary button (one per section).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -30,6 +30,8 @@
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Every package with a badge is marked, but only the first of them takes the filled action: one primary per section. */
+	const leadPlan = $derived((plans ?? []).find((plan) => has(plan.badge))?.id);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -54,6 +56,7 @@
 			<ul class={['pricing__plans', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
+					{@const lead = plan.id === leadPlan}
 					<li class={['pricing__plan', 'so-surface', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
 						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
@@ -66,7 +69,7 @@
 						</p>
 						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
 						{#if has(plan.actionLabel)}
-							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={lead ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
 						{/if}
 					</li>
 				{/each}
@@ -212,7 +215,7 @@
 		   long one package's description runs: the comparison a visitor makes reads straight across. */
 		@supports (grid-template-rows: subgrid) {
 			.pricing__plan { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--so-space-sm); align-content: start; }
-			.pricing__name { grid-row: 1; align-self: end; }
+			.pricing__name { grid-row: 1; align-self: start; }
 			.pricing__description { grid-row: 2; }
 			.pricing__price-row { grid-row: 3; align-self: start; }
 			:where(.pricing__plan) :global(.pricing__features) { grid-row: 4; align-self: start; }

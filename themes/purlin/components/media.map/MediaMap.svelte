@@ -32,6 +32,8 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+<!-- Published with no place to show, the section leaves nothing behind; the editor keeps it to fill. -->
+{#if has(address) || (has(latitude) && has(longitude)) || so_text}
 <section
 	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -49,6 +51,7 @@
 		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
 	</div>
 </section>
+{/if}
 
 <style>
 	/*

@@ -35,6 +35,8 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
+<!-- Published with no entry to feature, the section leaves nothing behind; the editor keeps it to fill. -->
+{#if has(entries) || so_text}
 <section
 	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -65,6 +67,7 @@
 		{/each}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*

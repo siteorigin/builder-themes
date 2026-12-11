@@ -30,6 +30,8 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+<!-- Published with no video, the section leaves nothing behind; the editor keeps it to fill. -->
+{#if has(url) || so_text}
 <section
 	class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -47,6 +49,7 @@
 		<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
 	</div>
 </section>
+{/if}
 
 <style>
 	/*

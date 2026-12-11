@@ -165,10 +165,15 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: 1.2;
 		letter-spacing: var(--so-text-h3-tracking);
-		white-space: nowrap;
+		max-inline-size: 16em;
 		color: var(--tabs-quiet, var(--so-color-muted));
 	}
-	.tabs__panels { --tabs-split: 5; padding-block-start: var(--so-space-lg); min-width: 0; }
+	/* On a phone the tabs wrap onto rows rather than scroll, so no label is cut at the edge or hidden off it. */
+	@media (max-width: 599.98px) {
+		.tabs__list { flex-wrap: wrap; overflow-x: visible; }
+		:where(.tabs__list) :global(.tabs__tab) { flex: 0 1 auto; }
+	}
+	.tabs__panels { --tabs-split: 5; min-width: 0; }
 	.tabs__panel { display: grid; row-gap: var(--so-space-lg); min-width: 0; }
 	.tabs__content { display: grid; align-content: center; justify-items: start; gap: var(--so-space-sm); min-width: 0; }
 	.tabs__title {
@@ -182,7 +187,7 @@
 	:where(.tabs__content) :global(.tabs__copy) { max-width: 32em; color: var(--tabs-quiet, var(--so-color-muted)); }
 	:where(.tabs__content) :global(.tabs__action) { padding-block: var(--so-space-sm); padding-inline: 0; }
 	:where(.tabs__list) :global(.tabs__tab):where(:first-child) { margin-inline-start: calc(-1 * var(--so-space-xs)); }
-	.tabs__frame { margin: 0; min-width: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
+	.tabs__frame { margin: 0; min-width: 0; overflow: hidden; border-radius: var(--so-radius-md); background: var(--so-color-surface-alt); }
 	:where(.tabs__frame) :global(.tabs__image) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 	:where(.tabs__frame) :global(img.tabs__image) { display: block; }
 

@@ -140,5 +140,8 @@
 	.team__bio { max-width: 30em; margin-block-start: var(--so-space-2xs); font-size: var(--so-text-small-size); line-height: var(--so-text-body-line-height); color: var(--team-quiet); text-wrap: pretty; }
 	@media (min-width: 640px) { .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@media (min-width: 1024px) { .team__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); } }
+	/* A one-person business is a person at a reading width, not a third of a row; two people share the row. */
+	@media (min-width: 640px) { .team__grid:where(:has(> :only-child)) { grid-template-columns: minmax(0, 36rem); } }
+	@media (min-width: 1024px) { .team__grid:where(:has(> :nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@media (forced-colors: active) { .team__eyebrow::before { background: Highlight; } }
 </style>

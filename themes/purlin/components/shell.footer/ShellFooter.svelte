@@ -226,6 +226,10 @@
 	@media (min-width: 1024px) {
 		.footer__columns { grid-template-columns: minmax(0, 1.2fr) repeat(auto-fit, minmax(15rem, 1fr)); }
 		.footer__brand { grid-column: auto; }
+		/* Five columns or more: the brand takes its own row above them, so it is never squeezed and the groups and the
+		   contact column share the next row at widths that keep an address or an email on one line. */
+		.footer__columns:where(:has(> :nth-child(5))) { grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+		:where(.footer__columns:has(> :nth-child(5))) > .footer__brand { grid-column: 1 / -1; }
 	}
 	:where(.footer--layout-minimal) .footer__columns { grid-template-columns: 1fr; }
 	:where(.footer--layout-minimal) .footer__list { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-lg); }

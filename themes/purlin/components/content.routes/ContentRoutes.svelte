@@ -378,16 +378,10 @@
 	:where(.routes--layout-rows) .routes__route::after { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; inline-size: 2.5rem; block-size: 3px; background: var(--routes-ink); }
 	:where(.routes--layout-rows.routes--tone-inverse) .routes__route { background: transparent; }
 	:where(.routes--layout-rows) .routes__signs { margin-block-start: var(--so-space-md); }
-	/* Stacked, a row is actionable at once: its tag, title and summary, then its action, then the signs and the first
-	   step for a visitor still deciding. */
+	/* Stacked, a row reads in its source order, as a panel does: what it covers, the signs, the first step, then its
+	   action, so the order seen and the order tabbed are the same. The route links above jump straight to each row. */
 	@container routes (max-inline-size: 55.99rem) {
-		:where(.routes--layout-rows) .routes__body { display: contents; }
-		:where(.routes--layout-rows) .routes__tag { order: 1; }
-		:where(.routes--layout-rows) .routes__title { order: 2; }
-		:where(.routes--layout-rows) .routes__summary { order: 3; }
-		:where(.routes--layout-rows) .routes__action { order: 4; padding-block-start: var(--so-space-md); }
-		:where(.routes--layout-rows) .routes__signs { order: 5; }
-		:where(.routes--layout-rows) .routes__start { order: 6; }
+		:where(.routes--layout-rows) .routes__action { padding-block-start: var(--so-space-md); }
 	}
 	/* From a tablet's width, the rows share their columns, so every route's signs and action start on the same lines
 	   whatever its words. Below that each row reads top to bottom, as on a phone. */

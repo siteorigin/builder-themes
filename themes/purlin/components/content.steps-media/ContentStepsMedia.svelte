@@ -39,7 +39,7 @@
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
 	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
 	/** What a step's button opens: its description, when it has one, and its picture. */
-	const controls = (step) => [has(step.description) && detailsId(step), pictureId(step)].filter(Boolean).join(' ');
+	const controls = (step) => [has(step.description) && detailsId(step), (so_text || step.image?.src) && pictureId(step)].filter(Boolean).join(' ') || undefined;
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -47,14 +47,20 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- Published, a step with no picture shows none, and steps with no pictures at all leave the stage out: the steps take
+     the width. The editor keeps every slot to fill. -->
 {#snippet pictures()}
-	<div class={['tour__stage', so_o?.stage]}>
-		{#each steps as step (step.id)}
-			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
-				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
-			</figure>
-		{/each}
-	</div>
+	{#if so_text || steps.some((step) => step.image?.src)}
+		<div class={['tour__stage', so_o?.stage]}>
+			{#each steps as step (step.id)}
+				{#if so_text || step.image?.src}
+					<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
+						<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
+					</figure>
+				{/if}
+			{/each}
+		</div>
+	{/if}
 {/snippet}
 
 <section

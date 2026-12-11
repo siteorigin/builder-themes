@@ -180,6 +180,8 @@
 		max-width: 30em;
 	}
 	:where(.steps__inner) :global(.steps__action) { justify-self: start; }
+	/* On a phone the action is full width, as every other section's is. */
+	@media (max-width: 599.98px) { :where(.steps__inner) :global(.steps__action) { justify-self: stretch; justify-content: center; } }
 	/* On a phone the numeral sits beside the title, as a ruled row, instead of a line of its own over it; the icon sits
 	   just before the title, level with its first line, as it does in the split and compact layouts. */
 	@media (max-width: 599.98px) {

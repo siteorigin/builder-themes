@@ -79,7 +79,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           routes: [
             {
               tag: 'New system', icon: 'hammer', title: 'Install a new system',
-              summary: '',
+              summary: 'A new boiler, heat pump or air conditioning, or a replacement for what you have.',
               signs: signs('You are planning a replacement, not fixing a breakdown', 'You want cooling as well as heat', 'You are weighing up a heat pump'),
               start: 'Tell us your area, what you want installed and what you have now; we survey, then send a written estimate.',
               linkLabel: 'Request an estimate', link: page('contact'), note: ''

@@ -112,7 +112,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan (if more have one, only the first gets the primary button)."
 				},
 				"monthlyPrice": {
 					"type": "string",

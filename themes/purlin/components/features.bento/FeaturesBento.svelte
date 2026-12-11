@@ -70,7 +70,10 @@
 						{/if}
 					</div>
 				{/if}
-				<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				<!-- With no picture the featured panel is its copy alone on the brand ground; the editor keeps the empty slot to fill. -->
+				{#if featured?.image?.src || so_text}
+					<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				{/if}
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
@@ -186,8 +189,16 @@
 	}
 	@media (min-width: 1024px) {
 		.bento__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-		.bento__featured { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+		.bento__featured { grid-column: 1 / span 2; }
 		:where(.bento--layout-featured-end) .bento__featured { grid-column: 2 / span 2; }
+		/* The featured panel takes two rows only when two cards stand beside it and it has a picture to fill them. */
+		:where(.bento__grid:has(> :nth-child(3))) .bento__featured:where(:has(:global(.bento__featured-image))) { grid-row: 1 / span 2; }
+		/* A last row that would be short of a card is closed by its last card taking the rest of the row: after a
+		   two-row featured panel the rows of three start at the fourth item, after a one-row panel at the third. */
+		:where(.bento__grid:has(> :nth-child(3) ~ *):has(:global(.bento__featured-image))) .bento__card:where(:last-child:nth-child(3n + 4)) { grid-column: 1 / -1; }
+		:where(.bento__grid:has(> :nth-child(3) ~ *):has(:global(.bento__featured-image))) .bento__card:where(:last-child:nth-child(3n + 5)) { grid-column: span 2; }
+		:where(.bento__grid:not(:has(:global(.bento__featured-image)))) .bento__card:where(:last-child:nth-child(3n + 6)) { grid-column: 1 / -1; }
+		:where(.bento__grid:not(:has(:global(.bento__featured-image)))) .bento__card:where(:last-child:nth-child(3n + 4)) { grid-column: span 2; }
 		:where(.bento__featured) :global(.bento__featured-image) { aspect-ratio: auto; }
 	}
 	@media (forced-colors: active) { .bento__eyebrow::before { background: Highlight; } .bento__featured { border-color: CanvasText; } }
