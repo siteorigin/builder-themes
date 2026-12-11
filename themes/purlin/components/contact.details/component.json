@@ -387,6 +387,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "Ruled rows"
+				},
+				"desk": {
+					"label": "Call card"
+				}
+			}
 		}
 	}
 }

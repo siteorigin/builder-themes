@@ -2,9 +2,9 @@
 	/**
 	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
 	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Its options (tone, a
-	 * divider between them, a Secondary that stays in view, and which side Primary takes on wider screens while phones
-	 * keep it on top) are modifier classes on the section for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * divider between them, a column that stays in view, and which side Primary takes on wider screens while phones keep
+	 * it on top) are modifier classes on the section. Purlin's request pages put the ways to call in Primary, pinned
+	 * beside the form in Secondary, so the phone number is first on a phone and stays in view on a desktop.
 	 */
 	let {
 		variant_tone = 'default',
@@ -83,6 +83,11 @@
 		:where(.split--divider-line) .split__secondary { padding-block-start: 0; border-block-start: 0; }
 		:where(.split--divider-line) .split__secondary { padding-inline-start: var(--so-space-lg); border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
 		:where(.split--divider-line.split--side-end) .split__secondary { padding-inline-start: 0; padding-inline-end: var(--so-space-lg); border-inline-start: 0; border-inline-end: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
-		:where(.split--sticky-pin-secondary) .split__secondary { position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
+	}
+	/* A pinned column stays beside the other while the page scrolls, below the sticky header; on a screen too short to
+	   show it whole it scrolls with the page, so nothing in it is ever out of reach. */
+	@media (min-width: 1024px) and (min-height: 48rem) {
+		:where(.split--sticky-pin-secondary) .split__secondary,
+		:where(.split--sticky-pin-primary) .split__primary { position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
 	}
 </style>

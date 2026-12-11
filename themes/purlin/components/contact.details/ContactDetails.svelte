@@ -17,6 +17,7 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'rows',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -31,7 +32,7 @@
 </script>
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['contact__inner', so_o?.container]}>
@@ -70,6 +71,10 @@
 	 * Purlin's contact block: how to reach the business, ruled. A heading and an optional action at the start edge, the ways to
 	 * reach us as hairline rows from 1024 px: an icon, a small label over its value. The phone number leads: set large, on a
 	 * filled icon, a plain tap-to-call line. Hours and the service area are plain rows below it.
+	 *
+	 * The call card (layout desk) is the same list drawn compact, on its own squared ground: the heading small, the phone
+	 * number large on an amber key, then the other ways in tight rows. It is what a request page puts first, so a visitor
+	 * who would rather call sees the number, the hours and the area before the first question of the form.
 	 */
 	:where(.contact--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.contact--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
@@ -188,10 +193,52 @@
 	@media (hover: hover) {
 		:where(.contact__method) :global(a.contact__value:where(:hover)) { text-decoration-color: currentColor; }
 	}
+	/* The call card: one column at any width, its own ground and edge, everything a step smaller than the open rows. */
+	.contact:where(.contact--layout-desk) { border-radius: var(--so-radius-lg); }
+	:where(.contact--layout-desk.contact--tone-default) { background-color: var(--so-color-surface); border: 1px solid var(--so-color-border); }
+	:where(.contact--layout-desk) .contact__inner { gap: var(--so-space-md); padding: clamp(var(--so-space-md), 4cqi, var(--so-space-lg)); }
+	:where(.contact--layout-desk) .contact__content { gap: var(--so-space-sm); }
+	:where(.contact--layout-desk) .contact__intro { gap: var(--so-space-xs); }
+	:where(.contact--layout-desk) .contact__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.contact--layout-desk) .contact__lead { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); letter-spacing: 0; }
+	:where(.contact--layout-desk) .contact__method { grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: var(--so-space-sm); row-gap: 0; padding-block: var(--so-space-sm); }
+	:where(.contact--layout-desk) .contact__icon { width: 1.25rem; height: 1.25rem; margin-block-start: 0.1rem; border: 0; }
+	:where(.contact--layout-desk .contact__icon) :global(.so-icon) { width: 1.1rem; height: 1.1rem; }
+	:where(.contact--layout-desk .contact__method) :global(.contact__value) { min-height: 1.75rem; font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
+	/* The number is the card's one large thing, on an amber key: the theme's highlight, kept to a small square. */
+	:where(.contact--layout-desk) .contact__method--primary { grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--so-space-md); padding-block: var(--so-space-md); }
+	:where(.contact--layout-desk .contact__method--primary) .contact__icon { width: 2.75rem; height: 2.75rem; margin: 0; background: var(--so-color-accent); color: var(--so-color-text); }
+	:where(.contact--layout-desk .contact__method--primary .contact__icon) :global(.so-icon) { width: 1.35rem; height: 1.35rem; }
+	:where(.contact--layout-desk .contact__method--primary) :global(.contact__value) {
+		min-height: 2.75rem;
+		font-size: clamp(1.6rem, 1.2rem + 2.2cqi, 2.15rem);
+		line-height: 1.05;
+	}
+	/* Below the number the rows run edge to edge without a closing rule; the card's own edge closes them. */
+	:where(.contact--layout-desk) .contact__list { border-block-end: 0; }
+	:where(.contact--layout-desk) .contact__method:where(:first-child) { border-block-start: 0; padding-block-start: var(--so-space-xs); }
+	:where(.contact--layout-desk) .contact__method--primary:where(:first-child) { padding-block-start: var(--so-space-xs); }
+	/* On a phone the card keeps every way to reach us but closes up, so the form starts sooner. */
+	@container (max-width: 30rem) {
+		:where(.contact--layout-desk) .contact__inner { gap: var(--so-space-xs); }
+		:where(.contact--layout-desk) .contact__method { padding-block: var(--so-space-xs); }
+		:where(.contact--layout-desk) .contact__method--primary { padding-block: var(--so-space-xs) var(--so-space-sm); }
+		:where(.contact--layout-desk .contact__method) :global(.contact__value) { min-height: 1.5rem; }
+	}
+	@media (forced-colors: active) { :where(.contact--layout-desk) { border: 1px solid CanvasText; } }
+
 	@container (min-width: 60rem) {
 		.contact__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
 		.contact__content { grid-column: 1 / span 5; }
 		.contact__list { grid-column: 6 / -1; }
+		:where(.contact--layout-desk) .contact__inner { grid-template-columns: minmax(0, 1fr); }
+		:where(.contact--layout-desk) .contact__content, :where(.contact--layout-desk) .contact__list { grid-column: 1 / -1; }
 		.contact__content:where(:only-child) { grid-column: 1 / -1; }
 		.contact__list:where(:only-child) { grid-column: 1 / span 8; }
 	}

@@ -6,6 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { requestPage } from './request-page';
 
 const PHONE = '(555) 010-0157';
 const PHONE_LINK = { type: 'tel', target: '+15550100157' };
@@ -88,7 +89,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           heading: 'Before you ask for a quote',
           lead: '',
           items: [
-            { question: 'Do I need to be home during a clean?', answer: 'No. Many customers are out. Tell us how to get in and where to leave things.' },
+            { question: 'Do I need to be home during a clean?', answer: 'No. Tell us how to get in and where to leave things.' },
             { question: 'Do you bring your own supplies?', answer: 'Yes. If you want us to use a product of yours, say so in your request.' },
             { question: 'How is a quote worked out?', answer: 'From the property type, its size, how often you want a clean and the area. We ask if we need more.' },
             { question: 'What if something is missed?', answer: 'Tell us. We will come back and put it right.' },
@@ -268,55 +269,46 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
         })
       ]),
 
-      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Request a cleaning quote from {siteName}: property, size, how often and where.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Request a quote', heading: 'Get a cleaning quote', lead: 'Tell us about the property and how often you want it cleaned. We quote from that.' }),
-        b.place('layout.split', {}, {
-          slots: {
-            primary: [
-              b.place('contact.details', {
-                eyebrow: '',
-                heading: 'Reach us',
-                lead: '',
-                items: [
-                  { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
-                  { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-                  { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
-                  { icon: 'map-pin', label: 'Areas', value: 'Brightwater, Old Mill, Cranmore, Seaview', link: NO_LINK }
-                ]
-              })
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Request a cleaning quote from {siteName}: property, size, how often and where.', inMenu: false }, (b) =>
+        requestPage(b, {
+          intro: { eyebrow: 'Request a quote', heading: 'Get a cleaning quote', lead: 'Tell us about the property and how often you want it cleaned. We quote from that.' },
+          call: {
+            heading: 'Rather call?',
+            items: [
+              { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
+              { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
+              { icon: 'map-pin', label: 'Areas', value: 'Brightwater, Old Mill, Cranmore and Seaview', link: NO_LINK },
+              { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
+            ]
+          },
+          form: {
+            eyebrow: '',
+            heading: 'Send the details',
+            lead: 'A rough idea is fine. We ask if we need more. Questions marked * need an answer.',
+            fields: [
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
+              { label: 'Property type', name: 'property_type', type: 'select', required: true, placeholder: 'Choose one', options: choices(['House', 'Flat or apartment', 'Office', 'Shop or studio']) },
+              { label: 'Approximate size', name: 'size', type: 'text', required: false, placeholder: '', hint: 'Bedrooms, rooms or floor area' },
+              { label: 'How often', name: 'frequency', type: 'select', required: true, placeholder: 'Choose one', options: choices(['One-off', 'Every week', 'Every two weeks', 'Every month', 'Not sure yet']) },
+              { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices([...AREAS, 'Somewhere else']), hint: 'Somewhere else? Name the town in your notes.' },
+              { label: 'Preferred day or time', name: 'preferred_time', type: 'text', required: false, placeholder: '', hint: 'This is a request. We confirm a time with you.' },
+              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Say if you want a deep clean, and how we get in.' }
             ],
-            secondary: [
-              b.place('contact.form', {
-                eyebrow: '',
-                heading: 'Send the details',
-                lead: 'A rough idea is fine. We ask if we need more.',
-                fields: [
-                  { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-                  { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
-                  { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
-                  { label: 'Property type', name: 'property_type', type: 'select', required: true, placeholder: 'Choose one', options: choices(['House', 'Flat or apartment', 'Office', 'Shop or studio']) },
-                  { label: 'Approximate size', name: 'size', type: 'text', required: false, placeholder: '', hint: 'Bedrooms, rooms or floor area' },
-                  { label: 'How often', name: 'frequency', type: 'select', required: true, placeholder: 'Choose one', options: choices(['One-off', 'Every week', 'Every two weeks', 'Every month', 'Deep clean', 'Not sure yet']) },
-                  { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices(AREAS) },
-                  { label: 'Preferred day or time', name: 'preferred_time', type: 'text', required: false, placeholder: '', hint: 'This is a request. We confirm a time with you.' },
-                  { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '' }
-                ],
-                endpoint: '',
-                accessKey: '',
-                submitLabel: 'Send request'
-              })
+            endpoint: '',
+            accessKey: '',
+            submitLabel: 'Send request'
+          },
+          next: {
+            heading: 'What happens next',
+            steps: [
+              { icon: 'inbox', title: 'We read your request', description: 'We look at the property, its size and how often you want it cleaned.' },
+              { icon: 'file-text', title: 'We send a quote', description: 'We quote from your details and ask if anything is unclear. For a bigger workplace we look round first.' },
+              { icon: 'calendar', title: 'We agree a first clean', description: 'Once you are happy with the quote, we agree a day and time with you.' }
             ]
           }
-        }),
-        b.place('cta.banner', {
-          eyebrow: '',
-          heading: 'Prefer to talk?',
-          lead: 'Call us in opening hours and we will take the details.',
-          primaryLabel: PHONE,
-          primaryLink: PHONE_LINK,
-          secondaryLabel: ''
-        }, { variant: { tone: 'muted' } })
-      ])
+        }))
     ]
   },
   {

@@ -5,6 +5,7 @@
  */
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
+import { requestPage } from '../kits/request-page';
 
 export const PURLIN_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'A page title with its breadcrumb and a short plain introduction.', category: 'other', tags: ['page', 'title', 'blank', 'intro'] }, (b) => [
@@ -25,15 +26,28 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', { primaryLabel: 'Get in touch', primaryLink: pageLink('contact') })
   ]),
 
-  pageLayout({ id: 'contact', name: 'Contact', description: 'How to reach the business first (phone, hours, area), then a short enquiry form.', category: 'contact', tags: ['contact', 'quote', 'enquiry', 'phone', 'request', 'booking'] }, (b) => [
-    b.place('intro.page', { eyebrow: 'Contact', heading: '{pageTitle}', lead: 'Call, or send the details and we will come back to you.' }),
-    b.place('layout.split', {}, {
-      slots: {
-        primary: [b.place('contact.details', { eyebrow: '', heading: 'Reach us' })],
-        secondary: [b.place('contact.form', { eyebrow: '', heading: 'Send the details' })]
+  pageLayout({ id: 'contact', name: 'Contact', description: 'The request page: a call card first (phone, hours, area), the request form beside it, and what happens after sending.', category: 'contact', tags: ['contact', 'quote', 'enquiry', 'phone', 'request', 'booking'] }, (b) =>
+    requestPage(b, {
+      intro: { eyebrow: 'Contact', heading: '{pageTitle}', lead: 'Call us, or send the details and we will come back to you.' },
+      call: {
+        heading: 'Rather call?',
+        items: [
+          { icon: 'phone', label: 'Phone', value: '(555) 010-0100', link: { type: 'tel', target: '+15550100100' } },
+          { icon: 'clock', label: 'Hours', value: 'Mon to Fri, 8:00 to 17:00', link: { type: 'none', target: '' } },
+          { icon: 'map-pin', label: 'Service area', value: 'The towns you cover', link: { type: 'none', target: '' } }
+        ]
+      },
+      form: { heading: 'Send the details', lead: 'A rough description is fine. Questions marked * need an answer.', submitLabel: 'Send request' },
+      next: {
+        heading: 'What happens next',
+        steps: [
+          { icon: 'inbox', title: 'We read your request', description: 'We look at what you need and where.' },
+          { icon: 'phone-call', title: 'We get in touch', description: 'We ask anything we need to know.' },
+          { icon: 'file-text', title: 'You get a quote', description: 'Before any work is agreed.' }
+        ]
       }
     })
-  ]),
+  ),
 
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'Packages or a price list the owner supplies, what each includes, and a note on what changes a price.', category: 'pricing', tags: ['pricing', 'prices', 'packages', 'rates', 'quote'] }, (b) => [
     b.place('intro.page', { eyebrow: 'Prices', heading: '{pageTitle}', lead: 'What a job costs, what is included and what can change it.' }),

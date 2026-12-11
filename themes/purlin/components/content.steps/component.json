@@ -358,6 +358,9 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"list": {
+					"label": "Compact list"
 				}
 			}
 		}

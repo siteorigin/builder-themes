@@ -9,6 +9,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { requestPage } from './request-page';
 
 const SERVICES = '@collection:services';
 const JOBS = '@collection:jobs';
@@ -209,49 +210,48 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Have a job in mind?', lead: 'Tell us what needs doing and where.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
       ]),
 
-      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell {siteName} what needs doing and where, and ask for a quote.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Request a quote',
-          heading: 'Tell us about the job',
-          lead: 'Describe what is wrong or what you want fitted, and where it is. We quote each job after we have seen it.'
-        }),
-        b.place('layout.split', {}, {
-          slots: {
-            primary: [
-              b.place('contact.form', {
-                eyebrow: '',
-                heading: 'Job details',
-                lead: '',
-                endpoint: '',
-                accessKey: '',
-                submitLabel: 'Send request',
-                fields: [
-                  { label: 'Name', name: 'name', type: 'text', required: true },
-                  { label: 'Phone', name: 'phone', type: 'tel', required: true },
-                  { label: 'Email (optional)', name: 'email', type: 'email', required: false },
-                  { label: 'Area', name: 'area', type: 'select', required: true, options: ['Harbour Bay', 'Millbrook', 'Eastside', 'North Quay', 'Somewhere else'] },
-                  { label: 'Type of job', name: 'job', type: 'select', required: true, options: ['Blocked drain or toilet', 'Leaking tap or pipe', 'Hot water system', 'Bathroom plumbing', 'Kitchen or laundry', 'Maintenance check', 'Something else'] },
-                  { label: 'Best way to reach you', name: 'contact', type: 'choice', required: false, options: ['Phone', 'Email'] },
-                  { label: 'What needs doing?', name: 'message', type: 'textarea', required: true, hint: 'Say what is wrong, where in the house and when it started.' }
-                ]
-              })
-            ],
-            secondary: [
-              b.place('contact.details', {
-                eyebrow: '',
-                heading: 'Or call us',
-                lead: '',
-                items: [
-                  { icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
-                  { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-                  { icon: 'clock', label: 'Hours', value: HOURS, link: { type: 'none', target: '' } },
-                  { icon: 'map-pin', label: 'Service area', value: AREAS, link: { type: 'none', target: '' } }
-                ]
-              })
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell {siteName} what needs doing and where, and ask for a quote.' }, (b) =>
+        requestPage(b, {
+          intro: {
+            eyebrow: 'Request a quote',
+            heading: 'Tell us about the job',
+            lead: 'Describe what is wrong or what you want fitted, and where it is. We quote each job after we have seen it.'
+          },
+          call: {
+            heading: 'Rather call?',
+            items: [
+              { icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
+              { icon: 'clock', label: 'Hours', value: HOURS, link: { type: 'none', target: '' } },
+              { icon: 'map-pin', label: 'Service area', value: AREAS, link: { type: 'none', target: '' } },
+              { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
+            ]
+          },
+          form: {
+            eyebrow: '',
+            heading: 'Job details',
+            lead: 'A rough description is fine. We ask if we need more. Questions marked * need an answer.',
+            endpoint: '',
+            accessKey: '',
+            submitLabel: 'Send request',
+            fields: [
+              { label: 'Name', name: 'name', type: 'text', required: true },
+              { label: 'Phone', name: 'phone', type: 'tel', required: true },
+              { label: 'Email (optional)', name: 'email', type: 'email', required: false },
+              { label: 'Best way to reach you', name: 'contact', type: 'choice', required: false, options: ['Phone', 'Email'], hint: 'We call your phone number unless you choose email and give an address.' },
+              { label: 'Area', name: 'area', type: 'select', required: true, options: ['Harbour Bay', 'Millbrook', 'Eastside', 'North Quay', 'Somewhere else'], hint: 'Somewhere else? Name the town in your notes.' },
+              { label: 'Type of job', name: 'job', type: 'select', required: true, options: ['Blocked drain or toilet', 'Leaking tap or pipe', 'Hot water system', 'Bathroom plumbing', 'Kitchen or laundry', 'Maintenance check', 'Something else'] },
+              { label: 'What needs doing?', name: 'message', type: 'textarea', required: true, hint: 'Say what is wrong, where in the house and when it started.' }
+            ]
+          },
+          next: {
+            heading: 'What happens next',
+            steps: [
+              { icon: 'inbox', title: 'We read your request', description: 'We look at the job, the area and the best way to reach you.' },
+              { icon: 'phone-call', title: 'We get in touch', description: 'We ask anything we need to know and arrange a time to see the job.' },
+              { icon: 'clipboard-list', title: 'You get a written quote', description: 'We quote after we have seen the job, before any work starts.' }
             ]
           }
-        })
-      ])
+        }))
     ],
     collections: [
       {

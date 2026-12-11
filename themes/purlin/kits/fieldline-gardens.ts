@@ -6,6 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { requestPage } from './request-page';
 
 const PROJECTS = '@collection:projects';
 const NOTES = '@collection:seasonal-notes';
@@ -223,40 +224,40 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request a site visit from {siteName}, or call us.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Request a site visit', lead: 'Tell us about the garden and what you want done. We will come and look.' }),
-        b.place('layout.split', {}, {
-          slots: {
-            primary: [
-              b.place('contact.details', {
-                eyebrow: '',
-                heading: 'Reach us',
-                lead: '',
-                items: [
-                  { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
-                  { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-                  { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
-                  { icon: 'map-pin', label: 'Areas', value: 'Meadowvale, Corbin Heath, Alder Bank, Southfield', link: NO_LINK }
-                ]
-              })
+        ...requestPage(b, {
+          intro: { eyebrow: 'Contact', heading: 'Request a site visit', lead: 'Tell us about the garden and what you want done. We will come and look.' },
+          call: {
+            heading: 'Rather call?',
+            items: [
+              { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
+              { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
+              { icon: 'map-pin', label: 'Areas', value: 'Meadowvale, Corbin Heath, Alder Bank and Southfield', link: NO_LINK },
+              { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
+            ]
+          },
+          form: {
+            eyebrow: '',
+            heading: 'Send the details',
+            lead: 'Choose the work and the area so your request reaches the right person. Questions marked * need an answer.',
+            fields: [
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
+              { label: 'Service', name: 'service', type: 'select', required: true, placeholder: 'Choose one', options: choices(['Garden design', 'Patio, wall or paving', 'Lawn and planting', 'Regular maintenance', 'Seasonal clear-up', 'Not sure yet']) },
+              { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices([...AREAS, 'Somewhere else']), hint: 'Somewhere else? Name the town in your notes.' },
+              { label: 'Approximate size of the garden', name: 'site_size', type: 'text', required: false, placeholder: '', hint: 'If you know it' },
+              { label: 'What would you like done?', name: 'message', type: 'textarea', required: true, placeholder: '' }
             ],
-            secondary: [
-              b.place('contact.form', {
-                eyebrow: '',
-                heading: 'Send the details',
-                lead: 'Choose the work and the area so your request reaches the right person.',
-                fields: [
-                  { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-                  { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
-                  { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
-                  { label: 'Service', name: 'service', type: 'select', required: true, placeholder: 'Choose one', options: choices(['Garden design', 'Patio, wall or paving', 'Lawn and planting', 'Regular maintenance', 'Seasonal clear-up', 'Not sure yet']) },
-                  { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices(AREAS) },
-                  { label: 'Approximate size of the garden', name: 'site_size', type: 'text', required: false, placeholder: '', hint: 'If you know it' },
-                  { label: 'What would you like done?', name: 'message', type: 'textarea', required: true, placeholder: '' }
-                ],
-                endpoint: '',
-                accessKey: '',
-                submitLabel: 'Send request'
-              })
+            endpoint: '',
+            accessKey: '',
+            submitLabel: 'Send request'
+          },
+          next: {
+            heading: 'What happens next',
+            steps: [
+              { icon: 'inbox', title: 'We read your request', description: 'We see whether it is design work or regular care, and where the garden is.' },
+              { icon: 'calendar', title: 'We arrange a site visit', description: 'We agree a time to come and look at the garden with you.' },
+              { icon: 'file-text', title: 'You get a written quote', description: 'We quote design and maintenance separately, after the visit.' }
             ]
           }
         }),
@@ -268,7 +269,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             { question: 'Do I have to be there for the site visit?', answer: 'It helps if you can be, so we can hear what you want. If not, tell us how to reach the garden and we will talk by phone.' },
             { question: 'Do you charge for a site visit?', answer: 'Ask when you request it. We tell you before we come.' },
             { question: 'Do you do design and maintenance?', answer: 'Both. Say which in your request so it reaches the right person.' },
-            { question: 'Can I have a garden built and then kept?', answer: 'Yes. Many customers have us build it, then look after it. We quote each part separately.' },
+            { question: 'Can I have a garden built and then kept?', answer: 'Yes. We can build it and then look after it. We quote each part separately.' },
             { question: 'What if I am outside your areas?', answer: 'Ask anyway. We will tell you plainly whether we can come.' }
           ]
         }, { variant: { tone: 'muted' } })

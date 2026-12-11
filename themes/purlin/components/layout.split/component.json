@@ -151,15 +151,18 @@
 			}
 		},
 		"sticky": {
-			"label": "Secondary column",
+			"label": "Column that stays in view",
 			"prop": "variant_sticky",
 			"default": "flow",
 			"options": {
 				"flow": {
-					"label": "Scrolls with the page"
+					"label": "Neither: both scroll"
 				},
 				"pin-secondary": {
-					"label": "Stays in view (sticky)"
+					"label": "Secondary (sticky)"
+				},
+				"pin-primary": {
+					"label": "Primary (sticky)"
 				}
 			}
 		},

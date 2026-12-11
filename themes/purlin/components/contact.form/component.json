@@ -328,6 +328,22 @@
 			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
 			"group": "Messages"
 		},
+		"fallbackLabel": {
+			"type": "string",
+			"label": "Other way to reach you",
+			"default": "",
+			"description": "Shown under the not-connected notice while the form cannot send, as a link: another way to reach you, such as your phone number on the page.",
+			"group": "Messages"
+		},
+		"fallbackLink": {
+			"type": "link",
+			"label": "Other way to reach you: link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Messages"
+		},
 		"redirect": {
 			"type": "link",
 			"label": "After sending, go to",
@@ -446,6 +462,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"frame": {
+			"label": "Frame",
+			"prop": "variant_frame",
+			"default": "open",
+			"options": {
+				"open": {
+					"label": "On the page"
+				},
+				"sheet": {
+					"label": "Request sheet"
 				}
 			}
 		}

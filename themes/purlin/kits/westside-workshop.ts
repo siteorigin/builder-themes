@@ -8,6 +8,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { requestPage } from './request-page';
 
 const NO_LINK = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
@@ -419,123 +420,108 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           description: 'Send {siteName} your car and the job. This is a request, not a confirmed booking.',
           inMenu: false
         },
-        (b) => [
-          b.place('intro.page', {
-            eyebrow: 'Booking',
-            heading: 'Request a booking',
-            lead: 'Send the car, the job and the day you would like. We contact you to agree a time: this form does not reserve one.'
-          }),
-          b.place('contact.form', {
-            eyebrow: '',
-            heading: 'Tell us about the car',
-            lead: 'You do not need the registration number or to know what is wrong.',
-            fields: [
-              {
-                label: 'Your name',
-                name: 'name',
-                type: 'text',
-                required: true,
-                placeholder: '',
-                hint: ''
-              },
-              {
-                label: 'Telephone',
-                name: 'phone',
-                type: 'tel',
-                required: true,
-                placeholder: '',
-                hint: ''
-              },
-              {
-                label: 'Email',
-                name: 'email',
-                type: 'email',
-                required: false,
-                placeholder: '',
-                hint: 'Optional'
-              },
-              {
-                label: 'Car make and model',
-                name: 'vehicle',
-                type: 'text',
-                required: true,
-                placeholder: 'Make, model and year if you know it',
-                hint: ''
-              },
-              {
-                label: 'Registration number',
-                name: 'registration',
-                type: 'text',
-                required: false,
-                placeholder: '',
-                hint: 'Optional'
-              },
-              {
-                label: 'What does it need?',
-                name: 'service',
-                type: 'select',
-                required: true,
-                placeholder: 'Choose one',
-                options: choices('Car servicing', 'Brakes', 'Suspension or steering', 'Warning light or fault', 'Tyres and wheels', 'Battery or electrics', 'Not sure'),
-                hint: ''
-              },
-              {
-                label: 'Preferred day',
-                name: 'preferred-day',
-                type: 'date',
-                required: false,
-                placeholder: '',
-                minDate: 'today',
-                hint: 'A request, not a confirmed time'
-              },
-              {
-                label: 'Anything we should know',
-                name: 'message',
-                type: 'textarea',
-                required: false,
-                placeholder: 'What you notice, and whether you will drop the keys off',
-                hint: ''
-              }
-            ],
-            submitLabel: 'Send request',
-            endpoint: '',
-            accessKey: ''
-          }),
-          b.place(
-            'contact.details',
-            {
+        (b) =>
+          requestPage(b, {
+            intro: {
+              eyebrow: 'Booking',
+              heading: 'Request a booking',
+              lead: 'Send the car, the job and the day you would like. We contact you to agree a time: this form does not reserve one.'
+            },
+            call: {
+            heading: 'Rather call?',
+            items: [
+              detail('phone', 'Telephone', PHONE, PHONE_LINK),
+              detail('clock', 'Hours', 'Mon to Fri 7:30 to 17:30, Sat 8:00 to 12:00'),
+              detail('map-pin', 'Address', '14 Foundry Lane, Westside', pageLink('location')),
+              detail('key', 'Key drop', 'Drop box at the front door when we are closed'),
+              detail('mail', 'Email', EMAIL, EMAIL_LINK)
+            ]
+          },
+            form: {
               eyebrow: '',
-              heading: 'Prefer to call?',
-              lead: 'Call during opening hours and we will take the details.',
-              items: [
-                detail('phone', 'Telephone', PHONE, PHONE_LINK),
-                detail('clock', 'Hours', 'Mon to Fri 7:30 to 17:30, Sat 8:00 to 12:00'),
-                detail('key', 'Key drop', 'Drop box at the front door when we are closed'),
-                detail('map-pin', 'Address', '14 Foundry Lane, Westside', pageLink('location'))
+              heading: 'Tell us about the car',
+              lead: 'You do not need the registration number or to know what is wrong. Questions marked * need an answer.',
+              fields: [
+                {
+                  label: 'Your name',
+                  name: 'name',
+                  type: 'text',
+                  required: true,
+                  placeholder: '',
+                  hint: ''
+                },
+                {
+                  label: 'Telephone',
+                  name: 'phone',
+                  type: 'tel',
+                  required: true,
+                  placeholder: '',
+                  hint: ''
+                },
+                {
+                  label: 'Email',
+                  name: 'email',
+                  type: 'email',
+                  required: false,
+                  placeholder: '',
+                  hint: 'Optional'
+                },
+                {
+                  label: 'Car make and model',
+                  name: 'vehicle',
+                  type: 'text',
+                  required: true,
+                  placeholder: '',
+                  hint: 'Add the year if you know it'
+                },
+                {
+                  label: 'Registration number',
+                  name: 'registration',
+                  type: 'text',
+                  required: false,
+                  placeholder: '',
+                  hint: 'Optional'
+                },
+                {
+                  label: 'What does it need?',
+                  name: 'service',
+                  type: 'select',
+                  required: true,
+                  placeholder: 'Choose one',
+                  options: choices('Car servicing', 'Brakes', 'Suspension or steering', 'Warning light or fault', 'Tyres and wheels', 'Battery or electrics', 'Not sure'),
+                  hint: ''
+                },
+                {
+                  label: 'Preferred day',
+                  name: 'preferred-day',
+                  type: 'date',
+                  required: false,
+                  placeholder: '',
+                  minDate: 'today',
+                  hint: 'A request, not a confirmed time'
+                },
+                {
+                  label: 'Anything we should know',
+                  name: 'message',
+                  type: 'textarea',
+                  required: false,
+                  placeholder: '',
+                  hint: 'What you notice, and whether you will use the key drop'
+                }
               ],
-              actionLabel: '',
-              actionLink: NO_LINK
+              submitLabel: 'Send request',
+              endpoint: '',
+              accessKey: ''
             },
-            { variant: { tone: 'muted' } }
-          ),
-
-          b.place(
-            'content.steps',
-            {
-              eyebrow: 'What happens next',
-              heading: 'After you send the request',
-              lead: '',
+            next: {
+              heading: 'What happens next',
               steps: [
-                step('inbox', 'We read the request', 'We look at the car and the job you described.'),
-                step('phone-call', 'We contact you', 'We agree a day with you. The booking is confirmed then.'),
-                step('car', 'You bring the car in', 'Drop it in during opening hours, or use the key drop box.')
-              ],
-              actionLabel: '',
-              actionLink: NO_LINK
-            },
-            {}
-          )
-        ]
+                { icon: 'inbox', title: 'We read the request', description: 'We look at the car and the job you described.' },
+                { icon: 'phone-call', title: 'We contact you', description: 'We agree a day with you. The booking is confirmed then.' },
+                { icon: 'car', title: 'You bring the car in', description: 'Drop it in during opening hours, or use the key drop box.' }
+              ]
+            }
+          })
       )
     ],
     collections: [

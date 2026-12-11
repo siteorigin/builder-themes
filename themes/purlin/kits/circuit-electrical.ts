@@ -9,6 +9,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { requestPage } from './request-page';
 
 const PROJECTS = '@collection:projects';
 
@@ -215,49 +216,48 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Tell us where the job is', lead: 'Give us your suburb in the form and we will take it from there.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
       ]),
 
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask {siteName} for a quote: tell us the job, whether it is a home or a business, and where.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Request a quote',
-          heading: 'Tell us about the job',
-          lead: 'Say what you need, whether it is for a home or a business, and where. We quote each job after we have seen it.'
-        }),
-        b.place('layout.split', {}, {
-          slots: {
-            primary: [
-              b.place('contact.form', {
-                eyebrow: '',
-                heading: 'Job details',
-                lead: '',
-                endpoint: '',
-                accessKey: '',
-                submitLabel: 'Send request',
-                fields: [
-                  { label: 'Name', name: 'name', type: 'text', required: true },
-                  { label: 'Phone', name: 'phone', type: 'tel', required: true },
-                  { label: 'Email (optional)', name: 'email', type: 'email', required: false },
-                  { label: 'Is this for', name: 'sector', type: 'select', required: true, options: ['A home', 'A business'] },
-                  { label: 'Type of job', name: 'job', type: 'select', required: true, options: ['Consumer unit or rewire', 'Lighting', 'Sockets or extra circuits', 'Garden lighting', 'Fault finding or repair', 'Office or shop wiring', 'Distribution board', 'Something else'] },
-                  { label: 'Area', name: 'area', type: 'select', required: true, options: ['Fernhill', 'Ashgrove', 'Riverside', 'Marlow', 'Somewhere else'] },
-                  { label: 'What needs doing?', name: 'message', type: 'textarea', required: true, hint: 'Say what you want done, or what has stopped working and when.' }
-                ]
-              })
-            ],
-            secondary: [
-              b.place('contact.details', {
-                eyebrow: '',
-                heading: 'Or call us',
-                lead: '',
-                items: [
-                  { icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
-                  { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-                  { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
-                  { icon: 'map-pin', label: 'Service area', value: AREAS, link: NO_LINK }
-                ]
-              })
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask {siteName} for a quote: tell us the job, whether it is a home or a business, and where.' }, (b) =>
+        requestPage(b, {
+          intro: {
+            eyebrow: 'Request a quote',
+            heading: 'Tell us about the job',
+            lead: 'Say what you need, whether it is for a home or a business, and where. We quote each job after we have seen it.'
+          },
+          call: {
+            heading: 'Rather call?',
+            items: [
+              { icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
+              { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
+              { icon: 'map-pin', label: 'Service area', value: AREAS, link: NO_LINK },
+              { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
+            ]
+          },
+          form: {
+            eyebrow: '',
+            heading: 'Job details',
+            lead: 'A rough description is fine. We ask if we need more. Questions marked * need an answer.',
+            endpoint: '',
+            accessKey: '',
+            submitLabel: 'Send request',
+            fields: [
+              { label: 'Name', name: 'name', type: 'text', required: true },
+              { label: 'Phone', name: 'phone', type: 'tel', required: true },
+              { label: 'Email (optional)', name: 'email', type: 'email', required: false },
+              { label: 'Is this for', name: 'sector', type: 'select', required: true, options: ['A home', 'A business'] },
+              { label: 'Type of job', name: 'job', type: 'select', required: true, options: ['Consumer unit or rewire', 'Lighting', 'Sockets or extra circuits', 'Garden lighting', 'Fault finding or repair', 'Office or shop wiring', 'Distribution board', 'Something else'] },
+              { label: 'Area', name: 'area', type: 'select', required: true, options: ['Fernhill', 'Ashgrove', 'Riverside', 'Marlow', 'Somewhere else'], hint: 'Somewhere else? Name the town in your notes.' },
+              { label: 'What needs doing?', name: 'message', type: 'textarea', required: true, hint: 'Say what you want done, or what has stopped working and when.' }
+            ]
+          },
+          next: {
+            heading: 'What happens next',
+            steps: [
+              { icon: 'inbox', title: 'We read your request', description: 'We see whether it is for a home or a business, and what the job is.' },
+              { icon: 'phone-call', title: 'We get in touch', description: 'We ask anything we need to know and arrange a time to look at the work.' },
+              { icon: 'clipboard-list', title: 'You get a written quote', description: 'We quote after we have seen the job, before any work starts.' }
             ]
           }
-        })
-      ])
+        }))
     ],
     collections: [
       {

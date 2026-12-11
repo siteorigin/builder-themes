@@ -22,6 +22,7 @@
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
 	import SoRichText from '../runtime/RichText.svelte';
+	import SoLink from '../runtime/Link.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
 	let {
@@ -40,7 +41,10 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		fallbackLabel = '',
+		fallbackLink = null,
 		variant_tone = 'default',
+		variant_frame = 'open',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -244,8 +248,13 @@
 
 	// The line under a visible field's control that says what it takes ("Weekdays only"), or '' for none.
 	const hintOf = (field) => (isHidden(field) ? '' : String(field?.hint ?? '').trim());
-	// The ids of what describes a field's control: its hint, then what is wrong with it.
-	const describedBy = (field, i) => [hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error'].filter(Boolean).join(' ') || undefined;
+	// The first field a visitor fills in: while the form cannot send, it is described by the reason too.
+	const firstShown = $derived((fields ?? []).findIndex((field) => !isHidden(field)));
+	// A sheet with an introduction carries the not-connected notice under its heading rather than above its first field.
+	const sheetIntro = $derived(variant_frame === 'sheet' && (has(eyebrow) || has(heading) || has(lead)));
+	// The ids of what describes a field's control: why the form cannot send yet (first field only), its hint, then what
+	// is wrong with it.
+	const describedBy = (field, i) => [!ready && i === firstShown && uid + '-setup', hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error'].filter(Boolean).join(' ') || undefined;
 
 	// The sent or error message describes the last attempt; once the visitor edits again it no longer does. A field
 	// that was wrong keeps saying what is wrong with it now, and loses its message as soon as its answer is right.
@@ -444,7 +453,19 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
+     yet or how sending goes, and an error. Empty, they show nothing. While the form cannot send, they come before it,
+     so the reason is read before the first field; otherwise under the button. -->
+{#snippet messages()}
+	<div class={['so-form__messages', !ready && 'so-form__messages--before']}>
+		<p class={['so-form__status', `so-form__status--${noticeKind}`]} id={!ready ? uid + '-setup' : undefined} role="status">{notice}</p>
+		<!-- While the form cannot send, another way to reach the business, when the page gives one (the call card). -->
+		{#if !ready && has(fallbackLabel) && has(fallbackLink?.href)}<SoLink data-so-text={so_text?.('fallbackLabel')} link={fallbackLink} appearance="plain" class="so-form__fallback">{fallbackLabel}</SoLink>{/if}
+		<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+	</div>
+{/snippet}
+
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--frame-${variant_frame}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 		<div class="so-form__intro">
@@ -459,10 +480,13 @@
 			{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
 			{/if}
 		{/if}
+		<!-- On a sheet, a form that cannot send says so under its heading, before its instructions. -->
+		{#if !ready && sheetIntro}{@render messages()}{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		{/if}
 		<div class="so-form__body">
+		{#if !ready && !sheetIntro}{@render messages()}{/if}
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -563,12 +587,7 @@
 				</button>
 			</div>
 		</form>
-		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
-		     yet or how sending goes, and an error. Empty, they show nothing. -->
-		<div class="so-form__messages">
-			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
-			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
-		</div>
+		{#if ready}{@render messages()}{/if}
 		</div>
 	</div>
 </section>
@@ -577,7 +596,11 @@
 	/*
 	 * Purlin's contact form: squared fields with edges a control needs (3:1 against the field and the ground), labels above,
 	 * the hint and the error under the control. Heading and lead at the start edge beside the form from 1024 px. Not
-	 * connected, the button is quiet and the form says so in plain words under it: it never simulates a send.
+	 * connected, the button is quiet and the form says so in plain words before the first field: it never simulates a send.
+	 *
+	 * The request sheet (frame sheet) is the same form on one squared panel, like a job sheet on a clipboard: a brand
+	 * tab on its top edge, the heading over a hairline, then the questions closer together, the button last. It is what
+	 * a request page puts beside the call card.
 	 */
 	:where(.so-form--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.so-form--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
@@ -646,7 +669,8 @@
 	.so-form__body { display: flex; flex-direction: column; min-width: 0; max-width: 40rem; }
 	/* A form that cannot send yet says so before its first field, so nobody fills it in first; how sending goes is
 	   still said under the button. */
-	.so-form__messages:where(:has(.so-form__status--setup:not(:empty))) { order: -1; margin-block: 0 var(--so-space-lg); }
+	.so-form__messages:where(.so-form__messages--before:has(.so-form__status:not(:empty))) { margin-block-end: var(--so-space-lg); }
+	.so-form__messages:where(.so-form__intro > *) { margin-block: var(--so-space-xs); }
 
 	/* Labels above their controls, the control, then what it takes and what is wrong, each field a group of its own. */
 	.so-form__form { display: grid; gap: var(--so-space-lg); }
@@ -773,7 +797,10 @@
 	.so-form__send:where([aria-disabled='true']) { cursor: progress; }
 	@media (max-width: 599.98px) { :where(.so-form__actions) .so-form__send { width: 100%; } }
 
-	.so-form__messages { display: grid; gap: var(--so-space-sm); margin-block-start: var(--so-space-md); }
+	/* Both live regions stay in the page; only one with something to say takes room. */
+	.so-form__messages { display: grid; gap: 0; }
+	.so-form__messages:where(:not(.so-form__messages--before):has(.so-form__status:not(:empty))) { margin-block-start: var(--so-space-md); }
+	:where(.so-form__status:not(:empty)) + .so-form__status:where(:not(:empty)) { margin-block-start: var(--so-space-sm); }
 	.so-form__status { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 	.so-form__status:where(:not(:empty)) {
 		padding: var(--so-space-sm) var(--so-space-md);
@@ -784,8 +811,60 @@
 		color: var(--so-form-ink);
 	}
 	.so-form__status:where(.so-form__status--setup) { border-inline-start-color: var(--so-color-accent); }
+	:where(.so-form__messages) :global(.so-form__fallback) {
+		justify-self: start;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-h3-weight);
+		color: var(--so-form-ink);
+		text-decoration: underline;
+		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+		text-underline-offset: 0.25em;
+	}
+	@media (hover: hover) { :where(.so-form__messages) :global(.so-form__fallback:hover) { text-decoration-color: currentColor; } }
 	.so-form__status:where(.so-form__status--sent) { font-weight: var(--so-text-h3-weight); }
 	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--so-form-error); font-weight: var(--so-text-h3-weight); }
+
+	/* The request sheet: one column at any width, on a panel of its own with a brand tab along its top edge. */
+	:where(.so-form--frame-sheet) {
+		--so-form-panel: var(--so-color-surface);
+		--so-form-panel-edge: var(--so-color-border);
+	}
+	:where(.so-form--frame-sheet.so-form--tone-inverse) {
+		--so-form-panel: color-mix(in srgb, var(--so-color-on-inverse) 5%, var(--so-color-inverse));
+		--so-form-panel-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+	}
+	:where(.so-form--frame-sheet) .so-form__inner {
+		position: relative;
+		gap: var(--so-space-md);
+		max-width: min(46rem, 100% - 2 * var(--so-container-gutter));
+		padding: clamp(var(--so-space-md), 5cqi, var(--so-space-xl));
+		border: 1px solid var(--so-form-panel-edge);
+		border-block-start: 3px solid var(--so-surface-ink, var(--so-color-brand));
+		border-radius: var(--so-radius-lg);
+		background-color: var(--so-form-panel);
+		box-shadow: var(--so-shadow-sm);
+	}
+	:where(.so-form--frame-sheet) .so-form__intro { max-width: none; gap: var(--so-space-xs); padding-block-end: var(--so-space-md); border-block-end: 1px solid var(--so-form-rule); }
+	:where(.so-form--frame-sheet) .so-form__heading {
+		font-size: calc(var(--so-text-h3-size) * 1.2);
+		line-height: var(--so-text-h3-line-height);
+	}
+	:where(.so-form--frame-sheet) .so-form__lead { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
+	:where(.so-form--frame-sheet) .so-form__body { max-width: none; }
+	:where(.so-form--frame-sheet) .so-form__form { gap: var(--so-space-md); }
+	/* Who to reach comes first, then the job: the first question after the phone and email fields (and a choice right
+	   after them, such as how to reach you) starts under a hairline. */
+	:where(.so-form--frame-sheet) .so-form__field:where(:has(:is(input[type='tel'], input[type='email'])) + .so-form__field:not(.so-form__choices, :has(:is(input[type='tel'], input[type='email'])))),
+	:where(.so-form--frame-sheet) .so-form__field:where(:has(:is(input[type='tel'], input[type='email'])) + .so-form__choices + .so-form__field) {
+		margin-block-start: var(--so-space-xs);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--so-form-rule);
+	}
+	:where(.so-form--frame-sheet) .so-form__actions { margin-block-start: var(--so-space-sm); padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-form-rule); }
+	@media (forced-colors: active) { :where(.so-form--frame-sheet) .so-form__inner { border-block-start-color: CanvasText; } }
 
 	@container (min-width: 60rem) {
 		.so-form__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
@@ -793,6 +872,8 @@
 		.so-form__body { grid-column: 6 / -1; max-width: 44rem; }
 		.so-form__intro:where(:only-child) { grid-column: 1 / -1; }
 		.so-form__body:where(:only-child) { grid-column: 1 / span 8; }
+		:where(.so-form--frame-sheet) .so-form__inner { grid-template-columns: minmax(0, 1fr); }
+		:where(.so-form--frame-sheet) .so-form__intro, :where(.so-form--frame-sheet) .so-form__body { grid-column: 1 / -1; max-width: none; }
 	}
 	@media (forced-colors: active) { .so-form__eyebrow::before { background: Highlight; } }
 </style>

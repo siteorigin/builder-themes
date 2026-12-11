@@ -8,6 +8,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { requestPage } from './request-page';
 
 const SYSTEMS = '@collection:system-types';
 const PHONE = '(555) 010-0171';
@@ -20,14 +21,6 @@ const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} installs, repairs and services heat pumps, boilers, air conditioning and ventilation for homes in Northfield, Elm Park, Lakeside and Hartley.';
 
 const page = (key: string) => pageLink(key);
-
-/** The ways to reach the business, as sample data the owner replaces. */
-const contactItems = [
-  { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
-  { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-  { icon: 'map-pin', label: 'Area', value: AREAS, link: NO_LINK },
-  { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK }
-];
 
 export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
   {
@@ -297,75 +290,88 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         })
       ]),
 
-      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Ask Northwind for an installation estimate or a repair visit.', inMenu: false }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Request an estimate',
-          heading: 'Request an estimate or a visit',
-          lead: 'Tell us about the property and what you need. We will use these details to get back to you.'
-        }),
-        b.place('contact.form', {
-          eyebrow: '',
-          heading: 'Your request',
-          lead: 'Everything except your name and phone number is optional. If you do not know the system, choose “Not sure”.',
-          provider: 'endpoint',
-          endpoint: '',
-          accessKey: '',
-          submitLabel: 'Send request',
-          fields: [
-            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
-            { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
-            {
-              label: 'What do you need?',
-              name: 'job',
-              type: 'select',
-              required: true,
-              placeholder: 'Choose one',
-              options: [
-                { id: 'job-install', label: 'A new installation', value: 'installation' },
-                { id: 'job-repair', label: 'A repair', value: 'repair' },
-                { id: 'job-service', label: 'Maintenance or a service visit', value: 'maintenance' },
-                { id: 'job-unsure', label: 'Not sure', value: 'unsure' }
-              ]
-            },
-            {
-              label: 'System',
-              name: 'system',
-              type: 'select',
-              required: false,
-              placeholder: 'If you know it',
-              options: [
-                { id: 'system-heat-pump', label: 'Heat pump', value: 'heat-pump' },
-                { id: 'system-boiler', label: 'Boiler and radiators', value: 'boiler' },
-                { id: 'system-ac', label: 'Air conditioning', value: 'air-conditioning' },
-                { id: 'system-ventilation', label: 'Ventilation', value: 'ventilation' },
-                { id: 'system-unsure', label: 'Not sure', value: 'unsure' }
-              ]
-            },
-            {
-              label: 'Area',
-              name: 'area',
-              type: 'select',
-              required: true,
-              placeholder: 'Choose your area',
-              options: [
-                { id: 'area-northfield', label: 'Northfield', value: 'northfield' },
-                { id: 'area-elm-park', label: 'Elm Park', value: 'elm-park' },
-                { id: 'area-lakeside', label: 'Lakeside', value: 'lakeside' },
-                { id: 'area-hartley', label: 'Hartley', value: 'hartley' },
-                { id: 'area-other', label: 'Somewhere else', value: 'other' }
-              ]
-            },
-            { label: 'About the request', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'The make and age of the system if you know them, and what you would like done.' }
-          ]
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Or contact us directly',
-          lead: '',
-          items: contactItems
-        }, { variant: { tone: 'muted' } })
-      ])
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Ask Northwind for an installation estimate or a repair visit.', inMenu: false }, (b) =>
+        requestPage(b, {
+          intro: {
+            eyebrow: 'Request an estimate',
+            heading: 'Request an estimate or a visit',
+            lead: 'Tell us about the property and what you need. We will use these details to get back to you.'
+          },
+          call: {
+            heading: 'Rather call?',
+            items: [
+              { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
+              { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
+              { icon: 'map-pin', label: 'Service area', value: AREAS, link: NO_LINK },
+              { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
+            ]
+          },
+          form: {
+            eyebrow: '',
+            heading: 'Your request',
+            lead: 'If you do not know the system, choose “Not sure”. Questions marked * need an answer.',
+            provider: 'endpoint',
+            endpoint: '',
+            accessKey: '',
+            submitLabel: 'Send request',
+            fields: [
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
+              {
+                label: 'What do you need?',
+                name: 'job',
+                type: 'select',
+                required: true,
+                placeholder: 'Choose one',
+                options: [
+                  { id: 'job-install', label: 'A new installation', value: 'installation' },
+                  { id: 'job-repair', label: 'A repair', value: 'repair' },
+                  { id: 'job-service', label: 'Maintenance or a service visit', value: 'maintenance' },
+                  { id: 'job-unsure', label: 'Not sure', value: 'unsure' }
+                ]
+              },
+              {
+                label: 'System',
+                name: 'system',
+                type: 'select',
+                required: false,
+                placeholder: 'If you know it',
+                options: [
+                  { id: 'system-heat-pump', label: 'Heat pump', value: 'heat-pump' },
+                  { id: 'system-boiler', label: 'Boiler and radiators', value: 'boiler' },
+                  { id: 'system-ac', label: 'Air conditioning', value: 'air-conditioning' },
+                  { id: 'system-ventilation', label: 'Ventilation', value: 'ventilation' },
+                  { id: 'system-unsure', label: 'Not sure', value: 'unsure' }
+                ]
+              },
+              {
+                label: 'Area',
+                name: 'area',
+                type: 'select',
+                required: true,
+                placeholder: 'Choose your area',
+                options: [
+                  { id: 'area-northfield', label: 'Northfield', value: 'northfield' },
+                  { id: 'area-elm-park', label: 'Elm Park', value: 'elm-park' },
+                  { id: 'area-lakeside', label: 'Lakeside', value: 'lakeside' },
+                  { id: 'area-hartley', label: 'Hartley', value: 'hartley' },
+                  { id: 'area-other', label: 'Somewhere else', value: 'other' }
+                ],
+                hint: 'Somewhere else? Name the town in your notes.'
+              },
+              { label: 'About the request', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'The make and age of the system if you know them, and what you would like done.' }
+            ]
+          },
+          next: {
+            heading: 'What happens next',
+            steps: [
+              { icon: 'inbox', title: 'We read your request', description: 'We see whether it is an installation, a repair or a service visit.' },
+              { icon: 'phone-call', title: 'We get in touch', description: 'For a new system we arrange a survey; for a repair, a visit. A service visit is quoted for your system before we book it.' },
+              { icon: 'file-text', title: 'You get a written estimate', description: 'We write down what we recommend and what it costs before any work starts.' }
+            ]
+          }
+        }))
     ],
     collections: [
       {

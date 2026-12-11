@@ -9,6 +9,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { requestPage } from './request-page';
 
 const NO_LINK = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
@@ -481,120 +482,100 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
           description: 'Request a grooming appointment at {siteName}, or find the salon and its hours.',
           inMenu: false
         },
-        (b) => [
-          b.place('intro.page', {
-            eyebrow: 'Appointments',
-            heading: 'Contact and booking',
-            lead: 'Tell us about your dog and the days that suit you. We reply to agree a time: this form does not reserve one.'
-          }),
-          b.place('contact.form', {
-            eyebrow: '',
-            heading: 'Request an appointment',
-            lead: 'Not sure of the size or the groom? Choose “Not sure” and we will help.',
-            fields: [
-              {
-                label: 'Your name',
-                name: 'name',
-                type: 'text',
-                required: true,
-                placeholder: '',
-                hint: ''
-              },
-              {
-                label: 'Telephone',
-                name: 'phone',
-                type: 'tel',
-                required: true,
-                placeholder: '',
-                hint: ''
-              },
-              {
-                label: 'Email',
-                name: 'email',
-                type: 'email',
-                required: false,
-                placeholder: '',
-                hint: 'Optional'
-              },
-              {
-                label: 'Pet',
-                name: 'pet',
-                type: 'select',
-                required: true,
-                placeholder: 'Choose one',
-                options: choices('Dog', 'Cat', 'Other, tell us below'),
-                hint: ''
-              },
-              {
-                label: 'Size',
-                name: 'size',
-                type: 'select',
-                required: true,
-                placeholder: 'Choose one',
-                options: choices('Small, up to about 10 kg', 'Medium, about 10 to 25 kg', 'Large, over about 25 kg', 'Not sure'),
-                hint: ''
-              },
-              {
-                label: 'Coat and groom',
-                name: 'service',
-                type: 'select',
-                required: true,
-                placeholder: 'Choose one',
-                options: choices('Bath and brush', 'Full groom, long coat', 'Full groom, short coat', 'De-shedding treatment', 'Nails and tidy-up', 'Not sure'),
-                hint: ''
-              },
-              {
-                label: 'Preferred day',
-                name: 'preferred-day',
-                type: 'date',
-                required: false,
-                placeholder: '',
-                minDate: 'today',
-                hint: 'A request, not a confirmed time'
-              },
-              {
-                label: 'Anything we should know',
-                name: 'message',
-                type: 'textarea',
-                required: false,
-                placeholder: 'Your dog’s name and breed, and the coat',
-                hint: 'Please do not send health records here'
-              }
-            ],
-            submitLabel: 'Send request',
-            endpoint: '',
-            accessKey: ''
-          }),
-          b.place(
-            'contact.details',
-            {
-              eyebrow: '',
-              heading: 'Prefer to call?',
-              lead: 'Call or email during opening hours.',
-              items: [
-                detail('phone', 'Telephone', PHONE, PHONE_LINK),
-                detail('mail', 'Email', EMAIL, EMAIL_LINK),
-                detail('clock', 'Hours', 'Tue to Sat 9:00 to 17:00, Mon and Sun closed'),
-                detail('map-pin', 'Salon', '6 Alder Row, Birchfield')
-              ],
-              actionLabel: '',
-              actionLink: NO_LINK
+        (b) =>
+          requestPage(b, {
+            intro: {
+              eyebrow: 'Appointments',
+              heading: 'Contact and booking',
+              lead: 'Tell us about your dog and the days that suit you. We reply to agree a time: this form does not reserve one.'
             },
-            { variant: { tone: 'muted' } }
-          ),
-          b.place('content.steps', {
-            eyebrow: 'What happens next',
-            heading: 'After you send the request',
-            lead: '',
-            steps: [
-              step('inbox', 'We read the request', 'We look at your dog’s size and coat and the groom you chose.'),
-              step('phone-call', 'We reply', 'We agree a time with you. The appointment is confirmed then.'),
-              step('dog', 'You bring your dog', 'Come to the salon at the agreed time.')
-            ],
-            actionLabel: '',
-            actionLink: NO_LINK
+            call: {
+            heading: 'Rather call?',
+            items: [
+              detail('phone', 'Telephone', PHONE, PHONE_LINK),
+              detail('clock', 'Hours', 'Tue to Sat 9:00 to 17:00, Mon and Sun closed'),
+              detail('map-pin', 'Salon', '6 Alder Row, Birchfield'),
+              detail('mail', 'Email', EMAIL, EMAIL_LINK)
+            ]
+          },
+            form: {
+              eyebrow: '',
+              heading: 'Request an appointment',
+              lead: 'Not sure of the size or the groom? Choose “Not sure” and we will help. Questions marked * need an answer.',
+              fields: [
+                {
+                  label: 'Your name',
+                  name: 'name',
+                  type: 'text',
+                  required: true,
+                  placeholder: '',
+                  hint: ''
+                },
+                {
+                  label: 'Telephone',
+                  name: 'phone',
+                  type: 'tel',
+                  required: true,
+                  placeholder: '',
+                  hint: ''
+                },
+                {
+                  label: 'Email',
+                  name: 'email',
+                  type: 'email',
+                  required: false,
+                  placeholder: '',
+                  hint: 'Optional'
+                },
+                {
+                  label: 'Size',
+                  name: 'size',
+                  type: 'select',
+                  required: true,
+                  placeholder: 'Choose one',
+                  options: choices('Small, up to about 10 kg', 'Medium, about 10 to 25 kg', 'Large, over about 25 kg', 'Not sure'),
+                  hint: ''
+                },
+                {
+                  label: 'Coat and groom',
+                  name: 'service',
+                  type: 'select',
+                  required: true,
+                  placeholder: 'Choose one',
+                  options: choices('Bath and brush', 'Full groom, long coat', 'Full groom, short coat', 'De-shedding treatment', 'Nails and tidy-up', 'Not sure'),
+                  hint: ''
+                },
+                {
+                  label: 'Preferred day',
+                  name: 'preferred-day',
+                  type: 'date',
+                  required: false,
+                  placeholder: '',
+                  minDate: 'today',
+                  hint: 'A request, not a confirmed time'
+                },
+                {
+                  label: 'Anything we should know',
+                  name: 'message',
+                  type: 'textarea',
+                  required: false,
+                  placeholder: '',
+                  hint: 'Your dog’s name, breed and coat. Please do not send health records here.'
+                }
+              ],
+              submitLabel: 'Send request',
+              endpoint: '',
+              accessKey: ''
+            },
+            next: {
+              heading: 'What happens next',
+              steps: [
+                { icon: 'inbox', title: 'We read the request', description: 'We look at your dog’s size and coat and the groom you chose.' },
+                { icon: 'phone-call', title: 'We reply', description: 'We agree a time with you. The appointment is confirmed then.' },
+                { icon: 'dog', title: 'You bring your dog', description: 'Come to the salon at the agreed time.' }
+              ]
+            }
           })
-        ]
       )
     ]
   },
