@@ -1,0 +1,388 @@
+{
+	"gym": {
+		"props": {
+			"eyebrow": "Memberships",
+			"heading": "Train on your schedule",
+			"lead": "Pay month to month, or pay for the year and get two months free.",
+			"monthlyLabel": "Monthly",
+			"annualLabel": "Annual",
+			"switchLabel": "Billing period",
+			"plans": [
+				{
+					"name": "Off-peak",
+					"description": "Weekday daytime access for flexible schedules.",
+					"badge": "",
+					"monthlyPrice": "$29",
+					"monthlyNote": "per month",
+					"annualPrice": "$290",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Gym floor 9am – 4pm",
+						"Two classes a week",
+						"Locker and towel"
+					],
+					"actionLabel": "Join off-peak",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/offpeak"
+					}
+				},
+				{
+					"name": "Anytime",
+					"description": "Every class and every hour we are open.",
+					"badge": "Recommended",
+					"monthlyPrice": "$49",
+					"monthlyNote": "per month",
+					"annualPrice": "$490",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Open 5am – 11pm",
+						"Unlimited classes",
+						"One guest pass a month",
+						"Locker and towel"
+					],
+					"actionLabel": "Join anytime",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/anytime"
+					}
+				},
+				{
+					"name": "Coached",
+					"description": "Anytime access with a coach in your corner.",
+					"badge": "",
+					"monthlyPrice": "$119",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,190",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Everything in Anytime",
+						"Two personal sessions a month",
+						"A training plan reviewed monthly"
+					],
+					"actionLabel": "Meet a coach",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/coached"
+					}
+				}
+			]
+		}
+	},
+	"pool": {
+		"props": {
+			"eyebrow": "Riverside Community Pool",
+			"heading": "Swim all year",
+			"lead": "Pay monthly with a month's notice to cancel, or pay once for the year and get two months free.",
+			"monthlyLabel": "Monthly",
+			"annualLabel": "Yearly, two months free",
+			"switchLabel": "How you pay",
+			"plans": [
+				{
+					"name": "Junior",
+					"description": "Under sixteen, with lessons at a discount.",
+					"badge": "",
+					"monthlyPrice": "$19",
+					"monthlyNote": "a month",
+					"annualPrice": "$190",
+					"annualNote": "a year, paid once",
+					"features": [
+						"Every public session",
+						"Lessons at half price"
+					],
+					"actionLabel": "Join as a junior",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/junior"
+					}
+				},
+				{
+					"name": "Adult",
+					"description": "Every session, every day we are open.",
+					"badge": "Recommended",
+					"monthlyPrice": "$38",
+					"monthlyNote": "a month",
+					"annualPrice": "$380",
+					"annualNote": "a year, paid once",
+					"features": [
+						"Every public session",
+						"Lane swimming",
+						"A guest pass a month"
+					],
+					"actionLabel": "Join as an adult",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/adult"
+					}
+				}
+			]
+		}
+	},
+	"annual-missing": {
+		"props": {
+			"eyebrow": "Memberships",
+			"heading": "Classes at the studio",
+			"lead": "The drop-in pass is month to month only.",
+			"monthlyLabel": "Monthly",
+			"annualLabel": "Annual",
+			"switchLabel": "Billing period",
+			"plans": [
+				{
+					"name": "Drop-in",
+					"description": "Pay as you come, no commitment.",
+					"badge": "",
+					"monthlyPrice": "$18",
+					"monthlyNote": "per class",
+					"annualPrice": "",
+					"annualNote": "Pay as you come only",
+					"features": [
+						"Any class on the timetable"
+					],
+					"actionLabel": "Book a class",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/dropin"
+					}
+				},
+				{
+					"name": "Unlimited",
+					"description": "Every class, every week.",
+					"badge": "Recommended",
+					"monthlyPrice": "$95",
+					"monthlyNote": "per month",
+					"annualPrice": "$950",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Unlimited classes",
+						"Mat and towel"
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/unlimited"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Memberships for clubs, schools and community groups",
+			"heading": "Lane hire on a schedule that suits your club, paid monthly or for the whole season",
+			"lead": "",
+			"monthlyLabel": "Pay every month of the season",
+			"annualLabel": "Pay for the whole season up front, one month free",
+			"switchLabel": "How your club pays",
+			"plans": [
+				{
+					"name": "Single lane for a regular weekly club session",
+					"description": "For swimming clubs and schools that need one lane at the same time every week.",
+					"badge": "Best for clubs and schools",
+					"monthlyPrice": "$1,250.00",
+					"monthlyNote": "per month, billed on the first of each month through the season",
+					"annualPrice": "$12,500.00",
+					"annualNote": "for the whole season, billed once before the first session",
+					"features": [
+						"A lane at the same time every week, held for you all season, with a lifeguard on duty",
+						"Changing rooms for up to twenty swimmers"
+					],
+					"actionLabel": "Book a lane for the whole of next season",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/lane"
+					}
+				},
+				{
+					"name": "Whole pool",
+					"description": "Galas and parties.",
+					"badge": "",
+					"monthlyPrice": "$480",
+					"monthlyNote": "per session",
+					"annualPrice": "$4,800",
+					"annualNote": "for ten sessions",
+					"features": [
+						"Lifeguards included"
+					],
+					"actionLabel": "Check availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/pool"
+					}
+				}
+			]
+		}
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "Memberships",
+			"heading": "Train on your schedule",
+			"lead": "Pay month to month, or pay for the year and get two months free.",
+			"monthlyLabel": "Monthly",
+			"annualLabel": "Annual",
+			"switchLabel": "Billing period",
+			"plans": [
+				{
+					"name": "Off-peak",
+					"description": "Weekday daytime access for flexible schedules.",
+					"badge": "",
+					"monthlyPrice": "$29",
+					"monthlyNote": "per month",
+					"annualPrice": "$290",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Gym floor 9am – 4pm",
+						"Two classes a week",
+						"Locker and towel"
+					],
+					"actionLabel": "Join off-peak",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/offpeak"
+					}
+				},
+				{
+					"name": "Anytime",
+					"description": "Every class and every hour we are open.",
+					"badge": "Recommended",
+					"monthlyPrice": "$49",
+					"monthlyNote": "per month",
+					"annualPrice": "$490",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Open 5am – 11pm",
+						"Unlimited classes",
+						"One guest pass a month",
+						"Locker and towel"
+					],
+					"actionLabel": "Join anytime",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/anytime"
+					}
+				},
+				{
+					"name": "Coached",
+					"description": "Anytime access with a coach in your corner.",
+					"badge": "",
+					"monthlyPrice": "$119",
+					"monthlyNote": "per month",
+					"annualPrice": "$1,190",
+					"annualNote": "per year, billed once",
+					"features": [
+						"Everything in Anytime",
+						"Two personal sessions a month",
+						"A training plan reviewed monthly"
+					],
+					"actionLabel": "Meet a coach",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/coached"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "العضويات",
+			"heading": "تدرّب في الوقت الذي يناسبك",
+			"lead": "ادفع شهريًا، أو ادفع للسنة واحصل على شهرين مجانًا.",
+			"monthlyLabel": "شهري",
+			"annualLabel": "سنوي",
+			"switchLabel": "فترة الدفع",
+			"plans": [
+				{
+					"name": "خارج الذروة",
+					"description": "دخول نهاري في أيام الأسبوع.",
+					"badge": "",
+					"monthlyPrice": "$29",
+					"monthlyNote": "شهريًا",
+					"annualPrice": "$290",
+					"annualNote": "سنويًا، دفعة واحدة",
+					"features": [
+						"صالة التمارين ٩ص – ٤م",
+						"حصتان أسبوعيًا"
+					],
+					"actionLabel": "اشترك",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"name": "في أي وقت",
+					"description": "كل الحصص وكل ساعات العمل.",
+					"badge": "نوصي بها",
+					"monthlyPrice": "$49",
+					"monthlyNote": "شهريًا",
+					"annualPrice": "$490",
+					"annualNote": "سنويًا، دفعة واحدة",
+					"features": [
+						"مفتوح ٥ص – ١١م",
+						"حصص غير محدودة",
+						"خزانة ومنشفة"
+					],
+					"actionLabel": "اشترك",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "会員プラン",
+			"heading": "自分のペースでトレーニング",
+			"lead": "月払い、または年払いで2か月分お得に。",
+			"monthlyLabel": "月払い",
+			"annualLabel": "年払い",
+			"switchLabel": "お支払い期間",
+			"plans": [
+				{
+					"name": "オフピーク",
+					"description": "平日の日中に利用できます。",
+					"badge": "",
+					"monthlyPrice": "$29",
+					"monthlyNote": "月額",
+					"annualPrice": "$290",
+					"annualNote": "年額（一括払い）",
+					"features": [
+						"ジム 9時〜16時",
+						"週2回のクラス"
+					],
+					"actionLabel": "入会する",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"name": "エニータイム",
+					"description": "すべてのクラスと営業時間。",
+					"badge": "おすすめ",
+					"monthlyPrice": "$49",
+					"monthlyNote": "月額",
+					"annualPrice": "$490",
+					"annualNote": "年額（一括払い）",
+					"features": [
+						"5時〜23時営業",
+						"クラス受け放題",
+						"ロッカーとタオル"
+					],
+					"actionLabel": "入会する",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			]
+		}
+	}
+}

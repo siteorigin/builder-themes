@@ -1,0 +1,133 @@
+<script>
+	/**
+	 * Text section: a short caption and heading in the margin rail, the text beside it in a reading column. The
+	 * stacked layout puts the same column under the heading, still on the start edge. Without a heading the text keeps
+	 * its column, so it lines up with the sections around it.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		eyebrow = 'Approach',
+		heading = 'How a project begins',
+		headingLevel = 'h2',
+		body = [],
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+</script>
+
+<section
+	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['text__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading)}
+			<div class={['text__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+			</div>
+		{/if}
+		{#if has(body)}
+			<div class={['text__content', so_o?.content]}>
+				<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />
+			</div>
+		{/if}
+	</div>
+</section>
+<style>
+	.text {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		--text-quiet: var(--so-color-muted);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.text:where(.text--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.text:where(.text--tone-inverse) {
+		--text-quiet: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the text, from tablet
+	   up; the text takes the rest. Stacked, or narrow, the two sit one above the other. */
+	.text__inner {
+		--text-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.text__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	/* The caption: a small medium line in the quiet ink, at the head of the rail like a label beside a picture. */
+	.text__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--text-quiet);
+	}
+	.text__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.text__content {
+		min-width: 0;
+	}
+	/* The reading column: the theme's reading width, its leading as the body style sets it. */
+	:where(.text__content) :global(.text__body) {
+		max-width: var(--so-container-reading);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+
+	@media (min-width: 768px) {
+		.text__inner {
+			flex-direction: row;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.text:not(.text--layout-stacked)) .text__intro {
+			flex: var(--text-split) 1 0;
+		}
+		:where(.text:not(.text--layout-stacked)) .text__content {
+			flex: calc(12 - var(--text-split)) 1 0;
+		}
+		/* Stacked: the heading above, the text under it, both on the start edge. */
+		:where(.text--layout-stacked) .text__inner {
+			flex-direction: column;
+			row-gap: var(--so-space-xl);
+		}
+	}
+</style>

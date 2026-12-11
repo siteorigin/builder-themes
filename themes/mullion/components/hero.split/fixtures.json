@@ -1,0 +1,174 @@
+{
+	"picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A brick terrace seen from the garden, with a glazed courtyard room added to the back"
+			},
+			"caption": "Courtyard House, Hackney. The glazed room from the garden, 2024."
+		}
+	},
+	"picture-with-actions": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long low timber-clad house in a meadow at dusk"
+			},
+			"eyebrow": "Featured project",
+			"heading": "Long House, a timber house in a meadow",
+			"lead": "A concept for a family home, set low in the land.",
+			"caption": "Long House (concept). The south elevation at dusk.",
+			"primaryLabel": "View the project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work/long-house"
+			},
+			"secondaryLabel": "All projects",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"picture-first": {
+		"variants": {
+			"layout": "media-start"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:in-flat-1",
+				"alt": "A garden-flat living room with a linen sofa and tall doors to a garden"
+			},
+			"eyebrow": "Interior",
+			"heading": "Garden Flat, limewash and linen",
+			"lead": "One floor of a Victorian house, opened to its garden.",
+			"caption": "Garden Flat, concept interior. The living room in the afternoon."
+		}
+	},
+	"picture-first-inverse": {
+		"variants": {
+			"layout": "media-start",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-estuary-1",
+				"alt": "A wide estuary at low tide at dawn"
+			},
+			"eyebrow": "New series",
+			"heading": "Salt Marsh, a winter on the estuary",
+			"lead": "Photographs made at low tide through the winter months.",
+			"caption": "Estuary at first light, 2024."
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-terrace-1",
+				"alt": "A house stepping down a hillside in terraces"
+			},
+			"caption": "Terrace House (concept). Seen from the valley."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"picture-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "An illustration of a tidal shoreline in layered bands"
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": "Tide Lines, gouache and linocut on paper, 2024."
+		}
+	},
+	"no-caption": {
+		"props": {
+			"image": {
+				"assetId": "@media:in-kitchen-1",
+				"alt": "A calm kitchen with oak cabinets"
+			},
+			"caption": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-2",
+				"alt": "A courtyard room with a lime-plastered wall and a tree"
+			},
+			"eyebrow": "A much longer eyebrow that runs to a second line on a narrow screen",
+			"heading": "A much longer project title that runs over three or four lines on a phone and still holds beside the picture",
+			"lead": "A longer statement that runs to three or four sentences, to show how the margin holds more text than its defaults give. Long words and short ones, a place and a year, and a second clause all wrap as they should.",
+			"caption": "A longer caption that says what the picture shows, where it was made and when, and who it was made for, running to two lines on a phone and one on a wide screen.",
+			"primaryLabel": "View the whole project and its drawings",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"secondaryLabel": "Ask about a similar commission",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:ar-long-2",
+				"alt": "غرفة معيشة طويلة بسقف خشبي"
+			},
+			"eyebrow": "مشروع حديث",
+			"heading": "بيت الزاوية، منزل عائلي يفتح على حديقته",
+			"lead": "مبنى من الطوب مع غرفة حديقة من الخشب في الجنوب.",
+			"caption": "بيت الزاوية، لندن، ٢٠٢٤. غرفة الحديقة من العشب.",
+			"primaryLabel": "عرض المشروع",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "月明かりの温室を描いたイラスト"
+			},
+			"eyebrow": "最近のプロジェクト",
+			"heading": "コーナー・ハウス、庭へ開かれた家族の住まい",
+			"lead": "レンガ造りのテラスハウスに、南側の木造の庭の部屋を加えました。",
+			"caption": "コーナー・ハウス、ハックニー、2024年。芝生から見た庭の部屋。",
+			"primaryLabel": "プロジェクトを見る",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"caption": ""
+		}
+	}
+}

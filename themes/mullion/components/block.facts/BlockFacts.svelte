@@ -1,0 +1,161 @@
+<script>
+	/**
+	 * Key facts: the details a project page opens with (place, year, status, role) as a description list in ruled
+	 * rows, the label in the quiet ink at the start and its value beside it. A value links somewhere when it has a
+	 * link and shows a dash when it is empty. Layouts: labels beside values, labels above values, or pairs in columns.
+	 * It sits in whatever column it is placed in and answers to that column's width, not the screen's.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		heading = 'Project facts',
+		headingLevel = 'h3',
+		items,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+</script>
+
+<div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if has(heading)}
+		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
+	{/if}
+	{#if has(items)}
+		<dl class="facts__list">
+			{#each items as item (item.id)}
+				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
+					     reads as written, while an Arabic date still reads right to left. -->
+					<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+						{#if !has(item.value)}
+							—
+						{:else if has(item.link)}
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
+						{:else}
+							<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
+						{/if}
+					</dd>
+				</div>
+			{/each}
+		</dl>
+	{/if}
+</div>
+<style>
+	.facts {
+		container: facts / inline-size;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		--facts-quiet: var(--so-color-muted);
+		--facts-line: var(--so-color-border);
+		--facts-rule: var(--so-color-text);
+		color: var(--so-color-text);
+	}
+	/* A ground of its own gets room inside it; on the page's ground the facts hang from the rule alone. */
+	.facts:where(.facts--tone-muted) {
+		padding: var(--so-space-lg);
+		background: var(--so-color-surface-alt);
+	}
+	.facts:where(.facts--tone-inverse) {
+		--facts-quiet: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		--facts-line: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--facts-rule: var(--so-color-on-inverse);
+		padding: var(--so-space-lg);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The title of the list: small, medium and sentence case, like a label on a drawing. */
+	.facts__heading {
+		max-width: 32em;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+
+	/* One firm rule at the head, hairlines between the rows, nothing under the last. */
+	.facts__list {
+		display: flex;
+		flex-direction: column;
+		border-block-start: 1px solid var(--facts-rule);
+	}
+	.facts__row {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid var(--facts-line);
+	}
+	.facts__row:where(:last-child) {
+		border-block-end: 0;
+	}
+	.facts__label {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--facts-quiet);
+	}
+	.facts__value {
+		min-width: 0;
+		margin: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	/* A linked value keeps a 44px target and gives the room back, so the rows keep their rhythm. */
+	:where(.facts__value) :global(.so-link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block: calc((1lh - 44px) / 2);
+	}
+
+	/* Pairs in columns: each pair under its own rule, so the columns read as separate short lists. */
+	:where(.facts--layout-grid) .facts__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-space-xl);
+		border-block-start: 0;
+	}
+	:where(.facts--layout-grid) .facts__row {
+		border-block-start: 1px solid var(--facts-rule);
+		border-block-end: 0;
+	}
+
+	/* A column wide enough sets the label beside its value; every row's value starts on one edge. */
+	@container facts (min-width: 22rem) {
+		:where(.facts--layout-default) .facts__row {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-md);
+			align-items: baseline;
+		}
+	}
+	@container facts (min-width: 30rem) {
+		:where(.facts--layout-grid) .facts__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@container facts (min-width: 48rem) {
+		:where(.facts--layout-grid) .facts__list {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

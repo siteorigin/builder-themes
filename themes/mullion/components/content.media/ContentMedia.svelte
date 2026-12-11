@@ -1,0 +1,242 @@
+<script>
+	/**
+	 * Content with image: one large picture with its caption under it, and narrow text in the margin beside it (from
+	 * desktop up; stacked below): an eyebrow, a heading, rich text, a ruled list of points and up to two actions. With
+	 * Image last the picture sits at the end and the text at the start. How many of the twelve columns the picture
+	 * takes is the Container's split.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'A heading for this section',
+		headingLevel = 'h2',
+		body = [],
+		points,
+		image = { src: null, alt: '' },
+		caption = '',
+		actionLabel = '',
+		actionLink = null,
+		linkLabel = '',
+		link = null,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+</script>
+
+{#snippet picture()}
+	<figure class={['media__frame', so_o?.frame]}>
+		<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 70vw, 100vw" class={['media__image', so_o?.media]} />
+		{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+	</figure>
+{/snippet}
+
+<section
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['media__inner', so_o?.container]}>
+		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
+		<div class={['media__content', so_o?.content]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+			{#if has(points)}
+				<ul class={['media__points', so_o?.points]}>
+					{#each points as point (point.id)}
+						<li class="media__point">
+							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+			{#if has(actionLabel) || has(linkLabel)}
+				<div class={['media__actions', so_o?.actions]}>
+					{#if has(actionLabel)}
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+					{/if}
+					{#if has(linkLabel)}
+						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
+		{#if variant_layout === 'media-end'}{@render picture()}{/if}
+	</div>
+</section>
+
+<style>
+	/* Each tone paints its own ground from the core tokens, at no specificity. */
+	:where(.media--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.media--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.media--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.media {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
+		align-content: center;
+	}
+	/*
+	 * The Container's split: how many of twelve columns the picture takes beside the text, from desktop up on twelve
+	 * tracks; stacked below, the picture then the text.
+	 */
+	.media__inner {
+		--media-split: 8;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-lg);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The picture sits in a fixed slot, with its caption under it in the small muted text. */
+	.media__frame {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		margin: 0;
+	}
+	:where(.media__frame) :global(.media__image) {
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	.media__caption {
+		max-width: 60ch;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.media--tone-inverse) .media__caption,
+	:where(.media--tone-inverse) .media__eyebrow {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* The text, from a hairline at its start. */
+	.media__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		max-width: 52ch;
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	:where(.media--tone-inverse) .media__content {
+		border-color: color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.media__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		color: var(--so-color-muted);
+	}
+	.media__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.media__content) :global(.media__body) {
+		color: var(--so-color-muted);
+	}
+	:where(.media--tone-inverse) :global(.media__body) {
+		color: var(--so-color-on-inverse);
+		opacity: 0.86;
+	}
+
+	/* Points as ruled rows rather than a list of boxes. */
+	.media__points {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.media__point {
+		display: flex;
+		align-items: baseline;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-xs);
+		border-block-start: 1px solid var(--so-color-border);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:where(.media--tone-inverse) .media__point {
+		border-color: color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.media__mark {
+		display: inline-flex;
+		flex: none;
+		color: var(--so-color-muted);
+	}
+	.media__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-sm) var(--so-space-lg);
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.media__actions) :global(.media__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
+	@media (min-width: 1024px) {
+		.media__inner {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
+		}
+		:where(.media__inner > .media__frame) {
+			grid-row: 1;
+			grid-column: span var(--media-split);
+		}
+		:where(.media__inner > .media__content) {
+			grid-row: 1;
+			grid-column: span calc(12 - var(--media-split));
+		}
+		/* Image last: the text at the start, the picture at the end. */
+		:where(.media--layout-media-end .media__inner > .media__content) {
+			grid-column: 1 / span calc(12 - var(--media-split));
+		}
+		:where(.media--layout-media-end .media__inner > .media__frame) {
+			grid-column: calc(13 - var(--media-split)) / -1;
+		}
+	}
+</style>

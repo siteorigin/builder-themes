@@ -1,0 +1,331 @@
+<script>
+	/**
+	 * Menu / price list as ruled rows: items grouped under their category, each a row with its name, a short description
+	 * and badges on the start side and its price on the one end edge, on a hairline. The category's name sits in a rail at
+	 * the start beside its rows, or, in the two-column layout, over them. Badges (GF, Vegan, 45 min) are plain words in a
+	 * line, not pills.
+	 */
+	import { has } from '../runtime/util.js';
+
+	let {
+		eyebrow = '',
+		heading = 'Price list',
+		headingLevel = 'h2',
+		lead = 'Prices include editing, a private gallery and a licence for personal use. Commercial licensing is quoted with the commission.',
+		items,
+		note = '',
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each category's heading sits one level below the section's (Heading 6 at most), so the page's outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** A value's words, a number a collection's field gives among them. */
+	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
+	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
+	const badges = (tags) => words(tags).split(/[,،，、]/).map(words).filter(Boolean);
+	/**
+	 * The items by category, each category once, in the order the items first name it and spelt as it is there ("Mains"
+	 * and " mains" are one). Items that name none come first, under the section's own heading, so none reads as part of
+	 * a category it is not in. An item with no words of its own shows nothing.
+	 */
+	const groups = $derived.by(() => {
+		const named = [];
+		const plain = { key: '', label: '', items: [] };
+		for (const item of Array.isArray(items) ? items : []) {
+			if (!has(item?.name) && !has(item?.price) && !has(item?.description) && !has(badges(item?.tags))) continue;
+			const label = words(item.category);
+			const key = label.toLowerCase();
+			let group = key ? named.find((g) => g.key === key) : plain;
+			if (!group) named.push((group = { key, label, items: [] }));
+			group.items.push(item);
+		}
+		return [plain, ...named].filter((g) => g.items.length);
+	});
+</script>
+
+<section
+	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['menu__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['menu__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(groups)}
+			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single']}>
+				{#each groups as group (group.key)}
+					<div class={['menu__group', !has(group.label) && 'menu__group--plain']}>
+						{#if has(group.label)}
+							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+						{/if}
+						<ul class="menu__items">
+							{#each group.items as item (item.id)}
+								<li class={['menu__item', so_o?.item]}>
+									<div class="menu__row">
+										{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
+										{#if has(item.price)}
+											<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+											<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>
+										{/if}
+									</div>
+									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
+									{#if has(badges(item.tags))}
+										<ul class="menu__badges">
+											{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
+										</ul>
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
+			</div>
+		{/if}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
+	</div>
+</section>
+
+<style>
+	.menu {
+		/* The hairline and the muted ink, retoned for a dark ground below. */
+		--menu-rule: var(--so-color-border);
+		--menu-muted: var(--so-color-muted);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
+	}
+	.menu:where(.menu--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.menu:where(.menu--tone-inverse) {
+		--menu-rule: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+		--menu-muted: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.menu__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* A title in the first columns, its description in the later ones, over what follows. */
+	.menu__intro {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xs);
+	}
+	.menu__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--menu-muted);
+	}
+	.menu__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.menu__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--menu-muted);
+	}
+	@media (min-width: 768px) {
+		.menu__intro {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.menu__eyebrow,
+		.menu__heading {
+			grid-column: 1 / 8;
+		}
+		.menu__lead {
+			grid-column: 8 / -1;
+			grid-row: 1 / span 2;
+			align-self: end;
+			margin-block-start: 0;
+		}
+	}
+
+	/* The groups run on from one another: each group's first hairline is the one that divides it from the last. */
+	.menu__groups {
+		display: flex;
+		flex-direction: column;
+		border-block-end: 1px solid var(--menu-rule);
+	}
+
+	.menu__group {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		row-gap: var(--so-space-md);
+	}
+	/* The category's name is the same size as an item's, set in the heading weight: a label for the rows, not a title. */
+	.menu__category {
+		padding-block-start: var(--so-space-lg);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	/* One ruled column: a hairline above every row. */
+	.menu__items {
+		display: block;
+	}
+	.menu__item {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid var(--menu-rule);
+	}
+
+	/* The name on the start side and the price on the end edge, on one baseline. */
+	.menu__row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+	}
+	.menu__name {
+		min-width: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	.menu__price {
+		flex: none;
+		max-width: 50%;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+	}
+	.menu__description {
+		max-width: 34em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--menu-muted);
+	}
+	/* Badges: plain small words in one line, a middle dot between them. */
+	.menu__badges {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--menu-muted);
+	}
+	.menu__badge:where(:not(:first-child))::before {
+		content: '\00b7';
+		margin-inline-end: var(--so-space-xs);
+	}
+
+	.menu__note {
+		max-width: 40em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--menu-muted);
+	}
+
+	/* From tablet the category stands at the start beside its rows. */
+	@media (min-width: 768px) {
+		.menu__group {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.menu__category {
+			grid-column: 1 / 5;
+			padding-block-start: var(--so-space-md);
+		}
+		.menu__items {
+			grid-column: 5 / -1;
+		}
+		:where(.menu__group--plain) .menu__items {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.menu__category {
+			grid-column: 1 / 4;
+		}
+		.menu__items {
+			grid-column: 4 / -1;
+		}
+		:where(.menu__group--plain) .menu__items {
+			grid-column: 1 / -1;
+		}
+	}
+	/* Two columns, each category over its rows: read down the first, then the second. Each column closes on its own hairline. */
+	@media (min-width: 768px) {
+		:where(.menu--layout-columns) .menu__groups {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-2xl);
+			border-block-end: none;
+		}
+		:where(.menu--layout-columns) .menu__group {
+			grid-template-columns: minmax(0, 1fr);
+			column-gap: 0;
+		}
+		:where(.menu--layout-columns) .menu__category {
+			grid-column: 1;
+			padding-block-start: 0;
+		}
+		:where(.menu--layout-columns) .menu__items {
+			grid-column: 1;
+			border-block-end: 1px solid var(--menu-rule);
+		}
+	}
+</style>

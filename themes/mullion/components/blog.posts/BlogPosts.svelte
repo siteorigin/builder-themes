@@ -1,0 +1,470 @@
+<script>
+	/**
+	 * Posts: the work index and the journal. A collection's newest entries as captioned pictures: the picture, the
+	 * title as the link (it covers the whole entry, so the picture is the target), then a caption of category and
+	 * date. No excerpts or author unless asked for, and no card around anything.
+	 *
+	 * Layouts: Grid (two to four across), Masonry (each picture keeps its own shape), Featured first (the first entry
+	 * large with its details beside it, the rest in the grid), Standard (a single journal column), Image left, Image
+	 * right and Alternating (a row each: picture and details), and Text only (a ruled index of titles).
+	 *
+	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
+	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order
+	 * and hidden from screen readers, which hear the title's link once.
+	 */
+	import { has, isDate } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'Selected work',
+		headingLevel = 'h2',
+		lead = '',
+		collection = '',
+		category = '',
+		tag = '',
+		count = 6,
+		columns = '3',
+		imageShape = 'auto',
+		showExcerpt = false,
+		showDate = true,
+		showAuthor = false,
+		showCategories = true,
+		showReadMore = false,
+		readMoreLabel = 'Read more',
+		items = [],
+		variant_tone = 'default',
+		variant_layout = 'grid',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const pictured = $derived(variant_layout !== 'text');
+	const dated = (item) => showDate && has(item.dateLabel);
+	const authored = (item) => showAuthor && has(item.byline);
+	const sorted = (item) => showCategories && has(item.category);
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
+	const sizes = $derived(
+		variant_layout === 'standard'
+			? '(min-width: 768px) 704px, 100vw'
+			: variant_layout === 'grid' || variant_layout === 'masonry' || variant_layout === 'featured'
+				? `(min-width: 1024px) ${Math.round(100 / Number(columns))}vw, (min-width: 768px) 50vw, 100vw`
+				: '(min-width: 1024px) 58vw, 100vw'
+	);
+</script>
+
+<section
+	class={[
+		'posts',
+		'so-section',
+		`posts--tone-${variant_tone}`,
+		`posts--layout-${variant_layout}`,
+		`posts--columns-${columns}`,
+		`posts--shape-${String(imageShape).replace('/', '-')}`,
+		so_o?.root,
+		className
+	]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['posts__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['posts__intro', split && 'posts__intro--split', has(eyebrow) && 'posts__intro--eyebrow']}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if entries.length > 0}
+			<ul class={['posts__list', so_o?.list]}>
+				{#each entries as item (item.id)}
+					<li class="posts__item">
+						<article class={['posts__card', so_o?.card]}>
+							{#if pictured && has(item.image)}<SoImage image={item.image} {sizes} class={['posts__image', so_o?.cardImage]} />{/if}
+							<div class={['posts__body', so_o?.cardBody]}>
+								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+								{#if sorted(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+								{#if dated(item) || authored(item)}
+									<p class={['posts__meta', so_o?.cardMeta]}>{#if dated(item)}{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}{/if}{#if dated(item) && authored(item)},&nbsp;{/if}{#if authored(item)}<span>{item.byline}</span>{/if}</p>
+								{/if}
+								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+								{#if showReadMore && has(readMoreLabel)}
+									<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
+								{/if}
+							</div>
+						</article>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/* Each tone paints its own ground from the core tokens, at no specificity. */
+	:where(.posts--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.posts--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.posts--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The picture's shape: the layout's own unless the placement chose one, Masonry keeping each picture's. */
+	:where(.posts) {
+		--posts-ratio: 3 / 2;
+		--posts-cols: 3;
+	}
+	:where(.posts--layout-standard) {
+		--posts-ratio: 16 / 9;
+	}
+	:where(.posts--layout-masonry.posts--shape-auto) {
+		--posts-ratio: auto;
+	}
+	:where(.posts--shape-16-9) {
+		--posts-ratio: 16 / 9;
+	}
+	:where(.posts--shape-3-2) {
+		--posts-ratio: 3 / 2;
+	}
+	:where(.posts--shape-4-3) {
+		--posts-ratio: 4 / 3;
+	}
+	:where(.posts--shape-1-1) {
+		--posts-ratio: 1 / 1;
+	}
+	:where(.posts--shape-3-4) {
+		--posts-ratio: 3 / 4;
+	}
+	:where(.posts--columns-2) {
+		--posts-cols: 2;
+	}
+	:where(.posts--columns-4) {
+		--posts-cols: 4;
+	}
+
+	.posts {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
+		align-content: center;
+	}
+	.posts__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		min-width: 0;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The intro hangs from a hairline: the title in the first columns, the lead in the second half of the row. */
+	.posts__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	:where(.posts--tone-inverse) .posts__intro {
+		border-color: color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.posts__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		color: var(--so-color-muted);
+	}
+	.posts__heading {
+		max-width: 22ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.posts__lead {
+		max-width: 56ch;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.posts--tone-inverse) .posts__eyebrow,
+	:where(.posts--tone-inverse) .posts__lead,
+	:where(.posts--tone-inverse) .posts__category,
+	:where(.posts--tone-inverse) .posts__meta,
+	:where(.posts--tone-inverse) .posts__text {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* The entries: one column on a phone. */
+	.posts__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+		row-gap: var(--so-space-2xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.posts__item {
+		min-width: 0;
+	}
+
+	/* An entry is a picture over its caption; the title's link is stretched over the whole entry. */
+	.posts__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	:where(.posts__card) :global(.posts__image) {
+		aspect-ratio: var(--posts-ratio);
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	.posts__body {
+		display: flex;
+		flex-wrap: wrap;
+		align-content: flex-start;
+		min-width: 0;
+		max-width: 52ch;
+	}
+	:where(.posts__body) :global(.posts__title) {
+		flex: 0 0 100%;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		/* A touch target of 44px or more that takes no more room than the line. */
+		padding-block: var(--so-space-sm);
+		margin-block: calc(-1 * var(--so-space-sm));
+	}
+	:where(.posts__body) :global(.posts__title)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.posts__category,
+	.posts__meta {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	/* A comma joins the category to the date that follows it. */
+	.posts__category:where(:has(+ .posts__meta))::after {
+		content: ',\00a0';
+	}
+	.posts__text {
+		flex: 0 0 100%;
+		margin-block-start: var(--so-space-xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-body-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.posts__body) :global(.posts__more) {
+		padding-block: var(--so-space-sm);
+		margin-block: calc(var(--so-space-xs) - var(--so-space-sm)) calc(-1 * var(--so-space-sm));
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-body-line-height);
+	}
+
+	/* Under a pointer the picture's tone lowers and the title underlines; nothing moves. */
+	@media (hover: hover) {
+		:where(.posts__card:hover) :global(.posts__image) {
+			filter: brightness(0.92);
+		}
+		:where(.posts__card:hover) :global(.posts__title) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.25em;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.posts__card) :global(.posts__image) {
+			transition: filter 200ms ease;
+		}
+	}
+	/* The link's focus ring is round the title; the picture it stands for takes one too. */
+	:where(.posts__card:has(:global(.posts__title):focus-visible)) :global(.posts__image) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 3px;
+	}
+
+	/* Standard: a single journal column, entries one under another. */
+	:where(.posts--layout-standard) .posts__list {
+		max-width: var(--so-container-reading);
+	}
+
+	/* Masonry: columns of pictures, each in its own shape, entries kept whole. */
+	@media (min-width: 768px) {
+		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.posts--layout-masonry) .posts__list {
+			display: block;
+			column-count: 2;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.posts--layout-masonry) .posts__item {
+			break-inside: avoid;
+			margin-block-end: var(--so-space-2xl);
+		}
+		/* Rows: a picture and its details, the details hung from a hairline at the foot of the picture. */
+		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
+		}
+		:where(.posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card) :global(.posts__image) {
+			grid-column: 1 / span 7;
+			grid-row: 1;
+		}
+		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__body {
+			grid-column: 8 / -1;
+			grid-row: 1;
+			padding-block-start: var(--so-space-xs);
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		:where(.posts--layout-image-right .posts__card, .posts--layout-alternating .posts__item:nth-child(even) .posts__card) :global(.posts__image) {
+			grid-column: 6 / -1;
+		}
+		:where(.posts--layout-image-right) .posts__body,
+		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
+			grid-column: 1 / span 5;
+		}
+		/* Text only: a ruled index, the title and then its caption on one row. */
+		:where(.posts--layout-text) .posts__body {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: baseline;
+			max-width: none;
+		}
+		:where(.posts--layout-text .posts__body) :global(.posts__title) {
+			grid-column: 1 / span 7;
+		}
+		:where(.posts--layout-text) .posts__category,
+		:where(.posts--layout-text) .posts__meta {
+			grid-row: 1;
+		}
+		:where(.posts--layout-text) .posts__category {
+			grid-column: 8 / span 3;
+		}
+		:where(.posts--layout-text) .posts__category::after {
+			content: none;
+		}
+		:where(.posts--layout-text) .posts__meta {
+			grid-column: 11 / -1;
+		}
+		:where(.posts--layout-text .posts__body > .posts__meta:first-of-type) {
+			grid-column: 8 / -1;
+		}
+		:where(.posts--layout-text) .posts__text {
+			grid-column: 1 / span 5;
+			grid-row: 2;
+		}
+	}
+	/* Text only on a phone: the ruled index, one entry over the next. */
+	:where(.posts--layout-text) .posts__list {
+		row-gap: 0;
+	}
+	:where(.posts--layout-text) .posts__item {
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid var(--so-color-border);
+	}
+	:where(.posts--layout-text) .posts__item:where(:first-child) {
+		border-block-start: 1px solid var(--so-color-border);
+	}
+
+	@media (min-width: 1024px) {
+		.posts__intro {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+			align-items: start;
+		}
+		.posts__eyebrow,
+		.posts__heading {
+			grid-column: 1 / span 5;
+		}
+		.posts__lead {
+			grid-column: 1 / span 6;
+		}
+		:where(.posts__intro--split) .posts__lead {
+			grid-column: 7 / -1;
+			grid-row: 1;
+			align-self: end;
+		}
+		:where(.posts__intro--eyebrow) .posts__lead {
+			grid-row: 1 / span 2;
+		}
+
+		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
+			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
+		}
+		:where(.posts--layout-masonry) .posts__list {
+			column-count: var(--posts-cols);
+		}
+		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__body {
+			grid-column: 9 / -1;
+		}
+		:where(.posts--layout-image-right) .posts__body,
+		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
+			grid-column: 1 / span 4;
+		}
+
+		/* Featured first: the first entry across the whole width, large, with its details in the margin beside it. */
+		:where(.posts--layout-featured) .posts__item:where(:first-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-featured .posts__item:first-child) .posts__card {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
+		}
+		:where(.posts--layout-featured .posts__item:first-child .posts__card) :global(.posts__image) {
+			grid-column: 1 / span 8;
+			grid-row: 1;
+		}
+		:where(.posts--layout-featured .posts__item:first-child) .posts__body {
+			grid-column: 10 / -1;
+			grid-row: 1;
+			padding-block-start: var(--so-space-xs);
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		:where(.posts--layout-featured .posts__item:first-child .posts__body) :global(.posts__title) {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+		}
+	}
+</style>

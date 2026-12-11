@@ -1,0 +1,471 @@
+{
+	"ruled": {
+		"variants": {
+			"layout": "ruled"
+		},
+		"props": {}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {}
+	},
+	"marks": {
+		"props": {
+			"heading": "Marks",
+			"logos": [
+				{
+					"id": "m1",
+					"name": "Mark one",
+					"logo": {
+						"assetId": "@media:ac-weather-1",
+						"alt": ""
+					}
+				},
+				{
+					"id": "m2",
+					"name": "Mark two",
+					"logo": {
+						"assetId": "@media:ac-garden-2",
+						"alt": ""
+					}
+				},
+				{
+					"id": "m3",
+					"name": "Mark three",
+					"logo": {
+						"assetId": "@media:ac-tide-3",
+						"alt": ""
+					}
+				},
+				{
+					"id": "m4",
+					"name": "A studio",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"marks-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Marks",
+			"logos": [
+				{
+					"id": "m1",
+					"name": "Mark one",
+					"logo": {
+						"assetId": "@media:ac-weather-1",
+						"alt": ""
+					}
+				},
+				{
+					"id": "m2",
+					"name": "Mark two",
+					"logo": {
+						"assetId": "@media:ac-garden-2",
+						"alt": ""
+					}
+				},
+				{
+					"id": "m3",
+					"name": "Mark three",
+					"logo": {
+						"assetId": "@media:ac-tide-3",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-name": {
+		"props": {
+			"heading": "Commissioned by",
+			"logos": [
+				{
+					"id": "i0",
+					"name": "A private client",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"twelve": {
+		"props": {
+			"heading": "Exhibited and published",
+			"logos": [
+				{
+					"id": "i0",
+					"name": "Name one",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i1",
+					"name": "Name two",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i2",
+					"name": "Name three",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i3",
+					"name": "Name four",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i4",
+					"name": "Name five",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i5",
+					"name": "Name six",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i6",
+					"name": "Name seven",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i7",
+					"name": "Name eight",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i8",
+					"name": "Name nine",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i9",
+					"name": "Name ten",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i10",
+					"name": "Name eleven",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i11",
+					"name": "Name twelve",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"twelve-ruled": {
+		"variants": {
+			"layout": "ruled"
+		},
+		"props": {
+			"heading": "Exhibited and published",
+			"logos": [
+				{
+					"id": "i0",
+					"name": "Name one",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i1",
+					"name": "Name two",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i2",
+					"name": "Name three",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i3",
+					"name": "Name four",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i4",
+					"name": "Name five",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i5",
+					"name": "Name six",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i6",
+					"name": "Name seven",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i7",
+					"name": "Name eight",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i8",
+					"name": "Name nine",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i9",
+					"name": "Name ten",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i10",
+					"name": "Name eleven",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i11",
+					"name": "Name twelve",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer label that runs over two or three lines in the rail",
+			"logos": [
+				{
+					"id": "i0",
+					"name": "A regional newspaper with a rather long name that wraps",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i1",
+					"name": "A design quarterly",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i2",
+					"name": "An independent publisher of architecture books",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i3",
+					"name": "A small gallery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i4",
+					"name": "Another very long name that needs to wrap on a narrow screen to stay inside",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "عملنا مع",
+			"logos": [
+				{
+					"id": "i0",
+					"name": "معرض فني",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i1",
+					"name": "مجلة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i2",
+					"name": "دار نشر",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i3",
+					"name": "مكتب تصميم",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i4",
+					"name": "مؤسسة",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"heading": "これまでの取引先",
+			"logos": [
+				{
+					"id": "i0",
+					"name": "ギャラリー",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i1",
+					"name": "雑誌社",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i2",
+					"name": "出版社",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i3",
+					"name": "設計事務所",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "i4",
+					"name": "財団",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"logos": []
+		}
+	}
+}

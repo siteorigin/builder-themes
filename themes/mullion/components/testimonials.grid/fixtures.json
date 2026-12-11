@@ -1,0 +1,412 @@
+{
+	"featured-and-two": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"six-with-portraits": {
+		"props": {
+			"heading": "Kind words",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Fourth client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:ar-person-1",
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Fifth client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-6",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Sixth client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"none-featured": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A longer sample quote that runs to three or four sentences, to show how the section holds more text than its defaults give. It says nothing about any real client and stands only for the owner’s own words, used with permission.",
+					"name": "A client with a rather long name and surname",
+					"role": "A longer description of what they had done, running to a second line",
+					"source": "Sample: where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A second, shorter sample quote.",
+					"name": "Second client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A third sample quote that runs a little longer than the second, so the cards sit at different heights.",
+					"name": "Third client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"sources": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "What they had done",
+					"source": "Sample: client survey, month and year",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "What they had done",
+					"source": "Sample: email, month and year",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "What they had done",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "كلمات العملاء",
+			"lead": "اقتباسات نموذجية: استبدلها بكلمات عملائك، بعد موافقتهم.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "اقتباس نموذجي قصير بكلمات العميل نفسه.",
+					"name": "العميل الأول",
+					"role": "ما أنجزناه له",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "اقتباس نموذجي ثانٍ.",
+					"name": "العميل الثاني",
+					"role": "ما أنجزناه له",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "اقتباس نموذجي ثالث.",
+					"name": "العميل الثالث",
+					"role": "ما أنجزناه له",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"heading": "お客様の声",
+			"lead": "サンプルの引用です。実際のお客様の言葉に置き換えてください（ご本人の許可を得たもの）。",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "お客様ご自身の言葉による短いサンプルの引用です。",
+					"name": "お客様 1",
+					"role": "ご依頼の内容",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "2 つ目のサンプルの引用です。",
+					"name": "お客様 2",
+					"role": "ご依頼の内容",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "3 つ目のサンプルの引用です。",
+					"name": "お客様 3",
+					"role": "ご依頼の内容",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	}
+}

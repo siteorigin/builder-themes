@@ -1,0 +1,127 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"artist": "A longer line about the recording, such as the name of the series it belongs to",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			]
+		}
+	},
+	"recording": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A title for the recording",
+			"artist": "Who made it",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence or two of what is said in the recording."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"no-recording": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": []
+		}
+	},
+	"no-transcript": {
+		"props": {
+			"heading": "Listen",
+			"lead": "A conversation recorded in the studio.",
+			"title": "In the studio",
+			"artist": "Recorded in spring",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "استماع",
+			"heading": "محادثة في الاستوديو",
+			"lead": "تسجيل قصير.",
+			"title": "في الاستوديو",
+			"artist": "سُجّل في الربيع",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "音声",
+			"heading": "スタジオでの会話",
+			"lead": "短い録音です。",
+			"title": "スタジオにて",
+			"artist": "春に録音",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			}
+		}
+	}
+}
