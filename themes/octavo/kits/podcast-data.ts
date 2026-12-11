@@ -16,7 +16,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
       kind: 'editorial',
       route: '/episodes/',
       pageSize: 12,
-      archivePreset: { layout: 'image-left', imageShape: '1/1' },
+      archivePreset: { layout: 'image-right', imageShape: '1/1', show: { author: false } },
       rss: true,
       taxonomies: {
         categories: { label: 'Topics', terms: { habits: { label: 'Habits' }, tools: { label: 'Tools' }, archives: { label: 'Archives' } } },
@@ -127,6 +127,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/guests/',
       pageSize: 12,
+      archivePreset: { layout: 'image-left', imageShape: '1/1' },
       hasBody: true,
       fields: { role: { type: 'string', label: 'Role' } }
     },
@@ -137,27 +138,27 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         title: 'Nell Okafor',
         publishedAt: '2026-10-22',
         draft: false,
-        excerpt: 'Keeps one paper notebook at a time.',
+        excerpt: 'Keeps one paper notebook at a time. On “The notebook that outlived three apps” and “Writing things down when nothing is happening”.',
         featuredImage: sampleRef('portrait-nell'),
-        values: { role: 'Guest on episodes 3 and 6' },
+        values: { role: 'Guest, two episodes' },
         body: md('Nell keeps one paper notebook at a time and talks about why.', '[Her episodes](/episodes/tag/nell-okafor/)')
       },
       {
         title: 'Tomas Reyes',
         publishedAt: '2026-10-08',
         draft: false,
-        excerpt: 'Believes in boring systems.',
+        excerpt: 'Believes in boring systems. On “Labels, lists and the case for boring systems” and “Index cards, still”.',
         featuredImage: sampleRef('portrait-tomas'),
-        values: { role: 'Guest on episodes 2 and 5' },
+        values: { role: 'Guest, two episodes' },
         body: md('Tomas believes in boring systems and index cards.', '[His episodes](/episodes/tag/tomas-reyes/)')
       },
       {
         title: 'Dara Quill',
         publishedAt: '2026-09-24',
         draft: false,
-        excerpt: 'Reads old notes aloud.',
+        excerpt: 'Reads old notes aloud. On “Why keep notes at all” and “What a drawer of old notes can tell you”.',
         featuredImage: sampleRef('portrait-dara'),
-        values: { role: 'Guest on episodes 1 and 4' },
+        values: { role: 'Guest, two episodes' },
         body: md('Dara reads old notes aloud and finds out what they were about.', '[Her episodes](/episodes/tag/dara-quill/)')
       }
     ]

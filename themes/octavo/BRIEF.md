@@ -107,9 +107,13 @@ changed Octavo's ownership against Foundation, Bramwell, Mullion or Cruet.
   of biography.
 - `pricing`, `data`, `faq`, `contact`, `cta`: hairline rows and tables with sans headers; FAQ as a ruled list; the call
   to action is a ruled panel with a single action (or a one-field signup); contact is plain labelled fields.
-- `blog`: the signature. `blog.posts` Lead (a dominant story, two supporting, a ruled latest rail), Rows (title, deck,
-  byline and date on ruled rows, useful with no image), Ledger (dated edition archive), Grid (3:2 covers), Text
-  (headlines only). `blog.featured` is one story set large.
+- `blog`: the signature. `blog.posts` Lead (a dominant story, two supporting, a ruled latest rail), Rows (topic,
+  title, byline and date, then deck, on ruled rows, useful with no image; landscape or square row pictures), Ledger
+  (dated edition archive), Grid (3:2 covers), Text (headlines only). `blog.featured` is one story set large.
+- Collection archives are the same item system (`base.css.ts`): the heading in a ruled rail beside a full-width ruled
+  list from desktop, one thumbnail track per list, a date column for text-only lists, and a preset per collection
+  (articles and episodes as rows, editions, journal and events as ledgers, people as portrait rows, books as a 3:4
+  cover grid).
 - `media`: galleries and carousels on one ratio with editorial captions; audio is a labelled player that keeps the show
   notes beside it.
 - `site`: a search field whose results are links with passages (the Builder's real search).
@@ -171,6 +175,7 @@ specification and are recorded here as approved by it.
 
 - `builder:check` was skipped: no Builder checkout was beside the worktrees.
 - Kit entries cannot seed typed relationships, so people are tag archives (`/<collection>/tag/<person>/`).
-- No archive layouts: the content DSL has no archive loop. Kits use the Builder's ready-made archive presets.
+- No archive layouts: the content DSL has no archive loop. Kits use the Builder's ready-made archive presets, restyled
+  from `base.css.ts`; its words (the "Category" and "Tag" trail) and its card fields are the Builder's.
 - Carousel buttons, the open phone menu and live error states were not exercised in captures.
 - The shop family had a lighter-touch restyle than the editorial families.

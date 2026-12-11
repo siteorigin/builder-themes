@@ -37,6 +37,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'rows',
+		variant_thumbnail = 'landscape',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -112,10 +113,11 @@
 			<svelte:element this={itemHeading} class="posts__headline">
 				<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
 			</svelte:element>
+			{#if kind === 'row'}{@render meta(item, kind)}{/if}
 			{#if show.deck && showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-			{#if kind !== 'ledger'}{@render meta(item, kind)}{/if}
+			{#if kind !== 'ledger' && kind !== 'row'}{@render meta(item, kind)}{/if}
 			{#if show.more && showReadMore && has(readMoreLabel)}
-				<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
+				<span aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</span>
 			{/if}
 		</div>
 	</article>
@@ -127,6 +129,7 @@
 		'so-section',
 		`posts--tone-${variant_tone}`,
 		`posts--layout-${variant_layout}`,
+		`posts--thumbnail-${variant_thumbnail}`,
 		`posts--columns-${columns}`,
 		headed && 'posts--headed',
 		railed && 'posts--railed',
@@ -279,6 +282,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
+		min-block-size: 2.75rem;
 		row-gap: var(--so-space-sm);
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--posts-rule);
@@ -295,6 +299,10 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
+	}
+	/* Square row pictures, for cover art (an episode's, an edition's) that the archive shows square too. */
+	:where(.posts--thumbnail-square .posts__card--row) :global(.posts__image) {
+		aspect-ratio: 1;
 	}
 
 	.posts__category {
@@ -362,12 +370,31 @@
 		content: ', ';
 		white-space: pre;
 	}
-	:where(.posts__card) :global(.posts__more) {
+	/*
+	 * The Read more cue is a word inside the card's one link, not a link of its own: the link's text colour and an
+	 * underline, so it reads as the way in.
+	 */
+	.posts__more {
 		align-self: start;
-		position: relative;
 		display: inline-flex;
 		align-items: center;
 		min-block-size: 2.75rem;
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-button-tracking);
+		color: var(--posts-kicker);
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.18em;
+	}
+	/* Keyboard focus on the title rings the whole card it opens. */
+	.posts__card:where(:has(:global(.posts__title:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 4px;
+	}
+	:where(.posts__card) :global(.posts__title:where(:focus-visible)) {
+		outline: none;
 	}
 
 	/* Lead layout: the lead story. Its picture is a 16:9 band, so the headline under it is on the first screen. */
@@ -453,18 +480,28 @@
 		grid-column: 1;
 		grid-row: 1;
 	}
-	:where(.posts__card--row) .posts__text {
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
+	/*
+	 * A list with pictures keeps its thumbnail track on the rows without one, so every summary in the run keeps one
+	 * width and the right edge stays square.
+	 */
+	@container posts (min-width: 40rem) {
+		.posts__card:where(.posts__list:has(.posts__card--pictured) .posts__card--row:not(.posts__card--pictured)) {
+			grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 24cqi, 10rem);
+			column-gap: var(--so-space-md);
+		}
+	}
+	/* Rows and the ledger let an authored summary finish, held to a reading measure. */
+	:where(.posts__card--row, .posts__card--ledger) .posts__text {
+		max-width: 32em;
+		display: block;
+		-webkit-line-clamp: unset;
+		line-clamp: none;
+		overflow: visible;
 	}
 
 	/* The ledger, the rail and headlines are ruled runs of rows. */
 	.posts__card:where(.posts__card--ledger, .posts__card--brief, .posts__card--text) {
 		padding-block: var(--so-space-sm);
-	}
-	:where(.posts__card--ledger) .posts__text {
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
 	}
 	:where(.posts__card--ledger) .posts__meta {
 		flex-direction: column;
@@ -546,7 +583,24 @@
 		 * across the whole row, so the thumbnail does not narrow the words long after it has done its job.
 		 */
 		.posts__card:where(.posts__card--support.posts__card--pictured, .posts__card--row.posts__card--pictured) {
+			grid-template-rows: auto 1fr;
 			row-gap: var(--so-space-xs);
+		}
+		:where(.posts__card--support.posts__card--pictured, .posts__card--row.posts__card--pictured) :is(.posts__category, .posts__headline) {
+			align-self: start;
+		}
+		/* A ledger row on a phone reads as the archive's does: topic, headline, then the date, then the summary. */
+		:where(.posts__card--ledger) .posts__body {
+			display: contents;
+		}
+		:where(.posts__card--ledger) .posts__meta {
+			order: 1;
+			flex-direction: row;
+			flex-wrap: wrap;
+			column-gap: var(--so-space-sm);
+		}
+		:where(.posts__card--ledger) .posts__text {
+			order: 2;
 		}
 		:where(.posts__card--support.posts__card--pictured, .posts__card--row.posts__card--pictured) .posts__body {
 			display: contents;
@@ -560,6 +614,17 @@
 		}
 		:where(.posts__card--support.posts__card--pictured, .posts__card--row.posts__card--pictured) :is(.posts__text, .posts__meta) {
 			grid-column: 1 / -1;
+		}
+		/* A row's byline and date stay beside its picture too, as the archive sets them; only the summary runs across. */
+		.posts__card:where(.posts__card--row.posts__card--pictured) {
+			grid-template-rows: auto auto 1fr;
+		}
+		:where(.posts__card--row.posts__card--pictured) :global(.posts__image) {
+			grid-row: 1 / span 3;
+		}
+		:where(.posts__card--row.posts__card--pictured) .posts__meta {
+			grid-column: 1;
+			align-self: start;
 		}
 		:where(.posts__card--support.posts__card--pictured, .posts__card--row.posts__card--pictured) :global(.posts__more) {
 			grid-column: 1 / -1;

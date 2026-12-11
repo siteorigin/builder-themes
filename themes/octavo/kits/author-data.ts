@@ -16,6 +16,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/books/',
       pageSize: 12,
+      archivePreset: { layout: 'grid', columns: 3, imageShape: '3/4' },
       hasBody: true,
       fields: {
         subtitle: { type: 'string', label: 'Subtitle' },
@@ -76,8 +77,11 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/events/',
       pageSize: 12,
+      archivePreset: { layout: 'text' },
+      cardFields: ['date', 'status', 'venue'],
       hasBody: true,
       fields: {
+        date: { type: 'date', label: 'Date' },
         status: { type: 'string', label: 'Status' },
         venue: { type: 'string', label: 'Venue' },
         city: { type: 'string', label: 'City' },
@@ -91,16 +95,16 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         title: 'An evening of readings (example event)',
         publishedAt: '2027-02-18',
         draft: false,
-        excerpt: 'A sample appearance: a reading and a conversation. Replace with a real event.',
-        values: { status: 'Upcoming', venue: 'The Reading Room', city: 'Fictional City' },
+        excerpt: 'A reading from The Salt Ledger, then questions from the room. An example appearance.',
+        values: { date: '2027-02-18', status: 'Upcoming', venue: 'The Reading Room', city: 'Fictional City' },
         body: md('This is an example appearance for the kit. Replace it with a real event, venue and link, or delete it.')
       },
       {
         title: 'A morning talk on writing small (example event)',
         publishedAt: '2026-06-02',
         draft: false,
-        excerpt: 'A sample past appearance, kept to show how earlier events read.',
-        values: { status: 'Past', venue: 'Harbour Library', city: 'Fictional City' },
+        excerpt: 'A short talk on cutting a long draft down to a small book, and what goes first.',
+        values: { date: '2026-06-02', status: 'Past', venue: 'Harbour Library', city: 'Fictional City' },
         body: md('This is an example of a past appearance. Replace it or delete it.')
       }
     ]
@@ -113,7 +117,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       kind: 'editorial',
       route: '/journal/',
       pageSize: 9,
-      archivePreset: { layout: 'text' },
+      archivePreset: { layout: 'text', show: { categories: true } },
       rss: true,
       taxonomies: {
         categories: { label: 'Topics', terms: { writing: { label: 'Writing' }, reading: { label: 'Reading' }, places: { label: 'Places' } } }

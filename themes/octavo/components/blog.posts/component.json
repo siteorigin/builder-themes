@@ -541,6 +541,19 @@
 					"label": "Headlines only"
 				}
 			}
+		},
+		"thumbnail": {
+			"label": "Row pictures",
+			"prop": "variant_thumbnail",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				}
+			}
 		}
 	}
 }

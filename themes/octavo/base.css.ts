@@ -448,23 +448,143 @@ ${ALL_PANELS()}
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true'] { color: inherit; text-decoration: none; }
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true']::after { border-color: var(--so-surface-ink, var(--so-color-brand)); }
 
-/* A collection's archive, in the list layouts: rows that scan like the front page's. The topic, title and byline sit
-   together (the whole row is the title's link, so neither the topic nor the title needs a row of its own to hit), the
-   summary is the compact one the story lists use, and in Image left or Image right the picture is a thumbnail beside
-   the text rather than half the row. The Builder draws these rows with scoped styles, so the selectors carry the
-   archive's own classes for weight. */
-/* One gap each side of the rule between rows, and rows no wider than a summary, a gutter and a thumbnail, so the picture
-   sits by its story rather than at the far edge of the page. */
-.so-archive ul.so-archive__list { gap: var(--so-space-lg); max-inline-size: 52rem; }
-.so-archive .so-archive__list > li + li { padding-block-start: var(--so-space-lg); }
-.so-archive__list .so-archive__card .so-archive__text { gap: var(--so-space-xs); }
-.so-archive__list .so-archive__card .so-archive__category a { min-height: 1.5rem; }
-.so-archive__list .so-archive__card .so-archive__title a { min-height: 0; }
-.so-archive__list .so-archive__card .so-archive__excerpt { max-inline-size: 38em; font-size: calc(var(--so-text-body-size) * 0.9); line-height: 1.5; }
-@media (min-width: 768px) {
-  .so-archive__list .so-archive__card.so-archive__card--side { grid-template-columns: clamp(8.5rem, 22%, 12rem) minmax(0, 1fr); gap: var(--so-space-lg); }
-  .so-archive__list .so-archive__card--side.so-archive__card--flip { grid-template-columns: minmax(0, 1fr) clamp(8.5rem, 22%, 12rem); }
+/* A collection's archive: a page of the publication's index, drawn in the front page's grammar. The heading hangs from
+   the strong rule, as a section head does, and from desktop it sits in a rail beside the list (three columns to nine,
+   the hung lists' split on the home pages), so the list reaches the page's edge instead of stopping two thirds across.
+   The Builder draws the archive with scoped styles, so every selector carries the archive's own classes for weight. */
+.so-archive .so-archive__inner > .so-archive__header { gap: var(--so-space-xs); padding-block-start: var(--so-space-sm); border-block-start: 1px solid currentColor; }
+.so-archive .so-archive__header .so-archive__eyebrow { display: flex; flex-wrap: wrap; align-items: center; }
+.so-archive .so-archive__header .so-archive__eyebrow a { margin-block: calc((1lh - 2.75rem) / 2); }
+/* On a phone or tablet the first entry follows the heading closely, as an index's first line does. */
+@media (max-width: 1023.98px) {
+  .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) { row-gap: var(--so-space-lg); }
 }
+@media (min-width: 1024px) {
+  .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); column-gap: var(--so-space-xl); row-gap: var(--so-space-xl); align-items: start;
+  }
+  .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) > * { grid-column: 2; }
+  /* The heading takes the first row beside the list; page links, when there are any, make the only row after it. */
+  .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) > .so-archive__header { grid-column: 1; grid-row: 1; }
+  /* In the rail the page's heading takes the section heading's size, so a long collection name fits its column. */
+  .so-archive .so-archive__inner > .so-archive__header .so-archive__heading {
+    font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); overflow-wrap: anywhere;
+  }
+  /* The list opens on a hairline level with the heading's strong rule. */
+  .so-archive .so-archive__inner > ul.so-archive__list { border-block-start: 1px solid var(--so-color-border); }
+}
+
+/* Rows: one ruled run, a medium space each side of the rule between two entries, as wide as its column. */
+.so-archive .so-archive__inner > ul.so-archive__list { gap: 0; max-inline-size: none; border-block-end: 1px solid var(--so-color-border); }
+.so-archive .so-archive__inner > ul.so-archive__list > li { padding-block: var(--so-space-md); }
+.so-archive .so-archive__inner > ul.so-archive__list > li + li { border-block-start: 1px solid var(--so-color-border); }
+.so-archive .so-archive__list .so-archive__card { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: var(--so-space-sm) var(--so-space-lg); min-block-size: 2.75rem; }
+.so-archive .so-archive__list .so-archive__card .so-archive__text { gap: var(--so-space-xs); }
+/* A topic label is its own destination, a 44px target that keeps its line's height: the target reaches up into the
+   space above the row (outside every entry's link) rather than down over the headline, so a tap on the headline
+   always opens the story. */
+.so-archive .so-archive__inner .so-archive__card .so-archive__category a { align-items: flex-end; min-height: 2.75rem; margin-block: calc(1lh - 2.75rem) 0; }
+/* Two topics or more may wrap, so each keeps its whole 44px in the flow and no target reaches over another. */
+.so-archive .so-archive__inner .so-archive__card .so-archive__category:has(a ~ a) { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 0.3em; }
+.so-archive .so-archive__inner .so-archive__card .so-archive__category:has(a ~ a) a { margin-block: 0; }
+/* Every entry, whatever the preset, is at least a 44px target. */
+.so-archive .so-archive__inner .so-archive__card { min-block-size: 2.75rem; }
+.so-archive .so-archive__inner .so-archive__card .so-archive__title a { min-height: 0; text-wrap: balance; }
+/* The summary is for choosing: a step below the body size, held to a reading measure however wide the row. */
+.so-archive .so-archive__card .so-archive__excerpt { max-inline-size: 32em; font-size: calc(var(--so-text-body-size) * 0.9); line-height: 1.5; }
+/* The byline before the date, as the front page sets them: "Nell Okafor, November 20, 2026". */
+.so-archive .so-archive__card :is(.so-archive__meta, .so-archive__facts) { column-gap: 0.3em; font-variant-numeric: tabular-nums; }
+.so-archive .so-archive__card .so-archive__meta > span { order: -1; }
+.so-archive .so-archive__card .so-archive__meta:has(time) > span::after { content: ','; }
+.so-archive .so-archive__inner .so-archive__card :is(.so-archive__image, .so-archive__photo) { border-radius: var(--so-radius-sm); }
+
+/* A list with pictures keeps one thumbnail track, at the row's end (Image right) or its start (Image left), and keeps
+   it on rows with no picture too, so every headline starts on one edge and every summary keeps one width. */
+.so-archive .so-archive__list:has(.so-archive__media) { --so-archive-thumb: clamp(5.5rem, 24vw, 7rem); }
+.so-archive .so-archive__list:has(.so-archive__media):has(.so-archive__facts) { --so-archive-thumb: clamp(4.5rem, 20vw, 6rem); }
+@media (min-width: 768px) {
+  .so-archive .so-archive__list:has(.so-archive__media) { --so-archive-thumb: clamp(7rem, 16%, 10rem); }
+  .so-archive .so-archive__list:has(.so-archive__media):has(.so-archive__facts) { --so-archive-thumb: 6rem; }
+}
+.so-archive .so-archive__list:has(.so-archive__card--side) .so-archive__card { grid-template-columns: var(--so-archive-thumb) minmax(0, 1fr); }
+.so-archive .so-archive__list:has(.so-archive__card--flip) .so-archive__card { grid-template-columns: minmax(0, 1fr) var(--so-archive-thumb); }
+.so-archive .so-archive__list .so-archive__card > .so-archive__media { grid-area: 1 / 1; }
+.so-archive .so-archive__list .so-archive__card > .so-archive__text { grid-area: 1 / 2; }
+.so-archive .so-archive__list .so-archive__card.so-archive__card--flip > .so-archive__media { grid-area: 1 / 2; }
+.so-archive .so-archive__list:has(.so-archive__card--flip) .so-archive__card > .so-archive__text { grid-area: 1 / 1; }
+.so-archive .so-archive__list:not(:has(.so-archive__card--side)) .so-archive__card > .so-archive__text { grid-area: auto; }
+/* Alternating: the picture changes sides from row to row, so each row places its own picture and text, and a row with no
+   picture runs the whole width. */
+.so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__card--side:not(.so-archive__card--flip)) .so-archive__card:not(.so-archive__card--side) { grid-template-columns: minmax(0, 1fr); }
+.so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__card--side:not(.so-archive__card--flip)) .so-archive__card:not(.so-archive__card--side) > .so-archive__text { grid-area: 1 / 1; }
+.so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__card--side:not(.so-archive__card--flip)) .so-archive__card--side:not(.so-archive__card--flip) { grid-template-columns: var(--so-archive-thumb) minmax(0, 1fr); }
+.so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__card--side:not(.so-archive__card--flip)) .so-archive__card--side:not(.so-archive__card--flip) > .so-archive__text { grid-area: 1 / 2; }
+/* On a phone the thumbnail sits beside the topic, the headline and the byline or a record's facts; the summary runs the
+   whole row beneath. They stay together at the top: a picture taller than them leaves its extra height below. */
+@media (max-width: 767.98px) {
+  .so-archive .so-archive__inner .so-archive__list .so-archive__card--side { grid-template-rows: auto auto 1fr; row-gap: var(--so-space-xs); column-gap: var(--so-space-md); }
+  .so-archive .so-archive__inner .so-archive__list .so-archive__card--side > .so-archive__text { display: contents; }
+  .so-archive .so-archive__inner .so-archive__list .so-archive__card--side > .so-archive__media { grid-row: 1 / span 3; }
+  .so-archive .so-archive__inner .so-archive__list .so-archive__card--side :is(.so-archive__category, .so-archive__title, .so-archive__meta, .so-archive__facts) { grid-column: 2; align-self: start; }
+  .so-archive .so-archive__inner .so-archive__list .so-archive__card--side :is(.so-archive__excerpt, .so-archive__more) { grid-column: 1 / -1; }
+  /* A trailing picture (Image right, and every row of Alternating on a phone, so the thumbnails keep one side). */
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--flip) .so-archive__card--side { grid-template-columns: minmax(0, 1fr) var(--so-archive-thumb); }
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--flip) .so-archive__card--side > .so-archive__media { grid-column: 2; }
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--flip) .so-archive__card--side :is(.so-archive__category, .so-archive__title, .so-archive__meta, .so-archive__facts) { grid-column: 1; }
+  /* A story with no picture uses the whole width for its headline; a record with no portrait (in a list of portraits)
+     keeps the portraits' track, so every name starts on one edge. */
+  .so-archive .so-archive__inner .so-archive__list:not(:has(.so-archive__facts)) .so-archive__card:not(.so-archive__card--side) { grid-template-columns: minmax(0, 1fr); }
+  .so-archive .so-archive__inner .so-archive__list:not(:has(.so-archive__facts)) .so-archive__card:not(.so-archive__card--side) > .so-archive__text { grid-area: 1 / 1; }
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--side):has(.so-archive__facts) .so-archive__card:not(.so-archive__card--side) { row-gap: var(--so-space-xs); column-gap: var(--so-space-md); }
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--side):has(.so-archive__facts) .so-archive__card:not(.so-archive__card--side) > .so-archive__text { display: contents; }
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--side):has(.so-archive__facts) .so-archive__card:not(.so-archive__card--side) :is(.so-archive__category, .so-archive__title, .so-archive__meta, .so-archive__facts) { grid-column: 2; }
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts) .so-archive__card:not(.so-archive__card--side) :is(.so-archive__category, .so-archive__title, .so-archive__meta, .so-archive__facts) { grid-column: 1; }
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--side):has(.so-archive__facts) .so-archive__card:not(.so-archive__card--side) :is(.so-archive__excerpt, .so-archive__more) { grid-column: 1 / -1; }
+}
+
+/* A dated list with no pictures (Text only) is a ledger: the date in its own column from tablets, in tabular figures,
+   so every headline starts on one edge and the dates read down as a run. A record's facts stand in the same column,
+   their values only (the label is still there for screen readers): the date, then the rest quieter. */
+@media (min-width: 768px) {
+  .so-archive .so-archive__list--narrow:has(:is(.so-archive__meta, .so-archive__facts)) .so-archive__card > .so-archive__text {
+    display: grid; grid-template-columns: 10rem minmax(0, 1fr); column-gap: var(--so-space-lg); row-gap: 0; align-items: start;
+  }
+  /* The column's spacing is on its items, so the date's tall span adds no empty space below a short entry. */
+  .so-archive .so-archive__list--narrow .so-archive__text > .so-archive__category + .so-archive__title,
+  .so-archive .so-archive__list--narrow .so-archive__text > :is(.so-archive__excerpt, .so-archive__more) { margin-block-start: var(--so-space-xs); }
+  .so-archive .so-archive__list--narrow .so-archive__text > * { grid-column: 2; }
+  .so-archive .so-archive__list--narrow .so-archive__text > :is(.so-archive__meta, .so-archive__facts) { grid-column: 1; grid-row: 1 / span 4; }
+  .so-archive .so-archive__list--narrow .so-archive__meta { flex-direction: column; color: var(--so-color-text); }
+  .so-archive .so-archive__list--narrow .so-archive__meta > span { color: var(--so-color-muted); }
+  .so-archive .so-archive__list--narrow .so-archive__meta:has(time) > span::after { content: none; }
+}
+.so-archive .so-archive__list--narrow .so-archive__facts { display: flex; flex-direction: column; gap: 0; }
+.so-archive .so-archive__list--narrow .so-archive__facts dt {
+  position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.so-archive .so-archive__list--narrow .so-archive__facts > div + div dd { color: var(--so-color-muted); }
+
+/* A record's facts beside a portrait (or in any list row): each label and value on one line, wrapping as a run. */
+.so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-md); }
+.so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div { display: flex; flex-wrap: wrap; gap: 0 0.3em; }
+
+/* Columns (Grid, Featured first): the card hangs from a hairline like a story in the front page's grid, with no box,
+   and every title starts on one line under its cover. */
+.so-archive .so-archive__inner > .so-archive__grid .so-archive__card,
+.so-archive .so-archive__inner > .so-archive__masonry .so-archive__card {
+  padding: var(--so-space-md) 0 0; border: 0; border-block-start: 1px solid var(--so-color-border); border-radius: 0; gap: var(--so-space-sm);
+}
+.so-archive .so-archive__inner > .so-archive__grid { column-gap: var(--so-space-lg); row-gap: var(--so-space-xl); }
+/* A record's grid (books, people) keeps two columns on a phone of 384px or more, so a cover is a cover and not a poster. */
+@media (min-width: 24rem) and (max-width: 767.98px) {
+  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-md); }
+}
+.so-archive .so-archive__card .so-archive__facts { gap: var(--so-space-2xs) var(--so-space-md); }
+/* Under a cover the third fact (an imprint, a venue) takes the card's width, the first two staying paired above it. */
+.so-archive .so-archive__inner > :is(.so-archive__grid, .so-archive__masonry) .so-archive__facts > div:nth-child(3) { grid-column: 1 / -1; }
+.so-archive .so-archive__card .so-archive__facts dd { color: var(--so-color-text); }
+.so-archive .so-archive__card.so-archive__card--lead { padding-block-end: var(--so-space-md); border-block-end: 1px solid var(--so-color-border); }
+.so-archive .so-archive__pages a { border-radius: var(--so-radius-sm); }
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true']:active::after { border-color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
 .so-tablist > .so-plain-link[role='tab']:focus-visible { outline-offset: -4px; }
 /* With forced colours every bar and fill takes the same system colour, so the chosen tab and the choice that is on

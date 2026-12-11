@@ -117,17 +117,15 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         )
       },
       {
-        title: 'Twenty-two window frames, four colours and one street meeting that nearly came to a vote',
-        terms: { categories: ['streets'], tags: ['nell-okafor'] },
+        title: 'The pencil on the desk',
+        terms: { categories: ['objects'], tags: ['dara-quill'] },
         publishedAt: '2026-09-11',
         draft: false,
-        authors: [{ credit: 'Nell Okafor' }],
-        excerpt: 'Twenty-two frames, four colours and a street meeting that nearly ended in a vote. A story about neighbours and a paint chart.',
+        authors: [{ credit: 'Dara Quill' }],
+        excerpt: 'A short note on the oldest writing tool in most houses, and the one drawer where it always turns up.',
         body: md(
-          'It started with one green frame. Within a fortnight the house next door had asked what the colour was called, and by the autumn the whole terrace was talking about a shared chart.',
-          'The disagreement, when it came, was not about taste. It was about who gets to decide what a street looks like, and whether a window belongs to the house or to the road.',
-          '## A chart on the corner shop wall',
-          'The compromise was a pinned chart with six approved colours and a rule that nobody had to use one. Nine households did.'
+          'Look under the sofa cushions of almost any house and you will find a pencil. It is the most frequently lost and most reliably replaced object in domestic life.',
+          'What it offers is permission to be wrong. A pen commits; a pencil says you may change your mind.'
         )
       },
       {
@@ -144,15 +142,17 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         )
       },
       {
-        title: 'The pencil on the desk',
-        terms: { categories: ['objects'], tags: ['dara-quill'] },
+        title: 'Twenty-two window frames, four colours and one street meeting that nearly came to a vote',
+        terms: { categories: ['streets'], tags: ['nell-okafor'] },
         publishedAt: '2026-08-14',
         draft: false,
-        authors: [{ credit: 'Dara Quill' }],
-        excerpt: 'A short note on the oldest writing tool in most houses, and the one drawer where it always turns up.',
+        authors: [{ credit: 'Nell Okafor' }],
+        excerpt: 'Twenty-two frames, four colours and a street meeting that nearly ended in a vote. A story about neighbours and a paint chart.',
         body: md(
-          'Look under the sofa cushions of almost any house and you will find a pencil. It is the most frequently lost and most reliably replaced object in domestic life.',
-          'What it offers is permission to be wrong. A pen commits; a pencil says you may change your mind.'
+          'It started with one green frame. Within a fortnight the house next door had asked what the colour was called, and by the autumn the whole terrace was talking about a shared chart.',
+          'The disagreement, when it came, was not about taste. It was about who gets to decide what a street looks like, and whether a window belongs to the house or to the road.',
+          '## A chart on the corner shop wall',
+          'The compromise was a pinned chart with six approved colours and a rule that nobody had to use one. Nine households did.'
         )
       },
       {
@@ -177,6 +177,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/contributors/',
       pageSize: 12,
+      archivePreset: { layout: 'image-left', imageShape: '1/1' },
       hasBody: true,
       fields: {
         role: { type: 'string', label: 'Role' }

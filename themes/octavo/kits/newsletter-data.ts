@@ -15,7 +15,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
       kind: 'editorial',
       route: '/editions/',
       pageSize: 12,
-      archivePreset: { layout: 'text' },
+      archivePreset: { layout: 'text', show: { categories: true } },
       rss: true,
       taxonomies: {
         categories: { label: 'Topics', terms: { 'everyday-tools': { label: 'Everyday tools' }, 'small-money': { label: 'Small money' } } }

@@ -137,7 +137,7 @@ export const EVENT_LAYOUT = collectionLayout(
       entryHeader(b, {
         kicker: 'field.status',
         meta: [
-          { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
+          { id: 'date', field: 'field.date', name: 'Date', datetime: true },
           { id: 'venue', field: 'field.venue', name: 'Venue' },
           { id: 'city', field: 'field.city', name: 'City' }
         ]

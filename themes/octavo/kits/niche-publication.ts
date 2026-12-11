@@ -43,10 +43,11 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('nav.topics', { label: 'Everyday design, by topic', links: topics, allLabel: 'All stories', allLink: collectionLink('articles') }),
-        b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', railLabel: 'Latest', count: 8 }, { variant: { layout: 'lead' } }),
-        // Topic sections pass over the story the front page leads with, so a reader meets it once.
-        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 1, heading: 'Streets', eyebrow: 'Topic', count: 4 }, { variant: { layout: 'rows', tone: 'muted' } }),
-        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', heading: 'Rooms', eyebrow: 'Topic', count: 3, showExcerpt: true }, { variant: { layout: 'ledger' } }),
+        b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', railLabel: 'Latest', count: 6 }, { variant: { layout: 'lead' } }),
+        // Topic sections pass over the stories the front page already shows (its lead group and Latest rail), so a
+        // reader meets each story once.
+        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 2, heading: 'Streets', eyebrow: 'Topic', count: 4 }, { variant: { layout: 'rows', tone: 'muted' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: 'Topic', count: 3, showExcerpt: true }, { variant: { layout: 'ledger' } }),
         b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
         signupSection(b, { eyebrow: 'Stay in touch', heading: 'A short note when there is something new', lead: 'Add your address and we will write when a new issue is out.', endpoint: '', accessKey: '' })
       ]),
