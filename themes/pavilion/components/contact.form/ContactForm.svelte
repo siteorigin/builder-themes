@@ -2,9 +2,10 @@
 	/**
 	 * Contact form, in Pavilion's language: the heading and supporting copy as a rail (above the form on a phone), and
 	 * the form as one ruled white panel: labels above one-column fields, an optional privacy notice, the send button and
-	 * a plain line on what happens next. The form's own messages come under the button, and while it is not connected to
-	 * a service it says so, its button stays off and the line on what happens next is held back (the editor still shows
-	 * it): it never says a message goes anywhere it cannot.
+	 * a plain line on what happens next. While it cannot send (not connected to a service, two fields sharing a name, a
+	 * question with nothing to choose) it says so at the top of the panel, before anyone starts typing, its button stays
+	 * off and the line on what happens next is held back (the editor still shows it): it never says a message goes
+	 * anywhere it cannot. How sending goes is said under the button.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -465,6 +466,8 @@
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		<div class="so-form__panel so-surface">
+			<!-- Why the form cannot send yet, said first, so nobody fills it in before reading it. -->
+			{#if !ready}<p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p>{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -569,7 +572,7 @@
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 			     yet or how sending goes, and an error. Empty, they show nothing. -->
 			<div class="so-form__messages">
-				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{#if ready}{notice}{/if}</p>
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 			</div>
 		</div>
@@ -1027,6 +1030,19 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
+	}
+	/* Cannot send yet: a ruled note above the first field, at reading size, so it is read before the form is filled in. */
+	.so-form__status:where(.so-form__setup) {
+		margin: 0 0 var(--so-space-lg);
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px solid var(--so-color-border);
+		border-inline-start: 3px solid var(--so-color-brand);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface-alt);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-color-text);
 	}
 	.so-form__status:where(.so-form__status--sent, .so-form__status--error) {
 		font-weight: var(--so-text-eyebrow-weight);

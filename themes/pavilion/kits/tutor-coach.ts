@@ -12,7 +12,7 @@
  *   /approach/                Approach        intro.page, content.text, features.alternating, content.steps, cta.banner
  *   /about/                   About           intro.page, content.media (portrait), info.panel, content.text, cta.banner
  *   /faqs/                    FAQs            intro.page, faq.list, cta.banner
- *   /contact/                 Contact         intro.page, contact.form (not connected), contact.details, block.callout
+ *   /contact/                 Contact         intro.page, contact.form (not connected), contact.details
  *
  * Collections: `programmes` (4, entry and index pages), `instructors` (1, data only: the tutor's profile), `faqs` (6,
  * data only: the questions the Home and FAQs pages show). The process steps (4) are the content.steps placements'
@@ -20,7 +20,8 @@
  * Home routes link straight to one level's archive.
  *
  * Setup state, for the author and not the visitor: the enquiry form is not connected (no endpoint), no scheduler
- * is linked, and fees, hours, address and qualifications are placeholders the tutor replaces.
+ * is linked (a tutor who uses one adds a block.callout with its link to Contact), and fees, hours, address and
+ * qualifications are placeholders the tutor replaces.
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -91,9 +92,9 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
     id: 'tutor-coach',
     name: 'Clear Path Learning',
     description:
-      'An independent tutor’s website: lessons by subject and level, a four-step way of working, formats and practical details, and an enquiry form. Sample organisation; enquiry form not connected, no scheduler linked, fees and qualifications left for the tutor to add, and the tutor’s name, introduction, address and hours are samples to replace.',
+      'An independent tutor or coach that leads with lesson programmes by subject and learner level, with a four-step approach, an about page, FAQs and a lesson enquiry form. Setup incomplete: connect the form, add fees and replace the sample name and address.',
     siteTypes: ['business', 'personal'],
-    tags: ['tutor', 'tutoring', 'education', 'lessons', 'coach', 'learning', 'programmes', 'sample content', 'setup incomplete: enquiry form and scheduler'],
+    tags: ['tutor', 'tutoring', 'private lessons', 'maths tutor', 'reading', 'study skills', 'coach', 'online lessons'],
     siteDescription: '{siteName} is an independent tutor offering one-to-one, small-group and online lessons in maths, reading and writing, and study skills.',
     pages: [
       kitPage(
@@ -153,8 +154,10 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               ],
               points: [],
               image: sampleImage('tutor-coach-tutor'),
-              actionLabel: 'About the tutor',
-              actionLink: pageLink('about')
+              // A reading link, not a button: the page's filled buttons stay the enquiry.
+              actionLabel: '',
+              linkLabel: 'About the tutor',
+              link: pageLink('about')
             },
             { variant: { tone: 'muted', layout: 'media-end' } }
           ),
@@ -263,7 +266,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           heading: 'You are part of the plan',
           body: [
             'Parents and carers see the plan, and can ask for a review at any time. Adult learners set their own goals.',
-            'Lessons take place online, or at a venue agreed with you. The practical details are on the home page and can be changed to match how you work.'
+            'Lessons take place online, or at a venue agreed with you. Times, formats and fees are agreed in the introductory conversation, before anything is booked.'
           ]
         }),
         b.place(
@@ -293,30 +296,21 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             submitLabel: 'Send enquiry',
-            privacyNotice: ['This form is not connected to an email or form service yet, so nothing sent here reaches anyone. Use the contact details below until it is.']
+            privacyNotice: []
           },
           { variant: { tone: 'muted' } }
         ),
         b.place('contact.details', {
           eyebrow: 'Other ways to reach us',
           heading: 'Contact details',
-          lead: 'Write, call or use the form above: whichever suits you.',
+          lead: 'Write or call: whichever suits you.',
           items: [
             { icon: 'mail', label: 'Email', value: 'lessons@example.com', link: { type: 'email', target: 'lessons@example.com' } },
             { icon: 'phone', label: 'Phone', value: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
             { icon: 'map-pin', label: 'Where', value: '12 Cedar Lane, or online', link: NO_LINK },
             { icon: 'clock', label: 'Hours', value: 'After school and weekends, by arrangement', link: NO_LINK }
           ]
-        }),
-        b.place(
-          'block.callout',
-          {
-            icon: 'calendar',
-            heading: 'Prefer to pick a time?',
-            text: 'If you use an online scheduler, add its link to this button. Until then, the form and the details above are the way to ask.'
-          },
-          { variant: { tone: 'muted' } }
-        )
+        })
       ])
     ],
     collections: [

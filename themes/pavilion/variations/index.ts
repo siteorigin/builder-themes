@@ -26,14 +26,14 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'civic',
     name: 'Civic',
-    description: 'Soft neutral grounds, white information panels, a deep blue action and one lime highlight: the look Pavilion starts with.',
+    description: 'Light: soft grey-green neutral grounds, white panels, a deep blue action and a lime highlight, with DM Sans headings, the look Pavilion starts with.',
     tags: ['civic', 'blue', 'neutral', 'community', 'default'],
     tokens: {}
   }),
   styleVariation({
     id: 'learning',
     name: 'Learning',
-    description: 'A warm cream ground, a teal-blue action, a small warm-yellow highlight and rounder Plus Jakarta Sans headings: for schools, nurseries and tutors.',
+    description: 'Light: a warm cream ground, a teal action and a warm yellow highlight, with headings changed to the rounder sans-serif Plus Jakarta Sans.',
     tags: ['warm', 'cream', 'teal', 'friendly', 'school', 'nursery', 'learning'],
     tokens: {
       'color.background': '#fbf6ec',
@@ -60,7 +60,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'quiet',
     name: 'Quiet',
-    description: 'Pale grey grounds under white panels, ink text, one subdued slate action and a cool grey-blue highlight: a plain page that leaves the information to lead.',
+    description: 'Light: cool pale grey grounds under white panels, ink text, a muted slate action and a grey-blue highlight, with DM Sans headings unchanged.',
     tags: ['quiet', 'minimal', 'slate', 'grey', 'plain', 'conference'],
     tokens: {
       'color.background': '#f6f7f7',

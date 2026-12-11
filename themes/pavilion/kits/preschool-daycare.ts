@@ -42,8 +42,11 @@ function connect(b: ContentBuilder, nodeId: string, prop: string, query: Collect
 const PHONE = { type: 'tel', target: '+15550148' } as const;
 const EMAIL = { type: 'email', target: 'hello@littleoaks.example' } as const;
 const NO_LINK = { type: 'none', target: '' } as const;
-/** A fact only the provider can give (fees, hours, staffing): the visitor is told where to get it, nothing is invented. */
-const SUPPLIED = 'Ask when you arrange a visit';
+/**
+ * A fact only the setting can give (fees, hours, staffing): left empty, so its row stays hidden until the owner fills
+ * it in. The section's lead says once where to find it meanwhile; nothing is invented, and no row repeats a non-answer.
+ */
+const SUPPLIED = '';
 
 /** The age groups' connection to a routes section: label, name, sentence and link all come from the entries. */
 const ROUTE_FIELDS = { audience: 'field.ageRange', title: 'title', description: 'excerpt', linkLabel: 'field.routeLabel', link: 'entryLink' };
@@ -69,9 +72,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
     id: 'preschool-daycare',
     name: 'Little Oaks Early Learning',
     description:
-      'A preschool or daycare site for parents choosing childcare: age groups, the typical day, the team, admissions steps and a visit enquiry, in illustrated rooms. Setup incomplete: fees, hours, places, registration details and the enquiry form are supplied by the owner.',
+      'A preschool, nursery or daycare for parents choosing childcare, leading with its age groups and a typical day, with learning and care, the team, admissions steps and a visit enquiry form, in illustrated rooms. Setup incomplete: add fees, hours and places and connect the form.',
     siteTypes: ['business', 'community'],
-    tags: ['preschool', 'daycare', 'nursery', 'childcare', 'early years', 'education', 'parents'],
+    tags: ['preschool', 'daycare', 'nursery', 'childcare', 'kindergarten', 'early years', 'parents', 'school visits'],
     variation: 'learning',
     siteDescription:
       '{siteName} is an early learning and childcare setting. See the age groups, the typical day, the team and how admissions work, then arrange a visit.',
@@ -151,7 +154,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             steps: [
               { icon: 'calendar-check', title: 'Arrange a visit', description: 'Tell us which group you are interested in and when you could come.' },
               { icon: 'door-open', title: 'Visit and ask', description: 'Look around the rooms, meet the team and ask anything you like.' },
-              { icon: 'message-circle', title: 'Agree a start', description: 'Talk through hours, fees and a start date with the provider.' },
+              { icon: 'message-circle', title: 'Agree a start', description: 'We talk through hours, fees and a start date with you.' },
               { icon: 'sprout', title: 'Settle in', description: 'Short first sessions, built up gradually, so your child gets to know the place.' }
             ],
             actionLabel: 'Read about admissions',
@@ -263,7 +266,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         const intro = b.place('intro.page', {
           eyebrow: 'Typical day',
           heading: 'A day at {siteName}, from arrival to home time',
-          lead: 'A steady rhythm helps young children feel secure. This is an example day: the provider sets the real times and adjusts them for each age group.'
+          lead: 'A steady rhythm helps young children feel secure. Times move a little with each age group, and we go through your child’s day with you at a visit.'
         });
         const day = b.place('content.schedule', {
           eyebrow: '',
@@ -319,10 +322,10 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           'content.text',
           {
             eyebrow: 'Qualifications and checks',
-            heading: 'What the provider tells you about its team',
+            heading: 'Ask us about the team',
             body: [
-              'Ask about anyone’s qualifications, training and background checks when you visit, along with staffing ratios and registration details.',
-              'If you would like to know more about anyone, ask when you visit.'
+              'We are glad to talk through qualifications, training and background checks for anyone on the team, along with staffing and our registration details.',
+              'Ask at your visit, or phone or email us beforehand.'
             ]
           },
           { variant: { tone: 'muted' } }
@@ -343,9 +346,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             heading: 'The four steps',
             lead: '',
             steps: [
-              { icon: 'calendar-check', title: 'Arrange a visit', description: 'Use the form or phone us. Tell us the age group you are interested in and the time of year you would like to visit.' },
+              { icon: 'calendar-check', title: 'Arrange a visit', description: 'Phone or email us. Tell us the age group you are interested in and the time of year you would like to visit.' },
               { icon: 'door-open', title: 'Visit and ask', description: 'Look around the rooms and garden, meet the team and ask about the day, the group and anything else.' },
-              { icon: 'message-circle', title: 'Agree a start', description: 'The provider talks through hours, fees and a start date, and tells you what is available.' },
+              { icon: 'message-circle', title: 'Agree a start', description: 'We talk through hours, fees and a start date, and tell you what is available.' },
               { icon: 'sprout', title: 'Settle in', description: 'A few short sessions first, so your child gets to know the place and the people before full days.' }
             ],
             actionLabel: 'Arrange a visit',
@@ -358,11 +361,11 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Practical facts',
             heading: 'Fees, hours and places',
-            lead: 'Fees, hours and places are explained in full when you arrange a visit.',
+            lead: 'At your visit we go through fees, opening hours, places for your child’s age group and our registration, with what is included. Ask about places when you first get in touch, too.',
             items: [
               { label: 'Fees', value: SUPPLIED },
               { label: 'Opening hours', value: SUPPLIED },
-              { label: 'Places', value: 'Ask about places for your child’s age group when you get in touch.' },
+              { label: 'Places', value: SUPPLIED },
               { label: 'Registration and inspection', value: SUPPLIED }
             ],
             actionLabel: '',
@@ -373,7 +376,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         const faq = b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Questions parents ask',
-          lead: 'If yours is not here, ask when you arrange a visit.',
+          lead: 'If yours is not here, phone or email us.',
           items: []
         });
         connect(b, faq, 'items', ORDERED('faqs', 'position'), FAQ_FIELDS);
@@ -402,7 +405,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Phone, email and address',
-          lead: 'You can also call or write instead of using the form.',
+          lead: 'Call or write: we reply to arrange a time.',
           items: [
             { icon: 'phone', label: 'Phone', value: '+1 555 0148', link: PHONE },
             { icon: 'mail', label: 'Email', value: 'hello@littleoaks.example', link: EMAIL },
@@ -452,7 +455,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             submitLabel: 'Request a visit',
-            privacyNotice: ['This form is not connected yet, so nothing is sent until the provider adds a form service. For now, call or email.']
+            privacyNotice: []
           },
           { variant: { tone: 'muted' } }
         )
@@ -470,7 +473,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           description: 'The age groups at the setting: the age range, the room, the routine and the practical information for each.',
           archiveSort: { field: 'field.order', direction: 'asc' },
           fields: {
-            ageRange: { type: 'string', label: 'Age range', default: '', description: 'Supplied by the provider, such as "About 6 to 18 months".' },
+            ageRange: { type: 'string', label: 'Age range', default: '', description: 'The setting’s own ranges, such as "About 6 to 18 months".' },
             roomName: { type: 'string', label: 'Room', default: '' },
             routeLabel: { type: 'string', label: 'Link text', default: '', description: 'The words of the link to this group, such as "See the Acorns group".' },
             order: { type: 'number', label: 'Order', default: 0, description: 'The order the groups are listed in, smallest first.' },
@@ -499,7 +502,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           {
             title: 'Acorns',
             slug: 'acorns',
-            publishedAt: demoDate(-40),
+            // The youngest group is the newest entry, so its page's neighbours run youngest to oldest (the Builder lists
+            // entries newest first: the previous one is the younger group, the next the older).
+            publishedAt: demoDate(-38),
             draft: false,
             excerpt: 'A calm, home-like room for our youngest children, with a key adult for each child and time on the floor to explore.',
             featuredImage: sampleRef('preschool-reading'),
@@ -539,7 +544,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           {
             title: 'Oaks',
             slug: 'oaks',
-            publishedAt: demoDate(-38),
+            publishedAt: demoDate(-40),
             draft: false,
             excerpt: 'The pre-school room, where children get ready for school through play, talk and early mark-making.',
             featuredImage: sampleRef('preschool-art-table'),
@@ -662,7 +667,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             title: 'How do I arrange a visit?',
             publishedAt: demoDate(-30),
             draft: false,
-            body: 'Use the form on the Contact page, or phone or email us. Tell us the age group you are interested in and when you could come, and we will reply to arrange a time.',
+            body: 'Phone or email us, or send a request from the Contact page. Tell us the age group you are interested in and when you could come, and we will reply to arrange a time.',
             values: { position: 1 }
           },
           {
@@ -676,21 +681,21 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             title: 'What are the fees and opening hours?',
             publishedAt: demoDate(-28),
             draft: false,
-            body: 'Ask when you arrange a visit, and fees and hours will be explained in full, with what is included.',
+            body: 'We explain fees and opening hours in full at a visit, with what is included. Phone or email if you would like them before you come.',
             values: { position: 3 }
           },
           {
             title: 'Are there places available?',
             publishedAt: demoDate(-27),
             draft: false,
-            body: 'Availability changes, and the provider supplies it. This site does not show places, so ask when you arrange a visit.',
+            body: 'Places change through the year, so we do not list them here. Ask us about places for your child’s age group when you get in touch.',
             values: { position: 4 }
           },
           {
             title: 'Where can I see registration and inspection details?',
             publishedAt: demoDate(-26),
             draft: false,
-            body: 'Ask to see registration and inspection details at a visit, and they will be shown to you.',
+            body: 'We show you our registration and inspection details at a visit, or send them on request.',
             values: { position: 5 }
           },
           {
@@ -720,8 +725,8 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         ctaLink: pageLink('contact'),
         noticeTag: 'Visits',
         notice: 'Come and see the rooms, by arrangement.',
-        noticeLabel: 'See the age groups',
-        noticeLink: collectionLink('age-groups')
+        noticeLabel: 'Arrange a visit',
+        noticeLink: pageLink('contact')
       })
     ],
     footer: (b) => [

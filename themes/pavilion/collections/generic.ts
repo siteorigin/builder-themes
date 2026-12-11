@@ -3,7 +3,7 @@
  *
  * - `detail`, an entry's page: a header band on a hairline with the category as a small highlighted tag, the title,
  *   the excerpt and a line of date, author and reading time; the featured image and the text in one 720 px column; and
- *   ruled links to the previous and next entries.
+ *   the previous and next entries as two ruled cards.
  * - `listing`, an index or archive page: the entries as programme cards, a white panel on a hairline with a 4:3
  *   picture, the category as a plain label, the title, the date and the excerpt, the whole card one link.
  *
@@ -17,9 +17,8 @@ import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
+import { entryNeighbours } from './dated';
 
-/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short an author's link text makes it. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
 
 /** The reading column every part of an entry's page sits in. */
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
@@ -87,19 +86,8 @@ export const DETAIL_LAYOUT = collectionLayout(
         b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
       ])
     ]);
-    const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el(
-        'more-row',
-        'div',
-        { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') }) } },
-        [
-          // Two links of one kind: their labels already say which way each goes ("Previous: …", "Next: …"). Each is a
-          // full fingertip tall, its label centred, so a phone's tap-target check passes on a new collection's page.
-          b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-          b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: `${TAP_TARGET}; margin-inline-start: auto` } })
-        ]
-      )
-    ]);
+    // The neighbouring entries as two ruled cards, as on every detail page of the theme.
+    const nav = entryNeighbours(b, { newer: 'Newer', older: 'Older' });
     return [b.el('article', 'article', { name: 'Article' }, [band, content, nav])];
   }
 );

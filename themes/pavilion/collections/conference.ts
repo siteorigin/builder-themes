@@ -11,7 +11,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { TAP_TARGET, action, agendaIntro, agendaList, entryBody, entryOpening, entryReturn, linkedTitle, phoneOrder } from './dated';
+import { TAP_TARGET, action, agendaIntro, agendaList, emptyNote, entryBody, entryOpening, entryReturn, linkedTitle, phoneOrder } from './dated';
 
 /** Dates and times use tabular numerals (BRIEF.md). */
 const TABULAR = 'font-variant-numeric: tabular-nums';
@@ -98,6 +98,7 @@ const PROGRAMME_LAYOUT = collectionLayout(
       b.text(id, 'span', { $item: field }, { name: label, when: { $item: field }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
     return [
       agendaIntro(b, `In time order across both days. All times are ${ZONE}.`, [routes]),
+      emptyNote(b, 'none', { collectionId: 'sessions' }, 'Sessions are added here as they are confirmed. Write to the organisers to hear when the programme is published.'),
       agendaList(b, {
         name: 'Sessions',
         rail: [
@@ -119,12 +120,16 @@ const PROGRAMME_LAYOUT = collectionLayout(
   }
 );
 
-/** One speaker: a portrait beside the name, role and organisation, the biography, and the way to the programme. */
+/**
+ * One speaker: the way back to the speakers, a portrait beside the name, role and organisation, the biography, and a
+ * ruled card to the programme, where every session names its speakers (the Builder has no reverse relation, so a
+ * speaker's own sessions cannot be listed here).
+ */
 const SPEAKER_LAYOUT = collectionLayout(
   {
     id: 'conference-speaker',
     name: 'Conference speaker',
-    description: 'A speaker: a square portrait with the name, role and organisation in a band, the biography, and links to the programme and to registering.',
+    description: 'A speaker: the way back to the speakers, a square portrait with the name, role and organisation in a band, the biography, and a link to the programme where their sessions are listed.',
     tags: ['conference', 'speaker', 'person', 'profile', 'biography'],
     target: 'entry',
     kind: 'structured'
@@ -134,6 +139,12 @@ const SPEAKER_LAYOUT = collectionLayout(
       b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ layout: 'row', wrap: true, align: 'center', gap: tok('space.xl') }) } }, [
         b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { aspectRatio: '1 / 1', objectFit: 'cover', radius: tok('radius.md'), customCss: 'width: 12rem; max-width: 100%' } }),
         b.el('who', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 18rem' } } }, [
+          b.link('back', { type: 'collection', target: '@collection:speakers' }, 'All speakers', 'plain', {
+            name: 'Back to the speakers',
+            icon: 'arrow-left',
+            iconPosition: 'start',
+            styles: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, customCss: TAP_TARGET }
+          }),
           b.text('label', 'p', 'Speaker', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
           b.text('name', 'h1', { $entry: 'title' }, { name: 'Name', styles: { textStyle: tok('text.h1') } }),
           b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.lead') } }),
@@ -143,19 +154,19 @@ const SPEAKER_LAYOUT = collectionLayout(
     ]);
     const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
-        b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' } }),
-        b.el('actions', 'div', { name: 'Actions', styles: { base: { layout: 'row', wrap: true, gap: tok('space.md') } } }, [
-          // The sessions collection is made after this one (it refers to the speakers), so its ID is named here, not its kit key.
-          b.link('programme', { type: 'collection', target: 'sessions' }, 'See the programme', 'primary', { name: 'Programme' }),
-          b.link('register', { type: 'page', target: '@page:register' }, 'Register', 'secondary', { name: 'Register' })
-        ])
+        b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' } })
       ])
     ]);
-    return [b.el('article', 'article', { name: 'Speaker' }, [band, content])];
+    // The sessions collection is made after this one (it refers to the speakers), so its ID is named here, not its kit key.
+    const sessions = entryReturn(b, 'Their sessions, with times and rooms', 'See them in the programme', { type: 'collection', target: 'sessions' }, 'reading');
+    return [b.el('article', 'article', { name: 'Speaker' }, [band, content, sessions])];
   }
 );
 
-/** The speakers: an introduction, then the speakers as the team component's portrait grid, read from the collection. */
+/**
+ * The speakers: a line of introduction under the page's own heading (which the Builder draws), then the speakers as the
+ * team component's portrait grid, read from the collection, with a sentence while there are none.
+ */
 const SPEAKERS_LAYOUT = collectionLayout(
   {
     id: 'conference-speakers',
@@ -166,7 +177,7 @@ const SPEAKERS_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const intro = b.place('intro.page', { eyebrow: 'Speakers', heading: 'Who is speaking', headingLevel: 'h2', lead: 'People who run community venues, local groups and public services, talking about their own work.' });
+    const intro = agendaIntro(b, 'People who run community venues, local groups and public services, talking about their own work. Each name opens their page.');
     const grid = b.place(
       'team.grid',
       { eyebrow: '', heading: '', lead: '' },
@@ -175,7 +186,8 @@ const SPEAKERS_LAYOUT = collectionLayout(
     (b.nodes[grid] as unknown as { listSources: unknown }).listSources = {
       people: {
         query: { collectionId: 'speakers', sort: [{ field: 'title', direction: 'asc' }] },
-        fields: { name: 'title', role: 'field.organisation', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' }
+        fields: { name: 'title', role: 'field.organisation', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' },
+        empty: 'Speakers are announced here as they are confirmed.'
       }
     };
     return [intro, grid];

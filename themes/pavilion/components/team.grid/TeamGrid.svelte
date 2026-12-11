@@ -56,7 +56,7 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', directory && 'team__grid--directory', people.length === 3 && 'team__grid--three', !directory && people.length <= 2 && 'team__grid--pair', so_o?.grid]}>
+			<ul class={['team__grid', directory && 'team__grid--directory', people.length === 3 && 'team__grid--three', people.length === 4 && 'team__grid--four', !directory && people.length <= 2 && 'team__grid--pair', !directory && people.length === 1 && 'team__grid--one', so_o?.grid]}>
 				{#each people as person (person.id)}
 					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
@@ -276,6 +276,12 @@
 			gap: var(--so-space-2xl) var(--so-space-lg);
 		}
 	}
+	/* Four people: two by two until all four fit on one row, never three and one left over. */
+	@container team (min-width: 560px) {
+		.team__grid:where(.team__grid--four) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
 	@container team (min-width: 944px) {
 		.team__grid:where(:not(.team__grid--three)) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -309,6 +315,13 @@
 		}
 		:where(.team__grid--pair) .team__name {
 			margin-block-start: 0;
+		}
+		/* One person: a single profile, the portrait beside the words, at a reading width rather than half a row. */
+		.team__grid--pair:where(.team__grid--one) {
+			grid-template-columns: minmax(0, 44rem);
+		}
+		:where(.team__grid--one) .team__member {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 		}
 	}
 

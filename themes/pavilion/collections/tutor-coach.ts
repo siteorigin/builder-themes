@@ -10,6 +10,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
+import { entryNeighbours } from './dated';
 
 const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
 
@@ -57,6 +58,12 @@ export const PROGRAMME_LAYOUT = collectionLayout(
       [
         b.el('header-grid', 'div', { name: 'Header grid', styles: { base: column({ layout: 'grid', gridTemplate: '3fr 2fr', gap: tok('space.2xl'), align: 'end' }) } }, [
         b.el('header-column', 'div', { name: 'Header column', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: 0 } } }, [
+          b.link('back', { type: 'collection', target: '@collection:programmes' }, 'All programmes', 'plain', {
+            name: 'Back to the programmes',
+            icon: 'arrow-left',
+            iconPosition: 'start',
+            styles: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, alignSelf: 'start', customCss: TAP_TARGET }
+          }),
           b.text('category', 'p', { $entry: 'categories' }, { name: 'Subject', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
           b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
           b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
@@ -97,17 +104,8 @@ export const PROGRAMME_LAYOUT = collectionLayout(
       { variant: { layout: 'band' } }
     );
 
-    const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
-      b.el(
-        'more-row',
-        'div',
-        { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg') }) } },
-        [
-          b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous programme', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-          b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next programme', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
-        ]
-      )
-    ]);
+    // The other programmes as two ruled cards, as on every detail page of the theme.
+    const nav = entryNeighbours(b, { newer: 'Another programme', older: 'Another programme' });
 
     // The neighbours come before the closing band, so the band is the last thing above the footer.
     return [b.el('article', 'article', { name: 'Programme' }, [band, content]), nav, next];
@@ -153,10 +151,12 @@ export const PROGRAMMES_LAYOUT = collectionLayout(
     const loop = b.repeat('cards', 'unused', [card]);
     // A collection loop over the entries this page lists (docs: `{ $archive: true }`), not over a component's list.
     b.nodes[loop] = { ...b.nodes[loop], list: { $archive: true } } as never;
+    // Tracks are filled, not fitted: a level or subject with one or two programmes keeps its cards at a card's width
+    // instead of stretching one across the page.
     const grid = b.el(
       'grid',
       'div',
-      { name: 'Programme cards', styles: { base: { layout: 'grid', gridTemplate: 'repeat(auto-fit, minmax(16rem, 1fr))', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } },
+      { name: 'Programme cards', styles: { base: { layout: 'grid', gridTemplate: 'repeat(auto-fill, minmax(16rem, 1fr))', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } },
       [loop]
     );
     const list = b.el('list', 'section', { name: 'Programmes', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [lead, grid]);

@@ -3,7 +3,7 @@
  *
  * - `preschool-age-group` (entry): one age group's page. A title band with the age range and breadcrumbs, the picture
  *   and the group's own text, then the practical-information panel read from the entry's `practical` list and an
- *   Arrange a visit action, then links to the neighbouring groups. Every part reads the entry (`{ $entry: field }`),
+ *   Arrange a visit action, then the neighbouring groups (younger, then older) as ruled cards. Every part reads the entry (`{ $entry: field }`),
  *   so an entry with no picture, no highlights or no practical rows still makes a clear page.
  * - `preschool-age-groups` (archive): the index at /age-groups/, one ruled card for each group (range, name, one
  *   sentence, a link), then a plain note on who sets the ranges and the visit action.
@@ -11,9 +11,8 @@
 import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
+import { entryNeighbours } from './dated';
 
-/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short an author's link text makes it. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
 
 /** The page width the index sits in, centred (as the Builder's own starter archive does). */
 const WIDTH = { maxWidth: tok('container.content'), marginInline: 'auto', width: 'fill' } as const;
@@ -55,21 +54,8 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
       },
       { variant: { tone: 'muted' } }
     );
-    const nav = b.el('more', 'nav', { name: 'Previous and next group', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el(
-        'more-row',
-        'div',
-        {
-          name: 'Links',
-          collapseEmpty: true,
-          styles: { base: { layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default'), ...WIDTH } }
-        },
-        [
-          b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous group', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-          b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next group', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
-        ]
-      )
-    ]);
+    // The neighbouring groups as two ruled cards, youngest to oldest (the kit dates the youngest group newest).
+    const nav = entryNeighbours(b, { newer: 'Younger group', older: 'Older group' });
     return [intro, practical, about, nav];
   }
 );
@@ -99,16 +85,21 @@ export const PRESCHOOL_AGE_GROUPS_LAYOUT = collectionLayout(
       name: 'Name',
       styles: { base: { textStyle: tok('text.h3') } }
     });
-    (b.nodes[title] as { link?: unknown }).link = item('entryLink');
     const summary = b.text('summary', 'p', item('excerpt'), { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: muted } });
-    const more = b.link('more', item('entryLink'), item('field.routeLabel'), 'link', { name: 'Group link', when: { $item: 'field.routeLabel' } });
-    const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') } } }, [range, title, summary, more]);
+    // The whole card is the group's link (as the programme cards are), so this is its cue, not a second link.
+    const more = b.text('more', 'p', item('field.routeLabel'), {
+      name: 'Group cue',
+      when: { $item: 'field.routeLabel' },
+      styles: { base: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, marginBlockStart: 'auto', paddingBlockStart: tok('space.sm') } }
+    });
+    const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), flexGrow: 1 } } }, [range, title, summary, more]);
     const card = b.el(
       'card',
       'article',
       {
         name: 'Age group',
-        styles: { base: { layout: 'stack', gap: tok('space.sm'), background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.md'), overflow: 'hidden' } }
+        link: item('entryLink') as never,
+        styles: { base: { layout: 'stack', gap: tok('space.sm'), background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.md'), overflow: 'hidden', height: '100%' } }
       },
       [picture, words]
     );

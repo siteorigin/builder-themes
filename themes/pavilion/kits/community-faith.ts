@@ -14,7 +14,7 @@
  *   about         /about/                  intro.page, content.media, content.pages, faq.list (5 newcomer questions), cta.banner
  *   gatherings    /gatherings/             intro.page, blog.posts (gathering cards), info.panel, content.steps, cta.banner
  *   (events)      /events/, /events/<slug>/     collection: archive (upcoming only, soonest first) and detail
- *   (groups)      /groups/, /groups/<slug>/     collection: archive and detail
+ *   (groups)      /groups/, /groups/<slug>/     collection: archive (community-faith-groups) and detail
  *   get-involved  /get-involved/           intro.page, routes.audience (rows), content.steps, content.media, cta.banner
  *   contact       /contact/                intro.page, contact.details, contact.form (not connected), info.panel
  *
@@ -222,6 +222,7 @@ const groups: KitCollection = {
     archivePreset: { layout: 'text', show: { excerpt: true, date: false, author: false, categories: true, readMore: false } }
   },
   entryLayout: 'community-faith-group',
+  archiveLayout: 'community-faith-groups',
   inMenu: true,
   entries: [
     entry({
@@ -376,7 +377,7 @@ const events: KitCollection = {
         starts: demoDateTime(37, '09:45'),
         ends: demoDateTime(37, '10:30'),
         place: `${ADDRESS}, entrance hall`,
-        audience: 'Anyone new to Cedar Community, or thinking about coming.',
+        audience: 'Anyone new here, or thinking about coming.',
         registration: 'Free, and no registration needed: just come along.'
       },
       body: 'Arrive a little early, meet a welcomer and have a look around before the weekly gathering begins. Stay for the gathering if you like, or leave afterwards.'
@@ -491,9 +492,9 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
     id: 'community-faith',
     name: 'Cedar Community',
     description:
-      'A local community organisation: the Sunday gathering and what happens on a first visit, every group and meal of the week by day and time, the next events in date order, and ways to take part. Neutral by default, so it suits a secular or a faith community. Setup incomplete: the contact form and any event registration link need connecting.',
+      'A church, faith or neighbourhood community that leads with its Sunday gathering and a week of groups and meals by day and time, with an events calendar, a first-visit guide, ways to help and a contact form. Neutral wording suits a secular or a faith group; the contact form needs connecting.',
     siteTypes: ['community'],
-    tags: ['community', 'faith', 'neighbourhood', 'events', 'groups', 'volunteers', 'nonprofit'],
+    tags: ['church', 'faith', 'congregation', 'community centre', 'neighbourhood', 'events calendar', 'small groups', 'volunteers'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a weekly gathering, small groups and events. Everyone is welcome.' }, (b) => [
@@ -589,7 +590,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             heading: 'Open to everyone who lives, works or passes by',
             body: [
               'We began as a handful of neighbours who wanted somewhere to meet. Today we share a hall, a garden and a calendar, and everything is run by volunteers with a small team of coordinators.',
-              'Everyone is welcome, whatever brings you. Our purpose and the way we meet are described by the people who run this site, in their own words.'
+              'Everyone is welcome, whatever brings you. We meet to share a meal, talk, learn something new and look out for one another.'
             ],
             points: [{ text: 'Everyone is welcome, whatever brings you' }, { text: 'Run by volunteers and coordinators' }, { text: 'Most things need no booking' }],
             image: sampleImage('community-faith-table'),
@@ -764,7 +765,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Send a message',
             heading: 'Prefer to write?',
-            lead: 'Prefer to write it down? Use the form, or the phone number and email address above.',
+            lead: 'Prefer to write it down? Send us a note, or use the phone number and email address above.',
             fields: [
               { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email address', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -822,10 +823,11 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Plan your visit',
         ctaLink: pageLink('gatherings'),
-        noticeTag: 'Sundays',
-        notice: '10:30 am at Cedar Hall. Newcomers welcome, no need to book.',
-        noticeLabel: 'What to expect',
-        noticeLink: { ...pageLink('gatherings'), anchor: 'what-to-expect' }
+        // The hero carries Sunday's time and place; the notice carries the week's other regular meal, so they never repeat.
+        noticeTag: 'Wednesdays',
+        notice: 'Midweek shared meal, 6:30 pm at Cedar Hall. Nobody needs to bring anything.',
+        noticeLabel: 'About the meal',
+        noticeLink: entryLink(ID.meal)
       })
     ],
     footer: (b) => [

@@ -101,9 +101,10 @@ body {
 }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 /* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
-   in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
-   word still moves to the next line whole; the body's overflow-wrap stays the last resort. */
-h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+   in browsers with a dictionary for it. Only words of 16 letters or more, at least 6 from either end, so an ordinary
+   long word ("neighbourhood", "volunteering") moves to the next line whole and a display heading never splits it;
+   the body's overflow-wrap stays the last resort. */
+h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 16 6 6; }
 /* Narrow boxes that hold a word or two, a submenu link or a table cell, hyphenate long words on the same terms. */
 nav, th, td { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
 /* WebKit (the only engine with the prefixed hyphenation limits) breaks at a word's first hyphenation point even when

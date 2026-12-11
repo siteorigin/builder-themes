@@ -345,10 +345,7 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "List",
-			"styleControls": [
-				"gap"
-			]
+			"label": "List"
 		},
 		"card": {
 			"nodeId": "card",

@@ -3,7 +3,7 @@
 	 * Posts, in Pavilion's language: the entries of a collection as programme cards, date rows or a lead card with
 	 * compact rows. The feed is how a site lists programmes, events, sessions, stories and news, so the date is the
 	 * first thing a row offers: a small lime chip (the month in letters over the day) with the full date written out
-	 * beside it in a `<time>`.
+	 * beside it in a `<time>`. A date already past keeps its chip as a quiet label, without the lime.
 	 *
 	 * - Grid (and Masonry, Standard and the picture-beside layouts) draw cards: a hairline surface, the picture inset,
 	 *   a plain category label above the title, a short excerpt and an arrow. The whole card is the title's link.
@@ -78,8 +78,10 @@
 		} catch {
 			// An unknown language tag: the month's number stands in for its letters.
 		}
-		return { month: letters, day: String(day) };
+		return { month: letters, day: String(day), past: item.date.slice(0, 10) < today };
 	};
+	/** Today, as the page is built: a date before it is past, and its chip loses the lime (the date stays written out). */
+	const today = new Date().toISOString().slice(0, 10);
 	const initialOf = (item) => [...String(item.title ?? '').trim()][0] ?? '';
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -102,7 +104,7 @@
 {#snippet chip(item, extra)}
 	{@const when = chipOf(item)}
 	{#if when}
-		<span class={['posts__chip', extra]} aria-hidden="true">
+		<span class={['posts__chip', extra, when.past && 'posts__chip--past']} aria-hidden="true">
 			<span class="posts__chip-month">{when.month}</span>
 			<span class="posts__chip-day">{when.day}</span>
 		</span>
@@ -392,6 +394,13 @@
 		font-family: var(--so-text-h3-family);
 		font-variant-numeric: tabular-nums;
 		line-height: 1.1;
+	}
+	/* A past date keeps its chip as a quiet label, as blog.featured's does: the surface and the muted ink, on a hairline. */
+	.posts__chip--past {
+		background: var(--so-color-surface);
+		color: var(--so-color-muted);
+		outline: 1px solid var(--so-color-border);
+		outline-offset: -1px;
 	}
 	.posts__chip-month {
 		font-size: var(--so-text-small-size);

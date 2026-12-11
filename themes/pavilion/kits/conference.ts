@@ -96,7 +96,7 @@ const FAQ = [
 ];
 
 /** The days and hours, as the Register page lists them. */
-const WHEN = `${longDay(DAY1)} ${year}, 9:30 to 17:30\n${longDay(DAY2)} ${year}, 9:30 to 16:30\nAll times are ${ZONE}`;
+const WHEN = `${longDay(DAY1)} ${year}, 9:30 to 15:00\n${longDay(DAY2)} ${year}, 9:45 to 15:30\nAll times are ${ZONE}`;
 
 /**
  * Connect a placed list to a collection: it shows the entries the query finds, each field read from its entry (the
@@ -172,9 +172,9 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
     id: 'conference',
     name: 'Common Ground Forum',
     description:
-      'A two-day professional and community forum: a programme of sessions in two tracks, speakers who link to their sessions, venue and access information, and a registration page for an external ticketing provider. Registration, the contact form and the venue details are owner setup.',
+      'A two-day conference or forum that leads with both days at a glance, with a programme of sessions in two tracks, speaker pages, venue and access details, a registration page and a contact form. Setup incomplete: add the ticketing link, connect the form and replace the sample venue.',
     siteTypes: ['community', 'business'],
-    tags: ['conference', 'forum', 'event', 'programme', 'speakers', 'community', 'setup incomplete: ticketing link'],
+    tags: ['conference', 'forum', 'summit', 'event schedule', 'agenda', 'speakers', 'venue', 'registration'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: two days of sessions on running shared places, in Alder Bridge.' }, (b) => [
@@ -281,7 +281,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             lead: `All times are ${ZONE}.`,
             items: [
               { label: 'Address', value: 'The Quay Hall\n12 Cedar Lane\nAlder Bridge', link: NO_LINK },
-              { label: 'Doors and hours', value: `Doors at 8:30. Sessions run 9:30 to 17:30 on ${longDay(DAY1)} and 9:30 to 16:30 on ${longDay(DAY2)}.`, link: NO_LINK },
+              { label: 'Doors and hours', value: `Doors at 8:30. Sessions run 9:30 to 15:00 on ${longDay(DAY1)} and 9:45 to 15:30 on ${longDay(DAY2)}.`, link: NO_LINK },
               { label: 'Tram and bus', value: 'Tram 4 to Cedar Lane, two minutes on foot. Buses 12 and 31 stop on the quay.', link: NO_LINK },
               { label: 'Bicycles', value: 'Racks by the main entrance.', link: NO_LINK },
               { label: 'Access', value: 'Step-free entrance, lifts to every floor and accessible toilets on each level.', link: NO_LINK },
@@ -333,7 +333,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           {
             eyebrow: DATE_RANGE,
             heading: 'Plan your two days',
-            lead: 'See the sessions, then register through our ticketing provider.',
+            lead: 'See the sessions, then check the Register page for when booking opens.',
             primaryLabel: 'Register',
             primaryLink: pageLink('register'),
             secondaryLabel: 'View the programme',
@@ -352,7 +352,9 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           icon: 'info',
           eyebrow: 'Registration',
           heading: 'The ticketing link has not been added yet',
-          text: 'The organisers will add their ticketing provider’s link to this page once it is confirmed. The programme, speakers, venue and contact details are complete, and you can write to us to hear when registration opens.',
+          // The callout sits straight under the page's h1, so its heading is the next level down.
+          headingLevel: 'h2',
+          text: 'We will add our ticketing provider’s link to this page once it is confirmed. The programme, speakers, venue and contact details are here now, and you can write to us to hear when registration opens.',
           actionLabel: 'Contact the organisers',
           actionLink: pageLink('contact')
         })] } }),
@@ -423,7 +425,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           {
             eyebrow: '',
             heading: 'Send a message',
-            lead: 'This form is not connected to a mailbox yet, so it cannot send. Until it is, use the email address or telephone number above.',
+            lead: 'Questions about the programme, the venue or registration. For anything urgent, use the email address or telephone number above.',
             endpoint: '',
             accessKey: ''
           },

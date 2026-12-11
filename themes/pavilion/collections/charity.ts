@@ -5,7 +5,7 @@
  * practical rows still makes a clear page:
  * - `charity-programme`: a programme's page. Title band (category, name, purpose), the picture with the text and the
  *   activities, the practical-information panel (read from the entry's `practical` list) with its participation
- *   action, and links to the neighbouring programmes.
+ *   action, and the neighbouring programmes as ruled cards.
  * - `charity-story`: a story: the programme it explains, title, summary, date, picture and text, a callout that links
  *   to the programme, and the other stories.
  * - `charity-role`: a volunteer role: title band, what the role involves, practical information and an Offer to
@@ -18,26 +18,18 @@ import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { TAP_TARGET, entryNeighbours } from './dated';
 
-/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short an author's link text makes it. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
 
 /** The page width the index sits in, centred. */
 const WIDTH = { maxWidth: tok('container.content'), marginInline: 'auto', width: 'fill' } as const;
 
-/** Previous and next entries of the collection, each a full fingertip tall. */
-function neighbours(b: ContentBuilder, what: string): string {
-  return b.el('more', 'nav', { name: `Previous and next ${what}`, ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el(
-      'more-row',
-      'div',
-      { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default'), ...WIDTH } } },
-      [
-        b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: `Previous ${what}`, when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-        b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: `Next ${what}`, when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
-      ]
-    )
-  ]);
+/**
+ * The neighbouring entries as two ruled cards, the date-led family's (dated.ts), so every detail page of the theme
+ * ends on the same neighbours. The Builder lists a collection newest first: the previous entry is the newer one.
+ */
+function neighbours(b: ContentBuilder, labels: { newer: string; older: string }): string {
+  return entryNeighbours(b, labels);
 }
 
 export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
@@ -74,7 +66,7 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
       {
         eyebrow: '',
         heading: 'Practical information',
-        lead: 'Where and when, who it is for and how to take part. Questions first? Ask us on the contact page.',
+        lead: 'Where and when, who it is for and how to take part.',
         items: { $entry: 'field.practical' },
         actionLabel: { $entry: 'field.participationLabel' },
         actionLink: { $entry: 'field.participationLink' }
@@ -95,7 +87,7 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
       { variant: { layout: 'band' } }
     );
     // The neighbours come before the closing band, so the band is the last thing above the footer.
-    return [intro, practical, about, neighbours(b, 'programme'), close];
+    return [intro, practical, about, neighbours(b, { newer: 'Another programme', older: 'Another programme' }), close];
   }
 );
 
@@ -116,6 +108,12 @@ export const CHARITY_STORY_LAYOUT = collectionLayout(
       { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text') } } },
       [
         b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
+          b.link('back', collectionLink('stories'), 'All stories', 'plain', {
+            name: 'Back to the stories',
+            icon: 'arrow-left',
+            iconPosition: 'start',
+            styles: { textStyle: tok('text.small'), color: tok('color.brand'), fontWeight: 650, alignSelf: 'start', customCss: TAP_TARGET }
+          }),
           b.text('programme', 'p', { $entry: 'field.programme' }, { name: 'Programme', when: { $entry: 'field.programme' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
           b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
           b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
@@ -143,7 +141,7 @@ export const CHARITY_STORY_LAYOUT = collectionLayout(
     );
     const calloutSection = b.place('layout.section', {}, { variant: { width: 'reading' }, slots: { content: [callout] } });
     const more = b.place('blog.posts', { eyebrow: '', heading: 'More stories', count: 2, columns: '2', showAuthor: false, showExcerpt: true }, { variant: { layout: 'text' } });
-    return [band, content, calloutSection, more, neighbours(b, 'story')];
+    return [band, content, calloutSection, more, neighbours(b, { newer: 'Newer story', older: 'Older story' })];
   }
 );
 
@@ -188,7 +186,7 @@ export const CHARITY_ROLE_LAYOUT = collectionLayout(
       },
       { variant: { tone: 'muted' } }
     );
-    return [intro, practical, about, neighbours(b, 'role')];
+    return [intro, practical, about, neighbours(b, { newer: 'Another role', older: 'Another role' })];
   }
 );
 

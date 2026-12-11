@@ -266,8 +266,7 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns",
-				"gap"
+				"gridAutoColumns"
 			]
 		},
 		"card": {

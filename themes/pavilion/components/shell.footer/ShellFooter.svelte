@@ -362,13 +362,14 @@
 		line-height: 1.4;
 	}
 	/* The link to the page shown: the shell's "you are here" tab, a 3 px bar at its start (the highlight on the dark
-	   ground, the brand on the light), and the button weight. */
-	:where(.footer__list, .footer__contact-row, .footer__legal) :global(.footer__link:where([aria-current='page'])) {
+	   ground, the brand on the light), and the button weight. Only in the page and policy links: a contact fact that
+	   happens to lead to the page shown (the hours to the programmes, the address to the venue) stays a fact. */
+	:where(.footer__list, .footer__legal) :global(.footer__link:where([aria-current='page'])) {
 		padding-inline-start: var(--so-space-xs);
 		border-inline-start: 3px solid var(--so-color-accent);
 		font-weight: var(--so-text-button-weight);
 	}
-	:where(.footer--tone-light) :global(.footer__link:where([aria-current='page'])) {
+	:where(.footer--tone-light) :where(.footer__list, .footer__legal) :global(.footer__link:where([aria-current='page'])) {
 		border-color: var(--so-color-brand);
 	}
 	@media (hover: hover) {

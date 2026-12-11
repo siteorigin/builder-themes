@@ -123,8 +123,8 @@ const PROGRAMMES: KitCollection = {
         audience: 'Neighbours of every age and experience',
         location: 'The community garden behind Millbrook Community Hall',
         participation: 'drop-in',
-        participationLabel: '',
-        participationLink: NO_LINK,
+        participationLabel: 'Ask before you come',
+        participationLink: pageLink('contact'),
         activities: texts('Sowing and planting', 'Weeding and watering', 'Composting', 'Sharing out the harvest'),
         practical: rows(
           ['Who it is for', 'Neighbours of every age and experience'],
@@ -375,9 +375,9 @@ export const CHARITY_KIT: SiteKit = siteKit(
     id: 'charity',
     name: 'Open Hands Initiative',
     description:
-      'A small community charity: its programmes, stories, volunteer roles, a Donate page and a contact page. Setup incomplete: add the donation provider link, connect the volunteer and contact forms, replace the sample address and times, and add costs, access, office hours, volunteer checks, registration and reports, which stay hidden until filled in.',
+      'A small community charity that leads with its weekly programmes (garden days, a shared table, a repair workshop), with stories, volunteer roles with a sign-up form, a Donate page and a contact form. Setup incomplete: add the donation provider link, connect the forms and replace the sample address and times.',
     siteTypes: ['community'],
-    tags: ['charity', 'nonprofit', 'volunteer', 'donate', 'community', 'programmes', 'setup incomplete'],
+    tags: ['charity', 'nonprofit', 'volunteering', 'donations', 'community garden', 'food sharing', 'repair cafe', 'stories'],
     siteDescription: '{siteName} runs community garden days, a shared table and a repair workshop, and welcomes volunteers and donations.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: community garden days, a shared table and a repair workshop, run by neighbours.' }, (b) => [
@@ -606,7 +606,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
           heading: 'Three steps, no pressure',
           lead: 'The first step is a conversation, not a commitment.',
           steps: [
-            { icon: 'mail', title: 'Tell us what you could offer', description: 'Use the form below. A line or two is plenty.' },
+            { icon: 'mail', title: 'Tell us what you could offer', description: 'Write to us by email or with the form below. A line or two is plenty.' },
             { icon: 'message-circle', title: 'Have a short conversation', description: 'The volunteer coordinator gets in touch to talk about the roles and answer questions.' },
             { icon: 'users', title: 'Try a session beside someone', description: 'Your first session is alongside an experienced volunteer, so you can see if it suits you.' }
           ],
@@ -662,7 +662,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
             eyebrow: 'What donations pay for',
             heading: 'Tools, ingredients and parts',
             body: ['Giving does not buy a result for any one person. It keeps the three programmes running at the hall: the garden days, the shared table and the repair workshop.'],
-            points: [{ text: 'Seeds, compost and garden tools' }, { text: 'Ingredients and kitchen supplies for the shared table' }, { text: 'Tools and spare parts for the repair workshop' }, { text: 'Hall hire, as set out in the organisation’s accounts once published' }],
+            points: [{ text: 'Seeds, compost and garden tools' }, { text: 'Ingredients and kitchen supplies for the shared table' }, { text: 'Tools and spare parts for the repair workshop' }, { text: 'Hire of the hall where the programmes meet' }],
             image: sampleImage('charity-hall'),
             actionLabel: '',
             linkLabel: ''
@@ -678,7 +678,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
             items: [
               { label: 'How to give', value: 'Write or call, and we will tell you how to give and what your gift will pay for.', link: NO_LINK },
               { label: 'Other ways', value: NOT_SET, link: NO_LINK },
-              { label: 'Receipts and tax', value: 'These depend on your country. Ask, and we will explain what applies to you.', link: NO_LINK },
+              { label: 'Receipts and tax', value: 'Ask us for a receipt, and we will explain the tax rules that apply where you live.', link: NO_LINK },
               { label: 'Questions', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ],
             actionLabel: 'Ask about giving',
@@ -692,7 +692,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
           lead: '',
           items: [
             { question: 'Can I choose what my donation pays for?', answer: 'Ask us when you give, and we will tell you whether a gift can be set aside for one programme.' },
-            { question: 'Is there a minimum?', answer: 'Any amounts are set by the organisation’s donation provider, shown at the point of giving.' },
+            { question: 'Is there a minimum?', answer: 'Write or call, and we will explain the ways to give and any amounts that apply.' },
             { question: 'Can I give time instead?', answer: 'Yes. The Get involved page lists the volunteer roles and how volunteering starts.' }
           ]
         }),
@@ -779,8 +779,9 @@ export const CHARITY_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Get involved',
         ctaLink: pageLink('get-involved'),
-        noticeTag: 'Saturdays',
-        notice: 'Garden day, 10:00 to 13:00 at the hall. Drop in, no booking.',
+        // The hero carries the garden day; the notice names the rest of the week, so the two never repeat each other.
+        noticeTag: 'Midweek',
+        notice: 'Shared table, Wednesdays at 12:00. Repair workshop, Thursdays at 18:00.',
         noticeLabel: 'All times',
         noticeLink: collectionLink('programmes')
       })

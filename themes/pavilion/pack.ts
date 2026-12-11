@@ -12,7 +12,7 @@ export const PAVILION = createPack({
   name: "Pavilion",
   version: '0.1.0',
   license: "MIT-0",
-  description: "Learning and community: approachable civic typography, ruled programme and date panels, and clear routes for each kind of visitor. For charities, community and faith groups, tutors, preschools and small conferences.",
+  description: "A calm, light civic theme: DM Sans headings over Inter text on soft neutral grounds, white ruled panels for times, places and practical facts, date-led agendas and one deep blue action. For charities, community and faith groups, preschools and nurseries, tutors and small conferences.",
   tokens: PAVILION_TOKENS,
   contrastPairs: PAVILION_CONTRAST_PAIRS,
   baseCss: PAVILION_BASE_CSS,

@@ -2,8 +2,8 @@
 	/**
 	 * Content with a framed picture: a picture in a thin white frame beside an eyebrow, a heading, rich text, a ruled
 	 * list of check-marked points and up to two actions (the picture on the other side with Image last). The two share
-	 * the site's twelve columns; a phone stacks them in reading order. A missing picture leaves a quiet panel in the
-	 * frame, never an empty box.
+	 * the site's twelve columns; a phone stacks them in reading order. Without a picture the frame is left out and the
+	 * copy takes the whole width as a typographic section, never an empty box.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -33,6 +33,8 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const pictured = $derived(!!image?.src);
 </script>
 
 {#snippet picture()}
@@ -42,11 +44,11 @@
 {/snippet}
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, pictured ? 'media--pictured' : 'media--type', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
+		{#if pictured && variant_layout !== 'media-end'}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
@@ -74,7 +76,7 @@
 				</div>
 			{/if}
 		</div>
-		{#if variant_layout === 'media-end'}{@render picture()}{/if}
+		{#if pictured && variant_layout === 'media-end'}{@render picture()}{/if}
 	</div>
 </section>
 
@@ -231,6 +233,10 @@
 		}
 		:where(.media--layout-media-end) .media__content {
 			grid-column: 1 / var(--media-line);
+		}
+		/* No picture: the copy is the section, on the container's start edge. */
+		:where(.media--type) .media__content {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

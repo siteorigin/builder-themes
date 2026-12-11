@@ -340,10 +340,7 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "List",
-			"styleControls": [
-				"gap"
-			]
+			"label": "List"
 		},
 		"item": {
 			"nodeId": "item",

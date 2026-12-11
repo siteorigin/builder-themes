@@ -291,10 +291,14 @@ export function entryNeighbours(b: ContentBuilder, labels: { newer: string; olde
   ]);
 }
 
-/** In place of neighbours: one ruled card back to the whole list, for a collection whose own order is not the reader's. */
-export function entryReturn(b: ContentBuilder, label: string, title: string, link: unknown): string {
+/**
+ * In place of neighbours: one ruled card back to the whole list, for a collection whose own order is not the reader's.
+ * `width` matches the column above it: the content width, or the reading width of a page set in one column.
+ */
+export function entryReturn(b: ContentBuilder, label: string, title: string, link: unknown, width: 'content' | 'reading' = 'content'): string {
+  const measure = width === 'reading' ? { ...CONTENT, maxWidth: tok('container.reading') } : CONTENT;
   return b.el('return', 'nav', { name: 'Back to the list', ariaLabel: title, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('return-width', 'div', { name: 'Width', styles: { base: { ...CONTENT } } }, [
+    b.el('return-width', 'div', { name: 'Width', styles: { base: { ...measure } } }, [
       b.el(
         'return-card',
         'div',
@@ -382,7 +386,7 @@ export function agendaPanel(
           background: tok('color.border'),
           border: tok('border.default'),
           radius: tok('radius.md'),
-          customCss: 'overflow: hidden; margin: 0; padding: 0; list-style-type: none'
+          customCss: 'overflow: hidden; margin-block: 0; padding: 0; list-style-type: none'
         }
       }
     },
@@ -412,4 +416,19 @@ export function linkedTitle(b: ContentBuilder, id: string, order = 2, level: 'h2
   const title = b.text(id, level, { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }, ...phoneOrder(order, true) } });
   (b.nodes[title] as unknown as { link: unknown }).link = { $item: 'entryLink' };
   return title;
+}
+
+/**
+ * What an index says while it lists nothing: a calm sentence with the next step, in the archive's own width. An archive
+ * loop has no empty message of its own, so this is a loop of its own over `query` (the entries the index would list,
+ * at most one) with no rows to draw: it shows nothing while the query finds an entry and `text` while it finds none.
+ */
+export function emptyNote(b: ContentBuilder, id: string, query: Record<string, unknown>, text: string): string {
+  const loop = `${id}-loop`;
+  (b.nodes as Record<string, unknown>)[loop] = { id: loop, kind: 'repeat', name: 'When there are none', list: { $query: { ...query, limit: 1 }, empty: text }, children: [] };
+  return b.el(id, 'div', { name: 'When there are none', collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter') } } }, [
+    b.el(`${id}-width`, 'div', { name: 'Width', collapseEmpty: true, styles: { base: { ...CONTENT, layout: 'stack' } } }, [
+      b.el(`${id}-text`, 'div', { name: 'Text', collapseEmpty: true, styles: { base: { layout: 'stack', maxWidth: tok('container.reading'), textStyle: tok('text.lead'), color: tok('color.muted'), customCss: 'margin-block-end: var(--so-space-lg)' } } }, [loop])
+    ])
+  ]);
 }

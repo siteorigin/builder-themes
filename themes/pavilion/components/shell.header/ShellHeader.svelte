@@ -426,8 +426,8 @@
 				{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
 				{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 			</a>
-			<!-- Below desktop, where the links are folded away, the page or section shown, under the name; at every width
-			     when only the action leads there. -->
+			<!-- Below desktop, where the links are folded away, the page or section shown, under the name (also when only
+			     the action leads there; on desktop the action marks itself). -->
 			{#if hereLabel}<span class={['so-header__here', ctaCurrent && 'so-header__here--action']}>{hereLabel}</span>{/if}
 		</div>
 		{#if searchRoute}
@@ -699,9 +699,12 @@
 	:where(.so-header--surface-inverse) .so-header__here {
 		color: inherit;
 	}
-	/* The action's own page has no link to mark, so its line shows at every width. */
-	.so-header__here:where(.so-header__here--action) {
-		display: block;
+	/* The action's own page has no link to mark. Below desktop its line shows under the name; on desktop the action
+	   itself is marked (below), so the bar keeps its height and the name stands alone. */
+	@media (max-width: 1023.98px) {
+		.so-header__here:where(.so-header__here--action) {
+			display: block;
+		}
 	}
 	/* The identity: the logo and/or the name, at the section-title weight, a whole 44 px target. */
 	.so-header__brand {
@@ -979,6 +982,15 @@
 		flex: none;
 		align-self: center;
 	}
+	/* On desktop, on the action's own page (or a page under it), its label is underlined: the "you are here" mark for
+	   a page no menu link leads to, in the button's own words, which a shape and not only a colour shows. */
+	@media (min-width: 1024px) {
+		:where(.so-header__inner) > :global(.so-header__cta:where([aria-current])) {
+			text-decoration-line: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 0.25em;
+		}
+	}
 
 	/* The current page's link and any hover share the one tone shift: hover is a colour, never a fill on a bar link.
 	   Submenu rows take a faint fill so the panel's rows read as rows. */
@@ -1077,10 +1089,16 @@
 			padding-inline: var(--so-container-gutter);
 			border-block-end: 1px solid var(--so-header-line);
 			background: var(--so-header-bg);
-			box-shadow: var(--so-shadow-md);
+			/* The open menu is a layer over the page: its shadow, and a scrim that dims the page below it so the last
+			   link never runs into the text under it. The scrim is a spread shadow clipped at the panel's top edge, so
+			   the bar above stays as it is. */
+			box-shadow:
+				var(--so-shadow-md),
+				0 0 0 100vmax color-mix(in srgb, var(--so-color-inverse) 45%, transparent);
+			clip-path: inset(0 -100vmax -100vmax -100vmax);
 		}
 		:where(.so-header--surface-inverse) .so-header__nav {
-			box-shadow: none;
+			box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--so-color-inverse) 60%, transparent);
 		}
 		:where(.so-header__menu[open]) ~ .so-header__nav {
 			display: flex;
@@ -1199,6 +1217,14 @@
 			justify-content: center;
 			width: 44px;
 			padding-inline: 0;
+		}
+		/* A phone's bar is short: the name counts for a little less and the action's padding is tighter, so a short name,
+		   the menu button and an action of three short words ("Ask about lessons") share one row. */
+		.so-header__identity {
+			flex-basis: 7rem;
+		}
+		:where(.so-header__inner) > :global(.so-header__cta) {
+			padding-inline: var(--so-space-xs);
 		}
 		.so-header__toggle-label {
 			position: absolute;

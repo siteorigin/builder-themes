@@ -277,8 +277,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap",
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"intro": {
