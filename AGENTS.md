@@ -82,7 +82,7 @@ catalogue/featured.json   the designs the theme catalogue leads with, in order
 catalogue/debuts.json     when themes and kits first appeared, for releases the index no longer lists
 catalogue/revoked.json    withdrawn releases
 reference/pagesugar/     PageSugar's catalogue, thumbnails and design docs: reading material, never built
-scripts/                build, capture, showcase, foundations, new-theme, new-component
+scripts/                build, capture, showcase, foundations, new-theme, new-component, builder (try and check in the Builder)
 tests/
 docs/
 ```
@@ -108,6 +108,8 @@ docs/
   rubric. `docs/THEMES.md`: every theme side by side (audience, mood, faces, surfaces, the move in each family), which
   a new theme is checked against. `docs/PLAYBOOK.md`: how to port or refine one component. `docs/builder-gaps.md`: what the Builder still
   needs.
+- `docs/BUILDER.md`: **trying and testing a theme in SiteOrigin Builder** from this checkout, with no release (below,
+  "Trying a theme in SiteOrigin Builder").
 - **The design step** is the `/recursive-design-improvement` skill (`.claude/skills/recursive-design-improvement/`):
   Codex scores captures of a component, a family, a site kit or a whole theme against `docs/DESIGN.md` §7, on every
   theme it can be placed on, and Claude Code fixes what holds up, round after round, landing one commit per subject.
@@ -150,6 +152,9 @@ npm run capture -- --component hero.split --theme <theme>     # another theme's 
 npm run capture -- --component hero.split --theme <theme> --site foundation   # on another theme's site
 npm run capture -- --starter business                         # every page of a site kit (or blank, showcase)
 npm run capture -- --starter studio --shell --variation night  # with the header and footer, in a style variation
+npm run builder                        # the themes in progress, built and opened in SiteOrigin Builder (docs/BUILDER.md)
+npm run builder -- <id> --watch        # one theme, rebuilt on every change (then App settings → Themes → Reload development themes)
+npm run builder:check -- <id>          # the theme made into sites by the Builder, exported, its pages opened: .tmp/theme-check/<id>/
 npm run showcase                       # a whole site from a theme (Foundation by default), served at http://localhost:4173
 npm run showcase -- --mix foundation,<theme>   # plus a Mixed page: those themes' sections between the site theme's own
 node scripts/shoot-showcase.mjs <dir>  # every page of the built showcase at 360 and 1280 px
@@ -191,9 +196,29 @@ time. By hand:
 3. Redesign each plain component in the theme's own language, from its contract and fixtures rather than another
    theme's markup, and add components of its own with `npm run new-component -- <id> <componentId>`. Component IDs
    name the job (`hero.split`), so two themes each have a `hero.split` of their own design.
-4. `npm run build:fast`, `npm test`, then `npm run capture` and `npm run showcase -- --theme <id>` to look at it.
+4. `npm run build:fast`, `npm test`, then `npm run capture` and `npm run showcase -- --theme <id>` to look at it, and
+   `npm run builder -- <id>` to use it in SiteOrigin Builder itself.
 5. Design it with `/recursive-design-improvement <id> --component <componentId>` (or `--family`, `--kit`, `--theme`).
-6. When it is finished, publish it (below).
+6. Check it in the Builder: `/builder-test <id> --variations all` (`npm run builder:check`, read and fixed).
+7. When it is finished, publish it (below).
+
+## Trying a theme in SiteOrigin Builder
+
+Any theme here, in progress or published, runs in SiteOrigin Builder from this checkout with no published release:
+`npm run builder` builds it into `.tmp/dev-packs/` and starts a Builder with that build's `packs/` (and `packs-dev/`)
+named in `SITEORIGIN_DEV_PACKS`, and the Builder offers it as an available theme (a **development theme**: its own code
+trusted for that launch, nothing installed, signed or published). With no theme named, both commands take the themes in
+progress, and stop when there are none. The Builder started is the one `--builder` or `SITEORIGIN_BUILDER` names (a checkout,
+run with its `npm run dev`, or an app), else a checkout at `../builder`, else the installed app.
+
+`npm run builder:check` is the same with no one at the screen, for agents and before a pull request: a checkout of the
+Builder (headless, in a profile of its own) loads the theme from its own build folder (and fails unless it did), makes a
+project from each of the theme's kits and the showcase, and from its default kit in each style variation, exports each
+as a website (which builds it), opens the exported pages (up to 40 each) at 1280 and 390 pixels, and writes
+`.tmp/theme-check/<id>/report.json` with the screenshots. Errors (the theme not loaded, a project not made, an export
+that failed, a page error or failed request) fail it. The `/builder-test` skill runs it, reads it and fixes what is the theme's; an
+agent that drives the editor itself uses the Builder's test driver (MCP) with `SITEORIGIN_DRIVER_DEV_PACKS`.
+`docs/BUILDER.md` has the options, how it works and what to do when a theme is refused.
 
 ## What the Builder requires
 
