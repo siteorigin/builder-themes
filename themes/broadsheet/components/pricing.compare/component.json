@@ -703,8 +703,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "features"
+			]
 		},
 		"price": {
 			"nodeId": "price",

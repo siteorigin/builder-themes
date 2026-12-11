@@ -262,7 +262,7 @@ Bar: 8
 | Round 5 applied and re-scored | decisions from the pool (0c41ab4); design-loop re-score of the whole theme, 8.6 → 8.8 at the bar of 8 (Theme review, below), reopening D3 (44 px footer rows for touch); next: back to Gate B | 2026-12-09 | 0c41ab4; re-score in the next commit |
 | Gate B, round 6 | the author through every showcase page, each part benchmarked and approved before it was built (`REVIEW.md` D21 to D61; Round 6); then the whole-theme re-score at 86467bc (with the other author's commits 798d007 to 86467bc), 8.6 → 8.8, its fixes chosen by the author (D62) | 2026-12-09 to 2026-12-11 | 0c41ab4 to ee572fe |
 | Gate B: showcase and kits | **approved** (D50 to D60 reopened A1's family moves; shown in each page's decision as it was made) | 2026-12-11 | ee572fe |
-| Handover | pending | | |
+| Handover | published (`PUBLISHED_THEMES`); `docs/THEMES.md` as built; the Builder's release checks met (an item's class on each list's own items, a row gap where the columns keep the gutter, no gap on a root that lays nothing out); typecheck and tests green; `npm run build`, `npm run sopack -- --reproducible` (the same bytes twice, test key) and `npm run builder:check -- broadsheet --variations all` on the Builder's develop (45ff6a0): every kit in every look and the showcase exported, 0 errors | 2026-12-11 | this commit |
 
 | Family | Status | Score | Rounds | Send-backs | Distinctness | Commit | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |

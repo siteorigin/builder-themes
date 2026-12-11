@@ -61,34 +61,36 @@
 	{/if}
 	{#if listed.length}
 		<ol class={['issues__list', so_o?.list]}>
-			{#each listed as item (item.id)}
-				<li class={['issues__issue', has(item.cover) && 'issues__issue--covered', so_o?.issue, so_oi?.[item.id]?.issue]}>
-					{#if has(item.cover)}
-						<SoImage image={item.cover} sizes="(min-width: 768px) 16rem, 14rem" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
-					{/if}
-					{#if has(item.number) || has(item.date)}
-						<p class="issues__rail">
-							{#if has(item.number)}<span data-so-text={so_text?.('items.number', item.id)} class={['issues__number', so_o?.issueNumber, so_oi?.[item.id]?.issueNumber]}>{item.number}</span>{/if}
-							{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['issues__date', so_o?.issueDate, so_oi?.[item.id]?.issueDate]}>{item.date}</span>{/if}
-						</p>
-					{/if}
-					{#if has(item.title) || has(item.contents)}
-						<div class="issues__body">
-							{#if has(item.title)}
-								<svelte:element this={itemHeading} class={['issues__title', so_o?.issueTitle, so_oi?.[item.id]?.issueTitle]}>
-									{#if has(item.link)}
-										<SoLink link={item.link} appearance="plain" class="issues__title-link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span><svg class="issues__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></SoLink>
-									{:else}
-										<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
-									{/if}
-								</svelte:element>
-							{/if}
-							{#if has(item.contents)}
-								<SoRichText data-so-text={so_text?.('items.contents', item.id)} value={item.contents} class={['issues__contents', so_o?.issueContents, so_oi?.[item.id]?.issueContents]} />
-							{/if}
-						</div>
-					{/if}
-				</li>
+			{#each items ?? [] as item (item.id)}
+				{#if so_editing || visible(item)}
+					<li class={['issues__issue', has(item.cover) && 'issues__issue--covered', so_o?.issue, so_oi?.[item.id]?.issue]}>
+						{#if has(item.cover)}
+							<SoImage image={item.cover} sizes="(min-width: 768px) 16rem, 14rem" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
+						{/if}
+						{#if has(item.number) || has(item.date)}
+							<p class="issues__rail">
+								{#if has(item.number)}<span data-so-text={so_text?.('items.number', item.id)} class={['issues__number', so_o?.issueNumber, so_oi?.[item.id]?.issueNumber]}>{item.number}</span>{/if}
+								{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['issues__date', so_o?.issueDate, so_oi?.[item.id]?.issueDate]}>{item.date}</span>{/if}
+							</p>
+						{/if}
+						{#if has(item.title) || has(item.contents)}
+							<div class="issues__body">
+								{#if has(item.title)}
+									<svelte:element this={itemHeading} class={['issues__title', so_o?.issueTitle, so_oi?.[item.id]?.issueTitle]}>
+										{#if has(item.link)}
+											<SoLink link={item.link} appearance="plain" class="issues__title-link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span><svg class="issues__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></SoLink>
+										{:else}
+											<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+										{/if}
+									</svelte:element>
+								{/if}
+								{#if has(item.contents)}
+									<SoRichText data-so-text={so_text?.('items.contents', item.id)} value={item.contents} class={['issues__contents', so_o?.issueContents, so_oi?.[item.id]?.issueContents]} />
+								{/if}
+							</div>
+						{/if}
+					</li>
+				{/if}
 			{/each}
 		</ol>
 	{/if}

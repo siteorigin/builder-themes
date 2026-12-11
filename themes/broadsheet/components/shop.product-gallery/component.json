@@ -30,8 +30,7 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
-				"gap"
+				"paddingInline"
 			]
 		},
 		"image": {

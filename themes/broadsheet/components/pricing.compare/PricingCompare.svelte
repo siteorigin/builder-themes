@@ -113,7 +113,7 @@
 						{#if group.label}
 							<tr class="compare__group-row" role="row">
 								<th scope="rowgroup" role="rowheader" id={featureId(group.label)} colspan={plans.length + 1} class="compare__group-head">
-									<p data-so-text={so_text?.('features.feature', group.label.id)} class={['compare__group-label', so_o?.feature, so_oi?.[group.label.id]?.feature]}>{group.label.feature}</p>
+									<p data-so-text={so_text?.('features.feature', group.label.id)} class={['compare__group-label', so_o?.feature]}>{group.label.feature}</p>
 									{#if has(group.label.detail)}<p data-so-text={so_text?.('features.detail', group.label.id)} class="compare__detail">{group.label.detail}</p>{/if}
 								</th>
 							</tr>
@@ -121,7 +121,7 @@
 						{#each group.rows as row (row.id)}
 							<tr class="compare__row" role="row">
 								<th scope="row" role="rowheader" id={featureId(row)} class="compare__feature">
-									<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</p>
+									<p data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature]}>{row.feature}</p>
 									{#if has(row.detail)}<p data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</p>{/if}
 								</th>
 								{#each plans as plan (plan.key)}

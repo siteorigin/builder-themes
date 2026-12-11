@@ -27,8 +27,7 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
-				"gap"
+				"paddingInline"
 			]
 		},
 		"group": {

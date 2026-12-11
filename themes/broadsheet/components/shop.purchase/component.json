@@ -43,8 +43,7 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
-				"gap"
+				"paddingInline"
 			]
 		},
 		"quantity": {

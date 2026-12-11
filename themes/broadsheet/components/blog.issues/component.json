@@ -419,7 +419,7 @@
 			"nodeId": "list",
 			"label": "Issue list",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"issue": {

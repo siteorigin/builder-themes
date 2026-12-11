@@ -23,11 +23,11 @@ export { FOUNDATION_ALT_PACK } from './foundation-alt';
  */
 export const PUBLISHED_THEMES: AuthoredPack[] = [
   FOUNDATION_PACK,
+  BROADSHEET_PACK,
 ];
 
 /** The themes in progress, never published. `npm run new-theme` adds each new one on a line of its own. */
 export const IN_PROGRESS_THEMES: AuthoredPack[] = [
-  BROADSHEET_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */

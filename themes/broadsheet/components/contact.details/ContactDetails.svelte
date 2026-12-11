@@ -70,17 +70,19 @@
 	{/if}
 	{#if listed.length}
 		<ul class={['contact__list', so_o?.list && 'contact__list--styled', so_o?.list]}>
-			{#each listed as item (item.id)}
-				{@const shown = shownOf(item)}
-				<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-					<span class="contact__label">
-						<SoIcon name={item.icon} class="contact__icon" />
-						<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
-					</span>
-					{#if shown || so_editing}
-						<SoLink link={item.link} appearance="plain" class={['contact__value', emailParts(so_editing ? item.value : shown) && 'contact__value--email']}><span data-so-text={so_text?.('items.value', item.id)}>{@render value(so_editing ? item.value : shown)}</span>{#if goes(item.link)}<span class="contact__arrow" aria-hidden="true">&#8288;<svg viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span>{/if}</SoLink>
-					{/if}
-				</li>
+			{#each items ?? [] as item (item.id)}
+				{#if so_editing || shownOf(item)}
+					{@const shown = shownOf(item)}
+					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
+						<span class="contact__label">
+							<SoIcon name={item.icon} class="contact__icon" />
+							<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
+						</span>
+						{#if shown || so_editing}
+							<SoLink link={item.link} appearance="plain" class={['contact__value', emailParts(so_editing ? item.value : shown) && 'contact__value--email']}><span data-so-text={so_text?.('items.value', item.id)}>{@render value(so_editing ? item.value : shown)}</span>{#if goes(item.link)}<span class="contact__arrow" aria-hidden="true">&#8288;<svg viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span>{/if}</SoLink>
+						{/if}
+					</li>
+				{/if}
 			{/each}
 		</ul>
 	{/if}
