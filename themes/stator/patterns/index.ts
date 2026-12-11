@@ -8,6 +8,8 @@ import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
+/** A plan as a comparison under plan cards names it: no amount of its own, its action to the Contact page. */
+const namesOnly = (name: string, actionLabel: string) => ({ name, price: '', period: '', actionLabel, actionLink: pageLink('contact') });
 
 export const STATOR_PATTERNS: Pattern[] = [
   pattern({ id: 'screenshot-with-proof-points', name: 'Product screen and what it shows', description: 'A hero with a framed product screen, then a row of plain product facts.', category: 'hero', tags: ['hero', 'screenshot', 'product', 'stats'] }, (b) => [
@@ -32,9 +34,10 @@ export const STATOR_PATTERNS: Pattern[] = [
     b.place('content.steps', {}),
     b.place('layout.section', {}, { variant: { tone: 'default', spacing: 'compact' }, slots: { content: [b.place('block.facts', {})] } })
   ]),
-  pattern({ id: 'plans-and-comparison', name: 'Plans, then the comparison', description: 'Pricing with a billing switch, then a plan-by-plan comparison and a closing question list.', category: 'conversion', tags: ['pricing', 'plans', 'compare', 'faq'] }, (b) => [
+  pattern({ id: 'plans-and-comparison', name: 'Plans, then the comparison', description: 'Pricing with a billing switch, then a feature-by-feature comparison of the same plans and a closing question list.', category: 'conversion', tags: ['pricing', 'plans', 'compare', 'faq'] }, (b) => [
     b.place('pricing.toggle', {}),
-    b.place('pricing.compare', {}, muted),
+    // The plans above carry the prices, so the comparison names its plans and leaves the amounts to them.
+    b.place('pricing.compare', { planOne: namesOnly('Starter', 'Start free'), planTwo: namesOnly('Team', 'Try Team'), planThree: namesOnly('Business', 'Talk to us'), note: '' }, muted),
     b.place('faq.list', { lead: '' })
   ]),
   pattern({ id: 'latest-releases', name: 'Latest releases', description: 'The newest entries of a releases collection as a dated list.', category: 'content', tags: ['changelog', 'releases', 'updates', 'list'] }, (b) => [

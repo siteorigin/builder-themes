@@ -1,9 +1,12 @@
 <script>
 	/**
 	 * Pricing: the plans are one joined panel of columns that share their rows (subgrid), so name, description, price,
-	 * features and action sit on the same lines whatever the copy length. The plan with a badge is the recommended
-	 * one: lifted on the surface colour with the primary button. Below 1024px the columns become rows of the panel,
-	 * copy at the start and what is included beside it, then one plain stack on a phone.
+	 * features and action sit on the same lines whatever the copy length. The first plan with a badge is the
+	 * recommended one: lifted on the surface colour with the primary button. Below 1024px the columns become rows of the
+	 * panel, copy at the start and what is included beside it (a plan with no list: its price and action there
+	 * instead), then a snug stack on a phone, each plan opening with its name and amount on one row. One or two plans take two thirds
+	 * of the width on the section's start edge rather than stretching across it. An optional text link under the panel
+	 * leads on, for example to the full pricing page from a Home overview.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -15,6 +18,8 @@
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
 		plans,
+		linkLabel = '',
+		link = null,
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -31,6 +36,8 @@
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** The first plan with a label is the one recommendation: lifted, with the filled action. Any other label stays a label. */
+	const featuredId = $derived(Array.isArray(plans) ? plans.find((plan) => has(plan.badge))?.id : undefined);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -52,10 +59,10 @@
 		{#if has(plans)}
 			<ul class={['pricing__plans', `pricing__plans--count-${Math.min(plans.length, 6)}`, so_o?.grid]}>
 				{#each plans as plan (plan.id)}
-					{@const featured = has(plan.badge)}
-					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+					{@const featured = plan.id === featuredId}
+					<li class={['pricing__plan', featured && 'pricing__plan--featured', !has(plan.features) && 'pricing__plan--lean', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
-						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+						{#if has(plan.badge)}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
 						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
 						<p class="pricing__price-row">
 							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
@@ -71,6 +78,9 @@
 				{/each}
 			</ul>
 		{/if}
+		{#if has(linkLabel)}
+			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['pricing__link', so_o?.link]}>{linkLabel}</SoLink>
+		{/if}
 	</div>
 </section>
 
@@ -81,7 +91,6 @@
 		--pricing-panel: color-mix(in srgb, var(--so-color-surface-alt) 62%, var(--so-color-background));
 		--pricing-line: var(--so-color-border);
 		--pricing-lift: var(--so-color-surface);
-		--pricing-label: var(--so-color-brand);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -90,7 +99,6 @@
 		--pricing-panel: color-mix(in srgb, var(--so-color-background) 70%, var(--so-color-surface-alt));
 		--pricing-line: color-mix(in srgb, var(--so-color-border) 100%, var(--so-color-text) 8%);
 		--pricing-lift: var(--so-color-surface);
-		--pricing-label: var(--so-color-brand);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -99,7 +107,6 @@
 		--pricing-panel: color-mix(in srgb, var(--so-color-on-inverse) 4%, var(--so-color-inverse));
 		--pricing-line: color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
 		--pricing-lift: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
-		--pricing-label: var(--so-color-accent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -111,6 +118,8 @@
 		align-content: center;
 	}
 	.pricing__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
@@ -164,7 +173,8 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
-		padding: var(--so-space-xl) var(--so-space-lg);
+		/* Phones: snug, so the whole offer is a short scroll; wider screens give each plan more air. */
+		padding: var(--so-space-lg);
 		border-block-start: 1px solid var(--pricing-line);
 		min-width: 0;
 	}
@@ -179,7 +189,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--pricing-label);
 	}
 	.pricing__name {
 		grid-row: 2;
@@ -212,7 +221,6 @@
 	}
 	.pricing__prefix {
 		flex-basis: 100%;
-		font-family: var(--so-font-mono, ui-monospace, monospace);
 		font-size: var(--so-text-small-size);
 		color: var(--pricing-muted);
 	}
@@ -233,16 +241,17 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--pricing-muted);
 	}
+	/* A term the price depends on (a minimum, a limit): the plan's ink, so it is read with the amount. */
 	.pricing__price-note {
 		flex-basis: 100%;
 		margin-block-start: var(--so-space-xs);
-		font-family: var(--so-font-mono, ui-monospace, monospace);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		color: var(--pricing-muted);
 	}
 
 	:where(.pricing__plan) :global(.pricing__features) {
+		/* The checks are marks, not actions: the plan's ink, not the brand colour. */
+		--so-surface-ink: currentColor;
 		grid-row: 5;
 		margin-block-start: var(--so-space-lg);
 		font-size: var(--so-text-small-size);
@@ -254,7 +263,7 @@
 		align-self: end;
 		justify-self: stretch;
 		width: auto;
-		margin-block-start: var(--so-space-xl);
+		margin-block-start: var(--so-space-lg);
 	}
 
 	/* The recommended plan: the surface colour and the one elevation, standing a little proud of the panel. */
@@ -264,10 +273,28 @@
 		border-block-start-color: transparent;
 		border-radius: var(--so-radius-lg);
 		background: var(--pricing-lift);
-		box-shadow: var(--so-shadow-md);
+		/* A hairline as well as the shadow, so the lift still reads on a dark variation, where shadows do not. */
+		box-shadow: var(--so-shadow-md), inset 0 0 0 1px var(--pricing-line);
 	}
 	:where(.pricing--tone-inverse) .pricing__plan--featured {
 		box-shadow: inset 0 0 0 1px var(--pricing-line);
+	}
+
+	:where(.pricing__inner) :global(.pricing__link) { justify-self: start; margin-block-start: var(--so-space-lg); }
+	@media (any-pointer: coarse) {
+		:where(.pricing__inner) :global(.pricing__link) { display: inline-flex; align-items: center; min-height: 44px; }
+	}
+
+	/* Phones: each plan opens with its name and what it costs on one row, the terms under the amount, then who it is
+	   for, what it includes and the action. */
+	@media (max-width: 767.98px) {
+		.pricing__plan { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--so-space-lg); }
+		.pricing__badge, .pricing__description { grid-column: 1 / -1; }
+		.pricing__name { grid-column: 1; grid-row: 2; align-self: baseline; }
+		.pricing__price-row { grid-column: 2; grid-row: 2; align-self: baseline; justify-content: end; margin-block-start: 0; text-align: end; }
+		.pricing__period { flex-basis: 100%; }
+		.pricing__description { grid-row: 3; }
+		:where(.pricing__plan) :global(:is(.pricing__features, .pricing__action)) { grid-column: 1 / -1; }
 	}
 
 	/* Tablet: each plan is a row of the panel, its copy at the start and what it includes at the end. */
@@ -285,6 +312,10 @@
 		.pricing__price-row { grid-row: 4; }
 		:where(.pricing__plan) :global(.pricing__features) { grid-column: 2; grid-row: 1 / span 5; margin-block-start: 0; align-self: start; }
 		:where(.pricing__plan) :global(.pricing__action) { grid-column: 1; grid-row: 5; align-self: start; justify-self: start; margin-block-start: var(--so-space-lg); }
+		/* A plan with no list (its detail is elsewhere) puts its price and action at the end instead. */
+		.pricing__plan:where(.pricing__plan--lean) { grid-template-columns: minmax(0, 1fr) auto; }
+		.pricing__price-row:where(.pricing__plan--lean *) { grid-column: 2; grid-row: 1 / span 3; margin-block-start: 0; justify-content: end; text-align: end; }
+		:where(.pricing__plan--lean) :global(.pricing__action) { grid-column: 2; grid-row: 4; justify-self: end; }
 	}
 
 	/* Desktop: columns on shared rows. */
@@ -313,5 +344,9 @@
 		.pricing__price-row { grid-row: 4; }
 		:where(.pricing__plan) :global(.pricing__features) { grid-row: 5; margin-block-start: var(--so-space-lg); }
 		:where(.pricing__plan) :global(.pricing__action) { grid-row: 6; align-self: end; justify-self: stretch; margin-block-start: var(--so-space-xl); }
+		.pricing__price-row:where(.pricing__plan--lean *) { grid-row: 4; justify-content: start; text-align: start; margin-block-start: var(--so-space-lg); }
+		/* One or two plans: two thirds of the width on the start edge, the buttons as wide as their words. */
+		.pricing__plans:where(.pricing__plans--count-1, .pricing__plans--count-2) { max-width: calc(var(--so-container-content) * 2 / 3); }
+		:where(.pricing__plans--count-1, .pricing__plans--count-2) :global(.pricing__action) { justify-self: start; }
 	}
 </style>

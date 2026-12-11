@@ -10,7 +10,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { checks, paragraphs } from '../rich';
+import { paragraphs } from '../rich';
 
 const FEATURES = '@collection:features';
 const WORKFLOWS = '@collection:workflows';
@@ -19,16 +19,36 @@ const DESCRIPTION = '{siteName} keeps a small team’s tasks, owners and dates o
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
 
-/** The plans every plan list in the kit shows, in the one wording. Each paid plan has both rates: billed yearly costs a
- * quarter less than billed monthly, and every placement (the switch, the comparison, the FAQ) says which it shows. */
+/** Where the sign-up actions go: placeholders on example.com that the owner replaces with the product's own sign-up and
+ * trial pages. Talk to us goes to the Contact page. */
+const SIGNUP = { type: 'url', target: 'https://example.com/taskline/signup' };
+const TRIAL = { type: 'url', target: 'https://example.com/taskline/trial' };
+
+/**
+ * The plans, in the one wording every placement uses (the Home overview, the Pricing switch, the comparison's names and
+ * actions, the FAQ). Each paid plan has both rates: billed yearly costs a quarter less than billed monthly. What a plan
+ * includes is listed once, in the comparison's rows, so the plan cards show prices alone.
+ */
 const PLANS = [
-  { name: 'Starter', monthly: '$0', annual: '$0', description: 'For a small team getting its first projects in order.', badge: '', features: checks('Unlimited projects and tasks', 'Board, list and timeline views', 'Comments and attachments', 'Email reminders'), actionLabel: 'Start free', actionLink: pageLink('contact') },
-  { name: 'Team', monthly: '$12', annual: '$9', description: 'For teams that plan ahead and review each other’s work.', badge: 'Recommended', features: checks('Everything in Starter', 'Reviews and approvals', 'Weekly summary by email', 'Guests with limited access'), actionLabel: 'Start 14-day trial', actionLink: pageLink('contact') },
-  { name: 'Business', monthly: '$24', annual: '$18', description: 'For organisations that need control over who sees what.', badge: '', features: checks('Everything in Team', 'Single sign-on', 'Audit log', 'Priority support'), actionLabel: 'Talk to us', actionLink: pageLink('contact') }
+  { name: 'Starter', monthly: '$0', annual: '$0', description: 'For a small team getting its first projects in order.', badge: '', actionLabel: 'Start free', actionLink: SIGNUP },
+  { name: 'Team', monthly: '$12', annual: '$9', description: 'For teams that plan ahead and review each other’s work.', badge: 'Recommended', actionLabel: 'Start 14-day trial', actionLink: TRIAL },
+  { name: 'Business', monthly: '$24', annual: '$18', description: 'For organisations that need control over who sees what.', badge: '', actionLabel: 'Talk to us', actionLink: pageLink('contact') }
 ];
+type Plan = (typeof PLANS)[number];
 const FREE_NOTE = 'free for up to 5 members';
-/** A plan as the comparison shows it: the monthly rate (the switch's default), with the billing named beside it. */
-const comparePlan = (p: (typeof PLANS)[number]) => ({ name: p.name, price: p.monthly, period: p.monthly === '$0' ? 'up to 5 members' : 'per member a month, billed monthly', actionLabel: p.actionLabel, actionLink: p.actionLink });
+const free = (p: Plan) => p.monthly === '$0';
+const amount = (price: string) => Number(price.replace(/[^0-9.]/g, ''));
+/** A year of a paid plan, per member, from its yearly rate: $9 a month is $108 a year. */
+const perYear = (p: Plan) => `$${amount(p.annual) * 12}`;
+/** What billing yearly saves on each paid plan ($9 instead of $12 is 25% less), said once when they agree. */
+const TEAM = PLANS[1];
+const savings = [...new Set(PLANS.filter((p) => !free(p)).map((p) => Math.round((1 - amount(p.annual) / amount(p.monthly)) * 100)))];
+const SAVING = savings.length === 1 ? `${savings[0]}% less` : `up to ${Math.max(...savings)}% less`;
+const monthlyNote = (p: Plan) => (free(p) ? FREE_NOTE : 'per member a month, billed monthly');
+// The yearly charge keeps its words together, so a narrow plan breaks before it rather than inside it.
+const annualNote = (p: Plan) => (free(p) ? FREE_NOTE : `per member a month, billed\u00a0${perYear(p)}\u00a0a\u00a0year`);
+/** A plan as the comparison names it: the plan cards above it carry the prices, so its header is the name alone. */
+const comparePlan = (p: Plan) => ({ name: p.name, price: '', period: '', actionLabel: p.actionLabel, actionLink: p.actionLink });
 
 export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
   {
@@ -85,6 +105,14 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           linkLabel: 'See the features',
           link: pageLink('features')
         }, { variant: { layout: 'media-end' } }),
+        b.place('pricing.plans', {
+          eyebrow: 'Pricing',
+          heading: 'Three plans, priced per member',
+          lead: `Monthly prices shown; billed yearly, the paid plans cost ${SAVING}. Sample prices: replace them with your own.`,
+          plans: PLANS.map((p) => ({ name: p.name, pricePrefix: '', price: p.monthly, period: free(p) ? FREE_NOTE : 'per member a month', priceNote: '', description: p.description, badge: p.badge, features: [], actionLabel: p.actionLabel, actionLink: p.actionLink })),
+          linkLabel: 'Compare every feature, plan by plan',
+          link: pageLink('pricing')
+        }),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you start',
@@ -95,7 +123,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'Can I move my tasks in?', answer: paragraphs('You can import tasks from a CSV file. Dates, owners and checklists come with them.') }
           ]
         }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'See which plan fits your team', lead: 'Three plans, one comparison, no surprises at renewal.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'Plan your next project in {siteName}', lead: 'Starter is free for up to five members. Team has a 14-day trial with everything Team includes.', primaryLabel: 'Start free', primaryLink: SIGNUP, secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, dark)
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: boards, timelines, reviews and a weekly summary.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Features', heading: 'Four parts, one workspace', lead: 'Plan, track, review and report in one place. Open any part for the detail; the screens show an invented sample project.' }),
@@ -113,38 +141,49 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Ready to look at the plans?', lead: 'Compare what each includes.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, dark)
       ]),
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Plans for {siteName}, with a comparison of what each includes.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Pricing', heading: 'Plans that grow with the team', lead: 'Start free. Pay per member when you need reviews, guests or control. Prices here are placeholders: replace them with your own.' }),
-        b.place('pricing.toggle', { eyebrow: '', heading: '', lead: 'Prices are per member. The switch changes the amounts to the billing period you choose.', plans: PLANS.map((p) => ({ name: p.name, description: p.description, badge: p.badge, monthlyPrice: p.monthly, monthlyNote: p.monthly === '$0' ? FREE_NOTE : 'per member, billed monthly', annualPrice: p.annual, annualNote: p.annual === '$0' ? FREE_NOTE : 'per member a month, billed annually', features: p.features, actionLabel: p.actionLabel, actionLink: p.actionLink })) }),
+        // The page's title and the offer share the first band, so the prices are on the first screen.
+        b.place('pricing.toggle', {
+          eyebrow: 'Pricing',
+          heading: 'Plans that grow with the team',
+          headingLevel: 'h1',
+          lead: 'Start free with up to five members; pay per member for reviews, guests and admin. Sample prices: replace them with your own.',
+          monthlyLabel: 'Monthly',
+          annualLabel: 'Yearly',
+          switchNote: `Billed yearly, the paid plans cost ${SAVING}.`,
+          plans: PLANS.map((p) => ({ name: p.name, description: p.description, badge: p.badge, monthlyPrice: p.monthly, monthlyNote: monthlyNote(p), annualPrice: p.annual, annualNote: annualNote(p), features: [], actionLabel: p.actionLabel, actionLink: p.actionLink }))
+        }, muted),
         b.place('pricing.compare', {
           eyebrow: 'Compare',
           heading: 'What each plan includes',
-          lead: `Projects, tasks and the three views are on every plan. Reviews, guests and admin controls arrive as you move up. This table shows monthly billing; the switch above shows the yearly rates.`,
+          lead: 'Where the plans differ comes first; what every plan includes is at the end.',
           planOne: comparePlan(PLANS[0]),
           planTwo: comparePlan(PLANS[1]),
           planThree: comparePlan(PLANS[2]),
           planFour: { name: '', price: '', period: '', actionLabel: '', actionLink: NO_LINK },
           highlightLabel: 'Recommended',
           features: [
-            { feature: 'Projects and tasks', detail: '', one: 'text', oneNote: 'Unlimited', two: 'text', twoNote: 'Unlimited', three: 'text', threeNote: 'Unlimited', four: 'text', fourNote: '' },
-            { feature: 'Board, list and timeline views', detail: '', one: 'included', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
-            { feature: 'Members', detail: 'People who can be given tasks', one: 'text', oneNote: 'Up to 5', two: 'text', twoNote: 'Unlimited', three: 'text', threeNote: 'Unlimited', four: 'text', fourNote: '' },
-            { feature: 'Reviews and approvals', detail: '', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
-            { feature: 'Weekly summary by email', detail: '', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
-            { feature: 'Guests', detail: 'People outside the team, with limited access', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
-            { feature: 'Single sign-on and audit log', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
-            { feature: 'Support', detail: '', one: 'text', oneNote: 'Help centre', two: 'text', twoNote: 'Email', three: 'text', threeNote: 'Priority email', four: 'text', fourNote: '' }
+            { group: 'Team and review', feature: 'Members', detail: 'People who can be given tasks', one: 'text', oneNote: 'Up to 5', two: 'text', twoNote: 'Unlimited', three: 'text', threeNote: 'Unlimited', four: 'text', fourNote: '' },
+            { group: '', feature: 'Reviews and approvals', detail: '', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
+            { group: '', feature: 'Weekly summary by email', detail: '', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
+            { group: '', feature: 'Guests', detail: 'People outside the team, with limited access', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
+            { group: 'Admin and support', feature: 'Single sign-on and audit log', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
+            { group: '', feature: 'Support', detail: '', one: 'text', oneNote: 'Help centre', two: 'text', twoNote: 'Email', three: 'text', threeNote: 'Priority email', four: 'text', fourNote: '' },
+            { group: 'On every plan', feature: 'Projects and tasks', detail: '', one: 'text', oneNote: 'Unlimited', two: 'text', twoNote: 'Unlimited', three: 'text', threeNote: 'Unlimited', four: 'text', fourNote: '' },
+            { group: '', feature: 'Board, list and timeline views', detail: '', one: 'included', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
+            { group: '', feature: 'Comments and attachments', detail: '', one: 'included', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' },
+            { group: '', feature: 'Email reminders', detail: '', one: 'included', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'text', fourNote: '' }
           ],
-          note: 'Placeholder plans and prices. Replace them with your own before publishing.'
-        }, { variant: { tone: 'muted', highlight: 'two' } }),
+          note: ''
+        }, { variant: { tone: 'default', highlight: 'two' } }),
         b.place('faq.list', { lead: '',
           eyebrow: '',
           heading: 'Questions about pricing',
           items: [
             { question: 'What does a member mean?', answer: paragraphs('A member is a person who can be given tasks. Guests do not count as members.') },
             { question: 'Can I change plan later?', answer: paragraphs('Yes. Changes apply from the next billing period, and a plan you leave stops being charged then.') },
-            { question: 'Is there a discount for yearly billing?', answer: paragraphs('Yes. Billed yearly, each paid plan costs a quarter less than billed monthly: Team is $9 a member a month instead of $12.') }
+            { question: 'Is there a discount for yearly billing?', answer: paragraphs(`Yes. Billed yearly, the paid plans cost ${SAVING} than billed monthly: ${TEAM.name} is ${TEAM.annual} a member a month (${perYear(TEAM)} a year) instead of ${TEAM.monthly}.`) }
           ]
-        })
+        }, muted)
       ]),
       kitPage({ key: 'workflows', title: 'Workflows', route: '/workflows/', description: 'Written examples of how a small team could run its week in {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Workflows', heading: 'Two ways to run a week', lead: 'These are written examples, not customer stories: a way a team could set the product up, step by step.' }),
@@ -158,7 +197,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           heading: '',
           items: [
             { question: 'Is there a free plan?', answer: paragraphs('Yes. Starter is free for up to five members and has no time limit.') },
-            { question: 'How does the 14-day trial work?', answer: paragraphs('You start on the Team plan with every feature. At the end you choose a plan or drop back to Starter. We ask for no payment details to start.') },
+            { question: 'How does the 14-day trial work?', answer: paragraphs('You start on the Team plan with everything it includes. At the end you choose a plan or drop back to Starter. We ask for no payment details to start.') },
             { question: 'Can I import from a spreadsheet?', answer: paragraphs('Yes. Import a CSV file with a title, an owner, a due date and a status for each task.') },
             { question: 'Can people outside the team see a project?', answer: paragraphs('On the Team and Business plans, you can invite guests to a project. They see only what you share with them.') },
             { question: 'Where is my data kept?', answer: paragraphs('Say here where the product stores data and how people can export or delete theirs. This is a placeholder: write your own answer.') },
@@ -285,7 +324,9 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           { label: 'Contact', link: pageLink('contact'), sub: false }
         ],
         ctaLabel: 'Start free',
-        ctaLink: pageLink('contact')
+        ctaLink: SIGNUP,
+        // The plans and the closing band carry the filled actions; the header's stays quiet beside them.
+        ctaStyle: 'secondary'
       })
     ],
     footer: (b) => [

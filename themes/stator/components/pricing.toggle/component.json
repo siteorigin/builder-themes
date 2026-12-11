@@ -91,6 +91,13 @@
 			"description": "What screen readers call the pair of buttons.",
 			"group": "Billing switch"
 		},
+		"switchNote": {
+			"type": "string",
+			"label": "Note beside the switch",
+			"default": "",
+			"description": "What the other billing period saves, in your own terms, such as “Billed yearly, paid plans cost a quarter less.” Leave empty for none.",
+			"group": "Billing switch"
+		},
 		"plans": {
 			"type": "list",
 			"label": "Plans",
@@ -314,6 +321,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"switchNote",
 		"plans.name",
 		"plans.description",
 		"plans.features",
@@ -355,6 +363,14 @@
 					}
 				},
 				{
+					"kind": "text",
+					"id": "md-switch-note",
+					"tag": "p",
+					"text": {
+						"$prop": "switchNote"
+					}
+				},
+				{
 					"kind": "element",
 					"id": "grid",
 					"tag": "ul",
@@ -381,7 +397,7 @@
 										{
 											"kind": "text",
 											"id": "md-badge",
-											"tag": "span",
+											"tag": "p",
 											"text": {
 												"$item": "badge"
 											}

@@ -68,9 +68,12 @@ pills, fake traffic-light window dots, giant decorative type, abstract shapes an
   list with the frame at the end.
 - `stats`: tabular numerals on a ruled row with mono labels, defined as product facts, never customer counts.
 - `testimonials`, `team`: ruled quote and people lists with named provenance; none is claimed by default.
-- `pricing`: plans as one joined panel on shared rows, the recommended plan lifted with a text label; a segmented
-  billing switch that really changes the amounts; a comparison with a sticky first column that becomes plan-by-plan
-  sections on a phone; tabular prices with the interval beside them.
+- `pricing`: plans as one joined panel on shared rows, the recommended plan lifted with an ink text label (brand
+  colour only on its action); a segmented billing switch on the panel's start edge that really changes the amounts,
+  with the saving beside it; the plan cards are the one price display, so a comparison under them names its plans and
+  leaves the amounts to them; one comparison table at every width, its plan names pinned, feature-first on a phone
+  (each feature's values side by side under its name, the recommended column tinted); tabular prices with the
+  interval beside them.
 - `data` and `block.table`: ruled tables with mono column heads.
 - `faq`: a heading rail with a hairline list and a plus glyph.
 - `blog`: the `text` layout is the changelog (a mono version and date column, a title and a summary, ruled rows);

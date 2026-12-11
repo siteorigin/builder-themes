@@ -844,5 +844,60 @@
 				}
 			]
 		}
+	},
+	"single-rates": {
+		"props": {
+			"switchNote": "Billed yearly, Team costs 25% less.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Monthly pass",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "$15",
+					"monthlyNote": "a month, cancel any time",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "Start monthly",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"description": "",
+					"badge": "Recommended",
+					"monthlyPrice": "$12",
+					"monthlyNote": "per member a month, billed monthly",
+					"annualPrice": "$9",
+					"annualNote": "per member a month, billed $108 a year",
+					"features": [],
+					"actionLabel": "Start trial",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Yearly licence",
+					"description": "",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "",
+					"annualPrice": "$140",
+					"annualNote": "a year, one payment",
+					"features": [],
+					"actionLabel": "Buy a licence",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
 	}
 }

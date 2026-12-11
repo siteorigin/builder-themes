@@ -568,7 +568,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "Amounts are per member, billed annually. Taxes are added at checkout where they apply.",
+			"default": "Sample prices: replace them with your own. Taxes are added at checkout where they apply.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",

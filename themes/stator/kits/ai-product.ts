@@ -25,10 +25,15 @@ const dark = { variant: { tone: 'inverse' } };
  * the owner sets theirs. Actions that open the plans say so ("See plans"). */
 const TRIAL = { type: 'url', target: 'https://example.com/draftwise/trial' };
 
-/** The plans, in the one wording Home and Pricing both show. Prices are placeholders. */
+/** The Team plan's rate and smallest team: its note states the least a month costs, from both. */
+const TEAM_RATE = 10;
+const TEAM_MIN = 3;
+
+/** The plans, in the one wording Home and Pricing both show. Prices are placeholders. Both plans start with the same
+ * free trial, which the sections around them state once; a plan's note says only what its price leaves out. */
 const PLANS = [
-  { name: 'Individual', pricePrefix: '', price: '$12', period: 'per month', priceNote: 'Free trial for 7 days', description: 'For one person who writes work documents every week.', badge: '', features: checks('50 drafts a month', 'All templates', 'Review checklist', 'Export and copy'), actionLabel: 'Start free trial', actionLink: TRIAL },
-  { name: 'Team', pricePrefix: '', price: '$10', period: 'per member, per month', priceNote: 'Free trial for 7 days · 3 members or more', description: 'For teams of three or more that share templates and a style guide.', badge: 'Recommended', features: checks('200 drafts a month per member', 'Everything in Individual', 'Shared templates', 'A style guide the drafts follow'), actionLabel: 'Start free trial', actionLink: TRIAL }
+  { name: 'Individual', pricePrefix: '', price: '$12', period: 'per month', priceNote: '', description: 'For one person who writes work documents every week.', badge: '', features: checks('50 drafts a month', 'All templates', 'Review checklist', 'Export and copy'), actionLabel: 'Start free trial', actionLink: TRIAL },
+  { name: 'Team', pricePrefix: '', price: `$${TEAM_RATE}`, period: 'per member, per month', priceNote: `${TEAM_MIN} members or more: from\u00a0$${TEAM_RATE * TEAM_MIN}\u00a0a\u00a0month`, description: 'For teams of three or more that share templates and a style guide.', badge: 'Recommended', features: checks('200 drafts a month per member', 'Everything in Individual', 'Shared templates', 'A style guide the drafts follow'), actionLabel: 'Start free trial', actionLink: TRIAL }
 ];
 
 /** The limits every page that states them states the same way. */
@@ -109,7 +114,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           b.place('block.callout', { icon: 'shield-check', heading: 'A draft can be wrong', text: 'Check every fact, name and date, and make sure it says what you mean, before you send it.', actionLabel: '', actionLink: NO_LINK }),
           b.place('block.facts', { heading: 'Limits to know about', items: LIMITS }, { variant: { layout: 'grid' } })
         ], 'default'),
-        b.place('pricing.plans', { eyebrow: 'Pricing', heading: 'Try every feature free for 7 days', lead: 'Then choose a plan. Sample prices: replace them with your own.', plans: PLANS }, muted),
+        b.place('pricing.plans', { eyebrow: 'Pricing', heading: 'Try every feature free for 7 days', lead: 'Both plans start with the same trial; you choose one when it ends. Sample prices: replace them with your own.', plans: PLANS, linkLabel: 'Pricing and plan questions', link: pageLink('pricing') }, muted),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you try it',
@@ -168,11 +173,12 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Write your own brief', lead: 'Your trial starts with your own documents, not ours.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: '' }, dark)
       ]),
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Plans for {siteName}, with a free trial.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Pricing', heading: 'Try it free, then choose a plan', lead: 'The free trial includes every feature. Sample prices: replace them with your own.' }),
+        // The page's title and the plans share the first band, so the prices are on the first screen.
         b.place('pricing.plans', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
+          eyebrow: 'Pricing',
+          heading: 'Try it free, then choose a plan',
+          headingLevel: 'h1',
+          lead: 'Both plans start with the same 7-day trial, with every feature. You choose a plan when it ends. Sample prices: replace them with your own.',
           plans: PLANS
         }),
         b.place('faq.list', { lead: '', eyebrow: '', heading: 'Questions about pricing', items: [

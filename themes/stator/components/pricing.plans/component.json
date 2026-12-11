@@ -285,6 +285,22 @@
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"description": "A link under the plans, such as to the full pricing page. Leave empty for none.",
+			"group": "Actions"
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
@@ -298,7 +314,8 @@
 		"plans.priceNote",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -362,7 +379,7 @@
 										{
 											"kind": "text",
 											"id": "md-badge",
-											"tag": "span",
+											"tag": "p",
 											"text": {
 												"$item": "badge"
 											}
@@ -440,6 +457,20 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "link",
+					"id": "md-link",
+					"link": {
+						"$prop": "link"
+					},
+					"label": {
+						"$prop": "linkLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "linkLabel"
+					}
 				}
 			]
 		}
@@ -538,6 +569,14 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"variantAxes": {
