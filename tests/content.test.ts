@@ -245,11 +245,11 @@ describe('the Journal kit', () => {
     const journal = s.collections.journal;
     expect(journal.settings).toMatchObject({ name: 'Journal', route: '/journal/', kind: 'editorial' });
     const entries = Object.values(journal.entries);
-    expect(entries.map((e) => e.title).sort()).toEqual(['A reading corner in a square metre', 'Choosing a white that stays white', 'Three questions to ask before you plan a kitchen']);
+    expect(entries.map((e) => e.title).sort()).toEqual(['A reading corner in a square meter', 'Choosing a white that stays white', 'Three questions to ask before you plan a kitchen']);
     expect(entries.every((e) => !e.draft)).toBe(true);
     // Each post keeps the credit its kit gives it.
     expect(Object.fromEntries(entries.map((e) => [e.title, e.authors]))).toEqual({
-      'A reading corner in a square metre': [{ credit: 'Hannah Wells' }],
+      'A reading corner in a square meter': [{ credit: 'Hannah Wells' }],
       'Choosing a white that stays white': [{ credit: 'Sofia Alvarez' }],
       'Three questions to ask before you plan a kitchen': [{ credit: 'Hannah Wells' }]
     });
