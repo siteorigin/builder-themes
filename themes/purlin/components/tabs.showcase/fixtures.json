@@ -289,5 +289,86 @@
 			"lead": "",
 			"tabs": []
 		}
+	},
+	"with-pictures": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Leaks, taps and drains",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We look for the cause first, then repair it so it stays fixed."
+								}
+							]
+						}
+					],
+					"actionLabel": "See repairs",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Hot water",
+					"icon": "flame",
+					"heading": "Hot water systems",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Repairs where they make sense and a clear recommendation when a replacement is better."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Bathrooms",
+					"icon": "bath",
+					"heading": "Bathroom plumbing",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fixtures, tapware and waterproofing, with one tradesperson responsible."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					}
+				}
+			]
+		}
 	}
 }

@@ -10,9 +10,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Contact details',
+		heading = 'How to reach us',
 		headingLevel = 'h2',
-		lead = 'A sentence on the best way to reach you and how soon you reply.',
+		lead = 'Calling is the quickest way to reach us. If we miss you, leave a message.',
 		items,
 		actionLabel = '',
 		actionLink = null,
@@ -25,6 +25,9 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	/** The first phone number leads the list. */
+	const primary = $derived(items?.find((item) => /^tel:/i.test(item.link?.href ?? ''))?.id);
 </script>
 
 <section
@@ -51,7 +54,7 @@
 		{#if has(items)}
 			<ul class={['contact__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
+					<li class={['contact__method', item.id === primary && 'contact__method--primary', so_o?.method, so_oi?.[item.id]?.method]}>
 						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
@@ -64,21 +67,132 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's contact block: how to reach the business, ruled. A heading and an optional action at the start edge, the ways to
+	 * reach us as hairline rows from 1024 px: an icon, a small label over its value. The phone number leads: set large, on a
+	 * filled icon, a plain tap-to-call line. Hours and the service area are plain rows below it.
 	 */
-	:where(.contact--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.contact--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.contact--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.contact--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.contact) {
+		--contact-rule: var(--so-color-border);
+		--contact-quiet: var(--so-color-muted);
+		--contact-field: var(--so-color-surface);
 	}
-	:where(.contact--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.contact {
+		padding-block: var(--so-space-section);
 	}
 	:where(.contact--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--contact-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--contact-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--contact-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
+	.contact__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.contact__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 36rem; }
+	.contact__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.contact__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.contact__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.contact__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--contact-quiet); text-wrap: pretty; }
+
+	.contact__content { display: grid; align-content: start; gap: var(--so-space-lg); min-width: 0; }
+	/* How to reach us, ruled: an icon at the start edge, the label over its value. The phone number leads. */
+	.contact__list { display: grid; margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--contact-rule); min-width: 0; }
+	.contact__method {
+		display: grid;
+		grid-template-columns: 2.75rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		row-gap: var(--so-space-2xs);
+		align-items: center;
+		position: relative;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid var(--contact-rule);
+	}
+	.contact__icon {
+		grid-row: 1 / span 2;
+		align-self: start;
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		border-radius: var(--so-radius-sm);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.contact__label {
+		align-self: end;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--contact-quiet);
+	}
+	:where(.contact__method) :global(.contact__value) {
+		align-self: start;
+		justify-self: start;
+		min-width: 0;
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.3;
+		color: inherit;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+	:where(.contact__method) :global(a.contact__value) { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; }
+	/* The phone number is the way most people call: set large and filled, a tap target the width of the row. */
+	.contact__method--primary { padding-block: var(--so-space-lg); }
+	:where(.contact__method--primary) .contact__icon {
+		background: var(--so-surface-ink, var(--so-color-brand));
+		border-color: transparent;
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+	}
+	:where(.contact__method--primary) :global(.contact__value) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1.05;
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	/* A linked value is a tap target the size of its whole row. */
+	:where(.contact__method) :global(a.contact__value)::after { content: ''; position: absolute; inset: 0; }
+	@media (hover: hover) {
+		:where(.contact__method) :global(a.contact__value:where(:hover)) { text-decoration-color: currentColor; }
+	}
+	@media (min-width: 1024px) {
+		.contact__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
+		.contact__content { grid-column: 1 / span 5; }
+		.contact__list { grid-column: 6 / -1; }
+		.contact__content:where(:only-child) { grid-column: 1 / -1; }
+		.contact__list:where(:only-child) { grid-column: 1 / span 8; }
+	}
+	@media (forced-colors: active) { .contact__eyebrow::before { background: Highlight; } }
 </style>

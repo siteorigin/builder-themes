@@ -245,21 +245,109 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's site search: a labelled box, a clear button and the search button on one row (wrapping on a phone), a status
+	 * line, and the pages found as hairline rows with the searched words marked in the highlight. The box's edge is a
+	 * control edge (3:1), never a hairline.
 	 */
-	:where(.site-search--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.site-search--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.site-search--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.site-search--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.site-search) {
+		--site-search-edge: color-mix(in srgb, currentColor 62%, transparent);
+		--site-search-rule: var(--so-color-border);
+		--site-search-quiet: var(--so-color-muted);
+		--site-search-field: var(--so-color-surface);
 	}
-	:where(.site-search--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.site-search {
+		padding-block: var(--so-space-section);
 	}
 	:where(.site-search--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--site-search-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--site-search-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--site-search-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
+
+	.site-search__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-sm);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.site-search__inner > * { max-width: 48rem; min-width: 0; }
+	.site-search__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.site-search__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.site-search__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.site-search__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--site-search-quiet); text-wrap: pretty; }
+
+	.site-search__unavailable { padding: var(--so-space-sm) var(--so-space-md); border: 1px solid var(--site-search-rule); border-inline-start: 4px solid var(--so-color-accent); border-radius: var(--so-radius-sm); }
+	.site-search__form { display: grid; gap: var(--so-space-xs); margin-block-start: var(--so-space-sm); }
+	.site-search__label { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: var(--so-text-h3-weight); }
+	.site-search__field { display: flex; flex-wrap: wrap; gap: var(--so-space-xs); }
+	.site-search__input {
+		flex: 1 1 14rem;
+		min-width: 0;
+		min-height: 3rem;
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border: 1.5px solid var(--site-search-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--site-search-field);
+		color: inherit;
+		font: inherit;
+		appearance: none;
+	}
+	.site-search__input::placeholder { color: var(--site-search-quiet); opacity: 1; }
+	.site-search__input:where(:focus-visible) { border-color: currentColor; outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+	@media (hover: hover) { .site-search__input:where(:hover:not(:focus-visible)) { border-color: currentColor; } }
+	.site-search__clear {
+		min-height: 3rem;
+		padding-inline: var(--so-space-md);
+		border: 1.5px solid var(--site-search-edge);
+		border-radius: var(--so-radius-sm);
+		background: transparent;
+		color: inherit;
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		font-weight: var(--so-text-button-weight);
+		cursor: pointer;
+	}
+	@media (hover: hover) { .site-search__clear:where(:hover) { background: color-mix(in srgb, currentColor 8%, transparent); } }
+	.site-search__status { min-height: 1.5em; margin-block-start: var(--so-space-xs); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--site-search-quiet); }
+	/* The pages found, as hairline rows: the title as the link, the passage under it, the searched words marked. */
+	.site-search__results { display: grid; margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--site-search-rule); }
+	.site-search__result { display: grid; gap: var(--so-space-2xs); padding-block: var(--so-space-md); border-block-start: 1px solid var(--site-search-rule); }
+	.site-search__link {
+		justify-self: start;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: inherit;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) { .site-search__link:where(:hover) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; } }
+	.site-search__excerpt { max-width: 40em; margin: 0; color: var(--site-search-quiet); }
+	:where(.site-search__result) mark { background: color-mix(in srgb, var(--so-color-accent) 55%, transparent); color: inherit; }
+	@media (forced-colors: active) { .site-search__eyebrow::before { background: Highlight; } }
 </style>

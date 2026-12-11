@@ -99,5 +99,38 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"with-pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "We look first",
+					"description": "We find the fault before we touch anything.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "We quote the work",
+					"description": "You get the price and the time before we start.",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink with a mixer tap"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "We fix it and clean up",
+					"description": "The repair is tested and the work area left tidy.",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					}
+				}
+			]
+		}
 	}
 }

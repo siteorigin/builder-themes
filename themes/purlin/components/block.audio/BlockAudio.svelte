@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Audio, plain: a figure with the recording's title and artist as its caption, the browser's own audio player, then
+	 * Audio: a figure with the recording's title and artist as its caption, the browser's own audio player, then
 	 * an optional transcript in a disclosure and an optional download link, with nothing around it for the column, slot
-	 * or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * or design it is placed in.
 	 *
 	 * The player fetches only the recording's length until a visitor presses Play (preload="metadata"). A recording from
 	 * the library is a file of the site, found under its base path, and only it can be downloaded under its own file
@@ -60,21 +59,33 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's audio: the recording's title and artist as a plain caption over the browser's own player, with a
+	 * hairline-ruled transcript disclosure and a text link to download. Plain sits on the page; Card is a white squared
+	 * box with a hairline edge; Dark paints its own ground.
 	 */
-	:where(.audio-block--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.audio-block--tone-default) { background-color: transparent; color: inherit; }
+	:where(.audio-block--tone-card) { background-color: var(--so-color-surface); color: var(--so-color-text); }
+	:where(.audio-block--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.audio-block { display: grid; gap: var(--so-space-sm); width: 100%; min-width: 0; max-width: 100%; margin: 0; }
+	.audio-block--tone-card, .audio-block--tone-inverse { padding: var(--so-space-md); border-radius: var(--so-radius-md); }
+	.audio-block--tone-card { border: 1px solid var(--so-color-border); }
+	.audio-block--tone-inverse { border: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+	.audio-block__caption { display: grid; gap: var(--so-space-2xs); min-width: 0; }
+	.audio-block__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		overflow-wrap: anywhere;
 	}
-	:where(.audio-block--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
-	:where(.audio-block--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
+	.audio-block__artist { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: color-mix(in srgb, currentColor 78%, transparent); overflow-wrap: anywhere; }
+	.audio-block__player { display: block; width: 100%; min-width: 0; border-radius: var(--so-radius-sm); }
+	.audio-block__transcript { min-width: 0; border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
+	.audio-block__summary { display: flex; align-items: center; gap: var(--so-space-xs); min-height: 2.75rem; font-weight: var(--so-text-h3-weight); }
+	.audio-block__summary::before { content: ''; flex: none; width: 0.55em; height: 0.55em; background: var(--so-color-accent); }
+	:where(.audio-block__transcript) :global(.audio-block__transcript-text) { padding-block: var(--so-space-xs) var(--so-space-sm); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	:where(.audio-block) :global(.audio-block__download) { justify-self: start; }
+	@media (forced-colors: active) { .audio-block__summary::before { background: Highlight; } }
 </style>

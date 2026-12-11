@@ -11,13 +11,13 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Services',
+		heading = 'Everything under one roof, or one van',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'The common jobs, and the bigger ones, from a single local team.',
 		featured = {
-			title: 'The featured item',
-			description: 'A few sentences about the item that leads the grid.',
+			title: 'Bathroom renovations',
+			description: 'Plan, strip out, plumb and finish with one tradesperson responsible from the first visit to the last.',
 			image: { src: null, alt: '' },
 			linkLabel: '',
 			link: null
@@ -92,21 +92,103 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's bento: a squared mosaic of hairline panels. The featured panel leads on the brand ground (two columns and
+	 * two rows on desktop, its picture below its copy); the others are white panels with their own picture at the foot.
 	 */
-	:where(.bento--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.bento--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.bento--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.bento--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --bento-rule: color-mix(in srgb, currentColor 24%, transparent); --bento-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	.bento { padding-block: var(--so-space-section); }
+	.bento__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		min-width: 0;
 	}
-	:where(.bento--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.bento__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
+	.bento__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.bento--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.bento__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.bento__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
+	.bento__lead {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--bento-quiet, var(--so-color-muted));
+	}
+
+	.bento__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-md); margin: 0; padding: 0; list-style: none; }
+	.bento__featured, .bento__card {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		overflow: hidden;
+		border: 1px solid var(--bento-rule, var(--so-color-border));
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+	}
+	:where(.bento--tone-inverse) :is(.bento__card) { background: color-mix(in srgb, currentColor 7%, transparent); }
+	.bento__featured {
+		border-color: var(--so-color-brand);
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+		--so-surface-ink: var(--so-color-on-brand);
+		--so-surface-ink-text: var(--so-color-brand-strong);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--bento-quiet: color-mix(in srgb, currentColor 84%, transparent);
+	}
+	.bento__body { display: grid; align-content: start; justify-items: start; gap: var(--so-space-xs); flex: 1 1 auto; padding: var(--so-space-lg); }
+	.bento__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.bento__featured) .bento__title { font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+	.bento__text {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--bento-quiet, var(--so-color-muted));
+		max-width: 34em;
+	}
+	:where(.bento__body) :global(.bento__link) { padding-block: var(--so-space-sm); padding-inline: 0; margin-block-start: var(--so-space-xs); }
+	:where(.bento__card) :global(.bento__card-image) { flex: none; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-block-start: 1px solid var(--bento-rule, var(--so-color-border)); }
+	:where(.bento__featured) :global(.bento__featured-image) { flex: 1 1 auto; width: 100%; min-height: 14rem; aspect-ratio: 16 / 9; object-fit: cover; }
+
+	@media (min-width: 768px) {
+		.bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.bento__featured { grid-column: 1 / -1; }
+	}
+	@media (min-width: 1024px) {
+		.bento__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.bento__featured { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+		:where(.bento--layout-featured-end) .bento__featured { grid-column: 2 / span 2; }
+		:where(.bento__featured) :global(.bento__featured-image) { aspect-ratio: auto; }
+	}
+	@media (forced-colors: active) { .bento__eyebrow::before { background: Highlight; } .bento__featured { border-color: CanvasText; } }
 </style>

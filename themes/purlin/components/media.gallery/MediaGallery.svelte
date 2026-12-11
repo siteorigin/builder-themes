@@ -73,21 +73,65 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's gallery: a wall of real work. Pictures cropped to 3:2 and squared, tight 12 px gutters, two across on a phone and
+	 * three from tablet, a small caption under a picture only when it has one. No cards, no overlays.
 	 */
-	:where(.gallery--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.gallery--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.gallery--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.gallery--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.gallery) {
+		--gallery-rule: var(--so-color-border);
+		--gallery-quiet: var(--so-color-muted);
+		--gallery-field: var(--so-color-surface);
 	}
-	:where(.gallery--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.gallery {
+		padding-block: var(--so-space-section);
 	}
 	:where(.gallery--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--gallery-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--gallery-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--gallery-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
+	.gallery__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.gallery__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 44rem; }
+	.gallery__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.gallery__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.gallery__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.gallery__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--gallery-quiet); text-wrap: pretty; }
+
+	/* Tight gutters and 3:2 crops: a wall of real work, two across on a phone, three from tablet. */
+	.gallery__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-sm); margin: 0; padding: 0; list-style: none; }
+	.gallery__item { min-width: 0; }
+	:where(.gallery__item) > :global(*) { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
+	.gallery__figure { display: grid; gap: var(--so-space-xs); margin: 0; }
+	:where(.gallery__figure) :global(.gallery__image) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-sm); }
+	:where(.gallery__figure) :global(.so-img--placeholder) { min-height: 0; align-content: center; border-radius: var(--so-radius-sm); }
+	.gallery__caption { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--gallery-quiet); text-wrap: pretty; }
+	@media (min-width: 768px) { .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	@media (forced-colors: active) { .gallery__eyebrow::before { background: Highlight; } }
 </style>

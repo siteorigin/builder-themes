@@ -10,10 +10,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Recent work',
+		heading = 'The jobs we are called for most',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Real work from around Harbour Bay, with the same tidy approach on every one.',
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',
@@ -78,41 +78,94 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * Purlin's alternating rows: one service or job per row, ruled off from the next, the copy beside a squared picture
+	 * that swaps sides row by row. Stacked on a phone with the picture first.
 	 */
-	:where(.alternating--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.alternating--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.alternating--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.alternating--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --alternating-rule: color-mix(in srgb, currentColor 24%, transparent); --alternating-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	.alternating { padding-block: var(--so-space-section); }
+	.alternating__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		min-width: 0;
 	}
-	:where(.alternating--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.alternating__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
+	.alternating__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.alternating--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.alternating__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.alternating__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
-	/*
-	 * The Rows' split: how many of twelve columns each row's copy takes beside its picture. Plainly: side by side from
-	 * tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.alternating__rows) {
-		--alternating-split: 5;
+	.alternating__lead {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--alternating-quiet, var(--so-color-muted));
+	}
+
+	.alternating__rows { --alternating-split: 5; display: grid; margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--alternating-rule, var(--so-color-border)); }
+	.alternating__row { display: grid; row-gap: var(--so-space-lg); min-width: 0; padding-block: var(--so-space-xl); border-block-start: 1px solid var(--alternating-rule, var(--so-color-border)); }
+	.alternating__copy { display: grid; align-content: center; justify-items: start; gap: var(--so-space-sm); min-width: 0; }
+	.alternating__row-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.alternating__row-eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.alternating__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.alternating__text {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--alternating-quiet, var(--so-color-muted));
+		max-width: 32em;
+	}
+	:where(.alternating__copy) :global(.alternating__link) { padding-block: var(--so-space-sm); padding-inline: 0; }
+	:where(.alternating__row) :global(.alternating__picture) { width: 100%; max-height: 26rem; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-lg); }
+	:where(.alternating--shape-square) :global(.alternating__picture) { aspect-ratio: 1; }
+	:where(.alternating--shape-wide) :global(.alternating__picture) { aspect-ratio: 16 / 9; }
+
+	@media (max-width: 767.98px) {
+		:where(.alternating__row) :global(.alternating__picture) { order: -1; }
 	}
 	@media (min-width: 768px) {
-		:where(.alternating__row) {
-			display: flex;
-		}
-		:where(.alternating__row > .alternating__copy) {
-			flex: var(--alternating-split) 1 0;
-			min-width: 0;
-		}
-		:where(.alternating__row) :global(:where(.alternating__picture)) {
-			flex: calc(12 - var(--alternating-split)) 1 0;
-			min-width: 0;
-		}
+		.alternating__row { display: flex; align-items: center; column-gap: var(--so-space-2xl); }
+		:where(.alternating__row) > .alternating__copy { flex: var(--alternating-split) 1 0; min-width: 0; }
+		:where(.alternating__row) :global(.alternating__picture) { flex: calc(12 - var(--alternating-split)) 1 0; min-width: 0; width: auto; }
 	}
 </style>

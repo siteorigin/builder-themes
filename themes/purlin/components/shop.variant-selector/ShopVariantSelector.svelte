@@ -26,3 +26,14 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	/*
+	 * Purlin's options: each group's name in small Space Grotesk, the values as squared choices at least 44px tall
+	 * (the runtime's), the chosen one ringed in the ink. Dropdowns and swatches follow the same corners.
+	 */
+	.variant-selector { max-width: 32rem; }
+	:where(.variant-selector) :global(.shop-options__legend) { font-family: var(--so-text-h3-family); font-size: var(--so-text-small-size); letter-spacing: var(--so-text-eyebrow-tracking); }
+	:where(.variant-selector) :global(.shop-options__value),
+	:where(.variant-selector) :global(.shop-options__select) { font-family: var(--so-text-h3-family); }
+</style>

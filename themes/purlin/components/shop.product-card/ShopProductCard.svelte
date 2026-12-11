@@ -63,21 +63,47 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's product feature: one product as the runtime's card in the house frame, a hairline above it, the picture
+	 * squared and the price in Space Grotesk. The featured layout sets the picture and the copy side by side from
+	 * tablet (the runtime's), with the title at heading size. The tokens the card reads are set here so its title takes
+	 * the heading face and a badge is square, not a pill.
 	 */
-	:where(.product-feature--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
-	}
-	:where(.product-feature--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
+	:where(.product-feature--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.product-feature--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.product-feature--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+
+	.product-feature {
+		--so-radius-pill: var(--so-radius-sm);
+		--so-text-card-title-family: var(--so-text-h3-family);
+		--so-text-card-title-size: var(--so-text-lead-size);
+		--so-text-card-title-line-height: 1.25;
+		--so-text-card-title-weight: var(--so-text-h3-weight);
+		--so-text-card-title-tracking: var(--so-text-h3-tracking);
+		padding-block: var(--so-space-section);
+	}
+	.product-feature__inner {
+		display: grid;
+		gap: var(--so-space-sm);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The card's measure is on the card itself, so a width the owner gives the card takes its place. */
+	:where(.product-feature--layout-card .product-feature__inner) :global(.shop-card) { max-width: 22rem; padding-block-start: var(--so-space-sm); border-block-start: 1px solid var(--so-color-border); }
+	:where(.product-feature--tone-inverse .product-feature__inner) :global(.shop-card) { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); }
+	:where(.product-feature__inner) :global(.shop-price) { font-family: var(--so-text-h3-family); letter-spacing: var(--so-text-h3-tracking); }
+	:where(.product-feature__inner) :global(.shop-card__image) { border: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+	:where(.product-feature__inner) :global(.shop-card__badge) {
+		font-family: var(--so-text-eyebrow-family);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
 	}
 </style>

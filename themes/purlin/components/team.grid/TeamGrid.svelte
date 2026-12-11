@@ -64,21 +64,78 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's team: the people who turn up, as ruled entries rather than cards. A squared 1:1 portrait when there is one, a
+	 * hairline, then the name (a link when they have a profile), the role in the brand colour and a short line. With no
+	 * portraits it is a clean ruled list of names and roles.
 	 */
-	:where(.team--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.team--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.team--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.team--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.team) {
+		--team-rule: var(--so-color-border);
+		--team-quiet: var(--so-color-muted);
+		--team-field: var(--so-color-surface);
 	}
-	:where(.team--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.team {
+		padding-block: var(--so-space-section);
 	}
 	:where(.team--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--team-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--team-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--team-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
+	.team__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.team__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 44rem; }
+	.team__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.team__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.team__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.team__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--team-quiet); text-wrap: pretty; }
+
+	/* People as ruled entries: a squared portrait when there is one, then a rule, the name, the role and a short line. */
+	.team__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-xl) var(--so-space-lg); margin: 0; padding: 0; list-style: none; }
+	.team__member { display: grid; align-content: start; gap: var(--so-space-2xs); min-width: 0; }
+	:where(.team__member) :global(.team__portrait) { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--so-radius-sm); }
+	:where(.team__member) :global(.so-img--placeholder) { min-height: 0; align-content: center; border-radius: var(--so-radius-sm); }
+	.team__name {
+		margin-block-start: var(--so-space-sm);
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--team-rule);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.team__name) :global(.team__link) { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; }
+	@media (hover: hover) { :where(.team__name) :global(.team__link:where(:hover)) { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; } }
+	.team__role { font-size: var(--so-text-small-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-small-line-height); color: var(--so-surface-ink, var(--so-color-brand)); }
+	.team__bio { max-width: 30em; margin-block-start: var(--so-space-2xs); font-size: var(--so-text-small-size); line-height: var(--so-text-body-line-height); color: var(--team-quiet); text-wrap: pretty; }
+	@media (min-width: 640px) { .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (min-width: 1024px) { .team__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); } }
+	@media (forced-colors: active) { .team__eyebrow::before { background: Highlight; } }
 </style>

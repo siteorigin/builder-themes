@@ -12,7 +12,7 @@ export const PURLIN = createPack({
   name: "Purlin",
   version: '0.1.0',
   license: "MIT-0",
-  description: "Purlin, a theme for SiteOrigin Builder.",
+  description: "A practical theme for local trades and service businesses: plumbers, electricians, heating and cooling, builders, landscapers, cleaners, garages and groomers. Chalk grounds, evergreen and amber, bold grotesque headings, hairline rules and squared corners, with a utility line for area, hours and phone.",
   tokens: PURLIN_TOKENS,
   contrastPairs: PURLIN_CONTRAST_PAIRS,
   baseCss: PURLIN_BASE_CSS,
@@ -21,6 +21,15 @@ export const PURLIN = createPack({
   aiProfile: {
     examples: PURLIN_EXAMPLES,
     // How the site assistant should use the theme: its rhythm of tones, how pages begin and end, how long copy runs.
-    guidance: []
+    guidance: [
+      'Purlin is for local service businesses. A page answers, in order: what you do, where you work, how to reach you, what happens next. Lead with the service and the area, not with a slogan.',
+      'Rhythm: the default (chalk) ground for most sections, one muted ground to separate a band, one inverse (dark) section or the brand-coloured call to action near the end. Never two dark sections together.',
+      'Begin a home page with hero.split (service, area, one primary action such as calling or asking for a quote, one secondary), then a features.grid of the main services, content.steps for how a job runs, a service-area section (content.media or block.facts), faq.list, and end with cta.banner. Inner pages begin with intro.page.',
+      'Copy is short, plain and concrete: headings of three to eight words, one-sentence descriptions, labels that say what happens ("Request a quote", "Call the workshop"). Eyebrows are one to three words (a service name, an area, a step).',
+      'Pictures are real work, never decoration: a hero or a project shows the actual job, in 3:2 or 4:3. Leave a picture out rather than use a vague one. Every page works without pictures.',
+      'Never invent proof or facts the owner has not given: no reviews, ratings, review counts, awards, licences, insurance, guarantees, years in business, customer counts, response times, prices or urgent-service claims. Leave the field out or ask the owner. Use testimonials, stats and badges only with the owner\'s own words and numbers.',
+      'A quote or booking form is a request, not a confirmation: say "we will reply" and never promise a slot. Put the phone number, hours and service area beside the form.',
+      'Amber is a small highlight (a marker, a tag), never a large fill or text colour on a light ground. Keep headings left-aligned and avoid centred multi-line copy.'
+    ]
   }
 });

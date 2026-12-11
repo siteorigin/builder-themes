@@ -16,7 +16,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Latest articles',
+		heading = 'Latest notes',
 		headingLevel = 'h2',
 		lead = '',
 		collection = '',
@@ -33,7 +33,7 @@
 		readMoreLabel = 'Read more',
 		items = [],
 		variant_tone = 'default',
-		variant_layout = 'grid',
+		variant_layout = 'standard',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -71,7 +71,7 @@
 			<ul class={['posts__list', so_o?.list]}>
 				{#each entries as item (item.id)}
 					<li class="posts__item">
-						<article class={['posts__card', so_o?.card]}>
+						<article class={['posts__card', pictured && has(item.image) && 'posts__card--pictured', so_o?.card]}>
 							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
@@ -99,21 +99,123 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's latest notes: entries as ruled rows, a hairline above each, a 3:2 thumbnail at the start edge (or the end, or
+	 * alternating) beside the category, the title as the link, the date and byline, and the excerpt. Grid, Masonry and Featured
+	 * first set the same entries in columns, each under its own rule; Text only drops the pictures. The whole row is the
+	 * title link's target. No cards, no shadows.
 	 */
-	:where(.posts--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.posts--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.posts--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.posts--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.posts) {
+		--posts-rule: var(--so-color-border);
+		--posts-quiet: var(--so-color-muted);
+		--posts-field: var(--so-color-surface);
 	}
-	:where(.posts--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.posts {
+		padding-block: var(--so-space-section);
 	}
 	:where(.posts--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--posts-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--posts-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--posts-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
+
+	:where(.posts) { --posts-cols: minmax(0, 15rem) minmax(0, 1fr); --posts-n: 3; --posts-ratio: 3 / 2; --posts-image-order: 0; }
+	:where(.posts--columns-2) { --posts-n: 2; }
+	:where(.posts--columns-4) { --posts-n: 4; }
+	:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 15rem); --posts-image-order: 2; }
+	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) { --posts-cols: minmax(0, 1fr); }
+	:where(.posts--shape-16-9) { --posts-ratio: 16 / 9; }
+	:where(.posts--shape-3-2) { --posts-ratio: 3 / 2; }
+	:where(.posts--shape-4-3) { --posts-ratio: 4 / 3; }
+	:where(.posts--shape-1-1) { --posts-ratio: 1 / 1; }
+	:where(.posts--shape-3-4) { --posts-ratio: 3 / 4; }
+	.posts__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-sm);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.posts__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.posts__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.posts__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.posts__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--posts-quiet); text-wrap: pretty; }
+
+	/* Latest notes as ruled rows: a hairline above each, a 3:2 thumbnail at the start edge, then the category, the title,
+	   the date and the excerpt. Grid, Masonry and Featured lay the same entries out in columns, each under its own rule. */
+	.posts__list { display: grid; margin: var(--so-space-lg) 0 0; padding: 0; list-style: none; border-block-end: 1px solid var(--posts-rule); }
+	.posts__item { min-width: 0; border-block-start: 1px solid var(--posts-rule); }
+	.posts__card { position: relative; display: grid; align-content: start; gap: var(--so-space-md); padding-block: var(--so-space-lg); }
+	:where(.posts__card) :global(.posts__image) { display: block; width: 100%; aspect-ratio: var(--posts-ratio); object-fit: cover; border-radius: var(--so-radius-sm); order: var(--posts-image-order); }
+	:where(.posts--layout-masonry) :global(.posts__image) { aspect-ratio: auto; }
+	:where(.posts__card) :global(.so-img--placeholder) { min-height: 0; align-content: center; border-radius: var(--so-radius-sm); }
+	.posts__body { display: grid; align-content: start; gap: var(--so-space-xs); min-width: 0; }
+	.posts__category {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.posts__category::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	:where(.posts__body) :global(.posts__title) {
+		justify-self: start;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: inherit;
+		text-decoration: none;
+		text-wrap: balance;
+	}
+	/* The whole row is the target: the title's link stretches over it. */
+	:where(.posts__card) :global(.posts__title)::after { content: ''; position: absolute; inset: 0; }
+	@media (hover: hover) { :where(.posts__card:hover) :global(.posts__title) { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } }
+	.posts__meta { display: flex; flex-wrap: wrap; align-items: center; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--posts-quiet); }
+	.posts__meta > * + *::before { content: ''; display: inline-block; width: 0.3em; height: 0.3em; margin-inline: 0.7em; background: currentColor; vertical-align: middle; }
+
+	.posts__text { max-width: 40em; margin: 0; color: var(--posts-quiet); text-wrap: pretty; }
+	:where(.posts__body) :global(.posts__more) { position: relative; justify-self: start; min-height: 2.75rem; padding-inline: 0; }
+	@media (min-width: 640px) {
+		.posts__card:where(.posts__card--pictured) { grid-template-columns: var(--posts-cols); column-gap: var(--so-space-lg); align-items: start; }
+		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 15rem); --posts-image-order: 2; }
+		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-xl); border-block-end: 0; }
+		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__item { border-block-end: 0; }
+	}
+	@media (min-width: 1024px) {
+		.posts__card:where(.posts__card--pictured) { column-gap: var(--so-space-xl); }
+		:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) { --posts-cols: minmax(0, 18rem) minmax(0, 1fr); }
+		:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 18rem); }
+		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 18rem); }
+		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(var(--posts-n), minmax(0, 1fr)); }
+		/* Featured: the newest entry runs across the whole width, its picture beside it, the rest below in columns. */
+		:where(.posts--layout-featured) .posts__item:where(:first-child) { grid-column: 1 / -1; --posts-cols: minmax(0, 7fr) minmax(0, 5fr); }
+	}
+	@media (forced-colors: active) { .posts__eyebrow::before { background: Highlight; } }
 </style>

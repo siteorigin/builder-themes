@@ -23,5 +23,113 @@
 			"lead": "",
 			"caption": ""
 		}
+	},
+	"picture": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "Tools laid out beside a copper pipe joint"
+			},
+			"frameTitle": "Recent job: kitchen sink",
+			"caption": "A recent kitchen job in Harbour Bay."
+		}
+	},
+	"plain-frame": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-pipework",
+				"alt": "Pipework along a utility room wall"
+			}
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"centred-intro": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-bathroom",
+				"alt": "A fitted bathroom"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"inverse-picture": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "A kitchen sink"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"split-narrow-heading": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
 	}
 }

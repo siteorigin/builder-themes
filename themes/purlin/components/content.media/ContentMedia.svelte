@@ -11,8 +11,8 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'About the work',
+		heading = 'A local plumber who does the job properly',
 		headingLevel = 'h2',
 		body = [],
 		points,
@@ -79,42 +79,83 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * Purlin's picture-and-copy section: a squared 4:3 work photograph beside the copy on the site grid from 1024 px
+	 * (its share is the split), stacked below. Points are a plain checklist with square marks.
 	 */
-	:where(.media--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.media--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.media--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.media--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --media-rule: color-mix(in srgb, currentColor 24%, transparent); --media-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	.media { padding-block: var(--so-space-section); }
+	.media__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		min-width: 0;
 	}
-	:where(.media--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.media__inner { --media-split: 7; align-items: center; }
+	.media__frame { margin: 0; min-width: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
+	:where(.media__frame) :global(.media__image) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+	:where(.media__frame) :global(img.media__image) { display: block; }
+	.media__content { display: grid; align-content: center; justify-items: start; gap: var(--so-space-md); min-width: 0; }
+	.media__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.media--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.media__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.media__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
-	/*
-	 * The Container's split: how many of twelve columns the picture takes beside the copy. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.media__inner) {
-		--media-split: 7;
+	:where(.media__content) :global(.media__body) { max-width: 36em; }
+	.media__points { display: grid; gap: var(--so-space-sm); margin: 0; padding: 0; list-style: none; }
+	.media__point { display: flex; align-items: flex-start; gap: var(--so-space-sm); }
+	.media__mark {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-block-start: calc((1lh - 1.5rem) / 2);
+		border: 1px solid currentColor;
+		border-radius: var(--so-radius-sm);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	@media (min-width: 768px) {
-		:where(.media__inner) {
-			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+	:where(.media__mark) :global(.so-icon) { width: 0.95rem; height: 0.95rem; }
+	.media__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm) var(--so-space-md); margin-block-start: var(--so-space-xs); }
+	:where(.media__actions) :global(.media__link) { padding-block: var(--so-space-sm); padding-inline: 0; }
+
+	@media (max-width: 599.98px) {
+		.media__actions { flex-direction: column; align-items: stretch; }
+		:where(.media__actions) :global(.so-btn--primary) { width: 100%; }
+	}
+	@media (min-width: 1024px) {
+		.media__inner {
+			--media-columns: max(2, var(--so-grid-columns));
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
+			--media-line: calc(var(--media-span) + 1);
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 		}
-		:where(.media__inner > .media__frame) {
-			grid-column: span var(--media-split);
-			min-width: 0;
-		}
-		:where(.media__inner > .media__content) {
-			grid-column: span calc(12 - var(--media-split));
-			min-width: 0;
-		}
+		.media__frame { grid-row: 1; grid-column: 1 / var(--media-line); }
+		.media__content { grid-row: 1; grid-column: var(--media-line) / -1; }
+		:where(.media--layout-media-end) .media__inner { --media-line: calc(var(--media-columns) - var(--media-span) + 1); }
+		:where(.media--layout-media-end) .media__frame { grid-column: var(--media-line) / -1; }
+		:where(.media--layout-media-end) .media__content { grid-column: 1 / var(--media-line); }
 	}
+	@media (forced-colors: active) { .media__eyebrow::before { background: Highlight; } }
 </style>

@@ -13,9 +13,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Questions we get asked',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Short answers to what people ask before they book. Not here? Give us a call.',
 		items,
 		structuredData = true,
 		variant_tone = 'default',
@@ -64,41 +64,110 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * Purlin's FAQ: the questions as hairline-ruled rows (native details), a square plus and minus marker at the end edge, the
+	 * answer in a reading measure. The heading sits at the start edge beside them from 1024 px, its share set by the Container's
+	 * --faq-split. Never cards, never an accordion with a shadow.
 	 */
-	:where(.faq--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.faq--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.faq--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.faq--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.faq) {
+		--faq-rule: var(--so-color-border);
+		--faq-quiet: var(--so-color-muted);
+		--faq-field: var(--so-color-surface);
 	}
-	:where(.faq--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.faq {
+		padding-block: var(--so-space-section);
 	}
 	:where(.faq--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--faq-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--faq-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--faq-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
-	/*
-	 * The Container's split: how many of twelve columns the heading takes beside the questions. Plainly: side by side
-	 * from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.faq__inner) {
+
+	.faq__inner {
 		--faq-split: 4;
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
-	@media (min-width: 768px) {
-		:where(.faq__inner) {
-			display: flex;
-		}
-		:where(.faq__inner > .faq__intro) {
-			flex: var(--faq-split) 1 0;
-			min-width: 0;
-		}
-		:where(.faq__inner > .faq__list) {
-			flex: calc(12 - var(--faq-split)) 1 0;
-			min-width: 0;
-		}
+	.faq__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 36rem; }
+	.faq__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
+	.faq__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.faq__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.faq__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--faq-quiet); text-wrap: pretty; }
+
+	/* Hairline-ruled rows: a rule above each, one under the last. The disclosure is the native details element. */
+	.faq__list { display: grid; border-block-end: 1px solid var(--faq-rule); min-width: 0; }
+	.faq__item { border-block-start: 1px solid var(--faq-rule); }
+	.faq__summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+		min-height: 3.5rem;
+		padding-block: var(--so-space-md);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.faq__question { min-width: 0; text-wrap: balance; }
+	/* A square marker: a plus that loses its upright bar when the row opens, and fills in. */
+	.faq__summary::after {
+		content: '';
+		flex: none;
+		box-sizing: border-box;
+		width: 2rem;
+		height: 2rem;
+		border: 1.5px solid currentColor;
+		border-radius: var(--so-radius-sm);
+		--faq-glyph: currentColor;
+		background:
+			linear-gradient(var(--faq-glyph), var(--faq-glyph)) center / 0.875rem 2px no-repeat,
+			linear-gradient(var(--faq-glyph), var(--faq-glyph)) center / 2px 0.875rem no-repeat;
+	}
+	:where(.faq__item[open]) > .faq__summary::after {
+		--faq-glyph: var(--faq-ground);
+		background-color: currentColor;
+		background-size: 0.875rem 2px, 0 0;
+	}
+	.faq__summary:where(:focus-visible) { outline-offset: -3px; }
+	.faq__answer { max-width: 44rem; padding-block: 0 var(--so-space-lg); padding-inline-end: calc(2rem + var(--so-space-md)); color: var(--faq-quiet); }
+	:where(.faq--tone-default) { --faq-ground: var(--so-color-background); }
+	:where(.faq--tone-muted) { --faq-ground: var(--so-color-surface-alt); }
+	:where(.faq--tone-inverse) { --faq-ground: var(--so-color-inverse); }
+	@media (max-width: 599.98px) { .faq__answer { padding-inline-end: 0; } }
+	@media (hover: hover) {
+		:where(.faq__summary:hover) .faq__question { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+	}
+	@media (min-width: 1024px) {
+		/* The heading's share of the twelve columns, the questions the rest, after the gap between them. */
+		.faq__inner { display: flex; align-items: flex-start; column-gap: var(--so-space-2xl); }
+		.faq__intro { flex: var(--faq-split) 1 0; min-width: 0; }
+		.faq__list { flex: calc(12 - var(--faq-split)) 1 0; min-width: 0; }
+		.faq__list:where(:only-child) { flex: 1 1 0; max-width: 52rem; }
+	}
+	@media (forced-colors: active) { .faq__eyebrow::before { background: Highlight; } }
 </style>

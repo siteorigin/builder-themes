@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Key facts, plain: a heading, then a description list of labels and their values, a value linking somewhere when it
-	 * has a link and showing a dash when it is empty. Its tone and layout (labels beside, above or in a grid) are
-	 * modifier classes for the theme to design, and it has nothing around it for the column, slot or design it is placed
-	 * in. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Key facts: a heading, then a description list of labels and their values, a value linking somewhere when it
+	 * has a link and showing a dash when it is empty. Its layout puts the labels beside the values, above them, or sets
+	 * the pairs in a grid, and it has nothing around it for the column, slot or design it is placed in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -52,21 +51,61 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's facts: labelled rows, the way a job sheet reads. A hairline over each row, the label small and muted at
+	 * the start, the value plain and a little heavier beside it (or under it, or in a grid of pairs). The card tone is
+	 * white with a hairline edge; nothing here claims a licence or a number the owner did not write.
 	 */
-	:where(.facts--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.facts--tone-default) { background-color: var(--so-color-surface); color: var(--so-color-text); }
+	:where(.facts--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.facts--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.facts { --facts-rule: var(--so-color-border); display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; padding: var(--so-space-lg); border-radius: var(--so-radius-md); }
+	.facts--tone-default { border: 1px solid var(--so-color-border); }
+	.facts--tone-inverse { --facts-rule: color-mix(in srgb, currentColor 24%, transparent); }
+	.facts__heading {
+		display: flex;
+		align-items: baseline;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
 	}
-	:where(.facts--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.facts__heading::before { content: ''; flex: none; width: 0.4em; height: 0.4em; background: var(--so-color-accent); }
+	.facts__list { display: grid; margin: 0; min-width: 0; }
+	.facts__row {
+		display: grid;
+		grid-template-columns: minmax(5.5rem, 32%) minmax(0, 1fr);
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-md);
+		padding-block: var(--so-space-sm);
+		border-block-start: 1px solid var(--facts-rule);
 	}
-	:where(.facts--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.facts__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+		overflow-wrap: anywhere;
+	}
+	:where(.facts--tone-inverse) .facts__label { color: color-mix(in srgb, currentColor 78%, transparent); }
+	.facts__value { margin: 0; min-width: 0; font-weight: var(--so-text-h3-weight); line-height: var(--so-text-body-line-height); overflow-wrap: anywhere; }
+
+	/* A linked value is a full-height tap target without adding to the row. */
+	:where(.facts__value) :global(a) { display: inline-block; padding-block: var(--so-space-sm); margin-block: calc(-1 * var(--so-space-sm)); }
+
+	/* Labels above values: each row is a short stack. */
+	:where(.facts--layout-stacked) .facts__row { grid-template-columns: minmax(0, 1fr); }
+	/* A grid of pairs: ruled cells of label over value, as many across as the width holds. */
+	:where(.facts--layout-grid) .facts__list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); column-gap: var(--so-space-lg); }
+	:where(.facts--layout-grid) .facts__row { grid-template-columns: minmax(0, 1fr); align-content: start; }
+	@media (max-width: 479.98px) {
+		.facts { padding: var(--so-space-md); }
+		.facts__row { grid-template-columns: minmax(0, 1fr); }
 	}
 </style>

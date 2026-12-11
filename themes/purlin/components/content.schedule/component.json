@@ -25,14 +25,16 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Hours",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Schedule",
-			"group": "Text"
+			"default": "When we are available",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +72,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what the schedule covers and where it happens.",
+			"default": "The phone is answered and visits are booked in these hours. Out-of-hours work is by arrangement.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -117,42 +119,34 @@
 			"default": [
 				{
 					"id": "item-1",
-					"day": "First day",
-					"time": "9:00",
-					"title": "First item",
-					"details": "A sentence or two about the first item.",
-					"place": "First place"
+					"day": "Monday to Friday",
+					"time": "7:30–17:00",
+					"title": "Callouts and visits",
+					"details": "Booked jobs and urgent repairs.",
+					"place": ""
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
-					"time": "10:00–11:00",
-					"title": "Second item",
-					"details": "A sentence or two about the second item.",
+					"day": "Monday to Friday",
+					"time": "8:00–16:30",
+					"title": "Phone and quotes",
+					"details": "Call to book, or to ask a question.",
 					"place": ""
 				},
 				{
 					"id": "item-3",
-					"day": "First day",
-					"time": "11:30",
-					"title": "Third item",
-					"details": "",
+					"day": "Saturday",
+					"time": "8:00–12:00",
+					"title": "Callouts",
+					"details": "Urgent repairs and booked jobs.",
 					"place": ""
 				},
 				{
 					"id": "item-4",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Fourth item",
-					"details": "A sentence or two about the fourth item.",
-					"place": "Second place"
-				},
-				{
-					"id": "item-5",
-					"day": "Second day",
-					"time": "10:00–11:00",
-					"title": "Fifth item",
-					"details": "",
+					"day": "Sunday",
+					"time": "Closed",
+					"title": "Out of hours",
+					"details": "By arrangement only.",
 					"place": ""
 				}
 			],

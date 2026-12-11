@@ -99,5 +99,39 @@
 		"props": {
 			"points": []
 		}
+	},
+	"with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "Tools laid out beside a copper pipe joint"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			},
+			"linkLabel": "See our work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		}
+	},
+	"with-picture-media-end": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "A kitchen sink with a mixer tap"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		}
 	}
 }

@@ -1,9 +1,7 @@
 <script>
 	/**
-	 * Callout box, plain: an icon, an optional eyebrow, a heading, a sentence or two and an optional button, set apart
-	 * as one note. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
-	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Callout box: an icon, an optional eyebrow, a heading, a sentence or two and an optional button, set apart
+	 * as one note. It has nothing around it for the column, slot or design it is placed in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -50,21 +48,51 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's note: a squared box with a 4px bar on its start edge, for the thing a reader must not miss (a service
+	 * area, a booking rule, an emergency number). Tinted by default with a brand bar; the soft and dark tones take the
+	 * amber one. The icon sits at the start, the heading and words beside it, one action under them.
 	 */
-	:where(.callout--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.callout--tone-default) { --callout-edge: var(--so-color-brand); background-color: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface)); color: var(--so-color-text); }
+	:where(.callout--tone-muted) { --callout-edge: var(--so-color-accent); background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.callout--tone-inverse) { --callout-edge: var(--so-color-accent); background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.callout {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-content: start;
+		gap: var(--so-space-2xs) 0;
+		min-width: 0;
+		padding: var(--so-space-lg);
+		border: 1px solid var(--so-color-border);
+		border-inline-start: 4px solid var(--callout-edge, var(--so-color-brand));
+		border-radius: var(--so-radius-sm);
 	}
-	:where(.callout--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.callout--tone-inverse { border-color: color-mix(in srgb, currentColor 24%, transparent); border-inline-start-color: var(--callout-edge); }
+	:where(.callout) :global(.callout__icon) { grid-column: 1; grid-row: 1 / span 2; width: 1.5rem; height: 1.5rem; margin-inline-end: var(--so-space-md); color: var(--so-color-brand); }
+	:where(.callout--tone-inverse) :global(.callout__icon), :where(.callout--tone-muted) :global(.callout__icon) { color: currentColor; }
+	.callout__eyebrow {
+		grid-column: 2;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.callout--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.callout__content { grid-column: 2; display: grid; justify-items: start; gap: var(--so-space-xs); min-width: 0; }
+	.callout__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.callout__text { max-width: 40em; line-height: var(--so-text-body-line-height); }
+	:where(.callout) :global(.callout__action) { margin-block-start: var(--so-space-xs); }
+	@media (max-width: 479.98px) {
+		.callout { padding: var(--so-space-md); }
+		:where(.callout) :global(.callout__icon) { margin-inline-end: var(--so-space-sm); }
 	}
 </style>

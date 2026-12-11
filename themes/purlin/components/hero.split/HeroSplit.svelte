@@ -130,11 +130,10 @@
 	}
 	:where(.hero--tone-inverse) .hero__lead { color: color-mix(in srgb, currentColor 82%, transparent); }
 	.hero__actions { display: flex; flex-wrap: wrap; gap: var(--so-space-sm); margin-block-start: var(--so-space-sm); }
-	.hero__figure { aspect-ratio: 3 / 2; min-width: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
-	.hero__media { width: 100%; height: 100%; object-fit: cover; }
-	:where(.hero__figure) :global(.so-img--placeholder) { height: 100%; aspect-ratio: auto; border-radius: 0; border: 0; }
-	:where(.hero__figure) :global(img) { height: 100%; }
-	:where(.hero__figure) :global(picture) { display: block; height: 100%; }
+	.hero__figure { position: relative; aspect-ratio: 3 / 2; min-width: 0; margin: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
+	/* The picture (or its stand-in) fills the frame whatever its own size. */
+	:where(.hero__figure) :global(picture), :where(.hero__figure) :global(img), :where(.hero__figure) :global(.so-img--placeholder) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; border: 0; border-radius: 0; aspect-ratio: auto; }
+	:where(.hero__figure) :global(picture) > :global(img) { position: static; }
 
 	@media (max-width: 599.98px) {
 		.hero__actions { flex-direction: column; align-items: stretch; }

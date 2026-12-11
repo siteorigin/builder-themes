@@ -22,5 +22,57 @@
 			"lead": "",
 			"note": ""
 		}
+	},
+	"centred-actions": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"brand-actions": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"inverse-centred": {
+		"props": {
+			"primaryLabel": "Book a visit",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what we do",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "centered"
+		}
 	}
 }

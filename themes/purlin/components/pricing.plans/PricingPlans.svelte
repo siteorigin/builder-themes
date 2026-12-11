@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Pricing, plain: an eyebrow, a heading and supporting copy, then a list of plans, each with its name, a badge, a
+	 * Pricing, plans: an eyebrow, a heading and supporting copy, then a list of plans, each with its name, a badge, a
 	 * description, its price (with the words before and after it), what it includes and an action. The plan with a badge
-	 * is the recommended one: it takes a modifier class and the primary button. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * is the recommended one: it takes a modifier class and the primary button.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -53,7 +52,7 @@
 			<ul class={['pricing__plans', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
-					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+					<li class={['pricing__plan', 'so-surface', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
 						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
 						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
@@ -76,21 +75,138 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's packages: a row of squared, hairline-ruled columns on white, each one a package: a marked badge when it is
+	 * the recommended one, its name, the price line the owner wrote (amount large, the words around it small), a ruled
+	 * list of what it includes with check marks, and one action at the foot. A recommended package takes a 4px brand
+	 * bar on its top edge. No figure here is a claim: the owner supplies every price.
 	 */
-	:where(.pricing--tone-default) {
-		background-color: var(--so-color-background);
+	:where(.pricing--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.pricing--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.pricing--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.pricing { padding-block: var(--so-space-section); align-content: center; }
+	.pricing__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.pricing__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 40rem; min-width: 0; }
+	.pricing__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.pricing__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.pricing__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.pricing__lead { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
+	:where(.pricing--tone-inverse) .pricing__lead { color: color-mix(in srgb, currentColor 84%, transparent); }
+
+	.pricing__plans {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* Its own light ground on any tone (so-surface gives the buttons inside the light ground's colours). */
+	.pricing__plan {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		padding: var(--so-space-lg);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.pricing--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.pricing__plan--featured { border-color: var(--so-color-brand); }
+	.pricing__plan--featured::before {
+		content: '';
+		position: absolute;
+		inset-block-start: -1px;
+		inset-inline: -1px;
+		height: 4px;
+		border-start-start-radius: inherit;
+		border-start-end-radius: inherit;
+		background: var(--so-color-brand);
 	}
-	:where(.pricing--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	/* The recommended package's flag: a squared brand tab on its top edge, so every package's text starts at the same line. */
+	.pricing__badge {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: var(--so-space-lg);
+		translate: 0 -50%;
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		padding: var(--so-space-2xs) var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-brand);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-on-brand);
+	}
+	.pricing__badge::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-color-accent); }
+	.pricing__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.pricing__description { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); }
+	.pricing__price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--so-space-2xs) var(--so-space-xs); margin-block-start: var(--so-space-xs); }
+	.pricing__price {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+	}
+	.pricing__prefix, .pricing__period, .pricing__price-note { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); }
+	.pricing__price-note { flex-basis: 100%; }
+	:where(.pricing__plan) :global(.pricing__features) {
+		margin-block: var(--so-space-xs) var(--so-space-md);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--so-color-border);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.pricing__plan) :global(.pricing__action) { margin-block-start: auto; width: 100%; }
+
+	@media (min-width: 768px) {
+		.pricing__plans { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+	}
+	@media (min-width: 1024px) {
+		.pricing__plans { column-gap: var(--so-grid-gutter); }
+	}
+	@media (forced-colors: active) {
+		.pricing__eyebrow::before, .pricing__badge::before { background: Highlight; }
+		.pricing__plan--featured::before { background: CanvasText; }
 	}
 </style>

@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Embed, plain: content from another site and an optional caption, in a figure with nothing around it for the
-	 * column, slot or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
+	 * Embed: content from another site and an optional caption, in a figure with nothing around it for the
+	 * column, slot or design it is placed in.
 	 *
 	 * The site's runtime EmbedFrame does the framing: it accepts only an HTTPS address, sandboxes the content at the
 	 * chosen size and, unless the placement turns click-to-load off, loads it only once a visitor presses Show. With no
@@ -39,23 +38,19 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's embed: the other site's content in a squared frame, its caption a small plain line under it. Plain sits on
+	 * the page (its caption takes the text around it); Card is white with a hairline edge; Dark paints its own ground.
 	 */
-	:where(.embed-block--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
-	}
-	:where(.embed-block--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
-	:where(.embed-block--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
+	:where(.embed-block--tone-default) { background-color: transparent; color: inherit; }
+	:where(.embed-block--tone-card) { background-color: var(--so-color-surface); color: var(--so-color-text); }
+	:where(.embed-block--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.embed-block { display: grid; gap: var(--so-space-sm); width: 100%; min-width: 0; max-width: 100%; margin: 0; }
+	.embed-block--tone-card, .embed-block--tone-inverse { padding: var(--so-space-md); border-radius: var(--so-radius-md); }
+	.embed-block--tone-card { border: 1px solid var(--so-color-border); }
+	.embed-block--tone-inverse { border: 1px solid color-mix(in srgb, currentColor 24%, transparent); }
+	:where(.embed-block) :global(.so-embed__frame) { border-radius: var(--so-radius-sm); }
+	.embed-block__caption { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: color-mix(in srgb, currentColor 78%, transparent); }
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */
 	:global(:where(html:not([data-so-editing]))) .embed-block--empty {

@@ -1,0 +1,425 @@
+/**
+ * Fieldline Gardens: a Purlin site kit for a local landscaper (fictional, in the fictional town of Meadowvale). Home
+ * sends a visitor to design and installation or to maintenance, shows the finished projects and the seasonal notes,
+ * explains how a site visit works and names the four areas it covers in words. Projects and seasonal notes are
+ * collections: the notes can be deleted and the rest of the site stands without them.
+ */
+import type { SiteKit } from '@catalogue/content';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+
+const PROJECTS = '@collection:projects';
+const NOTES = '@collection:seasonal-notes';
+
+const PHONE = '(555) 010-0163';
+const PHONE_LINK = { type: 'tel', target: '+15550100163' };
+const EMAIL = 'hello@fieldline.example';
+const HOURS = 'Mon-Fri 7:30-16:30';
+const AREAS = ['Meadowvale', 'Corbin Heath', 'Alder Bank', 'Southfield'];
+const NO_LINK = { type: 'none', target: '' };
+
+const choices = (labels: string[]) => labels.map((label, i) => ({ id: `choice-${i + 1}`, label, value: label }));
+
+const FACTS = (b: any) =>
+  b.place(
+    'block.facts',
+    {
+      heading: 'At a glance',
+      items: [
+        { label: 'Service area', value: 'Meadowvale, Corbin Heath, Alder Bank and Southfield' },
+        { label: 'Hours', value: HOURS },
+        { label: 'Phone', value: PHONE, link: PHONE_LINK },
+        { label: 'Work we do', value: 'Garden design, building and upkeep' }
+      ]
+    },
+    { variant: { tone: 'muted' } }
+  );
+
+export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
+  {
+    id: 'fieldline-gardens',
+    name: 'Fieldline Gardens',
+    description: 'A local landscaper’s website: design and installation, maintenance, finished projects, seasonal notes and a site visit request.',
+    siteTypes: ['business'],
+    tags: ['landscaper', 'garden design', 'garden maintenance', 'lawns', 'patios', 'local', 'trade'],
+    siteDescription: '{siteName} designs, builds and looks after gardens in Meadowvale, Corbin Heath, Alder Bank and Southfield.',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: garden design, building and upkeep in Meadowvale, Corbin Heath, Alder Bank and Southfield.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: 'Landscaping in Meadowvale',
+          heading: 'Gardens built and kept in Meadowvale',
+          lead: 'We design and build patios, walls, lawns and planting, then look after them through the year.',
+          primaryLabel: 'Request a site visit',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: 'See our projects',
+          secondaryLink: collectionLink('projects'),
+          image: sampleImage('fieldline-hero')
+        }),
+        FACTS(b),
+        b.place('features.grid', {
+          eyebrow: 'Two ways we work',
+          heading: 'Build it, or keep it',
+          lead: 'Some customers want a new garden. Others want the one they have looked after. Pick the one that fits.',
+          items: [
+            { icon: 'trees', title: 'Design and installation', description: 'A plan for your garden, then the paving, walls, lawns and planting built to it.', linkLabel: 'See design and installation', link: pageLink('design-and-installation') },
+            { icon: 'sprout', title: 'Maintenance', description: 'Mowing, hedges, borders and clear-ups on a rhythm that suits the garden.', linkLabel: 'See maintenance', link: pageLink('maintenance') }
+          ]
+        }, { variant: { layout: 'two-columns' } }),
+        b.place('blog.posts', { collection: PROJECTS, eyebrow: 'Finished work', heading: 'Recent transformations', lead: '', count: 3, columns: '3', imageShape: '3/2', showDate: false, showAuthor: false, showCategories: true }, { variant: { tone: 'muted' } }),
+        b.place('blog.posts', { collection: NOTES, eyebrow: 'Through the year', heading: 'Seasonal notes', lead: 'What the garden needs next, in a few plain lines.', count: 3, columns: '3', imageShape: '3/2', showAuthor: false, showCategories: false })
+        ,
+        b.place('content.steps', {
+          eyebrow: 'The site visit',
+          heading: 'How a site visit works',
+          lead: 'We look at the garden before we say anything about the job.',
+          steps: [
+            { icon: 'phone', title: 'You send a request', description: 'Tell us what you want done and where. A few lines is enough.' },
+            { icon: 'map-pin', title: 'We visit the garden', description: 'We walk it with you, measure up and ask what you want from it.' },
+            { icon: 'clipboard-list', title: 'You get a written quote', description: 'The work, the order it is done in and the cost, set out in writing.' },
+            { icon: 'calendar', title: 'We agree a start', description: 'If you go ahead, we agree the start date with you.' }
+          ],
+          actionLabel: 'Request a site visit',
+          actionLink: pageLink('contact')
+        }, { variant: { tone: 'muted' } }),
+        b.place('content.media', {
+          eyebrow: 'Where we work',
+          heading: 'Four areas, one team',
+          body: ['We work in these areas and nowhere else, so we can get to a garden quickly and know the soil.', 'If you are just outside them, ask. We will say plainly whether we can come.'],
+          points: AREAS.map((text) => ({ text })),
+          image: sampleImage('fieldline-lawn'),
+          actionLabel: 'See the service areas',
+          actionLink: pageLink('service-areas'),
+          linkLabel: '',
+          link: NO_LINK
+        }, { variant: { layout: 'media-end' } }),
+        b.place('cta.banner', {
+          eyebrow: 'Next step',
+          heading: 'Tell us about your garden',
+          lead: 'Send a few details and we will arrange a site visit.',
+          primaryLabel: 'Request a site visit',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: ''
+        }, { variant: { tone: 'inverse' } })
+      ]),
+
+      kitPage({ key: 'design-and-installation', title: 'Design and installation', route: '/design-and-installation/', description: 'Garden design, paving, walls, lawns and planting built to a plan, in Meadowvale and nearby.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Design and installation', heading: 'A garden planned, then built', lead: 'We draw up what the garden will be, then build it ourselves, in a sensible order.' }),
+        FACTS(b),
+        b.place('features.grid', {
+          eyebrow: 'What we build',
+          heading: 'Design and installation services',
+          lead: 'Each job is quoted after we have seen the garden.',
+          items: [
+            { icon: 'ruler', title: 'Garden design', description: 'A plan that fits the space, the soil and how you use the garden, with the planting named.', linkLabel: '', link: NO_LINK },
+            { icon: 'layers', title: 'Patios and paving', description: 'Stone and paving laid on a firm base, set to fall away from the house.', linkLabel: '', link: NO_LINK },
+            { icon: 'grid-3x3', title: 'Walls, steps and edging', description: 'Dry stone and block walls, steps and raised beds that hold their line.', linkLabel: '', link: NO_LINK },
+            { icon: 'flower-2', title: 'Planting and borders', description: 'Borders planted for the light they get, with the bed prepared first.', linkLabel: '', link: NO_LINK }
+          ]
+        }),
+        b.place('content.steps', {
+          eyebrow: 'Process',
+          heading: 'From plan to finished garden',
+          steps: [
+            { icon: 'map-pin', title: 'Site visit', description: 'We measure, look at the soil and light, and hear what you want.' },
+            { icon: 'ruler', title: 'Plan and quote', description: 'You get the plan and a written quote for the work.' },
+            { icon: 'shovel', title: 'Groundwork', description: 'Clearing, levels, drainage and bases go in before anything is laid.' },
+            { icon: 'sprout', title: 'Build and plant', description: 'Paving and walls first, then lawn and planting at the right time of year.' }
+          ]
+        }, { variant: { tone: 'muted' } }),
+        b.place('media.gallery', {
+          eyebrow: 'Recent work',
+          heading: 'Built to a plan',
+          images: [
+            { image: sampleImage('fieldline-patio'), caption: 'Sandstone patio, Meadowvale', action: 'image' },
+            { image: sampleImage('fieldline-wall'), caption: 'Dry stone wall, Corbin Heath', action: 'image' },
+            { image: sampleImage('fieldline-planting'), caption: 'Mixed border, Southfield', action: 'image' }
+          ]
+        }),
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Want a garden built?',
+          lead: 'Request a site visit and tell us what you have in mind.',
+          primaryLabel: 'Request a site visit',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: 'See finished projects',
+          secondaryLink: collectionLink('projects')
+        }, { variant: { tone: 'inverse' } })
+      ]),
+
+      kitPage({ key: 'maintenance', title: 'Maintenance', route: '/maintenance/', description: 'Regular lawn, hedge and border care, and seasonal clear-ups, in Meadowvale and nearby.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Maintenance', heading: 'A garden looked after all year', lead: 'We keep gardens in shape, on a rhythm that suits the garden and the season.' }),
+        FACTS(b),
+        b.place('features.grid', {
+          eyebrow: 'What we do',
+          heading: 'Maintenance services',
+          lead: 'Pick the jobs you need. We set the visits around them.',
+          items: [
+            { icon: 'leaf', title: 'Lawn care', description: 'Mowing, edging and feeding through the growing season.', linkLabel: '', link: NO_LINK },
+            { icon: 'scissors', title: 'Hedges and pruning', description: 'Hedges cut and shrubs pruned at the right time, with the clippings taken away.', linkLabel: '', link: NO_LINK },
+            { icon: 'sprout', title: 'Borders and beds', description: 'Weeding, mulching and tidying so planting has room to grow.', linkLabel: '', link: NO_LINK }
+          ]
+        }),
+        b.place('data.table', {
+          eyebrow: 'Options',
+          heading: 'Three ways to keep a garden',
+          caption: 'Maintenance options and what each covers',
+          lead: 'We quote each plan after we have seen the garden.',
+          table: {
+            columns: [
+              { id: 'col_option', label: 'Option' },
+              { id: 'col_visits', label: 'Visits' },
+              { id: 'col_covers', label: 'What it covers' }
+            ],
+            rows: [
+              { id: 'row_1', cells: { col_option: [{ text: 'Regular visits' }], col_visits: [{ text: 'Every two weeks' }], col_covers: [{ text: 'Mowing, edging, a tidy of beds and paths.' }] } },
+              { id: 'row_2', cells: { col_option: [{ text: 'Seasonal visits' }], col_visits: [{ text: 'Four a year' }], col_covers: [{ text: 'Hedges, pruning, bed clear-ups and leaf clearing.' }] } },
+              { id: 'row_3', cells: { col_option: [{ text: 'One-off tidy' }], col_visits: [{ text: 'A single visit' }], col_covers: [{ text: 'A garden brought back under control, with waste taken away.' }] } }
+            ]
+          },
+          rowHeaders: true
+        }, { variant: { tone: 'muted' } }),
+        b.place('content.media', {
+          eyebrow: 'On site',
+          heading: 'We leave it tidy',
+          body: ['Every visit ends with the clippings cleared and the paths swept.', 'If something needs more than upkeep, we tell you and quote it separately.'],
+          points: [{ text: 'Clippings and green waste taken away' }, { text: 'Paths and edges swept' }, { text: 'Anything unusual noted for you' }],
+          image: sampleImage('fieldline-maintenance'),
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: '',
+          link: NO_LINK
+        }, { variant: { layout: 'media-end' } }),
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Want the garden looked after?',
+          lead: 'Request a site visit and we will suggest a plan for it.',
+          primaryLabel: 'Request a site visit',
+          primaryLink: pageLink('contact')
+        }, { variant: { tone: 'inverse' } })
+      ]),
+
+      kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} works in: Meadowvale, Corbin Heath, Alder Bank and Southfield.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Service areas', heading: 'Where we work', lead: 'We work in four areas. Find yours below.' }),
+        b.place('features.grid', {
+          heading: 'Our four areas',
+          lead: '',
+          items: [
+            { icon: 'map-pin', title: 'Meadowvale', description: 'The town and the streets around it. Our base is here.', linkLabel: '', link: NO_LINK },
+            { icon: 'map-pin', title: 'Corbin Heath', description: 'Open ground north of town, with exposed gardens and sandy soil.', linkLabel: '', link: NO_LINK },
+            { icon: 'map-pin', title: 'Alder Bank', description: 'The river side, with damp, heavy ground and older gardens.', linkLabel: '', link: NO_LINK },
+            { icon: 'map-pin', title: 'Southfield', description: 'The newer houses to the south, with smaller plots and young planting.', linkLabel: '', link: NO_LINK }
+          ]
+        }, { variant: { layout: 'two-columns' } }),
+        b.place('content.text', {
+          eyebrow: 'Outside these areas',
+          heading: 'Not on the list?',
+          body: ['If your garden is close to one of these areas, ask. We will say plainly whether we can come, and what it would change.']
+        }, { variant: { tone: 'muted' } }),
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'Is your garden in our area?',
+          lead: 'Say where you are in your request and we will confirm.',
+          primaryLabel: 'Request a site visit',
+          primaryLink: pageLink('contact')
+        }, { variant: { tone: 'inverse' } })
+      ]),
+
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request a site visit from {siteName}, or call us.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Request a site visit', lead: 'Tell us about the garden and what you want done. We will come and look.' }),
+        b.place('layout.split', {}, {
+          slots: {
+            primary: [
+              b.place('contact.details', {
+                eyebrow: '',
+                heading: 'Reach us',
+                lead: '',
+                items: [
+                  { icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
+                  { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+                  { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
+                  { icon: 'map-pin', label: 'Areas', value: 'Meadowvale, Corbin Heath, Alder Bank, Southfield', link: NO_LINK }
+                ]
+              })
+            ],
+            secondary: [
+              b.place('contact.form', {
+                eyebrow: '',
+                heading: 'Send the details',
+                lead: 'Choose the work and the area so your request reaches the right person.',
+                fields: [
+                  { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+                  { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
+                  { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
+                  { label: 'Service', name: 'service', type: 'select', required: true, placeholder: 'Choose one', options: choices(['Garden design', 'Patio, wall or paving', 'Lawn and planting', 'Regular maintenance', 'Seasonal clear-up', 'Not sure yet']) },
+                  { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices(AREAS) },
+                  { label: 'Approximate size of the garden', name: 'site_size', type: 'text', required: false, placeholder: '', hint: 'If you know it' },
+                  { label: 'What would you like done?', name: 'message', type: 'textarea', required: true, placeholder: '' }
+                ],
+                endpoint: '',
+                accessKey: '',
+                submitLabel: 'Send request'
+              })
+            ]
+          }
+        }),
+        b.place('faq.list', {
+          eyebrow: 'Before you ask',
+          heading: 'Common questions',
+          items: [
+            { question: 'Do I have to be there for the site visit?', answer: 'It helps if you can be, so we can hear what you want. If not, tell us how to reach the garden and we will talk by phone.' },
+            { question: 'Do you charge for a site visit?', answer: 'Ask when you request it. We tell you before we come.' },
+            { question: 'Do you do design and maintenance?', answer: 'Both. Say which in your request so it reaches the right person.' },
+            { question: 'Can I have a garden built and then kept?', answer: 'Yes. Many customers have us build it, then look after it. We quote each part separately.' },
+            { question: 'What if I am outside your areas?', answer: 'Ask anyway. We will tell you plainly whether we can come.' }
+          ]
+        }, { variant: { tone: 'muted' } })
+      ])
+    ],
+    collections: [
+      {
+        key: 'projects',
+        settings: {
+          name: 'Projects',
+          singularName: 'Project',
+          route: '/projects/',
+          kind: 'editorial',
+          taxonomies: {
+            categories: { label: 'Work', terms: { patios: { label: 'Patios and paving' }, walls: { label: 'Walls and steps' }, planting: { label: 'Planting' }, lawns: { label: 'Lawns' } } }
+          }
+        },
+        entryLayout: 'project',
+        inMenu: true,
+        entries: [
+          {
+            title: 'Sandstone patio and raised beds',
+            terms: { categories: ['patios'] },
+            publishedAt: '2026-09-18',
+            draft: false,
+            excerpt: 'A worn concrete yard in Meadowvale became a sandstone patio with raised timber beds.',
+            featuredImage: sampleRef('fieldline-patio'),
+            body: [
+              '## The problem',
+              'The yard was cracked concrete that held water against the back door. There was nowhere to sit and nothing growing.',
+              '## The work',
+              'We lifted the concrete, rebuilt the base so the surface falls away from the house, and laid sandstone paving. Two raised timber beds went in along the fence, planted with grasses.',
+              '## How it came out',
+              'The patio drains, the door stays dry and the beds give the yard some height.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Dry stone wall and terraced planting',
+            terms: { categories: ['walls', 'planting'] },
+            publishedAt: '2026-07-04',
+            draft: false,
+            excerpt: 'A sloping garden in Corbin Heath held back by a low dry stone wall, with planting behind it.',
+            featuredImage: sampleRef('fieldline-wall'),
+            body: [
+              '## The problem',
+              'The bank behind the house was slipping into the lawn after every wet spell.',
+              '## The work',
+              'We built a low dry stone retaining wall with drainage behind it, levelled the ground above and planted it with hardy perennials.',
+              '## How it came out',
+              'The bank holds, the lawn is clear and the planting has room to knit together.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Lawn and border renovation',
+            terms: { categories: ['lawns', 'planting'] },
+            publishedAt: '2026-05-12',
+            draft: false,
+            excerpt: 'A patchy, mossy lawn in Alder Bank re-laid with fresh edging and a tree.',
+            featuredImage: sampleRef('fieldline-lawn'),
+            body: [
+              '## The problem',
+              'The lawn was mostly moss and bare soil, and the borders had run into the grass.',
+              '## The work',
+              'We stripped the old turf, improved the heavy ground, laid new turf and cut crisp edges. A young tree went in at one corner.',
+              '## How it came out',
+              'A flat, even lawn with clear borders that are easy to keep.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Mixed border along a hedge',
+            terms: { categories: ['planting'] },
+            publishedAt: '2026-03-27',
+            draft: false,
+            excerpt: 'A bare strip beside a clipped hedge in Southfield, planted with perennials and grasses.',
+            featuredImage: sampleRef('fieldline-planting'),
+            body: [
+              '## The problem',
+              'A long, narrow strip in front of a hedge was bare soil, and nothing the owners planted had lasted.',
+              '## The work',
+              'We improved the soil, chose perennials and grasses for the light and dryness the strip gets, and planted them in drifts.',
+              '## How it came out',
+              'The strip is filled from early summer, with seed heads left for the winter.'
+            ].join('\n\n')
+          }
+        ]
+      },
+      {
+        key: 'seasonal-notes',
+        settings: {
+          name: 'Seasonal notes',
+          singularName: 'Note',
+          route: '/seasonal-notes/',
+          kind: 'editorial',
+          taxonomies: { categories: { label: 'Season', terms: { autumn: { label: 'Autumn' }, winter: { label: 'Winter' }, spring: { label: 'Spring' } } } }
+        },
+        entryLayout: 'note',
+        inMenu: false,
+        entries: [
+          {
+            title: 'Clearing leaves without harming the lawn',
+            terms: { categories: ['autumn'] },
+            publishedAt: '2026-10-20',
+            draft: false,
+            excerpt: 'Leave a lawn under wet leaves for weeks and the grass underneath suffers. Clear them often.',
+            featuredImage: sampleRef('fieldline-seasonal'),
+            body: ['Wet leaves block light from the grass. Rake or blow them off every week or two while they fall.', 'Add the leaves to a heap in a quiet corner. In a year or two they turn into leaf mould, which is good for beds.'].join('\n\n')
+          },
+          {
+            title: 'When to cut a hedge',
+            terms: { categories: ['winter'] },
+            publishedAt: '2026-12-02',
+            draft: false,
+            excerpt: 'Most hedges are best cut once the growing season has finished, and checked for nests first.',
+            featuredImage: sampleRef('fieldline-maintenance'),
+            body: ['Check a hedge for nests before you cut it. Birds can nest in it from early spring to late summer.', 'Winter is a good time for a hard cut, while the plants are dormant.'].join('\n\n')
+          },
+          {
+            title: 'The first mow of spring',
+            terms: { categories: ['spring'] },
+            publishedAt: '2026-03-10',
+            draft: false,
+            excerpt: 'Raise the blade for the first cut and take only the tips.',
+            featuredImage: sampleRef('fieldline-lawn'),
+            body: ['Wait until the grass is growing and the ground is not soggy. Set the blade high for the first cut.', 'Lower it a little with each mow over the following weeks.'].join('\n\n')
+          }
+        ]
+      }
+    ]
+  },
+  {
+    header: (b) => [
+      b.place('shell.header', {
+        siteName: '{siteName}',
+        ctaLabel: 'Request a site visit',
+        ctaLink: pageLink('contact'),
+        notice: 'Serving Meadowvale, Corbin Heath, Alder Bank and Southfield. Mon-Fri 7:30-16:30.',
+        noticeLabel: 'Call (555) 010-0163',
+        noticeLink: PHONE_LINK
+      })
+    ],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: 'Garden design, building and upkeep in Meadowvale and nearby.',
+        contact: [
+          { label: PHONE, link: PHONE_LINK },
+          { label: EMAIL, link: { type: 'email', target: EMAIL } },
+          { label: HOURS, link: NO_LINK }
+        ],
+        copyright: '© {year} {siteName}.'
+      })
+    ]
+  }
+);

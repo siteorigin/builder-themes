@@ -12,10 +12,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'Schedule',
+		eyebrow = 'Hours',
+		heading = 'When we are available',
 		headingLevel = 'h2',
-		lead = 'A sentence on what the schedule covers and where it happens.',
+		lead = 'The phone is answered and visits are booked in these hours. Out-of-hours work is by arrangement.',
 		items,
 		actionLabel = '',
 		actionLink = null,
@@ -96,21 +96,89 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's schedule, which suits opening hours and service windows as well as an event day: each day is a heavy rule
+	 * and a heading over a two-column rule table, the time first and the detail beside it, one hairline between rows.
 	 */
-	:where(.schedule--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.schedule--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.schedule--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.schedule--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --schedule-rule: color-mix(in srgb, currentColor 24%, transparent); --schedule-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	.schedule { padding-block: var(--so-space-section); }
+	.schedule__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		min-width: 0;
 	}
-	:where(.schedule--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.schedule__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
+	.schedule__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.schedule--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.schedule__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.schedule__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
+	.schedule__lead {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--schedule-quiet, var(--so-color-muted));
+	}
+
+	.schedule__body { display: grid; gap: var(--so-space-xl); max-width: 56rem; min-width: 0; }
+	.schedule__day { display: grid; min-width: 0; }
+	.schedule__day-heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		padding-block: var(--so-space-sm);
+		border-block-start: 2px solid currentColor;
+	}
+	.schedule__items { margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--schedule-rule, var(--so-color-border)); }
+	.schedule__item { display: grid; row-gap: var(--so-space-xs); padding-block: var(--so-space-md); border-block-start: 1px solid var(--schedule-rule, var(--so-color-border)); min-width: 0; }
+	.schedule__item:where(:first-child) { border-block-start: 0; }
+	.schedule__time, .schedule__title, .schedule__details, .schedule__place { margin: 0; min-width: 0; }
+	.schedule__time {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-body-line-height);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.schedule__title { font-size: var(--so-text-body-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-body-line-height); }
+	.schedule__details {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--schedule-quiet, var(--so-color-muted));
+	}
+	.schedule__place { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--schedule-quiet, var(--so-color-muted)); }
+	:where(.schedule__inner) :global(.schedule__action) { justify-self: start; }
+
+	@media (min-width: 640px) {
+		.schedule__item { grid-template-columns: 11rem minmax(0, 1fr); column-gap: var(--so-space-lg); }
+		.schedule__time { grid-column: 1; grid-row: 1 / span 3; }
+		.schedule__title, .schedule__details, .schedule__place { grid-column: 2; }
+	}
+	@media (forced-colors: active) { .schedule__eyebrow::before { background: Highlight; } }
 </style>

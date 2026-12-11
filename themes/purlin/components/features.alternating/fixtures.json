@@ -130,5 +130,59 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"with-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Repairs",
+					"title": "Leaks and blocked drains",
+					"text": "We find the cause rather than just clearing the symptom.",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"side": "end",
+					"linkLabel": "See the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Hot water",
+					"title": "Hot water that works",
+					"text": "Repairs where they make sense, a straight answer when a replacement is better.",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"side": "start",
+					"linkLabel": "See the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Bathrooms",
+					"title": "Bathrooms done properly",
+					"text": "One tradesperson responsible for the plumbing from first visit to last.",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"side": "end",
+					"linkLabel": "See the work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
 	}
 }

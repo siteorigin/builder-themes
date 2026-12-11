@@ -68,41 +68,100 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * Purlin's featured note: the newest entry as one ruled feature between two hairlines. A 3:2 picture beside the words
+	 * (the Card's --featured-split sets its share) or above them: category with the highlight marker, the title as the link,
+	 * the date and byline, and the excerpt. The whole feature is the link's target.
 	 */
-	:where(.featured-post--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.featured-post--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.featured-post--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.featured-post--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.featured-post) {
+		--featured-post-rule: var(--so-color-border);
+		--featured-post-quiet: var(--so-color-muted);
+		--featured-post-field: var(--so-color-surface);
 	}
-	:where(.featured-post--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.featured-post {
+		padding-block: var(--so-space-section);
 	}
 	:where(.featured-post--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--featured-post-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--featured-post-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--featured-post-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
-	/*
-	 * The Card's split, in the image-left layout: how many of twelve columns the picture takes beside the text.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.featured-post__card) {
-		--featured-split: 6;
+
+	.featured-post__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-sm);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
+	.featured-post__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.featured-post__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.featured-post__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.featured-post__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--featured-post-quiet); text-wrap: pretty; }
+
+	/* The entry as one ruled feature: a 3:2 picture and the words, between two hairlines. */
+	.featured-post__card { --featured-split: 6; position: relative; display: grid; gap: var(--so-space-lg); margin-block-start: var(--so-space-lg); padding-block: var(--so-space-lg); border-block: 1px solid var(--featured-post-rule); }
+	:where(.featured-post__card) :global(.featured-post__image) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-sm); }
+	:where(.featured-post--layout-standard) :global(.featured-post__image) { aspect-ratio: 16 / 9; }
+	:where(.featured-post__card) :global(.so-img--placeholder) { min-height: 0; align-content: center; border-radius: var(--so-radius-sm); }
+	.featured-post__body { display: grid; align-content: center; gap: var(--so-space-sm); min-width: 0; max-width: 44rem; }
+	.featured-post__category {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.featured-post__category::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	:where(.featured-post__body) :global(.featured-post__title) {
+		justify-self: start;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		color: inherit;
+		text-decoration: none;
+		text-wrap: balance;
+	}
+	/* The whole feature is the target: the title's link stretches over it. */
+	:where(.featured-post__card) :global(.featured-post__title)::after { content: ''; position: absolute; inset: 0; }
+	@media (hover: hover) { :where(.featured-post__card:hover) :global(.featured-post__title) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } }
+	.featured-post__meta { display: flex; flex-wrap: wrap; align-items: center; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--featured-post-quiet); }
+	.featured-post__meta > * + *::before { content: ''; display: inline-block; width: 0.3em; height: 0.3em; margin-inline: 0.7em; background: currentColor; vertical-align: middle; }
+
+	.featured-post__text { max-width: 36em; margin: 0; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--featured-post-quiet); text-wrap: pretty; }
+	/* The picture's share of the twelve columns beside the text, as the Card's --featured-split sets it: the picture a fixed
+	   share of what the gap leaves, the text the rest. */
 	@media (min-width: 768px) {
-		:where(.featured-post--layout-image-left .featured-post__card) {
-			display: flex;
-		}
-		:where(.featured-post--layout-image-left .featured-post__card) :global(:where(.featured-post__image)) {
-			flex: 0 0 calc(100% * var(--featured-split) / 12);
-			min-width: 0;
-		}
-		:where(.featured-post--layout-image-left .featured-post__card > .featured-post__body) {
-			flex: 1 1 0;
-			min-width: 0;
-		}
+		:where(.featured-post--layout-image-left) .featured-post__card { display: flex; align-items: center; column-gap: var(--so-space-xl); }
+		:where(.featured-post--layout-image-left .featured-post__card) :global(:where(.featured-post__image)) { flex: 0 0 calc((100% - var(--so-space-xl)) * var(--featured-split) / 12); min-width: 0; }
+		:where(.featured-post--layout-image-left .featured-post__card > .featured-post__body) { flex: 1 1 0; min-width: 0; }
 	}
+	@media (forced-colors: active) { .featured-post__eyebrow::before { background: Highlight; } }
 </style>

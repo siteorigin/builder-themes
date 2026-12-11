@@ -480,7 +480,7 @@
 		/* Pinned by the bar: the utility line above it scrolls away with the page (publishOffset measures it). */
 		inset-block-start: calc(-1 * var(--so-header-notice, 0px));
 	}
-	.so-header:where(.so-header--sticky:has(.so-header__notice-link:focus-visible)) { position: relative; inset-block-start: 0; transition-property: none; }
+	.so-header:where(.so-header--sticky:has(:global(.so-header__notice-link):focus-visible)) { position: relative; inset-block-start: 0; transition-property: none; }
 
 	/* The utility line: a dark strip with the service area and hours at the start and the phone link at the end. */
 	.so-header__notice {
@@ -504,7 +504,7 @@
 		letter-spacing: 0.02em;
 		text-wrap: pretty;
 	}
-	.so-header__notice-link {
+	:global(.so-header__notice-link) {
 		min-height: 32px;
 		display: inline-flex;
 		align-items: center;
@@ -512,10 +512,10 @@
 		font-weight: 600;
 		text-decoration: none;
 	}
-	.so-header__notice-link:where(:hover) { text-decoration: underline; text-underline-offset: 3px; }
+	:global(.so-header__notice-link):where(:hover) { text-decoration: underline; text-underline-offset: 3px; }
 	@media (min-width: 768px) {
 		.so-header__notice { font-size: 0.875rem; }
-		.so-header__notice-link { margin-inline-start: auto; }
+		:global(.so-header__notice-link) { margin-inline-start: auto; }
 	}
 
 	.so-header__inner {
@@ -601,7 +601,7 @@
 	}
 	.so-header__list { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: 0; }
 	.so-header__item { position: relative; display: flex; align-items: center; }
-	.so-header__link {
+	:global(.so-header__link) {
 		position: relative;
 		display: inline-flex;
 		align-items: center;
@@ -614,7 +614,7 @@
 		line-height: 1.2;
 		text-decoration: none;
 	}
-	.so-header__link::after {
+	:global(.so-header__link)::after {
 		content: '';
 		position: absolute;
 		inset-inline: var(--so-space-sm);
@@ -623,14 +623,14 @@
 		background: transparent;
 		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
-	:where(.so-header__item--current) > .so-header__link::after { background: var(--so-color-brand); }
-	:where(.so-header--surface-inverse .so-header__item--current) > .so-header__link::after { background: var(--so-color-accent); }
+	:where(.so-header__item--current) > :global(.so-header__link)::after { background: var(--so-color-brand); }
+	:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link)::after { background: var(--so-color-accent); }
 	@media (hover: hover) {
-		.so-header__link:where(:hover)::after { background: color-mix(in srgb, currentColor 28%, transparent); }
-		:where(.so-header__item--current) > .so-header__link:where(:hover)::after { background: var(--so-color-brand); }
+		:global(.so-header__link):where(:hover)::after { background: color-mix(in srgb, currentColor 28%, transparent); }
+		:where(.so-header__item--current) > :global(.so-header__link):where(:hover)::after { background: var(--so-color-brand); }
 	}
-	:where(.so-header__group) > .so-header__link { padding-inline-end: 2px; }
-	:where(.so-header__group) > .so-header__link::after { inset-inline-end: 2px; }
+	:where(.so-header__group) > :global(.so-header__link) { padding-inline-end: 2px; }
+	:where(.so-header__group) > :global(.so-header__link)::after { inset-inline-end: 2px; }
 
 	/* The submenu button: its words stay for screen readers, a chevron shows. */
 	.so-header__sub-toggle {
@@ -688,14 +688,14 @@
 		:where(.so-header__group:has(> .so-header__sub-toggle[hidden]):hover, .so-header__group:has(> .so-header__sub-toggle[hidden]):focus-within) > .so-header__sub { display: flex; }
 	}
 	:where(.so-header__sub) .so-header__item { display: block; }
-	:where(.so-header__sub) .so-header__link { display: flex; width: 100%; min-height: 44px; padding-block: var(--so-space-xs); padding-inline: var(--so-space-sm); border-radius: var(--so-radius-sm); font-weight: 500; }
-	:where(.so-header__sub) .so-header__link::after { display: none; }
+	:where(.so-header__sub) :global(.so-header__link) { display: flex; width: 100%; min-height: 44px; padding-block: var(--so-space-xs); padding-inline: var(--so-space-sm); border-radius: var(--so-radius-sm); font-weight: 500; }
+	:where(.so-header__sub) :global(.so-header__link)::after { display: none; }
 	@media (hover: hover) {
-		:where(.so-header__sub) .so-header__link:where(:hover) { background: var(--so-color-surface-alt); }
+		:where(.so-header__sub) :global(.so-header__link):where(:hover) { background: var(--so-color-surface-alt); }
 	}
-	:where(.so-header__sub .so-header__item--current) > .so-header__link { background: var(--so-color-surface-alt); font-weight: 600; }
+	:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { background: var(--so-color-surface-alt); font-weight: 600; }
 
-	.so-header__cta { min-height: 46px; padding-inline: 1.25em; }
+	:global(.so-header__cta) { min-height: 46px; padding-inline: 1.25em; }
 
 	/* Below 1024 px the links fold into an opaque panel hanging from the bar. */
 	@media (max-width: 1023.98px) {
@@ -724,9 +724,9 @@
 		:where(.so-header__menu[open]) ~ .so-header__nav { display: flex; }
 		.so-header__list { flex-direction: column; align-items: stretch; }
 		.so-header__item { flex-wrap: wrap; border-block-end: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
-		.so-header__link { flex: 1; min-height: 52px; padding-inline: 0; font-size: 1.0625rem; }
-		.so-header__link::after { display: none; }
-		:where(.so-header__item--current) > .so-header__link { box-shadow: inset 3px 0 0 var(--so-color-brand); padding-inline-start: var(--so-space-sm); }
+		:global(.so-header__link) { flex: 1; min-height: 52px; padding-inline: 0; font-size: 1.0625rem; }
+		:global(.so-header__link)::after { display: none; }
+		:where(.so-header__item--current) > :global(.so-header__link) { box-shadow: inset 3px 0 0 var(--so-color-brand); padding-inline-start: var(--so-space-sm); }
 		.so-header__sub-toggle { width: 44px; height: 44px; }
 		.so-header__sub {
 			position: static;
@@ -745,10 +745,10 @@
 		}
 		:where(.so-header__group:has(> .so-header__sub-toggle[hidden])) > .so-header__sub { display: flex; }
 		:where(.so-header__sub) .so-header__item { border-block-end: 0; }
-		:where(.so-header__sub) .so-header__link { min-height: 44px; padding-inline: 0; font-size: var(--so-text-body-size); }
-		.so-header__cta { align-self: stretch; justify-content: center; min-height: 52px; }
+		:where(.so-header__sub) :global(.so-header__link) { min-height: 44px; padding-inline: 0; font-size: var(--so-text-body-size); }
+		:global(.so-header__cta) { align-self: stretch; justify-content: center; min-height: 52px; }
 	}
 	@media (forced-colors: active) {
-		:where(.so-header__item--current) > .so-header__link::after { background: Highlight; }
+		:where(.so-header__item--current) > :global(.so-header__link)::after { background: Highlight; }
 	}
 </style>

@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Menu / price list, plain: an eyebrow, a heading and supporting copy, then the items grouped under their course or
-	 * category, each with its name, its price, a short description and badges, and a note after them. Its options (tone,
-	 * and the categories beside their items or in columns) are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Menu / price list: an eyebrow, a heading and supporting copy, then the items grouped under their course or
+	 * category, each with its name, its price, a short description and badges, and a note after them. Its options set the
+	 * tone, and whether the categories sit beside their items or the items run in two columns.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
@@ -96,21 +95,121 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's price list: a service menu as ruled rows. Each row is a hairline, the service name, a dotted leader and
+	 * the price at the end edge, then one line about it and any badges. Categories sit beside their rows from 1024 px
+	 * (or above them, in two columns of rows with the Two columns layout). The owner writes every price.
 	 */
-	:where(.menu--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.menu--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.menu--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.menu--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+
+	.menu { --menu-rule: var(--so-color-border); padding-block: var(--so-space-section); align-content: center; }
+	.menu--tone-inverse { --menu-rule: color-mix(in srgb, currentColor 24%, transparent); }
+	.menu__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
-	:where(.menu--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.menu__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 40rem; min-width: 0; }
+	.menu__eyebrow, .menu__category {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.menu--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.menu__eyebrow::before, .menu__category::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.menu__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
+	.menu__lead { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
+	:where(.menu--tone-inverse) .menu__lead { color: color-mix(in srgb, currentColor 84%, transparent); }
+
+	.menu__group { display: grid; align-content: start; gap: var(--so-space-md); min-width: 0; }
+	.menu__category { align-self: start; padding-block-start: var(--so-space-md); }
+	.menu__items { margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--menu-rule); min-width: 0; }
+	.menu__item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
+		row-gap: var(--so-space-2xs);
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid var(--menu-rule);
+	}
+	/* The name runs on into a dotted leader that ends at the price. */
+	.menu__name {
+		display: flex;
+		align-items: flex-end;
+		grid-column: 1;
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-body-line-height);
+		overflow-wrap: anywhere;
+	}
+	.menu__name::after {
+		content: '';
+		flex: 1 0 1.5rem;
+		margin-inline: var(--so-space-xs) 0;
+		margin-block-end: 0.35em;
+		border-block-end: 2px dotted color-mix(in srgb, currentColor 38%, transparent);
+	}
+	/* A service with no price has no leader to it. */
+	:where(.menu__item:not(:has(.menu__price))) .menu__name::after { display: none; }
+	.menu__price {
+		grid-column: 2;
+		grid-row: 1;
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-stat-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		font-variant-numeric: tabular-nums;
+		text-align: end;
+	}
+	.menu__description { grid-column: 1 / -1; max-width: 40em; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); }
+	:where(.menu--tone-inverse) .menu__description { color: color-mix(in srgb, currentColor 78%, transparent); }
+	.menu__badges { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--so-space-2xs) var(--so-space-xs); margin: 0; padding: 0; list-style: none; }
+	.menu__badge {
+		padding: 0.1em var(--so-space-xs);
+		border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+		border-radius: var(--so-radius-sm);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.menu__note { max-width: 40em; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); }
+	:where(.menu--tone-inverse) .menu__note { color: color-mix(in srgb, currentColor 78%, transparent); }
+
+	@media (min-width: 768px) {
+		:where(.menu--layout-columns) .menu__items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); border-block-end: 0; }
+		:where(.menu--layout-columns) .menu__item { border-block-end: 0; }
+		/* The last row of each column closes the list. */
+		:where(.menu--layout-columns) .menu__item:where(:nth-last-child(-n + 2)) { border-block-end: 1px solid var(--menu-rule); }
+	}
+	@media (min-width: 1024px) {
+		:where(.menu:not(.menu--layout-columns)) .menu__group {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.menu:not(.menu--layout-columns)) .menu__category { grid-column: 1 / span 4; }
+		:where(.menu:not(.menu--layout-columns)) .menu__items { grid-column: 5 / -1; }
+		:where(.menu:not(.menu--layout-columns)) .menu__items:where(:only-child) { grid-column: 1 / span 9; }
+	}
+	@media (forced-colors: active) { .menu__eyebrow::before, .menu__category::before { background: Highlight; } }
 </style>

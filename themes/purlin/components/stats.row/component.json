@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "At a glance",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
+			"default": "The business in a few facts",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -95,31 +95,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"value": "6",
+					"unit": "days",
+					"label": "Open each week",
+					"context": "Monday to Saturday"
 				},
 				{
 					"id": "item-2",
-					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"value": "7:30",
+					"unit": "am",
+					"label": "Phones answered from",
+					"context": "On weekdays"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
+					"value": "5",
 					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"label": "Core services",
+					"context": "Drains, leaks, hot water, bathrooms, heating"
 				},
 				{
 					"id": "item-4",
-					"value": "4",
-					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"value": "1",
+					"unit": "team",
+					"label": "Local and independent",
+					"context": "Based in Harbour Bay"
 				}
 			],
 			"max": 8,
@@ -129,7 +129,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "Hours and service area can change, so call to check before you travel.",
 			"multiline": true,
 			"sampleDefault": true
 		}

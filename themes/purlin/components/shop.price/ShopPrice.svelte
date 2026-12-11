@@ -26,3 +26,17 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	/*
+	 * Purlin's price: Space Grotesk at the size of a card heading, figures on tabular digits (the runtime's), the
+	 * regular price struck through beside it in the body size and the muted colour.
+	 */
+	.product-price {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.product-price) :global(.shop-price__was) { font-size: var(--so-text-body-size); }
+</style>

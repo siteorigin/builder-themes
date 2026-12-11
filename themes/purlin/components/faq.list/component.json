@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Questions we get asked",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Short answers to what people ask before they book. Not here? Give us a call.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -101,13 +101,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "How do I book a visit?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Call or send a message with what is going on. We confirm a time with you before we come out."
 								}
 							]
 						}
@@ -115,13 +115,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second question?",
+					"question": "What areas do you cover?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
+									"text": "Harbour Bay and the nearby suburbs. If you are not sure, ask and we will tell you."
 								}
 							]
 						}
@@ -129,13 +129,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third question?",
+					"question": "What should I have ready when you arrive?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the third question."
+									"text": "Clear access to the problem, and anything you have noticed about it. Photos sent ahead help."
 								}
 							]
 						}
@@ -143,13 +143,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth question?",
+					"question": "How will I know what the job costs?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fourth question."
+									"text": "We explain the work and the price before we start, and ask before anything is added."
 								}
 							]
 						}
@@ -157,13 +157,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Fifth question?",
+					"question": "Who do I talk to if something is not right?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fifth question."
+									"text": "Call us. We will come back and put it right."
 								}
 							]
 						}

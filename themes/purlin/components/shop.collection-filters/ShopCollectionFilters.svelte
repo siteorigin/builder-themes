@@ -27,3 +27,18 @@
 		<ShopHint needs="Product grid (showing a collection)" />
 	{/if}
 </div>
+
+<style>
+	/*
+	 * Purlin's filters: sort and filter groups as plain stacked fields, each group's name in small uppercase Space
+	 * Grotesk like an eyebrow, the counts muted, squared controls at 44px (the runtime's, on the theme's tokens).
+	 */
+	.collection-filters { min-width: 0; }
+	:where(.collection-filters) :global(.shop-filters__legend) {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.collection-filters) :global(.shop-filters__sort label) { font-family: var(--so-text-h3-family); font-size: var(--so-text-small-size); }
+</style>

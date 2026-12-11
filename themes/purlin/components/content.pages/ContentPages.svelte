@@ -104,21 +104,109 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's page index: ruled rows of links rather than cards. Each page is a hairline, its title with an arrow at the
+	 * end edge, the description under it and, when the page has a picture, a squared 3:2 frame above. The whole row is
+	 * the link.
 	 */
-	:where(.page-list--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.page-list--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.page-list--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.page-list--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --page-list-rule: color-mix(in srgb, currentColor 24%, transparent); --page-list-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	.page-list { padding-block: var(--so-space-section); }
+	.page-list__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		min-width: 0;
 	}
-	:where(.page-list--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.page-list__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
+	.page-list__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.page-list--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.page-list__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.page-list__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
+	.page-list__lead {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--page-list-quiet, var(--so-color-muted));
+	}
+
+	:where(.page-list__filter) :global(.so-filter__pill) { border-radius: var(--so-radius-sm); }
+	.page-list__cards { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--so-space-xl); margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--page-list-rule, var(--so-color-border)); }
+	.page-list__card {
+		position: relative;
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-block: var(--so-space-md) var(--so-space-lg);
+		border-block-start: 1px solid var(--page-list-rule, var(--so-color-border));
+	}
+	.page-list__card::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; width: 2.5rem; height: 3px; background: var(--so-surface-ink, var(--so-color-brand)); }
+	:where(.page-list__card) :global(.page-list__image) { width: 100%; aspect-ratio: 3 / 2; margin-block-end: var(--so-space-xs); object-fit: cover; border-radius: var(--so-radius-md); }
+	:where(.page-list__card) :global(a.page-list__title) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-sm);
+		min-height: 44px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration: none;
+		color: inherit;
+	}
+	/* The title's link covers the whole row. */
+	:where(.page-list__card) :global(a.page-list__title)::before { content: ''; position: absolute; inset: 0; }
+	:where(.page-list__card) :global(a.page-list__title)::after {
+		content: '\2192';
+		content: '\2192' / '';
+		flex: none;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(:dir(rtl) .page-list__card) :global(a.page-list__title)::after { transform: scaleX(-1); }
+	.page-list__text {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--page-list-quiet, var(--so-color-muted));
+		max-width: 34em;
+		margin-block-start: calc(-1 * var(--so-space-xs));
+	}
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		:where(.page-list__card) :global(a.page-list__title) { transition: color 150ms ease; }
+	}
+	@media (hover: hover) {
+		:where(.page-list__card:hover) :global(a.page-list__title) { color: var(--so-surface-ink, var(--so-color-brand)); }
+	}
+	@media (min-width: 768px) {
+		.page-list__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1024px) {
+		:where(.page-list--layout-default) .page-list__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	}
+	@media (forced-colors: active) { .page-list__eyebrow::before, .page-list__card::before { background: Highlight; } }
 </style>

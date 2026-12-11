@@ -11,10 +11,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'What we do',
+		heading = 'Plumbing for homes and small businesses',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Tell us what is wrong and we will book a time to look at it.',
 		items,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -74,42 +74,115 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * Purlin's service grid: hairline-ruled cells rather than cards. Each service sits under its own rule with a short
+	 * brand tab at its start, a line icon (or a picture), the title and a line of copy. Sticky split turns it into ruled
+	 * rows beside a pinned heading.
 	 */
-	:where(.features--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.features--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.features--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.features--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --features-rule: color-mix(in srgb, currentColor 24%, transparent); --features-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	.features { padding-block: var(--so-space-section); }
+	.features__inner {
+		display: grid;
+		row-gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		min-width: 0;
 	}
-	:where(.features--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.features__inner { --features-split: 5; }
+	.features__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
+	.features__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.features--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.features__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.features__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
-	/*
-	 * The Container's split, in the sticky-split layout: how many of twelve columns the heading takes beside the
-	 * cards. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.features__inner) {
-		--features-split: 5;
+	.features__lead {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--features-quiet, var(--so-color-muted));
 	}
+
+	.features__grid { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--so-space-lg); margin: 0; padding: 0; list-style: none; border-block-end: 1px solid var(--features-rule, var(--so-color-border)); }
+	.features__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-block: var(--so-space-lg) var(--so-space-xl);
+		border-block-start: 1px solid var(--features-rule, var(--so-color-border));
+	}
+	.features__card::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; width: 2.5rem; height: 3px; background: var(--so-surface-ink, var(--so-color-brand)); }
+	:where(.features__card) :global(.features__icon) { width: 1.75rem; height: 1.75rem; margin-block-end: var(--so-space-xs); color: var(--so-surface-ink, var(--so-color-brand)); }
+	:where(.features__card) :global(.features__image) { width: 100%; aspect-ratio: 3 / 2; margin-block-end: var(--so-space-xs); object-fit: cover; border-radius: var(--so-radius-md); }
+	.features__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.features__text {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--features-quiet, var(--so-color-muted));
+		max-width: 34em;
+	}
+	:where(.features__card) :global(.features__link) { padding-block: var(--so-space-sm); padding-inline: 0; margin-block-start: auto; }
+
 	@media (min-width: 768px) {
-		:where(.features--layout-sticky-split .features__inner) {
+		.features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		:where(.features--layout-sticky-split) .features__inner {
+			--features-columns: 12;
+			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
+			--features-line: calc(var(--features-span) + 1);
+			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.features--layout-sticky-split) .features__intro { grid-row: 1; grid-column: 1 / var(--features-line); position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
+		:where(.features--layout-sticky-split) .features__grid { grid-row: 1; grid-column: var(--features-line) / -1; grid-template-columns: minmax(0, 1fr); }
+		:where(.features--layout-sticky-split) .features__card {
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: 3rem minmax(0, 1fr);
+			align-items: start;
+			justify-items: start;
+			column-gap: var(--so-space-md);
+			row-gap: var(--so-space-xs);
 		}
-		:where(.features--layout-sticky-split .features__inner > .features__intro) {
-			grid-column: span var(--features-split);
-			min-width: 0;
-		}
-		:where(.features--layout-sticky-split .features__inner > .features__grid) {
-			grid-column: span calc(12 - var(--features-split));
-			min-width: 0;
-		}
+		:where(.features--layout-sticky-split) .features__title,
+		:where(.features--layout-sticky-split) .features__text { grid-column: 2; }
+		:where(.features--layout-sticky-split .features__card) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 3; margin-block-end: 0; }
+		:where(.features--layout-sticky-split .features__card) > :global(.features__image) { grid-column: 1 / -1; max-width: 28rem; }
+		:where(.features--layout-sticky-split .features__card) > :global(.features__link) { grid-column: 2; margin-block-start: 0; }
 	}
+	@media (min-width: 1024px) {
+		:where(.features--layout-default) .features__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		:where(.features--layout-four-columns) .features__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+		:where(.features--layout-sticky-split) .features__inner { --features-columns: max(2, var(--so-grid-columns)); }
+	}
+	@media (forced-colors: active) { .features__eyebrow::before, .features__card::before { background: Highlight; } }
 </style>

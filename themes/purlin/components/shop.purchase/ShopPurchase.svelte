@@ -28,3 +28,13 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	/*
+	 * Purlin's purchase row: a squared quantity stepper beside the primary button, the stock line above it small and in
+	 * Space Grotesk. The runtime draws the controls on the theme's tokens: 3px corners, a hairline edge, 44px targets.
+	 */
+	.product-purchase { max-width: 32rem; }
+	:where(.product-purchase) :global(.shop-buy__stock) { font-family: var(--so-text-h3-family); font-size: var(--so-text-small-size); letter-spacing: var(--so-text-eyebrow-tracking); color: var(--so-color-muted); }
+	:where(.product-purchase) :global(.shop-buy__quantity) { font-family: var(--so-text-h3-family); }
+</style>

@@ -527,21 +527,188 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's signup: a squared band, hairline-ruled. The offer (marked eyebrow, heading, a line of copy) at the start
+	 * and the form beside it from 56rem of the block's own width: the fields in a row with the button at the end,
+	 * stacked below that. Until the form is connected the button is a quiet neutral and a plain note says so. The
+	 * base stylesheet leaves the form's own classes to the component.
 	 */
-	:where(.so-form--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
-	}
-	:where(.so-form--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
+	:where(.so-form--tone-default) { background-color: var(--so-color-surface); color: var(--so-color-text); }
+	:where(.so-form--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.so-form--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+
+	.so-form {
+		/* The colours the form's controls are drawn in; a tone below retones them. */
+		--so-form-ink: var(--so-color-text);
+		--so-form-muted: var(--so-color-muted);
+		--so-form-field: var(--so-color-background);
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 80%, transparent);
+		--so-form-raised: color-mix(in srgb, var(--so-color-text) 7%, var(--so-color-surface));
+		--so-form-tick: var(--so-color-brand);
+		--so-form-error: var(--so-color-error);
+		container: so-form / inline-size;
+		width: 100%;
+		min-width: 0;
+		border-radius: var(--so-radius-lg);
+		color: var(--so-form-ink);
+	}
+	.so-form:where(.so-form--tone-default) { border: 1px solid var(--so-color-border); }
+	.so-form:where(.so-form--tone-muted) { --so-form-field: var(--so-color-surface); --so-form-raised: color-mix(in srgb, var(--so-color-text) 7%, var(--so-color-surface-alt)); }
+	.so-form:where(.so-form--tone-inverse) {
+		--so-form-ink: var(--so-color-on-inverse);
+		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 50%, transparent);
+		--so-form-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		--so-form-raised: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
+		--so-form-tick: var(--so-color-on-inverse);
+		--so-form-error: var(--so-color-error-on-inverse);
+		color-scheme: dark;
+	}
+
+	.so-form__inner { display: grid; gap: var(--so-space-md); padding: var(--so-space-lg); }
+	.so-form__intro { display: grid; align-content: start; gap: var(--so-space-xs); min-width: 0; }
+	.so-form__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.so-form__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.so-form__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	.so-form__lead { max-width: 32em; color: var(--so-form-muted); }
+
+	/* The fields, the button and the notice wrap on one line each way: a field takes the row, the button follows it. */
+	.so-form__form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--so-space-sm); min-width: 0; margin: 0; }
+	.so-form__field { display: grid; flex: 1 1 100%; gap: var(--so-space-xs); min-width: 0; margin: 0; }
+	.so-form__label {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-form-ink);
+	}
+	.so-form__label:where(legend) { padding: 0; margin-block-end: var(--so-space-xs); }
+	.so-form__required { margin-inline-start: var(--so-space-xs); color: var(--so-form-muted); }
+	.so-form__control {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		min-height: 48px;
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-md);
+		background: var(--so-form-field);
+		color: var(--so-form-ink);
+		font: inherit;
+	}
+	.so-form__control::placeholder { color: var(--so-form-muted); opacity: 0.85; }
+	.so-form__control:where(textarea) { min-height: calc(5lh + 2 * var(--so-space-xs) + 2px); resize: vertical; }
+	.so-form__control:where(:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+	.so-form__control:where([readonly], :disabled) { background-color: var(--so-form-raised); }
+	.so-form__control:where([aria-invalid='true']) { border-color: var(--so-form-error); box-shadow: inset 0 0 0 1px var(--so-form-error); }
+	.so-form__control:where([type='email'], [type='tel'], [type='url']) { direction: ltr; }
+	.so-form__control:where([type='file']) { cursor: pointer; }
+	.so-form__control:where([type='file'])::file-selector-button {
+		margin-inline-end: var(--so-space-sm);
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-raised);
+		color: var(--so-form-ink);
+		font: inherit;
+		cursor: pointer;
+	}
+	@media (hover: hover) {
+		.so-form__control:where(:hover:not([readonly], :disabled, [aria-invalid='true'])) { border-color: var(--so-form-edge-hover); }
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.so-form__control { transition: border-color 150ms ease; }
+	}
+	.so-form__hint, .so-form__error { margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+	.so-form__hint { color: var(--so-form-muted); }
+	.so-form__error { max-width: 34em; font-weight: var(--so-text-eyebrow-weight); color: var(--so-form-error); }
+
+	/* A question with choices: a group of rows, each at least 44px tall, the whole row the target. */
+	.so-form__choices { flex-basis: 100%; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+	.so-form__option { position: relative; display: flex; align-items: center; gap: var(--so-space-sm); min-height: 44px; cursor: pointer; }
+	.so-form__toggle { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--so-form-tick); cursor: inherit; }
+	.so-form__option-text { min-width: 0; }
+	.so-form__field:where(:has(> .so-form__control:where(textarea))) { flex-basis: 100%; }
+
+	/* The spam trap is off the start edge (off the end, a right-to-left page would scroll to it) and takes no room. */
+	.so-form__trap { position: absolute; inset-inline-start: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+	/* The notice about privacy sits under the row, small and quiet. */
+	:where(.so-form__form) > :global(.so-form__privacy) { order: 3; flex: 1 0 100%; margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-form-muted); }
+	:where(.so-form__form) > :global(.so-form__privacy) :global(p) { margin: 0; }
+	.so-form__actions { order: 2; display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: var(--so-space-sm); }
+	.so-form__send { width: 100%; justify-content: center; }
+	/* Not connected yet: a quiet neutral button rather than a faded brand one, so it never competes with the heading. */
+	.so-form__send:where(:disabled) {
+		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 7%, transparent);
+		--so-btn-bg-hover: var(--so-btn-bg);
+		--so-btn-fg: var(--so-form-muted);
+		border-color: color-mix(in srgb, var(--so-form-ink) 16%, transparent);
+		background: var(--so-btn-bg);
+		color: var(--so-btn-fg);
+		cursor: not-allowed;
+		box-shadow: none;
+	}
+	.so-form__send:where([aria-disabled='true']) { cursor: progress; }
+
+	/* What the form says of itself: why it cannot send yet (a small amber square marks the note), how sending went. */
+	.so-form__messages { display: grid; gap: var(--so-space-xs); min-width: 0; }
+	.so-form__status { display: flex; align-items: flex-start; gap: var(--so-space-xs); max-width: 38em; margin: 0; }
+	.so-form__status:where(.so-form__status--setup, .so-form__status--sending) { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-form-muted); }
+	.so-form__status:where(.so-form__status--setup:not(:empty))::before {
+		content: '';
+		flex: none;
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-block-start: calc((1lh - 0.5rem) / 2);
+		background: var(--so-color-accent);
+	}
+	.so-form__status:where(.so-form__status--sent, .so-form__status--error) { font-weight: var(--so-text-eyebrow-weight); }
+	.so-form__status:where(.so-form__status--error) { color: var(--so-form-error); }
+
+	/* From 36rem of the block's own width the fields sit in a row with the button at the end, stacked below that. */
+	@container so-form (min-width: 36rem) {
+		.so-form__inner { padding: var(--so-space-xl); }
+		.so-form__field { flex: 1 1 14rem; }
+		.so-form__field:where(:has(> .so-form__control:where(textarea))) { flex-basis: 100%; }
+		.so-form__actions { flex: 0 0 auto; /* level with the field's control, under its label */ margin-block-start: calc(var(--so-text-small-size) * var(--so-text-small-line-height) + var(--so-space-xs)); }
+		.so-form__send { width: auto; }
+	}
+	@container so-form (min-width: 56rem) {
+		.so-form__inner:where(:has(> .so-form__intro)) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: center;
+		}
+		:where(.so-form__inner:has(> .so-form__intro)) > .so-form__intro { grid-row: 1 / span 2; }
+		:where(.so-form__inner:has(> .so-form__intro)) > .so-form__form,
+		:where(.so-form__inner:has(> .so-form__intro)) > .so-form__messages { grid-column: 2; }
 	}
 </style>

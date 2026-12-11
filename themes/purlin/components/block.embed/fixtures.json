@@ -19,5 +19,25 @@
 			"size": "fixed",
 			"height": 320
 		}
+	},
+	"card-captioned": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"caption": "A caption that says what the embedded content is."
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"dark-captioned": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"caption": "A caption that says what the embedded content is."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

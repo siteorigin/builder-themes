@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "On the job",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What happens when we arrive",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every visit follows the same short routine.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -101,8 +102,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "We look first",
+					"description": "We find the fault before we touch anything, and show you where it is.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -110,8 +111,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "We quote the work",
+					"description": "You get the price and the time it will take before we start.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -119,8 +120,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "We fix it and clean up",
+					"description": "The repair is tested and the work area left as we found it.",
 					"image": {
 						"assetId": null,
 						"alt": ""

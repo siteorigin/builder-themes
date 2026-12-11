@@ -225,5 +225,182 @@
 			"lead": "A sentence or two that introduces this section.",
 			"images": []
 		}
+	},
+	"six-pictures": {
+		"props": {
+			"eyebrow": "Recent work",
+			"heading": "Jobs we have finished",
+			"lead": "",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "Tools beside a copper pipe joint"
+					},
+					"caption": "Under-sink repair",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
+					},
+					"caption": "New mixer tap",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:harbour-team",
+						"alt": "A work van on a quiet street"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"six-pictures-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Recent work",
+			"heading": "Jobs we have finished",
+			"lead": "",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:harbour-hero",
+						"alt": "Tools beside a copper pipe joint"
+					},
+					"caption": "Under-sink repair",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
+					},
+					"caption": "New mixer tap",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:harbour-team",
+						"alt": "A work van on a quiet street"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

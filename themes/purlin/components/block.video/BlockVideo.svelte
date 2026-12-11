@@ -38,26 +38,38 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's video: a squared 16:9 frame (the runtime's player, or its Play button over the poster until a visitor
+	 * presses it) and a plain caption set off by a hairline. The card tone is a squared panel; the dark tone sets the
+	 * frame in the dark ground. The frame's corners come from the radius token, set smaller here.
 	 */
-	:where(.video-block--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
-	}
-	:where(.video-block--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
+	:where(.video-block--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.video-block--tone-card) { background-color: var(--so-color-surface); color: var(--so-color-text); }
 	:where(.video-block--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .video-block--empty {
-		display: none !important;
+
+	.video-block {
+		--so-radius-lg: var(--so-radius-sm);
+		display: grid;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		margin: 0;
 	}
+	.video-block:where(.video-block--tone-card, .video-block--tone-inverse) { padding: var(--so-space-sm); }
+	.video-block:where(.video-block--tone-card) { border: 1px solid var(--so-color-border); }
+	.video-block__caption {
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid var(--so-color-border);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.video-block--tone-inverse) .video-block__caption { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); color: color-mix(in srgb, currentColor 78%, transparent); }
 </style>

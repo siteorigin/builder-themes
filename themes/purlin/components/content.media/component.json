@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "About the work",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A local plumber who does the job properly",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,15 +72,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Harbour Plumbing is a small team based in Harbour Bay. We explain what is wrong in plain words, agree the work before we start, and leave the site tidy."
 						}
 					]
 				}
@@ -103,15 +96,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "A clear quote before work begins"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Questions answered in plain words"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "The site left clean and tidy"
 				}
 			],
 			"max": 6,

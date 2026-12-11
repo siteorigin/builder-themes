@@ -98,21 +98,80 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's product grid: a catalogue, not a storefront. A heading and a line of copy at the start, then the cards
+	 * in a grid with a hairline above each, squared pictures and prices in Space Grotesk. Two columns on a phone, three
+	 * from tablet (two or four by option). The runtime draws the cards on the theme's tokens; the tokens it reads are set
+	 * here so a card title takes the heading face and a badge is square, not a pill.
 	 */
-	:where(.product-grid--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
-	}
-	:where(.product-grid--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
+	:where(.product-grid--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.product-grid--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.product-grid--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+
+	.product-grid {
+		--so-radius-pill: var(--so-radius-sm);
+		--so-text-card-title-family: var(--so-text-h3-family);
+		--so-text-card-title-size: var(--so-text-lead-size);
+		--so-text-card-title-line-height: 1.25;
+		--so-text-card-title-weight: var(--so-text-h3-weight);
+		--so-text-card-title-tracking: var(--so-text-h3-tracking);
+		padding-block: var(--so-space-section);
+	}
+	.product-grid__inner {
+		display: grid;
+		gap: var(--so-space-sm);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.product-grid__heading {
+		max-width: 22em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.product-grid__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
+	:where(.product-grid--tone-inverse) .product-grid__lead { color: color-mix(in srgb, currentColor 82%, transparent); }
+	.product-grid__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-lg) var(--so-space-md);
+		margin: var(--so-space-md) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	.product-grid__grid:where(:first-child) { margin-block-start: 0; }
+	.product-grid__grid > li { min-width: 0; padding-block-start: var(--so-space-sm); border-block-start: 1px solid var(--so-color-border); }
+	:where(.product-grid--tone-inverse) .product-grid__grid > li { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); }
+	:where(.product-grid__grid) :global(.shop-price) { font-family: var(--so-text-h3-family); letter-spacing: var(--so-text-h3-tracking); }
+	:where(.product-grid__grid) :global(.shop-card__image) { border: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+	:where(.product-grid__grid) :global(.shop-card__badge) {
+		font-family: var(--so-text-eyebrow-family);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.product-grid__more { justify-self: start; margin-block-start: var(--so-space-sm); }
+	.product-grid__status { margin: 0; font-size: var(--so-text-small-size); color: var(--so-color-muted); }
+	.product-grid__status:where(:empty) { display: none; }
+	:where(.product-grid--tone-inverse) .product-grid__status { color: color-mix(in srgb, currentColor 78%, transparent); }
+	@media (min-width: 768px) {
+		.product-grid__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-space-lg); }
+		:where(.product-grid--layout-two-columns) .product-grid__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (min-width: 1024px) {
+		:where(.product-grid--layout-four-columns) .product-grid__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+	@media (max-width: 479.98px) {
+		.product-grid__more { justify-self: stretch; }
 	}
 </style>

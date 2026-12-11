@@ -39,26 +39,39 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's map: a squared frame (the runtime's street plan until a visitor presses Show map), the address and a
+	 * directions link under it, and a plain caption set off by a hairline. The card tone is a squared panel; the dark
+	 * tone sets the map in the dark ground. The frame's corners come from the radius token, set smaller here.
 	 */
-	:where(.map-block--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
-	}
-	:where(.map-block--tone-card) {
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
-	}
+	:where(.map-block--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.map-block--tone-card) { background-color: var(--so-color-surface); color: var(--so-color-text); }
 	:where(.map-block--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .map-block--empty {
-		display: none !important;
+
+	.map-block {
+		--so-radius-lg: var(--so-radius-sm);
+		display: grid;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		margin: 0;
 	}
+	.map-block:where(.map-block--tone-card, .map-block--tone-inverse) { padding: var(--so-space-sm); }
+	.map-block:where(.map-block--tone-card) { border: 1px solid var(--so-color-border); }
+	.map-block__caption {
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid var(--so-color-border);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	:where(.map-block--tone-inverse) .map-block__caption { border-block-start-color: color-mix(in srgb, currentColor 22%, transparent); color: color-mix(in srgb, currentColor 78%, transparent); }
+	:where(.map-block) :global(.so-map__directions) { font-family: var(--so-text-h3-family); }
 </style>

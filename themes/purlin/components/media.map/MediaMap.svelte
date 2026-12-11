@@ -52,21 +52,65 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's map: the heading and any plain words at the start edge, the runtime's map beside them from 1024 px (the
+	 * section grid, four columns and eight), stacked below.
 	 */
-	:where(.map-section--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.map-section--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.map-section--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.map-section--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.map-section) {
+		--map-section-rule: var(--so-color-border);
+		--map-section-quiet: var(--so-color-muted);
+		--map-section-field: var(--so-color-surface);
 	}
-	:where(.map-section--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.map-section {
+		padding-block: var(--so-space-section);
 	}
 	:where(.map-section--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--map-section-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--map-section-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--map-section-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
+	.map-section__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.map-section__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 44rem; }
+	.map-section__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.map-section__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.map-section__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.map-section__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--map-section-quiet); text-wrap: pretty; }
+
+	/* Where we are: the words at the start edge and the map beside them from 1024 px, on the site grid. */
+	:where(.map-section__inner) > :global(.map-section__map) { min-width: 0; }
+	@media (min-width: 1024px) {
+		.map-section__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
+		.map-section__intro { grid-column: 1 / span 4; }
+		:where(.map-section__inner) > :global(.map-section__map) { grid-column: 5 / -1; }
+		.map-section__intro:where(:only-child) { grid-column: 1 / -1; }
+		:where(.map-section__inner) > :global(.map-section__map:where(:only-child)) { grid-column: 1 / -1; }
+	}
+	@media (forced-colors: active) { .map-section__eyebrow::before { background: Highlight; } }
 </style>

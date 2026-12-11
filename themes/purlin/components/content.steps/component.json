@@ -19,13 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "How it works",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From first call to finished job",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -65,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Four steps, and you know what is happening at each one.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -97,27 +98,27 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"icon": "phone",
+					"title": "Call or message",
+					"description": "Tell us what is wrong and where you are."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"icon": "calendar-check",
+					"title": "We book a visit",
+					"description": "We agree a time that suits you."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"icon": "wrench",
+					"title": "Quote, then work",
+					"description": "You hear the price before we begin."
 				},
 				{
 					"id": "item-4",
 					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"title": "Checked and tidied",
+					"description": "We test the repair and clear up after ourselves."
 				}
 			],
 			"max": 6,

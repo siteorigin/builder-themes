@@ -209,5 +209,119 @@
 			"heading": "A heading for this section",
 			"items": []
 		}
+	},
+	"with-pictures": {
+		"props": {
+			"eyebrow": "Explore",
+			"heading": "Find your way around",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Services",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Bathrooms",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/bathrooms"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Contact",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"rows-only": {
+		"props": {
+			"eyebrow": "Explore",
+			"heading": "Find your way around",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Services",
+					"description": "What we do, job by job.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "Bathrooms",
+					"description": "Renovations from start to finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/bathrooms"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Hot water",
+					"description": "Repair or replace.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/hot-water"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Contact",
+					"description": "How to reach us.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
 	}
 }

@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence that says what this page covers.",
+			"default": "A sentence on what this page covers and who it is for.",
 			"multiline": true,
 			"sampleDefault": true
 		},

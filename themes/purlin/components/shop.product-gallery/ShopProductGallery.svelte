@@ -28,3 +28,12 @@
 		<ShopHint needs="Product details" />
 	{/if}
 </div>
+
+<style>
+	/*
+	 * Purlin's gallery: a squared 4:3 frame with a hairline edge, thumbnails in a row (or a column beside it), each
+	 * squared. The runtime reads the frame's shape from --so-shop-gallery-ratio.
+	 */
+	.product-gallery { --so-shop-gallery-ratio: 4 / 3; min-width: 0; }
+	:where(.product-gallery) :global(.shop-gallery__image) { border: 1px solid var(--so-color-border); }
+</style>

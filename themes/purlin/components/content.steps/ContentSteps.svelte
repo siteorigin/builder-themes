@@ -10,10 +10,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How it works',
+		heading = 'From first call to finished job',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Four steps, and you know what is happening at each one.',
 		steps,
 		actionLabel = '',
 		actionLink = null,
@@ -73,21 +73,118 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's process steps: numbered along one hairline. Each step sits under its own rule with a brand tab, a big
+	 * Space Grotesk numeral (drawn by a CSS counter, so the list's own numbering is not read twice) and the step's icon
+	 * at the end. The split layout pins the heading and stacks the steps as ruled rows beside it.
 	 */
-	:where(.steps--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.steps--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.steps--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.steps--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --steps-rule: color-mix(in srgb, currentColor 24%, transparent); --steps-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	.steps { padding-block: var(--so-space-section); }
+	.steps__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		min-width: 0;
 	}
-	:where(.steps--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.steps__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
+	.steps__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.steps--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.steps__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.steps__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
+	.steps__lead {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--steps-quiet, var(--so-color-muted));
+	}
+
+	.steps__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin: 0; padding: 0; list-style: none; counter-reset: step; }
+	.steps__step {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-content: start;
+		align-items: start;
+		row-gap: var(--so-space-xs);
+		min-width: 0;
+		padding-block: var(--so-space-lg);
+		padding-inline-end: var(--so-space-lg);
+		border-block-start: 1px solid var(--steps-rule, var(--so-color-border));
+		counter-increment: step;
+	}
+	.steps__step::before {
+		content: counter(step, decimal-leading-zero);
+		content: counter(step, decimal-leading-zero) / '';
+		grid-column: 1;
+		margin-block-end: var(--so-space-sm);
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		font-weight: var(--so-text-stat-weight);
+		line-height: var(--so-text-stat-line-height);
+		letter-spacing: 0;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.steps__step::after { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; width: 2.5rem; height: 3px; background: var(--so-surface-ink, var(--so-color-brand)); }
+	.steps__marker { grid-column: 2; grid-row: 1; display: grid; place-items: center; width: 2rem; height: 2rem; color: var(--so-surface-ink, var(--so-color-brand)); }
+	:where(.steps__marker) :global(.so-icon) { width: 1.5rem; height: 1.5rem; }
+	.steps__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		grid-column: 1 / -1;
+		text-wrap: balance;
+	}
+	.steps__text {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--steps-quiet, var(--so-color-muted));
+		grid-column: 1 / -1;
+		max-width: 30em;
+	}
+	:where(.steps__inner) :global(.steps__action) { justify-self: start; }
+
+	@media (min-width: 1024px) {
+		:where(.steps--layout-split) .steps__inner {
+			--steps-columns: max(2, var(--so-grid-columns));
+			--steps-span: round(max(1, min(var(--steps-columns) - 1, var(--steps-columns) * 4 / 12)), 1);
+			--steps-line: calc(var(--steps-span) + 1);
+			grid-template-columns: repeat(var(--steps-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.steps--layout-split) .steps__intro { grid-row: 1 / span 2; grid-column: 1 / var(--steps-line); position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
+		:where(.steps--layout-split) .steps__list { grid-column: var(--steps-line) / -1; grid-template-columns: minmax(0, 1fr); }
+		:where(.steps--layout-split) .steps__action { grid-column: var(--steps-line) / -1; }
+		:where(.steps--layout-split) .steps__step { grid-template-columns: 5.5rem minmax(0, 1fr) auto; column-gap: var(--so-space-md); padding-inline-end: 0; }
+		:where(.steps--layout-split) .steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; }
+		:where(.steps--layout-split) .steps__title { grid-column: 2; grid-row: 1; }
+		:where(.steps--layout-split) .steps__marker { grid-column: 3; grid-row: 1; }
+		:where(.steps--layout-split) .steps__text { grid-column: 2 / -1; grid-row: 2; }
+	}
+	@media (forced-colors: active) { .steps__eyebrow::before, .steps__step::after { background: Highlight; } }
 </style>

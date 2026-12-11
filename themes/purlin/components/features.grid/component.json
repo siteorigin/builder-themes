@@ -18,12 +18,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "What we do",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Plumbing for homes and small businesses",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +62,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Tell us what is wrong and we will book a time to look at it.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -114,13 +115,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "droplet",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Blocked drains",
+					"description": "Sinks, toilets and outside drains cleared, with the cause explained.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -129,13 +130,13 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "wrench",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Leak repair",
+					"description": "Taps, pipes and joints found and fixed.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -144,13 +145,13 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "flame",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -159,13 +160,13 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "bath",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -174,13 +175,13 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "sparkles",
+					"icon": "thermometer",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Heating",
+					"description": "Radiators, boilers and servicing before the cold sets in.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -189,13 +190,13 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "sparkles",
+					"icon": "alarm-clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
+					"title": "Urgent callouts",
+					"description": "When a pipe lets go, call and we will tell you when we can be there.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",

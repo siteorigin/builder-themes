@@ -24,7 +24,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Contact details",
+			"default": "How to reach us",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -63,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on the best way to reach you and how soon you reply.",
+			"default": "Calling is the quickest way to reach us. If we miss you, leave a message.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -100,6 +100,16 @@
 			"default": [
 				{
 					"id": "item-1",
+					"icon": "phone",
+					"label": "Call us",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-2",
 					"icon": "mail",
 					"label": "Email",
 					"value": "hello@example.com",
@@ -109,20 +119,10 @@
 					}
 				},
 				{
-					"id": "item-2",
-					"icon": "phone",
-					"label": "Phone",
-					"value": "+1 555 0134",
-					"link": {
-						"type": "tel",
-						"target": "+15550134"
-					}
-				},
-				{
 					"id": "item-3",
 					"icon": "map-pin",
-					"label": "Address",
-					"value": "Street address, Town",
+					"label": "Service area",
+					"value": "Harbour Bay and nearby suburbs",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -132,7 +132,7 @@
 					"id": "item-4",
 					"icon": "clock",
 					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
+					"value": "Mon to Fri, 7am to 5pm",
 					"link": {
 						"type": "none",
 						"target": ""

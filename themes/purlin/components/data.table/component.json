@@ -23,12 +23,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Service areas",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A table with named columns",
+			"default": "Where and when we visit",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,7 +73,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "What the table lists",
+			"default": "Service areas and visiting days",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
 			"sampleDefault": true
 		},
@@ -83,36 +84,35 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_area",
+						"label": "Area"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_days",
+						"label": "Visiting days"
 					},
 					{
-						"id": "col_price",
-						"label": "Price",
-						"align": "end"
+						"id": "col_notes",
+						"label": "Notes"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_area": [
 								{
-									"text": "First item"
+									"text": "Harbour Bay town"
 								}
 							],
-							"col_when": [
+							"col_days": [
 								{
-									"text": "Mondays"
+									"text": "Monday to Saturday"
 								}
 							],
-							"col_price": [
+							"col_notes": [
 								{
-									"text": "$10"
+									"text": "Most jobs can be booked within the week."
 								}
 							]
 						}
@@ -120,19 +120,19 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_area": [
 								{
-									"text": "Second item"
+									"text": "Northside"
 								}
 							],
-							"col_when": [
+							"col_days": [
 								{
-									"text": "Wednesdays"
+									"text": "Monday to Friday"
 								}
 							],
-							"col_price": [
+							"col_notes": [
 								{
-									"text": "$20"
+									"text": "Book a day ahead where you can."
 								}
 							]
 						}
@@ -140,19 +140,19 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_area": [
 								{
-									"text": "Third item"
+									"text": "Hill Road and the coast"
 								}
 							],
-							"col_when": [
+							"col_days": [
 								{
-									"text": "Saturdays"
+									"text": "Tuesday and Thursday"
 								}
 							],
-							"col_price": [
+							"col_notes": [
 								{
-									"text": "$40"
+									"text": "Call to check we can reach you."
 								}
 							]
 						}
@@ -164,7 +164,7 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": true
 		}
 	},
 	"parts": {

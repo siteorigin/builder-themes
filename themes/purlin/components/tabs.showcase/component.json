@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Our work",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What we do around the home",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Choose a job type to see how we approach it.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -143,15 +144,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First tab",
-					"icon": "pen-tool",
-					"heading": "What the first tab covers",
+					"label": "Repairs",
+					"icon": "wrench",
+					"heading": "Leaks, taps and drains",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "We look for the cause first, then repair it so it stays fixed."
 								}
 							]
 						}
@@ -168,15 +169,15 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
-					"icon": "hammer",
-					"heading": "What the second tab covers",
+					"label": "Hot water",
+					"icon": "flame",
+					"heading": "Hot water systems",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Repairs where they make sense and a clear recommendation when a replacement is better."
 								}
 							]
 						}
@@ -193,15 +194,15 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
-					"icon": "shield-check",
-					"heading": "What the third tab covers",
+					"label": "Bathrooms",
+					"icon": "bath",
+					"heading": "Bathroom plumbing",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "Fixtures, tapware and waterproofing, with one tradesperson responsible."
 								}
 							]
 						}

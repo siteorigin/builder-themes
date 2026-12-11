@@ -25,3 +25,19 @@
 <div class={['table-block', `table-block--density-${variant_density}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
 </div>
+
+<style>
+	/*
+	 * Purlin's table: the runtime's ruled table (a heavy rule under the column heads, a hairline between rows, figures
+	 * on tabular digits), with the headings and caption set in Space Grotesk. Only the table's own region scrolls.
+	 * Compact tightens the cells.
+	 */
+	.table-block { min-width: 0; max-width: 100%; }
+	:where(.table-block--density-compact) {
+		--so-table-cell-padding-block: var(--so-space-xs);
+		--so-table-cell-padding-inline: var(--so-space-sm);
+	}
+	:where(.table-block) :global(.so-table__caption) { font-family: var(--so-text-h3-family); font-size: var(--so-text-lead-size); letter-spacing: var(--so-text-h3-tracking); }
+	:where(.table-block) :global(.so-table__column-head),
+	:where(.table-block) :global(.so-table__row-head) { font-family: var(--so-text-h3-family); letter-spacing: var(--so-text-h3-tracking); }
+</style>

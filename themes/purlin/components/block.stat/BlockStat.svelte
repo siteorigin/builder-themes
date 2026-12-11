@@ -44,21 +44,70 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's figure: a hairline across the top with a short brand tab at its start, the label small above, then one
+	 * large Space Grotesk figure with its unit beside it and a footnote under. Static: no counting up.
 	 */
-	:where(.stat--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
-	}
-	:where(.stat--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
+	:where(.stat--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.stat--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.stat--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
+
+	.stat {
+		position: relative;
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid var(--stat-rule, var(--so-color-border));
+	}
+	.stat:where(.stat--tone-muted, .stat--tone-inverse) { padding-inline: var(--so-space-md); }
+	.stat:where(.stat--tone-inverse) { --stat-rule: color-mix(in srgb, currentColor 24%, transparent); --stat-tab: var(--so-color-accent); }
+	.stat::before {
+		content: '';
+		position: absolute;
+		inset-block-start: -1px;
+		inset-inline-start: 0;
+		width: 2.5rem;
+		height: 3px;
+		background: var(--stat-tab, var(--so-color-brand));
+	}
+	.stat__figure { display: grid; gap: var(--so-space-xs); margin: 0; }
+	.stat__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+	}
+	:where(.stat--tone-inverse) .stat__label { color: color-mix(in srgb, currentColor 80%, transparent); }
+	.stat__reading { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--so-space-xs); margin: 0; }
+	.stat__value {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		font-weight: var(--so-text-stat-weight);
+		line-height: var(--so-text-stat-line-height);
+		letter-spacing: var(--so-text-stat-tracking);
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+	}
+	.stat__unit {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-lead-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.stat--tone-inverse) .stat__unit { color: color-mix(in srgb, currentColor 80%, transparent); }
+	.stat__footnote { max-width: 30em; margin: 0; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); text-wrap: pretty; }
+	:where(.stat--tone-inverse) .stat__footnote { color: color-mix(in srgb, currentColor 72%, transparent); }
 </style>

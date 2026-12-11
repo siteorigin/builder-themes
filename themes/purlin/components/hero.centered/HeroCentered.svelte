@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Centered hero, plain: an eyebrow, a heading, supporting copy, up to two actions and a short note under them, with
-	 * no picture. Its layout (centred or start-aligned) is a modifier class for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Text-only hero: an eyebrow, a heading, supporting copy, up to two actions and a short note under them, with
+	 * no picture. Purlin sets it start-aligned, and its layout option centres it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -69,25 +68,74 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Purlin's text-only hero: the same language as the split hero (marked eyebrow, Space Grotesk display, start-aligned)
+	 * for a page that opens on words alone. It sits at the start edge in a reading-friendly measure and only centres
+	 * when its Layout option says so. The brand and dark tones paint the section; the base stylesheet sets the ink for
+	 * buttons and links on them.
 	 */
-	:where(.hero--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.hero--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.hero--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.hero--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	:where(.hero--tone-brand) { background-color: var(--so-color-brand); color: var(--so-color-on-brand); }
+
+	.hero { position: relative; padding-block: var(--so-space-2xl) var(--so-space-section); align-content: center; }
+	.hero__container {
+		position: relative;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
-	:where(.hero--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.hero__content { display: grid; gap: var(--so-space-md); max-width: 52rem; min-width: 0; }
+	.hero__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.hero--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.hero__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.hero__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
 	}
-	:where(.hero--tone-brand) {
-		background-color: var(--so-color-brand);
-		color: var(--so-color-on-brand);
+	.hero__lead {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
 	}
+	:where(.hero--tone-inverse, .hero--tone-brand) .hero__lead { color: color-mix(in srgb, currentColor 84%, transparent); }
+	.hero__actions { display: flex; flex-wrap: wrap; gap: var(--so-space-sm); margin-block-start: var(--so-space-sm); }
+	.hero__note {
+		max-width: 36em;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.hero--tone-inverse, .hero--tone-brand) .hero__note { color: color-mix(in srgb, currentColor 78%, transparent); }
+
+	/* Centred: the same stack, on the middle of the page. */
+	:where(.hero--layout-centered) .hero__content { justify-items: center; margin-inline: auto; text-align: center; }
+	:where(.hero--layout-centered) .hero__eyebrow { justify-content: center; }
+	:where(.hero--layout-centered) .hero__lead, :where(.hero--layout-centered) .hero__note { margin-inline: auto; }
+	:where(.hero--layout-centered) .hero__actions { justify-content: center; }
+
+	@media (max-width: 599.98px) {
+		.hero__actions { flex-direction: column; align-items: stretch; justify-self: stretch; }
+		:where(.hero__actions) :global(.so-btn) { width: 100%; }
+	}
+	@media (min-width: 1024px) {
+		.hero { padding-block: var(--so-space-3xl); }
+	}
+	@media (forced-colors: active) { .hero__eyebrow::before { background: Highlight; } }
 </style>

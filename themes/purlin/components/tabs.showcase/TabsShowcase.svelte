@@ -15,10 +15,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Our work',
+		heading = 'What we do around the home',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Choose a job type to see how we approach it.',
 		tabIcons = true,
 		tabs,
 		variant_tone = 'default',
@@ -107,41 +107,90 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * Purlin's tabbed showcase: squared tabs on one hairline, the chosen one marked by the base stylesheet's brand
+	 * underline, over a panel of copy beside a squared 3:2 picture. The row scrolls sideways when it is too long.
 	 */
-	:where(.tabs--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.tabs--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.tabs--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.tabs--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --tabs-rule: color-mix(in srgb, currentColor 24%, transparent); --tabs-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	.tabs { padding-block: var(--so-space-section); }
+	.tabs__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		min-width: 0;
 	}
-	:where(.tabs--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.tabs__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
+	.tabs__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.tabs--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.tabs__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.tabs__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
-	/*
-	 * The Panels' split: how many of twelve columns each panel's copy takes beside its picture. Plainly: side by side
-	 * from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.tabs__panels) {
-		--tabs-split: 5;
+	.tabs__lead {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--tabs-quiet, var(--so-color-muted));
 	}
+
+	.tabs__list { display: flex; flex-wrap: nowrap; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; border-block-end: 1px solid var(--tabs-rule, var(--so-color-border)); scrollbar-width: thin; column-gap: var(--so-space-sm); }
+	:where(.tabs__list) :global(.tabs__tab) {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-height: 48px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.2;
+		letter-spacing: var(--so-text-h3-tracking);
+		white-space: nowrap;
+		color: var(--tabs-quiet, var(--so-color-muted));
+	}
+	.tabs__panels { --tabs-split: 5; padding-block-start: var(--so-space-lg); min-width: 0; }
+	.tabs__panel { display: grid; row-gap: var(--so-space-lg); min-width: 0; }
+	.tabs__content { display: grid; align-content: center; justify-items: start; gap: var(--so-space-sm); min-width: 0; }
+	.tabs__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: balance;
+	}
+	:where(.tabs__content) :global(.tabs__copy) { max-width: 32em; color: var(--tabs-quiet, var(--so-color-muted)); }
+	:where(.tabs__content) :global(.tabs__action) { padding-block: var(--so-space-sm); padding-inline: 0; }
+	:where(.tabs__list) :global(.tabs__tab):where(:first-child) { margin-inline-start: calc(-1 * var(--so-space-xs)); }
+	.tabs__frame { margin: 0; min-width: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
+	:where(.tabs__frame) :global(.tabs__image) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+	:where(.tabs__frame) :global(img.tabs__image) { display: block; }
+
 	@media (min-width: 768px) {
-		:where(.tabs__panel) {
-			display: flex;
-		}
-		:where(.tabs__panel > .tabs__content) {
-			flex: var(--tabs-split) 1 0;
-			min-width: 0;
-		}
-		:where(.tabs__panel > .tabs__frame) {
-			flex: calc(12 - var(--tabs-split)) 1 0;
-			min-width: 0;
-		}
+		.tabs__panel { display: flex; align-items: center; column-gap: var(--so-space-2xl); }
+		.tabs__content { flex: var(--tabs-split) 1 0; }
+		.tabs__frame { flex: calc(12 - var(--tabs-split)) 1 0; }
+		.tabs__content:where(:only-child) { flex: 1 1 auto; max-width: var(--so-container-reading); }
 	}
+	@media (forced-colors: active) { .tabs__eyebrow::before { background: Highlight; } }
 </style>

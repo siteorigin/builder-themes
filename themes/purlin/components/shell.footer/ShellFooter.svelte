@@ -169,7 +169,7 @@
 		grid-template-columns: 1fr;
 		align-items: start;
 	}
-	.footer__logo { width: auto; max-width: 11rem; height: 2.5rem; object-fit: contain; object-position: start; }
+	:global(.footer__logo) { width: auto; max-width: 11rem; height: 2.5rem; object-fit: contain; object-position: start; }
 	.footer__name {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h3-size);
@@ -180,7 +180,7 @@
 	.footer__tagline { max-width: 26em; color: color-mix(in srgb, currentColor 78%, transparent); text-wrap: pretty; }
 	:where(.footer--tone-light) .footer__tagline { color: var(--so-color-muted); }
 	.footer__social { display: flex; flex-wrap: wrap; gap: var(--so-space-xs); }
-	.footer__social-link { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: var(--so-radius-md); color: inherit; }
+	:global(.footer__social-link) { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: var(--so-radius-md); color: inherit; }
 	.footer__heading {
 		margin-block-end: var(--so-space-sm);
 		font-family: var(--so-text-eyebrow-family);
@@ -192,21 +192,21 @@
 	}
 	:where(.footer--tone-light) .footer__heading { color: var(--so-color-brand); }
 	.footer__list, .footer__contact { display: grid; gap: 0; }
-	.footer__link {
+	:global(.footer__link) {
 		display: inline-flex;
 		align-items: center;
 		min-height: 36px;
 		color: inherit;
 		text-decoration: none;
 	}
-	.footer__contact .footer__link { min-height: 0; padding-block: var(--so-space-2xs); }
-	@media (hover: hover) { .footer__link:where(:hover) { text-decoration: underline; text-underline-offset: 3px; } }
+	.footer__contact :global(.footer__link) { min-height: 0; padding-block: var(--so-space-2xs); }
+	@media (hover: hover) { :global(.footer__link):where(:hover) { text-decoration: underline; text-underline-offset: 3px; } }
 	/* A contact line with no link is plain text: hours, an address. */
 	.footer__contact > li { padding-block: var(--so-space-2xs); }
 	.footer__copyright { font-size: var(--so-text-small-size); color: color-mix(in srgb, currentColor 72%, transparent); padding-block-start: var(--so-space-lg); border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 	:where(.footer--tone-light) .footer__copyright { color: var(--so-color-muted); }
 	.footer__legal { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-lg); font-size: var(--so-text-small-size); }
-	.footer__legal .footer__link { min-height: 36px; }
+	.footer__legal :global(.footer__link) { min-height: 36px; }
 
 	.footer__brand { display: grid; gap: var(--so-space-md); align-content: start; max-width: 26em; }
 	.footer__brand > * { margin-block: 0; }

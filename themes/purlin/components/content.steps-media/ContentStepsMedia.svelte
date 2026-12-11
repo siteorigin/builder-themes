@@ -13,10 +13,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'On the job',
+		heading = 'What happens when we arrive',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Every visit follows the same short routine.',
 		steps,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -104,41 +104,123 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
+	 * Purlin's steps with pictures: a ruled, numbered list where the chosen step is marked by a brand rule above it and
+	 * opens its copy, with its picture beside the list from 768 px. Closed steps and pictures leave the page only while
+	 * scripts run.
 	 */
-	:where(.tour--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	:where(.tour--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
+	:where(.tour--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
+	:where(.tour--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --tour-rule: color-mix(in srgb, currentColor 24%, transparent); --tour-quiet: color-mix(in srgb, currentColor 80%, transparent); }
+
+	.tour { padding-block: var(--so-space-section); }
+	.tour__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+		min-width: 0;
 	}
-	:where(.tour--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.tour__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
+	.tour__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.tour--tone-inverse) {
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.tour__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.tour__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
-	/*
-	 * The Steps and picture part's split: how many of twelve columns the steps take beside the picture. Plainly: side
-	 * by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.tour__layout) {
-		--tour-split: 6;
+	.tour__lead {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--tour-quiet, var(--so-color-muted));
+	}
+
+	.tour__layout { --tour-split: 6; display: grid; row-gap: var(--so-space-xl); min-width: 0; }
+	.tour__steps { display: grid; align-content: start; margin: 0; padding: 0; list-style: none; counter-reset: tour; border-block-end: 1px solid var(--tour-rule, var(--so-color-border)); }
+	.tour__step {
+		position: relative;
+		display: grid;
+		grid-template-columns: 3.25rem minmax(0, 1fr);
+		align-items: start;
+		min-width: 0;
+		border-block-start: 1px solid var(--tour-rule, var(--so-color-border));
+		counter-increment: tour;
+	}
+	.tour__step::before {
+		content: counter(tour, decimal-leading-zero);
+		content: counter(tour, decimal-leading-zero) / '';
+		grid-column: 1;
+		grid-row: 1;
+		padding-block-start: var(--so-space-md);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h3-line-height);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.tour__step) :global(.tour__trigger) {
+		grid-column: 2;
+		display: block;
+		width: 100%;
+		min-height: 44px;
+		padding: var(--so-space-md) 0 var(--so-space-xs);
+		border: 0;
+		background: none;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-align: start;
+		text-decoration: none;
+		color: var(--tour-quiet, var(--so-color-muted));
+		cursor: pointer;
+	}
+	:where(.tour__step) :global(.tour__trigger):where([aria-expanded='true']) { color: inherit; }
+	:where(.tour__step) :global(.tour__trigger)::before {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: -1px;
+		height: 3px;
+		background: var(--so-surface-ink, var(--so-color-brand));
+		opacity: 0;
+	}
+	:where(.tour__step) :global(.tour__trigger):where([aria-expanded='true'])::before { opacity: 1; }
+	.tour__text { grid-column: 2; max-width: 32em; margin: 0; padding-block-end: var(--so-space-md); font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); color: var(--tour-quiet, var(--so-color-muted)); }
+	.tour__stage { display: grid; min-width: 0; }
+	.tour__figure { margin: 0; min-width: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
+	:where(.tour__figure) :global(.tour__picture) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+	:where(.tour__figure) :global(img.tour__picture) { display: block; }
+
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		:where(.tour__step) :global(.tour__trigger)::before { transition: opacity 150ms ease; }
+		:where(.tour__step) :global(.tour__trigger) { transition: color 150ms ease; }
+	}
+	@media (hover: hover) {
+		:where(.tour__step) :global(.tour__trigger):where(:hover) { color: inherit; }
 	}
 	@media (min-width: 768px) {
-		:where(.tour__layout) {
-			display: flex;
-		}
-		:where(.tour__layout > .tour__steps) {
-			flex: var(--tour-split) 1 0;
-			min-width: 0;
-		}
-		:where(.tour__layout > .tour__stage) {
-			flex: calc(12 - var(--tour-split)) 1 0;
-			min-width: 0;
-		}
+		.tour__layout { display: flex; align-items: flex-start; column-gap: var(--so-space-2xl); }
+		.tour__steps { flex: var(--tour-split) 1 0; min-width: 0; }
+		.tour__stage { flex: calc(12 - var(--tour-split)) 1 0; min-width: 0; position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-md)); }
 	}
+	@media (forced-colors: active) { .tour__eyebrow::before { background: Highlight; } :where(.tour__step) :global(.tour__trigger)::before { background: Highlight; } }
 </style>
