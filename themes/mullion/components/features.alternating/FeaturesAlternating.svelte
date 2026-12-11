@@ -159,6 +159,7 @@
 		aspect-ratio: 3 / 2;
 		border-radius: var(--so-radius-sm);
 		object-fit: cover;
+		object-position: 50% 30%;
 	}
 	:where(.alternating--shape-square) :global(.alternating__picture) {
 		aspect-ratio: 1;

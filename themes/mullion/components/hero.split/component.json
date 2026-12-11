@@ -129,7 +129,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Corner House, Hackney, 2024. The garden room from the lawn.",
+			"default": "Project title, place, year.",
 			"description": "Shown under the picture: what it shows, where and when.",
 			"group": "Media",
 			"sampleDefault": true

@@ -189,6 +189,7 @@
 		margin-block-end: var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
 		object-fit: cover;
+		object-position: 50% 30%;
 	}
 	:where(.page-list__card) :global(.page-list__title) {
 		align-self: flex-start;

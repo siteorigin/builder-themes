@@ -6,12 +6,15 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is a small architecture practice designing houses, extensions and small public buildings. The projects shown are concept studies.';
 
 const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
 const CONCEPT = statusValue('Concept study');
+
+const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Practice', pageLink('practice')], ['Services', pageLink('services')], ['Process', pageLink('process')], ['Journal', collectionLink('journal')], ['Contact', pageLink('contact')]];
+const SHELL = shellFor({ nav: NAV, action: 'Discuss your project', actionLink: pageLink('contact'), tagline: 'Architecture for houses and small buildings. Projects shown are concept studies.', prompt: 'Thinking about a house or an extension? Tell us about the site.', email: 'studio@fieldline.example' });
 
 export const ARCHITECT_KIT: SiteKit = siteKit(
   {
@@ -31,7 +34,8 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See projects',
           secondaryLink: collectionLink('projects'),
-          image: sampleImage('ar-long-1', 'A long low timber-clad house in a meadow at dusk, with warm light in the windows')
+          image: sampleImage('ar-long-1', 'A long low timber-clad house in a meadow at dusk, with warm light in the windows'),
+          caption: 'Meadow House, concept study (unbuilt). The house from the meadow at dusk.'
         }),
         b.place('blog.posts', {
           eyebrow: '',
@@ -47,6 +51,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           showAuthor: false
         }, { variant: { layout: 'grid' } }),
         b.place('content.media', {
+          points: [],
           eyebrow: 'How we work',
           heading: 'We draw the plan last',
           body: [
@@ -57,8 +62,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           actionLabel: 'Our process',
           actionLink: pageLink('process'),
           linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Thinking about a house or an extension?', lead: 'Tell us about the site and what you would like to change.', primaryLabel: 'Discuss your project', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { layout: 'media-end' } })
       ]),
       kitPage({ key: 'practice', title: 'Practice', route: '/practice/', description: 'Who is behind Fieldline Architecture and how the practice works.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Practice', lead: 'A small studio, so the people you meet are the people who draw.' }),
@@ -75,8 +79,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             { id: 'p-1', portrait: sampleImage('ar-person-1', 'A woman architect in her forties in a plain shirt, standing in a bright studio'), name: 'Ines Calder', role: 'Architect, founder', bio: 'Leads design and the first conversation with every client.', link: NO_LINK },
             { id: 'p-2', portrait: sampleImage('ar-person-2', 'A man architect in his fifties at a drawing table'), name: 'Tomas Wren', role: 'Architect', bio: 'Leads technical design and works with builders on site.', link: NO_LINK }
           ]
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { heading: 'Would you like to work together?', lead: '', primaryLabel: 'Discuss your project', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'What Fieldline Architecture can do for a house, an extension or a small building.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Work can be taken in stages or as a whole, from the first sketch to the final inspection.' }),
@@ -101,8 +104,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             { id: 'q-3', question: 'Can you work outside your own area?', answer: answer('Within reason. Site visits are part of the work, so the first conversation covers travel.') }
           ],
           structuredData: false
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { heading: 'Discuss your project', lead: 'A short description of the site is enough to start.', primaryLabel: 'Discuss your project', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'The four stages of a Fieldline project.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Process', lead: 'Four stages, each ending with something you can hold and decide on.' }),
@@ -120,6 +122,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           actionLink: NO_LINK
         }),
         b.place('content.media', {
+          points: [],
           eyebrow: '',
           heading: 'A model before a plan',
           body: 'We build a study model at the start of every project. It is the quickest way to see light, mass and the way a building sits on its ground.',
@@ -127,8 +130,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: ''
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
-        b.place('cta.banner', { heading: 'Begin with a conversation', lead: '', primaryLabel: 'Discuss your project', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { tone: 'muted', layout: 'media-end' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Discuss a project with Fieldline Architecture.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Discuss your project', lead: 'A few lines about the site and what you would like to change are enough. We reply within three working days.' }),
@@ -348,15 +350,5 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
       }
     ]
   },
-  {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Discuss your project', ctaLink: pageLink('contact') })],
-    footer: (b) => [
-      b.place('shell.footer', {
-        siteName: '{siteName}',
-        tagline: 'Architecture for houses and small buildings. Projects shown are concept studies.',
-        copyright: '© {year} {siteName}.',
-        contact: [{ id: 'footer-mail', label: 'studio@fieldline.example', link: { type: 'email', target: 'studio@fieldline.example' } }]
-      })
-    ]
-  }
+  SHELL
 );

@@ -194,6 +194,7 @@
 	:where(.gallery__figure) :global(.gallery__image) {
 		aspect-ratio: var(--gallery-ratio, 3 / 2);
 		object-fit: cover;
+		object-position: 50% 30%;
 		border-radius: var(--so-radius-sm);
 	}
 	:where(.gallery--fit-contain .gallery__figure) :global(.gallery__image) {

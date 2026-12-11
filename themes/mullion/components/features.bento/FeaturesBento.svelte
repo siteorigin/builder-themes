@@ -177,6 +177,7 @@
 		width: 100%;
 		border-radius: var(--so-radius-sm);
 		object-fit: cover;
+		object-position: 50% 30%;
 	}
 	:where(.bento__featured) :global(.bento__featured-image) {
 		aspect-ratio: 4 / 3;

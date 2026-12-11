@@ -6,11 +6,14 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an independent portrait and commercial photographer working in natural light, for people and small businesses.';
 
 const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
+
+const NAV: NavLink[] = [['Work', collectionLink('work')], ['Services', pageLink('services')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
+const SHELL = shellFor({ nav: NAV, action: 'Enquire about a session', actionLink: pageLink('contact'), tagline: 'Portrait and commercial photography, in natural light.', prompt: 'Planning a session? Tell Mira who or what needs photographing, and when.', email: 'hello@mirafield.example' });
 
 export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
   {
@@ -30,7 +33,8 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the work',
           secondaryLink: collectionLink('work'),
-          image: sampleImage('ph-salt-1', 'A baker in a linen apron at a shop window in early light, flour on her forearm')
+          image: sampleImage('ph-chapter-2', 'Two friends laughing on a sofa in a lived-in living room'),
+          caption: 'Chapter Two, 2026. Two friends at home, afternoon light.'
         }),
         b.place('blog.posts', {
           eyebrow: '',
@@ -46,6 +50,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           showAuthor: false
         }, { variant: { layout: 'grid' } }),
         b.place('content.media', {
+          points: [],
           eyebrow: 'About',
           heading: 'Photographs made the way people actually are',
           body: [
@@ -56,15 +61,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           actionLabel: 'More about Mira',
           actionLink: pageLink('about'),
           linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
-        b.place('cta.banner', {
-          eyebrow: '',
-          heading: 'Planning a session?',
-          lead: 'Tell Mira who or what needs photographing, where, and roughly when.',
-          primaryLabel: 'Enquire about a session',
-          primaryLink: pageLink('contact'),
-          secondaryLabel: ''
-        })
+        }, { variant: { layout: 'media-end' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Portrait sessions, commercial days and photographs for places, with the questions people ask.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, each priced so you know where you stand before the first email.' }),
@@ -127,12 +124,12 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             { id: 'q-6', question: 'What if the weather is poor?', answer: answer('Most sessions work in any light. If a particular day matters, a backup date is agreed at booking at no cost.') }
           ],
           structuredData: true
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { heading: 'Ready to talk it through?', lead: 'Say which service you are asking about and Mira will reply within two working days.', primaryLabel: 'Enquire about a session', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Mira Field and how a session works.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'About Mira', lead: 'A photographer who would rather make a few good pictures than many adequate ones.' }),
         b.place('content.media', {
+          points: [],
           eyebrow: '',
           heading: 'Slow sessions, honest pictures',
           body: [
@@ -156,8 +153,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: NO_LINK
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { heading: 'Would you like to work together?', lead: '', primaryLabel: 'Enquire about a session', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Enquire about a session with Mira Field Photography.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Enquire about a session', lead: 'A few details are enough. Mira replies within two working days.' }),
@@ -332,15 +328,5 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
       }
     ]
   },
-  {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Enquire about a session', ctaLink: pageLink('contact') })],
-    footer: (b) => [
-      b.place('shell.footer', {
-        siteName: '{siteName}',
-        tagline: 'Portrait and commercial photography, in natural light.',
-        copyright: '© {year} {siteName}.',
-        contact: [{ id: 'footer-mail', label: 'hello@mirafield.example', link: { type: 'email', target: 'hello@mirafield.example' } }]
-      })
-    ]
-  }
+  SHELL
 );

@@ -21,7 +21,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		caption = 'Corner House, Hackney, 2024. The garden room from the lawn.',
+		caption = 'Project title, place, year.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -178,6 +178,7 @@
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 30%;
 		background: var(--so-color-surface-alt);
 		border-radius: var(--so-radius-sm);
 	}

@@ -125,6 +125,7 @@
 	:where(.media__frame) :global(.media__image) {
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 30%;
 		border-radius: var(--so-radius-sm);
 	}
 	.media__caption {

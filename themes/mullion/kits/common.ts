@@ -4,6 +4,7 @@
  * shared.
  */
 import { sampleImage } from '@catalogue/content-dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 
 export const NO_LINK = { type: 'none', target: '' };
 
@@ -46,7 +47,7 @@ export function projectFields(statusLabel: string, statuses: string[]) {
       label: 'Facts',
       itemLabel: 'Fact',
       titleField: 'label',
-      fields: { label: text('Label'), value: text('Value') },
+      fields: { label: { ...text('Label'), required: true }, value: text('Value') },
       default: []
     }
   };
@@ -54,3 +55,32 @@ export function projectFields(statusLabel: string, statuses: string[]) {
 
 /** The option value `projectFields` makes of a status label. */
 export const statusValue = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+/** A link in a kit's navigation: its label and where it goes. */
+export type NavLink = [label: string, link: { type: string; target: string }];
+
+/**
+ * A kit's header and footer: the same few links in the same order, one text action in the header that names the
+ * enquiry, and the footer's prompt with that action, so every page ends on the way to start a conversation.
+ */
+export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type: string; target: string }; tagline: string; prompt: string; email: string }): {
+  header: (b: ContentBuilder) => string[];
+  footer: (b: ContentBuilder) => string[];
+} {
+  const links = o.nav.map(([label, link], i) => ({ id: `nav-${i + 1}`, label, link }));
+  return {
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: o.action, ctaLink: o.actionLink, links: links.map((l) => ({ ...l, sub: false })) })],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: o.tagline,
+        prompt: o.prompt,
+        promptLabel: o.action,
+        promptLink: o.actionLink,
+        links: links.map((l) => ({ ...l, column: '1' })),
+        contact: [{ id: 'footer-mail', label: o.email, link: { type: 'email', target: o.email } }],
+        copyright: '© {year} {siteName}.'
+      })
+    ]
+  };
+}

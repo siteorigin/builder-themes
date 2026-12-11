@@ -170,6 +170,7 @@
 	:where(.carousel__figure) :global(.carousel__image) {
 		aspect-ratio: var(--carousel-ratio);
 		object-fit: cover;
+		object-position: 50% 30%;
 		border-radius: var(--so-radius-sm);
 	}
 	.carousel__caption {

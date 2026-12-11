@@ -241,6 +241,7 @@
 	:where(.posts__card) :global(.posts__image) {
 		aspect-ratio: var(--posts-ratio);
 		object-fit: cover;
+		object-position: 50% 30%;
 		border-radius: var(--so-radius-sm);
 	}
 	.posts__body {

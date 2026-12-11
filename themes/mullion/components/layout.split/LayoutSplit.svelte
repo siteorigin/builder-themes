@@ -53,6 +53,11 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* A section placed in a column fills the column from its top edge: its own band padding would offset it from its neighbour. */
+	:where(.split__primary, .split__secondary) > :global(.so-section) {
+		padding: 0;
+		align-content: start;
+	}
 	.split:where(.split--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}

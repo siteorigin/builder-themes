@@ -158,6 +158,7 @@
 	:where(.featured-post__card) :global(.featured-post__image) {
 		aspect-ratio: var(--featured-ratio, 3 / 2);
 		object-fit: cover;
+		object-position: 50% 30%;
 		border-radius: var(--so-radius-sm);
 	}
 	:where(.featured-post--layout-standard) {

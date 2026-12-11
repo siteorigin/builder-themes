@@ -5,11 +5,14 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
 
 const CONCEPT = statusValue('Concept interior');
+
+const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Services', pageLink('services')], ['Approach', pageLink('approach')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
+const SHELL = shellFor({ nav: NAV, action: 'Arrange a consultation', actionLink: pageLink('contact'), tagline: 'Interior design for homes and small workplaces. Projects shown are concept interiors.', prompt: 'A room that needs rethinking? Tell us about it and we will suggest a first step.', email: 'hello@stillform.example' });
 
 export const INTERIORS_KIT: SiteKit = siteKit(
   {
@@ -29,7 +32,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See projects',
           secondaryLink: collectionLink('projects'),
-          image: sampleImage('in-flat-1', 'A garden-flat living room with a linen sofa, limewashed walls and tall doors to a small garden')
+          image: sampleImage('in-flat-1', 'A garden-flat living room with a linen sofa, limewashed walls and tall doors to a small garden'),
+          caption: 'Garden Flat, concept interior. The living room, looking to the garden doors.'
         }),
         b.place('blog.posts', {
           eyebrow: '',
@@ -45,6 +49,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           showAuthor: false
         }, { variant: { layout: 'grid' } }),
         b.place('content.media', {
+          points: [],
           eyebrow: 'Materials first',
           heading: 'We choose what you will touch before we draw what you will see',
           body: ['Every project starts on a table of samples: timber, plaster, fabric, stone. The room follows from what feels right in the hand.', 'It keeps choices honest, and it keeps the finished room calm.'],
@@ -52,8 +57,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           actionLabel: 'Our approach',
           actionLink: pageLink('approach'),
           linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'A room that needs rethinking?', lead: 'Tell us about it and we will suggest a first step.', primaryLabel: 'Arrange a consultation', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { layout: 'media-end' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Full interior design, single-room design and consultations.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, from a single conversation to a whole home.' }),
@@ -69,8 +73,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           showCategories: false,
           showDate: false,
           showAuthor: false
-        }, { variant: { layout: 'grid' } }),
-        b.place('cta.banner', { heading: 'Not sure which fits?', lead: 'A consultation is the place to begin, whatever the size of the project.', primaryLabel: 'Arrange a consultation', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'muted' } })
+        }, { variant: { layout: 'grid' } })
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Stillform project runs, step by step.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Approach', lead: 'Four steps, each ending with something to look at and decide.' }),
@@ -92,12 +95,12 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           heading: 'On the sample table',
           lead: '',
           images: [{ id: 'g-1', image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak veneer, limewash, linen, stone tile and a brass offcut'), caption: 'Oak veneer, limewash, linen, stone tile and a brass offcut, for a living room.', action: 'image' }]
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { heading: 'Begin with a consultation', lead: '', primaryLabel: 'Arrange a consultation', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The designer behind Stillform Interiors.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'About the studio', lead: 'One designer, a small network of makers and a table of samples.' }),
         b.place('content.media', {
+          points: [],
           eyebrow: '',
           heading: 'Quiet rooms, made carefully',
           body: ['Stillform is a one-person studio, working with a few trusted joiners, plasterers and upholsterers. It takes on a handful of projects each year.', 'The studio’s rooms are neutral and warm, built around natural materials and good light, and kept simple enough to be lived in rather than looked at.'],
@@ -105,8 +108,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: ''
-        }),
-        b.place('cta.banner', { heading: 'Would you like to talk?', lead: '', primaryLabel: 'Arrange a consultation', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'muted' } })
+        })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a consultation with Stillform Interiors.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Arrange a consultation', lead: 'Tell us about the room and what you would like to change. We reply within three working days.' }),
@@ -317,15 +319,5 @@ export const INTERIORS_KIT: SiteKit = siteKit(
       }
     ]
   },
-  {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Arrange a consultation', ctaLink: pageLink('contact') })],
-    footer: (b) => [
-      b.place('shell.footer', {
-        siteName: '{siteName}',
-        tagline: 'Interior design for homes and small workplaces. Projects shown are concept interiors.',
-        copyright: '© {year} {siteName}.',
-        contact: [{ id: 'footer-mail', label: 'hello@stillform.example', link: { type: 'email', target: 'hello@stillform.example' } }]
-      })
-    ]
-  }
+  SHELL
 );

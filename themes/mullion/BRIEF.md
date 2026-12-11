@@ -153,6 +153,6 @@ Bar: 8
 | Gate A1: brief | approved (supplied specification) | 2026-12-11 | |
 | Scaffold | done | 2026-12-11 | |
 | Gate A2: foundations | approved (supplied specification) | 2026-12-11 | |
-| Content | pending | | |
-| Gate B: showcase and kits | pending | | |
-| Handover | pending | | |
+| Content | done: 4 kits, 12 collection views, 10 patterns, 16 layouts, 3 variations | 2026-12-11 | see git log |
+| Gate B: showcase and kits | captured and reviewed at 1280 and 390; builder:check skipped (no Builder checkout) | 2026-12-11 | see git log |
+| Handover | done: `.tmp/handoff/` report, gaps, THEMES entry | 2026-12-11 | see git log |

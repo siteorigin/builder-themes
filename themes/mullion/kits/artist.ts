@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, PICTURES, choices, facts, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, PICTURES, choices, facts, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an illustrator and printmaker making layered gouache and linocut work about shorelines, gardens and weather.';
 
@@ -41,6 +41,9 @@ const ARTWORK_FIELDS = {
 const tombstone = (medium: string, size: string, year: string, availability: string) =>
   facts([['Medium', medium], ['Size', size], ['Year', year], ['Availability', availability]]);
 
+const NAV: NavLink[] = [['Work', collectionLink('work')], ['Commissions', pageLink('commissions')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
+const SHELL = shellFor({ nav: NAV, action: 'Ask about a commission', actionLink: pageLink('contact'), tagline: 'Illustration and printmaking. All work shown is original and invented for this sample.', prompt: 'Looking for something made for you? Tell me what you have in mind.', email: 'studio@rowanvale.example' });
+
 export const ARTIST_KIT: SiteKit = siteKit(
   {
     id: 'mullion-artist',
@@ -59,7 +62,8 @@ export const ARTIST_KIT: SiteKit = siteKit(
           primaryLink: pageLink('commissions'),
           secondaryLabel: 'See the work',
           secondaryLink: collectionLink('work'),
-          image: sampleImage('ac-garden-3', 'An illustration of a moonlit greenhouse full of plants in ink blue and sage')
+          image: sampleImage('ac-garden-3', 'An illustration of a moonlit greenhouse full of plants in ink blue and sage'),
+          caption: 'The Greenhouse at Night, 2026. Gouache and linocut on paper, 48 × 36 cm.'
         }),
         b.place('blog.posts', {
           eyebrow: '',
@@ -75,6 +79,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           showAuthor: false
         }, { variant: { layout: 'masonry' } }),
         b.place('content.media', {
+          points: [],
           eyebrow: 'In the studio',
           heading: 'Cut, inked and painted by hand',
           body: ['Each piece starts as a drawing, becomes a carved block, and is finished in gouache so no two impressions are the same.', 'Work is made in a small studio, a few pieces at a time.'],
@@ -82,8 +87,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           actionLabel: 'About the studio',
           actionLink: pageLink('about'),
           linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Looking for something made for you?', lead: 'Commissions are open for a few pieces a year. Tell me what you have in mind.', primaryLabel: 'Ask about a commission', primaryLink: pageLink('commissions'), secondaryLabel: '' })
+        }, { variant: { layout: 'media-end' } })
       ]),
       kitPage({ key: 'commissions', title: 'Commissions', route: '/commissions/', description: 'How a commission works, from first message to delivery.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Commissions', lead: 'A commission is a conversation first. The steps below are how it goes.' }),
@@ -120,12 +124,12 @@ export const ARTIST_KIT: SiteKit = siteKit(
             { id: 'q-4', question: 'What if I do not like the sketch?', answer: answer('Then we stop there and you pay nothing. The sketch is part of the quote, not a commitment.') }
           ],
           structuredData: true
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { heading: 'Ask about a commission', lead: '', primaryLabel: 'Ask about a commission', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Rowan Vale and the studio.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'About', lead: 'An illustrator and printmaker working in layers.' }),
         b.place('content.media', {
+          points: [],
           eyebrow: '',
           heading: 'Rowan Vale',
           body: ['Rowan Vale makes illustrations and prints from a small studio, working in carved linocut and gouache. The subjects are the ones near at hand: tidal shores, night gardens and passing weather.', 'Each piece is made in layers, so the finished work has a slightly different surface from every angle.'],
@@ -142,8 +146,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             { id: 'g-1', image: sampleImage('ac-detail', 'A close view of the layered, brush-marked surface of a gouache illustration on textured paper'), caption: 'The surface of a layered gouache.', action: 'image' },
             { id: 'g-2', image: sampleImage('ac-studio', 'A printmaker’s desk with carved lino blocks, a brayer, an ink slab, brushes and gouache pots'), caption: 'Blocks, ink and gouache on the worktable.', action: 'image' }
           ]
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { heading: 'Say hello', lead: '', primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a commission or a work.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Ask about a commission', lead: 'Or about a work you have seen. I reply within a week.' }),
@@ -317,15 +320,5 @@ export const ARTIST_KIT: SiteKit = siteKit(
       }
     ]
   },
-  {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Ask about a commission', ctaLink: pageLink('contact') })],
-    footer: (b) => [
-      b.place('shell.footer', {
-        siteName: '{siteName}',
-        tagline: 'Illustration and printmaking. All work shown is original and invented for this sample.',
-        copyright: '© {year} {siteName}.',
-        contact: [{ id: 'footer-mail', label: 'studio@rowanvale.example', link: { type: 'email', target: 'studio@rowanvale.example' } }]
-      })
-    ]
-  }
+  SHELL
 );

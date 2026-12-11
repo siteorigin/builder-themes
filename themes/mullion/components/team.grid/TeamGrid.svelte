@@ -147,6 +147,7 @@
 		margin-block-end: var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
 		object-fit: cover;
+		object-position: 50% 30%;
 	}
 	.team__name {
 		font-family: var(--so-text-body-family);
