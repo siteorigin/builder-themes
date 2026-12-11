@@ -1,0 +1,422 @@
+<script>
+	/**
+	 * Services as a ruled list: an ink rule at its head, hairlines between the rows, each row a serif title, one
+	 * sentence and an "Advised by" line naming the people who advise on it, linked to the row's own page for them or,
+	 * failing that, the section's (the People page). No icons in boxes: with Show marks on, each
+	 * row's icon sits small beside the title as a mark, and a picture of a photograph's shape sits above it.
+	 *
+	 * A row with a link is one target: its arrow link (or, with no label, its title) stretches over the row, and the
+	 * title turns to the brand colour under the pointer. The layouts set how many columns the rows run in; the pinned
+	 * layout sets the heading in a rail beside a single column of rows.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'What we advise on',
+		heading = 'Six areas of advice, each with a name beside it',
+		headingLevel = 'h2',
+		lead = 'Most families come to us with one question and find the others follow. Each area is led by the people named under it, and you will meet them in person.',
+		advisedByLabel = 'Advised by',
+		advisersLink = { type: 'none', target: '' },
+		showIcons = false,
+		items,
+		variant_tone = 'default',
+		variant_layout = 'two-columns',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_editing = false,
+		class: className = ''
+	} = $props();
+
+	/** Where a row's Advised by names go: the row's own link, else the section's (the People page), else nowhere. */
+	const advisersTo = (item) => (item?.advisersLink?.href ? item.advisersLink : advisersLink?.href ? advisersLink : null);
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Emptied of every heading and item, the published section is not drawn at all, rather than a blank band; the
+	   editor keeps it to fill. */
+	const unseen = $derived(!hasIntro && !has(items) && !so_editing);
+	/** Each title sits one level below the section's heading (Heading 6 at most), or takes its level when the section
+	   shows none, so the outline skips none. */
+	const itemHeading = $derived.by(() => {
+		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
+		return `h${Math.min(has(heading) ? level + 1 : level, 6)}`;
+	});
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+</script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+<section
+	class={['features', !unseen && 'so-section', !unseen && `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	hidden={unseen}
+>
+	<div class={['features__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['features__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(items)}
+			<ul class={['features__grid', items.length === 1 && 'features__grid--one', so_o?.grid]}>
+				{#each items as item (item.id)}
+					<li class={['features__card', (has(item.linkLabel) || has(item.link)) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
+						{#if has(item.image)}
+							<SoImage image={item.image} sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						{/if}
+						<svelte:element this={itemHeading} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>
+							{#if showIcons && has(item.icon)}<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />{/if}
+							{#if !has(item.linkLabel) && has(item.link)}
+								<SoLink data-so-text={so_text?.('items.title', item.id)} link={item.link} appearance="plain" class="features__title-link">{item.title}</SoLink>
+							{:else}
+								<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+							{/if}
+						</svelte:element>
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+						{#if has(item.advisers)}
+							<p class="features__advisers">
+								{#if has(advisedByLabel)}<span data-so-text={so_text?.('advisedByLabel')} class="features__advisers-label">{advisedByLabel}</span>{/if}
+								{#if advisersTo(item)}
+									<SoLink data-so-text={so_text?.('items.advisers', item.id)} link={advisersTo(item)} appearance="plain" class="features__advisers-names features__advisers-link">{item.advisers}</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('items.advisers', item.id)} class="features__advisers-names">{item.advisers}</span>
+								{/if}
+							</p>
+						{/if}
+						{#if has(item.linkLabel)}
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	.features {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
+	.features:where([hidden]) {
+		display: none;
+	}
+
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.features) {
+		--features-rule: var(--so-color-border);
+		--features-mark: var(--so-color-brand);
+	}
+	:where(.features--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as the figures strip's is. */
+	:where(.features--tone-muted) {
+		--features-rule: color-mix(in srgb, currentColor 22%, transparent);
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.features--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--features-rule: color-mix(in srgb, currentColor 18%, transparent);
+		--features-mark: var(--so-color-accent);
+	}
+
+	.features__inner {
+		--features-split: 5;
+		display: grid;
+		/* The heading sits as close over the list as the people's do on a phone, a step further from the tablet up. */
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	.features__intro {
+		max-width: 44rem;
+	}
+	.features__eyebrow {
+		color: var(--features-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.features__eyebrow) + .features__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.features__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.features__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* The list: an ink rule at its head, then rows hung on hairlines, in as many columns as the layout asks for. */
+	.features__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+		align-content: start;
+		border-block-start: 1px solid currentColor;
+	}
+	.features__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding-block: var(--so-space-lg);
+		border-block-end: 1px solid var(--features-rule);
+	}
+	:where(.features__card) :global(.features__image) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		height: auto;
+		margin-block-end: var(--so-space-md);
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	.features__title {
+		display: flex;
+		align-items: baseline;
+		gap: var(--so-space-sm);
+		max-width: 24em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	/* A small mark beside the title, level with its first line, never sat in a box. */
+	:where(.features__title) :global(.features__icon) {
+		align-self: flex-start;
+		width: 1em;
+		height: 1lh;
+		color: var(--features-mark);
+	}
+	/* The sentence takes the row's spare height, so what follows it (who advises, the link) sits on the row's foot and
+	   lines up across a row whatever each sentence's length. */
+	.features__text {
+		flex-grow: 1;
+		max-width: 30em;
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	.features__advisers {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.features__advisers-label {
+		color: var(--features-mark);
+	}
+	:where(.features__advisers) :global(.features__advisers-names) {
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	/* Linked names are their own target, above the row's: underlined at rest, so a visitor sees they lead to the person. */
+	:where(.features__advisers) :global(.features__advisers-link) {
+		position: relative;
+		z-index: 1;
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
+		text-underline-offset: 0.2em;
+	}
+	/* On a touch screen the name's target reaches 44px without moving a line: an area drawn past the link, so a name
+	   that wraps keeps its own lines clear of the label. */
+	@media (any-pointer: coarse) {
+		:where(.features__advisers) :global(.features__advisers-link) {
+			position: relative;
+			display: inline-block;
+		}
+		:where(.features__advisers) :global(.features__advisers-link::after) {
+			content: '';
+			position: absolute;
+			inset-inline: 0;
+			inset-block: min(0px, calc((100% - 2.75rem) / 2));
+		}
+	}
+	:where(.features__card) :global(.features__link) {
+		margin-block-start: var(--so-space-md);
+	}
+
+	/* A linked row is one target: its link covers the row, and the title answers the pointer. */
+	:where(.features__card) :global(:is(.features__link, .features__title-link)::before) {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	/* A title that is the row's link closes on an arrow in the action colour, as a person's name does, so a phone visitor
+	   sees where it leads. */
+	:where(.features__title) :global(.features__title-link) {
+		color: inherit;
+		text-decoration: none;
+	}
+	:where(.features__title) :global(.features__title-link::after) {
+		content: '\00a0\2192';
+		display: inline-block;
+		color: var(--features-mark);
+		font-family: var(--so-text-small-family);
+		font-size: 0.8em;
+		text-decoration: none;
+	}
+	:where(.features__title:dir(rtl)) :global(.features__title-link::after) {
+		content: '\00a0\2190';
+	}
+	/* Focus on the row's own link rings the whole row it covers; an adviser's name keeps its own ring. */
+	:where(.features__card) :global(:is(.features__title-link, .features__link):where(:focus-visible)) {
+		outline: none;
+	}
+	.features__card:where(:has(:global(:is(.features__title-link, .features__link):focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+		border-radius: var(--so-radius-sm);
+	}
+	@media (min-width: 768px) {
+		.features__inner {
+			gap: var(--so-space-2xl);
+		}
+		.features__card {
+			padding-block: var(--so-space-xl);
+		}
+	}
+	@media (hover: hover) {
+		:where(.features__card--linked:hover:not(:has(:global(.features__advisers-link:hover)))) .features__title {
+			color: var(--features-mark);
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.18em;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.features__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.features--layout-sticky-split) .features__grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		/* The pinned layout: the heading in a rail that stays in view beside a single column of rows. */
+		:where(.features--layout-sticky-split) .features__inner {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.features--layout-sticky-split) .features__intro {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl));
+			align-self: start;
+			grid-column: 1 / calc(var(--features-split) + 1);
+			min-width: 0;
+		}
+		:where(.features--layout-sticky-split) .features__grid {
+			grid-column: calc(var(--features-split) + 1) / -1;
+			min-width: 0;
+		}
+	}
+	/* Side by side, each row's parts share five tracks (picture, title, sentence, who advises, link), so the adviser
+	   lines and the links each start level across the row whichever rows carry a link of their own. */
+	@media (min-width: 768px) {
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__card {
+			display: grid;
+			grid-row: span 5;
+			grid-template-rows: subgrid;
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: start;
+			align-content: start;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) :global(.features__image) {
+			grid-row: 1;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__title {
+			grid-row: 2;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__text {
+			grid-row: 3;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__advisers {
+			grid-row: 4;
+			align-self: start;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns .features__card) :global(.features__link) {
+			grid-row: 5;
+			align-self: start;
+		}
+	}
+	/* Two across at every width: an odd row out takes the whole row rather than standing beside an empty cell; its
+	   picture keeps a column's width, so only the rule runs on. */
+	@media (min-width: 768px) {
+		:where(.features--layout-two-columns) .features__card:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd)) :global(.features__image) {
+			max-width: calc(50% - var(--so-grid-gutter) / 2);
+		}
+	}
+	/* Two across on a tablet: an odd row out takes the whole row (its sentence keeps its measure) instead of standing
+	   beside an empty column. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.features--layout-default) .features__card:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-default .features__card:last-child:nth-child(odd)) :global(.features__image) {
+			max-width: calc(50% - var(--so-grid-gutter) / 2);
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.features--layout-default) .features__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.features--layout-four-columns) .features__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	/* One row keeps the theme's one-item measure, its ink rule with it, rather than a rule across an empty band. */
+	@media (min-width: 768px) {
+		:where(.features:not(.features--layout-sticky-split)) .features__grid:where(.features__grid--one) {
+			grid-template-columns: minmax(0, 1fr);
+			max-width: 32rem;
+		}
+	}
+</style>

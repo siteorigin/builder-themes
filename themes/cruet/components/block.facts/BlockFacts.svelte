@@ -1,0 +1,174 @@
+<script>
+	/**
+	 * Hours and facts as a printed list: a heading, then a description list hung from one ink hairline whose rows sit on
+	 * dotted hairlines, each a small label and its value in tabular figures. A value links somewhere when it has a link and
+	 * shows a dash when it is empty; "Closed" is simply a value. Labels sit beside the values, above them, or the pairs
+	 * run in a grid. By default it is set straight on the page, as the menu and the visiting facts are; the soft and dark
+	 * tones make it a panel of its own. Given a wide column (a section at the page's width), the heading takes a rail at
+	 * the start and the list runs beside it, so the facts fill the width instead of leaving half of it empty.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		heading = 'Opening hours',
+		headingLevel = 'h3',
+		items,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+</script>
+
+<div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<!-- The inner box is what lays out heading and list: a container query styles what is inside the container. -->
+	<div class="facts__inner">
+		{#if has(heading)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(items)}
+			<dl class="facts__list">
+				{#each items as item (item.id)}
+					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+						<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+						<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
+						     reads as written, while an Arabic date still reads right to left. -->
+						<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+							{#if !has(item.value)}
+								—
+							{:else if has(item.link)}
+								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto" class="facts__link">{item.value}</SoLink>
+							{:else}
+								<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
+							{/if}
+						</dd>
+					</div>
+				{/each}
+			</dl>
+		{/if}
+	</div>
+</div>
+
+<style>
+	/* The block sits in a column of any width, so its own width (not the screen's) decides the labels' place. */
+	.facts {
+		container-type: inline-size;
+	}
+	/* The colours the parts read, set at no weight so each tone below can restate them. */
+	:where(.facts) {
+		--facts-rule: color-mix(in srgb, currentColor 38%, transparent);
+		--facts-quiet: var(--so-color-muted);
+	}
+	:where(.facts--tone-default) {
+		color: inherit;
+	}
+	/* The panels: a soft or a dark ground of their own, with room inside. */
+	:where(.facts--tone-muted, .facts--tone-inverse) {
+		padding: var(--so-space-lg);
+	}
+	:where(.facts--tone-muted) {
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.facts--tone-inverse) {
+		--facts-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.facts__heading {
+		margin: 0 0 var(--so-space-md);
+		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-category-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-category-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-menu-category-tracking, var(--so-text-h3-tracking));
+		text-wrap: balance;
+	}
+	/* The list hangs from one ink hairline, as a FAQ's questions, a form and a contact list do. */
+	.facts__list {
+		margin: 0;
+		border-block-start: 1px solid currentColor;
+	}
+	.facts__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px dotted var(--facts-rule);
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+	.facts__row:where(:last-child) {
+		border-block-end: 0;
+	}
+	.facts__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--facts-quiet);
+	}
+	.facts__value {
+		margin: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+
+	/* A linked value is a target of its own, at least 44 px tall. */
+	:where(.facts__value) :global(.facts__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+	}
+
+	/* Labels beside their values, from tablet up and where the block is wide enough; above them on a phone. */
+	/* Only where the value keeps a reading measure beside a 9rem label: a phone stacks label over value. */
+	@container (min-width: 32rem) {
+		:where(.facts--layout-default) .facts__row {
+			grid-template-columns: 9rem minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			align-items: baseline;
+		}
+	}
+	/* A wide column: the heading in a rail of four of the site grid's twelve columns, the list in the other eight, as
+	   a FAQ, a form and a contact list beside it. */
+	@container (min-width: 48rem) {
+		.facts__inner {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter, var(--so-space-lg));
+			align-items: start;
+		}
+		:where(.facts__inner) .facts__heading {
+			grid-column: 1 / span 4;
+			margin-block-end: 0;
+		}
+		:where(.facts__inner) .facts__list {
+			grid-column: 5 / -1;
+		}
+		/* With no heading the list takes the whole width. */
+		:where(.facts__inner:not(:has(> .facts__heading))) .facts__list {
+			grid-column: 1 / -1;
+		}
+	}
+	/* A grid of pairs: each fact its own small cell, label over value. */
+	:where(.facts--layout-grid) .facts__list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		column-gap: var(--so-space-lg);
+	}
+	:where(.facts--layout-grid) .facts__row:where(:last-child) {
+		border-block-end: 1px dotted var(--facts-rule);
+	}
+</style>

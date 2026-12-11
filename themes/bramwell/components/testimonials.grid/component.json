@@ -1,0 +1,563 @@
+{
+	"componentId": "testimonials.grid",
+	"contractVersion": 1,
+	"name": "Testimonials",
+	"description": "A plain set of client quotes, each with a provenance line (name, role, where and when it was said) and an optional small portrait. One quote can be set large; a single quote is set large too.",
+	"category": "social-proof",
+	"tags": [
+		"testimonials",
+		"reviews",
+		"quotes",
+		"clients",
+		"feedback",
+		"social proof"
+	],
+	"icon": "quote",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Client feedback",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Sample quotes: replace them with your clients’ own words, used with their permission.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Testimonials",
+			"itemLabel": "Testimonial",
+			"fields": {
+				"quote": {
+					"type": "string",
+					"label": "Quote",
+					"default": "Sample quote in the client’s own words.",
+					"multiline": true,
+					"required": true,
+					"sampleDefault": true
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Client name",
+					"sampleDefault": true
+				},
+				"role": {
+					"type": "string",
+					"label": "Role",
+					"default": ""
+				},
+				"source": {
+					"type": "string",
+					"label": "Source",
+					"default": "",
+					"description": "Where and when the quote was given, such as \"Client survey, May 2026\", so readers can tell a real quote from marketing copy."
+				},
+				"portrait": {
+					"type": "image",
+					"label": "Portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"featured": {
+					"type": "boolean",
+					"label": "Set large",
+					"default": false,
+					"description": "Set this quote large across the full row. Use it on the first quote, and on one quote only. A single quote is set large without it."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"quote": "Sample quote: say what the engagement was for, what changed afterwards and who you would recommend it to.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said, such as a client survey, May 2026",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "Sample quote: one or two plain sentences in the client’s own words, used with their permission.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Sample quote: keep it specific. A real detail reads as more credible than praise.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.quote",
+		"items.name",
+		"items.role",
+		"items.source",
+		"items.portrait"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "featuredCard",
+									"tag": "li",
+									"when": {
+										"$item": "featured"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "featuredCard-quote",
+											"tag": "blockquote",
+											"children": [
+												{
+													"kind": "text",
+													"id": "featuredQuote",
+													"tag": "p",
+													"text": {
+														"$item": "quote"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "featuredCard-person",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "featuredCard-name",
+													"tag": "cite",
+													"text": {
+														"$item": "name"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "featuredCard-role",
+													"tag": "span",
+													"text": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "featuredCard-source",
+													"tag": "span",
+													"text": {
+														"$item": "source"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"unless": {
+										"$item": "featured"
+									},
+									"children": [
+										{
+											"kind": "element",
+											"id": "card-quote",
+											"tag": "blockquote",
+											"children": [
+												{
+													"kind": "text",
+													"id": "quote",
+													"tag": "p",
+													"text": {
+														"$item": "quote"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "card-person",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "card-name",
+													"tag": "cite",
+													"text": {
+														"$item": "name"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "card-role",
+													"tag": "span",
+													"text": {
+														"$item": "role"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "card-source",
+													"tag": "span",
+													"text": {
+														"$item": "source"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--testimonials-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading rail takes beside the quotes, from desktop up; the quotes take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide quotes"
+						},
+						{
+							"value": 4,
+							"label": "Standard rail"
+						},
+						{
+							"value": 5,
+							"label": "Wide rail"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Quotes",
+			"styleControls": [
+				"gridTemplate",
+				"gridAutoFlow",
+				"columnGap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"quote": {
+			"nodeId": "quote",
+			"label": "Quote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"featuredCard": {
+			"nodeId": "featuredCard",
+			"label": "Large testimonial",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"featuredQuote": {
+			"nodeId": "featuredQuote",
+			"label": "Large quote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"width",
+				"aspectRatio"
+			],
+			"list": "items"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and quotes",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"grid"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A recruitment agency’s employer quote",
+			"props": {
+				"heading": "From employers",
+				"lead": "Quotes are used with permission and dated where we can.",
+				"items": [
+					{
+						"id": "r1",
+						"quote": "We had a shortlist we could act on within the week, and the interviews matched the brief we had written.",
+						"name": "Head of operations",
+						"role": "Regional logistics company",
+						"source": "Where and when this was said",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"featured": true
+					}
+				]
+			}
+		},
+		{
+			"description": "A law firm’s two client comments",
+			"props": {
+				"heading": "Comments from clients",
+				"lead": "",
+				"items": [
+					{
+						"id": "l1",
+						"quote": "The advice was plain and the fee was what we were told it would be.",
+						"name": "Managing director",
+						"role": "Family manufacturer",
+						"source": "Post-matter review, 2026",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"featured": false
+					},
+					{
+						"id": "l2",
+						"quote": "Every email said what would happen next and when.",
+						"name": "Practice manager",
+						"role": "Dental group",
+						"source": "Post-matter review, 2026",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"featured": false
+					}
+				]
+			}
+		}
+	]
+}

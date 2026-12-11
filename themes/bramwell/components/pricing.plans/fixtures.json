@@ -1,0 +1,802 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"plans": [
+				{
+					"id": "p1",
+					"name": "A plan with a rather long name that wraps",
+					"pricePrefix": "",
+					"price": "$12,400",
+					"period": "per engagement, billed in two instalments, the second on delivery",
+					"priceNote": "plus taxes",
+					"description": "A longer description of what this plan covers, running to a few sentences so the start column has to hold more words than a short one would, and show how the price below it stays where it belongs.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature with a long description that wraps onto a second line to show how the list holds"
+									}
+								],
+								[
+									{
+										"text": "Another feature"
+									}
+								],
+								[
+									{
+										"text": "A third feature, rather longer than the second"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this plan",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Recommended plan",
+					"pricePrefix": "",
+					"price": "$24,000",
+					"period": "per year",
+					"priceNote": "",
+					"description": "A shorter description.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One feature"
+									}
+								],
+								[
+									{
+										"text": "Another feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"one-plan": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Business review",
+					"pricePrefix": "",
+					"price": "$1,800",
+					"period": "fixed fee",
+					"priceNote": "",
+					"description": "A structured look at where the business stands.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two sessions with a partner"
+									}
+								],
+								[
+									{
+										"text": "Written findings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss a review",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"one-featured": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Quarterly advisory",
+					"pricePrefix": "",
+					"price": "$2,400",
+					"period": "per quarter",
+					"priceNote": "",
+					"description": "Regular time with a partner.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A planning session each quarter"
+									}
+								],
+								[
+									{
+										"text": "A monthly check-in call"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss advisory",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"max-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Starter",
+					"pricePrefix": "",
+					"price": "$400",
+					"period": "per month",
+					"priceNote": "",
+					"description": "For a first look.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Foundation",
+					"pricePrefix": "",
+					"price": "$800",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A steady rhythm.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p3",
+					"name": "Growth",
+					"pricePrefix": "",
+					"price": "$1,600",
+					"period": "per month",
+					"priceNote": "",
+					"description": "More time with a partner.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p4",
+					"name": "Scale",
+					"pricePrefix": "",
+					"price": "$2,800",
+					"period": "per month",
+					"priceNote": "",
+					"description": "Embedded support.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p5",
+					"name": "Group",
+					"pricePrefix": "",
+					"price": "$4,200",
+					"period": "per month",
+					"priceNote": "",
+					"description": "Several entities.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p6",
+					"name": "Custom",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"period": "per month",
+					"priceNote": "",
+					"description": "Scoped with you.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"no-actions": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Business review",
+					"pricePrefix": "",
+					"price": "$1,800",
+					"period": "fixed fee",
+					"priceNote": "",
+					"description": "A structured look.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two sessions"
+									}
+								],
+								[
+									{
+										"text": "Written findings"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Quarterly advisory",
+					"pricePrefix": "",
+					"price": "$2,400",
+					"period": "per quarter",
+					"priceNote": "",
+					"description": "Regular time.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Quarterly session"
+									}
+								],
+								[
+									{
+										"text": "Monthly call"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p3",
+					"name": "Project support",
+					"pricePrefix": "",
+					"price": "Quoted",
+					"period": "per project",
+					"priceNote": "",
+					"description": "Defined work.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Scope agreed in writing"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-features": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Consultation",
+					"pricePrefix": "",
+					"price": "$180",
+					"period": "per hour",
+					"priceNote": "",
+					"description": "Time with a partner.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": []
+						}
+					],
+					"actionLabel": "Book a call",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Review",
+					"pricePrefix": "",
+					"price": "$1,800",
+					"period": "fixed fee",
+					"priceNote": "",
+					"description": "A structured look.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": []
+						}
+					],
+					"actionLabel": "Discuss a review",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"from-prices": {
+		"props": {
+			"eyebrow": "Support",
+			"heading": "Managed support",
+			"lead": "Priced per user, with the first month used to learn your systems.",
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Essential",
+					"pricePrefix": "From",
+					"price": "$24",
+					"period": "per user, per month",
+					"priceNote": "",
+					"description": "Help desk and monitoring for small teams.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Help desk, weekday hours"
+									}
+								],
+								[
+									{
+										"text": "Device and patch management"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to an engineer",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Complete",
+					"pricePrefix": "From",
+					"price": "$39",
+					"period": "per user, per month",
+					"priceNote": "",
+					"description": "Essentials plus security and backup.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Essential"
+									}
+								],
+								[
+									{
+										"text": "Backup and recovery testing"
+									}
+								],
+								[
+									{
+										"text": "Quarterly review"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to an engineer",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"law-firm": {
+		"props": {
+			"eyebrow": "Fees",
+			"heading": "How the firm charges",
+			"lead": "A fixed fee for defined work, or an hourly rate for the rest, always confirmed in writing before we begin.",
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Initial consultation",
+					"pricePrefix": "",
+					"price": "$250",
+					"period": "one hour",
+					"priceNote": "",
+					"description": "A first conversation to understand the matter and say how we would approach it.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Written summary of the next steps"
+									}
+								],
+								[
+									{
+										"text": "Fee estimate for any further work"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Contact the firm",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Residential conveyancing",
+					"pricePrefix": "",
+					"price": "$1,400",
+					"period": "fixed fee",
+					"priceNote": "",
+					"description": "Purchase or sale of a home, from instruction to completion.",
+					"badge": "Most requested",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Searches and contract review"
+									}
+								],
+								[
+									{
+										"text": "Regular updates by email"
+									}
+								],
+								[
+									{
+										"text": "Completion and registration"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request a quote",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p3",
+					"name": "Ongoing advice",
+					"pricePrefix": "",
+					"price": "$320",
+					"period": "per hour",
+					"priceNote": "",
+					"description": "For matters that cannot be priced in advance.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Monthly itemised invoices"
+									}
+								],
+								[
+									{
+										"text": "A named solicitor"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Contact the firm",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "料金",
+			"heading": "着手前に合意する固定料金",
+			"lead": "各案件の料金は、作業を始める前に書面で合意します。",
+			"plans": [
+				{
+					"id": "p1",
+					"name": "事業レビュー",
+					"pricePrefix": "",
+					"price": "¥280,000",
+					"period": "固定料金",
+					"priceNote": "",
+					"description": "財務、業務、優先事項を整理します。",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "パートナーとの面談2回"
+									}
+								],
+								[
+									{
+										"text": "所見と優先事項の書面報告"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "相談する",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "四半期アドバイザリー",
+					"pricePrefix": "",
+					"price": "¥390,000",
+					"period": "四半期ごと",
+					"priceNote": "",
+					"description": "四半期ごとの計画レビューと月次の確認。",
+					"badge": "おすすめ",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "四半期ごとの計画セッション"
+									}
+								],
+								[
+									{
+										"text": "月次の確認通話"
+									}
+								],
+								[
+									{
+										"text": "随時の相談"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "相談する",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	}
+}

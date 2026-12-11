@@ -1,0 +1,33 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": ""
+		}
+	},
+	"sand": {
+		"props": {
+			"eyebrow": "Fees",
+			"heading": "How we are paid",
+			"lead": "Every fee in one place, agreed in writing before we begin."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {
+			"eyebrow": "After a death",
+			"heading": "What to do in the first week, and what can wait",
+			"lead": "A calm list of the few things that matter now, and who can help with each."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

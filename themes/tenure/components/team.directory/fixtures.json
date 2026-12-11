@@ -1,0 +1,232 @@
+{
+	"portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"focus": "Retirement income and later-life planning",
+					"areas": "Retirement, Later life",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"focus": "Business owners, succession and exit",
+					"areas": "Business owners, Retirement",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"focus": "Families, education and protection",
+					"areas": "Families, Protection",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Planner",
+					"focus": "First plans and pensions for people in their thirties and forties",
+					"areas": "Families, Retirement",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Grace Adeyemi",
+					"role": "Planner",
+					"focus": "Protection for young families",
+					"areas": "Protection, Families",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Tomasz Nowak",
+					"role": "Paraplanner",
+					"focus": "Research and reports behind every recommendation",
+					"areas": "Retirement",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/tomasz-nowak"
+					},
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"sand": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"focus": "Retirement income and later-life planning",
+					"areas": "Retirement, Later life",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"focus": "Business owners, succession and exit",
+					"areas": "Business owners, Retirement",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"focus": "Families, education and protection",
+					"areas": "Families, Protection",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Anastasia Montgomery-Okonkwo",
+					"role": "Senior financial planner and principal",
+					"focus": "A longer line on what this person works on, running over two or three lines to show how the card holds it.",
+					"areas": "Retirement, Later life, Business owners, Families, Protection, Trusts",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"focus": "Business owners, succession and exit",
+					"areas": "Business owners, Retirement",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-area": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"focus": "Retirement income and later-life planning",
+					"areas": "Retirement",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"focus": "Business owners, succession and exit",
+					"areas": "Retirement",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"people": []
+		}
+	}
+}

@@ -1,0 +1,106 @@
+{
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the recording",
+			"artist": "Who made it, or a subtitle",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A first paragraph of the transcript."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph of the transcript."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"playing": {
+		"props": {
+			"title": "Market day, the sounds of the stall",
+			"artist": "Recorded at the Saturday market",
+			"audio": {
+				"src": "https://media.example.com/market.mp3",
+				"url": "https://media.example.com/market.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A first paragraph of the transcript."
+						}
+					]
+				}
+			]
+		}
+	},
+	"title-only": {
+		"props": {
+			"title": "Market day, the sounds of the stall"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"artist": "A much longer subtitle that runs over two or three lines on a phone, to show how the section holds it",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				}
+			]
+		}
+	},
+	"card-with-transcript": {
+		"props": {
+			"title": "Market day, the sounds of the stall",
+			"artist": "Recorded at the Saturday market",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A first paragraph of the transcript."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"inverse-with-transcript": {
+		"props": {
+			"title": "Market day, the sounds of the stall",
+			"artist": "Recorded at the Saturday market",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A first paragraph of the transcript."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

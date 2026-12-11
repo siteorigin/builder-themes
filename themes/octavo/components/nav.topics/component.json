@@ -1,0 +1,475 @@
+{
+	"componentId": "nav.topics",
+	"contractVersion": 1,
+	"name": "Topic navigation",
+	"description": "A labelled strip of topic links under the masthead: a small kicker, then each topic as a plain text link on a line that wraps, and an optional link to every story. The topic of the page being read is marked by weight and an underline as well as colour.",
+	"category": "content",
+	"tags": [
+		"topics",
+		"categories",
+		"navigation",
+		"nav",
+		"browse",
+		"tags",
+		"filter",
+		"archive",
+		"publication"
+	],
+	"icon": "tags",
+	"properties": {
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "Browse by topic",
+			"description": "A small kicker at the start of the row. It also names the navigation for screen readers."
+		},
+		"links": {
+			"type": "list",
+			"label": "Topics",
+			"itemLabel": "Topic",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Topic",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "topic-1",
+					"label": "Objects",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "topic-2",
+					"label": "Streets",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "topic-3",
+					"label": "Interiors",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "topic-4",
+					"label": "Materials",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "topic-5",
+					"label": "Maps",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "topic-6",
+					"label": "Essays",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 24,
+			"titleField": "label",
+			"sampleDefault": true,
+			"description": "The topic archives to link to, in order. The one that leads to the page being read is shown as selected."
+		},
+		"allLabel": {
+			"type": "string",
+			"label": "All stories label",
+			"default": "",
+			"description": "The link at the end of the row to every story, such as All stories. It shows once it has words and a destination, so a label never stands without its page."
+		},
+		"allLink": {
+			"type": "link",
+			"label": "All stories link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"label",
+		"links.label",
+		"allLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "nav",
+					"tag": "nav",
+					"children": [
+						{
+							"kind": "text",
+							"id": "label",
+							"tag": "p",
+							"text": {
+								"$prop": "label"
+							},
+							"when": {
+								"$prop": "label"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-links",
+									"list": "links",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "link",
+													"id": "topic",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "label"
+													},
+													"appearance": "plain"
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "all-item",
+									"tag": "li",
+									"when": {
+										"$prop": "allLink"
+									},
+									"children": [
+										{
+											"kind": "link",
+											"id": "all",
+											"link": {
+												"$prop": "allLink"
+											},
+											"label": {
+												"$prop": "allLabel"
+											},
+											"appearance": "plain",
+											"when": {
+												"$prop": "allLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"topics",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "nav",
+				"classes": [
+					"topics__inner"
+				],
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"topics__label"
+						],
+						"part": "label",
+						"text": {
+							"prop": "label"
+						},
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.accent"
+								}
+							}
+						}
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"topics__list"
+						],
+						"part": "list"
+					}
+				]
+			}
+		]
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Topic strip",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Topic list",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Topic links",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page"
+				},
+				"muted": {
+					"label": "Soft ground"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"rule": {
+			"label": "Rule below",
+			"prop": "variant_rule",
+			"default": "hairline",
+			"options": {
+				"hairline": {
+					"label": "Hairline"
+				},
+				"none": {
+					"label": "None (the band below is ruled)"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "The topic strip of a small design publication",
+			"props": {
+				"label": "Browse by topic",
+				"links": [
+					{
+						"id": "e0",
+						"label": "Objects",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e1",
+						"label": "Streets",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e2",
+						"label": "Interiors",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e3",
+						"label": "Materials",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e4",
+						"label": "Maps",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e5",
+						"label": "Essays",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "A newsletter's subjects",
+			"props": {
+				"label": "Subjects",
+				"links": [
+					{
+						"id": "e0",
+						"label": "Reading",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e1",
+						"label": "Tools",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e2",
+						"label": "Walks",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"allLabel": "Every edition"
+			}
+		},
+		{
+			"description": "An author's journal categories",
+			"props": {
+				"label": "Journal",
+				"links": [
+					{
+						"id": "e0",
+						"label": "Process",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e1",
+						"label": "Research",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e2",
+						"label": "On the road",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e3",
+						"label": "Reading notes",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"allLabel": "All entries"
+			}
+		}
+	]
+}

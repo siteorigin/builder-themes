@@ -1,0 +1,304 @@
+/**
+ * The Institute kit: a five-person research group publishing reports on housing, transport and work in one port city
+ * (Harbour Policy Lab in the theme's brief). Home is a front page: a statement hero with no kicker, then the recent
+ * reports as an index (each entry no larger than the section's heading, its subject in its meta line), how the work is
+ * done on the soft ground, and a sign-up (REVIEW.md D11, D12). Reports is a collection whose
+ * entries carry their tables in the text; People is the staff box; Data sets the tables behind the reports with their
+ * sources; Contact gives the addresses and a form.
+ */
+import type { SiteKit } from '@catalogue/content';
+import type { LinkValue } from '@shared/types';
+import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
+import { defaultItems } from '../defaults';
+import { signupSection } from '../layouts';
+
+const REPORTS = '@collection:reports';
+const NO_LINK = { type: 'none', target: '' };
+/** The email sign-up on Home, where the masthead's action leads. */
+const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
+
+/** A table property's value from plain rows: the first row names the columns, and the columns after the first are figures. */
+function table(head: string[], rows: string[][]) {
+  const ids = head.map((_, i) => `col_${i + 1}`);
+  return {
+    columns: head.map((label, i) => ({ id: ids[i], label, ...(i > 0 ? { align: 'end' } : {}) })),
+    rows: rows.map((cells, r) => ({ id: `row_${r + 1}`, cells: Object.fromEntries(cells.flatMap((text, i) => (text ? [[ids[i], [{ text }]]] : []))) }))
+  };
+}
+
+/** A table in a report's text, as Markdown: a head row, its rule, then the rows. */
+const markdownTable = (head: string[], rows: string[][]) => [head, head.map(() => '---'), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n');
+
+const RENTS_HEAD = ['Distance from the terminal', '2016', '2021', '2026'];
+const RENTS = [
+  ['Under half a mile', '$1,050', '$1,390', '$1,860'],
+  ['Half a mile to a mile', '$1,120', '$1,410', '$1,720'],
+  ['One to two miles', '$1,180', '$1,400', '$1,610'],
+  ['The rest of the city', '$1,240', '$1,430', '$1,580']
+];
+
+export const INSTITUTE_KIT: SiteKit = siteKit(
+  {
+    id: 'institute',
+    name: 'Institute',
+    description: 'For a small research group, think tank or policy institute: Home leads with a statement and the newest reports, then reports with their tables, the staff, a data page with sources and method, contact and search, with an email sign-up for new reports.',
+    tags: ['research', 'think tank', 'policy', 'institute', 'research lab', 'reports', 'data', 'nonprofit', 'academic'],
+    siteTypes: ['publication', 'other'],
+    siteDescription: '{siteName} is a five-person research group studying housing, transport and work in Harbor City, and publishing the data behind every report.',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        b.place(
+          'hero.centered',
+          {
+            heading: 'Research on how a port city lives and works',
+            lead: 'A staff of five and one city. The tables behind our reports are published with their sources, free to read and free to reuse.',
+            note: 'Independent, and paid for by none of the industries we study',
+            primaryLabel: 'Read the reports',
+            primaryLink: collectionLink('reports'),
+            secondaryLabel: 'See the data',
+            secondaryLink: pageLink('data')
+          },
+          { variant: { layout: 'default' } }
+        ),
+        // The index the hero promises: the newest reports with their datelines, none set larger than the heading.
+        b.place('blog.posts', { collection: REPORTS, heading: 'Recently published', lead: '', count: 4 }, { variant: { layout: 'standard' } }),
+        // How the work is done: a section of another kind, on the soft ground. Each item's number is its one mark
+        // (REVIEW.md D16).
+        b.place('features.grid', {
+          heading: 'Every figure can be checked',
+          lead: '',
+          items: [
+            { title: 'The data comes with it', description: 'The tables our reports rest on are on the Data page, each with a note on where its figures came from and when they were collected.', linkLabel: 'See the data', link: pageLink('data') },
+            { title: 'Read before it is published', description: 'A second member of staff checks each report’s method and figures before it goes out. How each table was counted is on the Data page.', linkLabel: 'How we count', link: { ...pageLink('data'), anchor: 'method' } },
+            { title: 'Funded in the open', description: 'We take no money from the industries we study. Ask who paid for any report and we will tell you.', linkLabel: 'Ask us', link: pageLink('contact') }
+          ]
+        }, { variant: { tone: 'muted' } }),
+        // A section of its own: it opens with one line, its heading at the level of the page's other sections, centred
+        // on the page's axis (REVIEW.md D11).
+        // The masthead's action comes here (SIGNUP).
+        signupSection(
+          b,
+          {
+            heading: 'One email when a report is published',
+            headingLevel: 'h2',
+            lead: 'About six a year, each with the summary and a link to the data. Nothing else.',
+            submitLabel: 'Sign up',
+            align: 'center'
+          },
+          { anchor: 'signup' }
+        )
+      ]),
+      kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName}.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'People',
+          heading: 'A staff of five, and who does what',
+          lead: 'Each report has a lead author, and a second reader on the staff who checks the method and the figures.'
+        }),
+        b.place('team.grid', {
+          eyebrow: '',
+          heading: 'Staff',
+          lead: 'Questions about a figure go to Sam Adeyemi, the data editor, at data@example.com. Anything else reaches us through Contact.',
+          people: [
+            { portrait: { assetId: null, alt: '' }, name: 'Lena Ortiz', role: 'Director', bio: 'Leads the housing work and edits every report before its second reader sees it.', link: NO_LINK },
+            { portrait: { assetId: null, alt: '' }, name: 'Sam Adeyemi', role: 'Data editor', bio: 'Builds the tables, keeps the Data page and answers questions about how a figure was counted.', link: NO_LINK },
+            { portrait: { assetId: null, alt: '' }, name: 'Ruth Kimani', role: 'Transport research', bio: 'Studies the buses and ferries, and spends more nights at bus stops than anyone should.', link: NO_LINK },
+            { portrait: { assetId: null, alt: '' }, name: 'Tom Bell', role: 'Work and wages', bio: 'Researches shift work at the port and the warehouses around it.', link: NO_LINK },
+            { portrait: { assetId: null, alt: '' }, name: 'Mira Chen', role: 'Editor', bio: 'Turns drafts into reports people finish reading, and looks after the email list.', link: NO_LINK }
+          ]
+        }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Who decides what we study',
+          body: [
+            'The staff choose the subjects, in a meeting each January that sets the year’s reports. A board of five volunteers from the city meets four times a year to check the money and the plan, and does not see a report before it is published.',
+            'We take no money from developers, landlords, the port authority or the transport companies we study. Ask who paid for any report, and the director will tell you.'
+          ]
+          // A question for a title: above the text, as on Data's methods note, not broken into a rail's short lines.
+        }, { variant: { tone: 'muted', layout: 'stacked' } })
+      ]),
+      kitPage({ key: 'data', title: 'Data', route: '/data/', description: 'The tables behind the reports of {siteName}, with their sources.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Data',
+          heading: 'The tables behind the reports',
+          lead: 'The rent and night-bus tables behind two of our reports, each with where its figures came from. Use them freely, and say where you found them.'
+        }),
+        b.place('data.table', {
+          eyebrow: '',
+          heading: 'Asking rents near the port',
+          lead: 'Source: one-bedroom listings {siteName} collected from three rental sites in the first week of January each year, with streets grouped by distance from the terminal gate. From the report Rents near the port, 2016 to 2026.',
+          caption: 'Median monthly asking rent for a one-bedroom apartment, by distance from the container terminal',
+          table: table(RENTS_HEAD, RENTS),
+          rowHeaders: true
+        }),
+        b.place('data.table', {
+          eyebrow: '',
+          heading: 'Who rides the night buses',
+          lead: 'Source: {siteName}’s rider survey on four night routes, October 2026, described in the report, Who rides the night buses. Each rider gave one main reason, so every route adds up to 100 percent.',
+          caption: 'The main reason riders gave for traveling after midnight, by route',
+          table: table(
+            ['Reason for the trip', 'N1', 'N4', 'N7', 'N9'],
+            [
+              ['Going to or from work', '71%', '64%', '58%', '69%'],
+              ['Visiting family or friends', '14%', '19%', '22%', '12%'],
+              ['A hospital or pharmacy', '6%', '5%', '8%', '9%'],
+              ['Something else', '9%', '12%', '12%', '10%']
+            ]
+          ),
+          rowHeaders: true
+        }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'How the figures were counted',
+          body: [
+            'Each table names its source under it. Where we collected the figures ourselves, the report that first used them describes how, and the full files are available by writing to the data editor.',
+            'We correct mistakes in the open: a corrected table says so in its source line, with the date and what changed.'
+          ]
+        }, { variant: { layout: 'stacked', tone: 'muted' }, anchor: 'method' })
+      ]),
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Questions about a report, the data or a deadline', lead: 'Each desk has its own address. For general questions, use the General address below.' }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Who to write to',
+          lead: 'Questions about a report go to General, requests for a table or its files to Data, and press deadlines to Press.',
+          items: [
+            { icon: 'mail', label: 'General', value: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
+            { icon: 'file-text', label: 'Data', value: 'data@example.com', link: { type: 'email', target: 'data@example.com' } },
+            { icon: 'megaphone', label: 'Press', value: 'press@example.com', link: { type: 'email', target: 'press@example.com' } },
+            { icon: 'map', label: 'Office', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
+          ]
+        }),
+        // Not connected to any form service until the author connects it.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Send us a message',
+          lead: 'Say which report or table you are writing about, if it is one of ours.',
+          endpoint: '',
+          accessKey: '',
+          fields: defaultItems('contact.form', 'fields', (field) =>
+            field.name === 'town' ? { label: 'Organization', name: 'organization' } : field.name === 'message' ? { label: 'Message' } : {}
+          )
+        }, { variant: { tone: 'muted' } })
+      ]),
+      // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
+      kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
+        b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method the Lab has published. Search by title, by a place or by a figure you remember.', placeholder: 'A title, a place or a figure' })
+      ])
+    ],
+    collections: [
+      {
+        key: 'reports',
+        settings: {
+          name: 'Reports',
+          singularName: 'Report',
+          route: '/reports/',
+          kind: 'editorial',
+          taxonomies: {
+            categories: { label: 'Subjects', terms: { housing: { label: 'Housing' }, transport: { label: 'Transport' }, work: { label: 'Work' } } },
+            tags: { label: 'Tags', terms: { rents: { label: 'Rents' }, buses: { label: 'Buses' }, ferries: { label: 'Ferries' }, shifts: { label: 'Shift work' } } }
+          }
+        },
+        entryLayout: 'article',
+        archiveLayout: 'index',
+        inMenu: true,
+        entries: [
+          {
+            title: 'Rents near the port, 2016 to 2026',
+            terms: { categories: ['housing'], tags: ['rents'] },
+            publishedAt: '2026-11-18',
+            draft: false,
+            authors: [{ credit: 'Lena Ortiz' }, { credit: 'Sam Adeyemi' }],
+            excerpt: 'Asking rents within half a mile of the container terminal rose by more than three quarters, the most of any distance band we measured. Ten years of listings, matched to the streets they came from.',
+            body: [
+              'In 2016 the streets closest to the container terminal were the cheapest place to rent a one-bedroom apartment in Harbor City. Ten years later they are the most expensive.',
+              '## What we did',
+              'We collected every one-bedroom listing on three rental sites in the first week of January, each year from 2016 to 2026, and matched each to its street. We then grouped the streets by their distance from the terminal gate and took the median of each group.',
+              'Listings are asking rents, not what tenants pay. They show the price a new tenant meets, which is where a rise shows first.',
+              '## What we found',
+              markdownTable(RENTS_HEAD, RENTS),
+              'Rents in the band closest to the terminal rose by more than three quarters over the decade. In the rest of the city they rose by about a quarter.',
+              '## What it means',
+              'The streets nearest the port are where most of its shift workers have lived. If the rise continues at the same pace, a one-bedroom apartment there will cost more than a week’s pay at the terminal’s starting wage by 2029.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Who rides the night buses',
+            terms: { categories: ['transport'], tags: ['buses', 'shifts'] },
+            publishedAt: '2026-10-28',
+            draft: false,
+            authors: [{ credit: 'Ruth Kimani' }],
+            excerpt: 'Most riders after midnight are going to or from work. A survey on four night routes, and what it says about where the next cuts should not fall.',
+            body: [
+              'Night buses are the first thing a transit budget looks at when it needs to save money, because so few people seem to ride them.',
+              'We spent October on four night routes and asked every rider who would talk to us why they were traveling. Most were going to work or coming home from it.',
+              'The full table is on the Data page, with its source and how it was counted.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Shift work at the terminal',
+            terms: { categories: ['work'], tags: ['shifts'] },
+            publishedAt: '2026-09-30',
+            draft: false,
+            authors: [{ credit: 'Tom Bell' }],
+            excerpt: 'Twelve-hour shifts, rotas posted four days ahead, and what that does to childcare, second jobs and sleep.',
+            body: [
+              'The terminal runs around the clock, and so do the people who work there. We interviewed forty of them over the summer about how their shifts are set.',
+              'The rota is posted four days ahead. Almost everyone we spoke to said that was the hardest part of the job: harder than the hours, harder than the weather.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Ferry fares and the east side',
+            terms: { categories: ['transport'], tags: ['ferries'] },
+            publishedAt: '2026-08-26',
+            draft: false,
+            authors: [{ credit: 'Ruth Kimani' }],
+            excerpt: 'The ferry is the fastest way across the harbor and the most expensive. Who pays the fare, who takes the long way round, and what a single fare would change.',
+            body: [
+              'For people on the east side of the harbor the ferry takes eleven minutes to reach the city center. The bus takes forty, and costs a third as much.',
+              'We followed a hundred commuters for a week to see which they chose, and why.'
+            ].join('\n\n')
+          }
+        ]
+      }
+    ]
+  },
+  {
+    header: (b) => [
+      b.place('shell.header', {
+        siteName: '{siteName}',
+        links: [
+          { label: 'Reports', link: collectionLink('reports') },
+          { label: 'People', link: pageLink('people') },
+          { label: 'Contact', link: pageLink('contact') }
+        ],
+        // The nameplate's sides (REVIEW.md D13), each for a task the section row does not offer: search and the data at
+        // the start, the tables a reader reuses rather than a section they read, so the data leaves the row for the
+        // utility side; at the end the outlined action, the email sign-up on Home. Search shows once the site has a
+        // search page.
+        showSearch: true,
+        startLabel: 'Data and sources',
+        startLink: pageLink('data'),
+        ctaLabel: 'Get reports by email',
+        ctaLink: SIGNUP
+      })
+    ],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: 'Independent research on housing, transport and work in Harbor City.',
+        linksHeading: 'Read',
+        links: [
+          { label: 'Reports', link: collectionLink('reports'), column: '1' },
+          { label: 'Data', link: pageLink('data'), column: '1' },
+          { label: 'People', link: pageLink('people'), column: '1' },
+          { label: 'Contact', link: pageLink('contact'), column: '1' }
+        ],
+        contact: [
+          { label: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
+          { label: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
+        ],
+        copyright: '© {year} {siteName}. Reports and data free to reuse with credit.'
+      })
+    ]
+  }
+);

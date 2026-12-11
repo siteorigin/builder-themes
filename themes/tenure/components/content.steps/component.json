@@ -1,0 +1,460 @@
+{
+	"componentId": "content.steps",
+	"contractVersion": 1,
+	"name": "Process steps",
+	"description": "A numbered ledger of stages: an ink rule at its head, each stage a serif numeral, a serif title, when it happens and a sentence, side by side or as ruled rows beside the heading. Use for how a first engagement works, a process or what happens next. A sequence that comes round again is the cycle.",
+	"category": "content",
+	"tags": [
+		"steps",
+		"process",
+		"how it works",
+		"timeline",
+		"sequence",
+		"onboarding",
+		"what happens next",
+		"stages"
+	],
+	"icon": "list-ordered",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "How we work",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What happens after you get in touch",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Taken at your pace, one stage at a time. Nothing moves on until you are ready for it.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"steps": {
+			"type": "list",
+			"label": "Stages",
+			"itemLabel": "Stage",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "circle-check",
+					"description": "Not shown in this design: its stages are numbered. Kept for designs that mark each step with an icon."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Step",
+					"sampleDefault": true
+				},
+				"timing": {
+					"type": "string",
+					"label": "When",
+					"default": "",
+					"description": "A short note of when it happens, such as First meeting or Once you decide to go ahead. Leave empty when it has no set time; it is not drawn."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "One sentence on what happens at this stage and what the client has at the end of it.",
+					"multiline": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "A first conversation",
+					"description": "An hour at our office or at your home, to hear what matters to you and explain exactly how we are paid.",
+					"timing": "The first meeting"
+				},
+				{
+					"id": "item-2",
+					"icon": "circle-check",
+					"title": "Gathering the detail",
+					"description": "We collect your pensions, savings, policies and wishes, and ask the questions that are easy to put off.",
+					"timing": "Once you decide to go ahead"
+				},
+				{
+					"id": "item-3",
+					"icon": "circle-check",
+					"title": "Your written plan",
+					"description": "A plan in plain English: what we recommend, what it costs, and what we would leave as it is.",
+					"timing": "When we have the detail"
+				},
+				{
+					"id": "item-4",
+					"icon": "circle-check",
+					"title": "Putting it in place",
+					"description": "We arrange what you agree to, handle the paperwork and tell you when each part is done.",
+					"timing": "When you are ready"
+				}
+			],
+			"max": 6,
+			"titleField": "title",
+			"min": 2,
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"multiline": true,
+			"description": "A qualification that belongs to the whole sequence (who decides, what is not promised), set in the ink under a hairline right below the stages. Leave empty for none.",
+			"group": "Text"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.title",
+		"steps.timing",
+		"steps.description",
+		"note",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-list",
+							"tag": "ol",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-steps",
+									"list": "steps",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-step",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "stepTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "stepTiming",
+													"tag": "p",
+													"text": {
+														"$item": "timing"
+													},
+													"when": {
+														"$item": "timing"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "stepText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"marker": {
+			"nodeId": "marker",
+			"label": "Numeral",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepTitle": {
+			"nodeId": "stepTitle",
+			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepTiming": {
+			"nodeId": "stepTiming",
+			"label": "Step timing",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepText": {
+			"nodeId": "stepText",
+			"label": "Step description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Steps in a row"
+				},
+				"split": {
+					"label": "Heading beside steps"
+				}
+			}
+		},
+		"numbering": {
+			"label": "Numbering",
+			"prop": "variant_numbering",
+			"default": "numbered",
+			"options": {
+				"numbered": {
+					"label": "Numbered, for a sequence"
+				},
+				"plain": {
+					"label": "Plain, for a list of things"
+				}
+			}
+		}
+	}
+}

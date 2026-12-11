@@ -1,0 +1,553 @@
+{
+	"componentId": "features.bento",
+	"contractVersion": 1,
+	"name": "Ruled matrix",
+	"description": "An asymmetric ruled grid: one large featured cell and up to eight single cells, each a title, a few lines of text and an optional link or picture. Complete with no pictures.",
+	"category": "content",
+	"tags": [
+		"bento",
+		"features",
+		"services",
+		"grid",
+		"mosaic",
+		"highlights",
+		"what we offer",
+		"facilities",
+		"asymmetric"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "How we work",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "A small magazine, made slowly",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Four issues a year, each planned for about ten weeks and written by people who went to the place they describe.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"featured": {
+			"type": "object",
+			"label": "Large cell",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Written on location",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Contributors go to the place they write about and say how long they stayed.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"title": "Written on location",
+				"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"description": "The large cell the section leads with, before the others. A picture sits at its foot."
+		},
+		"items": {
+			"type": "list",
+			"label": "Cells",
+			"itemLabel": "Cell",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Cell title",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Say what this is in a sentence or two.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Corrections on the page",
+					"description": "A correction is printed on the page it applies to, with its date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "An open archive",
+					"description": "Every piece stays free to read after its issue has gone out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "The Friday letter",
+					"description": "A short email each week, with one new note and a link worth following.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "title",
+			"min": 2,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.description",
+		"items.image",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "element",
+							"id": "featured",
+							"tag": "li",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-featured-title",
+									"tag": "h3",
+									"text": {
+										"$prop": "featured",
+										"field": "title"
+									},
+									"itemHeading": true
+								},
+								{
+									"kind": "text",
+									"id": "md-featured-description",
+									"tag": "p",
+									"text": {
+										"$prop": "featured",
+										"field": "description"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "md-featured-link",
+									"link": {
+										"$prop": "featured",
+										"field": "link"
+									},
+									"label": {
+										"$prop": "featured",
+										"field": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "featured",
+										"field": "linkLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "cardTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "md-description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Ruled grid",
+			"styleControls": [
+				"columns",
+				"gridAutoFlow"
+			]
+		},
+		"featured": {
+			"nodeId": "featured",
+			"label": "Large cell",
+			"styleControls": [
+				"background",
+				"border",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"featuredBody": {
+			"nodeId": "featuredBody",
+			"label": "Large cell text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"featuredImage": {
+			"nodeId": "featuredImage",
+			"label": "Large cell picture",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Cell",
+			"styleControls": [
+				"rowSpan",
+				"background",
+				"border",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Cell text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Cell title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Cell picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Large cell first"
+				},
+				"featured-end": {
+					"label": "Large cell on the end side"
+				}
+			}
+		}
+	}
+}

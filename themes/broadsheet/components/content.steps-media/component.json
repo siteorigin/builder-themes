@@ -1,0 +1,373 @@
+{
+	"componentId": "content.steps-media",
+	"contractVersion": 1,
+	"name": "Steps with pictures",
+	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"category": "content",
+	"tags": [
+		"steps",
+		"process",
+		"how it works",
+		"accordion",
+		"tabs",
+		"tour",
+		"media",
+		"split",
+		"showcase"
+	],
+	"icon": "list-ordered",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "How an issue is made",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Four months from the first commission to the copy in your mailbox.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"steps": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Next step",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Say what happens at this step, who does it and how long it takes.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": "A picture of this step"
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": null,
+						"alt": "Index cards with essay ideas pinned to a corkboard in the editors’ office"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
+					"image": {
+						"assetId": null,
+						"alt": "A page proof marked up in red pencil"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
+					"image": {
+						"assetId": null,
+						"alt": "Proof pages of the winter issue laid out along a table"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": null,
+						"alt": "Bundles of the printed winter issue stacked beside the press"
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "title",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.title",
+		"steps.description",
+		"steps.image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-steps",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-step",
+							"list": "steps",
+							"children": [
+								{
+									"kind": "element",
+									"id": "step",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "stepTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true,
+											"headingInMarkdownOnly": true
+										},
+										{
+											"kind": "text",
+											"id": "stepText",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"layout": {
+			"nodeId": "layout",
+			"label": "Steps and picture",
+			"styleControls": [],
+			"variables": {
+				"stepsShare": {
+					"css": "--tour-split",
+					"kind": "number",
+					"label": "Steps width",
+					"description": "How many of twelve columns the steps take beside the picture, from desktop up; the picture takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide steps"
+						}
+					]
+				}
+			}
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			],
+			"list": "steps"
+		},
+		"stepTitle": {
+			"nodeId": "stepTitle",
+			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"stepText": {
+			"nodeId": "stepText",
+			"label": "Step description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Picture stage",
+			"styleControls": []
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"shadow"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Steps and picture",
+			"part": "layout",
+			"variable": "stepsShare",
+			"between": [
+				"list",
+				"stage"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Steps first"
+				},
+				"media-first": {
+					"label": "Picture first"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true
+}

@@ -1,0 +1,68 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "From the kitchen",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the note holds it",
+			"text": "A longer passage that runs to three or four sentences, to show how the note holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "See the lunch menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		}
+	},
+	"with-action": {
+		"props": {
+			"eyebrow": "Good to know",
+			"actionLabel": "See the lunch menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		}
+	},
+	"no-icon": {
+		"props": {
+			"icon": "",
+			"eyebrow": "This week"
+		}
+	},
+	"icon-only-text": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"text": "We close the kitchen at nine, and the bar stays open a little later."
+		}
+	},
+	"empty": {
+		"props": {
+			"text": ""
+		}
+	},
+	"muted-with-action": {
+		"props": {
+			"eyebrow": "Good to know",
+			"actionLabel": "Tell us about your event",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse-with-action": {
+		"props": {
+			"eyebrow": "Good to know",
+			"actionLabel": "Tell us about your event",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

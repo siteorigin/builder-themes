@@ -1,0 +1,412 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"featured": {
+				"title": "A much longer title for the large cell that runs over several lines",
+				"description": "A longer passage that runs to three or four sentences, to show how the large cell holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "A text link",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/link"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A much longer cell title that runs over two or three lines on a phone",
+					"description": "A longer passage that runs to three or four sentences, to show how a cell holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Cell number 2",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Cell number 3",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Cell number 4",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"minimum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Cell number 1",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Cell number 2",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"max-cells": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Cell number 1",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Cell number 2",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Cell number 3",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Cell number 4",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Cell number 5",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Cell number 6",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Cell number 7",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Cell number 8",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"with-pictures": {
+		"props": {
+			"featured": {
+				"title": "The shelter on Marsh Road",
+				"description": "A winter of watching one stop showed how a small piece of street furniture holds a neighbourhood together.",
+				"image": {
+					"assetId": "@media:bus-shelter",
+					"alt": ""
+				},
+				"linkLabel": "Read the story",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/story"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Door handles",
+					"description": "A sentence or two about this cell.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "A map on a desk",
+					"description": "A sentence or two about this cell.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The market at dawn",
+					"description": "A sentence or two about this cell.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Cell number 4",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Cell number 5",
+					"description": "A sentence or two about this cell, long enough to wrap onto a second line in a narrow cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"featured-end-pictures": {
+		"props": {
+			"featured": {
+				"title": "The shelter on Marsh Road",
+				"description": "A winter of watching one stop.",
+				"image": {
+					"assetId": "@media:bus-shelter",
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "كيف نعمل",
+			"heading": "مجلة صغيرة تُصنع ببطء",
+			"lead": "أربعة أعداد في السنة، يكتبها أناس ذهبوا إلى المكان الذي يصفونه.",
+			"featured": {
+				"title": "مكتوبة في الموقع",
+				"description": "يذهب الكتّاب إلى المكان الذي يكتبون عنه ويذكرون المدة التي قضوها فيه.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "أربعة أعداد في السنة",
+					"description": "يُخطَّط كل عدد في نحو عشرة أسابيع.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "محرر لكل مقالة",
+					"description": "كل مقالة يحررها شخص يقرؤها مرتين.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "تصحيحات على الصفحة",
+					"description": "يُنشر التصحيح في الصفحة التي يخصها.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

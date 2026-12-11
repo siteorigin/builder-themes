@@ -1,0 +1,151 @@
+{
+	"filled": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"split-least": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"split-least-media-start": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-most-media-start": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"resized-parts": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "60rem"
+				}
+			},
+			"content": {
+				"base": {
+					"gap": {
+						"token": "space.md"
+					}
+				}
+			},
+			"container": {
+				"desktop": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	}
+}

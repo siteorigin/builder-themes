@@ -1,0 +1,350 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "The editors, researchers, designers and one very patient publisher who between them make four issues of the Review a year",
+			"lead": "Most of us came from newspapers that no longer exist, or exist only as a website with a famous name. We kept the habits worth keeping: an editor for every piece, a second reader for every fact, and a deadline that means it. Everyone here also writes, though rarely for us.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dr. Marguerite Okonkwo-Vandenberghe",
+					"role": "Contributing editor, cities and public services",
+					"bio": "Spent eleven years reporting on transit authorities across three continents before joining the Review, and still keeps a timetable from every city she has lived in. Her essay on night buses, which rode the last routes of four cities in one winter, ran in Issue 9.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Brandt",
+					"role": "Art director",
+					"bio": "Designs every issue and commissions its maps, plates and the occasional drawing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Priya Natarajan",
+					"role": "Research editor",
+					"bio": "Checks each essay against the record before it goes to print, one footnote at a time.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Leo Hartmann",
+					"role": "Publisher",
+					"bio": "Looks after the money, the bookshop orders and the family press upstate that prints us.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Aurelio Fontanesi-Brooks",
+					"role": "Copy editor and proofreader",
+					"bio": "Reads every issue twice in proof, once forwards and once backwards.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "From the editor"
+		}
+	},
+	"profile-links": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/joan-halloran"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/samuel-petrakis"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"people": []
+		}
+	},
+	"other-business": {
+		"props": {
+			"heading": "Who you will meet at the Fernhill practice",
+			"headingLevel": "h2",
+			"lead": "Two vets, two nurses and the person who answers the phone, all of whom have pets of their own.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dr. Hannah Ostrowski",
+					"role": "Senior vet",
+					"bio": "Twenty years in small-animal practice. Sees most of our older cats and every rabbit.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dr. Marcus Lee",
+					"role": "Vet",
+					"bio": "Handles surgery on Tuesdays and Thursdays, and house calls for nervous dogs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Bea Tanaka",
+					"role": "Head nurse",
+					"bio": "Runs the weight clinics and the puppy evenings.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Callum Reid",
+					"role": "Nurse",
+					"bio": "On the late shift three nights a week.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rosa Delgado",
+					"role": "Front desk",
+					"bio": "Books appointments and remembers every patient’s name.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse-four": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joan Halloran",
+					"role": "Editor",
+					"bio": "Founded the Review after twenty years on a city paper’s weekend pages. Reads every pitch that comes in.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Petrakis",
+					"role": "Deputy editor",
+					"bio": "Edits the lead essay in each issue and answers most of the letters, at length when one is owed.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Managing editor",
+					"bio": "Keeps the schedule, the fees and the printer’s deadlines, and looks after the subscriptions inbox.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Brandt",
+					"role": "Art director",
+					"bio": "Designs every issue and commissions its maps, plates and the occasional drawing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Masthead",
+			"heading": ""
+		}
+	}
+}

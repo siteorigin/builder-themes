@@ -3,10 +3,10 @@
  * and the optional Mixed page that puts several themes' sections on one page between the site theme's own. Kept apart
  * from the script, which builds and serves the site, so the tests can make the same state.
  */
-import type { GraphNode, ProjectState } from '@shared/types';
+import type { GraphNode, PageDoc, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
 import { catalogueEntries, findTheme } from '@catalogue/index';
-import { createStarterState } from '@catalogue/starters';
+import { createStarterState, type StarterId } from '@catalogue/starters';
 import { resolveRefs } from '@engine/theme-content';
 import { provisionalSamples } from '@pipeline/site-kits';
 import { installComponent, makeInstance } from '@engine/install';
@@ -25,21 +25,37 @@ export function firstFixture(root: string, themeId: string, componentId: string)
 }
 
 /**
+ * The fixture a theme wrote for one showcase page's opening (`intro.page`'s fixture named after the page, such as
+ * `contact`), or nothing when it wrote none: the page then opens with its first section.
+ */
+export function openingFixture(root: string, themeId: string, page: string): Fixture | undefined {
+  const f = loadFixtures<{ props?: Record<string, unknown>; variants?: Record<string, string> }>(root, themeId, 'intro.page', ADOPTED_COMPONENTS[themeId])[page];
+  return f ? { props: f.props ?? {}, variants: f.variants } : undefined;
+}
+
+/**
  * The pages: Home is a site as an owner might assemble it from the strongest sections; the rest show every component
  * the theme ships, grouped the way a visitor would meet them. A component no group claims lands on "More".
  */
 export const HOME = ['hero.split', 'logos.strip', 'features.grid', 'content.media', 'stats.row', 'testimonials.grid', 'pricing.plans', 'faq.list', 'cta.banner'];
-export const PAGES: Array<{ title: string; route: string; match: (id: string) => boolean }> = [
+export const PAGES: Array<{ title: string; route: string; match: (id: string) => boolean; opening?: string }> = [
   { title: 'Home', route: '/', match: (id) => HOME.includes(id) },
   { title: 'Heroes', route: '/heroes/', match: (id) => id.startsWith('hero.') || id === 'intro.page' },
   { title: 'Features', route: '/features/', match: (id) => id.startsWith('features.') || id.startsWith('tabs.') || id.startsWith('content.steps') },
-  { title: 'Content', route: '/content/', match: (id) => ['content.media', 'content.text', 'content.schedule', 'data.table'].includes(id) || id.startsWith('layout.') },
+  { title: 'Content', route: '/content/', match: (id) => ['content.media', 'content.text', 'content.schedule', 'data.table', 'content.pages'].includes(id) || id.startsWith('layout.') },
   { title: 'Media', route: '/media/', match: (id) => id.startsWith('media.') },
   { title: 'Proof', route: '/proof/', match: (id) => ['logos.strip', 'stats.row', 'testimonials.grid', 'team.grid'].includes(id) },
-  { title: 'Pricing', route: '/pricing/', match: (id) => id.startsWith('pricing.') || id === 'faq.list' },
-  { title: 'Contact', route: '/contact/', match: (id) => id.startsWith('contact.') || id === 'cta.banner' },
-  { title: 'Blog', route: '/blog/', match: (id) => id.startsWith('blog.') || ['content.pages', 'site.search'].includes(id) },
-  { title: 'Shop', route: '/shop/', match: (id) => id.startsWith('shop.') },
+  // The call to action closes the page that sells: after the plans and their questions, as on Home.
+  { title: 'Pricing', route: '/pricing/', match: (id) => id.startsWith('pricing.') || id === 'faq.list' || id === 'cta.banner' },
+  // A contact page names itself and lists where to write, then the form: its opening is the theme's to write (`opening`).
+  { title: 'Contact', route: '/contact/', match: (id) => id.startsWith('contact.'), opening: 'contact' },
+  // The writing, newest first: the page's name and one list of pieces, as an editorial index has it. The lead story,
+  // the issue archive and the search are other jobs: they go to More, so the menu stays on one line.
+  { title: 'Blog', route: '/blog/', match: (id) => id === 'blog.posts', opening: 'blog' },
+  // The shop: one product grid, its first fixture naming the page, its shelves as links and everything in it, as an
+  // editorial shop has it. The departments as plates, a product's own section and its blocks, a featured card and the
+  // search are other jobs: they go to More.
+  { title: 'Shop', route: '/shop/', match: (id) => id === 'shop.product-grid' },
   { title: 'Blocks', route: '/blocks/', match: (id) => id.startsWith('block.') },
   { title: 'More', route: '/more/', match: () => true }
 ];
@@ -92,8 +108,8 @@ export function mixedPlacements(site: string, chosen: readonly string[]): Placem
  * The showcase site for theme `site`: a page per group of its components, and with `mix` (two or more theme IDs, the
  * site theme among them or not) the Mixed page too. Every pack named must be registered.
  */
-export function showcaseState(opts: { site: string; packs: readonly ThemePack[]; fixture: (pack: string, componentId: string) => Fixture; mix?: readonly string[] }): ProjectState {
-  const { site, packs, fixture, mix } = opts;
+export function showcaseState(opts: { site: string; packs: readonly ThemePack[]; fixture: (pack: string, componentId: string) => Fixture; opening?: (pack: string, page: string) => Fixture | undefined; mix?: readonly string[] }): ProjectState {
+  const { site, packs, fixture, opening, mix } = opts;
   const packOf = (id: string) => {
     const pack = packs.find((p) => p.id === id);
     if (!pack) throw new Error(`No theme has the ID "${id}".`);
@@ -106,20 +122,60 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     const pack = packOf(id);
     provisionalSamples(state, pack, (pack.media ?? []).map((m) => m.id));
   }
-  const place = (componentId: string, packId = site) => {
+  // The theme's writing and its shop: its default site kit's collections and their entries, so a list of posts lists
+  // real ones and links to their pages, and the kit's sample shop, which the showcase is generated to show. A kit with
+  // neither (or a theme with no kit) leaves the site with none, as before.
+  const kitId = sitePack.defaults?.siteKit ?? sitePack.siteKits?.[0]?.id;
+  const kit = sitePack.siteKits?.find((k) => k.id === kitId);
+  // The kit's front page, for a theme whose default kit has writing or a shop: the showcase's Home is that page, as a
+  // reader would first see the theme (REVIEW.md D60), and the shared order below is for a theme with none.
+  let kitHome: { page: PageDoc; routes: Map<string, string> } | undefined;
+  let kitFooter: Record<string, unknown> | undefined;
+  if (kitId && (kit?.collections?.length || kit?.shopSamples)) {
+    // With its sample pictures, so the shop's products keep theirs: the site above already has every one of them.
+    const made = createStarterState(kitId as StarterId, state.site.name, true, site);
+    for (const [id, def] of Object.entries(made.components)) {
+      if (state.components[id]) continue;
+      state.components[id] = def;
+      state.themeLock.components[id] = made.themeLock.components[id];
+    }
+    state.collections = made.collections;
+    if (made.site.shopSamples !== undefined) state.site.shopSamples = made.site.shopSamples;
+    kitHome = { page: made.pages[made.site.homePageId], routes: new Map(Object.values(made.pages).map((p) => [p.id, p.route])) };
+    const footer = Object.values(made.site.shell.footer?.nodes ?? {}).find((n) => n.kind === 'instance');
+    if (footer?.kind === 'instance') kitFooter = footer.props;
+  }
+  const place = (componentId: string, packId = site, given?: Fixture) => {
     const def = state.components[installComponent(state, componentId, packId)];
-    const { props, variants } = fixture(packId, componentId);
+    const { props, variants } = given ?? fixture(packId, componentId);
     return makeInstance(def, resolveRefs(state, packOf(packId), props, {}) as Record<string, unknown>, variants);
   };
   const home = state.pages[state.site.homePageId];
   const byPage = new Map<string, GraphNode[]>(PAGES.map((p) => [p.route, []]));
+  const sectioned = sitePack.components.some((c) => c.componentId === 'layout.section');
+  const inside = new Map<string, GraphNode>();
   for (const entry of catalogueEntries(site)) {
     if (entry.componentId.startsWith('shell.')) continue;
     // Home's sections appear on Home in its order (below) and again on their own page.
     const page = PAGES.slice(1).find((p) => p.match(entry.componentId))!;
-    byPage.get(page.route)!.push(place(entry.componentId));
+    const node = place(entry.componentId);
+    const roots = byPage.get(page.route)!;
+    if (!entry.block || !sectioned) {
+      roots.push(node);
+      continue;
+    }
+    // A block has no page margins or section padding of its own: an owner places it in a section, and so does this.
+    const section = makeInstance(state.components[installComponent(state, 'layout.section', site)]);
+    section.slots = { ...section.slots, content: [node.id] };
+    inside.set(section.id, node);
+    roots.push(section);
   }
-  for (const id of HOME.filter((id) => sitePack.components.some((c) => c.componentId === id))) byPage.get('/')!.push(place(id));
+  // A page the theme wrote an opening for starts with it: `intro.page` again, with that page's own copy.
+  for (const p of PAGES) {
+    const given = p.opening && sitePack.components.some((c) => c.componentId === 'intro.page') ? opening?.(site, p.opening) : undefined;
+    if (given) byPage.get(p.route)!.unshift(place('intro.page', site, given));
+  }
+  if (!kitHome) for (const id of HOME.filter((id) => sitePack.components.some((c) => c.componentId === id))) byPage.get('/')!.push(place(id));
   const pages: Array<{ title: string; route: string }> = [...PAGES];
   if (mix) {
     pages.push(MIXED_PAGE);
@@ -132,13 +188,45 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     // Home stays even with nothing on it (a theme of only a header and footer): the site needs its first page.
     if (!nodes.length && i > 0) continue;
     const id = i === 0 ? home.id : `pg_showcase${i}`;
-    state.pages[id] = { ...structuredClone(home), id, title: p.title, route: p.route, rootIds: nodes.map((n) => n.id), nodes: Object.fromEntries(nodes.map((n) => [n.id, n])) };
+    state.pages[id] = { ...structuredClone(home), id, title: p.title, route: p.route, rootIds: nodes.map((n) => n.id), nodes: Object.fromEntries(nodes.flatMap((n) => (inside.has(n.id) ? [n, inside.get(n.id)!] : [n])).map((n) => [n.id, n])) };
     state.site.pageOrder.push(id);
     links.push({ id: `i${i + 1}`, label: p.title, link: { type: 'page', target: id } });
   }
-  // The header and footer link every page.
-  for (const shell of [state.site.shell.header, state.site.shell.footer]) {
-    for (const n of Object.values(shell?.nodes ?? {})) if (n.kind === 'instance' && 'links' in (n.props ?? {})) n.props.links = links;
+  if (kitHome) {
+    // A link to one of the kit's other pages goes to the showcase's page at that route, else to Pricing, where the
+    // showcase sells (the kit's Subscribe page is not one of the showcase's).
+    const byRoute = new Map(state.site.pageOrder.map((id) => [state.pages[id].route, id]));
+    const pricing = byRoute.get('/pricing/');
+    const relink = (v: unknown): unknown => {
+      if (Array.isArray(v)) return v.map(relink);
+      if (!v || typeof v !== 'object') return v;
+      const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, relink(x)]));
+      if (o.type === 'page' && typeof o.target === 'string' && kitHome!.routes.has(o.target) && !state.pages[o.target]) {
+        const to = byRoute.get(kitHome!.routes.get(o.target)!) ?? pricing;
+        return to ? { ...o, target: to } : { type: 'none', target: '' };
+      }
+      return o;
+    };
+    state.pages[home.id] = { ...state.pages[home.id], rootIds: [...kitHome.page.rootIds], nodes: relink(structuredClone(kitHome.page.nodes)) as PageDoc['nodes'] };
+  }
+  // The header links every page in a row. The footer is the theme's whole footer, as a site has it: its pages in two
+  // headed columns (the site's own pages, then the sections by kind and the rest) beside its contact column, as the
+  // kit's footer has it, and the default kit's tagline,
+  // contact column and copyright, else the footer's own (REVIEW.md D61).
+  for (const n of Object.values(state.site.shell.header?.nodes ?? {})) if (n.kind === 'instance' && 'links' in (n.props ?? {})) n.props.links = links;
+  for (const n of Object.values(state.site.shell.footer?.nodes ?? {})) {
+    if (n.kind !== 'instance' || !('links' in (n.props ?? {}))) continue;
+    const schema = state.components[n.definitionId].properties;
+    const route = (l: (typeof links)[number]) => state.pages[l.link.target]?.route ?? '';
+    const column = (l: (typeof links)[number]) => (['/', '/pricing/', '/contact/', '/blog/', '/shop/'].includes(route(l)) ? '1' : '2');
+    const grouped = 'column' in ((schema.links as { fields?: Record<string, unknown> })?.fields ?? {});
+    n.props.links = links.map((l) => (grouped ? { ...l, column: column(l) } : l)).sort((a, b) => Number((a as { column?: string }).column ?? 0) - Number((b as { column?: string }).column ?? 0));
+    if (grouped && 'links2Heading' in schema) Object.assign(n.props, { linksHeading: 'Pages', links2Heading: 'Sections' });
+    for (const key of ['tagline', 'contactHeading', 'contact', 'copyright']) {
+      if (!(key in schema)) continue;
+      const value = kitFooter?.[key] ?? (key === 'copyright' ? undefined : schema[key].default);
+      if (value !== undefined) n.props[key] = structuredClone(value);
+    }
   }
   // Two themes' components whose IDs differ only in punctuation would be written to one file, the later one winning
   // (siteorigin/builder#3799): refuse that rather than show the wrong component.

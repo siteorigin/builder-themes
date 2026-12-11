@@ -1,0 +1,36 @@
+/** Octavo's identity, tokens, base CSS, fonts, content and assistant profile. Its component modules are written with these helpers. */
+import { createPack } from '@catalogue/dsl';
+import { OCTAVO_TOKENS } from './tokens';
+import { OCTAVO_BASE_CSS } from './base.css';
+import { OCTAVO_CONTRAST_PAIRS } from './contrast';
+import { OCTAVO_FONTS } from './fonts';
+import { OCTAVO_EXAMPLES } from './ai-examples';
+import { OCTAVO_CONTENT } from './content';
+
+export const OCTAVO = createPack({
+  id: "octavo",
+  name: "Octavo",
+  version: '0.1.0',
+  license: "MIT-0",
+  description: "An editorial publishing theme on warm cream paper: a compact masthead with topic navigation, Inter sans headlines and metadata over generous Lora serif reading text, thin rules, square corners and one rust accent. Fits independent magazines and blogs, email newsletters, author sites with books and events, and interview podcasts with show notes.",
+  tokens: OCTAVO_TOKENS,
+  contrastPairs: OCTAVO_CONTRAST_PAIRS,
+  baseCss: OCTAVO_BASE_CSS,
+  fonts: OCTAVO_FONTS,
+  ...OCTAVO_CONTENT,
+  aiProfile: {
+    examples: OCTAVO_EXAMPLES,
+    // How the site assistant should use the theme: its rhythm of tones, how pages begin and end, how long copy runs.
+    guidance: [
+      'Octavo is a publishing theme: a compact masthead, plain sans headlines (Inter) and serif reading text (Lora) on warm paper, ruled and square, with one rust accent. It is not a service brochure or an image portfolio.',
+      'Keep the roles of type: headlines, navigation, kickers and metadata are sans; decks and all text meant to be read are serif. Never set long reading text in the sans.',
+      'A home page opens with the masthead, a Topics strip and a Latest stories section in its Lead layout (one dominant story, supporting stories and a latest rail), not with a hero. Inner pages begin with a Page introduction.',
+      'Show stories through Latest stories (Blog posts) fed from a collection. Use its Rows layout when entries have no pictures and its Ledger layout for archives, and set Row pictures to Square for square cover art such as episodes; every layout is complete with no image.',
+      'Keep taxonomy and relationships real: topics are a collection grouping, and a contributor, guest or author page links to the real archive of their work. Never invent an expert, a credential, an award, a review quote, an audience figure or a news fact.',
+      'A newsletter shows a real sample edition and states its cadence before it asks for an address. Use one field and an honest button label. A signup with no provider configured must say so, never claim success.',
+      'Add listening or buying links only when the owner supplies the destination; hide a button whose link is missing rather than leaving a dead one.',
+      'Alternate the tone axis (default, muted, inverse) sparingly: reading sections stay on the paper ground; use Soft background for a sidebar-like band and Dark once, for a closing subscribe panel.',
+      'Prefer site tokens (color.*, space.*, text.*) over literal values. Corners stay square and separation comes from rules and space, not shadows.'
+    ]
+  }
+});

@@ -1,0 +1,1075 @@
+{
+	"pictures-and-links": {
+		"props": {
+			"eyebrow": "Why Northline",
+			"heading": "A small firm, set up to stay close to the work",
+			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"linkLabel": "Read a sample scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/scope"
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A home study corner with a desk and lamp"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"title": "Your team stays in charge",
+					"description": "We write things down so your people can run the changes themselves after we have gone.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"title": "Work in your tools",
+					"description": "We use the systems you already have rather than asking you to adopt ours.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"featured-end-pictures": {
+		"props": {
+			"eyebrow": "Why Northline",
+			"heading": "A small firm, set up to stay close to the work",
+			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"linkLabel": "Read a sample scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/scope"
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A home study corner with a desk and lamp"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"title": "Your team stays in charge",
+					"description": "We write things down so your people can run the changes themselves after we have gone.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"title": "Work in your tools",
+					"description": "We use the systems you already have rather than asking you to adopt ours.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"muted": {
+		"props": {
+			"eyebrow": "Why Northline",
+			"heading": "A small firm, set up to stay close to the work",
+			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"linkLabel": "Read a sample scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/scope"
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A home study corner with a desk and lamp"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"title": "Your team stays in charge",
+					"description": "We write things down so your people can run the changes themselves after we have gone.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"title": "Work in your tools",
+					"description": "We use the systems you already have rather than asking you to adopt ours.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {
+			"eyebrow": "Why Northline",
+			"heading": "A small firm, set up to stay close to the work",
+			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"linkLabel": "Read a sample scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/scope"
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A home study corner with a desk and lamp"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"title": "Your team stays in charge",
+					"description": "We write things down so your people can run the changes themselves after we have gone.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"title": "Work in your tools",
+					"description": "We use the systems you already have rather than asking you to adopt ours.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"text-only": {
+		"props": {
+			"eyebrow": "Why Northline",
+			"heading": "A small firm, set up to stay close to the work",
+			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
+			"featured": {
+				"title": "A written scope",
+				"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"min-two": {
+		"props": {
+			"eyebrow": "Why Northline",
+			"heading": "A small firm, set up to stay close to the work",
+			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"eight": {
+		"props": {
+			"eyebrow": "Why Northline",
+			"heading": "A small firm, set up to stay close to the work",
+			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "Cell 1 title",
+					"description": "A sentence or two about cell 1, enough to fill two lines of the cell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "A sample picture"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Cell 2 title",
+					"description": "A sentence or two about cell 2, enough to fill two lines of the cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Cell 3 title",
+					"description": "A sentence or two about cell 3, enough to fill two lines of the cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "Cell 4 title",
+					"description": "A sentence or two about cell 4, enough to fill two lines of the cell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "A sample picture"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"title": "Cell 5 title",
+					"description": "A sentence or two about cell 5, enough to fill two lines of the cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"title": "Cell 6 title",
+					"description": "A sentence or two about cell 6, enough to fill two lines of the cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c7",
+					"title": "Cell 7 title",
+					"description": "A sentence or two about cell 7, enough to fill two lines of the cell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "A sample picture"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c8",
+					"title": "Cell 8 title",
+					"description": "A sentence or two about cell 8, enough to fill two lines of the cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Why Northline",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how a cell holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+			"featured": {
+				"title": "A much longer heading that runs over two or three lines on a phone, to show how the featured cell holds it",
+				"description": "A longer passage that runs to three or four sentences, to show how a cell holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. A longer passage that runs to three or four sentences, to show how a cell holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+				"image": {
+					"assetId": "@media:meeting-room",
+					"alt": "A meeting room"
+				},
+				"linkLabel": "Read the full description of this point",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/long"
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A much longer title that wraps across several lines in a narrow cell",
+					"description": "A longer passage that runs to three or four sentences, to show how a cell holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Long link label that wraps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Short",
+					"description": "Short.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Third",
+					"description": "A sentence about the third cell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"engineering": {
+		"props": {
+			"eyebrow": "Stonebridge Engineering",
+			"heading": "Precision parts without the chasing",
+			"lead": "Quotes, drawings and inspection reports from one small team.",
+			"featured": {
+				"title": "Inspection reports with every batch",
+				"description": "Each batch is measured against the drawing before it leaves, and the report travels with the parts.",
+				"image": {
+					"assetId": "@media:inspection-bench",
+					"alt": "A measuring machine inspecting a machined part"
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "Quote in two working days",
+					"description": "Send the drawing and the quantity; we reply with a price and a lead time.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Prototype to production",
+					"description": "The same team makes the first part and the thousandth, so nothing is lost in handover.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Materials traced",
+					"description": "Certificates for the material are kept with each order, ready for your auditor.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "Small runs welcome",
+					"description": "We take orders of a handful of parts as readily as a full production run.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"linkLabel": "Read a sample scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/scope"
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A home study corner with a desk and lamp"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c5",
+					"title": "Your team stays in charge",
+					"description": "We write things down so your people can run the changes themselves after we have gone.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c6",
+					"title": "Work in your tools",
+					"description": "We use the systems you already have rather than asking you to adopt ours.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "لماذا نورثلاين",
+			"heading": "شركة صغيرة، قريبة من العمل",
+			"lead": "نُبقي الفريق صغيرًا عمدًا، فيكون من ينصحك هو من يعرف نشاطك.",
+			"featured": {
+				"title": "مستشار واحد من أول مكالمة إلى آخر اجتماع",
+				"description": "لا تقابل شريكًا ثم تنتقل إلى موظف مبتدئ. المستشار الذي يحدد نطاق العمل هو من ينفذه.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "غرفة استشارة صغيرة"
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "نطاق مكتوب",
+					"description": "قبل أن نبدأ تتلقى صفحة واحدة تقول ما سنفعله وما نحتاجه منك.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"title": "تقارير قابلة للاستخدام",
+					"description": "تُكتب النتائج لمن سيعمل بها، مع تمييز القرارات التي تحتاج إليك.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "بلا التزام طويل",
+					"description": "ينتهي المشروع عندما ينتهي النطاق، ويمكنك التوقف متى شئت.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "私たちの特徴",
+			"heading": "小さな事務所だから、現場の近くにいられます",
+			"lead": "チームを意図的に小さく保ち、助言する人があなたの事業を最もよく知る人になるようにしています。",
+			"featured": {
+				"title": "最初の電話から最後の会議まで同じ担当者",
+				"description": "パートナーが会って、若手に引き継ぐことはありません。範囲を決めた担当者が作業し、報告書も書きます。",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "小さな相談室"
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "書面での範囲",
+					"description": "開始前に、実施すること、必要なもの、最後に得られるものを一枚にまとめてお渡しします。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"title": "使える報告書",
+					"description": "実行する人に向けて書き、あなたの判断が必要な点を冒頭に示します。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "縛りなし",
+					"description": "範囲が終われば案件も終わります。いつでも止められます。",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

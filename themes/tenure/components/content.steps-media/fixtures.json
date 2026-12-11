@@ -1,0 +1,191 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second step",
+					"description": "A sentence or two about the second step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third step",
+					"description": "A sentence or two about the third step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Seventh step",
+					"description": "A sentence or two about the seventh step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Eighth step",
+					"description": "A sentence or two about the eighth step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "First step",
+					"description": "A sentence or two about the first step.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	},
+	"pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "An hour at our office or your kitchen table, about what you want and what worries you. It costs nothing and commits you to nothing.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Your plan, in writing",
+					"description": "A few weeks later we bring a written plan: where you stand, what we recommend and what it will cost, in plain English.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Putting it in place",
+					"description": "With your agreement we arrange the pensions, investments and policies the plan needs, and tell you when each is done.",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Your first review",
+					"description": "A year on we sit down again, check the plan against what has changed and adjust it where it needs to.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"pictures-first-sand": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A first conversation",
+					"description": "An hour at our office or your kitchen table, about what you want and what worries you. It costs nothing and commits you to nothing.",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Your plan, in writing",
+					"description": "A few weeks later we bring a written plan: where you stand, what we recommend and what it will cost, in plain English.",
+					"image": {
+						"assetId": "@media:records-room",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Putting it in place",
+					"description": "With your agreement we arrange the pensions, investments and policies the plan needs, and tell you when each is done.",
+					"image": {
+						"assetId": "@media:private-office",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Your first review",
+					"description": "A year on we sit down again, check the plan against what has changed and adjust it where it needs to.",
+					"image": {
+						"assetId": "@media:kitchen-table",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "muted"
+		}
+	}
+}

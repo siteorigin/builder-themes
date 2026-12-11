@@ -1,0 +1,427 @@
+{
+	"componentId": "pricing.menu",
+	"contractVersion": 1,
+	"name": "Menu / price list",
+	"description": "A menu set like a printed one: a line of course links, courses under a ruled name, each dish with its price on the same line, its badges as words and a short description. Two columns, one, a centred set menu, or an excerpt of a few dishes with links to the full menus and a plate picture beside them.",
+	"category": "conversion",
+	"tags": [
+		"menu",
+		"price list",
+		"dishes",
+		"services",
+		"food",
+		"drinks",
+		"restaurant",
+		"cafe",
+		"bakery",
+		"salon",
+		"spa",
+		"clinic",
+		"treatments",
+		"rates"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Served from 5 pm",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Dinner menu"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate; the course names sit one level below it. With no heading, the course names take this level, so under a page title keep Heading 2. It does not change how anything looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Cooked in small batches and changed with the market.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"showNav": {
+			"type": "boolean",
+			"label": "Category links",
+			"default": true,
+			"description": "A line of links to each course above the menu. Shown when there are two or more named categories."
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"category": {
+					"type": "string",
+					"label": "Course or category",
+					"default": "",
+					"description": "Items with the same one are listed together under it as a heading with a link in the category row, in the order each is first used. Items without one come first."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Dish name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "As visitors should read it, such as $12, From $85, or Market price, ask your server. Leave it empty to show none."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"tags": {
+					"type": "string",
+					"label": "Badges",
+					"default": "",
+					"description": "Short words shown beside the name, such as Seasonal, Shareable or Spicy, separated by commas."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"category": "Small plates",
+					"name": "Warm olives with orange peel",
+					"price": "$6",
+					"description": "Green and black olives, thyme and a little chilli.",
+					"tags": "Shareable"
+				},
+				{
+					"id": "item-2",
+					"category": "Small plates",
+					"name": "Whipped ricotta on grilled bread",
+					"price": "$11",
+					"description": "Local honey, black pepper and lemon zest.",
+					"tags": "Seasonal"
+				},
+				{
+					"id": "item-3",
+					"category": "Small plates",
+					"name": "Roasted beets and sheep's cheese",
+					"price": "$13",
+					"description": "Hazelnuts, watercress and sherry vinegar.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "Mains",
+					"name": "Braised short rib",
+					"price": "$28",
+					"description": "Soft polenta, gremolata and the pan juices.",
+					"tags": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Mains",
+					"name": "Handmade pappardelle",
+					"price": "$22",
+					"description": "Slow-cooked mushroom ragù, parmesan and parsley.",
+					"tags": "Seasonal"
+				},
+				{
+					"id": "item-6",
+					"category": "Mains",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Whatever came in this morning, grilled with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "item-7",
+					"category": "Sides",
+					"name": "Charred greens with garlic",
+					"price": "$7",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-8",
+					"category": "Sides",
+					"name": "Crisp potatoes with rosemary",
+					"price": "$7",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "Sweets",
+					"name": "Olive oil cake",
+					"price": "$9",
+					"description": "Whipped cream and candied citrus.",
+					"tags": ""
+				},
+				{
+					"id": "item-10",
+					"category": "Sweets",
+					"name": "Dark chocolate pot",
+					"price": "$9",
+					"description": "Sea salt and a spoonful of crème fraîche.",
+					"tags": ""
+				}
+			],
+			"max": 100,
+			"titleField": "name",
+			"sampleDefault": true,
+			"description": "An excerpt on a home page repeats dishes from the full menu on another page: when a dish or its price changes, change it in both."
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the list",
+			"default": "Please tell your server about any allergy before you order. Prices include tax; we add no service charge.",
+			"multiline": true,
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"sampleDefault": true
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"description": "A link to the full menu, such as the menus page or one menu on it. Under the note, or under the heading in the Excerpt layout. A label needs a link."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the first link goes."
+		},
+		"secondaryLinkLabel": {
+			"type": "string",
+			"label": "Second link label",
+			"default": "",
+			"description": "A second link beside the first, such as to another menu (Read the weekend lunch menu). A label needs a link."
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Second link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the second link goes."
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A plate from this menu, about 4:3, on a paper mat. Shown in the Excerpt layout only: beside the dishes on wide screens, after them on a phone. Left empty, the excerpt is one centred column."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"linkLabel",
+		"secondaryLinkLabel",
+		"items.name",
+		"items.price",
+		"items.description",
+		"image"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"nav": {
+			"nodeId": "nav",
+			"label": "Category links",
+			"styleControls": [
+				"marginBlockEnd"
+			]
+		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Item names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Item descriptions",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"links": {
+			"nodeId": "links",
+			"label": "Links",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture mat",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Two columns on wide screens"
+				},
+				"columns": {
+					"label": "Two columns from tablet up"
+				},
+				"single": {
+					"label": "One column"
+				},
+				"set": {
+					"label": "Set menu, centred"
+				},
+				"excerpt": {
+					"label": "Excerpt, with a picture"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,186 @@
+{
+	"with-recording": {
+		"props": {
+			"title": "Episode 12: The notebook that outlived its owner",
+			"artist": "The Open Notebook",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Chapter two"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Guest: Every page is a street, a date and a "
+						},
+						{
+							"text": "few lines",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " about what was there."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"no-recording": {
+		"props": {
+			"audio": {
+				"url": ""
+			}
+		}
+	},
+	"no-recording-no-transcript": {
+		"props": {
+			"audio": {
+				"url": ""
+			},
+			"transcript": []
+		}
+	},
+	"recording-only": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": []
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Chapter two"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Guest: Every page is a street, a date and a "
+						},
+						{
+							"text": "few lines",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " about what was there."
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"title": "A much longer title that runs over two or three lines on a phone, to show how the block holds it above the player",
+			"artist": "A longer line about the recording, such as the name of the series it belongs to and the season",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Chapter two"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Guest: Every page is a street, a date and a "
+						},
+						{
+							"text": "few lines",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " about what was there."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the full transcript of this episode"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "الحلقة 12: الدفتر الذي عاش أطول من صاحبه",
+			"artist": "الدفتر المفتوح",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "المضيف: نبدأ هذا الأسبوع بدفتر واحد وجدناه في درج."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "النص"
+		}
+	}
+}

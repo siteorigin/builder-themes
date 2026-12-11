@@ -1,0 +1,60 @@
+{
+  "with-action": {
+    "props": {
+      "eyebrow": "Subscribers",
+      "actionLabel": "Write to the editor",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/editor"
+      }
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Short label",
+      "heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+      "text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+      "actionLabel": "An action",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/action"
+      }
+    }
+  },
+  "no-icon": {
+    "props": {
+      "icon": "",
+      "eyebrow": "Short label"
+    }
+  },
+  "empty": {
+    "props": {
+      "text": ""
+    }
+  },
+  "muted-action": {
+    "variants": {
+      "tone": "muted"
+    },
+    "props": {
+      "eyebrow": "Editor's note",
+      "actionLabel": "Read the policy",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/policy"
+      }
+    }
+  },
+  "inverse-action": {
+    "variants": {
+      "tone": "inverse"
+    },
+    "props": {
+      "actionLabel": "Write to the editor",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/editor"
+      }
+    }
+  }
+}
