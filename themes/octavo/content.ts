@@ -21,5 +21,5 @@ export const OCTAVO_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMediaSou
   media: OCTAVO_MEDIA,
   // What a new project or collection starts with when nobody chooses: the site kit New project selects first and the
   // entry layout a new blog starts with, once the theme has them.
-  defaults: {}
+  defaults: { siteKit: 'niche-publication', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } }
 };
