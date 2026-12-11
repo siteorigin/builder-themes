@@ -176,6 +176,10 @@ ${SURFACES}
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 @media (hover: hover) { .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
+/* A linked heading (an entry's title in a list) is the heading's own words in its own colour, underlined only under a
+   pointer, as a plain link is: a list of underlined serif titles reads as a list of links, not of services or people. */
+:where(h1, h2, h3, h4, h5, h6) > a:not([class]) { color: inherit; text-decoration: none; }
+@media (hover: hover) { :where(h1, h2, h3, h4, h5, h6) > a:not([class]):hover { text-decoration: underline; text-underline-offset: 3px; } }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }

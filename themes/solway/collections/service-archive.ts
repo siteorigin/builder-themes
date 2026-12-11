@@ -8,7 +8,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
-import { archiveLoop, item, TAP_TARGET, WIDTH } from './parts';
+import { archiveLoop, item, linkText, TAP_TARGET, WIDTH } from './parts';
 
 export const SERVICE_ARCHIVE_LAYOUT = collectionLayout(
   {
@@ -32,7 +32,7 @@ export const SERVICE_ARCHIVE_LAYOUT = collectionLayout(
       meta('m-fee', 'field.fee', 'Fee')
     ]);
     const text = b.el('row-text', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0' }, desktop: { flexGrow: 1, flexBasis: '0' } } }, [
-      // The title is the row's link, plain until a pointer is over it: an underlined serif heading on every row reads as a list of links, not of services.
+      // The title is the row's link, plain until a pointer is over it (the base stylesheet's linked-heading rule).
       // On a phone a small square of the picture sits beside the title alone, so a row of a long list is recognisable
       // at a glance and everything under the title keeps the full width.
       b.el('row-head', 'div', { name: 'Picture and title', styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } }, [
@@ -41,9 +41,7 @@ export const SERVICE_ARCHIVE_LAYOUT = collectionLayout(
           tablet: { hidden: true },
           desktop: { hidden: true }
         } }),
-        b.el('row-title', 'h2', { name: 'Title', styles: { base: { textStyle: tok('text.h3'), minWidth: '0' } } }, [
-          b.link('row-title-link', item('entryLink'), item('title'), 'plain', { name: 'Title link', styles: { base: { color: tok('color.text'), customCss: 'display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.35rem' } } })
-        ])
+        linkText(b, b.text('row-title', 'h2', item('title'), { name: 'Title', styles: { base: { textStyle: tok('text.h3'), minWidth: '0' } } }), item('entryLink'))
       ]),
       b.text('row-summary', 'p', item('excerpt'), { name: 'Summary', when: item('excerpt'), styles: { base: { color: tok('color.muted') } } }),
       // Who it suits: the fact that tells one service from the next, so it sits with the words, not in the facts column.

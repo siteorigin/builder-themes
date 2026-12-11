@@ -9,8 +9,11 @@
  * until the owner adds some), and Home's client-story area is a training-process explanation for the same reason.
  * Fees are the fictional studio's example rates. Qualifications are left for the owner to enter.
  */
-import type { SiteKit } from '@catalogue/content';
+import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+
+/** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
+type KitEntry = KitCollection['entries'][number];
 
 const NO_LINK = { type: 'none', target: '' };
 const PHONE = '01632 960 471';
@@ -1048,7 +1051,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               'Request a consultation and tell me what you have at home, so I can plan the first fortnight around it.'
             ].join('\n\n')
           }
-        ]
+        ] as unknown as KitEntry[]
       }
     ]
   },

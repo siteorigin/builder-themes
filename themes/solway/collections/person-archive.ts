@@ -5,7 +5,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { archiveLoop, item, TAP_TARGET, WIDTH } from './parts';
+import { archiveLoop, item, linkText, TAP_TARGET, WIDTH } from './parts';
 
 export const PERSON_ARCHIVE_LAYOUT = collectionLayout(
   {
@@ -20,9 +20,7 @@ export const PERSON_ARCHIVE_LAYOUT = collectionLayout(
     const card = b.el('card', 'article', { name: 'Person', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
       b.image('card-portrait', item('cardImage'), { name: 'Portrait', when: item('cardImage'), styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.lg') } } }),
       b.el('card-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
-        b.el('card-name', 'h2', { name: 'Name', styles: { base: { textStyle: tok('text.h3') } } }, [
-          b.link('card-name-link', item('entryLink'), item('title'), 'plain', { name: 'Name link', styles: { base: { color: tok('color.text'), customCss: 'display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.35rem' } } })
-        ]),
+        linkText(b, b.text('card-name', 'h2', item('title'), { name: 'Name', styles: { base: { textStyle: tok('text.h3') } } }), item('entryLink')),
         b.text('card-role', 'p', item('field.role'), { name: 'Role', when: item('field.role'), styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } } })
       ]),
       b.text('card-intro', 'p', item('excerpt'), { name: 'Introduction', when: item('excerpt'), styles: { base: { color: tok('color.muted') } } }),

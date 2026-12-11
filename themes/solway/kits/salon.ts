@@ -8,7 +8,7 @@
  * connects a booking provider, its address goes in the header's action, the hero's primary link and the menu rows'
  * booking links, and the label can change with it.
  */
-import type { SiteKit } from '@catalogue/content';
+import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import {
   CATEGORY_COLOUR,
@@ -23,6 +23,9 @@ import {
   menuItems,
   paragraphs
 } from './salon-data';
+
+/** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
+type KitEntry = KitCollection['entries'][number];
 
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is an independent hair salon in Little Harbour: cuts, colour and styling, with time to talk it through first.';
@@ -572,7 +575,7 @@ export const SALON_KIT: SiteKit = siteKit(
               'Tuesday, Friday and Saturday.'
             ].join('\n\n')
           }
-        ]
+        ] as unknown as KitEntry[]
       }
     ]
   },
