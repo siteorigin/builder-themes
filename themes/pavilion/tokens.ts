@@ -44,7 +44,7 @@ export const PAVILION_TOKENS: TokenDef[] = [
 
   // Text styles
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.5rem, 1.35rem + 3.6vw, 4rem)', lineHeight: '1.08', weight: 680, tracking: '-0.025em' } },
-  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.4rem + 3vw, 3.75rem)', lineHeight: '1.1', weight: 680, tracking: '-0.022em' } },
+  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.4rem + 3vw, 3.75rem)', lineHeight: '1.15', weight: 680, tracking: '-0.022em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.75rem, 1.2rem + 1.7vw, 2.5rem)', lineHeight: '1.16', weight: 680, tracking: '-0.018em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem)', lineHeight: '1.28', weight: 650, tracking: '-0.012em' } },
   // A subheading inside text (posts, text blocks): a step above the text around it, so its size is in em, and its

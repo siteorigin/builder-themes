@@ -72,7 +72,7 @@ const FAQ = [
   }
 ];
 
-/** The facts shared by Home's glance panel and the Register page. */
+/** The days and hours, as the Register page lists them. */
 const WHEN = `${longDay(DAY1)} ${year}, 9:30 to 17:30\n${longDay(DAY2)} ${year}, 9:30 to 16:30\nAll times are ${ZONE}`;
 
 /**
@@ -84,6 +84,17 @@ function connectSpeakers(b: ContentBuilder, id: string): string {
     people: {
       query: { collectionId: 'speakers', sort: [{ field: 'title', direction: 'asc' }] },
       fields: { name: 'title', role: 'field.organisation', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' }
+    }
+  };
+  return id;
+}
+
+/** The programme highlights: the first sessions in time order, each row's date written from its start, with the time. */
+function connectSessions(b: ContentBuilder, id: string): string {
+  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
+    items: {
+      query: { collectionId: 'sessions', sort: [{ field: 'field.start', direction: 'asc' }], limit: 4 },
+      fields: { pageLink: 'entryLink', title: 'title', date: 'field.start', dateLabel: 'field.start', byline: 'field.room', excerpt: 'excerpt', category: 'categories' }
     }
   };
   return id;
@@ -129,42 +140,35 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: two days of sessions on running shared places, in Alder Bridge.' }, (b) => [
+        // The forum's opening is type-first: no picture, the statement across the page and the three facts a visitor
+        // decides on (when, where, the time zone) in the ruled strip above Register. The hall's picture is the venue's.
         b.place('hero.split', {
-          eyebrow: `${DATE_RANGE} · Alder Bridge`,
+          eyebrow: 'A two-day forum',
           heading: 'Two days on running places people share',
-          lead: '{siteName} is a small forum for people who run community halls, neighbourhood groups and local services: talks, workshops and time to talk, at The Quay Hall.',
+          lead: '{siteName} is a small forum for people who run community halls, neighbourhood groups and local services: talks, workshops and time to talk.',
           primaryLabel: 'Register',
           primaryLink: pageLink('register'),
           secondaryLabel: 'View the programme',
           secondaryLink: collectionLink('sessions'),
+          facts: [
+            { label: 'When', value: DATE_RANGE },
+            { label: 'Where', value: 'The Quay Hall, Alder Bridge' },
+            { label: 'Sessions', value: `From 9:30 each day, ${ZONE}` }
+          ],
           note: '',
-          image: sampleImage('conference-hall')
+          image: { assetId: null, alt: '' }
         }),
-        b.place(
-          'info.panel',
-          {
-            eyebrow: '',
-            heading: 'The forum at a glance',
-            lead: `Dates, place and tickets. All times are ${ZONE}.`,
-            items: [
-              { label: 'When', value: WHEN, link: NO_LINK },
-              { label: 'Where', value: 'The Quay Hall\n12 Cedar Lane, Alder Bridge', link: pageLink('venue') },
-              { label: 'Tickets', value: 'Ticket types and fees are set by the organisers and shown on the Register page once added.', link: NO_LINK },
-              { label: 'Questions', value: EMAIL, link: { type: 'email', target: EMAIL } }
-            ],
-            actionLabel: 'Register',
-            actionLink: pageLink('register')
-          },
-          { variant: { tone: 'muted', layout: 'beside' } }
-        ),
-        b.place('blog.posts', {
+        // The highlights read each session's own start (date and time), room and track from the sessions collection, in
+        // time order: one source, so a moved session moves here too.
+        connectSessions(b, b.place('blog.posts', {
           eyebrow: 'Programme',
           heading: 'Programme highlights',
-          lead: `Open a session for its start time, room and speakers. All times are ${ZONE}.`,
+          lead: `The first sessions of the forum. All times are ${ZONE}.`,
           collection: '@collection:sessions',
           count: 4,
-          showAuthor: false
-        }, { variant: { layout: 'text' } }),
+          showAuthor: true,
+          showReadMore: false
+        }, { variant: { layout: 'text' } })),
         b.place(
           'routes.audience',
           {
@@ -208,7 +212,8 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
               { label: 'Address', value: 'The Quay Hall\n12 Cedar Lane\nAlder Bridge', link: NO_LINK },
               { label: 'Getting there', value: 'Tram 4 to Cedar Lane, then two minutes on foot. Bicycle racks by the main entrance.', link: NO_LINK },
               { label: 'Access', value: 'Step-free entrance and lifts to every floor. Ask us about a quiet room or any other need.', link: NO_LINK },
-              { label: 'Doors', value: `8:30 on both days, ${ZONE}`, link: NO_LINK }
+              { label: 'Doors', value: `8:30 on both days, ${ZONE}`, link: NO_LINK },
+              { label: 'Questions', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ],
             actionLabel: 'Venue and travel',
             actionLink: pageLink('venue')
@@ -327,8 +332,9 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             lead: '',
             items: [
               { label: 'Dates', value: WHEN, link: NO_LINK },
-              { label: 'Ticket types', value: 'Set by the organisers: shown here once added.', link: NO_LINK },
-              { label: 'Fees', value: 'Set by the organisers: shown here once added.', link: NO_LINK },
+              // Ticket types and fees are the organisers' own: empty, their rows stay hidden until they are added.
+              { label: 'Ticket types', value: '', link: NO_LINK },
+              { label: 'Fees', value: '', link: NO_LINK },
               { label: 'Group bookings', value: 'Write to the organisers to ask.', link: pageLink('contact') },
               { label: 'Venue', value: ADDRESS, link: pageLink('venue') }
             ],
@@ -603,9 +609,9 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Register',
         ctaLink: pageLink('register'),
-        notice: `${DATE_RANGE} · ${ZONE} · The Quay Hall, Alder Bridge`,
-        noticeLabel: 'Venue and travel',
-        noticeLink: pageLink('venue')
+        notice: 'Questions?',
+        noticeLabel: 'Write to the organisers',
+        noticeLink: pageLink('contact')
       })
     ],
     footer: (b) => [
@@ -613,11 +619,12 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         tagline: `Two days on running places people share. ${DATE_RANGE}, Alder Bridge.`,
         linksHeading: 'The forum',
+        links2Heading: 'Attending',
         links: [
           { label: 'Programme', link: collectionLink('sessions'), column: '1' },
           { label: 'Speakers', link: collectionLink('speakers'), column: '1' },
-          { label: 'Venue', link: pageLink('venue'), column: '1' },
-          { label: 'Register', link: pageLink('register'), column: '1' }
+          { label: 'Venue', link: pageLink('venue'), column: '2' },
+          { label: 'Register', link: pageLink('register'), column: '2' }
         ],
         contactHeading: 'Contact',
         contact: [

@@ -48,7 +48,7 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
       {
         eyebrow: '',
         heading: 'Practical information',
-        lead: 'Hours, fees and group sizes are set by the provider. Where one is not filled in yet, ask when you arrange a visit.',
+        lead: 'The room, the routine and how settling in works. Hours, fees and group sizes are explained in full at a visit.',
         items: { $entry: 'field.practical' },
         actionLabel: 'Arrange a visit',
         actionLink: pageLink('contact')
@@ -70,7 +70,7 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
         ]
       )
     ]);
-    return [intro, about, practical, nav];
+    return [intro, practical, about, nav];
   }
 );
 
@@ -126,7 +126,7 @@ export const PRESCHOOL_AGE_GROUPS_LAYOUT = collectionLayout(
       {
         eyebrow: '',
         heading: 'Not sure which group fits?',
-        lead: 'Age ranges are set by the provider and groups can overlap. Tell us your child’s age when you arrange a visit and we will talk it through with you.',
+        lead: 'Age ranges can overlap. Tell us your child’s age when you arrange a visit and we will talk it through with you.',
         primaryLabel: 'Arrange a visit',
         primaryLink: pageLink('contact')
       },

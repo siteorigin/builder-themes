@@ -8,7 +8,7 @@
  * the kit declares (kits/community-faith.ts).
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 
 /** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short the link text is. */
@@ -85,7 +85,7 @@ function factsPanel(b: ContentBuilder, key: string, name: string, facts: Fact[])
   );
 }
 
-/** The whole entry page, from the header band to the previous/next links. `extra` goes after the text in the column. */
+/** The whole entry page, from the header band to the previous/next links. `extra` (the next step) follows the facts. */
 function entryPage(
   b: ContentBuilder,
   facts: Fact[],
@@ -105,13 +105,15 @@ function entryPage(
     ]
   );
   const panel = b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('facts-column', 'div', { name: 'Facts column', collapseEmpty: true, styles: { base: column() } }, [factsPanel(b, 'facts-panel', opts.factsName, facts)])
+    b.el('facts-column', 'div', { name: 'Facts column', collapseEmpty: true, styles: { base: column({ gap: tok('space.lg') }) } }, [
+      factsPanel(b, 'facts-panel', opts.factsName, facts),
+      ...(opts.extra ? opts.extra(b) : [])
+    ])
   ]);
   const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
       b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.md') } }),
-      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
-      ...(opts.extra ? opts.extra(b) : [])
+      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
     ])
   ]);
   const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
@@ -150,7 +152,13 @@ export const EVENT_LAYOUT = collectionLayout(
       {
         factsName: 'Event details',
         // The registration link is the owner's real destination; without one nothing shows, and the row above says so.
-        extra: (e) => [e.link('register', { $entry: 'field.destination' }, 'Register for this event', 'primary', { name: 'Registration link', when: { $entry: 'field.destination' }, styles: { customCss: `${TAP_TARGET}; align-self: flex-start` } })]
+        // Either way the page ends on a next step: a question for the organisers is always a link to the Contact page.
+        extra: (e) => [
+          e.el('next-step', 'div', { name: 'Next step', styles: { base: { layout: 'row', wrap: true, gap: tok('space.md'), align: 'center' } } }, [
+            e.link('register', { $entry: 'field.destination' }, 'Register for this event', 'primary', { name: 'Registration link', when: { $entry: 'field.destination' }, styles: { customCss: TAP_TARGET } }),
+            e.link('ask', pageLink('contact'), 'Ask us about this event', 'secondary', { name: 'Ask about this event', styles: { customCss: TAP_TARGET } })
+          ])
+        ]
       }
     )
 );

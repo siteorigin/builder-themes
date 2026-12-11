@@ -34,31 +34,38 @@ export const PROGRAMME_LAYOUT = collectionLayout(
         'div',
         { name: label, when: value, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.2xs'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md'), borderBlockStart: tok('border.default') } } },
         [
-          b.text(`${id}-label`, 'p', label, { styles: { textStyle: tok('text.small'), color: tok('color.muted'), minWidth: '8rem' } }),
-          b.text(`${id}-value`, 'p', value, { styles: { textStyle: tok('text.body'), color: tok('color.text'), fontWeight: 600 } })
+          b.text(`${id}-label`, 'dt', label, { styles: { textStyle: tok('text.small'), color: tok('color.muted'), minWidth: '8rem' } }),
+          b.text(`${id}-value`, 'dd', value, { styles: { textStyle: tok('text.body'), color: tok('color.text'), fontWeight: 600 } })
         ]
       );
+
+    // The facts a parent decides on, in the header band beside the summary: on a phone they come before the text,
+    // not after it. A heading, then the list itself, so the description list holds only its rows.
+    const factsPanel = b.el('facts', 'div', { name: 'Programme facts', styles: { base: PANEL } }, [
+      b.text('facts-heading', 'h2', 'At a glance', { styles: { textStyle: tok('text.h4'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md') } }),
+      b.el('facts-list', 'dl', { name: 'Facts', styles: { base: { layout: 'stack', gap: 0 } } }, [
+        fact('level', 'Learner level', { $entry: 'terms.levels' }),
+        fact('format', 'Format', { $entry: 'field.format' }),
+        fact('subject', 'Subject', { $entry: 'categories' })
+      ])
+    ]);
 
     const band = b.el(
       'header',
       'header',
       { name: 'Header band', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text') } } },
       [
-        b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md'), maxWidth: tok('container.reading'), marginInline: 0 }) } }, [
+        b.el('header-grid', 'div', { name: 'Header grid', styles: { base: column({ layout: 'grid', gridTemplate: '3fr 2fr', gap: tok('space.2xl'), align: 'end' }) } }, [
+        b.el('header-column', 'div', { name: 'Header column', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: 0 } } }, [
           b.text('category', 'p', { $entry: 'categories' }, { name: 'Subject', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
           b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
           b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
           b.link('ask-top', { $entry: 'field.enquiry' }, 'Ask about this programme', 'primary', { name: 'Ask about lessons', when: { $entry: 'field.enquiry' } })
+        ]),
+        factsPanel
         ])
       ]
     );
-
-    const factsPanel = b.el('facts', 'dl', { name: 'Programme facts', styles: { base: { ...PANEL, borderBlockStart: tok('border.default') } } }, [
-      b.text('facts-heading', 'h2', 'At a glance', { styles: { textStyle: tok('text.h4'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md') } }),
-      fact('level', 'Learner level', { $entry: 'terms.levels' }),
-      fact('format', 'Format', { $entry: 'field.format' }),
-      fact('subject', 'Subject', { $entry: 'categories' })
-    ]);
 
     const section = (id: string, heading: string, field: string) =>
       b.el(`${id}`, 'section', { name: heading, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
@@ -67,23 +74,13 @@ export const PROGRAMME_LAYOUT = collectionLayout(
       ]);
 
     const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
-      b.el(
-        'content-grid',
-        'div',
-        { name: 'Content grid', styles: { base: column({ layout: 'grid', gridTemplate: '2fr 1fr', gap: tok('space.2xl'), align: 'start' }) } },
-        [
-          b.el('main', 'div', { name: 'Programme text', styles: { base: { layout: 'stack', gap: tok('space.xl'), minWidth: 0 } } }, [
-            b.image('image', { $entry: 'featuredImage' }, { name: 'Programme picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } }),
-            b.rich('body', { $entry: 'body' }, { name: 'Overview', when: { $entry: 'body' } }),
-            section('objectives', 'What we work on', 'field.objectives'),
-            section('sessions', 'How a session runs', 'field.sessionStructure')
-          ]),
-          b.el('aside', 'aside', { name: 'Facts and next step', styles: { base: { layout: 'stack', gap: tok('space.lg'), minWidth: 0 } } }, [
-            factsPanel,
-            b.text('aside-note', 'p', 'Fees and times are agreed in the introductory conversation. Nothing is booked from this page.', { styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
-          ])
-        ]
-      )
+      b.el('main', 'div', { name: 'Programme text', styles: { base: column({ gap: tok('space.xl'), maxWidth: tok('container.reading') }) } }, [
+        b.image('image', { $entry: 'featuredImage' }, { name: 'Programme picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } }),
+        b.rich('body', { $entry: 'body' }, { name: 'Overview', when: { $entry: 'body' } }),
+        section('objectives', 'What we work on', 'field.objectives'),
+        section('sessions', 'How a session runs', 'field.sessionStructure'),
+        b.text('aside-note', 'p', 'Fees and times are agreed in the introductory conversation. Nothing is booked from this page.', { styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+      ])
     ]);
 
     const next = b.place(
@@ -112,7 +109,7 @@ export const PROGRAMME_LAYOUT = collectionLayout(
       )
     ]);
 
-    return [b.el('article', 'article', { name: 'Programme' }, [band, content]), nav, next];
+    return [b.el('article', 'article', { name: 'Programme' }, [band, content]), next, nav];
   }
 );
 

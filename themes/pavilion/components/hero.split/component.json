@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "An opening for a page: a restrained statement beside one picture at 3:2, a primary action with a quiet route after it, and one practical line. With no picture it becomes a type-first statement across the page.",
+	"description": "An opening for a page: a restrained statement with two or three key facts in a ruled strip, a primary action with a quiet route after it and one practical line, beside one picture at 3:2. With no picture it becomes a type-first statement across the page.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -87,6 +87,30 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"facts": {
+			"type": "list",
+			"label": "Key facts",
+			"itemLabel": "Fact",
+			"titleField": "label",
+			"max": 3,
+			"description": "Two or three facts a visitor decides on (when, where, who it is for), in a ruled strip above the actions. A fact with no value is left out.",
+			"group": "Text",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "When"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"multiline": true,
+					"description": "A new line starts a new line in the cell. A fact with no value is left out."
+				}
+			},
+			"default": []
+		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
@@ -140,6 +164,8 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"facts.label",
+		"facts.value",
 		"note",
 		"primaryLabel",
 		"secondaryLabel",
@@ -189,6 +215,46 @@
 									"text": {
 										"$prop": "lead"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "facts",
+									"tag": "dl",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-facts",
+											"list": "facts",
+											"children": [
+												{
+													"kind": "element",
+													"id": "fact",
+													"tag": "div",
+													"when": {
+														"$item": "value"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "factLabel",
+															"tag": "dt",
+															"text": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "factValue",
+															"tag": "dd",
+															"text": {
+																"$item": "value"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
 								},
 								{
 									"kind": "element",
@@ -268,7 +334,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 6,
+					"default": 7,
 					"presets": [
 						{
 							"value": 5,
@@ -320,6 +386,41 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Key facts",
+			"styleControls": [
+				"maxWidth",
+				"border"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "facts"
+		},
+		"factLabel": {
+			"nodeId": "factLabel",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"factValue": {
+			"nodeId": "factValue",
+			"label": "Fact value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
 		},
 		"actions": {
 			"nodeId": "actions",

@@ -231,6 +231,8 @@
 		:where(.steps--layout-default) .steps__step {
 			grid-template-columns: minmax(0, 1fr);
 			row-gap: var(--so-space-md);
+			/* The steps share the tallest one's height: their markers and titles stay on one line across. */
+			align-content: start;
 		}
 		:where(.steps--layout-default) .steps__content {
 			padding-block-start: 0;

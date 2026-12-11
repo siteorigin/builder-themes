@@ -24,13 +24,14 @@ const trackLink = (term: string) => ({ type: 'collection', target: '@collection:
 /** The session's practical facts as one ruled panel: a hairline between rows, a row hidden while its field is empty. */
 function factsPanel(b: ContentBuilder, prefix: string, read: (field: string) => { $entry: string } | { $item: string }): string {
   const row = (key: string, label: string, field: string, rich = false) =>
-    b.el(`${prefix}-${key}`, 'div', { name: label, collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: tok('space.2xs'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md'), borderBlockStart: tok('border.default') } }, when: read(field) as never }, [
+    b.el(`${prefix}-${key}`, 'div', { name: label, collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: tok('space.2xs'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md'), background: tok('color.surface') } }, when: read(field) as never }, [
       b.text(`${prefix}-${key}-label`, 'span', label, { name: `${label} label`, styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'flex: 0 0 7rem' } }),
       rich
         ? b.rich(`${prefix}-${key}-value`, read(`${field}.links`) as never, { name: `${label} value`, styles: { customCss: 'flex: 1 1 14rem; min-width: 0' } })
         : b.text(`${prefix}-${key}-value`, 'span', read(field) as never, { name: `${label} value`, datetime: field === 'field.start' ? (read(field) as never) : undefined, styles: { customCss: `flex: 1 1 14rem; min-width: 0; ${TABULAR}` } })
     ]);
-  return b.el(`${prefix}-panel`, 'div', { name: 'Session facts', styles: { base: { background: tok('color.surface'), border: tok('border.default'), radius: tok('radius.md') } } }, [
+  // The hairlines are the panel's ground showing through a one-pixel gap, so a hidden row leaves no doubled rule.
+  return b.el(`${prefix}-panel`, 'div', { name: 'Session facts', styles: { base: { background: tok('color.border'), border: tok('border.default'), radius: tok('radius.md'), customCss: 'display: grid; gap: 1px; overflow: hidden' } } }, [
     row('when', 'When', 'field.start'),
     row('length', 'Length', 'field.duration'),
     row('room', 'Room', 'field.room'),
@@ -44,7 +45,7 @@ const SESSION_LAYOUT = collectionLayout(
   {
     id: 'conference-session',
     name: 'Conference session',
-    description: 'A session of a programme: its track, title and summary, a ruled panel of when, how long, which room and who speaks (each speaker a link), the description, and a Register action and a way back to the programme.',
+    description: 'A session of a programme: its track, title and summary, a ruled panel of when, how long, which room and who speaks (each speaker a link), a Register action and a way back to the programme, then the description.',
     tags: ['conference', 'session', 'talk', 'programme', 'agenda', 'event'],
     target: 'entry',
     kind: 'structured'
@@ -60,13 +61,14 @@ const SESSION_LAYOUT = collectionLayout(
     const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
         factsPanel(b, 'facts', (field) => ({ $entry: field })),
-        b.text('zone', 'p', 'All times are Central European Time.', { name: 'Time zone', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-        b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.md') } }),
-        b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } }),
+        b.text('zone', 'p', 'All times are Central European Time.', { name: 'Time zone', styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'margin-block-start: calc(-1 * var(--so-space-md))' } }),
+        // The next steps follow the facts, before the description: a visitor who has the time and room can act at once.
         b.el('actions', 'div', { name: 'Actions', styles: { base: { layout: 'row', wrap: true, gap: tok('space.md') } } }, [
           b.link('register', { type: 'page', target: '@page:register' }, 'Register', 'primary', { name: 'Register' }),
           b.link('programme', { type: 'collection', target: '@collection:sessions' }, 'Back to the programme', 'secondary', { name: 'Programme' })
-        ])
+        ]),
+        b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.md') } }),
+        b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })
       ])
     ]);
     return [b.el('article', 'article', { name: 'Session' }, [band, content])];

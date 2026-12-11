@@ -46,10 +46,14 @@ const STORY = { seeds: 'en_charityseeds', crates: 'en_charitycrates', repairs: '
 const HALL = 'Millbrook Community Hall\n12 Cedar Lane';
 const EMAIL = 'hello@openhands.example';
 const PHONE = '+1 555 0134';
-const NOT_SET = 'Set by the organisation — shown here once added.';
+/**
+ * A fact only the organisation can give (costs, access, office hours, checks). It is left empty, so the panel hides its
+ * row and the page reads complete; the kit's description lists what to add at setup.
+ */
+const NOT_SET = '';
 
 /** The practical rows a programme's information panel shows, each row hidden when its value is empty. */
-const rows = (...pairs: Array<[string, string]>) => pairs.map(([label, value]) => ({ label, value }));
+const rows = (...pairs: Array<[string, string]>) => pairs.filter(([, value]) => value).map(([label, value]) => ({ label, value }));
 const texts = (...values: string[]) => values.map((text) => ({ text }));
 
 const PROGRAMMES: KitCollection = {
@@ -370,7 +374,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
     id: 'charity',
     name: 'Open Hands Initiative',
     description:
-      'A small community charity: its programmes, stories, volunteer roles, a Donate page and a contact page. Setup incomplete: add the donation provider link, connect the volunteer and contact forms, and replace the sample address, times and registration details.',
+      'A small community charity: its programmes, stories, volunteer roles, a Donate page and a contact page. Setup incomplete: add the donation provider link, connect the volunteer and contact forms, replace the sample address and times, and add costs, access, office hours, volunteer checks, registration and reports, which stay hidden until filled in.',
     siteTypes: ['community'],
     tags: ['charity', 'nonprofit', 'volunteer', 'donate', 'community', 'programmes', 'setup incomplete'],
     siteDescription: '{siteName} runs community garden days, a shared table and a repair workshop, and welcomes volunteers and donations.',
@@ -384,7 +388,12 @@ export const CHARITY_KIT: SiteKit = siteKit(
           primaryLink: collectionLink('programmes'),
           secondaryLabel: 'Get involved',
           secondaryLink: pageLink('get-involved'),
-          note: 'Garden days: Saturdays, 10:00 to 13:00. No booking needed.',
+          facts: [
+            { label: 'Next garden day', value: 'Saturday, 10:00 to 13:00' },
+            { label: 'Where', value: 'Millbrook Community Hall' },
+            { label: 'Booking', value: 'Not needed: drop in' }
+          ],
+          note: '',
           image: sampleImage('charity-hero')
         }),
         b.place(
@@ -447,9 +456,8 @@ export const CHARITY_KIT: SiteKit = siteKit(
             items: [
               { label: 'Where', value: HALL, link: NO_LINK },
               { label: 'When', value: 'Garden days: Saturdays, 10:00 to 13:00\nShared table: Wednesdays, 12:00 to 14:00\nRepair workshop: Thursdays, 18:00 to 20:30', link: NO_LINK },
-              { label: 'Cost', value: NOT_SET, link: NO_LINK },
-              { label: 'Access', value: NOT_SET, link: NO_LINK },
-              { label: 'Contact', value: `${EMAIL}\n${PHONE}`, link: { type: 'email', target: EMAIL } }
+              { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+              { label: 'Phone', value: PHONE, link: { type: 'tel', target: '+15550134' } }
             ],
             actionLabel: 'Contact us',
             actionLink: pageLink('contact')
@@ -504,9 +512,9 @@ export const CHARITY_KIT: SiteKit = siteKit(
               { label: 'Name', value: '{siteName}', link: NO_LINK },
               { label: 'What we do', value: 'Community garden days, a shared table and a repair workshop', link: NO_LINK },
               { label: 'Where we work', value: HALL, link: NO_LINK },
-              { label: 'Run by', value: 'Volunteers and a small coordinating group. Trustee names are shown here once added.', link: NO_LINK },
-              { label: 'Registration', value: 'Charity or nonprofit registration number: shown here once added.', link: NO_LINK },
-              { label: 'Reports', value: 'Annual report and accounts: linked here once published.', link: NO_LINK },
+              { label: 'Run by', value: 'Volunteers and a small coordinating group', link: NO_LINK },
+              { label: 'Registration', value: NOT_SET, link: NO_LINK },
+              { label: 'Reports', value: NOT_SET, link: NO_LINK },
               { label: 'Contact', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ],
             actionLabel: 'Contact the team',
@@ -646,11 +654,11 @@ export const CHARITY_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Ways to give',
             heading: 'How giving works here',
-            lead: 'This page is where the organisation’s donation provider is linked.',
+            lead: 'Every gift pays for tools, seeds, ingredients and repair parts.',
             items: [
-              { label: 'Give online', value: 'The link to the organisation’s chosen donation provider is added here. Until then there is no online donation button on this site.', link: NO_LINK },
+              { label: 'How to give', value: 'Write or call, and we will tell you how to give and what your gift will pay for.', link: NO_LINK },
               { label: 'Other ways', value: NOT_SET, link: NO_LINK },
-              { label: 'Receipts and tax', value: 'Depends on the organisation’s registration and your country. Shown here once the organisation adds it.', link: NO_LINK },
+              { label: 'Receipts and tax', value: 'These depend on your country. Ask, and we will explain what applies to you.', link: NO_LINK },
               { label: 'Questions', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ],
             actionLabel: 'Ask about giving',
@@ -663,7 +671,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
           heading: 'Before you give',
           lead: '',
           items: [
-            { question: 'Can I choose what my donation pays for?', answer: 'Whether donations can be set aside for one programme is for the organisation to say. It is shown here once added.' },
+            { question: 'Can I choose what my donation pays for?', answer: 'Ask us when you give, and we will tell you whether a gift can be set aside for one programme.' },
             { question: 'Is there a minimum?', answer: 'Any amounts are set by the organisation’s donation provider, shown at the point of giving.' },
             { question: 'Can I give time instead?', answer: 'Yes. The Get involved page lists the volunteer roles and how volunteering starts.' }
           ]
@@ -751,8 +759,8 @@ export const CHARITY_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Get involved',
         ctaLink: pageLink('get-involved'),
-        notice: 'Garden days, the shared table and the repair workshop each have their own times.',
-        noticeLabel: 'See the programmes',
+        notice: 'Programmes run every week.',
+        noticeLabel: 'See the times',
         noticeLink: collectionLink('programmes')
       })
     ],
@@ -760,10 +768,9 @@ export const CHARITY_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Practical help, shared between neighbours.',
-        contactHeading: 'Contact, location and hours',
+        contactHeading: 'Contact and location',
         contact: [
           { label: 'Millbrook Community Hall, 12 Cedar Lane', link: NO_LINK },
-          { label: 'Hours: set by the organisation', link: NO_LINK },
           { label: PHONE, link: { type: 'tel', target: '+15550134' } },
           { label: EMAIL, link: { type: 'email', target: EMAIL } }
         ],

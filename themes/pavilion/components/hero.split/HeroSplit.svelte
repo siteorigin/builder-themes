@@ -1,7 +1,9 @@
 <script>
 	/**
-	 * Split hero. The strong move: a restrained statement beside one relevant picture at 3:2, with a single primary
-	 * action, a quiet route after it and one practical line (when, where, what it costs) on a hairline beneath. The
+	 * Split hero. The strong move: a restrained statement beside one relevant picture at 3:2, with the two or three facts
+	 * a visitor decides on (when, where, who it is for) in a ruled strip above a single primary action, a quiet route
+	 * after it and one practical line on a hairline beneath. The strip is Pavilion's ruled panel at its smallest: label
+	 * over value, cells parted by hairlines, stacked as rows on a phone; a fact with no value is left out. The
 	 * copy always comes first in the markup, so a phone reads the statement and the action before the picture, and
 	 * Image first only swaps the columns from desktop up. With no picture the section does not leave an empty frame:
 	 * it becomes a type-first statement across the page, the same words on the same grid. The copy takes the share of
@@ -22,10 +24,12 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		note = 'Open Tuesday to Saturday, 9:00 to 16:00. No appointment needed.',
+		facts = [],
 		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_oi = undefined,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -36,7 +40,9 @@
 	} = $props();
 
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
-	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
+	/** Only the facts that say something: an empty value hides its cell, label and all. */
+	const factRows = $derived((facts ?? []).filter((fact) => has(fact?.value)));
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note) || factRows.length > 0);
 	// No picture chosen: no frame either, and the copy takes the page's width as a statement.
 	const pictured = $derived(!!image?.src);
 </script>
@@ -48,6 +54,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		pictured ? 'hero--pictured' : 'hero--type',
+		factRows.length > 0 && 'hero--facts',
 		so_o?.root,
 		className
 	]}
@@ -66,6 +73,16 @@
 					>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if factRows.length}
+					<dl class={['hero__facts', so_o?.facts]}>
+						{#each factRows as fact (fact.id)}
+							<div class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+								<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
+								<dd data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
 						{#if has(primaryLabel)}
@@ -105,10 +122,10 @@
 	}
 
 	/* The Container part: the copy, then the picture, in a column up to desktop. Its row gap spaces them stacked; its
-	   split is how many of twelve columns the copy takes beside the picture from desktop up. Equal halves by default:
-	   a 3:2 picture needs the width, and a sixty-pixel headline needs about as much. */
+	   split is how many of twelve columns the copy takes beside the picture from desktop up. Seven by default: the
+	   statement and its facts lead, and the picture supports them rather than matching them. */
 	.hero__container {
-		--hero-split: 6;
+		--hero-split: 7;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl) var(--so-grid-gutter);
@@ -160,6 +177,54 @@
 		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse) .hero__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+
+	/* The Facts part: Pavilion's ruled panel at its smallest. A phone reads the facts as rows, each parted by a hairline;
+	   from 600 px they sit side by side, two or three cells parted by vertical hairlines between one rule above and one
+	   below. The label is small and quiet, the value is in ink at reading size, figures tabular so times line up. */
+	.hero__facts {
+		display: grid;
+		width: 100%;
+		max-width: 40em;
+		margin-block-start: var(--so-space-lg);
+		border-block: 1px solid var(--so-color-border);
+	}
+	.hero__fact {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+		padding-block: var(--so-space-sm);
+	}
+	.hero__fact:where(:not(:first-child)) {
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	.hero__fact-label,
+	.hero__fact-value {
+		margin: 0;
+	}
+	.hero__fact-label {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-color-muted);
+	}
+	.hero__fact-value {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1.4;
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		white-space: pre-line;
+		text-wrap: pretty;
+	}
+	:where(.hero--tone-muted, .hero--tone-inverse) .hero__facts,
+	:where(.hero--tone-muted, .hero--tone-inverse) .hero__fact:where(:not(:first-child)) {
+		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+	:where(.hero--tone-inverse) .hero__fact-label {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
@@ -258,6 +323,18 @@
 		max-width: 52rem;
 	}
 
+	/* On a phone each fact is one row, the label in a narrow column beside its value, so the facts cost three short lines
+	   and the actions stay on the first screen. */
+	@media (max-width: 599.98px) {
+		.hero__fact {
+			display: grid;
+			grid-template-columns: minmax(5.5rem, 30%) minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			align-items: baseline;
+			padding-block: var(--so-space-xs);
+		}
+	}
+
 	@media (min-width: 600px) {
 		.hero__actions {
 			flex-direction: row;
@@ -270,6 +347,23 @@
 		}
 		:where(.hero__actions) :global(.hero__route) {
 			align-self: auto;
+		}
+		.hero__facts {
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+		}
+		.hero__fact {
+			padding-inline: var(--so-space-md);
+		}
+		.hero__fact:first-child {
+			padding-inline-start: 0;
+		}
+		.hero__fact:where(:not(:first-child)) {
+			border-block-start: 0;
+			border-inline-start: 1px solid var(--so-color-border);
+		}
+		:where(.hero--tone-muted, .hero--tone-inverse) .hero__fact:where(:not(:first-child)) {
+			border-inline-start-color: color-mix(in srgb, currentColor 22%, transparent);
 		}
 	}
 
@@ -307,6 +401,44 @@
 			grid-column: 1 / -1;
 			justify-self: center;
 			width: min(100%, var(--so-container-reading));
+		}
+	}
+
+	/* No picture but facts: from desktop the facts take the picture's side, stacked as rows of the ruled panel beside the
+	   statement, so the first screen has no empty column and the facts are the second thing the eye lands on. */
+	@media (min-width: 1024px) {
+		:where(.hero--type.hero--facts) .hero__content {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-3xl);
+			align-items: start;
+			max-width: none;
+		}
+		:where(.hero--type.hero--facts) .hero__content > :global(*) {
+			grid-column: 1;
+		}
+		:where(.hero--type.hero--facts) .hero__facts {
+			grid-column: 2;
+			grid-row: 1 / span 5;
+			align-self: center;
+			grid-auto-flow: row;
+			max-width: none;
+			margin-block-start: 0;
+			padding-inline: var(--so-space-lg);
+			background: var(--so-color-surface);
+			border: 1px solid var(--so-color-border);
+			border-radius: var(--so-radius-md);
+		}
+		:where(.hero--type.hero--facts) .hero__fact {
+			padding: var(--so-space-md) 0;
+		}
+		:where(.hero--type.hero--facts) .hero__fact:where(:not(:first-child)) {
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		:where(.hero--type.hero--facts) .hero__fact-value {
+			font-size: var(--so-text-lead-size);
+			line-height: 1.35;
 		}
 	}
 

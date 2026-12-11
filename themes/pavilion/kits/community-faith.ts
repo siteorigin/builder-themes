@@ -247,7 +247,7 @@ const groups: KitCollection = {
         audience: 'Older neighbours, and anyone who would like company at lunchtime',
         meets: 'Thursdays, 12:00 pm to 1:30 pm',
         place: 'Hall and kitchen, Cedar Hall',
-        cost: 'Set by the organisation; shown here once added.',
+        cost: '',
         howToJoin: `Ask first so we can plan the meal: call ${PHONE}, email ${GROUPS_EMAIL} or tell a welcomer on Sunday.`
         // No leader named: this group's page stands complete without one.
       },
@@ -415,7 +415,12 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           primaryLink: { type: 'anchor', target: 'plan-your-visit' },
           secondaryLabel: 'See upcoming events',
           secondaryLink: collectionLink('events'),
-          note: `Next gathering: Sunday, 10:30 am at ${ADDRESS}. No booking needed.`,
+          facts: [
+            { label: 'Gathering', value: 'Sundays, 10:30 am' },
+            { label: 'Where', value: ADDRESS },
+            { label: 'Booking', value: 'Not needed' }
+          ],
+          note: '',
           image: sampleImage('community-faith-hall')
         }),
         b.place(
@@ -733,7 +738,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Plan your visit',
         ctaLink: pageLink('gatherings'),
-        notice: 'Gathering every Sunday at 10:30 am at Cedar Hall. No booking needed.',
+        notice: 'Sundays at 10:30 am, Cedar Hall.',
         noticeLabel: 'Details',
         noticeLink: pageLink('gatherings')
       })
@@ -750,13 +755,14 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           { label: EMAIL, link: email(EMAIL) }
         ],
         linksHeading: 'Explore',
+        links2Heading: 'Take part',
         links: [
           { label: 'Gatherings', link: pageLink('gatherings'), column: '1' },
           { label: 'Events', link: collectionLink('events'), column: '1' },
           { label: 'Groups', link: collectionLink('groups'), column: '1' },
-          { label: 'About', link: pageLink('about'), column: '1' },
-          { label: 'Get involved', link: pageLink('get-involved'), column: '1' },
-          { label: 'Contact', link: pageLink('contact'), column: '1' }
+          { label: 'About', link: pageLink('about'), column: '2' },
+          { label: 'Get involved', link: pageLink('get-involved'), column: '2' },
+          { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         copyright: '© {year} {siteName}. All rights reserved.'
       })

@@ -9,10 +9,18 @@
  */
 import type { StyleVariation } from '@catalogue/content';
 import { styleVariation } from '@catalogue/content-dsl';
+import type { TextStyleValue } from '@shared/types';
 import { PAVILION_TOKENS } from '../tokens';
 
 /** Plus Jakarta Sans' stack, as the Builder's bundled font list names it (builtin-fonts.ts). */
 const JAKARTA = "'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif";
+
+/**
+ * Plus Jakarta Sans is wider and rounder than DM Sans, so DM Sans' display weight and tight tracking close its word
+ * spaces up at headline sizes. Learning sets its headings a step lighter and looser; sizes and leading stay Pavilion's.
+ */
+const style = (id: string) => PAVILION_TOKENS.find((t) => t.id === id)!.value as TextStyleValue;
+const jakarta = (id: string, weight: number, tracking: string) => ({ ...style(id), weight, tracking });
 
 const VARIATIONS: StyleVariation[] = [
   styleVariation({
@@ -41,26 +49,31 @@ const VARIATIONS: StyleVariation[] = [
       'color.on-inverse': '#fbf6ec',
       'color.border': '#e3d9c4',
       'color.focus': '#a8470a',
-      'font.display': JAKARTA
+      'font.display': JAKARTA,
+      'text.display': jakarta('text.display', 650, '-0.014em'),
+      'text.h1': jakarta('text.h1', 650, '-0.012em'),
+      'text.h2': jakarta('text.h2', 650, '-0.01em'),
+      'text.h3': jakarta('text.h3', 630, '-0.004em'),
+      'text.stat': jakarta('text.stat', 650, '-0.014em')
     }
   }),
   styleVariation({
     id: 'quiet',
     name: 'Quiet',
-    description: 'Nearly white grounds, ink text, one subdued slate action and a pale grey highlight: a plain page that leaves the information to lead.',
+    description: 'Pale grey grounds under white panels, ink text, one subdued slate action and a cool grey-blue highlight: a plain page that leaves the information to lead.',
     tags: ['quiet', 'minimal', 'slate', 'grey', 'plain', 'conference'],
     tokens: {
-      'color.background': '#fcfcfb',
+      'color.background': '#f6f7f7',
       'color.surface': '#ffffff',
-      'color.surface-alt': '#f1f2f1',
+      'color.surface-alt': '#ecefef',
       'color.text': '#1f2933',
       'color.muted': '#4d5b67',
       'color.brand': '#3b5568',
       'color.brand-strong': '#2a3f4f',
       'color.on-brand': '#ffffff',
-      'color.accent': '#d6dce0',
+      'color.accent': '#c6d4de',
       'color.inverse': '#1f2933',
-      'color.on-inverse': '#fcfcfb',
+      'color.on-inverse': '#f6f7f7',
       'color.border': '#dcdfe2'
     }
   })

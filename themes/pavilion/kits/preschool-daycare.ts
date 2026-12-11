@@ -42,7 +42,8 @@ function connect(b: ContentBuilder, nodeId: string, prop: string, query: Collect
 const PHONE = { type: 'tel', target: '+15550148' } as const;
 const EMAIL = { type: 'email', target: 'hello@littleoaks.example' } as const;
 const NO_LINK = { type: 'none', target: '' } as const;
-const SUPPLIED = 'Set by the provider — shown here once added';
+/** A fact only the provider can give (fees, hours, staffing): the visitor is told where to get it, nothing is invented. */
+const SUPPLIED = 'Ask when you arrange a visit';
 
 /** The age groups' connection to a routes section: label, name, sentence and link all come from the entries. */
 const ROUTE_FIELDS = { audience: 'field.ageRange', title: 'title', description: 'excerpt', linkLabel: 'field.routeLabel', link: 'entryLink' };
@@ -56,7 +57,7 @@ const DAY_FIELDS = { day: 'field.dayPart', time: 'field.timeLabel', title: 'titl
 const FAQ_FIELDS = { question: 'title', answer: 'body' };
 
 const practical = (range: string, room: string, settling: string) => [
-  { label: 'Age range', value: `${range} (set by the provider)` },
+  { label: 'Age range', value: range },
   { label: 'Room', value: room },
   { label: 'Group size and staffing', value: SUPPLIED },
   { label: 'Hours and fees', value: SUPPLIED },
@@ -84,15 +85,20 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the age groups',
           secondaryLink: collectionLink('age-groups'),
-          note: 'Visits are by arrangement, so there is time to look around and ask questions.',
+          facts: [
+            { label: 'Ages', value: 'About 6 months to 5 years' },
+            { label: 'Groups', value: 'Acorns, Saplings and Oaks' },
+            { label: 'Visits', value: 'By arrangement' }
+          ],
+          note: '',
           image: sampleImage('preschool-playroom')
-        });
+        }, { variant: { layout: 'media-start' } });
         const routes = b.place(
           'routes.audience',
           {
             eyebrow: 'Age groups',
             heading: 'Find the right group for your child',
-            lead: 'Each group has its own room, routine and practical details. The age ranges shown are examples; the provider sets its own.',
+            lead: 'Each group has its own room, routine and practical details.',
             // The rows below are what the section shows if it is ever disconnected from the age groups.
             items: ROUTE_FALLBACK
           },
@@ -102,7 +108,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         const day = b.place('content.schedule', {
           eyebrow: 'A typical day',
           heading: 'What a day looks like',
-          lead: 'A glimpse of the morning, from arrival to lunch. The times are an example rhythm; the provider sets the real ones.',
+          lead: 'A glimpse of the morning, from arrival to lunch. Times move a little with the children.',
           items: [],
           actionLabel: 'See the whole day',
           actionLink: pageLink('typical-day')
@@ -132,7 +138,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         const team = b.place('team.grid', {
           eyebrow: 'The team',
           heading: 'The people your child will know',
-          lead: 'Placeholder profiles until the provider adds its own team: names, roles and qualifications are supplied at setup.',
+          lead: 'Every child has a key adult from this team. You can meet them when you visit.',
           people: []
         });
         connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS);
@@ -305,7 +311,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         const team = b.place('team.grid', {
           eyebrow: '',
           heading: 'Our team',
-          lead: 'Placeholder profiles until the provider adds its own team. A person with no photograph still has a full profile.',
+          lead: 'Every child has a key adult, who gets to know them and talks with you about how they are getting on.',
           people: []
         });
         connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS);
@@ -315,7 +321,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             eyebrow: 'Qualifications and checks',
             heading: 'What the provider tells you about its team',
             body: [
-              'Each person’s qualifications, training and background checks are supplied by the provider and shown with their profile. Staffing ratios and registration details are also the provider’s to state, and are never filled in for you.',
+              'Ask about anyone’s qualifications, training and background checks when you visit, along with staffing ratios and registration details.',
               'If you would like to know more about anyone, ask when you visit.'
             ]
           },
@@ -352,11 +358,11 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Practical facts',
             heading: 'Fees, hours and places',
-            lead: 'These come from the provider. Where one is not filled in yet, ask when you arrange a visit.',
+            lead: 'Fees, hours and places are explained in full when you arrange a visit.',
             items: [
               { label: 'Fees', value: SUPPLIED },
               { label: 'Opening hours', value: SUPPLIED },
-              { label: 'Places', value: 'Availability is supplied by the provider, not shown on this site.' },
+              { label: 'Places', value: 'Ask about places for your child’s age group when you get in touch.' },
               { label: 'Registration and inspection', value: SUPPLIED }
             ],
             actionLabel: '',
@@ -567,9 +573,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           }
         },
         entries: [
-          { title: 'Alex Sample', publishedAt: demoDate(-60), draft: false, excerpt: 'A placeholder profile.', values: { role: 'Setting manager (example)', credentials: 'Qualifications supplied by the provider.', order: 1 } },
-          { title: 'Sam Example', publishedAt: demoDate(-59), draft: false, excerpt: 'A placeholder profile.', values: { role: 'Room leader (example)', credentials: 'Qualifications supplied by the provider.', order: 2 } },
-          { title: 'Jo Placeholder', publishedAt: demoDate(-58), draft: false, excerpt: 'A placeholder profile.', values: { role: 'Early years practitioner (example)', credentials: 'Qualifications supplied by the provider.', order: 3 } }
+          { title: 'Alex Sample', publishedAt: demoDate(-60), draft: false, excerpt: 'A placeholder profile.', values: { role: 'Setting manager', credentials: '', order: 1 } },
+          { title: 'Sam Example', publishedAt: demoDate(-59), draft: false, excerpt: 'A placeholder profile.', values: { role: 'Room leader', credentials: '', order: 2 } },
+          { title: 'Jo Placeholder', publishedAt: demoDate(-58), draft: false, excerpt: 'A placeholder profile.', values: { role: 'Early years practitioner', credentials: '', order: 3 } }
         ]
       },
       {
@@ -670,7 +676,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             title: 'What are the fees and opening hours?',
             publishedAt: demoDate(-28),
             draft: false,
-            body: 'Fees and hours are set by the provider and are shown here once added. Ask when you arrange a visit and they will be explained in full.',
+            body: 'Ask when you arrange a visit, and fees and hours will be explained in full, with what is included.',
             values: { position: 3 }
           },
           {
@@ -684,7 +690,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             title: 'Where can I see registration and inspection details?',
             publishedAt: demoDate(-26),
             draft: false,
-            body: 'Registration and inspection details are supplied by the provider and shown on this site once added. You can also ask to see them at a visit.',
+            body: 'Ask to see registration and inspection details at a visit, and they will be shown to you.',
             values: { position: 5 }
           },
           {
@@ -712,28 +718,29 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Arrange a visit',
         ctaLink: pageLink('contact'),
-        notice: 'Looking for a place? Availability is supplied by the provider, so ask when you arrange a visit.'
+        notice: 'Looking for a place? Ask about your child’s age group when you arrange a visit.'
       })
     ],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Early learning and childcare for young children and their families.',
-        linksHeading: 'Explore',
+        linksHeading: 'Your child’s day',
+        links2Heading: 'Joining',
         links: [
-          { label: 'Learning and care', link: pageLink('learning-and-care') },
-          { label: 'Age groups', link: collectionLink('age-groups') },
-          { label: 'Typical day', link: pageLink('typical-day') },
-          { label: 'Team', link: pageLink('team') },
-          { label: 'Admissions', link: pageLink('admissions') },
-          { label: 'Contact', link: pageLink('contact') }
+          { label: 'Learning and care', link: pageLink('learning-and-care'), column: '1' },
+          { label: 'Age groups', link: collectionLink('age-groups'), column: '1' },
+          { label: 'Typical day', link: pageLink('typical-day'), column: '1' },
+          { label: 'Team', link: pageLink('team'), column: '2' },
+          { label: 'Admissions', link: pageLink('admissions'), column: '2' },
+          { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         contactHeading: 'Visit and contact',
         contact: [
           { label: '12 Cedar Lane, Maplewood', link: NO_LINK },
           { label: '+1 555 0148', link: PHONE },
           { label: 'hello@littleoaks.example', link: EMAIL },
-          { label: 'Opening hours: set by the provider', link: NO_LINK }
+          { label: 'Visits by arrangement', link: NO_LINK }
         ],
         copyright: '© {year} {siteName}.'
       })

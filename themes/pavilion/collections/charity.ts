@@ -74,7 +74,7 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
       {
         eyebrow: '',
         heading: 'Practical information',
-        lead: '',
+        lead: 'Where and when, who it is for and how to take part. Questions first? Ask us on the contact page.',
         items: { $entry: 'field.practical' },
         actionLabel: { $entry: 'field.participationLabel' },
         actionLink: { $entry: 'field.participationLink' }
@@ -94,7 +94,7 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
       },
       { variant: { tone: 'inverse' } }
     );
-    return [intro, about, practical, close, neighbours(b, 'programme')];
+    return [intro, practical, about, close, neighbours(b, 'programme')];
   }
 );
 
@@ -187,7 +187,7 @@ export const CHARITY_ROLE_LAYOUT = collectionLayout(
       },
       { variant: { tone: 'muted' } }
     );
-    return [intro, about, practical, neighbours(b, 'role')];
+    return [intro, practical, about, neighbours(b, 'role')];
   }
 );
 

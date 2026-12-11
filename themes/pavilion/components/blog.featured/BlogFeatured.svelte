@@ -3,7 +3,7 @@
 	 * Featured entry, in Pavilion's language: one entry of a collection (the next programme, the lead story) shown
 	 * large on a hairline card, its picture inset beside the text or above it, a lime date chip over the picture and
 	 * the full date written out in a `<time>`. With no picture the card is text alone and the chip sits above the
-	 * category. The whole card is the title's link; the arrow only says so.
+	 * category. The whole card is the title's link, underlined on hover; no unlabelled arrow stands in for it.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it, and nothing when there is none.
@@ -100,7 +100,6 @@
 						</p>
 					{/if}
 					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-					<span class="featured-post__more" aria-hidden="true"></span>
 				</div>
 			</article>
 		{/each}
@@ -284,22 +283,6 @@
 		color: var(--so-color-muted);
 		overflow-wrap: break-word;
 	}
-	.featured-post__more {
-		display: inline-flex;
-		align-items: center;
-		padding-block-start: var(--so-space-xs);
-		font-weight: var(--so-text-eyebrow-weight);
-		color: var(--so-color-brand);
-	}
-	.featured-post__more::after {
-		content: '→';
-		content: '→' / '';
-	}
-	.featured-post__more:where(:dir(rtl))::after {
-		content: '←';
-		content: '←' / '';
-	}
-
 	/* The whole card is its title's link: the link's box is stretched over it, and its focus ring is drawn round the card. */
 	:where(.featured-post__card) :global(a.featured-post__title)::after {
 		content: '';
@@ -335,15 +318,6 @@
 	@media (prefers-reduced-motion: no-preference) {
 		.featured-post__card {
 			transition: border-color 160ms cubic-bezier(0.2, 0, 0, 1);
-		}
-		.featured-post__more::after {
-			display: inline-block;
-			transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
-		}
-		@media (hover: hover) {
-			:where(.featured-post__card:hover) .featured-post__more::after {
-				transform: translateX(3px);
-			}
 		}
 	}
 

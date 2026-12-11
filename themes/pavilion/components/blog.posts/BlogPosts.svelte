@@ -124,7 +124,7 @@
 			</p>
 		{/if}
 		{#if !compact && showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-		{#if !rows && !compact}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{#if more}{readMoreLabel}{/if}</span>{/if}
+		{#if !rows && !compact && more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
 	</div>
 {/snippet}
 

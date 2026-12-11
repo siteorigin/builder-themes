@@ -177,13 +177,13 @@
 		color: var(--so-color-accent);
 	}
 
-	/* The title is the page's h1 in outline and the section-title style in size (docs/DESIGN.md §3.1: a page title
-	   40 to 60 px, a section title 30 to 44): an inner page opens at the scale of its own content, which keeps the
-	   introduction compact and leaves the first screen to what the visitor came for. */
+	/* The title is the page's h1: the section-title style a step up (docs/DESIGN.md §3.1: a page title 40 to 60 px, a
+	   section title 30 to 44), so it always outranks the sections below it, and still well under the home page's
+	   statement, which keeps the introduction compact and leaves the first screen to what the visitor came for. */
 	.intro__heading {
 		max-width: 24em;
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
+		font-size: calc(var(--so-text-h2-size) * 1.2);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);

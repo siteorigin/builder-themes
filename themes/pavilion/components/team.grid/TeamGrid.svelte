@@ -2,8 +2,11 @@
 	/**
 	 * Team, in Pavilion's language: people as one even grid of square portraits with the name and role flush below.
 	 * A person with no portrait gets a monogram panel in the portrait's place (their initials on a soft ground), never a
-	 * stand-in photograph, so a team with some pictures and some without stays in line. A person with a link has the
-	 * whole figure (portrait, name) as that link.
+	 * stand-in photograph, so a team with some pictures and some without stays in line. A team with no portraits at all
+	 * becomes a directory instead: each person a ruled row with a small monogram beside the name and role, so empty
+	 * panels never outweigh the people. Three people fill three columns rather than three of four, and one or two pictured
+	 * people sit side by side as portrait-beside-text cards, so a pair fills the row. A person with a link
+	 * has the whole figure (portrait, name) as that link.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -28,6 +31,9 @@
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 
+	/** No one pictured: the people are listed as a directory of rows, not a grid of empty panels. */
+	const directory = $derived(has(people) && !people.some((person) => has(person.portrait)));
+
 	/** The first letters of the first and last words of a name, for the monogram panel. */
 	const initialsOf = (name) => {
 		const words = String(name ?? '').trim().split(/\s+/).filter(Boolean);
@@ -50,7 +56,7 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', so_o?.grid]}>
+			<ul class={['team__grid', directory && 'team__grid--directory', people.length === 3 && 'team__grid--three', !directory && people.length <= 2 && 'team__grid--pair', so_o?.grid]}>
 				{#each people as person (person.id)}
 					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
@@ -264,8 +270,87 @@
 		}
 	}
 	@container team (min-width: 944px) {
-		.team__grid {
+		.team__grid:where(:not(.team__grid--three)) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* One or two pictured people: each a card of portrait beside name and role, two across from a tablet's width. */
+	@container team (min-width: 560px) {
+		.team__grid--pair {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-xl);
+		}
+		:where(.team__grid--pair) .team__member {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			column-gap: var(--so-space-lg);
+			align-content: start;
+		}
+		:where(.team__grid--pair) .team__member > :global(*) {
+			grid-column: 2;
+		}
+		:where(.team__grid--pair) .team__member > :global(.team__portrait),
+		:where(.team__grid--pair) .team__member > .team__monogram {
+			grid-column: 1;
+			grid-row: 1 / span 3;
+		}
+		:where(.team__grid--pair) .team__name {
+			margin-block-start: 0;
+		}
+	}
+
+	/* The directory: no one is pictured, so each person is a row of the ruled panel's kind, a small monogram beside
+	   the name, role and line about them; one column on a phone, two from a tablet's width, three from a desktop's. */
+	.team__grid--directory {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0 var(--so-space-xl);
+	}
+	:where(.team__grid--directory) .team__member {
+		display: grid;
+		grid-template-columns: 3.5rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-content: start;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	:where(.team__grid--directory) .team__member > :global(*) {
+		grid-column: 2;
+	}
+	:where(.team__grid--directory) .team__monogram {
+		grid-column: 1;
+		grid-row: 1 / span 3;
+		align-items: center;
+		justify-content: center;
+		width: 3.5rem;
+		padding: 0;
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.team__grid--directory) .team__monogram span {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: 0;
+		color: var(--so-color-brand);
+	}
+	:where(.team__grid--directory) .team__name {
+		margin-block-start: 0;
+	}
+	:where(.team--tone-inverse) :where(.team__grid--directory) .team__member {
+		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+	:where(.team--tone-inverse) :where(.team__grid--directory) .team__monogram span {
+		color: var(--so-color-accent);
+	}
+	@container team (min-width: 560px) {
+		.team__grid--directory {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0 var(--so-space-xl);
+		}
+	}
+	@container team (min-width: 944px) {
+		.team__grid--directory {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 
