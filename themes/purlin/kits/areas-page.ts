@@ -1,0 +1,89 @@
+/**
+ * Purlin's service areas page: where a kit's business works, composed the same way in every kit that has one. The page
+ * opens on the area board itself (contact.areas), so the places are the first thing under the header: the page title,
+ * the phone number and hours, and the one action at the start edge, the areas as a ruled index beside them, the base
+ * marked, and a dashed last row saying what happens if your place is not listed. Where the kit has finished work in a
+ * collection, the work follows, captioned by place, as the local proof. Each kit supplies its own words and places.
+ */
+import type { ContentBuilder } from '@catalogue/content-dsl';
+
+type Props = Record<string, unknown>;
+
+export interface AreasPage {
+  /** The board's eyebrow, page title and lead. */
+  intro: { eyebrow: string; heading: string; lead: string };
+  /** The practical facts beside the areas, the phone number first. */
+  facts: Props[];
+  /** The page's one action. */
+  action: { label: string; link: unknown };
+  /** The areas, the base first. */
+  areas: Array<{ name: string; note: string; base?: boolean }>;
+  /** What happens if a visitor's place is not on the list. The phone number beside it is the way to ask, so it needs no link of its own. */
+  edge: { heading: string; text: string };
+  /** Finished work from a collection, captioned by place, when the kit has it. */
+  work?: { eyebrow: string; heading: string; collection: string; readMoreLabel: string };
+}
+
+const NO_LINK = { type: 'none', target: '' };
+
+export function areasPage(b: ContentBuilder, page: AreasPage): string[] {
+  return [
+    b.place(
+      'contact.areas',
+      {
+        ...page.intro,
+        headingLevel: 'h1',
+        facts: page.facts,
+        actionLabel: page.action.label,
+        actionLink: page.action.link,
+        areas: page.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, ...area, link: NO_LINK })),
+        edgeHeading: page.edge.heading,
+        edgeText: page.edge.text,
+        edgeLinkLabel: '',
+        edgeLink: NO_LINK
+      },
+      { variant: { tone: 'muted', layout: 'board' } }
+    ),
+    ...(page.work
+      ? [
+          b.place(
+            'blog.posts',
+            { eyebrow: page.work.eyebrow, heading: page.work.heading, lead: '', collection: page.work.collection, count: 3, columns: '3', showDate: false, showAuthor: false, showCategories: false, showExcerpt: true, showReadMore: true, readMoreLabel: page.work.readMoreLabel },
+            { variant: { layout: 'grid' } }
+          )
+        ]
+      : [])
+  ];
+}
+
+export interface AreasStrip {
+  /** The strip's eyebrow, heading and lead. */
+  intro: { eyebrow: string; heading: string; lead: string };
+  /** The practical facts beside the areas, when the home page has not already shown them. */
+  facts?: Props[];
+  /** The areas, the base first: the same list the Service areas page shows. */
+  areas: Array<{ name: string; note: string; base?: boolean }>;
+  /** One line for anyone just outside, and the way to the Service areas page. */
+  edge: { heading: string; text: string; linkLabel: string; link: unknown };
+  /** The strip's ground, set against its neighbours on the page (soft by default). */
+  tone?: 'default' | 'muted' | 'inverse';
+}
+
+/** A home page's coverage: the same areas closed up into a strip, with the way to the full page. */
+export function areasStrip(b: ContentBuilder, strip: AreasStrip): string {
+  return b.place(
+    'contact.areas',
+    {
+      ...strip.intro,
+      facts: strip.facts ?? [],
+      actionLabel: '',
+      actionLink: NO_LINK,
+      areas: strip.areas.map((area, i) => ({ id: `area-${i + 1}`, base: false, ...area, link: NO_LINK })),
+      edgeHeading: strip.edge.heading,
+      edgeText: strip.edge.text,
+      edgeLinkLabel: strip.edge.linkLabel,
+      edgeLink: strip.edge.link
+    },
+    { variant: { tone: strip.tone ?? 'muted', layout: 'strip' } }
+  );
+}

@@ -6,6 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 
 const PHONE = '(555) 010-0157';
@@ -32,6 +33,14 @@ const FACTS = (b: any) =>
     },
     { variant: { tone: 'muted' } }
   );
+
+/** The areas the business works in, the base first: the Service areas page and the home page both read them. */
+const PLACES = [
+  { base: true, name: 'Brightwater', note: 'The town centre and the streets around it.' },
+  { name: 'Old Mill', note: 'The older terraces and flats near the river.' },
+  { name: 'Cranmore', note: 'The family houses on the hill, and the shops on the main road.' },
+  { name: 'Seaview', note: 'The coast road, with its flats and small guest rooms.' }
+];
 
 export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
   {
@@ -83,7 +92,11 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
             { icon: 'sparkles', title: 'We clean to the list', description: 'We work through the written list and tell you if anything needs more.' }
           ]
         }, { variant: { tone: 'inverse' } }),
-        FACTS(b),
+        areasStrip(b, {
+          intro: { eyebrow: 'Where we clean', heading: 'Four areas around Brightwater', lead: 'Homes and small workplaces in each of them.' },
+          areas: PLACES,
+          edge: { heading: 'Not on the list?', text: 'Tell us your suburb and we will confirm whether we can come.', linkLabel: 'See the service areas', link: pageLink('service-areas') }
+        }),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you ask for a quote',
@@ -243,31 +256,21 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
         })
       ]),
 
-      kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} cleans in: Brightwater, Old Mill, Cranmore and Seaview.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Service areas', heading: 'Where we clean', lead: 'We clean in four areas. Find yours below.' }),
-        b.place('features.grid', {
-          heading: 'Our four areas',
-          lead: '',
-          items: [
-            { icon: 'map-pin', title: 'Brightwater', description: 'The town centre and the streets around it. Our base is here.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Old Mill', description: 'The older terraces and flats near the river.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Cranmore', description: 'The family houses on the hill, and the shops on the main road.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Seaview', description: 'The coast road, with its flats and small guest rooms.', linkLabel: '', link: NO_LINK }
-          ]
-        }, { variant: { layout: 'two-columns' } }),
-        b.place('content.text', {
-          eyebrow: 'Outside these areas',
-          heading: 'Not on the list?',
-          body: ['If you are close to one of these areas, ask. We will say plainly whether we can come, and what it would change.']
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', {
-          eyebrow: '',
-          heading: 'Is your property in our area?',
-          lead: 'Say where you are in your request and we will confirm.',
-          primaryLabel: 'Get a cleaning quote',
-          primaryLink: pageLink('contact')
+      kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} cleans in: Brightwater, Old Mill, Cranmore and Seaview.' }, (b) =>
+        areasPage(b, {
+          intro: { eyebrow: 'Service areas', heading: 'Where we clean', lead: 'Homes and small workplaces in four areas around Brightwater. Just outside them? Call and we will check.' },
+          facts: [
+            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
+            { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK }
+          ],
+          action: { label: 'Get a cleaning quote', link: pageLink('contact') },
+          areas: PLACES,
+          edge: {
+            heading: 'Not on the list?',
+            text: 'If you are close to one of these areas, ask. We will say plainly whether we can come, and what it would change.'
+          }
         })
-      ]),
+      ),
 
       kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Request a cleaning quote from {siteName}: property, size, how often and where.', inMenu: false }, (b) =>
         requestPage(b, {

@@ -8,6 +8,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 
 const SYSTEMS = '@collection:system-types';
@@ -21,6 +22,14 @@ const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} installs, repairs and services heat pumps, boilers, air conditioning and ventilation for homes in Northfield, Elm Park, Lakeside and Hartley.';
 
 const page = (key: string) => pageLink(key);
+
+/** The areas the business works in, the base first: the Service areas page and the home page both read them. */
+const PLACES = [
+  { base: true, name: 'Northfield', note: 'Installations, repairs and servicing across the town.' },
+  { name: 'Elm Park', note: 'Houses and flats on the Elm Park side of town.' },
+  { name: 'Lakeside', note: 'Homes around the lake, including older properties with their own heating quirks.' },
+  { name: 'Hartley', note: 'Hartley village and the farms and cottages around it.' }
+];
 
 export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
   {
@@ -78,14 +87,11 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           actionLabel: 'Installation in detail',
           actionLink: page('installation')
         }, { variant: { tone: 'muted', layout: 'split' } }),
-        b.place('block.facts', {
-          heading: 'Where and when',
-          items: [
-            { label: 'Service area', value: AREAS, link: page('areas') },
-            { label: 'Hours', value: HOURS, link: NO_LINK },
-            { label: 'Phone', value: PHONE, link: PHONE_LINK },
-            { label: 'We work on', value: 'Heat pumps, boilers, air conditioning, ventilation', link: NO_LINK }
-          ]
+        areasStrip(b, {
+          intro: { eyebrow: 'Where we work', heading: 'Four areas around Northfield', lead: 'Heat pumps, boilers, air conditioning and ventilation, in homes in each of them.' },
+          areas: PLACES,
+          edge: { heading: 'Just beyond the list?', text: 'Tell us your town and we will confirm whether we can come.', linkLabel: 'See the service areas', link: page('areas') },
+          tone: 'default'
         }),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -257,38 +263,22 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         })
       ]),
 
-      kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'Northwind works in Northfield, Elm Park, Lakeside and Hartley.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Service areas',
-          heading: 'Where we work',
-          lead: 'We cover four areas. If you are close to one of them, ask.'
-        }),
-        b.place('features.grid', {
-          eyebrow: '',
-          heading: 'Four areas we cover',
-          lead: '',
-          items: [
-            { icon: 'map-pin', title: 'Northfield', description: 'Our home town: installations, repairs and servicing.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Elm Park', description: 'Houses and flats on the Elm Park side of town.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Lakeside', description: 'Homes around the lake, including older properties with their own heating quirks.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Hartley', description: 'Hartley village and the farms and cottages around it.', linkLabel: '', link: NO_LINK }
-          ]
-        }, { variant: { layout: 'two-columns' } }),
-        b.place('content.text', {
-          eyebrow: 'Outside these areas',
-          heading: 'Just beyond the list?',
-          body: ['Ask anyway. If a job is too far for us to do properly, we will say so rather than leave you waiting.']
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', {
-          eyebrow: 'Service areas',
-          heading: 'Check we cover you',
-          lead: 'Put your area in the request and we will confirm whether we can come.',
-          primaryLabel: 'Request an estimate',
-          primaryLink: page('contact'),
-          secondaryLabel: `Call ${PHONE}`,
-          secondaryLink: PHONE_LINK
+      kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'Northwind works in Northfield, Elm Park, Lakeside and Hartley.' }, (b) =>
+        areasPage(b, {
+          intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Homes in four areas around Northfield. Just outside them? Call and we will check.' },
+          facts: [
+            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
+            { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
+            { id: 'fact-3', icon: 'wrench', label: 'We work on', value: 'Heat pumps, boilers, air conditioning and ventilation', link: NO_LINK }
+          ],
+          action: { label: 'Request an estimate', link: page('contact') },
+          areas: PLACES,
+          edge: {
+            heading: 'Just beyond the list?',
+            text: 'Call or put your town in the request and we will confirm whether we can come. If a job is too far for us to do properly, we will say so.'
+          }
         })
-      ]),
+      ),
 
       kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Ask Northwind for an installation estimate or a repair visit.', inMenu: false }, (b) =>
         requestPage(b, {

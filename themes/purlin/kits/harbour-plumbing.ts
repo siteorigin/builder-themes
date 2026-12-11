@@ -9,6 +9,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 
 const SERVICES = '@collection:services';
@@ -20,6 +21,14 @@ const EMAIL = 'hello@harbourplumbing.example';
 const AREAS = 'Harbour Bay, Millbrook, Eastside and North Quay';
 const HOURS = 'Mon to Fri, 7:30 to 17:00';
 const AREA_SHORT = 'Harbour Bay and nearby';
+
+/** The areas the business works in, the base first: the Service areas page and the home page both read them. */
+const PLACES = [
+  { base: true, name: 'Harbour Bay', note: 'The town centre, the harbour front and the streets behind it.' },
+  { name: 'Millbrook', note: 'The older houses along the brook and the terraces up the hill.' },
+  { name: 'Eastside', note: 'The newer estates and the shops along the east road.' },
+  { name: 'North Quay', note: 'The quayside flats and the lanes above the water.' }
+];
 
 export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
   {
@@ -81,15 +90,11 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           ]
         }, { variant: { tone: 'muted', layout: 'sticky-split' } }),
         b.place('blog.posts', { eyebrow: 'Example work', heading: 'Jobs like yours', lead: '', collection: JOBS, count: 3, columns: '3', showDate: false, showAuthor: false, showCategories: false, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the job' }, { variant: { layout: 'grid' } }),
-        b.place(
-          'content.text',
-          {
-            eyebrow: 'Where we work',
-            heading: 'Local to Harbour Bay',
-            body: [`We work in ${AREAS}. If you are just outside, ask: we will say yes or no straight away.`, 'Each area has a line on the Service areas page saying what we cover there.']
-          },
-          { variant: { tone: 'muted' } }
-        ),
+        areasStrip(b, {
+          intro: { eyebrow: 'Where we work', heading: 'Local to Harbour Bay', lead: '' },
+          areas: PLACES,
+          edge: { heading: 'Just outside?', text: 'Tell us your suburb and we will confirm whether we can come.', linkLabel: 'See the service areas', link: pageLink('areas') }
+        }),
         b.place('content.steps', {
           eyebrow: 'How a job runs',
           heading: 'From first call to finished work',
@@ -154,34 +159,22 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: 'Not sure which one?', heading: 'Describe the job and we will help', lead: 'Tell us what is happening and we will say what it needs.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact'), secondaryLabel: `Call ${PHONE}`, secondaryLink: TEL })
       ]),
 
-      kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Where we work',
-          heading: 'Service areas',
-          lead: `We work in ${AREAS}. Not on the list? Ask and we will tell you straight away.`
-        }),
-        b.place('features.grid', {
-          eyebrow: '',
-          heading: 'Our four areas',
-          lead: '',
-          items: [
-            { icon: 'map-pin', title: 'Harbour Bay', description: 'The town centre, the harbour front and the streets behind it.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'map-pin', title: 'Millbrook', description: 'The older houses along the brook and the terraces up the hill.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'map-pin', title: 'Eastside', description: 'The newer estates and the shops along the east road.', linkLabel: '', link: { type: 'none', target: '' } },
-            { icon: 'map-pin', title: 'North Quay', description: 'The quayside flats and the lanes above the water.', linkLabel: '', link: { type: 'none', target: '' } }
-          ]
-        }, { variant: { layout: 'four-columns' } }),
-        b.place(
-          'content.text',
-          {
-            eyebrow: 'Just outside?',
-            heading: 'If you are between areas',
-            body: ['Tell us your suburb in the form or on the phone. If it is a short way from the four above, we will usually say yes, and if it is not we will say so rather than leave you waiting.']
+      kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) =>
+        areasPage(b, {
+          intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Four areas around the harbour. Just outside them? Call and we will check.' },
+          facts: [
+            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
+            { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: { type: 'none', target: '' } }
+          ],
+          action: { label: 'Request a quote', link: pageLink('contact') },
+          areas: PLACES,
+          edge: {
+            heading: 'Between areas?',
+            text: 'Call or put your suburb in the form and we will confirm whether we can come. A short way past the four above is usually fine.'
           },
-          { variant: { tone: 'muted' } }
-        ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Tell us where the job is', lead: 'Give us your suburb in the quote form and we will take it from there.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
-      ]),
+          work: { eyebrow: 'Example work', heading: 'Jobs around the harbour', collection: JOBS, readMoreLabel: 'Read about the job' }
+        })
+      ),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works: plain quotes, tidy work and a local team.' }, (b) => [
         b.place('intro.page', { eyebrow: 'About us', heading: 'A local plumbing business', lead: 'We fix and fit plumbing for homes around Harbour Bay, and we keep it plain.' }),

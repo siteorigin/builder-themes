@@ -9,6 +9,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 
 const PROJECTS = '@collection:projects';
@@ -20,6 +21,14 @@ const AREAS = 'Fernhill, Ashgrove, Riverside and Marlow';
 const HOURS = 'Mon to Fri, 8:00 to 16:30';
 const AREA_SHORT = 'Fernhill and nearby';
 const NO_LINK = { type: 'none', target: '' } as const;
+
+/** The areas the business works in, the base first: the Service areas page and the home page both read them. */
+const PLACES = [
+  { base: true, name: 'Fernhill', note: 'The town centre, the market square and the streets around it.' },
+  { name: 'Ashgrove', note: 'The older villas and the tree-lined roads to the north.' },
+  { name: 'Riverside', note: 'The flats and workshops along the river.' },
+  { name: 'Marlow', note: 'The newer estates and the small business park.' }
+];
 
 export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
   {
@@ -72,19 +81,11 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           { variant: { tone: 'inverse' } }
         ),
         b.place('blog.posts', { eyebrow: 'Example work', heading: 'Projects like yours', lead: '', collection: PROJECTS, count: 3, showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the project' }),
-        b.place(
-          'block.facts',
-          {
-            heading: 'Where and when we work',
-            items: [
-              { label: 'Service area', value: AREAS },
-              { label: 'Hours', value: HOURS },
-              { label: 'Phone', value: PHONE, link: TEL },
-              { label: 'Outside the area', value: 'Ask: we will tell you straight away.' }
-            ]
-          },
-          { variant: { tone: 'muted', layout: 'grid' } }
-        ),
+        areasStrip(b, {
+          intro: { eyebrow: 'Where we work', heading: 'Four areas around Fernhill', lead: 'Homes and businesses in each of them.' },
+          areas: PLACES,
+          edge: { heading: 'Just outside?', text: 'Tell us your suburb and we will confirm whether we can come.', linkLabel: 'See the service areas', link: pageLink('areas') }
+        }),
         b.place('content.steps', {
           eyebrow: 'How a job runs',
           heading: 'From a first look to finished wiring',
@@ -195,26 +196,22 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Have a job like these?', lead: 'Tell us what you need and where.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
       ]),
 
-      kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Fernhill, Ashgrove, Riverside and Marlow.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Where we work', heading: 'Service areas', lead: `We work in ${AREAS}. Not on the list? Ask and we will tell you straight away.` }),
-        b.place('features.grid', {
-          eyebrow: '',
-          heading: 'Our four areas',
-          lead: '',
-          items: [
-            { icon: 'map-pin', title: 'Fernhill', description: 'The town centre, the market square and the streets around it.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Ashgrove', description: 'The older villas and the tree-lined roads to the north.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Riverside', description: 'The flats and workshops along the river.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Marlow', description: 'The newer estates and the small business park.', linkLabel: '', link: NO_LINK }
-          ]
-        }, { variant: { layout: 'four-columns' } }),
-        b.place('content.text', {
-          eyebrow: 'Just outside?',
-          heading: 'If you are between areas',
-          body: ['Tell us your suburb in the form or on the phone. If it is a short way from the four above, we will usually say yes, and if it is not we will say so rather than leave you waiting.']
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Tell us where the job is', lead: 'Give us your suburb in the form and we will take it from there.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
-      ]),
+      kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Fernhill, Ashgrove, Riverside and Marlow.' }, (b) =>
+        areasPage(b, {
+          intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Homes and businesses in four areas around Fernhill. Just outside them? Call and we will check.' },
+          facts: [
+            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
+            { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK }
+          ],
+          action: { label: 'Request a quote', link: pageLink('contact') },
+          areas: PLACES,
+          edge: {
+            heading: 'Between areas?',
+            text: 'Call or put your suburb in the form and we will confirm whether we can come. A short way past the four above is usually fine.'
+          },
+          work: { eyebrow: 'Example work', heading: 'Projects in these areas', collection: PROJECTS, readMoreLabel: 'Read about the project' }
+        })
+      ),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask {siteName} for a quote: tell us the job, whether it is a home or a business, and where.' }, (b) =>
         requestPage(b, {

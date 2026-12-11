@@ -1,0 +1,690 @@
+{
+	"componentId": "contact.areas",
+	"contractVersion": 1,
+	"name": "Service areas",
+	"description": "The places a local business works in, as a ruled list a visitor can check without a map: each area with a line on what is covered there, the base marked, the phone and hours beside them, and what to do if your place is not listed.",
+	"category": "conversion",
+	"tags": [
+		"service areas",
+		"coverage",
+		"where we work",
+		"locations",
+		"towns",
+		"suburbs",
+		"local",
+		"map"
+	],
+	"icon": "map-pin",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Where we work",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 when the section opens its page (a Service areas page): the heading then takes the page title's size. Each area's name is a heading one level below it.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Find your town or suburb below. If you are close to one of them, ask.",
+			"group": "Text",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"description": "The practical details beside the areas: the phone number first, then the hours or where you are based.",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "clock"
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Hours",
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "fact-1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon to Fri, 8:00 to 17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 4,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"baseLabel": {
+			"type": "string",
+			"label": "Base label",
+			"default": "Our base",
+			"group": "Areas",
+			"description": "The small label under the name of the area marked as your base."
+		},
+		"areas": {
+			"type": "list",
+			"label": "Areas",
+			"itemLabel": "Area",
+			"group": "Areas",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "A new area",
+					"sampleDefault": true
+				},
+				"base": {
+					"type": "boolean",
+					"label": "Our base",
+					"default": false,
+					"description": "Mark the area you work from. It shows the base label under its name."
+				},
+				"note": {
+					"type": "string",
+					"label": "What we cover there",
+					"default": "",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "area-1",
+					"name": "Harbour Bay",
+					"base": true,
+					"note": "The town centre, the harbour front and the streets behind it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-2",
+					"name": "Millbrook",
+					"base": false,
+					"note": "The older houses along the brook and the terraces up the hill.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-3",
+					"name": "Eastside",
+					"base": false,
+					"note": "The newer estates and the shops along the east road.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "area-4",
+					"name": "North Quay",
+					"base": false,
+					"note": "The quayside flats and the lanes above the water.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"edgeHeading": {
+			"type": "string",
+			"label": "Edge heading",
+			"default": "Not on the list?",
+			"group": "Areas"
+		},
+		"edgeText": {
+			"type": "string",
+			"label": "Edge text",
+			"default": "Tell us where you are. If it is a short way from the areas above we will usually say yes, and if not we will say so.",
+			"group": "Areas",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"edgeLinkLabel": {
+			"type": "string",
+			"label": "Edge link label",
+			"default": "",
+			"group": "Areas"
+		},
+		"edgeLink": {
+			"type": "link",
+			"label": "Edge link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Areas"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"actionLabel",
+		"baseLabel",
+		"edgeHeading",
+		"edgeText",
+		"edgeLinkLabel",
+		"facts.label",
+		"facts.value",
+		"areas.name",
+		"areas.note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "index",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ul",
+							"when": {
+								"$prop": "areas"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-areas",
+									"list": "areas",
+									"children": [
+										{
+											"kind": "element",
+											"id": "area",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-area-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "name"
+													},
+													"appearance": "plain",
+													"itemHeading": true,
+													"when": {
+														"$item": "link"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-area-name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"itemHeading": true,
+													"unless": {
+														"$item": "link"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-area-base",
+													"tag": "p",
+													"text": {
+														"$prop": "baseLabel"
+													},
+													"when": {
+														"$item": "base"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-area-note",
+													"tag": "p",
+													"text": {
+														"$item": "note"
+													},
+													"when": {
+														"$item": "note"
+													}
+												}
+											],
+											"when": {
+												"$item": "name"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "edge",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-edge-heading",
+									"tag": "h3",
+									"text": {
+										"$prop": "edgeHeading"
+									},
+									"itemHeading": true,
+									"when": {
+										"$prop": "edgeHeading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "md-edge-text",
+									"tag": "p",
+									"text": {
+										"$prop": "edgeText"
+									},
+									"when": {
+										"$prop": "edgeText"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "md-edge-link",
+									"link": {
+										"$prop": "edgeLink"
+									},
+									"label": {
+										"$prop": "edgeLinkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "edgeLinkLabel"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "contact",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "facts",
+							"tag": "ul",
+							"when": {
+								"$prop": "facts"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "fact",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-fact-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-fact-value",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "value"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "link"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-fact-value-text",
+													"tag": "span",
+													"text": {
+														"$item": "value"
+													},
+													"unless": {
+														"$item": "link"
+													}
+												}
+											],
+											"when": {
+												"$item": "value"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "md-action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro text",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			],
+			"list": "facts"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"index": {
+			"nodeId": "index",
+			"label": "Area index",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Area list",
+			"styleControls": [
+				"gap",
+				"columns"
+			]
+		},
+		"area": {
+			"nodeId": "area",
+			"label": "Area",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			],
+			"list": "areas"
+		},
+		"edge": {
+			"nodeId": "edge",
+			"label": "Not on the list",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"edgeLink": {
+			"nodeId": "edgeLink",
+			"label": "Edge link",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight"
+			]
+		},
+		"contact": {
+			"nodeId": "contact",
+			"label": "Facts and action",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "board",
+			"options": {
+				"board": {
+					"label": "Area board"
+				},
+				"strip": {
+					"label": "Compact strip"
+				}
+			}
+		}
+	}
+}

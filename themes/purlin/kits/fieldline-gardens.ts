@@ -6,6 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { areasPage } from './areas-page';
 import { requestPage } from './request-page';
 
 const PROJECTS = '@collection:projects';
@@ -34,6 +35,14 @@ const FACTS = (b: any) =>
     },
     { variant: { tone: 'muted' } }
   );
+
+/** The areas the business works in, the base first: the Service areas page and the home page both read them. */
+const PLACES = [
+  { base: true, name: 'Meadowvale', note: 'The town and the streets around it.' },
+  { name: 'Corbin Heath', note: 'Open ground north of town, with exposed gardens and sandy soil.' },
+  { name: 'Alder Bank', note: 'The river side, with damp, heavy ground and older gardens.' },
+  { name: 'Southfield', note: 'The newer houses to the south, with smaller plots and young planting.' }
+];
 
 export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
   {
@@ -82,7 +91,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
         b.place('content.media', {
           eyebrow: 'Where we work',
           heading: 'Four areas, one team',
-          body: ['We work in these areas and nowhere else, so we can get to a garden quickly and know the soil.', 'If you are just outside them, ask. We will say plainly whether we can come.'],
+          body: ['We keep to these four areas, so we can get to a garden quickly and know the soil.', 'Just outside them? Tell us where the garden is and we will confirm whether we can come.'],
           points: AREAS.map((text) => ({ text })),
           image: sampleImage('fieldline-seasonal'),
           actionLabel: 'See the service areas',
@@ -197,31 +206,22 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
         })
       ]),
 
-      kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} works in: Meadowvale, Corbin Heath, Alder Bank and Southfield.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Service areas', heading: 'Where we work', lead: 'We work in four areas. Find yours below.' }),
-        b.place('features.grid', {
-          heading: 'Our four areas',
-          lead: '',
-          items: [
-            { icon: 'map-pin', title: 'Meadowvale', description: 'The town and the streets around it. Our base is here.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Corbin Heath', description: 'Open ground north of town, with exposed gardens and sandy soil.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Alder Bank', description: 'The river side, with damp, heavy ground and older gardens.', linkLabel: '', link: NO_LINK },
-            { icon: 'map-pin', title: 'Southfield', description: 'The newer houses to the south, with smaller plots and young planting.', linkLabel: '', link: NO_LINK }
-          ]
-        }, { variant: { layout: 'two-columns' } }),
-        b.place('content.text', {
-          eyebrow: 'Outside these areas',
-          heading: 'Not on the list?',
-          body: ['If your garden is close to one of these areas, ask. We will say plainly whether we can come, and what it would change.']
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', {
-          eyebrow: '',
-          heading: 'Is your garden in our area?',
-          lead: 'Say where you are in your request and we will confirm.',
-          primaryLabel: 'Request a site visit',
-          primaryLink: pageLink('contact')
+      kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} works in: Meadowvale, Corbin Heath, Alder Bank and Southfield.' }, (b) =>
+        areasPage(b, {
+          intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Four areas, one team, so we can get to a garden quickly and know the ground. Just outside them? Call and we will check.' },
+          facts: [
+            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
+            { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK }
+          ],
+          action: { label: 'Request a site visit', link: pageLink('contact') },
+          areas: PLACES,
+          edge: {
+            heading: 'Not on the list?',
+            text: 'If your garden is close to one of these areas, ask. We will say plainly whether we can come, and what it would change.'
+          },
+          work: { eyebrow: 'Example work', heading: 'Gardens in these areas', collection: PROJECTS, readMoreLabel: 'See the garden' }
         })
-      ]),
+      ),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request a site visit from {siteName}, or call us.', inMenu: false }, (b) => [
         ...requestPage(b, {

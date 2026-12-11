@@ -95,6 +95,25 @@ export const PURLIN_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'contact-areas-board',
+    componentId: 'contact.areas',
+    keywords: ['service areas', 'areas', 'where we work', 'coverage', 'towns', 'suburbs', 'villages', 'locations', 'do you cover'],
+    description: 'A service areas page or section: each town named with what is covered there, the base marked, and what to do if your place is not listed',
+    props: {
+      eyebrow: 'Service areas',
+      heading: 'Where we clean',
+      lead: 'Homes and small offices in three towns. Find yours below, or ask if you are close to one.',
+      areas: [
+        { name: 'Brightwater', base: true, note: 'The town centre and the streets around it.' },
+        { name: 'Old Mill', note: 'The older terraces and flats near the river.' },
+        { name: 'Seaview', note: 'The coast road, with its flats and small guest rooms.' }
+      ],
+      edgeHeading: 'Not on the list?',
+      edgeText: 'Call or put your town in the form and we will confirm whether we can come.'
+    },
+    variants: { layout: 'board' }
+  },
+  {
     id: 'block-facts-area',
     componentId: 'block.facts',
     keywords: ['facts', 'service area', 'areas', 'suburbs', 'coverage', 'hours', 'at a glance'],
