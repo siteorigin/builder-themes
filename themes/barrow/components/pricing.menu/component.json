@@ -25,13 +25,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Price list"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What each service costs",
-			"sampleDefault": true
+			"default": "Prices"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Book one visit or the whole project. Every price is agreed in writing before work begins.",
+			"default": "A sentence on how prices are set and what they include.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -112,50 +111,50 @@
 			"default": [
 				{
 					"id": "item-1",
-					"category": "Consultations",
-					"name": "Home consultation",
-					"price": "$350",
-					"description": "Two hours in your home to talk through ideas, priorities and budget, with a written summary afterwards.",
-					"tags": "2 hours"
-				},
-				{
-					"id": "item-2",
-					"category": "Consultations",
-					"name": "Video consultation",
-					"price": "$180",
-					"description": "The same conversation on a call, working from your photos and measurements.",
-					"tags": "1 hour, Online"
-				},
-				{
-					"id": "item-3",
-					"category": "Consultations",
-					"name": "Follow-up visit",
-					"price": "$120",
-					"description": "A second look once you have had time to think.",
+					"category": "First group",
+					"name": "First item",
+					"price": "$10",
+					"description": "A sentence or two about the first item.",
 					"tags": "45 min"
 				},
 				{
+					"id": "item-2",
+					"category": "First group",
+					"name": "Second item",
+					"price": "$20",
+					"description": "A sentence or two about the second item.",
+					"tags": "Online"
+				},
+				{
+					"id": "item-3",
+					"category": "First group",
+					"name": "Third item",
+					"price": "$30",
+					"description": "A sentence or two about the third item.",
+					"tags": ""
+				},
+				{
 					"id": "item-4",
-					"category": "Design",
-					"name": "Single room",
-					"price": "From $1,900",
-					"description": "Layout, materials and a shopping list for one room.",
-					"tags": "3 weeks"
+					"category": "Second group",
+					"name": "Fourth item",
+					"price": "$40",
+					"description": "A sentence or two about the fourth item.",
+					"tags": ""
 				},
 				{
 					"id": "item-5",
-					"category": "Design",
-					"name": "Complete design package",
-					"price": "$4,800",
-					"description": "Concept, finishes and drawings, ready for builders to quote.",
-					"tags": "6 to 10 weeks"
+					"category": "Second group",
+					"name": "Fifth item",
+					"price": "$50",
+					"description": "A sentence or two about the fifth item.",
+					"tags": ""
 				},
 				{
 					"id": "item-6",
-					"category": "Design",
-					"name": "Full service",
+					"category": "Second group",
+					"name": "Sixth item",
 					"price": "By quote",
-					"description": "Design plus coordination through to handover.",
+					"description": "A sentence or two about the sixth item.",
 					"tags": ""
 				}
 			],

@@ -8,12 +8,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Consultations',
-		heading = 'Bring us the room that isn’t working',
+		eyebrow = 'Short label',
+		heading = 'A closing line that asks for the next step',
 		headingLevel = 'h2',
-		lead = 'A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.',
-		primaryLabel = 'Book a consultation',
-		primaryLink = { href: 'mailto:hello@example.com' },
+		lead = 'A sentence on what happens when someone gets in touch.',
+		primaryLabel = '',
+		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		variant_tone = 'default',

@@ -1,385 +1,117 @@
 {
-  "charity-three": {
-    "props": {
-      "eyebrow": "Annual report 2025",
-      "heading": "What your donations did last year",
-      "lead": "",
-      "items": [
-        {
-          "value": "41,300",
-          "unit": "parcels",
-          "label": "Food parcels handed out",
-          "context": "January to December 2025"
-        },
-        {
-          "value": "186",
-          "unit": "",
-          "label": "Volunteers on the rota",
-          "context": "At the end of December 2025"
-        },
-        {
-          "value": "3",
-          "unit": "days",
-          "label": "Longest wait for a parcel",
-          "context": "After a referral, all year"
-        }
-      ],
-      "note": "Sample figures for a fictional food bank, counted from its distribution log."
-    },
-    "variants": {
-      "layout": "three-columns"
-    }
-  },
-  "clinic-split": {
-    "props": {
-      "eyebrow": "Riverside Physiotherapy",
-      "heading": "How quickly you will be seen",
-      "lead": "Waiting times we publish every quarter, so you can plan around them.",
-      "items": [
-        {
-          "value": "2",
-          "unit": "days",
-          "label": "Average wait for a first assessment",
-          "context": "April to June 2026"
-        },
-        {
-          "value": "45",
-          "unit": "min",
-          "label": "Length of a first appointment",
-          "context": "Every first visit"
-        },
-        {
-          "value": "6",
-          "unit": "",
-          "label": "Treatment sessions in a typical plan",
-          "context": "Back and neck pain, 2025"
-        },
-        {
-          "value": "4",
-          "unit": "",
-          "label": "Physiotherapists on the team",
-          "context": "From September 2026"
-        }
-      ],
-      "note": "Sample figures for a fictional clinic, from its booking system."
-    },
-    "variants": {
-      "layout": "split"
-    }
-  },
-  "bakery-inverse": {
-    "props": {
-      "eyebrow": "",
-      "heading": "Baked here, every morning",
-      "lead": "",
-      "items": [
-        {
-          "value": "4",
-          "unit": "am",
-          "label": "When the ovens go on",
-          "context": "Monday to Saturday"
-        },
-        {
-          "value": "36",
-          "unit": "hours",
-          "label": "How long the sourdough proves",
-          "context": "Every loaf"
-        },
-        {
-          "value": "12",
-          "unit": "",
-          "label": "Cafés we deliver to",
-          "context": "Within five miles"
-        },
-        {
-          "value": "1987",
-          "unit": "",
-          "label": "The year we opened",
-          "context": "Same corner, same street"
-        }
-      ],
-      "note": ""
-    },
-    "variants": {
-      "tone": "inverse"
-    }
-  },
-  "single": {
-    "props": {
-      "eyebrow": "",
-      "heading": "",
-      "lead": "",
-      "items": [
-        {
-          "value": "25",
-          "unit": "years",
-          "label": "Fixing boilers in the county",
-          "context": "Since 2001"
-        }
-      ],
-      "note": ""
-    }
-  },
-  "eight": {
-    "props": {
-      "eyebrow": "The garden in numbers",
-      "heading": "One season of weekly visits",
-      "lead": "",
-      "items": [
-        {
-          "value": "32",
-          "unit": "visits",
-          "label": "Weekly visits",
-          "context": "March to October"
-        },
-        {
-          "value": "4",
-          "unit": "",
-          "label": "Hedge cuts",
-          "context": "Two in spring, two in autumn"
-        },
-        {
-          "value": "600",
-          "unit": "",
-          "label": "Bulbs planted",
-          "context": "Last November"
-        },
-        {
-          "value": "18",
-          "unit": "bags",
-          "label": "Green waste taken away",
-          "context": "Across the season"
-        },
-        {
-          "value": "3",
-          "unit": "",
-          "label": "Lawn feeds",
-          "context": "Spring, summer, autumn"
-        },
-        {
-          "value": "2",
-          "unit": "hours",
-          "label": "Each visit",
-          "context": "On the same weekday"
-        },
-        {
-          "value": "1",
-          "unit": "",
-          "label": "Gardener you deal with",
-          "context": "All season"
-        },
-        {
-          "value": "0",
-          "unit": "",
-          "label": "Visits missed",
-          "context": "Rain days rebooked"
-        }
-      ],
-      "note": "Sample figures for a fictional garden service."
-    }
-  },
-  "long-copy": {
-    "props": {
-      "eyebrow": "Figures we are asked about most often by people planning a large renovation",
-      "heading": "What a whole-house renovation with the studio usually involves, from the first visit to handing over the keys",
-      "lead": "Every project is different, so these are the figures from the last three years of whole-house work rather than promises for yours.",
-      "items": [
-        {
-          "value": "1,240,000",
-          "unit": "",
-          "label": "Square metres of floor we have measured and drawn, including every room of every house we have worked on since we opened",
-          "context": "2011 to June 2026, counted from our drawing register"
-        },
-        {
-          "value": "14–22",
-          "unit": "weeks",
-          "label": "From the first visit to the builders starting on site, for a whole house",
-          "context": "Whole-house projects, 2023 to 2026"
-        },
-        {
-          "value": "9",
-          "unit": "",
-          "label": "Trades we coordinate on a typical project",
-          "context": "Joiners, plasterers, electricians and more"
-        },
-        {
-          "value": "2",
-          "unit": "years",
-          "label": "Workmanship guarantee on every build we manage",
-          "context": "Starting from the day we hand over"
-        }
-      ],
-      "note": "Figures from the studio’s own project records and drawing register, January 2011 to June 2026, for whole-house projects only; kitchens and single rooms are counted separately."
-    }
-  },
-  "rtl": {
-    "lang": "ar",
-    "props": {
-      "eyebrow": "الاستوديو بالأرقام",
-      "heading": "استوديو صغير بسجل طويل",
-      "lead": "",
-      "items": [
-        {
-          "value": "15",
-          "unit": "عامًا",
-          "label": "في الممارسة",
-          "context": "منذ افتتاح الاستوديو عام 2011"
-        },
-        {
-          "value": "2",
-          "unit": "ساعتان",
-          "label": "زيارة الموقع الأولى",
-          "context": "برسوم ثابتة، قبل أي عمل تصميمي"
-        },
-        {
-          "value": "6–10",
-          "unit": "أسابيع",
-          "label": "مرحلة التصميم",
-          "context": "من أول لقاء إلى الرسومات النهائية عادةً"
-        },
-        {
-          "value": "2",
-          "unit": "عامان",
-          "label": "ضمان على العمل",
-          "context": "على كل مشروع بناء نديره"
-        }
-      ],
-      "note": "أرقام نموذجية وليست وعودًا: يُتفق على جدولك ورسومك كتابيًا قبل بدء العمل."
-    }
-  },
-  "cjk": {
-    "lang": "ja",
-    "props": {
-      "eyebrow": "数字で見るスタジオ",
-      "heading": "小さなスタジオの、長い実績",
-      "lead": "",
-      "items": [
-        {
-          "value": "15",
-          "unit": "年",
-          "label": "設計の実務",
-          "context": "2011年の開設から"
-        },
-        {
-          "value": "2",
-          "unit": "時間",
-          "label": "最初の現地訪問",
-          "context": "設計に入る前の定額料金で"
-        },
-        {
-          "value": "6〜10",
-          "unit": "週",
-          "label": "設計期間",
-          "context": "初回の打ち合わせから最終図面まで、標準的な場合"
-        },
-        {
-          "value": "2",
-          "unit": "年",
-          "label": "施工保証",
-          "context": "私たちが管理するすべての工事"
-        }
-      ],
-      "note": "目安の数字であり、約束ではありません。工程と料金は着手前に書面で取り決めます。"
-    }
-  },
-  "split-least": {
-    "props": {
-      "eyebrow": "Riverside Physiotherapy",
-      "heading": "How quickly you will be seen",
-      "lead": "Waiting times we publish every quarter, so you can plan around them.",
-      "items": [
-        {
-          "value": "2",
-          "unit": "days",
-          "label": "Average wait for a first assessment",
-          "context": "April to June 2026"
-        },
-        {
-          "value": "45",
-          "unit": "min",
-          "label": "Length of a first appointment",
-          "context": "Every first visit"
-        },
-        {
-          "value": "6",
-          "unit": "",
-          "label": "Treatment sessions in a typical plan",
-          "context": "Back and neck pain, 2025"
-        },
-        {
-          "value": "4",
-          "unit": "",
-          "label": "Physiotherapists on the team",
-          "context": "From September 2026"
-        }
-      ],
-      "note": "Sample figures for a fictional clinic, from its booking system."
-    },
-    "variants": {
-      "layout": "split"
-    },
-    "overrides": {
-      "container": {
-        "base": {
-          "var:headingShare": 3
-        }
-      }
-    }
-  },
-  "split-most": {
-    "props": {
-      "eyebrow": "Riverside Physiotherapy",
-      "heading": "How quickly you will be seen",
-      "lead": "Waiting times we publish every quarter, so you can plan around them.",
-      "items": [
-        {
-          "value": "2",
-          "unit": "days",
-          "label": "Average wait for a first assessment",
-          "context": "April to June 2026"
-        },
-        {
-          "value": "45",
-          "unit": "min",
-          "label": "Length of a first appointment",
-          "context": "Every first visit"
-        },
-        {
-          "value": "6",
-          "unit": "",
-          "label": "Treatment sessions in a typical plan",
-          "context": "Back and neck pain, 2025"
-        },
-        {
-          "value": "4",
-          "unit": "",
-          "label": "Physiotherapists on the team",
-          "context": "From September 2026"
-        }
-      ],
-      "note": "Sample figures for a fictional clinic, from its booking system."
-    },
-    "variants": {
-      "layout": "split"
-    },
-    "overrides": {
-      "container": {
-        "base": {
-          "var:headingShare": 6
-        }
-      }
-    }
-  },
-  "split-heading-note": {
-    "props": {
-      "eyebrow": "Riverside Physiotherapy",
-      "heading": "How quickly you will be seen",
-      "lead": "Waiting times we publish every quarter, so you can plan around them.",
-      "items": [],
-      "note": "Waiting times for the coming quarter are published in the first week of July."
-    },
-    "variants": {
-      "layout": "split"
-    }
-  }
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Fifth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "6",
+					"unit": "",
+					"label": "Sixth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-7",
+					"value": "7",
+					"unit": "",
+					"label": "Seventh figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-8",
+					"value": "8",
+					"unit": "",
+					"label": "Eighth figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"units-and-context": {
+		"props": {
+			"lead": "A sentence that introduces the figures and says what they describe.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250",
+					"unit": "units",
+					"label": "A figure with a unit after it",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "hours",
+					"label": "A figure in hours",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "4.5",
+					"unit": "%",
+					"label": "A figure in per cent",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"items": [],
+			"note": ""
+		}
+	}
 }

@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A short note when there is something new. No spam, and you can leave at any time.",
+			"default": "A sentence on what people receive when they sign up, and how often.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

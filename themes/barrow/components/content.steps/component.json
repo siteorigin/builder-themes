@@ -19,13 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "How it works",
+			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What happens after you get in touch",
+			"default": "A heading for this section",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -65,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Four steps from a first call to a finished room. Each has a fixed fee, agreed before it starts.",
+			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -97,27 +97,27 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "phone",
-					"title": "A short call",
-					"description": "Fifteen minutes on the phone about your rooms, your timing and a rough budget."
+					"icon": "circle-check",
+					"title": "First step",
+					"description": "A sentence or two about the first step."
 				},
 				{
 					"id": "item-2",
-					"icon": "ruler",
-					"title": "A visit to your home",
-					"description": "Two hours at a fixed fee. We measure, listen and leave you a written list of priorities."
+					"icon": "circle-check",
+					"title": "Second step",
+					"description": "A sentence or two about the second step."
 				},
 				{
 					"id": "item-3",
-					"icon": "pen-tool",
-					"title": "Design and drawings",
-					"description": "Six to ten weeks of plans, finishes and focused reviews, ending in drawings a builder can price."
+					"icon": "circle-check",
+					"title": "Third step",
+					"description": "A sentence or two about the third step."
 				},
 				{
 					"id": "item-4",
-					"icon": "house",
-					"title": "Build and handover",
-					"description": "We manage the trades, send a short update every week and walk you through the finished rooms."
+					"icon": "circle-check",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step."
 				}
 			],
 			"max": 6,

@@ -9,10 +9,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'How it works',
-		heading = 'What happens after you get in touch',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'Four steps from a first call to a finished room. Each has a fixed fee, agreed before it starts.',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
 		steps,
 		actionLabel = '',
 		actionLink = null,

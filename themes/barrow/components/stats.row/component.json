@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "The studio in numbers",
+			"default": "Short label",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A small studio with a long record",
+			"default": "A few figures worth knowing",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -95,31 +95,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "15",
-					"unit": "years",
-					"label": "In practice",
-					"context": "Since the studio opened in 2011"
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "When or how it was measured"
 				},
 				{
 					"id": "item-2",
 					"value": "2",
-					"unit": "hours",
-					"label": "First site visit",
-					"context": "At a fixed fee, before any design work"
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
 				},
 				{
 					"id": "item-3",
-					"value": "6–10",
-					"unit": "weeks",
-					"label": "Design phase",
-					"context": "First meeting to final drawings, typically"
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
 				},
 				{
 					"id": "item-4",
-					"value": "2",
-					"unit": "years",
-					"label": "Workmanship guarantee",
-					"context": "On every build we manage"
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
 				}
 			],
 			"max": 8,
@@ -129,7 +129,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "Typical figures, not promises: your schedule and fee are agreed in writing before work begins.",
+			"default": "A short note, such as where these figures come from or what they leave out.",
 			"multiline": true,
 			"sampleDefault": true
 		}

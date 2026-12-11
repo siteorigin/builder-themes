@@ -11,8 +11,8 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		eyebrow = 'Selected work',
-		heading = 'Recent projects',
+		eyebrow = '',
+		heading = '',
 		headingLevel = 'h2',
 		lead = '',
 		images = [],

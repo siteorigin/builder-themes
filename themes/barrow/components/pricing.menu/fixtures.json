@@ -1,452 +1,103 @@
 {
-	"studio": {
-		"props": {}
-	},
-	"cafe-columns": {
+	"long-copy": {
 		"props": {
-			"eyebrow": "Menu",
-			"heading": "Breakfast until three",
-			"lead": "Everything is made here each morning.",
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"items": [
 				{
 					"id": "item-1",
-					"category": "Breakfast",
-					"name": "Porridge with stewed pears",
-					"price": "$9",
-					"description": "Oats, cinnamon and toasted hazelnuts.",
-					"tags": "Vegan"
+					"category": "",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"price": "$1,250",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"tags": "First badge, Second badge, A longer third badge, 45 min"
 				},
 				{
 					"id": "item-2",
-					"category": "Breakfast",
-					"name": "Eggs on sourdough",
-					"price": "$12",
-					"description": "Two free-range eggs, poached or scrambled, with cultured butter.",
-					"tags": "V"
+					"category": "First group",
+					"name": "Second item",
+					"price": "From $85",
+					"description": "A sentence or two about the second item.",
+					"tags": "Online"
 				},
 				{
 					"id": "item-3",
-					"category": "Breakfast",
-					"name": "Mushrooms on toast",
-					"price": "$14",
-					"description": "Field mushrooms, thyme and soft cheese.",
-					"tags": "V, GF on request"
+					"category": "First group",
+					"name": "Third item",
+					"price": "$12–$15",
+					"description": "A sentence or two about the third item.",
+					"tags": ""
 				},
 				{
 					"id": "item-4",
-					"category": "Lunch",
-					"name": "Soup of the day",
-					"price": "$11",
-					"description": "With seeded bread.",
-					"tags": "Vegan"
-				},
-				{
-					"id": "item-5",
-					"category": "Lunch",
-					"name": "Roast chicken salad",
-					"price": "$16",
-					"description": "Fennel, orange and almonds.",
-					"tags": "GF"
-				},
-				{
-					"id": "item-6",
-					"category": "Lunch",
-					"name": "Baked potato",
-					"price": "$10",
-					"description": "Slaw and a filling from the board.",
-					"tags": "GF"
-				},
-				{
-					"id": "item-7",
-					"category": "Drinks",
-					"name": "Flat white",
-					"price": "$5",
-					"description": "",
-					"tags": ""
-				},
-				{
-					"id": "item-8",
-					"category": "Drinks",
-					"name": "Pot of tea",
-					"price": "$4.50",
-					"description": "For one or two.",
-					"tags": ""
-				},
-				{
-					"id": "item-9",
-					"category": "Drinks",
-					"name": "Fresh orange juice",
-					"price": "$6",
-					"description": "",
-					"tags": "Vegan"
-				}
-			],
-			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
-		},
-		"variants": {
-			"layout": "columns"
-		}
-	},
-	"cafe-dark": {
-		"props": {
-			"eyebrow": "Menu",
-			"heading": "Breakfast until three",
-			"lead": "Everything is made here each morning.",
-			"items": [
-				{
-					"id": "item-1",
-					"category": "Breakfast",
-					"name": "Porridge with stewed pears",
-					"price": "$9",
-					"description": "Oats, cinnamon and toasted hazelnuts.",
-					"tags": "Vegan"
-				},
-				{
-					"id": "item-2",
-					"category": "Breakfast",
-					"name": "Eggs on sourdough",
-					"price": "$12",
-					"description": "Two free-range eggs, poached or scrambled, with cultured butter.",
-					"tags": "V"
-				},
-				{
-					"id": "item-3",
-					"category": "Breakfast",
-					"name": "Mushrooms on toast",
-					"price": "$14",
-					"description": "Field mushrooms, thyme and soft cheese.",
-					"tags": "V, GF on request"
-				},
-				{
-					"id": "item-4",
-					"category": "Lunch",
-					"name": "Soup of the day",
-					"price": "$11",
-					"description": "With seeded bread.",
-					"tags": "Vegan"
-				},
-				{
-					"id": "item-5",
-					"category": "Lunch",
-					"name": "Roast chicken salad",
-					"price": "$16",
-					"description": "Fennel, orange and almonds.",
-					"tags": "GF"
-				},
-				{
-					"id": "item-6",
-					"category": "Lunch",
-					"name": "Baked potato",
-					"price": "$10",
-					"description": "Slaw and a filling from the board.",
-					"tags": "GF"
-				},
-				{
-					"id": "item-7",
-					"category": "Drinks",
-					"name": "Flat white",
-					"price": "$5",
-					"description": "",
-					"tags": ""
-				},
-				{
-					"id": "item-8",
-					"category": "Drinks",
-					"name": "Pot of tea",
-					"price": "$4.50",
-					"description": "For one or two.",
-					"tags": ""
-				},
-				{
-					"id": "item-9",
-					"category": "Drinks",
-					"name": "Fresh orange juice",
-					"price": "$6",
-					"description": "",
-					"tags": "Vegan"
-				}
-			],
-			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
-		},
-		"variants": {
-			"layout": "columns",
-			"tone": "inverse"
-		}
-	},
-	"salon": {
-		"props": {
-			"eyebrow": "Services",
-			"heading": "Cuts, colour and care",
-			"lead": "Colour appointments need a patch test two days before.",
-			"items": [
-				{
-					"id": "item-1",
-					"category": "Cuts",
-					"name": "Wash and cut",
-					"price": "$65",
-					"description": "Includes a short consultation.",
+					"category": "A category with a much longer name than the others",
+					"name": "Fourth item",
+					"price": "By quote",
+					"description": "A sentence or two about the fourth item.",
 					"tags": "45 min"
 				},
 				{
-					"id": "item-2",
-					"category": "Cuts",
-					"name": "Fringe trim",
-					"price": "$15",
-					"description": "",
-					"tags": "10 min"
-				},
-				{
-					"id": "item-3",
-					"category": "Colour",
-					"name": "Root tint",
-					"price": "From $85",
-					"description": "Price depends on length.",
-					"tags": "90 min, Patch test"
-				},
-				{
-					"id": "item-4",
-					"category": "Colour",
-					"name": "Full head highlights",
-					"price": "From $160",
-					"description": "Includes a toner and blow-dry.",
-					"tags": "2 hr 30 min, Patch test"
-				},
-				{
 					"id": "item-5",
-					"category": "Treatments",
-					"name": "Deep conditioning",
-					"price": "$30",
-					"description": "Add to any appointment.",
-					"tags": "15 min"
-				},
-				{
-					"id": "item-6",
-					"category": "Treatments",
-					"name": "Scalp treatment",
-					"price": "$45",
-					"description": "",
-					"tags": "30 min"
-				}
-			]
-		},
-		"variants": {
-			"tone": "muted"
-		}
-	},
-	"salon-dark": {
-		"props": {
-			"eyebrow": "Services",
-			"heading": "Cuts, colour and care",
-			"lead": "Colour appointments need a patch test two days before.",
-			"items": [
-				{
-					"id": "item-1",
-					"category": "Cuts",
-					"name": "Wash and cut",
-					"price": "$65",
-					"description": "Includes a short consultation.",
-					"tags": "45 min"
-				},
-				{
-					"id": "item-2",
-					"category": "Cuts",
-					"name": "Fringe trim",
-					"price": "$15",
-					"description": "",
-					"tags": "10 min"
-				},
-				{
-					"id": "item-3",
-					"category": "Colour",
-					"name": "Root tint",
-					"price": "From $85",
-					"description": "Price depends on length.",
-					"tags": "90 min, Patch test"
-				},
-				{
-					"id": "item-4",
-					"category": "Colour",
-					"name": "Full head highlights",
-					"price": "From $160",
-					"description": "Includes a toner and blow-dry.",
-					"tags": "2 hr 30 min, Patch test"
-				},
-				{
-					"id": "item-5",
-					"category": "Treatments",
-					"name": "Deep conditioning",
-					"price": "$30",
-					"description": "Add to any appointment.",
-					"tags": "15 min"
-				},
-				{
-					"id": "item-6",
-					"category": "Treatments",
-					"name": "Scalp treatment",
-					"price": "$45",
-					"description": "",
-					"tags": "30 min"
-				}
-			]
-		},
-		"variants": {
-			"tone": "inverse"
-		}
-	},
-	"no-categories": {
-		"props": {
-			"eyebrow": "Menu",
-			"heading": "Breakfast until three",
-			"lead": "Everything is made here each morning.",
-			"items": [
-				{
-					"id": "item-1",
-					"category": "",
-					"name": "Porridge with stewed pears",
-					"price": "$9",
-					"description": "Oats, cinnamon and toasted hazelnuts.",
-					"tags": "Vegan"
-				},
-				{
-					"id": "item-2",
-					"category": "",
-					"name": "Eggs on sourdough",
-					"price": "$12",
-					"description": "Two free-range eggs, poached or scrambled, with cultured butter.",
-					"tags": "V"
-				},
-				{
-					"id": "item-3",
-					"category": "",
-					"name": "Mushrooms on toast",
-					"price": "$14",
-					"description": "Field mushrooms, thyme and soft cheese.",
-					"tags": "V, GF on request"
-				},
-				{
-					"id": "item-4",
-					"category": "",
-					"name": "Soup of the day",
-					"price": "$11",
-					"description": "With seeded bread.",
-					"tags": "Vegan"
-				},
-				{
-					"id": "item-5",
-					"category": "",
-					"name": "Roast chicken salad",
-					"price": "$16",
-					"description": "Fennel, orange and almonds.",
-					"tags": "GF"
-				},
-				{
-					"id": "item-6",
-					"category": "",
-					"name": "Baked potato",
-					"price": "$10",
-					"description": "Slaw and a filling from the board.",
-					"tags": "GF"
-				},
-				{
-					"id": "item-7",
-					"category": "",
-					"name": "Flat white",
-					"price": "$5",
-					"description": "",
-					"tags": ""
-				},
-				{
-					"id": "item-8",
-					"category": "",
-					"name": "Pot of tea",
-					"price": "$4.50",
-					"description": "For one or two.",
-					"tags": ""
-				},
-				{
-					"id": "item-9",
-					"category": "",
-					"name": "Fresh orange juice",
-					"price": "$6",
-					"description": "",
-					"tags": "Vegan"
-				}
-			],
-			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
-		},
-		"variants": {
-			"layout": "columns"
-		}
-	},
-	"mixed": {
-		"props": {
-			"eyebrow": "",
-			"heading": "Mixed order",
-			"lead": "",
-			"items": [
-				{
-					"id": "item-1",
-					"category": "Starters",
-					"name": "Soup",
-					"price": "$9",
-					"description": "",
-					"tags": ""
-				},
-				{
-					"id": "item-2",
-					"category": "Mains",
-					"name": "Pie",
-					"price": "$18",
-					"description": "",
-					"tags": ""
-				},
-				{
-					"id": "item-3",
-					"category": " starters ",
-					"name": "Bread",
+					"category": "A category with a much longer name than the others",
+					"name": "Fifth item",
 					"price": "",
+					"description": "A sentence or two about the fifth item.",
+					"tags": ""
+				},
+				{
+					"id": "item-6",
+					"category": "first group ",
+					"name": "Sixth item",
+					"price": "$60",
 					"description": "",
 					"tags": ""
 				},
 				{
-					"id": "item-4",
-					"category": "",
-					"name": "Gift card",
-					"price": "$50",
-					"description": "Any amount from here.",
+					"id": "item-7",
+					"category": "Third group",
+					"name": "Seventh item",
+					"price": "$70",
+					"description": "A sentence or two about the seventh item.",
 					"tags": ""
 				},
 				{
-					"id": "item-5",
-					"category": "mains",
-					"name": "Roast",
-					"price": "$22",
-					"description": "",
-					"tags": ""
+					"id": "item-8",
+					"category": "Third group",
+					"name": "Eighth item",
+					"price": "$80",
+					"description": "A sentence or two about the eighth item.",
+					"tags": "Online, 45 min"
 				}
 			]
 		}
 	},
-	"long": {
+	"without-categories": {
 		"props": {
-			"eyebrow": "Menu",
-			"heading": "A heading long enough to wrap onto a second line of the section",
-			"lead": "",
 			"items": [
 				{
 					"id": "item-1",
-					"category": "Slow-cooked dishes to share between two or more people at the table",
-					"name": "Twelve-hour braised shoulder of lamb with preserved lemon, green olives and buttered couscous",
-					"price": "$78 for two, $110 for three",
-					"description": "Needs ordering a day ahead. Served with three seasonal sides, flatbread from the wood oven and a sauce made from the braising juices.",
-					"tags": "Contains nuts, GF on request, Halal, Serves 2 to 3, Order a day ahead"
+					"category": "",
+					"name": "First item",
+					"price": "$10",
+					"description": "A sentence or two about the first item.",
+					"tags": "45 min"
 				},
 				{
 					"id": "item-2",
-					"category": "Slow-cooked dishes to share between two or more people at the table",
-					"name": "Supercalifragilisticexpialidociousmarinatedvegetables",
-					"price": "$1,250.00",
-					"description": "",
+					"category": "",
+					"name": "Second item",
+					"price": "$20",
+					"description": "A sentence or two about the second item.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Third item",
+					"price": "By quote",
+					"description": "A sentence or two about the third item.",
 					"tags": ""
 				}
 			]
@@ -454,49 +105,24 @@
 	},
 	"one-item": {
 		"props": {
-			"eyebrow": "",
-			"heading": "One price",
-			"lead": "",
 			"items": [
 				{
 					"id": "item-1",
-					"category": "",
-					"name": "Boiler service",
-					"price": "$140",
-					"description": "",
-					"tags": "1 hour"
+					"category": "First group",
+					"name": "First item",
+					"price": "$10",
+					"description": "A sentence or two about the first item.",
+					"tags": ""
 				}
 			]
 		}
 	},
 	"empty": {
 		"props": {
-			"items": []
-		}
-	},
-	"ja": {
-		"props": {
-			"eyebrow": "お品書き",
-			"heading": "本日のお料理",
+			"eyebrow": "",
 			"lead": "",
-			"items": [
-				{
-					"id": "item-1",
-					"category": "前菜",
-					"name": "季節野菜の炊き合わせ",
-					"price": "¥900",
-					"description": "旬の野菜をだしでやさしく煮ました。",
-					"tags": "ベジタリアン、小麦不使用"
-				},
-				{
-					"id": "item-2",
-					"category": "主菜",
-					"name": "鯖の塩焼き定食",
-					"price": "¥1,400",
-					"description": "ご飯、味噌汁、小鉢付き。",
-					"tags": ""
-				}
-			]
+			"items": [],
+			"note": ""
 		}
 	}
 }

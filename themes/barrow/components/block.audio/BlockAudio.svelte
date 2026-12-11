@@ -14,7 +14,7 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		title = 'Episode 12: Building with light',
+		title = '',
 		artist = '',
 		audio = null,
 		transcript = [],

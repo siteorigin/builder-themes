@@ -18,12 +18,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "About us"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A small team with a long view",
+			"default": "A title for this page",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "Learn how we work, what we value and the people behind every project.",
+			"default": "A sentence that says what this page covers.",
 			"multiline": true,
 			"sampleDefault": true
 		},

@@ -9,10 +9,10 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		eyebrow = 'Client notes',
-		heading = 'What clients say once the builders have gone',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.',
+		lead = 'Sample quotes: replace them with your clients’ own words, used with their permission.',
 		items = [],
 		variant_tone = 'muted',
 		so_text,

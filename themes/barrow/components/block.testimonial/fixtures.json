@@ -1,112 +1,26 @@
 {
-  "portrait-and-source": {
-    "props": {
-      "portrait": {
-        "assetId": "@media:person-1",
-        "alt": ""
-      },
-      "sourceLabel": "Read the project story",
-      "sourceLink": {
-        "type": "url",
-        "target": "https://example.com/projects/ashford-kitchen"
-      }
-    }
-  },
-  "bakery": {
-    "props": {
-      "quote": "We ordered the lemon and elderflower cake for sixty guests. It arrived on time, tall and perfectly level, and three people asked for the bakery’s name before the speeches.",
-      "name": "Ellie Marsh",
-      "role": "Wedding cake, June 2026",
-      "initials": "EM"
-    }
-  },
-  "long-quote": {
-    "props": {
-      "quote": "We coordinate about ninety volunteers across three sites, and until last spring the rota lived in a shared spreadsheet that nobody trusted. Shifts were double-booked, drivers turned up to locked doors, and I spent most Sunday evenings on the phone untangling it. Now each site plans its own week and the delivery rounds sit on one calendar that the drivers check on their phones before they leave home. Sunday evenings are mine again.",
-      "name": "Margaret Oyelaran-Whitfield",
-      "role": "Volunteer coordinator, Eastgate Community Food Bank and Pantry",
-      "initials": "MO",
-      "sourceLabel": "Read the full case study",
-      "sourceLink": {
-        "type": "url",
-        "target": "https://example.com/case-studies/eastgate"
-      }
-    }
-  },
-  "sparse": {
-    "props": {
-      "quote": "Calm, tidy and on budget.",
-      "name": "Tom",
-      "role": "",
-      "initials": "",
-      "disclosure": ""
-    }
-  },
-  "disclosure": {
-    "props": {
-      "quote": "The site reports were the surprise. Every Friday we knew what had been done, what was next and what we needed to decide.",
-      "name": "Priya Nair",
-      "role": "Loft conversion, Canterbury",
-      "initials": "PN",
-      "disclosure": "Priya received a discount on her second-stage fee for sharing this feedback."
-    }
-  },
-  "featured": {
-    "props": {
-      "portrait": {
-        "assetId": "@media:person-2",
-        "alt": ""
-      },
-      "quote": "Our youngest used to dread check-ups. Dr Okafor let her hold the mirror and count her own teeth, and now she asks when the next visit is.",
-      "name": "Daniel Osei",
-      "role": "Parent of two patients, Harbour Street Dental",
-      "sourceLabel": "Read the review",
-      "sourceLink": {
-        "type": "url",
-        "target": "https://example.com/reviews"
-      }
-    },
-    "variants": {
-      "size": "featured"
-    }
-  },
-  "featured-dark": {
-    "props": {
-      "portrait": {
-        "assetId": "@media:person-3",
-        "alt": ""
-      },
-      "name": "Amelia Hart",
-      "role": "Kitchen and dining room, Ashford"
-    },
-    "variants": {
-      "size": "featured",
-      "tone": "inverse"
-    }
-  },
-  "rtl": {
-    "lang": "ar",
-    "props": {
-      "quote": "كان لدينا بيت ضيق ولم نعرف ماذا نفعل بالغرفة الخلفية. بعد الزيارة الميدانية حصلنا على خطة ورسوم ثابتة، وبعد عشرة أسابيع على مطبخ نطبخ فيه فعلًا.",
-      "name": "ليلى حداد",
-      "role": "المطبخ وغرفة الطعام، عمّان",
-      "initials": "ل‌ح",
-      "sourceLabel": "اقرأ قصة المشروع",
-      "sourceLink": {
-        "type": "url",
-        "target": "https://example.com/projects/amman-kitchen"
-      },
-      "disclosure": "شهادة نموذجية: استبدلها بكلمات أحد عملائك، بعد إذنه."
-    }
-  },
-  "cjk": {
-    "lang": "ja",
-    "props": {
-      "quote": "細長い古い家で、奥の部屋をどうすればよいか見当もつきませんでした。現地調査のあとには計画と定額の見積もりがあり、十週間後には毎日料理をする台所ができていました。",
-      "name": "佐藤 美咲",
-      "role": "キッチンとダイニング、鎌倉",
-      "initials": "佐",
-      "disclosure": "これは見本の推薦文です。お客様ご本人の言葉に、許可を得て差し替えてください。"
-    }
-  }
+	"long-copy": {
+		"props": {
+			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"name": "A longer name for the person quoted",
+			"role": "A longer line on what they had done, running onto a second line on a phone",
+			"sourceLabel": "Where the quote first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			},
+			"disclosure": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"no-initials": {
+		"props": {
+			"initials": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"role": "",
+			"disclosure": ""
+		}
+	}
 }

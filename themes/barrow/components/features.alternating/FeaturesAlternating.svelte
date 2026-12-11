@@ -8,10 +8,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'How we work',
-		heading = 'From the first visit to the last cushion',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'Most projects take six to ten weeks from the first meeting to final drawings. This is what happens along the way.',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
 		items = [],
 		variant_tone = 'default',
 		variant_shape = 'default',

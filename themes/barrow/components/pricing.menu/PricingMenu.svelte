@@ -7,10 +7,10 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'Price list',
-		heading = 'What each service costs',
+		eyebrow = '',
+		heading = 'Prices',
 		headingLevel = 'h2',
-		lead = 'Book one visit or the whole project. Every price is agreed in writing before work begins.',
+		lead = 'A sentence on how prices are set and what they include.',
 		items,
 		note = '',
 		variant_tone = 'default',

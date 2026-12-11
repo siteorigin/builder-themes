@@ -13,11 +13,11 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		siteName = 'Studio',
+		siteName = 'Site name',
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
-		tagline = 'Thoughtful design for homes and small workplaces.',
+		tagline = 'A line about what this site is for.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
@@ -25,7 +25,7 @@
 		links = [],
 		contactHeading = 'Contact',
 		contact = [],
-		copyright = `© ${new Date().getFullYear()} Studio. All rights reserved.`,
+		copyright = `© ${new Date().getFullYear()} Site name. All rights reserved.`,
 		legal = [],
 		social = [],
 		slot_newsletter = undefined,

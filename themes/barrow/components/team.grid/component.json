@@ -17,12 +17,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "The team"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The people you will work with",
+			"default": "A heading for this section",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A small, experienced team who care about getting the details right.",
+			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -112,9 +112,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Hannah Wells",
-					"role": "Founder & lead designer",
-					"bio": "Leads the first visit and reviews every drawing with you.",
+					"name": "First person",
+					"role": "Their role",
+					"bio": "A sentence or two about the first person.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +126,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Marcus Lee",
-					"role": "Project manager",
-					"bio": "Keeps every schedule, budget and contractor on track.",
+					"name": "Second person",
+					"role": "Their role",
+					"bio": "A sentence or two about the second person.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +140,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Sofia Alvarez",
-					"role": "Interior designer",
-					"bio": "Specializes in materials, color and lighting.",
+					"name": "Third person",
+					"role": "Their role",
+					"bio": "A sentence or two about the third person.",
 					"link": {
 						"type": "none",
 						"target": ""

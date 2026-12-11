@@ -17,12 +17,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Selected work"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Recent projects"
+			"default": ""
 		},
 		"headingLevel": {
 			"type": "enum",

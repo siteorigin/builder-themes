@@ -30,7 +30,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Episode 12: Building with light",
+			"default": "",
 			"maxLength": 200,
 			"description": "What the recording is, such as “Episode 12: Building with light”. Screen readers name the player with it."
 		},

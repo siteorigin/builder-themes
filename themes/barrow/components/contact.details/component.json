@@ -18,13 +18,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Contact",
+			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Let’s talk about your project",
+			"default": "Contact details",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -63,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "The quickest way to reach us is by email or phone. We reply to every inquiry within two working days.",
+			"default": "A sentence on the best way to reach you and how soon you reply.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -121,8 +121,8 @@
 				{
 					"id": "item-3",
 					"icon": "map-pin",
-					"label": "Studio",
-					"value": "12 Harbor Lane, Millbrook",
+					"label": "Address",
+					"value": "Street address, Town",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -132,7 +132,7 @@
 					"id": "item-4",
 					"icon": "clock",
 					"label": "Hours",
-					"value": "Monday to Friday, 9am – 5pm",
+					"value": "Weekdays, 9am to 5pm",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -146,15 +146,15 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
-			"default": "Email us",
+			"default": "",
 			"group": "Action"
 		},
 		"actionLink": {
 			"type": "link",
 			"label": "Action link",
 			"default": {
-				"type": "email",
-				"target": "hello@example.com"
+				"type": "none",
+				"target": ""
 			},
 			"group": "Action"
 		}

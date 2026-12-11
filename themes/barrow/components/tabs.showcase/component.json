@@ -20,13 +20,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "How we work",
+			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "From first sketch to finished room",
+			"default": "A heading for this section",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every project moves through the same three stages. Choose one to see what it involves.",
+			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -143,22 +143,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "Design",
+					"label": "First tab",
 					"icon": "pen-tool",
-					"heading": "Plans drawn around how you live",
+					"heading": "What the first tab covers",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "We measure, listen and sketch until the layout feels right, then turn it into "
-								},
-								{
-									"text": "drawings builders can price",
-									"strong": true
-								},
-								{
-									"text": "."
+									"text": "A sentence or two about the first tab."
 								}
 							]
 						}
@@ -170,20 +163,20 @@
 					},
 					"image": {
 						"assetId": null,
-						"alt": "Sketches and material samples spread across a desk"
+						"alt": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"label": "Build",
+					"label": "Second tab",
 					"icon": "hammer",
-					"heading": "One team from demolition to handover",
+					"heading": "What the second tab covers",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
+									"text": "A sentence or two about the second tab."
 								}
 							]
 						}
@@ -195,20 +188,20 @@
 					},
 					"image": {
 						"assetId": null,
-						"alt": "A carpenter fitting a kitchen cabinet"
+						"alt": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Care",
+					"label": "Third tab",
 					"icon": "shield-check",
-					"heading": "Looked after long after we leave",
+					"heading": "What the third tab covers",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+									"text": "A sentence or two about the third tab."
 								}
 							]
 						}
@@ -220,7 +213,7 @@
 					},
 					"image": {
 						"assetId": null,
-						"alt": "A finished living room in afternoon light"
+						"alt": ""
 					}
 				}
 			],

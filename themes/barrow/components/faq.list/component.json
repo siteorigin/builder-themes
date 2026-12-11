@@ -21,12 +21,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Questions"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What clients ask before we start",
+			"default": "A heading for this section",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "If yours is not here, email the studio and we will reply within two working days.",
+			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -101,13 +101,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "What happens at a consultation visit?",
+					"question": "First question?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "After a free first call, we spend two hours in your home, looking at the space and how you use it. Within the week you get a written summary and guidance on budget, for a fixed $350."
+									"text": "A sentence or two that answers the first question."
 								}
 							]
 						}
@@ -115,13 +115,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "How long does a typical project take?",
+					"question": "Second question?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Most design projects take six to ten weeks from the first meeting to final drawings. We agree a schedule with you at the start."
+									"text": "A sentence or two that answers the second question."
 								}
 							]
 						}
@@ -129,13 +129,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "How are your fees calculated?",
+					"question": "Third question?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "We quote a fixed fee for each stage once we understand the scope, so you always know the cost before work begins."
+									"text": "A sentence or two that answers the third question."
 								}
 							]
 						}
@@ -143,13 +143,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Do you work outside the local area?",
+					"question": "Fourth question?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "Yes. We regularly work across the region and can arrange remote consultations for early planning."
+									"text": "A sentence or two that answers the fourth question."
 								}
 							]
 						}
@@ -157,13 +157,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Can you recommend builders?",
+					"question": "Fifth question?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "We work with a small group of trusted contractors and are happy to introduce them, or to work with your own builder."
+									"text": "A sentence or two that answers the fifth question."
 								}
 							]
 						}

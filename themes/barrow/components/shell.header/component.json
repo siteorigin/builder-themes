@@ -19,7 +19,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Studio",
+			"default": "Site name",
 			"sampleDefault": true
 		},
 		"logo": {

@@ -20,8 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Before your first visit",
-			"sampleDefault": true
+			"default": "Downloads"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -98,10 +97,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "Fees and stages, 2026",
+					"title": "First file",
 					"format": "PDF",
 					"size": "180 KB",
-					"description": "What each stage costs, what it includes and when it is invoiced.",
+					"description": "A sentence or two about the first file.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -109,10 +108,10 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Room-by-room brief",
+					"title": "Second file",
 					"format": "DOCX",
 					"size": "64 KB",
-					"description": "Fill it in before the visit, or bring it with you.",
+					"description": "A sentence or two about the second file.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -120,7 +119,7 @@
 				},
 				{
 					"id": "item-3",
-					"title": "A sample set of drawings",
+					"title": "Third file",
 					"format": "PDF",
 					"size": "2.4 MB",
 					"description": "",

@@ -19,13 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "The studio",
+			"default": "Short label",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "How we work"
+			"default": "A heading for this section",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +68,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "We keep the studio deliberately small, so the designer you meet at the first visit is the one who sees your project through to handover."
+							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
 						}
 					]
 				},
@@ -75,22 +76,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Every project follows the same rhythm: listen, plan, design, deliver. Along the way you will always know what happens next, "
-						},
-						{
-							"text": "what it costs",
-							"strong": true
-						},
-						{
-							"text": " and why."
-						}
-					]
-				},
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "Most homes take six to ten weeks from the first visit to final drawings."
+							"text": "A second paragraph, with a link or a short list where it helps."
 						}
 					]
 				}

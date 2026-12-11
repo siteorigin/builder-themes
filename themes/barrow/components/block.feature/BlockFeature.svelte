@@ -10,12 +10,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'ruler',
-		image = null,
-		title = 'Two-hour site visit',
+		icon = 'sparkles',
+		image = { src: null, alt: '' },
+		title = 'A short title',
 		headingLevel = 'h3',
-		badge = 'Fixed fee',
-		description = 'We measure every room, photograph what is there and talk through how you use the space, then send a written summary within the week.',
+		badge = 'Badge',
+		description = 'A sentence or two about this feature: what it is and who it is for.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

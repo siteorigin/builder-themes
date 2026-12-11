@@ -9,10 +9,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Memberships',
-		heading = 'Train on your schedule',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'Pay month to month, or pay for the year and get two months free.',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
 		monthlyLabel = 'Monthly',
 		annualLabel = 'Annual',
 		switchLabel = 'Billing period',

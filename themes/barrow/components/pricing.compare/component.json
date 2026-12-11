@@ -21,14 +21,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Compare packages",
+			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What each package includes",
-			"group": "Text"
+			"default": "A heading for this section",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every package starts with the same site visit. Fees are fixed and agreed in writing before any work begins.",
+			"default": "A sentence on what every plan has in common.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -108,9 +109,9 @@
 				}
 			},
 			"default": {
-				"name": "Consultation",
-				"price": "$350",
-				"period": "One session",
+				"name": "Plan one",
+				"price": "$20",
+				"period": "per month",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -156,9 +157,9 @@
 				}
 			},
 			"default": {
-				"name": "Design",
-				"price": "$4,800",
-				"period": "From, per project",
+				"name": "Plan two",
+				"price": "$40",
+				"period": "per month",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -204,9 +205,9 @@
 				}
 			},
 			"default": {
-				"name": "Full service",
+				"name": "Plan three",
 				"price": "Custom",
-				"period": "Quoted after the visit",
+				"period": "per month",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -386,8 +387,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"feature": "Site visit",
-					"detail": "Two hours at your home, with measurements",
+					"feature": "First feature",
+					"detail": "A short line on what this feature covers",
 					"one": "included",
 					"oneNote": "",
 					"two": "included",
@@ -399,7 +400,7 @@
 				},
 				{
 					"id": "item-2",
-					"feature": "Written summary and budget guidance",
+					"feature": "Second feature",
 					"detail": "",
 					"one": "included",
 					"oneNote": "",
@@ -412,7 +413,7 @@
 				},
 				{
 					"id": "item-3",
-					"feature": "Concept and detailed design",
+					"feature": "Third feature",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -425,7 +426,7 @@
 				},
 				{
 					"id": "item-4",
-					"feature": "Materials and finishes schedule",
+					"feature": "Fourth feature",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -438,20 +439,20 @@
 				},
 				{
 					"id": "item-5",
-					"feature": "Review meetings",
+					"feature": "Fifth feature",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "text",
-					"twoNote": "Three",
+					"twoNote": "A note",
 					"three": "text",
-					"threeNote": "As many as needed",
+					"threeNote": "A note",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-6",
-					"feature": "Drawings for builders to quote",
+					"feature": "Sixth feature",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -464,12 +465,12 @@
 				},
 				{
 					"id": "item-7",
-					"feature": "Contractor coordination",
+					"feature": "Seventh feature",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
 					"two": "excluded",
-					"twoNote": "Introductions only",
+					"twoNote": "A note",
 					"three": "included",
 					"threeNote": "",
 					"four": "text",
@@ -477,7 +478,7 @@
 				},
 				{
 					"id": "item-8",
-					"feature": "Weekly site reports",
+					"feature": "Eighth feature",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -510,7 +511,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "Fees exclude furniture and building work, which are quoted separately.",
+			"default": "A short note on what the prices leave out.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",

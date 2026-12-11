@@ -6,12 +6,12 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'The studio in numbers',
-		heading = 'A small studio with a long record',
+		eyebrow = 'Short label',
+		heading = 'A few figures worth knowing',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'Typical figures, not promises: your schedule and fee are agreed in writing before work begins.',
+		note = 'A short note, such as where these figures come from or what they leave out.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

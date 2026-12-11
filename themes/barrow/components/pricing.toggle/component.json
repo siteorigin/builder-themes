@@ -21,13 +21,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Memberships",
+			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Train on your schedule",
+			"default": "A heading for this section",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Pay month to month, or pay for the year and get two months free.",
+			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -170,36 +170,36 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "Off-peak",
-					"description": "Weekday daytime access for flexible schedules.",
+					"name": "First plan",
+					"description": "A sentence or two about the first plan.",
 					"badge": "",
-					"monthlyPrice": "$29",
+					"monthlyPrice": "$10",
 					"monthlyNote": "per month",
-					"annualPrice": "$290",
-					"annualNote": "per year, billed once",
+					"annualPrice": "$100",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "Gym floor 9am – 4pm"
+										"text": "First feature"
 									}
 								],
 								[
 									{
-										"text": "Two classes a week"
+										"text": "Second feature"
 									}
 								],
 								[
 									{
-										"text": "Locker and towel"
+										"text": "Third feature"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Join off-peak",
+					"actionLabel": "Choose this plan",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -207,41 +207,41 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Anytime",
-					"description": "Every class and every hour we are open.",
+					"name": "Second plan",
+					"description": "A sentence or two about the second plan.",
 					"badge": "Recommended",
-					"monthlyPrice": "$49",
+					"monthlyPrice": "$20",
 					"monthlyNote": "per month",
-					"annualPrice": "$490",
-					"annualNote": "per year, billed once",
+					"annualPrice": "$200",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "Open 5am – 11pm"
+										"text": "First feature"
 									}
 								],
 								[
 									{
-										"text": "Unlimited classes"
+										"text": "Second feature"
 									}
 								],
 								[
 									{
-										"text": "One guest pass a month"
+										"text": "Third feature"
 									}
 								],
 								[
 									{
-										"text": "Locker and towel"
+										"text": "Fourth feature"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Join anytime",
+					"actionLabel": "Choose this plan",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -249,36 +249,36 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Coached",
-					"description": "Anytime access with a coach in your corner.",
+					"name": "Third plan",
+					"description": "A sentence or two about the third plan.",
 					"badge": "",
-					"monthlyPrice": "$119",
+					"monthlyPrice": "$40",
 					"monthlyNote": "per month",
-					"annualPrice": "$1,190",
-					"annualNote": "per year, billed once",
+					"annualPrice": "$400",
+					"annualNote": "per year",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "Everything in Anytime"
+										"text": "First feature"
 									}
 								],
 								[
 									{
-										"text": "Two personal sessions a month"
+										"text": "Second feature"
 									}
 								],
 								[
 									{
-										"text": "A training plan reviewed monthly"
+										"text": "Third feature"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Meet a coach",
+					"actionLabel": "Choose this plan",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

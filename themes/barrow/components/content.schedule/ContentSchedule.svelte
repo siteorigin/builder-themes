@@ -9,10 +9,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Open studio',
-		heading = 'The weekend, hour by hour',
+		eyebrow = '',
+		heading = 'Schedule',
 		headingLevel = 'h2',
-		lead = 'Two days of short talks, sample browsing and free fifteen-minute sessions with a designer. Come for an hour or stay all day.',
+		lead = 'A sentence on what the schedule covers and where it happens.',
 		items,
 		actionLabel = '',
 		actionLink = null,

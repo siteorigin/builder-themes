@@ -18,14 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Interior design studio",
+			"default": "Short label",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Calm, considered rooms for the way you actually live",
+			"default": "A headline that says what you offer",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,7 +82,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "We plan, design and furnish homes and small workplaces, from the first measured drawing to the last cushion.",
+			"default": "A sentence or two on who it is for and what happens next.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -122,7 +122,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": "A calm, light-filled studio workspace"
+				"alt": ""
 			},
 			"group": "Media"
 		}

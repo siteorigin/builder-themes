@@ -21,8 +21,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A consultation at a glance",
-			"sampleDefault": true
+			"default": "Key facts"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -88,8 +87,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "Fee",
-					"value": "$350, fixed",
+					"label": "First fact",
+					"value": "First value",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -97,8 +96,8 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Time in your home",
-					"value": "Two hours",
+					"label": "Second fact",
+					"value": "Second value",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -106,8 +105,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "What you receive",
-					"value": "A written summary and budget guidance, within the week",
+					"label": "Third fact",
+					"value": "A longer value, a sentence that runs over a line",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -115,8 +114,8 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Studio hours",
-					"value": "Monday to Friday, 9am – 5pm",
+					"label": "Fourth fact",
+					"value": "Fourth value",
 					"link": {
 						"type": "none",
 						"target": ""

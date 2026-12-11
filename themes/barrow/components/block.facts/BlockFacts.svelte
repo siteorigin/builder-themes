@@ -8,7 +8,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'A consultation at a glance',
+		heading = 'Key facts',
 		headingLevel = 'h3',
 		items = [],
 		variant_tone = 'default',

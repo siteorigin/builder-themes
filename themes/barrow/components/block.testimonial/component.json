@@ -18,20 +18,20 @@
 		"quote": {
 			"type": "string",
 			"label": "Quote",
-			"default": "We had a narrow terrace and no idea what to do with the back room. After the site visit we had a plan and a fixed fee, and ten weeks later a kitchen we actually cook in.",
+			"default": "A short quote from a client, in their own words.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"name": {
 			"type": "string",
 			"label": "Name",
-			"default": "Amelia Hart",
+			"default": "Client name",
 			"sampleDefault": true
 		},
 		"role": {
 			"type": "string",
 			"label": "Role or project",
-			"default": "Kitchen and dining room, Ashford",
+			"default": "What they had done",
 			"sampleDefault": true
 		},
 		"portrait": {
@@ -45,7 +45,7 @@
 		"initials": {
 			"type": "string",
 			"label": "Initials",
-			"default": "AH",
+			"default": "CN",
 			"description": "Shown in a disc in place of the portrait when there is none.",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"disclosure": {
 			"type": "string",
 			"label": "Disclosure",
-			"default": "A sample testimonial: replace it with a client’s own words, used with their permission.",
+			"default": "A sample quote: replace it with a client’s own words, used with their permission.",
 			"multiline": true,
 			"sampleDefault": true
 		}

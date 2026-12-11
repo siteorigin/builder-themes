@@ -20,24 +20,24 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "6–10",
+			"default": "0",
 			"sampleDefault": true
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": "weeks"
+			"default": ""
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "First meeting to final drawings",
+			"default": "What this figure measures",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "For most projects. We agree your schedule with you at the start.",
+			"default": "Where the figure comes from, or when it was measured.",
 			"multiline": true,
 			"sampleDefault": true
 		}

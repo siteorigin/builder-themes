@@ -12,7 +12,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Selected work',
+		heading = '',
 		headingLevel = 'h2',
 		lead = '',
 		items = [],

@@ -28,7 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Workshop timetable",
+			"default": "A table with named columns",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,7 +72,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Weekly workshops",
+			"default": "What the table lists",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
 			"sampleDefault": true
 		},
@@ -83,35 +83,36 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_day",
-						"label": "Day"
+						"id": "col_item",
+						"label": "Item"
 					},
 					{
-						"id": "col_workshop",
-						"label": "Workshop"
+						"id": "col_when",
+						"label": "When"
 					},
 					{
-						"id": "col_time",
-						"label": "Start time"
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_day": [
+							"col_item": [
 								{
-									"text": "Monday"
+									"text": "First item"
 								}
 							],
-							"col_workshop": [
+							"col_when": [
 								{
-									"text": "Wheel throwing"
+									"text": "Mondays"
 								}
 							],
-							"col_time": [
+							"col_price": [
 								{
-									"text": "10:00"
+									"text": "$10"
 								}
 							]
 						}
@@ -119,19 +120,19 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_day": [
+							"col_item": [
 								{
-									"text": "Wednesday"
+									"text": "Second item"
 								}
 							],
-							"col_workshop": [
+							"col_when": [
 								{
-									"text": "Hand building"
+									"text": "Wednesdays"
 								}
 							],
-							"col_time": [
+							"col_price": [
 								{
-									"text": "18:30"
+									"text": "$20"
 								}
 							]
 						}
@@ -139,19 +140,19 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_day": [
+							"col_item": [
 								{
-									"text": "Saturday"
+									"text": "Third item"
 								}
 							],
-							"col_workshop": [
+							"col_when": [
 								{
-									"text": "Glazing"
+									"text": "Saturdays"
 								}
 							],
-							"col_time": [
+							"col_price": [
 								{
-									"text": "09:30"
+									"text": "$40"
 								}
 							]
 						}

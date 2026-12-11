@@ -1,76 +1,94 @@
 {
-  "connected": {
-    "props": {
-      "eyebrow": "Studio notes",
-      "heading": "A letter from the studio, four times a year",
-      "lead": "Finished projects, the materials we keep coming back to, and the odd sample sale. We use your address for this and nothing else.",
-      "endpoint": "https://formspree.io/f/example"
-    }
-  },
-  "bakery-inverse": {
-    "props": {
-      "eyebrow": "Mill Lane Bakery",
-      "heading": "Join the Saturday bread list",
-      "lead": "One email on Thursday with the weekend's loaves, so you can reserve yours before we open.",
-      "endpoint": "https://formspree.io/f/example",
-      "fields": [{ "label": "Email address", "name": "email", "type": "email", "required": true, "placeholder": "you@example.com" }],
-      "submitLabel": "Join the list"
-    },
-    "variants": { "tone": "inverse" }
-  },
-  "charity-two-fields": {
-    "props": {
-      "eyebrow": "Riverside Food Bank",
-      "heading": "Volunteer on a Saturday morning",
-      "lead": "Leave your name and email and our coordinator will send you the next month's shifts.",
-      "endpoint": "https://formspree.io/f/example",
-      "fields": [
-        { "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
-        { "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
-        { "label": "I can also drive the van", "name": "driver", "type": "checkbox", "required": false, "placeholder": "" }
-      ],
-      "submitLabel": "Send me the shifts"
-    },
-    "variants": { "tone": "muted" }
-  },
-  "long-copy": {
-    "props": {
-      "eyebrow": "Residential and small commercial interiors",
-      "heading": "Finished projects, the materials we keep coming back to, and the occasional sample sale, by email",
-      "lead": "A considered letter four times a year with photographs of finished rooms, notes on the suppliers we trust, and first notice of our sample sales. We use your address for this letter and nothing else, and every email has a link to leave.",
-      "endpoint": "https://formspree.io/f/example",
-      "fields": [{ "label": "The email address you would like the letter sent to", "name": "email", "type": "email", "required": true, "placeholder": "" }],
-      "submitLabel": "Send me the studio letter"
-    }
-  },
-  "sparse": {
-    "props": {
-      "eyebrow": "",
-      "heading": "",
-      "lead": "",
-      "endpoint": "https://formspree.io/f/example"
-    }
-  },
-  "rtl": {
-    "lang": "ar",
-    "props": {
-      "eyebrow": "",
-      "heading": "اشترك في نشرتنا",
-      "lead": "رسالة قصيرة عندما يكون لدينا جديد. لا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.",
-      "endpoint": "https://formspree.io/f/example",
-      "fields": [{ "label": "البريد الإلكتروني", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" }],
-      "submitLabel": "اشترك"
-    }
-  },
-  "cjk": {
-    "lang": "ja",
-    "props": {
-      "eyebrow": "スタジオ便り",
-      "heading": "季節ごとのお便りをお届けします",
-      "lead": "完成したお部屋の写真や、私たちが選ぶ素材、サンプルセールのお知らせを年に四回お送りします。",
-      "endpoint": "https://formspree.io/f/example",
-      "fields": [{ "label": "メールアドレス", "name": "email", "type": "email", "required": true, "placeholder": "" }],
-      "submitLabel": "登録する"
-    }
-  }
+	"connected": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"name-and-email": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{ "id": "field-1", "label": "Name", "name": "name", "type": "text", "required": false, "placeholder": "" },
+				{ "id": "field-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
+				{ "id": "field-3", "label": "A checkbox the visitor may tick", "name": "optional-checkbox", "type": "checkbox", "required": false }
+			]
+		}
+	},
+	"choices": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+				{
+					"id": "field-2",
+					"label": "Any number of choices",
+					"name": "topics",
+					"type": "checkboxes",
+					"required": false,
+					"options": [
+						{ "id": "choice-1", "label": "The first choice", "value": "first" },
+						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+					]
+				},
+				{
+					"id": "field-3",
+					"label": "A dropdown",
+					"name": "dropdown",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{ "id": "choice-1", "label": "The first choice", "value": "first" },
+						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+					]
+				},
+				{ "id": "field-4", "label": "Page", "name": "page", "type": "hidden", "value": "" }
+			]
+		}
+	},
+	"privacy-notice": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{ "text": "A line on how the address is used, with a link to the " },
+						{ "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
+						{ "text": "." }
+					]
+				}
+			],
+			"successMessage": "A sentence that says the signup went through and what happens next."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines in a narrow column, to show how the block holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{ "id": "field-1", "label": "The email address the updates should go to, written in full", "name": "email", "type": "email", "required": true, "placeholder": "A placeholder long enough to run past the end of the field" }
+			],
+			"submitLabel": "A send button with a much longer label"
+		}
+	},
+	"sparse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"question-without-choices": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+				{ "id": "field-2", "label": "A question with nothing to choose", "name": "question", "type": "choice", "required": false, "options": [] }
+			]
+		}
+	}
 }

@@ -8,10 +8,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Working with us',
-		heading = 'One studio, from first sketch to last cushion',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'What every project with us includes, whichever rooms you start with.',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
 		featured = {
 			title: 'One designer, start to finish',
 			description:

@@ -8,10 +8,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'The team',
-		heading = 'The people you will work with',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'A small, experienced team who care about getting the details right.',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
 		people = [],
 		variant_tone = 'default',
 		so_text,

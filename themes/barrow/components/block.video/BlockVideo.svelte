@@ -14,7 +14,7 @@
 	let {
 		title = '',
 		url = '',
-		poster = null,
+		poster = { src: null, alt: '' },
 		playback = 'controls',
 		caption = '',
 		variant_tone = 'default',

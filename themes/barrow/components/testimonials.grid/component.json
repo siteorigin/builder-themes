@@ -17,12 +17,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Client notes"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What clients say once the builders have gone",
+			"default": "A heading for this section",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Illustrative quotes for a sample studio. Replace them with your clients’ own words, and say where each one came from.",
+			"default": "Sample quotes: replace them with your clients’ own words, used with their permission.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -112,9 +112,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"quote": "We had three builders price the drawings, and their figures came back within two per cent of each other. That is what the design fee paid for.",
-					"name": "Amelia Hart",
-					"role": "Homeowner, Ashford",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "Their role, organisation",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -124,9 +124,9 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "The fee we agreed at the first meeting was the fee on the final invoice.",
-					"name": "Daniel Okafor",
-					"role": "Owner, Copperline Café",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "Their role, organisation",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -136,9 +136,9 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "Eight weeks from the first site visit to final drawings, which is what they told us at the start.",
-					"name": "Priya Raman",
-					"role": "Founder, Fernhill Yoga",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "Their role, organisation",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -148,9 +148,9 @@
 				},
 				{
 					"id": "item-4",
-					"quote": "They asked how we actually cook before drawing a single cupboard. The kitchen works because of it.",
-					"name": "Ruth Avery",
-					"role": "Homeowner, Millbrook",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Fourth client",
+					"role": "Their role, organisation",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -160,9 +160,9 @@
 				},
 				{
 					"id": "item-5",
-					"quote": "Calm, organised and honest about what our budget could and could not do.",
-					"name": "Sofia Brennan",
-					"role": "Practice manager, Old Mill Physio",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Fifth client",
+					"role": "Their role, organisation",
 					"source": "",
 					"portrait": {
 						"assetId": null,

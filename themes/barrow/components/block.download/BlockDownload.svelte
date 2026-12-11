@@ -9,7 +9,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Before your first visit',
+		heading = 'Downloads',
 		headingLevel = 'h3',
 		files = [],
 		variant_tone = 'default',

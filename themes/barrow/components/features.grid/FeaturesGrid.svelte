@@ -11,10 +11,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'What we do',
-		heading = 'Services shaped around your project',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',

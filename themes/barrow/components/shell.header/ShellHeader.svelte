@@ -12,8 +12,8 @@
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
-		siteName = 'Studio',
-		logo = null,
+		siteName = 'Site name',
+		logo = { src: null, alt: '' },
 		links = [],
 		ctaLabel = '',
 		ctaLink = null,

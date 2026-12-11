@@ -9,10 +9,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Questions',
-		heading = 'What clients ask before we start',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'If yours is not here, email the studio and we will reply within two working days.',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
 		items,
 		structuredData = true,
 		variant_tone = 'default',

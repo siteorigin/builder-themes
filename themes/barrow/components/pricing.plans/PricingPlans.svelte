@@ -9,10 +9,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Packages',
-		heading = 'Clear packages, fixed fees',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'Every fee is agreed in writing before work begins, and nothing is added without your say-so.',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
 		plans = [],
 		variant_tone = 'default',
 		so_text,

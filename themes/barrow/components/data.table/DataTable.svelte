@@ -14,10 +14,10 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Workshop timetable',
+		heading = 'A table with named columns',
 		headingLevel = 'h2',
 		lead = '',
-		caption = 'Weekly workshops',
+		caption = 'What the table lists',
 		table,
 		rowHeaders = false,
 		variant_tone = 'default',

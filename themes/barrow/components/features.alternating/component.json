@@ -21,13 +21,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "How we work",
+			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "From the first visit to the last cushion",
+			"default": "A heading for this section",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Most projects take six to ten weeks from the first meeting to final drawings. This is what happens along the way.",
+			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -137,9 +137,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"eyebrow": "First visit",
-					"title": "Two hours in your home, at a fixed fee",
-					"text": "We measure every room, photograph what is there and talk through how you use the space. Within the week you get a written summary and honest budget guidance, for $350.",
+					"eyebrow": "Short label",
+					"title": "First row",
+					"text": "A sentence or two about the first row.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -153,9 +153,9 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Design",
-					"title": "Drawings any builder can price",
-					"text": "Measured plans, elevations and a schedule of finishes, revised with you until they are right. They are yours to keep, whether or not we manage the build.",
+					"eyebrow": "Short label",
+					"title": "Second row",
+					"text": "A sentence or two about the second row.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -169,9 +169,9 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "The build",
-					"title": "Samples at home, and a note every Friday",
-					"text": "Take fabrics, tiles and timber home for a week and choose them in your own light. Once work starts, a short note each Friday says what was done and what comes next.",
+					"eyebrow": "Short label",
+					"title": "Third row",
+					"text": "A sentence or two about the third row.",
 					"image": {
 						"assetId": null,
 						"alt": ""

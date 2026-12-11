@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Cafés, clinics and homes we have designed for",
+			"default": "Names we work with",
 			"sampleDefault": true
 		},
 		"logos": {
@@ -46,7 +46,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "Fernhill Yoga",
+					"name": "First logo",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -54,7 +54,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Copperline",
+					"name": "Second logo",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -62,7 +62,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Marlow & Co",
+					"name": "Third logo",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -70,7 +70,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Old Mill Physio",
+					"name": "Fourth logo",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -78,7 +78,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "Oakhurst",
+					"name": "Fifth logo",
 					"logo": {
 						"assetId": null,
 						"alt": ""

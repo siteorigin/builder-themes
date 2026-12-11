@@ -22,14 +22,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "The design pack",
+			"default": "Short label",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Every room drawn, specified and priced before work begins",
+			"default": "A headline that says what the product does",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +86,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+			"default": "A sentence or two on who it is for and what they can do with it.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -126,7 +126,7 @@
 			"label": "Picture",
 			"default": {
 				"assetId": null,
-				"alt": "A floor plan laid out with fabric, timber and stone samples for one room"
+				"alt": ""
 			},
 			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
 			"group": "Picture"
@@ -134,7 +134,7 @@
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",
-			"default": "Sample design pack",
+			"default": "Window title",
 			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -142,7 +142,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Pages from a sample pack. The project shown is illustrative.",
+			"default": "A caption that says what the picture shows.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true

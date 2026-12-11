@@ -25,16 +25,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Open studio",
-			"group": "Text",
-			"sampleDefault": true
+			"default": "",
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The weekend, hour by hour",
-			"group": "Text",
-			"sampleDefault": true
+			"default": "Schedule",
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -72,7 +70,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Two days of short talks, sample browsing and free fifteen-minute sessions with a designer. Come for an hour or stay all day.",
+			"default": "A sentence on what the schedule covers and where it happens.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -119,67 +117,43 @@
 			"default": [
 				{
 					"id": "item-1",
-					"day": "Saturday 14 June",
-					"time": "10:00",
-					"title": "Doors open",
-					"details": "Coffee in the front room, and the floor plans of this year's projects laid out to browse.",
-					"place": "Front room"
+					"day": "First day",
+					"time": "9:00",
+					"title": "First item",
+					"details": "A sentence or two about the first item.",
+					"place": "First place"
 				},
 				{
 					"id": "item-2",
-					"day": "Saturday 14 June",
-					"time": "10:30–11:15",
-					"title": "Small rooms, more space",
-					"details": "A short talk on storage, light and furniture that earns its floor area, with questions after.",
-					"place": "Studio"
+					"day": "First day",
+					"time": "10:00–11:00",
+					"title": "Second item",
+					"details": "A sentence or two about the second item.",
+					"place": ""
 				},
 				{
 					"id": "item-3",
-					"day": "Saturday 14 June",
-					"time": "11:30–13:00",
-					"title": "Ask a designer",
-					"details": "Bring a photo or a rough plan of your room. Fifteen minutes each, first come, first served.",
-					"place": "Studio"
-				},
-				{
-					"id": "item-4",
-					"day": "Saturday 14 June",
-					"time": "14:00–15:30",
-					"title": "Fabric and finish library",
-					"details": "Handle the samples behind our recent projects and take swatches home.",
-					"place": "Library"
-				},
-				{
-					"id": "item-5",
-					"day": "Saturday 14 June",
-					"time": "16:00",
-					"title": "Doors close",
+					"day": "First day",
+					"time": "11:30",
+					"title": "Third item",
 					"details": "",
 					"place": ""
 				},
 				{
-					"id": "item-6",
-					"day": "Sunday 15 June",
-					"time": "11:00–11:45",
-					"title": "Planning a kitchen",
-					"details": "How a kitchen project runs from the first visit to handover, and where its budget goes.",
-					"place": "Studio"
+					"id": "item-4",
+					"day": "Second day",
+					"time": "9:00",
+					"title": "Fourth item",
+					"details": "A sentence or two about the fourth item.",
+					"place": "Second place"
 				},
 				{
-					"id": "item-7",
-					"day": "Sunday 15 June",
-					"time": "12:00–13:30",
-					"title": "Ask a designer",
-					"details": "Fifteen-minute sessions, as on Saturday.",
-					"place": "Studio"
-				},
-				{
-					"id": "item-8",
-					"day": "Sunday 15 June",
-					"time": "14:00–15:00",
-					"title": "Walk-through of a finished home",
-					"details": "A guided visit to a finished home nearby, with the owners' permission. Sign up at the front desk on the day.",
-					"place": "Meet at the front room"
+					"id": "item-5",
+					"day": "Second day",
+					"time": "10:00–11:00",
+					"title": "Fifth item",
+					"details": "",
+					"place": ""
 				}
 			],
 			"max": 80,

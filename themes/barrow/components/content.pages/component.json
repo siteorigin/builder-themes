@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Selected work"
+			"default": ""
 		},
 		"headingLevel": {
 			"type": "enum",

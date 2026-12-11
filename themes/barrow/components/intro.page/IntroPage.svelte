@@ -9,10 +9,10 @@
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
-		eyebrow = 'About us',
-		heading = 'A small team with a long view',
+		eyebrow = '',
+		heading = 'A title for this page',
 		headingLevel = 'h1',
-		lead = 'Learn how we work, what we value and the people behind every project.',
+		lead = 'A sentence that says what this page covers.',
 		variant_tone = 'muted',
 		showBreadcrumbs = false,
 		so_text,

@@ -20,13 +20,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Working with us",
+			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "One studio, from first sketch to last cushion",
+			"default": "A heading for this section",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "What every project with us includes, whichever rooms you start with.",
+			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -111,11 +111,11 @@
 				}
 			},
 			"default": {
-				"title": "One designer, start to finish",
-				"description": "The designer who walks your rooms on the first visit draws the plans, chooses the finishes with you and is there on handover day.",
+				"title": "The featured item",
+				"description": "A few sentences about the item that leads the grid.",
 				"image": {
 					"assetId": null,
-					"alt": "A designer laying fabric and tile samples out on a table"
+					"alt": ""
 				},
 				"linkLabel": "",
 				"link": {
@@ -168,8 +168,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "Fixed fees",
-					"description": "Each stage is priced before it starts, so the figure you agree is the figure you pay.",
+					"title": "First card",
+					"description": "A sentence or two about the first card.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -182,8 +182,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Drawings any builder can price",
-					"description": "Measured plans and elevations that are yours to keep, whether or not we manage the build.",
+					"title": "Second card",
+					"description": "A sentence or two about the second card.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -196,8 +196,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Samples at home",
-					"description": "Take fabrics, tiles and timber home for a week and choose them in your own light.",
+					"title": "Third card",
+					"description": "A sentence or two about the third card.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -210,8 +210,8 @@
 				},
 				{
 					"id": "item-4",
-					"title": "Trade prices",
-					"description": "Furniture and lighting ordered at trade prices, with every delivery tracked for you.",
+					"title": "Fourth card",
+					"description": "A sentence or two about the fourth card.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -224,8 +224,8 @@
 				},
 				{
 					"id": "item-5",
-					"title": "A note every Friday",
-					"description": "Through the build: what was done, what comes next and anything we need from you.",
+					"title": "Fifth card",
+					"description": "A sentence or two about the fifth card.",
 					"image": {
 						"assetId": null,
 						"alt": ""

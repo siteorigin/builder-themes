@@ -50,10 +50,10 @@
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
 	let {
-		eyebrow = 'Contact',
+		eyebrow = '',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
-		lead = 'Tell us which rooms you are planning and roughly when, and we will reply within two working days.',
+		lead = 'A sentence on what to include in a message and how soon you reply.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',

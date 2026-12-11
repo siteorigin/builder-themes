@@ -75,14 +75,14 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Episode 12: Building with light",
+			"default": "",
 			"maxLength": 200,
 			"description": "What the recording is, such as “Episode 12: Building with light”. Screen readers name the player with it."
 		},
 		"artist": {
 			"type": "string",
 			"label": "Artist or subtitle",
-			"default": "The Studio Podcast",
+			"default": "",
 			"maxLength": 200,
 			"description": "Who made it, or a line about it, such as the show’s or the album’s name."
 		},

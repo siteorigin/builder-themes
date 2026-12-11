@@ -19,14 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Consultations",
+			"default": "Short label",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Bring us the room that isn’t working",
+			"default": "A closing line that asks for the next step",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A two-hour visit, a written summary and honest budget guidance, for a fixed $350. We reply within two working days.",
+			"default": "A sentence on what happens when someone gets in touch.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -74,15 +74,15 @@
 		"primaryLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "Book a consultation",
+			"default": "",
 			"group": "Actions"
 		},
 		"primaryLink": {
 			"type": "link",
 			"label": "Button link",
 			"default": {
-				"type": "email",
-				"target": "hello@example.com"
+				"type": "none",
+				"target": ""
 			},
 			"group": "Actions"
 		},

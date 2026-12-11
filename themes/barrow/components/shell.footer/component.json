@@ -20,7 +20,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Studio",
+			"default": "Site name",
 			"sampleDefault": true
 		},
 		"showLogo": {
@@ -47,7 +47,7 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "Thoughtful design for homes and small workplaces.",
+			"default": "A line about what this site is for.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -163,7 +163,7 @@
 				},
 				{
 					"id": "item-3",
-					"label": "12 Harbor Lane, Millbrook",
+					"label": "Street address, Town",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -177,7 +177,7 @@
 		"copyright": {
 			"type": "string",
 			"label": "Copyright",
-			"default": "© {year} Studio. All rights reserved.",
+			"default": "© {year} Site name. All rights reserved.",
 			"description": "{year} after the © shows the year the site is built in.",
 			"sampleDefault": true
 		},
@@ -321,7 +321,9 @@
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},

@@ -8,13 +8,13 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Contact',
-		heading = 'Let’s talk about your project',
+		eyebrow = '',
+		heading = 'Contact details',
 		headingLevel = 'h2',
-		lead = 'The quickest way to reach us is by email or phone. We reply to every inquiry within two working days.',
+		lead = 'A sentence on the best way to reach you and how soon you reply.',
 		items = [],
-		actionLabel = 'Email us',
-		actionLink = { href: 'mailto:hello@example.com' },
+		actionLabel = '',
+		actionLink = null,
 		variant_tone = 'default',
 		so_text,
 		so_oi,

@@ -10,16 +10,16 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Interior design studio',
-		heading = 'Calm, considered rooms for the way you actually live',
+		eyebrow = 'Short label',
+		heading = 'A headline that says what you offer',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'We plan, design and furnish homes and small workplaces, from the first measured drawing to the last cushion.',
+		lead = 'A sentence or two on who it is for and what happens next.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		image = { src: null, alt: 'A calm, light-filled studio workspace' },
+		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

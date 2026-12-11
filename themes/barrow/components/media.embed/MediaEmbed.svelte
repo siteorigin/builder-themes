@@ -12,7 +12,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Book a time',
+		heading = '',
 		headingLevel = 'h2',
 		lead = '',
 		url = '',

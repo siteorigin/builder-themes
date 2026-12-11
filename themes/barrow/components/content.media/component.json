@@ -20,13 +20,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Our approach",
+			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Good projects start with listening",
+			"default": "A heading for this section",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,14 +71,15 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Before we draw anything we spend a morning in your home, learning how you live, what matters most and what you would "
-						},
+							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
 						{
-							"text": "happily leave behind",
-							"strong": true
-						},
-						{
-							"text": "."
+							"text": "A second paragraph, with a link or a short list where it helps."
 						}
 					]
 				}
@@ -102,15 +103,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"text": "A two-hour first visit at a fixed fee"
+					"text": "First point worth checking off"
 				},
 				{
 					"id": "item-2",
-					"text": "A written list of priorities to keep, whoever you hire"
+					"text": "Second point worth checking off"
 				},
 				{
 					"id": "item-3",
-					"text": "The designer you meet sees the project through"
+					"text": "Third point worth checking off"
 				}
 			],
 			"max": 6,
@@ -123,7 +124,7 @@
 			"label": "Image",
 			"default": {
 				"assetId": null,
-				"alt": "Two people reviewing plans at a table"
+				"alt": ""
 			},
 			"group": "Media"
 		},

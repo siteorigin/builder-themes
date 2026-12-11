@@ -7,10 +7,10 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '6–10',
-		unit = 'weeks',
-		label = 'First meeting to final drawings',
-		footnote = 'For most projects. We agree your schedule with you at the start.',
+		value = '0',
+		unit = '',
+		label = 'What this figure measures',
+		footnote = 'Where the figure comes from, or when it was measured.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

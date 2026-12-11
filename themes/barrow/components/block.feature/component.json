@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "ruler"
+			"default": "sparkles"
 		},
 		"image": {
 			"type": "image",
@@ -33,7 +33,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "Two-hour site visit",
+			"default": "A short title",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,13 +71,13 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Fixed fee",
+			"default": "Badge",
 			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "We measure every room, photograph what is there and talk through how you use the space, then send a written summary within the week.",
+			"default": "A sentence or two about this feature: what it is and who it is for.",
 			"multiline": true,
 			"sampleDefault": true
 		},

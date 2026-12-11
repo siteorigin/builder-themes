@@ -16,7 +16,7 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		heading = 'Cafés, clinics and homes we have designed for',
+		heading = 'Names we work with',
 		logos = [],
 		speed = 'standard',
 		direction = 'start',

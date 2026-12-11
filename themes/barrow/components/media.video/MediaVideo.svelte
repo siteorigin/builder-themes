@@ -11,12 +11,12 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Take a look around',
+		heading = '',
 		headingLevel = 'h2',
 		lead = '',
 		title = '',
 		url = '',
-		poster = null,
+		poster = { src: null, alt: '' },
 		playback = 'controls',
 		variant_tone = 'default',
 		so_text,

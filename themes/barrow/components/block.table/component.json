@@ -31,16 +31,16 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_service",
-						"label": "Service"
+						"id": "col_item",
+						"label": "Item"
 					},
 					{
-						"id": "col_time",
-						"label": "Time"
+						"id": "col_when",
+						"label": "When"
 					},
 					{
-						"id": "col_fee",
-						"label": "Fee",
+						"id": "col_price",
+						"label": "Price",
 						"align": "end"
 					}
 				],
@@ -48,19 +48,19 @@
 					{
 						"id": "row_1",
 						"cells": {
-							"col_service": [
+							"col_item": [
 								{
-									"text": "Consultation"
+									"text": "First item"
 								}
 							],
-							"col_time": [
+							"col_when": [
 								{
-									"text": "Two hours"
+									"text": "Mondays"
 								}
 							],
-							"col_fee": [
+							"col_price": [
 								{
-									"text": "$350"
+									"text": "$10"
 								}
 							]
 						}
@@ -68,19 +68,19 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_service": [
+							"col_item": [
 								{
-									"text": "Room plan"
+									"text": "Second item"
 								}
 							],
-							"col_time": [
+							"col_when": [
 								{
-									"text": "One week"
+									"text": "Wednesdays"
 								}
 							],
-							"col_fee": [
+							"col_price": [
 								{
-									"text": "$1,200"
+									"text": "$20"
 								}
 							]
 						}
@@ -88,19 +88,19 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_service": [
+							"col_item": [
 								{
-									"text": "Full project"
+									"text": "Third item"
 								}
 							],
-							"col_time": [
+							"col_when": [
 								{
-									"text": "Eight to twelve weeks"
+									"text": "Saturdays"
 								}
 							],
-							"col_fee": [
+							"col_price": [
 								{
-									"text": "From $4,800"
+									"text": "$40"
 								}
 							]
 						}

@@ -10,10 +10,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'How we work',
-		heading = 'From first sketch to finished room',
+		eyebrow = '',
+		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'Every project moves through the same three stages. Choose one to see what it involves.',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
 		tabIcons = true,
 		tabs = [],
 		variant_tone = 'default',

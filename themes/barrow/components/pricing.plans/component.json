@@ -17,12 +17,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Packages"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Clear packages, fixed fees",
+			"default": "A heading for this section",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -147,10 +147,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "Consultation",
-					"price": "$350",
-					"period": "one visit",
-					"description": "Two hours in your home to explore ideas and priorities.",
+					"name": "First plan",
+					"price": "$20",
+					"period": "per month",
+					"description": "A sentence or two about the first plan.",
 					"badge": "",
 					"features": [
 						{
@@ -158,23 +158,23 @@
 							"items": [
 								[
 									{
-										"text": "Two-hour site visit"
+										"text": "First feature"
 									}
 								],
 								[
 									{
-										"text": "Written summary"
+										"text": "Second feature"
 									}
 								],
 								[
 									{
-										"text": "Budget guidance"
+										"text": "Third feature"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Book a visit",
+					"actionLabel": "Choose this plan",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -182,10 +182,10 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Design",
-					"price": "$4,800",
-					"period": "fixed fee",
-					"description": "A complete design package, ready for builders to quote.",
+					"name": "Second plan",
+					"price": "$40",
+					"period": "per month",
+					"description": "A sentence or two about the second plan.",
 					"badge": "Recommended",
 					"features": [
 						{
@@ -193,28 +193,28 @@
 							"items": [
 								[
 									{
-										"text": "Concept and detailed design"
+										"text": "First feature"
 									}
 								],
 								[
 									{
-										"text": "Materials and finishes"
+										"text": "Second feature"
 									}
 								],
 								[
 									{
-										"text": "Drawings for tender"
+										"text": "Third feature"
 									}
 								],
 								[
 									{
-										"text": "Three review meetings"
+										"text": "Fourth feature"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Start a project",
+					"actionLabel": "Choose this plan",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -222,10 +222,10 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Full service",
+					"name": "Third plan",
 					"price": "By quote",
-					"period": "fixed after a visit",
-					"description": "Design plus coordination through to handover.",
+					"period": "",
+					"description": "A sentence or two about the third plan.",
 					"badge": "",
 					"features": [
 						{
@@ -233,23 +233,23 @@
 							"items": [
 								[
 									{
-										"text": "Everything in Design"
+										"text": "First feature"
 									}
 								],
 								[
 									{
-										"text": "Contractor coordination"
+										"text": "Second feature"
 									}
 								],
 								[
 									{
-										"text": "Weekly site reports"
+										"text": "Third feature"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Talk to us",
+					"actionLabel": "Choose this plan",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"

@@ -7,7 +7,7 @@
 	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
 
 	let {
-		heading = 'Shop by collection',
+		heading = 'Collections',
 		headingLevel = 'h2',
 		lead = '',
 		collections = [],

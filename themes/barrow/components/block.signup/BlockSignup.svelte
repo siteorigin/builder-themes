@@ -53,7 +53,7 @@
 		eyebrow = '',
 		heading = 'Get our newsletter',
 		headingLevel = 'h3',
-		lead = 'A short note when there is something new. No spam, and you can leave at any time.',
+		lead = 'A sentence on what people receive when they sign up, and how often.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',

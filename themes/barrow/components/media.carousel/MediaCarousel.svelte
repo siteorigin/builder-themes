@@ -10,7 +10,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Featured projects',
+		heading = '',
 		headingLevel = 'h2',
 		lead = '',
 		slides = [],

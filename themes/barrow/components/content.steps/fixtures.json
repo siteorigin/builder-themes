@@ -1,270 +1,69 @@
 {
-  "plumber-three": {
-    "props": {
-      "eyebrow": "Harbor Plumbing",
-      "heading": "From a leak to a fixed price, the same day",
-      "lead": "Call before noon and most quotes are with you by teatime.",
-      "steps": [
-        {
-          "icon": "phone",
-          "title": "Call or send a photo",
-          "description": "Tell us what has gone wrong. A photo of the boiler label or the leak saves a trip."
-        },
-        {
-          "icon": "wrench",
-          "title": "We come and look",
-          "description": "An engineer visits within the day, finds the cause and makes it safe."
-        },
-        {
-          "icon": "circle-check",
-          "title": "A fixed price, in writing",
-          "description": "No hourly surprises: the price we quote is the price on the invoice."
-        }
-      ],
-      "actionLabel": "Book a visit",
-      "actionLink": {
-        "type": "url",
-        "target": "https://example.com/book"
-      }
-    }
-  },
-  "charity-inverse": {
-    "props": {
-      "eyebrow": "Northside Food Bank",
-      "heading": "How to get a food parcel",
-      "lead": "Anyone in the borough can be referred. Parcels hold three days of food for your household.",
-      "steps": [
-        {
-          "icon": "users",
-          "title": "Get a referral",
-          "description": "From your GP, a school, an advice centre or one of our partner charities."
-        },
-        {
-          "icon": "map-pin",
-          "title": "Visit a centre",
-          "description": "Bring the referral code to any of our three centres during opening hours."
-        },
-        {
-          "icon": "gift",
-          "title": "Collect your parcel",
-          "description": "A volunteer packs it with you and points you to other help nearby."
-        }
-      ],
-      "actionLabel": "Find a centre",
-      "actionLink": {
-        "type": "url",
-        "target": "https://example.com/centres"
-      }
-    },
-    "variants": {
-      "tone": "inverse"
-    }
-  },
-  "clinic-split-five": {
-    "props": {
-      "eyebrow": "Riverside Physiotherapy",
-      "heading": "Your first course of treatment",
-      "lead": "What happens from the day you book to the day you are discharged.",
-      "steps": [
-        {
-          "icon": "calendar",
-          "title": "Book a first visit",
-          "description": "Online or by phone. No referral needed."
-        },
-        {
-          "icon": "mail",
-          "title": "Fill in a short form",
-          "description": "We email it the day before so your visit starts with you, not paperwork."
-        },
-        {
-          "icon": "stethoscope",
-          "title": "Assessment",
-          "description": "Forty-five minutes to find the cause and agree a plan with you."
-        },
-        {
-          "icon": "dumbbell",
-          "title": "Treatment sessions",
-          "description": "Usually four to six, each with exercises to do at home between them."
-        },
-        {
-          "icon": "circle-check",
-          "title": "Discharge",
-          "description": "A written summary for you and, if you want one, for your GP."
-        }
-      ],
-      "actionLabel": "Book a first visit",
-      "actionLink": {
-        "type": "url",
-        "target": "https://example.com/book"
-      }
-    },
-    "variants": {
-      "layout": "split",
-      "tone": "muted"
-    }
-  },
-  "six-steps": {
-    "props": {
-      "eyebrow": "Kitchen fitting",
-      "heading": "Six steps to a new kitchen",
-      "lead": "",
-      "steps": [
-        {
-          "icon": "ruler",
-          "title": "Measure",
-          "description": "Every wall, pipe and socket."
-        },
-        {
-          "icon": "pen-tool",
-          "title": "Design",
-          "description": "Two layouts drawn to scale."
-        },
-        {
-          "icon": "palette",
-          "title": "Choose finishes",
-          "description": "Doors, worktops and handles."
-        },
-        {
-          "icon": "truck",
-          "title": "Deliver",
-          "description": "Units arrive the week before."
-        },
-        {
-          "icon": "hammer",
-          "title": "Fit",
-          "description": "Five to eight working days."
-        },
-        {
-          "icon": "sparkles",
-          "title": "Hand over",
-          "description": "Cleaned, tested and signed off."
-        }
-      ],
-      "actionLabel": ""
-    }
-  },
-  "long-copy": {
-    "props": {
-      "eyebrow": "Commissioning a piece of furniture from the workshop",
-      "heading": "How a made-to-measure dining table goes from a conversation in the showroom to your kitchen",
-      "lead": "Every table is made to order in our own workshop, so the process takes a little longer than buying from stock. Here is what happens at each stage, and how long each one usually takes.",
-      "steps": [
-        {
-          "icon": "message-circle",
-          "title": "An unhurried conversation about how the table will be used",
-          "description": "We talk through the room, how many people sit at it on an ordinary day and on the busiest day of the year, and the timbers and finishes that suit both. Bring photographs and measurements if you have them."
-        },
-        {
-          "icon": "pen-tool",
-          "title": "Drawings and a fixed quotation",
-          "description": "Within two weeks you receive scaled drawings, a sample of the chosen timber and a quotation that does not change once you accept it."
-        },
-        {
-          "icon": "hammer",
-          "title": "Making, in the workshop, by one cabinetmaker from start to finish",
-          "description": "Eight to twelve weeks. You are welcome to visit the workshop and see the table before it is finished."
-        },
-        {
-          "icon": "truck",
-          "title": "Delivery and installation",
-          "description": "Two of us bring it, assemble it in the room and take every scrap of packaging away with us."
-        }
-      ],
-      "actionLabel": "Arrange a visit to the showroom and workshop",
-      "actionLink": {
-        "type": "url",
-        "target": "https://example.com/visit"
-      }
-    }
-  },
-  "sparse": {
-    "props": {
-      "eyebrow": "",
-      "heading": "",
-      "lead": "",
-      "steps": [
-        {
-          "icon": "calendar",
-          "title": "Book",
-          "description": ""
-        },
-        {
-          "icon": "circle-check",
-          "title": "Come in",
-          "description": ""
-        }
-      ],
-      "actionLabel": ""
-    }
-  },
-  "rtl": {
-    "lang": "ar",
-    "props": {
-      "eyebrow": "كيف نعمل",
-      "heading": "ما الذي يحدث بعد أن تتواصل معنا",
-      "lead": "أربع خطوات من أول مكالمة إلى غرفة مكتملة، ولكل خطوة رسوم ثابتة متفق عليها مسبقًا.",
-      "steps": [
-        {
-          "icon": "phone",
-          "title": "مكالمة قصيرة",
-          "description": "ربع ساعة على الهاتف عن غرفك وموعدك وميزانيتك التقريبية."
-        },
-        {
-          "icon": "ruler",
-          "title": "زيارة إلى منزلك",
-          "description": "ساعتان برسوم ثابتة: نقيس ونستمع ونترك لك قائمة مكتوبة بالأولويات."
-        },
-        {
-          "icon": "pen-tool",
-          "title": "التصميم والرسومات",
-          "description": "من ستة إلى عشرة أسابيع من المخططات والتشطيبات والمراجعات المركزة."
-        },
-        {
-          "icon": "house",
-          "title": "التنفيذ والتسليم",
-          "description": "ندير الحرفيين ونرسل إليك تحديثًا قصيرًا كل أسبوع حتى التسليم."
-        }
-      ],
-      "actionLabel": "احجز زيارة منزلية",
-      "actionLink": {
-        "type": "url",
-        "target": "https://example.com/visit"
-      }
-    }
-  },
-  "cjk": {
-    "lang": "ja",
-    "props": {
-      "eyebrow": "ご依頼の流れ",
-      "heading": "お問い合わせから完成までの四つのステップ",
-      "lead": "各ステップの料金は、始める前に固定額でお約束します。",
-      "steps": [
-        {
-          "icon": "phone",
-          "title": "お電話でのご相談",
-          "description": "お部屋のこと、ご希望の時期、おおよそのご予算を十五分ほどお聞きします。"
-        },
-        {
-          "icon": "ruler",
-          "title": "ご自宅への訪問",
-          "description": "二時間、固定料金で採寸とヒアリングを行い、優先事項を書面でお渡しします。"
-        },
-        {
-          "icon": "pen-tool",
-          "title": "設計と図面",
-          "description": "六〜十週間で間取りと仕上げを決め、施工業者が見積もれる図面にまとめます。"
-        },
-        {
-          "icon": "house",
-          "title": "施工とお引き渡し",
-          "description": "職人の手配から毎週のご報告、完成後のご案内まで私たちが担当します。"
-        }
-      ],
-      "actionLabel": "訪問を予約する",
-      "actionLink": {
-        "type": "url",
-        "target": "https://example.com/visit"
-      }
-    }
-  }
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"icon": "circle-check",
+					"title": "Second step",
+					"description": "A sentence or two about the second step."
+				},
+				{
+					"id": "item-3",
+					"icon": "circle-check",
+					"title": "Third step",
+					"description": "A sentence or two about the third step."
+				},
+				{
+					"id": "item-4",
+					"icon": "circle-check",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step."
+				},
+				{
+					"id": "item-5",
+					"icon": "circle-check",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step."
+				},
+				{
+					"id": "item-6",
+					"icon": "circle-check",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step."
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "First step",
+					"description": "A sentence or two about the first step."
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	}
 }

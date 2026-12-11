@@ -18,12 +18,12 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "What we do"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Services shaped around your project",
+			"default": "A heading for this section",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Take one service on its own or the whole project from first visit to handover. Every stage has a fixed fee, agreed before work begins.",
+			"default": "A sentence or two that introduces this section and says who it is for.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -114,13 +114,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "compass",
+					"icon": "sparkles",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Design consultation",
-					"description": "A two-hour visit to your home. We walk each room with you and leave a written list of priorities.",
+					"title": "First card",
+					"description": "A sentence or two about the first card.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -129,13 +129,13 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "ruler",
+					"icon": "sparkles",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Space planning",
-					"description": "Measured drawings and furniture layouts, so you can see how a room works before anything is moved.",
+					"title": "Second card",
+					"description": "A sentence or two about the second card.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -144,13 +144,13 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "pen-tool",
+					"icon": "sparkles",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Interior design",
-					"description": "Materials, colour and lighting chosen with you over focused reviews, then set out in one schedule.",
+					"title": "Third card",
+					"description": "A sentence or two about the third card.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -159,13 +159,13 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "house",
+					"icon": "sparkles",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Kitchens and bathrooms",
-					"description": "Joinery, tiling and fittings drawn to the millimetre and priced by the trades we work with.",
+					"title": "Fourth card",
+					"description": "A sentence or two about the fourth card.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -174,13 +174,13 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "sofa",
+					"icon": "sparkles",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Sourcing",
-					"description": "Furniture, fabrics and lamps ordered at trade prices, with every delivery tracked for you.",
+					"title": "Fifth card",
+					"description": "A sentence or two about the fifth card.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -189,13 +189,13 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "hammer",
+					"icon": "sparkles",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Project management",
-					"description": "We coordinate the builders and makers and send you a short update every week until handover.",
+					"title": "Sixth card",
+					"description": "A sentence or two about the sixth card.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",

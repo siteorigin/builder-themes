@@ -8,11 +8,11 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'calendar',
+		icon = 'info',
 		eyebrow = '',
-		heading = 'Free first consultation',
+		heading = 'A short heading',
 		headingLevel = 'h3',
-		text = 'Tell us about the rooms you have in mind and we will suggest a sensible next step, with no obligation.',
+		text = 'A sentence or two about the note, offer or next step.',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
