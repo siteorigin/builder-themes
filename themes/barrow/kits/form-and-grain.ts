@@ -73,15 +73,15 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'For the home',
           heading: 'Furniture and ceramics, made to live with',
-          lead: 'Solid oak, hand-thrown stoneware and washed linen, designed to fit a room and wear well in it.',
+          lead: 'Solid oak, hand-thrown stoneware and washed linen, made to wear well in a room.',
           primaryLabel: 'Shop furniture',
           primaryLink: collectionRoute('furniture'),
-          secondaryLabel: 'See rooms',
-          secondaryLink: pageLink('rooms'),
-          image: sampleImage('form-hero', 'A calm living room corner with an oak coffee table, a ceramic vase and a tall floor lamp')
-        }, { variant: { tone: 'muted', layout: 'media-start' } }),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('form-hero', 'The wide, low oak coffee table and the oak floor lamp with a linen shade, in a living room beside a linen sofa')
+        }, { variant: { tone: 'muted', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 5 }, phone: { rowGap: { token: 'space.md' } }, desktop: { align: 'start' } }, figure: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '50% 62%' }, phone: { objectPosition: '42% 70%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by category', lead: '' }),
-        b.place('shop.product-grid', { heading: 'Selected pieces', lead: '', pageSize: 4, showBadge: true }, { variant: { tone: 'muted' } }),
+        b.place('shop.product-grid', { heading: 'Selected pieces', lead: '', pageSize: 4, showBadge: true }),
         b.place('content.media', {
           eyebrow: 'Materials',
           heading: 'Oak, stoneware and linen',
@@ -92,9 +92,9 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: 'Materials and care',
           link: pageLink('materials-and-care')
-        }, { variant: { layout: 'media-end' } }),
-        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Choosing well', lead: 'Short guides to sizing, finishes and care.', count: 3 }, { variant: { tone: 'muted', layout: 'grid' } }),
-        b.place('layout.section', {}, { variant: { width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'Notes from the workshop', lead: 'A short email when something new is made. Nothing else.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
+        }, { variant: { tone: 'muted', layout: 'media-end' } }),
+        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Choosing well', lead: 'Short guides to sizing, finishes and care.', count: 3 }, { variant: { layout: 'grid' } }),
+        b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'Notes from the workshop', lead: 'A short email when something new is made. Nothing else.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Furniture, decor and textiles.' }),
@@ -136,7 +136,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           items: [
-            { eyebrow: 'Living room', title: 'Start with a low table', text: 'A coffee table sets the proportions of the room. Choose it first, then add a lamp for the evenings and a throw for the sofa.', image: sampleImage('form-hero', 'A living room corner with a round oak table, a stoneware vase and a floor lamp'), side: 'end', linkLabel: 'Shop furniture', link: collectionRoute('furniture') },
+            { eyebrow: 'Living room', title: 'Start with a low table', text: 'A coffee table sets the proportions of the room. Choose it first, then add a lamp for the evenings and a throw for the sofa.', image: sampleImage('form-hero', 'The wide, low oak coffee table with a stoneware vase on it, and the oak floor lamp beside it'), side: 'end', linkLabel: 'Shop furniture', link: collectionRoute('furniture') },
             { eyebrow: 'Hallway and bedroom', title: 'Small pieces that earn their place', text: 'A stool, a tray and a round mirror give a hall or a bedroom somewhere to put things down and a place to look up.', image: sampleImage('form-mirror', 'A round oak-framed mirror leaning on a wall'), side: 'start', linkLabel: 'Shop decor', link: collectionRoute('decor') }
           ]
         }),

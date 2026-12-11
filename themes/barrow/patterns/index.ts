@@ -15,7 +15,7 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('shop.collection-grid', { heading: 'Shop by category' })
   ]),
   pattern({ id: 'opening-with-new-in', name: 'Opening with new products', description: 'A split opening, then the newest products in a four-column grid.', category: 'hero', tags: ['hero', 'products', 'new in'] }, (b) => [
-    b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('form-hero') }, { variant: { tone: 'muted', layout: 'media-start' } }),
+    b.place('hero.split', { eyebrow: 'For the home', heading: 'Oak furniture and stoneware for everyday rooms', lead: 'A coffee table, a floor lamp and the pieces that go with them, each listed with its size, finish and care.', primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('form-hero') }, { variant: { tone: 'muted', layout: 'media-start' } }),
     b.place('shop.product-grid', { heading: 'New in', pageSize: 4 })
   ]),
 

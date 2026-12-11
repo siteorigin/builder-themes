@@ -20,5 +20,21 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"action-no-picture": {
+		"props": {
+			"primaryLabel": "Shop the range",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/shop"
+			}
+		}
+	},
+	"copy-cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
 	}
 }

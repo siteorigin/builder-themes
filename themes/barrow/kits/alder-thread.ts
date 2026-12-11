@@ -69,15 +69,15 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Autumn',
           heading: 'Everyday clothes in natural fibres',
-          lead: 'Overshirts, knits and accessories cut for use: wool, cotton and linen, in colours that go together.',
-          primaryLabel: 'Shop new arrivals',
-          primaryLink: SHOP_LINK,
-          secondaryLabel: 'Shop knitwear',
-          secondaryLink: collectionRoute('knitwear'),
+          lead: 'A cotton-twill overshirt, merino and lambswool knits, and the things that go with them.',
+          primaryLabel: 'Shop workwear',
+          primaryLink: collectionRoute('workwear'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
           image: sampleImage('alder-hero', 'A folded olive field overshirt on oat and olive knitwear, stacked on a pale oak bench by a window')
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:copyShare': 4 }, desktop: { align: 'end' } }, media: { base: { objectPosition: '50% 45%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by category', lead: '' }),
-        b.place('shop.product-grid', { heading: 'New this season', lead: '', pageSize: 4, showBadge: true }, { variant: { tone: 'muted' } }),
+        b.place('shop.product-grid', { heading: 'From the shop', lead: '', pageSize: 4, showBadge: true }),
         b.place('content.media', {
           eyebrow: 'The cloth',
           heading: 'Plain fibres, chosen to last',
@@ -91,7 +91,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: 'About the label',
           link: pageLink('about')
-        }, { variant: { layout: 'media-end' } }),
+        }, { variant: { tone: 'muted', layout: 'media-end' } }),
         b.place('features.grid', {
           eyebrow: 'Before you buy',
           heading: 'Fit and care, answered first',

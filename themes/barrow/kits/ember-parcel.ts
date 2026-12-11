@@ -77,12 +77,12 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           lead: 'Where it grew, how it was processed, how dark we roasted it and what it tastes like, on every bag.',
           primaryLabel: 'Shop single origins',
           primaryLink: collectionRoute('single-origin'),
-          secondaryLabel: 'How to brew it',
-          secondaryLink: pageLink('brewing'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
           image: sampleImage('ember-hero', 'A ceramic dripper brewing into a glass server on a wooden counter beside a kraft coffee bag')
-        }, { variant: { tone: 'muted', layout: 'media-start' } }),
+        }, { variant: { tone: 'muted', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 7 } }, figure: { phone: { aspectRatio: '16/9' } }, media: { base: { objectPosition: '68% 50%' }, phone: { objectPosition: '55% 50%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '' }),
-        b.place('shop.product-grid', { heading: 'Current single origins', lead: '', pageSize: 3, showBadge: true }, { variant: { tone: 'muted', layout: 'three-columns' } }),
+        b.place('shop.product-grid', { heading: 'On the shelf now', lead: '', pageSize: 3, showBadge: true }, { variant: { layout: 'three-columns' } }),
         b.place('content.media', {
           eyebrow: 'Producers',
           heading: 'Start with the people who grew it',
@@ -93,7 +93,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: 'Meet the producers',
           link: collectionLink('producers')
-        }, { variant: { layout: 'media-end' } }),
+        }, { variant: { tone: 'muted', layout: 'media-end' } }),
         b.place('features.grid', {
           eyebrow: 'Brewing',
           heading: 'Brew it well at home',
@@ -103,9 +103,9 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { icon: 'timer', image: { assetId: null, alt: '' }, title: 'Use a ratio', description: 'Start with 1 part coffee to 16 parts water for filter, then change it to taste.', linkLabel: 'Brewing guide', link: pageLink('brewing') },
             { icon: 'thermometer', image: { assetId: null, alt: '' }, title: 'Mind the water', description: 'Water just off the boil for light roasts, a little cooler for dark.', linkLabel: '', link: NO_LINK }
           ]
-        }, muted),
-        b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: 'Guides', heading: 'Brew guides', lead: '', count: 3 }, { variant: { layout: 'grid' } }),
-        b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'New coffees, by email', lead: 'A short note when a new coffee is on the shelf.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
+        }),
+        b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: 'Guides', heading: 'Brew guides', lead: '', count: 3 }, { variant: { tone: 'muted', layout: 'grid' } }),
+        b.place('layout.section', {}, { variant: { width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'New coffees, by email', lead: 'A short note when a new coffee is on the shelf.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Single origins, blends and brewing gear.' }),

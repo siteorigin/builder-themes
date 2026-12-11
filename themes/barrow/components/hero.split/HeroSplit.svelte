@@ -1,20 +1,21 @@
 <script>
 	/**
-	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, each across whole
-	 * columns of the site's grid (five and seven of twelve by default, or the split the owner drags), so its edges meet
-	 * the sections around it; stacked on smaller screens with the picture last. The media-start layout puts the picture
-	 * first.
+	 * Split hero: Barrow's campaign band. The heading, copy and one way into the shop beside a picture that runs to the
+	 * screen's edge from desktop up, across whole columns of the site's grid (five and seven of twelve by default, or the
+	 * split the owner drags), in a band short enough that the category routes under it share the first screen; stacked
+	 * picture first, in a wide crop, on phones and tablets. The media-start layout puts the picture on the start side.
+	 * With no picture, the published band is the copy alone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Workwear',
+		heading = 'Cotton workwear and wool layers, made to last',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'A twill overshirt, a merino crew and the trousers that go with them, each shown with its price, sizes and fabric.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
@@ -47,6 +48,7 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
+		!has(image) && 'hero--no-picture',
 		so_o?.root,
 		className
 	]}
@@ -273,11 +275,12 @@
 		}
 	}
 
-	/* Barrow's merchandising opening: the picture runs edge to edge beside the copy, flat on a soft ground, so the first
-	   screen is the merchandise itself and the way into the shop. On a phone the picture comes first, full width, with
-	   the copy under it; from desktop it takes the half of the band it sits on, to the screen's edge. */
+	/* Barrow's merchandising opening: a short campaign band, so the way into the shop and the catalogue below it share
+	   the first screen. The picture runs edge to edge beside the copy, flat on a soft ground. On a phone and a tablet the
+	   picture comes first, cropped wide so the copy and the button stay on the first screen; from desktop it takes its
+	   share of the band to the screen's edge, and the band stops at about 500px so the category routes under it show. */
 	.hero {
-		padding-block: 0 var(--so-space-xl);
+		padding-block: 0 var(--so-space-lg);
 		padding-inline: 0;
 	}
 	.hero__inner {
@@ -286,7 +289,7 @@
 	}
 	.hero__figure {
 		order: -1;
-		aspect-ratio: 4 / 3;
+		aspect-ratio: 16 / 10;
 	}
 	:where(.hero__figure) :global(.hero__media) {
 		border: 0;
@@ -298,27 +301,58 @@
 		padding-inline: var(--so-container-gutter);
 		margin-inline: auto;
 	}
+	/* A campaign headline, not a poster: the first heading's scale, so the offer, its line and the button fit beside or
+	   under the picture without pushing the catalogue off the screen. */
+	.hero__heading {
+		max-width: 18ch;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
+	}
+	.hero__lead {
+		max-width: 46ch;
+		text-wrap: pretty;
+	}
+	.hero__actions {
+		margin-block-start: var(--so-space-md);
+	}
+	/* A tablet stacks like a phone, picture first, in a wider crop, rather than the copy above a picture as tall as the
+	   screen. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero__inner {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.hero__figure {
+			aspect-ratio: 16 / 7;
+		}
+	}
 	@media (min-width: 1024px) {
 		.hero {
 			padding-block: 0;
 		}
-		/* Twelve equal columns: the copy takes its split (five by default) and the picture the rest, so the merchandise
-		   is the larger half of the first screen. */
+		/* The site's columns: the copy takes its split (five of twelve by default) and the picture the rest, in a band of
+		   about 500px. The copy sits where the Container's alignment puts it (centred unless a placement moves it up or
+		   down); the picture always fills the band's height. */
 		.hero__inner {
 			display: grid;
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
-			align-items: stretch;
+			align-items: center;
 			gap: 0;
-			min-height: clamp(32rem, 70vh, 44rem);
+			min-height: clamp(30rem, 62vh, 32.5rem);
 		}
 		.hero__content {
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
 			justify-content: center;
-			align-self: center;
 			max-width: none;
 			margin-inline: 0;
-			padding-block: var(--so-space-3xl);
+			padding-block: var(--so-space-2xl);
 			padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
 			padding-inline-end: var(--so-space-2xl);
 		}
@@ -331,9 +365,12 @@
 			order: 0;
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
+			align-self: stretch;
 			aspect-ratio: auto;
 			min-height: 100%;
 			height: 100%;
+			/* The picture's own proportions never size the band: it fills whatever height the band and the copy give it. */
+			contain: size;
 		}
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
@@ -341,6 +378,35 @@
 		.hero__figure:where(:only-child) {
 			grid-column: 1 / -1;
 			width: 100%;
+		}
+		.hero__actions {
+			margin-block-start: var(--so-space-lg);
+		}
+	}
+
+	/* No picture yet: in the editor the frame stays, to be filled; on the published site the band is the copy alone, in
+	   the content's width, with a section's room above it. */
+	:global(:where(html:not([data-so-editing]))) .hero:where(.hero--no-picture) {
+		padding-block: var(--so-space-section);
+	}
+	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__figure {
+		display: none;
+	}
+	/* With neither copy nor a picture there is nothing to show, so the published page has no empty band. */
+	:global(:where(html:not([data-so-editing]))) .hero:where(.hero--no-picture:not(:has(.hero__content))) {
+		display: none;
+	}
+	@media (min-width: 1024px) {
+		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__inner {
+			min-height: 0;
+		}
+		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__heading {
+			max-width: 26ch;
+		}
+		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__content {
+			grid-column: 1 / -1;
+			padding-block: 0;
+			padding-inline: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
 		}
 	}
 
@@ -359,9 +425,8 @@
 	/* The second route is a text link, so on a phone it centres under the full-width button with a full touch target
 	   instead of stretching into a thin line of words. */
 	:where(.hero__actions) :global(.hero__secondary:where(.so-btn--text)) {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 44px;
+		align-self: center;
+		min-height: 0;
+		padding-block: max(0.2em, calc((44px - 1lh) / 2));
 	}
 </style>

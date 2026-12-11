@@ -13,9 +13,9 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'hero-split-shop',
     componentId: 'hero.split',
     keywords: ['home', 'homepage', 'hero', 'shop', 'store', 'opening', 'campaign', 'collection', 'new'],
-    description: 'Shop opening: a picture beside one headline and a route into the products',
+    description: 'Shop opening: a picture beside one headline and one route into a category, short enough that the categories show below it',
     variant: 'muted',
-    props: { eyebrow: 'New season', heading: 'Everyday pieces, made to last', lead: 'A short collection of staples in natural fabrics.', primaryLabel: 'Shop the collection', primaryLink: '/collections/new/', secondaryLabel: 'Size and care', secondaryLink: '/size-and-care/', image: NO_IMAGE }
+    props: { eyebrow: 'Autumn', heading: 'Everyday clothes in natural fibres', lead: 'A cotton-twill overshirt, merino and lambswool knits, and the things that go with them.', primaryLabel: 'Shop workwear', primaryLink: '/collections/workwear/', secondaryLabel: '', secondaryLink: '', image: NO_IMAGE }
   },
   {
     id: 'collections-by-category',

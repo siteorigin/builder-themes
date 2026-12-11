@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "Heading, supporting copy and actions beside a large image. The image side can be swapped.",
+	"description": "A short campaign band: a heading, supporting copy and one way into the shop beside a picture that runs to the screen's edge, short enough that what follows shares the first screen. The picture side can be swapped.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -18,14 +18,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Workwear",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Cotton workwear and wool layers, made to last",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,7 +82,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "A twill overshirt, a merino crew and the trousers that go with them, each shown with its price, sizes and fabric.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

@@ -70,15 +70,15 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Skin and body care',
           heading: 'A short routine, with every ingredient listed',
-          lead: 'A cleanser, a serum and a moisturiser, made simply and described plainly.',
+          lead: 'A gel cleanser, a daily serum and a moisturiser, made simply and described plainly.',
           primaryLabel: 'Shop skin care',
           primaryLink: SHOP_LINK,
-          secondaryLabel: 'Read the ingredients',
-          secondaryLink: pageLink('ingredients'),
-          image: sampleImage('kindred-hero', 'Amber glass dropper bottle, a pale ceramic jar and a tube on a travertine shelf with a dried sage stem')
-        }, { variant: { tone: 'muted' } }),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('kindred-hero', 'The gel cleanser in a pale green pump bottle, the serum in an amber dropper bottle and the moisturiser in a cream jar, on a travertine shelf')
+        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '62% 55%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by step', lead: '' }),
-        b.place('shop.product-grid', { heading: 'Cleanse and tone', lead: '', pageSize: 3, showBadge: true }, { variant: { tone: 'muted', layout: 'three-columns' } }),
+        b.place('shop.product-grid', { heading: 'In the shop now', lead: '', pageSize: 3, showBadge: true }, { variant: { layout: 'three-columns' } }),
         b.place('content.steps', {
           eyebrow: 'A simple routine',
           heading: 'Three steps, morning and evening',
@@ -90,7 +90,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'The full routine guide',
           actionLink: pageLink('routine')
-        }),
+        }, { variant: { tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'The label',
           heading: 'Plain products, plainly described',
@@ -101,9 +101,9 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: 'About Kindred Form',
           link: pageLink('about')
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
-        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Notes on using it well', lead: '', count: 3 }, { variant: { layout: 'grid' } }),
-        b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'New products, by email', lead: 'A short email when something new is made.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
+        }, { variant: { layout: 'media-end' } }),
+        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Notes on using it well', lead: '', count: 3 }, { variant: { tone: 'muted', layout: 'grid' } }),
+        b.place('layout.section', {}, { variant: { width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'New products, by email', lead: 'A short email when something new is made.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every product at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Skin care, body care and lips.' }),
