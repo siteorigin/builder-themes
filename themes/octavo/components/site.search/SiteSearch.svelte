@@ -1,9 +1,12 @@
 <script>
 	/**
-	 * Site search, plain: an eyebrow, a heading and supporting copy, then a search form (its label, the box, a button
+	 * Site search: an eyebrow, a heading and supporting copy, then a search form (its label, the box, a button
 	 * that clears it while something is typed, and the submit button), a status line that says what the search found,
-	 * and the pages it found, each a link with a passage, the searched words marked. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * and the pages it found, each a link with a passage, the searched words marked.
+	 *
+	 * The strong move: a ruled, square field (one 1px ink edge around the box and its button, the theme's focus ring
+	 * around the whole of it) over results set as ruled rows, a headline link over a serif passage, the way an archive
+	 * lists stories. Its behaviour is the runtime's and is untouched.
 	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),
@@ -244,22 +247,212 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.site-search--tone-default) {
+	/* Each tone paints its ground from the core tokens and sets the quiet colours its ground needs. */
+	.site-search {
+		padding-block: var(--so-space-xl);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--search-quiet: var(--so-color-muted);
+		--search-rule: var(--so-color-border);
+		--search-edge: var(--so-color-text);
+		--search-field: var(--so-color-surface);
+		--search-mark: color-mix(in srgb, var(--so-color-accent) 45%, transparent);
 	}
-	:where(.site-search--tone-muted) {
+	.site-search:where(.site-search--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.site-search--tone-inverse) {
+	.site-search:where(.site-search--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--search-quiet: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
+		--search-rule: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
+		--search-edge: var(--so-color-on-inverse);
+		--search-field: transparent;
+		--search-mark: color-mix(in srgb, var(--so-color-accent) 40%, transparent);
+	}
+
+	.site-search__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.site-search__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-brand);
+	}
+	:where(.site-search--tone-inverse) .site-search__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.site-search__heading {
+		max-width: var(--so-container-reading);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	.site-search__lead {
+		max-width: var(--so-container-reading);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		color: var(--search-quiet);
+		overflow-wrap: anywhere;
+	}
+	.site-search__unavailable {
+		max-width: var(--so-container-reading);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--search-quiet);
+	}
+
+	/* The form: a kicker-style label over one square field holding the box, a clear button and the submit button. */
+	.site-search__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		width: 100%;
+		max-width: var(--so-container-reading);
+		margin-block-start: var(--so-space-xs);
+	}
+	.site-search__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.site-search__field {
+		display: flex;
+		align-items: stretch;
+		border: 1px solid var(--search-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--search-field);
+	}
+	/* The ring sits around the whole field, so the box inside draws none of its own. */
+	.site-search__field:where(:focus-within) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	.site-search__input {
+		flex: 1 1 auto;
+		min-width: 0;
+		min-height: 48px;
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-space-md);
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		appearance: none;
+	}
+	.site-search__input:where(:focus-visible) {
+		outline: none;
+	}
+	.site-search__input::placeholder {
+		color: var(--search-quiet);
+		opacity: 1;
+	}
+	.site-search__clear {
+		flex: none;
+		min-width: 44px;
+		min-height: 44px;
+		align-self: center;
+		padding-inline: var(--so-space-sm);
+		border: 0;
+		background: none;
+		color: inherit;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	/* The submit button takes the field's whole height and squares off against its edge. */
+	.site-search__button {
+		flex: none;
+		min-height: 48px;
+		border-radius: 0;
+	}
+
+	.site-search__status {
+		max-width: var(--so-container-reading);
+		min-height: 1.5em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--search-quiet);
+		overflow-wrap: anywhere;
+	}
+
+	/* Results are ruled rows, as an archive lists stories: the headline link, then the passage. */
+	.site-search__results {
+		width: 100%;
+		max-width: var(--so-container-reading);
+		border-block-start: 1px solid var(--search-edge);
+	}
+	.site-search__result {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--search-rule);
+	}
+	.site-search__link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		.site-search__link:where(:hover) {
+			text-decoration-color: currentColor;
+			text-decoration-thickness: 2px;
+		}
+	}
+	.site-search__excerpt {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		color: var(--search-quiet);
+		overflow-wrap: anywhere;
+	}
+	/* The searched words are marked by a tint and an underline, so the mark is never colour alone. */
+	.site-search__link :global(mark),
+	.site-search__excerpt :global(mark) {
+		background: var(--search-mark);
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
 	}
 </style>

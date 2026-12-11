@@ -1,8 +1,8 @@
 {
 	"componentId": "features.bento",
 	"contractVersion": 1,
-	"name": "Feature bento",
-	"description": "A featured card with a large picture and smaller cards around it, each with a title, a description and an optional picture and link.",
+	"name": "Ruled matrix",
+	"description": "An asymmetric ruled grid: one large featured cell and up to eight single cells, each a title, a few lines of text and an optional link or picture. Complete with no pictures.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "How we work",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A small magazine, made slowly",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,25 +67,25 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Four issues a year, each planned for about ten weeks and written by people who went to the place they describe.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"featured": {
 			"type": "object",
-			"label": "Featured card",
+			"label": "Large cell",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "The featured item",
+					"default": "Written on location",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
+					"default": "Contributors go to the place they write about and say how long they stayed.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -111,8 +112,8 @@
 				}
 			},
 			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
+				"title": "Written on location",
+				"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -123,23 +124,23 @@
 					"target": ""
 				}
 			},
-			"description": "The card the section leads with, before the others, with its picture."
+			"description": "The large cell the section leads with, before the others. A picture sits at its foot."
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Cells",
+			"itemLabel": "Cell",
 			"fields": {
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "Cell title",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what this is and who it is for, in a sentence or two.",
+					"default": "Say what this is in a sentence or two.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -168,8 +169,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Four issues a year",
+					"description": "Each issue is planned for about ten weeks and printed in a short run.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -182,8 +183,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "One editor per piece",
+					"description": "Every piece is edited by a person who reads it twice and says what they changed.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -196,8 +197,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Corrections on the page",
+					"description": "A correction is printed on the page it applies to, with its date.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -210,8 +211,8 @@
 				},
 				{
 					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "An open archive",
+					"description": "Every piece stays free to read after its issue has gone out.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -224,8 +225,8 @@
 				},
 				{
 					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "The Friday letter",
+					"description": "A short email each week, with one new note and a link worth following.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -431,21 +432,18 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Ruled grid",
 			"styleControls": [
 				"columns",
-				"gridAutoFlow",
-				"gap"
+				"gridAutoFlow"
 			]
 		},
 		"featured": {
 			"nodeId": "featured",
-			"label": "Featured card",
+			"label": "Large cell",
 			"styleControls": [
 				"background",
 				"border",
-				"radius",
-				"shadow",
 				"translateX",
 				"translateY",
 				"scale",
@@ -456,7 +454,7 @@
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
-			"label": "Featured card text",
+			"label": "Large cell text",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -464,7 +462,7 @@
 		},
 		"featuredImage": {
 			"nodeId": "featuredImage",
-			"label": "Featured picture",
+			"label": "Large cell picture",
 			"styleControls": [
 				"objectPosition",
 				"scale",
@@ -475,13 +473,11 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Cell",
 			"styleControls": [
 				"rowSpan",
 				"background",
 				"border",
-				"radius",
-				"shadow",
 				"translateX",
 				"translateY",
 				"scale",
@@ -493,7 +489,7 @@
 		},
 		"cardBody": {
 			"nodeId": "cardBody",
-			"label": "Card text",
+			"label": "Cell text",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -502,7 +498,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Cell title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -511,7 +507,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Cell picture",
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition",
@@ -546,10 +542,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Featured card first"
+					"label": "Large cell first"
 				},
 				"featured-end": {
-					"label": "Featured card on the end side"
+					"label": "Large cell on the end side"
 				}
 			}
 		}

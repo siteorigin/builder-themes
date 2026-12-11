@@ -2,68 +2,161 @@
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"actionLabel": "An action",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"actionLabel": "Send a pitch",
 			"actionLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/pitch"
 			},
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"icon": "",
+					"title": "A much longer step title that runs over two or three lines on a phone",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"icon": "",
+					"title": "Step 2",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"icon": "",
+					"title": "Step 3",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"icon": "",
+					"title": "Step 4",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				},
 				{
 					"id": "item-5",
-					"icon": "circle-check",
-					"title": "Fifth step",
-					"description": "A sentence or two about the fifth step."
+					"icon": "",
+					"title": "Step 5",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				},
 				{
 					"id": "item-6",
-					"icon": "circle-check",
-					"title": "Sixth step",
-					"description": "A sentence or two about the sixth step."
+					"icon": "",
+					"title": "Step 6",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				}
 			]
 		}
 	},
-	"one-item": {
+	"one-step": {
 		"props": {
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"icon": "",
+					"title": "Pitch",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
 				}
 			]
+		}
+	},
+	"two-steps-action": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Pitch",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Publish",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				}
+			],
+			"actionLabel": "Send a pitch",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/pitch"
+			}
+		}
+	},
+	"split-with-action": {
+		"props": {
+			"actionLabel": "Send a pitch",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/pitch"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"with-icons": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"title": "Pitch",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-2",
+					"icon": "map-pin",
+					"title": "Go and look",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-3",
+					"icon": "book-open",
+					"title": "Publish",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				}
+			]
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"empty": {
 		"props": {
 			"lead": "",
 			"steps": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "للمساهمين",
+			"heading": "كيف تصل مقالة إلى المجلة",
+			"lead": "طريق واضح بلا مفاجآت.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "اقتراح",
+					"description": "أرسل فقرة عمّا تريد أن تنظر إليه، وأين."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "اذهب وانظر",
+					"description": "اقضِ وقتاً حقيقياً في المكان."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "النشر",
+					"description": "تُنشر المقالة مطبوعة وعلى الإنترنت في اليوم نفسه."
+				}
+			]
 		}
 	}
 }

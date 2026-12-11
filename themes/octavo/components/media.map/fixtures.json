@@ -27,5 +27,31 @@
 			"latitude": "",
 			"longitude": ""
 		}
+	},
+	"coordinates": {
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "Find the office",
+			"lead": "Open by appointment.",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"title": "The office"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"address": "1 Example Street, Example Town",
+			"title": "The office"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "موقعنا",
+			"lead": "جملة تقدّم هذا القسم.",
+			"address": "1 شارع المثال",
+			"title": "المكتب"
+		},
+		"lang": "ar"
 	}
 }

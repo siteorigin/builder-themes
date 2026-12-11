@@ -1,32 +1,30 @@
 <script>
 	/**
-	 * Pricing comparison, plain: an eyebrow, a heading and supporting copy, then a table with a column for each plan
-	 * (its name, price and period, the recommended plan's label above them) and a row for each feature, each cell a
-	 * check, a dash or a short note, the plans' actions under them and a note after the table. Its options (tone and
-	 * which plan is recommended) are modifier classes for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Ruled comparison: a table of plans against features, drawn as hairline rows.
 	 *
-	 * The third and fourth plans each show only while they have a name. A check or a dash is an icon named for screen readers with the
-	 * Included and Not included labels.
+	 * The strong move: no cells, no stripes and no fills. Every row is one hairline, the plan headers are sans with
+	 * tabular prices, and the recommended plan is named in its own words above its name and carries a heavier rule over
+	 * its column, so it is marked by more than colour. Checks and dashes are the theme's icons, still named for screen
+	 * readers. A phone scrolls the table sideways inside its own region with the feature names kept in view.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Membership',
+		heading = 'What each level includes',
 		headingLevel = 'h2',
-		lead = 'A sentence on what every plan has in common.',
-		planOne = { name: 'Plan one', price: '$20', period: 'per month', actionLabel: '', actionLink: null },
-		planTwo = { name: 'Plan two', price: '$40', period: 'per month', actionLabel: '', actionLink: null },
-		planThree = { name: 'Plan three', price: 'Custom', period: 'per month', actionLabel: '', actionLink: null },
+		lead = 'Every level reads the whole magazine online. The sample prices here are examples only.',
+		planOne = { name: 'Reader', price: 'Free', period: '', actionLabel: '', actionLink: null },
+		planTwo = { name: 'Member', price: '$6', period: 'per month', actionLabel: '', actionLink: null },
+		planThree = { name: 'Patron', price: '$18', period: 'per month', actionLabel: '', actionLink: null },
 		planFour = { name: '', price: '', period: '', actionLabel: '', actionLink: null },
 		highlightLabel = 'Recommended',
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'A short note on what the prices leave out.',
+		note = 'Prices are samples. Postage is included in every printed issue.',
 		variant_tone = 'default',
 		variant_highlight = 'two',
 		so_text,
@@ -65,12 +63,13 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
+		<div class="compare__scroll" role="region" tabindex="0" aria-label={has(heading) ? heading : 'Plan comparison'}>
 		<table class="compare__table">
 			<thead>
 				<tr class={['compare__plans', so_o?.plans]}>
 					<td></td>
 					{#each plans as plan (plan.key)}
-						<th scope="col" class={['compare__plan', so_o?.plan]}>
+						<th scope="col" class={['compare__plan', plan.key === variant_highlight && 'compare__plan--highlight', so_o?.plan]}>
 							{#if plan.key === variant_highlight && has(highlightLabel)}<p data-so-text={so_text?.('highlightLabel')} class="compare__flag">{highlightLabel}</p>{/if}
 							{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
 							{#if has(plan.price)}<p class={['compare__price', so_o?.price]}>{plan.price}</p>{/if}
@@ -90,7 +89,7 @@
 							{#each plans as plan (plan.key)}
 								{@const value = row[plan.key]}
 								{@const valueNote = row[`${plan.key}Note`]}
-								<td class={['compare__cell', so_o?.cell]}>
+								<td class={['compare__cell', plan.key === variant_highlight && 'compare__cell--highlight', so_o?.cell]}>
 									{#if value === 'included'}
 										<SoIcon name="check" label={has(includedLabel) ? includedLabel : 'Included'} class="compare__yes" />
 									{:else if value === 'excluded'}
@@ -108,7 +107,7 @@
 					<tr class="compare__actions">
 						<td></td>
 						{#each plans as plan (plan.key)}
-							<td class="compare__action-cell">
+							<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__cell--highlight']}>
 								{#if has(plan.actionLabel)}
 									<SoLink link={plan.actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
 								{/if}
@@ -118,27 +117,203 @@
 				</tfoot>
 			{/if}
 		</table>
+		</div>
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
 	:where(.compare--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--compare-rule: var(--so-color-border);
+		--compare-muted: var(--so-color-muted);
+		--compare-kicker: var(--so-color-brand);
 	}
 	:where(.compare--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--compare-rule: var(--so-color-border);
+		--compare-muted: var(--so-color-muted);
+		--compare-kicker: var(--so-color-brand);
 	}
 	:where(.compare--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--compare-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--compare-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--compare-kicker: var(--so-color-accent);
+	}
+	.compare {
+		padding-block: var(--so-space-section);
+	}
+	.compare__inner {
+		display: grid;
+		row-gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.compare__intro {
+		display: grid;
+		justify-items: start;
+		row-gap: var(--so-space-xs);
+		max-width: 44rem;
+	}
+	.compare__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--compare-kicker);
+	}
+	.compare__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.compare__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		max-width: 34em;
+		margin-block-start: var(--so-space-xs);
+	}
+	:where(.compare--tone-default) {
+		--compare-ground: var(--so-color-background);
+	}
+	:where(.compare--tone-muted) {
+		--compare-ground: var(--so-color-surface-alt);
+	}
+	:where(.compare--tone-inverse) {
+		--compare-ground: var(--so-color-inverse);
+	}
+	/* A narrow screen scrolls the table inside this region and never the page; the feature names stay in view. */
+	.compare__scroll {
+		overflow-x: auto;
+		max-width: 100%;
+	}
+	.compare__table {
+		width: 100%;
+		min-width: 32rem;
+		table-layout: fixed;
+		border-collapse: separate;
+		border-spacing: 0;
+		font-variant-numeric: tabular-nums;
+	}
+	:where(.compare__table) :is(th, td) {
+		padding-block: var(--so-space-sm);
+		padding-inline: 0 var(--so-space-sm);
+		text-align: start;
+		vertical-align: top;
+		font-weight: inherit;
+	}
+	:where(.compare__table) > :is(thead, tbody, tfoot) > tr > :first-child {
+		position: sticky;
+		inset-inline-start: 0;
+		z-index: 1;
+		width: 9rem;
+		background-color: var(--compare-ground);
+	}
+	/* Plan headers: each column hangs from a rule, the recommended one from a three-times heavier rule. */
+	.compare__plan {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid currentColor;
+	}
+	.compare__plan--highlight {
+		border-block-start-width: 3px;
+	}
+	.compare__flag {
+		overflow-wrap: normal;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		margin-block-end: var(--so-space-xs);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--compare-kicker);
+	}
+	.compare__plan-name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform);
+	}
+	.compare__price {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		margin-block-start: var(--so-space-xs);
+		font-variant-numeric: tabular-nums;
+	}
+	.compare__period, .compare__detail, .compare__value-note {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--compare-muted);
+	}
+	.compare__feature-name {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.compare__row > :is(th, td) {
+		border-block-start: 1px solid var(--compare-rule);
+	}
+	:where(.compare__row:last-child) > :is(th, td) {
+		border-block-end: 1px solid var(--compare-rule);
+	}
+	:where(.compare__cell) :global(.compare__yes) {
+		color: var(--compare-kicker);
+	}
+	:where(.compare__cell) :global(.compare__no) {
+		color: var(--compare-muted);
+	}
+	.compare__value-note {
+		display: block;
+	}
+	.compare__actions > td {
+		padding-block-start: var(--so-space-md);
+	}
+	:where(.compare__action-cell) :global(.compare__action) {
+		width: 100%;
+	}
+	.compare__note {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		max-width: 40em;
+		margin-block-start: var(--so-space-md);
+		color: var(--compare-muted);
+	}
+	@media (min-width: 768px) {
+		:where(.compare__table) > :is(thead, tbody, tfoot) > tr > :first-child {
+			width: 28%;
+		}
 	}
 </style>

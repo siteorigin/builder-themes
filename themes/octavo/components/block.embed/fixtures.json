@@ -19,5 +19,35 @@
 			"size": "fixed",
 			"height": 320
 		}
+	},
+	"no-caption": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content"
+		}
+	},
+	"square": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"size": "1:1",
+			"caption": "A square frame."
+		}
+	},
+	"no-click-to-load": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"clickToLoad": false,
+			"caption": "Loads at once, in its sandbox."
+		}
+	},
+	"rtl": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "محتوى من موقع آخر",
+			"caption": "تعليق قصير على المحتوى."
+		},
+		"lang": "ar"
 	}
 }

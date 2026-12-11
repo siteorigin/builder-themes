@@ -1,17 +1,98 @@
 {
-	"long-copy": {
+	"newest": {
+		"props": {}
+	},
+	"standard": {
+		"props": {},
+		"variants": {
+			"layout": "standard"
+		}
+	},
+	"with-heading": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"heading": "From the latest issue",
+			"lead": "One story from this quarter, set large."
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": ""
+		}
+	},
+	"no-picture": {
+		"props": {
+			"entry": "en_kerb"
+		}
+	},
+	"no-picture-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"entry": "en_kerb"
+		}
+	},
+	"long-headline": {
+		"props": {
+			"entry": "en_hall"
+		}
+	},
+	"long-headline-picture": {
+		"props": {
+			"entry": "en_hall"
+		},
+		"variants": {
+			"layout": "standard"
+		}
+	},
+	"no-deck": {
+		"props": {
+			"entry": "en_bench"
+		}
+	},
+	"no-author": {
+		"props": {
+			"entry": "en_walk"
+		}
+	},
+	"no-category": {
+		"props": {
+			"entry": "en_lamp"
+		}
+	},
+	"wide-picture": {
+		"props": {},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"soft": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"dark-no-picture": {
+		"props": {
+			"entry": "en_kerb"
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"filtered": {
 		"props": {
-			"heading": "A heading for this section",
-			"collection": "posts",
-			"category": "a-category",
-			"tag": "a-tag"
+			"collection": "articles",
+			"category": "places"
 		}
 	},
 	"empty": {
@@ -19,6 +100,11 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": ""
+		}
+	},
+	"with-eyebrow": {
+		"props": {
+			"eyebrow": "Featured story"
 		}
 	}
 }

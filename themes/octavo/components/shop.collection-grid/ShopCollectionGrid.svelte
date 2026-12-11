@@ -1,10 +1,11 @@
 <script>
 	/**
-	 * Collection grid, plain: a heading and supporting copy, then the collections chosen (else the store's own list, up
+	 * Collection grid: a heading and supporting copy, then the collections chosen (else the store's own list, up
 	 * to the number set), each with its picture and its title linked to its page. While the store is read, or when
 	 * nothing is found or it cannot be reached, it says so, with a button to try again. Its options (tone, and two,
-	 * three or four columns) are modifier classes for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * three or four columns) are modifier classes for the theme to design.
+	 * The move: collections as a plain grid of 4:5 hairline-framed pictures, each with its title in sans under it,
+	 * no overlay and no shadow.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
@@ -60,12 +61,13 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.collection-grid) {
+		--collection-grid-muted: var(--so-color-muted);
+	}
+	.collection-grid {
+		padding-block: var(--so-space-section);
+	}
+	/* Each tone paints its ground at no specificity (the base stylesheet reads the tone class to colour links and buttons for it). */
 	:where(.collection-grid--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -75,7 +77,91 @@
 		color: var(--so-color-text);
 	}
 	:where(.collection-grid--tone-inverse) {
+		--collection-grid-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.collection-grid__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The heading hangs from a hairline. */
+	.collection-grid__heading {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: var(--so-border-default);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.collection-grid__lead {
+		max-width: var(--so-container-reading);
+		color: var(--collection-grid-muted);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	/* Two columns on a phone; the Columns option sets the wider ones. */
+	.collection-grid__grid {
+		--collection-grid-columns: 2;
+		display: grid;
+		grid-template-columns: repeat(var(--collection-grid-columns), minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-lg);
+	}
+	.collection-grid__grid > li {
+		min-width: 0;
+	}
+	@media (min-width: 768px) {
+		:where(.collection-grid--layout-default) .collection-grid__grid {
+			--collection-grid-columns: 3;
+		}
+		:where(.collection-grid--layout-four-columns) .collection-grid__grid {
+			--collection-grid-columns: 3;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.collection-grid--layout-four-columns) .collection-grid__grid {
+			--collection-grid-columns: 4;
+		}
+	}
+	.collection-grid__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.collection-grid__image {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface-alt);
+	}
+	.collection-grid__title {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		text-decoration: none;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	@media (hover: hover) {
+		.collection-grid__title:where(:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
 	}
 </style>

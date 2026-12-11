@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "A ruled list of the ways to get in touch: an icon, a label and a value for each (the value a link where it has one), under an optional heading, a line of copy and an action.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -24,7 +24,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Contact details",
+			"default": "Reach the editors",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -63,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on the best way to reach you and how soon you reply.",
+			"default": "Email is quickest. We read everything, and answer within a few working days.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -101,28 +101,28 @@
 				{
 					"id": "item-1",
 					"icon": "mail",
-					"label": "Email",
-					"value": "hello@example.com",
+					"label": "Editorial",
+					"value": "editors@fieldnotes.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "editors@fieldnotes.example"
 					}
 				},
 				{
 					"id": "item-2",
-					"icon": "phone",
-					"label": "Phone",
-					"value": "+1 555 0134",
+					"icon": "mail",
+					"label": "Subscriptions",
+					"value": "subscribe@fieldnotes.example",
 					"link": {
-						"type": "tel",
-						"target": "+15550134"
+						"type": "email",
+						"target": "subscribe@fieldnotes.example"
 					}
 				},
 				{
 					"id": "item-3",
 					"icon": "map-pin",
-					"label": "Address",
-					"value": "Street address, Town",
+					"label": "Post",
+					"value": "14 Quay Row, Harbour Town",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -131,8 +131,8 @@
 				{
 					"id": "item-4",
 					"icon": "clock",
-					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
+					"label": "Replies",
+					"value": "Weekdays, within three working days",
 					"link": {
 						"type": "none",
 						"target": ""

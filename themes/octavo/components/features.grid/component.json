@@ -1,8 +1,8 @@
 {
 	"componentId": "features.grid",
 	"contractVersion": 1,
-	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"name": "Ruled notes",
+	"description": "Short notes in ruled columns: each a number (or an icon or picture), a title, a few lines of text and an optional link. Three columns by default, two or four on request, or the heading pinned beside the notes.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -18,12 +18,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Inside the magazine",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What is in every issue",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,19 +62,20 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A small magazine keeps to a small shape. Every issue has the same six parts, in the same order.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Notes",
+			"itemLabel": "Note",
 			"fields": {
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "sparkles"
+					"default": "",
+					"description": "Shown in place of the note’s number. Leave it empty to keep the number."
 				},
 				"image": {
 					"type": "image",
@@ -82,18 +84,18 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "A 3:2 picture shown above the note’s title, in place of its number."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Service",
+					"default": "Note title",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what this service includes and who it is for.",
+					"default": "Say what this is in a sentence or two.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -114,13 +116,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "A long read",
+					"description": "One reported piece of about four thousand words on a single object, sign or place.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -129,13 +131,13 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Field notes",
+					"description": "Short observations from contributors, each under four hundred words.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -144,13 +146,13 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "A reading list",
+					"description": "Books, essays and maps chosen by the person who wrote the piece.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -159,13 +161,13 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"title": "The Friday letter",
+					"description": "One email a week with a new note and a link worth following.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -174,13 +176,13 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "sparkles",
+					"icon": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "An index",
+					"description": "Every piece is filed by place and by object, so you can find it again.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -189,13 +191,13 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "sparkles",
+					"icon": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
+					"title": "Back issues",
+					"description": "Every earlier issue stays online and free to read.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -329,7 +331,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the notes in the pinned layout, from desktop up; the notes take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -337,11 +339,11 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Widest cards"
+							"label": "Widest notes"
 						},
 						{
 							"value": 5,
-							"label": "Wide cards"
+							"label": "Wide notes"
 						},
 						{
 							"value": 6,
@@ -378,7 +380,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Notes grid",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -389,12 +391,11 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Note",
 			"styleControls": [
 				"background",
 				"border",
 				"radius",
-				"shadow",
 				"paddingBlock",
 				"paddingInline",
 				"translateX",
@@ -408,7 +409,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Note title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -417,7 +418,7 @@
 		},
 		"cardText": {
 			"nodeId": "cardText",
-			"label": "Card text",
+			"label": "Note text",
 			"styleControls": [
 				"color",
 				"maxWidth"
@@ -426,7 +427,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Note picture",
 			"styleControls": [
 				"height"
 			],
@@ -434,7 +435,7 @@
 		},
 		"cardIcon": {
 			"nodeId": "cardIcon",
-			"label": "Card icon",
+			"label": "Note icon",
 			"styleControls": [
 				"color",
 				"background",
@@ -446,7 +447,7 @@
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Heading and cards",
+			"label": "Heading and notes",
 			"part": "container",
 			"variable": "headingShare",
 			"between": [
@@ -489,7 +490,7 @@
 					"label": "Four columns"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside cards",
+					"label": "Heading pinned beside notes",
 					"fullListingOnly": true
 				}
 			}

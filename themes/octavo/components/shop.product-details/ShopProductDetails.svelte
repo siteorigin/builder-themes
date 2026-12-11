@@ -1,13 +1,14 @@
 <script>
 	/**
-	 * Product details, plain: one product (the one chosen, else the one the page's address names) and the variant a
+	 * Product details: one product (the one chosen, else the one the page's address names) and the variant a
 	 * visitor's options make, shared with every block inside it. Its gallery, then its vendor, title, price, options,
 	 * Add to cart, the Details slot and its description. The Arrangement decides what is built in: Built in draws the
 	 * gallery and the controls; Your own gallery shows the Gallery slot in place of the gallery; Your own blocks shows
 	 * the Gallery slot and leaves the price, options and Add to cart to the blocks in the Details slot. While the store
 	 * is read, or when it has no such product or cannot be reached, it says so, with a button to try again. Its options
-	 * (tone, arrangement, and side by side or stacked) are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * (tone, arrangement, and side by side or stacked) are modifier classes for the theme to design.
+	 * The move: the gallery beside a compact column of kicker, title, price, options and add to cart, hairline-
+	 * edged and square, on one 4:5 picture ratio.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopDescription from '../runtime/ShopDescription.svelte';
@@ -86,12 +87,13 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	:where(.product-details) {
+		--product-details-muted: var(--so-color-muted);
+	}
+	.product-details {
+		padding-block: var(--so-space-section);
+	}
+	/* Each tone paints its ground at no specificity (the base stylesheet reads the tone class to colour links and buttons for it). */
 	:where(.product-details--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -101,27 +103,150 @@
 		color: var(--so-color-text);
 	}
 	:where(.product-details--tone-inverse) {
+		--product-details-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Columns' split, in the split layout: how many of twelve columns the gallery takes beside the details.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.product-details__columns) {
-		--product-split: 6;
+	.product-details__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
 	}
+	.product-details__columns {
+		--product-split: 6;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+	}
+	.product-details__column {
+		min-width: 0;
+	}
+	.product-details__details {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-md);
+	}
+	/* The Columns' split, in the split layout: how many of twelve columns the gallery takes beside the details, each its
+	   share of what the gap leaves. Stacked below tablet and in the stacked layout. */
 	@media (min-width: 768px) {
-		:where(.product-details--layout-split .product-details__columns) {
-			display: flex;
+		:where(.product-details--layout-split) .product-details__columns {
+			flex-direction: row;
+			align-items: start;
+			column-gap: var(--so-space-2xl);
 		}
-		:where(.product-details--layout-split .product-details__columns > .product-details__gallery-column) {
+		:where(.product-details--layout-split) .product-details__gallery-column {
 			flex: var(--product-split) 1 0;
-			min-width: 0;
 		}
-		:where(.product-details--layout-split .product-details__columns > .product-details__details) {
+		:where(.product-details--layout-split) .product-details__details {
 			flex: calc(12 - var(--product-split)) 1 0;
-			min-width: 0;
 		}
+	}
+	.product-details__vendor {
+		color: var(--product-details-muted);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.product-details__title {
+		max-width: 28ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	/* The shop pieces take Octavo's picture ratio, and the price its heading size. */
+	.product-details {
+		--so-shop-gallery-ratio: 4 / 5;
+	}
+	/* design-lint-allow-component selector-weight: the runtime's shop pieces (card, price, options, gallery, purchase, filters) are drawn
+	   by components of the site runtime, so they are reached through :global; their own rules weigh two classes (theirs and Svelte's
+	   scope), so the skin that restyles them weighs three. A placement's styles on a part are important and still win. */
+	.product-details :global(.shop-price) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+	.product-details :global(.shop-price__was) {
+		color: var(--product-details-muted);
+		font-size: var(--so-text-body-size);
+	}
+	.product-details :global(.shop-options__legend) {
+		color: var(--product-details-muted);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.product-details :global(.shop-options__chosen) {
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: none;
+	}
+	.product-details :global(.shop-options__value) {
+		border-radius: var(--so-radius-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.product-details :global(.shop-options__swatch) {
+		border-radius: 0;
+	}
+	.product-details :global(.shop-options__select) {
+		border-radius: var(--so-radius-sm);
+		color: inherit;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.product-details :global(.shop-buy__stock) {
+		color: var(--product-details-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.product-details :global(.shop-buy__result) {
+		color: var(--product-details-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.product-details :global(.shop-buy__quantity) {
+		border-radius: var(--so-radius-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+	.product-details :global(.shop-gallery__image) {
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-sm);
+	}
+	.product-details :global(.shop-gallery__thumbnail) {
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-sm);
+	}
+	.product-details :global(.shop-gallery__thumbnail[aria-pressed='true']) {
+		border-color: currentColor;
 	}
 </style>

@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Data table, plain: an eyebrow, a heading and supporting copy, then a table property drawn by the site's runtime
-	 * Table, with an optional caption and the first column naming each row. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Data table, Octavo: a typeset table.
+	 * The one strong move: the table is set in sans with tabular figures, one heavy rule under its header row and a
+	 * hairline between every row, under a plain heading and serif deck; a table wider than its column scrolls inside
+	 * itself (the runtime Table's region) and never widens the page.
 	 *
 	 * The runtime Table gives every column heading its scope, scrolls a wide table inside its own focusable region (named
 	 * by the caption, else the heading) and prints every column.
@@ -44,17 +45,14 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+		<div class="data-table__body">
+			<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+		</div>
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground from the core tokens; the base stylesheet gives links and buttons that ground's colours. */
 	:where(.data-table--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -66,5 +64,64 @@
 	:where(.data-table--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.data-table {
+		padding-block: var(--so-space-section);
+	}
+	.data-table__inner {
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-xl);
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The introduction: a kicker, a plain sans heading and a serif deck, from the start edge. */
+	.data-table__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-inline-size: 40em;
+	}
+	.data-table__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.data-table__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.data-table__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+	}
+
+	/*
+	 * The table: sans, in the metadata size, with figures in tabular widths. The runtime Table draws the rules (a heavy
+	 * one under the header, a hairline under each row) and keeps its columns readable; the padding is set through its
+	 * own custom properties. It reaches the width of a broad column, no more.
+	 */
+	.data-table__body {
+		max-inline-size: 52rem;
+		--so-table-cell-padding-block: var(--so-space-sm);
+		--so-table-cell-padding-inline: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: calc(var(--so-text-body-size) * 0.85);
+		line-height: var(--so-text-small-line-height);
+		font-variant-numeric: tabular-nums;
 	}
 </style>

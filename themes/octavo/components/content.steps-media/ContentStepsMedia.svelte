@@ -1,22 +1,21 @@
 <script>
 	/**
-	 * Steps with pictures, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps and a picture
-	 * for each (the pictures first with Picture first). It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Numbered tour: ruled steps that open one at a time beside a fixed 3:2 picture.
 	 *
-	 * One step is open at a time, the first until the visitor chooses another: its title is a button that opens its
-	 * description and shows its picture. The closed ones take so-state-off rather than leaving the page, so they still
-	 * print and still show without scripts.
+	 * The strong move: the steps are a ruled, numbered list whose open step takes the strong rule, its number in the
+	 * brand colour and its description beneath, while the picture beside it changes on a stage of one fixed ratio, so
+	 * choosing a step never moves the page. The steps are disclosure buttons: `aria-expanded` says which is open, and
+	 * closed text takes so-state-off so it still prints and still shows without scripts.
 	 */
 	import { activeItem, has, itemKey } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'A walk through one issue',
+		heading = 'Where to start, and where to stop',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Every issue is built in the same order. Choose a part to see what it holds and why it sits where it does.',
 		steps,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -38,11 +37,10 @@
 
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
 	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
-	/** What a step's button opens: its description, when it has one, and its picture. */
 	const controls = (step) => [has(step.description) && detailsId(step), pictureId(step)].filter(Boolean).join(' ');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
-	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -103,42 +101,161 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
 	:where(.tour--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--tour-rule: var(--so-color-border);
+		--tour-muted: var(--so-color-muted);
+		--tour-kicker: var(--so-color-brand);
 	}
 	:where(.tour--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--tour-rule: var(--so-color-border);
+		--tour-muted: var(--so-color-muted);
+		--tour-kicker: var(--so-color-brand);
 	}
 	:where(.tour--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--tour-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--tour-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--tour-kicker: var(--so-color-accent);
 	}
+
+	.tour {
+		padding-block: var(--so-space-section);
+	}
+	.tour__inner {
+		display: grid;
+		row-gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.tour__intro {
+		display: grid;
+		justify-items: start;
+		row-gap: var(--so-space-xs);
+		max-width: 44rem;
+	}
+	.tour__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--tour-kicker);
+	}
+	.tour__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.tour__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		max-width: 34em;
+		margin-block-start: var(--so-space-xs);
+	}
+
 	/*
-	 * The Steps and picture part's split: how many of twelve columns the steps take beside the picture. Plainly: side
-	 * by side from tablet up, each its share of what the gap leaves; stacked below.
+	 * The Layout's split: how many of twelve columns the steps take beside the picture. Stacked below tablet; from
+	 * there, each takes its share of what the gap leaves.
 	 */
-	:where(.tour__layout) {
+	.tour__layout {
 		--tour-split: 6;
+		display: grid;
+		row-gap: var(--so-space-xl);
 	}
+	.tour__steps {
+		counter-reset: tour;
+		min-width: 0;
+		border-block-end: 1px solid var(--tour-rule);
+	}
+	.tour__step {
+		counter-increment: tour;
+		min-width: 0;
+		padding-inline-start: 3rem;
+		border-block-start: 1px solid var(--tour-rule);
+	}
+	/* The open step takes the strong rule above it. */
+	.tour__step:where(:has(:global([aria-expanded='true']))) {
+		border-block-start-color: currentColor;
+	}
+	:where(.tour__step) :global(.tour__trigger) {
+		position: relative;
+		display: flex;
+		align-items: center;
+		width: 100%;
+		min-height: 3.25rem;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-align: start;
+		color: var(--tour-muted);
+	}
+	:where(.tour__step) :global(.tour__trigger:where([aria-expanded='true'])) {
+		color: inherit;
+	}
+	/* The number sits in the padding at the step's start. */
+	:where(.tour__step) :global(.tour__trigger)::before {
+		content: counter(tour);
+		position: absolute;
+		inset-inline-start: -3rem;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		font-variant-numeric: tabular-nums;
+	}
+	:where(.tour__step) :global(.tour__trigger:where([aria-expanded='true']))::before {
+		color: var(--tour-kicker);
+	}
+	.tour__text {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		max-width: 28em;
+		margin-block-end: var(--so-space-md);
+	}
+	.tour__stage {
+		min-width: 0;
+	}
+	.tour__figure {
+		margin: 0;
+	}
+	:where(.tour__figure) :global(.tour__picture) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+
 	@media (min-width: 768px) {
-		:where(.tour__layout) {
+		.tour__layout {
 			display: flex;
+			align-items: flex-start;
+			column-gap: var(--so-grid-gutter);
 		}
-		:where(.tour__layout > .tour__steps) {
+		:where(.tour__layout) > .tour__steps {
 			flex: var(--tour-split) 1 0;
-			min-width: 0;
 		}
-		:where(.tour__layout > .tour__stage) {
+		:where(.tour__layout) > .tour__stage {
 			flex: calc(12 - var(--tour-split)) 1 0;
-			min-width: 0;
 		}
 	}
 </style>

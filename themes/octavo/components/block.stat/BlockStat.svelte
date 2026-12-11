@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Stat, plain: a description list whose term says what is counted and whose description is the figure with its
-	 * unit, then a footnote on where the figure comes from. Its tone is a modifier class for the theme to design, and it
-	 * has nothing around it for the column, slot or design it is placed in. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Stat. The move: one large sans figure under a hairline, its label above it in muted small sans and its
+	 * footnote below, so a row of them reads as a ruled table of figures. Tabular numerals; a unit sits on the
+	 * baseline beside the figure, smaller and muted. No box, no icon.
 	 */
 	import { has } from '../runtime/util.js';
 
@@ -43,12 +42,17 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.stat) {
+		--stat-muted: var(--so-color-muted);
+	}
+	.stat {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		border-block-start: var(--so-border-default);
+		padding-block-start: var(--so-space-sm);
+	}
 	:where(.stat--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -56,9 +60,57 @@
 	:where(.stat--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		padding: var(--so-space-sm) var(--so-space-md) var(--so-space-md);
 	}
 	:where(.stat--tone-inverse) {
+		--stat-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		padding: var(--so-space-sm) var(--so-space-md) var(--so-space-md);
+	}
+	.stat__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		margin: 0;
+	}
+	.stat__label {
+		max-width: 32ch;
+		color: var(--stat-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.stat__reading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		margin: 0;
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+	.stat__value {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+	}
+	.stat__unit {
+		color: var(--stat-muted);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-small-weight);
+	}
+	.stat__footnote {
+		max-width: 40ch;
+		color: var(--stat-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
 	}
 </style>

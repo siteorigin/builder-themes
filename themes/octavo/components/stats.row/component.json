@@ -1,8 +1,8 @@
 {
 	"componentId": "stats.row",
 	"contractVersion": 1,
-	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"name": "Ruled figures",
+	"description": "Large sans figures, each with a small muted label and an optional line of context, ruled by a hairline, under an optional heading and with an optional note on where the figures come from.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "The magazine in figures",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
+			"default": "A few facts about how we work",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,7 +72,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
+					"default": "12",
 					"sampleDefault": true
 				},
 				"unit": {
@@ -95,31 +95,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
+					"value": "4",
 					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"label": "Issues a year",
+					"context": "Spring, summer, autumn and winter"
 				},
 				{
 					"id": "item-2",
-					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"value": "96",
+					"unit": "pages",
+					"label": "In each printed issue",
+					"context": "Stitched, on uncoated paper"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
-					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"value": "1",
+					"unit": "email",
+					"label": "A week, on Fridays",
+					"context": "Sent in the morning, never twice"
 				},
 				{
 					"id": "item-4",
-					"value": "4",
+					"value": "0",
 					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"label": "Ads inside articles",
+					"context": "The magazine is paid for by its members"
 				}
 			],
 			"max": 8,
@@ -129,7 +129,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "These are the magazine’s working numbers, not audience figures.",
 			"multiline": true,
 			"sampleDefault": true
 		}

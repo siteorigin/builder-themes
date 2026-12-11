@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
-	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"name": "Ruled plans",
+	"description": "Simple static plans as hairline columns with features and a button, the recommended plan marked by its label and a heavier rule. Rows align across plans. There is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -17,12 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Membership",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Three ways to support the magazine",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Membership pays for the reporting, the printing and the postage. Join at the level that suits you, and change it whenever you like.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -72,7 +73,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
+					"default": "Plan name",
 					"sampleDefault": true
 				},
 				"pricePrefix": {
@@ -109,7 +110,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label such as “Recommended”. A plan with a label is the recommended one: it takes the heavier rule and the primary button."
 				},
 				"features": {
 					"type": "richtext",
@@ -147,10 +148,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "Reader",
+					"price": "Free",
+					"period": "",
+					"description": "Read everything online, and get the Friday letter if you want it.",
 					"badge": "",
 					"features": [
 						{
@@ -158,34 +159,36 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Every article, free to read"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "The full archive, back to the first issue"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "The Friday letter, if you ask for it"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Start reading",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
+					"name": "Member",
+					"price": "$6",
 					"period": "per month",
-					"description": "A sentence or two about the second plan.",
+					"description": "Print copies by post, and a say in what we cover next.",
 					"badge": "Recommended",
 					"features": [
 						{
@@ -193,39 +196,41 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Everything in Reader"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Four printed issues a year, posted to you"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "A monthly letter from the editors"
 									}
 								],
 								[
 									{
-										"text": "Fourth feature"
+										"text": "A vote on the themes for next year"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Become a member",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"name": "Patron",
+					"price": "$18",
+					"period": "per month",
+					"description": "For readers who want to fund more of the reporting.",
 					"badge": "",
 					"features": [
 						{
@@ -233,27 +238,29 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Everything in Member"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Two extra copies of each issue to give away"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Your name in the colophon, if you want it"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Become a patron",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
-					}
+					},
+					"pricePrefix": "",
+					"priceNote": ""
 				}
 			],
 			"max": 6,
@@ -480,8 +487,6 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius",
-				"shadow",
 				"paddingBlock",
 				"paddingInline",
 				"gap",

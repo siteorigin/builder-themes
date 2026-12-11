@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "A closing ruled panel: an eyebrow, a heading, a line of copy, one primary button and an optional text link, set against the start edge.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -19,14 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Field Notes Quarterly",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A closing line that asks for the next step",
+			"default": "Four issues a year, sent when they are ready",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what happens when someone gets in touch.",
+			"default": "Each issue gathers six essays on everyday design and the places we live in. Start with the current one, or read back through the archive.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -159,7 +159,7 @@
 							"label": {
 								"$prop": "primaryLabel"
 							},
-							"appearance": "light",
+							"appearance": "primary",
 							"when": {
 								"$prop": "primaryLabel"
 							}
@@ -287,7 +287,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Brand panel"
+					"label": "Ruled panel"
 				},
 				"muted": {
 					"label": "Soft panel"
@@ -300,15 +300,141 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "default",
+			"default": "start",
 			"options": {
-				"default": {
-					"label": "Centred"
-				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "Stacked"
+				},
+				"row": {
+					"label": "Action beside the copy"
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"cta",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"cta__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"cta__panel"
+						],
+						"part": "panel",
+						"rules": {
+							"tone-muted": {
+								"background": {
+									"token": "color.surface-alt"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-inverse": {
+								"background": {
+									"token": "color.inverse"
+								},
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"cta__copy"
+								],
+								"part": "content",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"cta__eyebrow"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"cta__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"cta__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

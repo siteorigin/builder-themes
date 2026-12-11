@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Feature card, plain: a picture, or an icon when there is none, then a title with an optional badge, a short
-	 * description and an optional link. Its tone is a modifier class for the theme to design, and it has nothing around
-	 * it for the column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Feature note. The move: a short ruled note, a hairline over a small sans title and serif text, so a few of them
+	 * set side by side read as numbered-list marginalia rather than cards. No box, no badge pill, no icon in a tile:
+	 * an icon is a plain glyph in the brand colour, a picture is a 3:2 frame with square corners. Its tone is a
+	 * modifier class: the soft and dark tones paint a ground and give the note its padding.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -52,12 +52,20 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.feature) {
+		--feature-muted: var(--so-color-muted);
+	}
+	.feature {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		border-block-start: var(--so-border-default);
+		padding-block-start: var(--so-space-sm);
+	}
+	/* Each tone paints its ground at no specificity (the base stylesheet reads the tone class to colour links and
+	   buttons for it). The soft and dark grounds are padded; the default is a note on the page itself. */
 	:where(.feature--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -65,9 +73,52 @@
 	:where(.feature--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		padding: var(--so-space-sm) var(--so-space-md) var(--so-space-md);
 	}
 	:where(.feature--tone-inverse) {
+		--feature-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		padding: var(--so-space-sm) var(--so-space-md) var(--so-space-md);
+	}
+	:where(.feature) :global(.feature__image) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.feature) :global(.feature__icon) {
+		width: 1.5rem;
+		height: 1.5rem;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.feature__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		max-width: 32ch;
+	}
+	.feature__badge {
+		color: var(--feature-muted);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.feature__description {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		max-width: 44ch;
+	}
+	/* The link is drawn by a runtime component, so it is reached through :global. A 44 px target; the padding is taken back
+	   from the gap above so the link sits where its text does. */
+	:where(.feature) :global(.feature__link) {
+		padding-block: var(--so-space-sm);
+		margin-block: calc(var(--so-space-xs) * -1);
 	}
 </style>

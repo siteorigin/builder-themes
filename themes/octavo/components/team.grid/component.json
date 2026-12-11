@@ -2,15 +2,20 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "People as ruled cells: a square portrait (a quiet placeholder where others have one), name, role in small type and a short biography, with an optional profile link, in two to four columns by width. Use for a publication's contributors, a podcast's guests, an author's collaborators or an about page's team. Works with no portraits at all.",
 	"category": "social-proof",
 	"tags": [
 		"team",
 		"people",
+		"contributors",
+		"guests",
+		"authors",
 		"staff",
 		"about",
-		"founders",
-		"employees"
+		"writers",
+		"editors",
+		"hosts",
+		"biography"
 	],
 	"icon": "users",
 	"properties": {
@@ -22,8 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "Contributors"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "The people who write, photograph and draw for Field Notes Quarterly.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -91,7 +95,7 @@
 				},
 				"bio": {
 					"type": "string",
-					"label": "Bio",
+					"label": "Biography",
 					"default": "",
 					"multiline": true
 				},
@@ -112,9 +116,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Nell Okafor",
+					"role": "Features editor",
+					"bio": "Edits the long pieces and writes about the places people wait.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +130,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Tomas Reyes",
+					"role": "Writer",
+					"bio": "Writes about signs, kerbs and the small decisions built into streets.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +144,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Dara Quill",
+					"role": "Illustrator",
+					"bio": "Draws the maps and plans that run beside each feature.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -318,7 +322,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "People",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -330,7 +334,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Person",
 			"styleControls": [
 				"background",
 				"border",
@@ -339,9 +343,6 @@
 				"paddingBlock",
 				"paddingInline",
 				"gap",
-				"translateX",
-				"translateY",
-				"scale",
 				"transition",
 				"transitionDuration",
 				"transitionEasing"

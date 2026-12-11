@@ -1,22 +1,26 @@
 <script>
 	/**
-	 * Schedule, plain: an eyebrow, a heading and supporting copy, then the items in the author's order, each with its
-	 * time, title, details and place, grouped under their day, and a button after them. Its tone options are
-	 * modifier classes for the theme to design. It keeps the contract and
-	 * carries no design: redesign it in the theme's own language.
+	 * Schedule, Octavo's way. The move: a dated, ruled list with a fixed date column. Each row sets a date block (a small
+	 * uppercase month over a large tabular day, the year under it) in a fixed-width start column, the title with its place
+	 * and time beside it, and the row's status (Upcoming, Past or Sold out, always in words) with an optional link at the
+	 * end. A past row is quieter than an upcoming one. A row with no date shows its time in the start column instead, so
+	 * the same list serves a day's programme: runs of items that name the same day sit under it as a heading.
 	 *
-	 * Each run of items that name the same day is listed under it, in the author's order; items that name none run under
-	 * no heading. Each item's time comes first in it, so it is read before its title.
+	 * Used for an author's appearances, a publication's calendar or an event's programme. Dates are written
+	 * YYYY-MM-DD; the month is named in the page's language once the page is live (English until then).
 	 */
-	import { has } from '../runtime/util.js';
+	import { has, isDate } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'Schedule',
+		heading = 'Appearances',
 		headingLevel = 'h2',
-		lead = 'A sentence on what the schedule covers and where it happens.',
+		lead = 'Readings, talks and signings, listed as they are confirmed.',
 		items,
+		upcomingLabel = 'Upcoming',
+		pastLabel = 'Past',
+		soldOutLabel = 'Sold out',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -33,6 +37,28 @@
 	const dayHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
+	/** The page's language, once the page is live: server-rendered pages name the month in English until then. */
+	let locale = $state('en');
+	$effect(() => {
+		locale = document.documentElement.lang || 'en';
+	});
+	const monthName = $derived.by(() => {
+		let format;
+		try {
+			format = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
+		} catch {
+			format = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
+		}
+		return (date) => format.format(new Date(Date.UTC(2000, Number(date.slice(5, 7)) - 1, 1)));
+	});
+	/** An item's date as its parts, or null when it has none (or none a calendar knows). */
+	const stamp = (item) => {
+		const date = words(item?.date).slice(0, 10);
+		return isDate(date) ? { date, month: monthName(date), day: String(Number(date.slice(8, 10))), year: date.slice(0, 4) } : null;
+	};
+	/** The words of an item's status, or '' for none. They are structural text: a row never says it by colour alone. */
+	const statusOf = (item) => ({ upcoming: words(upcomingLabel), past: words(pastLabel), 'sold-out': words(soldOutLabel) })[item?.status] ?? '';
+	const worded = (item) => has(words(item?.time)) || has(words(item?.title)) || has(words(item?.details)) || has(words(item?.place)) || !!stamp(item);
 	/**
 	 * The items in the author's order, in runs of the same day ("Saturday" and " saturday" are one, spelt as the run's
 	 * first item has it), each run under its day's heading. A day that comes back after another starts a run of its own,
@@ -42,7 +68,7 @@
 	const days = $derived.by(() => {
 		const runs = [];
 		for (const item of Array.isArray(items) ? items : []) {
-			if (!has(words(item?.time)) && !has(words(item?.title)) && !has(words(item?.details)) && !has(words(item?.place))) continue;
+			if (!worded(item)) continue;
 			const label = words(item.day);
 			const last = runs.at(-1);
 			if (last && last.key === label.toLowerCase()) last.items.push(item);
@@ -56,7 +82,7 @@
 	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['schedule__inner', so_o?.container]}>
+	<div class={['schedule__inner', hasIntro && 'schedule__inner--rail', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['schedule__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
@@ -75,12 +101,39 @@
 						{/if}
 						<ol class="schedule__items" role="list">
 							{#each day.items as item (item.id)}
-								<li class={['schedule__item', so_o?.item]}>
-									<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
-									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
-									{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
-									{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
-									{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
+								{@const when = stamp(item)}
+								{@const status = statusOf(item)}
+								<li class={['schedule__item', item.status === 'past' && 'schedule__item--past', item.status === 'sold-out' && 'schedule__item--sold-out', so_o?.item]}>
+									{#if when}
+										<p class={['schedule__date', so_o?.date]}>
+											<time class="schedule__stamp" datetime={when.date}>
+												<span class="schedule__month">{when.month}</span>
+												<span class="schedule__day-number">{when.day}</span>
+												<span class="schedule__year">{when.year}</span>
+											</time>
+										</p>
+									{:else if has(words(item.time))}
+										<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
+										<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>
+									{/if}
+									<div class="schedule__main">
+										{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
+										{#if has(words(item.place)) || (when && has(words(item.time)))}
+											<p class="schedule__meta">
+												{#if has(words(item.place))}<span data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</span>{/if}
+												{#if when && has(words(item.time))}<span class={['schedule__time', 'schedule__time--meta', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></span>{/if}
+											</p>
+										{/if}
+										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+									</div>
+									{#if has(status) || has(words(item.linkLabel))}
+										<div class="schedule__aside">
+											{#if has(status)}<p class={['schedule__status', so_o?.status]}>{status}</p>{/if}
+											{#if has(words(item.linkLabel))}
+												<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['schedule__link', so_o?.link]}>{item.linkLabel}</SoLink>
+											{/if}
+										</div>
+									{/if}
 								</li>
 							{/each}
 						</ol>
@@ -95,22 +148,278 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.schedule--tone-default) {
+	.schedule {
+		container-type: inline-size;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.schedule--tone-muted) {
+	.schedule:where(.schedule--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.schedule--tone-inverse) {
+	.schedule:where(.schedule--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.schedule__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.schedule__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 30em;
+		min-width: 0;
+	}
+	.schedule__eyebrow {
+		margin: 0 0 calc(var(--so-space-2xs) * -1);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+	}
+	:where(.schedule--tone-inverse) .schedule__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.schedule__heading {
+		margin: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.schedule__lead {
+		margin: 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.schedule--tone-inverse) .schedule__lead {
+		color: var(--so-color-on-inverse);
+	}
+
+	.schedule__body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xl);
+		min-width: 0;
+	}
+	.schedule__day {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		align-self: stretch;
+	}
+	/* A run of days: a small tracked label above its rows. */
+	.schedule__day-heading {
+		margin: 0;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+	}
+	:where(.schedule--tone-inverse) .schedule__day-heading {
+		color: var(--so-color-on-inverse);
+	}
+
+	/* One strong rule above the rows, a hairline under each. */
+	.schedule__items {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid currentColor;
+	}
+	.schedule__item {
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		row-gap: var(--so-space-sm);
+		align-items: start;
+		padding-block: var(--so-space-lg);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	}
+
+	/* The date block: month over day over year, in the fixed start column, set in tabular figures. */
+	.schedule__date {
+		grid-column: 1;
+		margin: 0;
+	}
+	.schedule__stamp {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		font-variant-numeric: tabular-nums;
+	}
+	.schedule__month {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+	}
+	.schedule__day-number {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: 1;
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.schedule__year {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.schedule--tone-inverse) .schedule__month,
+	:where(.schedule--tone-inverse) .schedule__year {
+		color: var(--so-color-on-inverse);
+	}
+	/* With no date, the time takes the start column. */
+	.schedule__time {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+		font-variant-numeric: tabular-nums;
+	}
+	:where(.schedule__item) > .schedule__time {
+		grid-column: 1;
+	}
+
+	.schedule__main {
+		grid-column: 2;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	.schedule__title {
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform);
+	}
+	.schedule__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--so-space-sm);
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.schedule--tone-inverse) .schedule__meta {
+		color: var(--so-color-on-inverse);
+	}
+	.schedule__time--meta {
+		font-weight: var(--so-text-small-weight);
+	}
+	.schedule__details {
+		margin: var(--so-space-2xs) 0 0;
+		max-width: 34em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-body-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.schedule--tone-inverse) .schedule__details {
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The status is words, never colour alone; the link follows it. Under the title on a phone, at the end beside it. */
+	.schedule__aside {
+		grid-column: 2;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs) var(--so-space-lg);
+		min-width: 0;
+	}
+	.schedule__status {
+		margin: 0;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.schedule__item--past) .schedule__status,
+	:where(.schedule__item--sold-out) .schedule__status {
+		color: var(--so-color-muted);
+	}
+	:where(.schedule--tone-inverse .schedule__item--past) .schedule__status,
+	:where(.schedule--tone-inverse .schedule__item--sold-out) .schedule__status {
+		color: var(--so-color-on-inverse);
+	}
+	:where(.schedule__aside) :global(.schedule__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+
+	/* A past row is quieter: its title and day step back to the muted tone. Its words, status and date remain. */
+	:where(.schedule__item--past) .schedule__title,
+	:where(.schedule__item--past) .schedule__day-number {
+		color: var(--so-color-muted);
+	}
+	:where(.schedule--tone-inverse .schedule__item--past) .schedule__title,
+	:where(.schedule--tone-inverse .schedule__item--past) .schedule__day-number {
+		color: var(--so-color-on-inverse);
+	}
+
+	/* From a tablet-wide section up: the status and link move to the end of the row, in a column of their own. */
+	@container (min-width: 36rem) {
+		.schedule__item {
+			grid-template-columns: 5.5rem minmax(0, 1fr) minmax(7rem, auto);
+			column-gap: var(--so-space-lg);
+		}
+		.schedule__aside {
+			grid-column: 3;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: var(--so-space-2xs);
+		}
+	}
+	/* Wide, with an introduction: the heading sits in a rail beside the list. */
+	@container (min-width: 60rem) {
+		.schedule__inner:where(.schedule__inner--rail) {
+			display: grid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.schedule__intro {
+			grid-column: 1 / span 4;
+		}
+		.schedule__body {
+			grid-column: 6 / -1;
+		}
 	}
 </style>

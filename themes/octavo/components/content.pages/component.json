@@ -2,20 +2,24 @@
 	"componentId": "content.pages",
 	"contractVersion": 1,
 	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"description": "A directory of this site's pages as ruled rows, in the order you choose, in one column or two. Each row shows its page's title (the link), a line of description and a trailing arrow, plus its sharing image as a small thumbnail unless you give it its own. Use for a contents list, a topic or section index, back issues, services, guides or any directory of pages.",
 	"category": "content",
 	"tags": [
-		"portfolio",
-		"projects",
-		"case study",
-		"case studies",
 		"directory",
 		"index",
+		"contents",
 		"page list",
 		"pages",
-		"work",
-		"teasers",
-		"listing"
+		"archive",
+		"topics",
+		"guides",
+		"sections",
+		"listing",
+		"table of contents",
+		"portfolio",
+		"projects",
+		"case studies",
+		"teasers"
 	],
 	"icon": "layout-list",
 	"properties": {
@@ -169,40 +173,31 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-item",
+									"id": "card",
 									"tag": "li",
 									"when": {
-										"$item": "pageLink"
+										"$item": "title"
 									},
 									"children": [
 										{
-											"kind": "element",
-											"id": "card",
-											"tag": "div",
-											"when": {
+											"kind": "link",
+											"id": "cardTitle",
+											"link": {
+												"$item": "pageLink"
+											},
+											"label": {
 												"$item": "title"
 											},
-											"children": [
-												{
-													"kind": "link",
-													"id": "cardTitle",
-													"link": {
-														"$item": "pageLink"
-													},
-													"label": {
-														"$item": "title"
-													},
-													"appearance": "plain"
-												},
-												{
-													"kind": "text",
-													"id": "cardText",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
-												}
-											]
+											"appearance": "plain",
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "cardText",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
 										}
 									]
 								}
@@ -259,7 +254,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Rows",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
@@ -271,7 +266,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Row",
 			"styleControls": [
 				"background",
 				"border",
@@ -280,9 +275,6 @@
 				"paddingBlock",
 				"paddingInline",
 				"gap",
-				"translateX",
-				"translateY",
-				"scale",
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
@@ -290,7 +282,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card image",
+			"label": "Thumbnail",
 			"styleControls": [
 				"aspectRatio",
 				"radius",
@@ -303,7 +295,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Title",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -311,7 +303,7 @@
 		},
 		"cardText": {
 			"nodeId": "cardText",
-			"label": "Card description",
+			"label": "Description",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -341,7 +333,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "One column"
 				},
 				"two-columns": {
 					"label": "Two columns"

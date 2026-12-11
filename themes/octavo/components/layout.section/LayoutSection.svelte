@@ -1,8 +1,10 @@
 <script>
 	/**
-	 * Section, plain: an empty band with one content area for an author's own headings, text, pictures and components.
-	 * Its options (tone, spacing, width, height and where the content sits) are modifier classes on the section for
-	 * the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Section, Octavo: an empty band with one slot for anything.
+	 * The one strong move: it is just a measure and a rhythm. The content hangs from the start edge of the publication's
+	 * 1240 px column (or the 720 px reading column, which starts on the same edge, or the full width), and the tone,
+	 * spacing, height and position options set the room around it. It paints a ground only for Soft background, Dark
+	 * and Brand, and never a card.
 	 */
 	let {
 		variant_tone = 'default',
@@ -42,12 +44,7 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground from the core tokens; the base stylesheet gives links and buttons that ground's colours. */
 	:where(.section--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -63,5 +60,57 @@
 	:where(.section--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+
+	/* The room above and below: the theme's section rhythm, tighter, looser, or none (a band that sits flush). */
+	.section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		padding-block: var(--so-space-section);
+	}
+	.section:where(.section--spacing-compact) {
+		padding-block: var(--so-space-xl);
+	}
+	.section:where(.section--spacing-spacious) {
+		padding-block: calc(var(--so-space-section) * 1.5);
+	}
+	.section:where(.section--spacing-none) {
+		padding-block: 0;
+	}
+
+	/* A band taller than its content places it at the top, the middle or the bottom. */
+	.section:where(.section--height-medium) {
+		min-block-size: min(28rem, 70svh);
+	}
+	.section:where(.section--height-tall) {
+		min-block-size: min(44rem, 90svh);
+	}
+	.section:where(.section--height-screen) {
+		min-block-size: 100svh;
+	}
+	.section:where(.section--position-center) {
+		align-content: center;
+	}
+	.section:where(.section--position-end) {
+		align-content: end;
+	}
+
+	/* The content: the publication's column, hung from its start edge, with the page's gutter at each side. */
+	.section__container {
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The reading width starts on the same edge as the column does, so a reading section lines up with the rest. */
+	:where(.section--width-reading) .section__container {
+		max-inline-size: calc(var(--so-container-reading) + 2 * var(--so-container-gutter));
+		margin-inline-start: max(0px, calc((100% - var(--so-container-content) - 2 * var(--so-container-gutter)) / 2));
+		margin-inline-end: auto;
+	}
+	:where(.section--width-full) .section__container {
+		max-inline-size: none;
+		padding-inline: 0;
 	}
 </style>

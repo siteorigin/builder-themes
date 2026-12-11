@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
-	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"name": "Ruled rate card",
+	"description": "A price list as ruled rows: each category hangs from a strong rule, rows carry a name, a short description, small plain badges and a price aligned in one right-hand column. Use it for subscriptions, back issues, services or any list of priced things.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -25,12 +25,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Subscribe",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Prices"
+			"default": "Subscriptions and back issues",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on how prices are set and what they include.",
+			"default": "Every price includes postage. These are sample prices to replace with your own.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -111,51 +113,43 @@
 			"default": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"category": "Subscriptions",
+					"name": "One year, digital",
+					"price": "$24",
+					"description": "Four issues and the Friday letter, as web pages and a download.",
+					"tags": "Digital"
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"category": "Subscriptions",
+					"name": "One year, print and digital",
+					"price": "$48",
+					"description": "Four printed issues posted to you, with everything in the digital year.",
+					"tags": "Print, Digital"
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$30",
-					"description": "A sentence or two about the third item.",
-					"tags": ""
+					"category": "Subscriptions",
+					"name": "Two years, print and digital",
+					"price": "$88",
+					"description": "Eight printed issues, and two years of the Friday letter.",
+					"tags": "Print, Digital"
 				},
 				{
 					"id": "item-4",
-					"category": "Second group",
-					"name": "Fourth item",
-					"price": "$40",
-					"description": "A sentence or two about the fourth item.",
-					"tags": ""
+					"category": "Back issues",
+					"name": "Single issue, print",
+					"price": "$14",
+					"description": "Posted within a week, while stocks last.",
+					"tags": "Print"
 				},
 				{
 					"id": "item-5",
-					"category": "Second group",
-					"name": "Fifth item",
-					"price": "$50",
-					"description": "A sentence or two about the fifth item.",
-					"tags": ""
-				},
-				{
-					"id": "item-6",
-					"category": "Second group",
-					"name": "Sixth item",
-					"price": "By quote",
-					"description": "A sentence or two about the sixth item.",
-					"tags": ""
+					"category": "Back issues",
+					"name": "Single issue, digital",
+					"price": "$6",
+					"description": "A download link by email, in a few minutes.",
+					"tags": "Digital"
 				}
 			],
 			"max": 100,
@@ -165,9 +159,10 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "",
+			"default": "Sample prices only.",
 			"multiline": true,
-			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [

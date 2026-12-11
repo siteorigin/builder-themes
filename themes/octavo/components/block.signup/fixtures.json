@@ -4,13 +4,80 @@
 			"endpoint": "https://forms.example.com/f/sample"
 		}
 	},
+	"unconnected": {
+		"props": {}
+	},
+	"soft": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"eyebrow": "Newsletter"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"eyebrow": "Newsletter"
+		}
+	},
+	"dark-extra-fields": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			]
+		}
+	},
 	"name-and-email": {
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Name", "name": "name", "type": "text", "required": false, "placeholder": "" },
-				{ "id": "field-2", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" },
-				{ "id": "field-3", "label": "A checkbox the visitor may tick", "name": "optional-checkbox", "type": "checkbox", "required": false }
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "Send me the print edition's announcements too",
+					"name": "print",
+					"type": "checkbox",
+					"required": false
+				}
 			]
 		}
 	},
@@ -18,31 +85,65 @@
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+				{
+					"id": "field-1",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
 				{
 					"id": "field-2",
-					"label": "Any number of choices",
+					"label": "Topics I would like to read about",
 					"name": "topics",
 					"type": "checkboxes",
 					"required": false,
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "Places",
+							"value": "places"
+						},
+						{
+							"id": "choice-2",
+							"label": "Everyday objects",
+							"value": "objects"
+						},
+						{
+							"id": "choice-3",
+							"label": "Typography",
+							"value": "typography"
+						}
 					]
 				},
 				{
 					"id": "field-3",
-					"label": "A dropdown",
-					"name": "dropdown",
+					"label": "Frequency",
+					"name": "frequency",
 					"type": "select",
 					"required": true,
 					"placeholder": "",
 					"options": [
-						{ "id": "choice-1", "label": "The first choice", "value": "first" },
-						{ "id": "choice-2", "label": "The second choice", "value": "second" }
+						{
+							"id": "choice-1",
+							"label": "Every Friday",
+							"value": "weekly"
+						},
+						{
+							"id": "choice-2",
+							"label": "Once a month",
+							"value": "monthly"
+						}
 					]
 				},
-				{ "id": "field-4", "label": "Page", "name": "page", "type": "hidden", "value": "" }
+				{
+					"id": "field-4",
+					"label": "Page",
+					"name": "page",
+					"type": "hidden",
+					"value": ""
+				}
 			]
 		}
 	},
@@ -53,23 +154,40 @@
 				{
 					"type": "p",
 					"spans": [
-						{ "text": "A line on how the address is used, with a link to the " },
-						{ "text": "privacy policy", "link": { "type": "url", "target": "https://example.com/privacy" } },
-						{ "text": "." }
+						{
+							"text": "Your address is used only to send this newsletter. Read the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
 					]
 				}
 			],
-			"successMessage": "A sentence that says the signup went through and what happens next."
+			"successMessage": "You are subscribed. The next issue arrives on Friday."
 		}
 	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "A short label that runs longer than most",
 			"heading": "A much longer heading that runs over two or three lines in a narrow column, to show how the block holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"lead": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "The email address the updates should go to, written in full", "name": "email", "type": "email", "required": true, "placeholder": "A placeholder long enough to run past the end of the field" }
+				{
+					"id": "field-1",
+					"label": "The email address the updates should go to, written in full",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "A placeholder long enough to run past the end of the field"
+				}
 			],
 			"submitLabel": "A send button with a much longer label"
 		}
@@ -79,15 +197,65 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": "",
+			"privacyNotice": [],
 			"endpoint": "https://forms.example.com/f/sample"
+		}
+	},
+	"no-privacy-notice": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": []
 		}
 	},
 	"question-without-choices": {
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample",
 			"fields": [
-				{ "id": "field-1", "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
-				{ "id": "field-2", "label": "A question with nothing to choose", "name": "question", "type": "choice", "required": false, "options": [] }
+				{
+					"id": "field-1",
+					"label": "Email address",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "A question with nothing to choose",
+					"name": "question",
+					"type": "choice",
+					"required": false,
+					"options": []
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"heading": "مفيد أيام الجمعة",
+			"lead": "رسالة قصيرة كل جمعة: ثلاثة أشياء تستحق المعرفة عن التصميم اليومي والأماكن.",
+			"submitLabel": "اشترك",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم عنوانك لإرسال هذه النشرة فقط."
+						}
+					]
+				}
 			]
 		}
 	}

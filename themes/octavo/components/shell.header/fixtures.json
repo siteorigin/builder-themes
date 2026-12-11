@@ -4,68 +4,68 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Latest",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/latest"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Topics",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/topics"
 					}
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "Objects",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/first"
+						"target": "https://example.com/objects"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
-					"label": "Second service",
+					"label": "Streets",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/second"
+						"target": "https://example.com/streets"
 					},
 					"sub": true
 				},
 				{
 					"id": "n5",
-					"label": "Third service",
+					"label": "Interiors",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/third"
+						"target": "https://example.com/interiors"
 					},
 					"sub": true
 				},
 				{
 					"id": "n6",
-					"label": "Work",
+					"label": "Contributors",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/contributors"
 					}
 				},
 				{
 					"id": "n7",
-					"label": "Contact",
+					"label": "About",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/about"
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/subscribe"
 			}
 		}
 	},
@@ -74,7 +74,7 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "A link with no page yet",
+					"label": "Topics",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -82,28 +82,28 @@
 				},
 				{
 					"id": "n2",
-					"label": "First page under it",
+					"label": "Objects",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/first"
+						"target": "https://example.com/objects"
 					},
 					"sub": true
 				},
 				{
 					"id": "n3",
-					"label": "Second page under it",
+					"label": "Streets",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/second"
+						"target": "https://example.com/streets"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
-					"label": "Contact",
+					"label": "About",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/about"
 					}
 				}
 			]
@@ -114,23 +114,23 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Latest",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/latest"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Topics",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/topics"
 					}
 				},
 				{
 					"id": "n3",
-					"label": "This page",
+					"label": "Objects (this page)",
 					"link": {
 						"type": "page",
 						"target": "pg_capture3"
@@ -139,61 +139,74 @@
 				},
 				{
 					"id": "n4",
-					"label": "Another service",
+					"label": "Streets",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/another"
+						"target": "https://example.com/streets"
 					},
 					"sub": true
 				},
 				{
 					"id": "n5",
-					"label": "Contact",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/contact"
-					}
-				}
-			]
-		}
-	},
-	"notice": {
-		"props": {
-			"notice": "A short notice shown on every page, such as a closure or new opening hours.",
-			"noticeLabel": "More details",
-			"noticeLink": {
-				"type": "url",
-				"target": "https://example.com/notice"
-			},
-			"links": [
-				{
-					"id": "n1",
 					"label": "About",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/about"
 					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			}
+		}
+	},
+	"notice": {
+		"props": {
+			"notice": "Issue 14 is out now: ten stories about doors, kerbs and the things between them.",
+			"noticeLabel": "Read it",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/issue-14"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
 				},
 				{
 					"id": "n2",
-					"label": "Contact",
+					"label": "Topics",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/subscribe"
 			}
 		}
 	},
 	"notice-long": {
 		"props": {
-			"notice": "A longer notice that runs to the most the field allows, to show how the header holds two or three lines of it on a phone with its link after.",
-			"noticeLabel": "A longer link label for it",
+			"notice": "A longer notice that runs to the most the field allows, to show how the masthead holds two or three lines of it on a phone with its link after.",
+			"noticeLabel": "A longer link label",
 			"noticeLink": {
 				"type": "url",
 				"target": "https://example.com/notice"
@@ -201,18 +214,18 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Latest",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/latest"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Contact",
+					"label": "Topics",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/topics"
 					}
 				}
 			]
@@ -224,10 +237,10 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "Contact",
+					"label": "Latest",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/latest"
 					}
 				}
 			]
@@ -239,28 +252,38 @@
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Latest",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/latest"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Contact",
+					"label": "Topics",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/topics"
 					}
-				}
-			]
-		}
-	},
-	"secondary-action": {
-		"props": {
-			"links": [
+				},
 				{
-					"id": "n1",
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					}
+				},
+				{
+					"id": "n5",
 					"label": "About",
 					"link": {
 						"type": "url",
@@ -268,20 +291,55 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
-			},
-			"ctaStyle": "secondary"
+				"target": "https://example.com/subscribe"
+			}
+		}
+	},
+	"outlined-action": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				}
+			],
+			"ctaStyle": "secondary",
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			}
 		}
 	},
 	"action-only": {
 		"props": {
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/subscribe"
 			}
 		}
 	},
@@ -289,11 +347,11 @@
 		"props": {
 			"links": [
 				{
-					"id": "n1",
-					"label": "Contact",
+					"id": "n5",
+					"label": "About",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/about"
 					}
 				}
 			]
@@ -301,14 +359,15 @@
 	},
 	"long-copy": {
 		"props": {
-			"siteName": "A much longer site name that runs over two lines on a phone",
+			"siteName": "A much longer publication name that runs over two lines on a phone",
+			"showSearch": true,
 			"links": [
 				{
 					"id": "n1",
 					"label": "A longer link label",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/one"
+						"target": "https://example.com/a-longer-link-label"
 					}
 				},
 				{
@@ -316,7 +375,7 @@
 					"label": "Another longer link label",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/two"
+						"target": "https://example.com/another-longer-link-label"
 					}
 				},
 				{
@@ -324,7 +383,7 @@
 					"label": "A link label long enough to wrap inside its submenu on a phone",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/two/sub"
+						"target": "https://example.com/a-link-label-long-enough-to-wrap-inside-its-submenu-on-a-phone"
 					},
 					"sub": true
 				},
@@ -333,7 +392,7 @@
 					"label": "Third link",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/three"
+						"target": "https://example.com/third-link"
 					}
 				},
 				{
@@ -341,7 +400,7 @@
 					"label": "Fourth link",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/four"
+						"target": "https://example.com/fourth-link"
 					}
 				},
 				{
@@ -349,7 +408,7 @@
 					"label": "Fifth link",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/five"
+						"target": "https://example.com/fifth-link"
 					}
 				},
 				{
@@ -357,7 +416,7 @@
 					"label": "Sixth link",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/six"
+						"target": "https://example.com/sixth-link"
 					}
 				},
 				{
@@ -365,7 +424,7 @@
 					"label": "Seventh link",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/seven"
+						"target": "https://example.com/seventh-link"
 					}
 				},
 				{
@@ -373,7 +432,7 @@
 					"label": "Eighth link",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/eight"
+						"target": "https://example.com/eighth-link"
 					}
 				},
 				{
@@ -381,7 +440,7 @@
 					"label": "Ninth link",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/nine"
+						"target": "https://example.com/ninth-link"
 					}
 				},
 				{
@@ -389,104 +448,238 @@
 					"label": "Tenth link",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/ten"
+						"target": "https://example.com/tenth-link"
 					}
 				}
 			],
-			"ctaLabel": "A longer action label",
+			"ctaLabel": "A longer subscribe label",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/subscribe"
 			}
 		}
 	},
-	"subtle": {
+	"right-to-left": {
+		"props": {
+			"siteName": "دفاتر الميدان",
+			"links": [
+				{
+					"id": "n1",
+					"label": "الأحدث",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "المواضيع",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "الكتّاب",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "الأرشيف",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "عن المنشور",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				}
+			],
+			"ctaLabel": "اشترك",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			}
+		}
+	},
+	"soft": {
 		"props": {
 			"surface": "subtle",
 			"links": [
 				{
 					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					}
+				},
+				{
+					"id": "n5",
 					"label": "About",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/about"
 					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			}
+		}
+	},
+	"white": {
+		"props": {
+			"surface": "surface",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
 				},
 				{
 					"id": "n2",
-					"label": "Contact",
+					"label": "Topics",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Subscribe",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/subscribe"
 			}
 		}
 	},
 	"inverse": {
 		"props": {
 			"surface": "inverse",
-			"notice": "A short notice on a dark header.",
+			"notice": "A short notice on a dark masthead.",
+			"showSearch": true,
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Latest",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/latest"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Topics",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/topics"
 					}
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "Objects",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/first"
+						"target": "https://example.com/objects"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
-					"label": "Contact",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/contact"
-					}
-				}
-			],
-			"ctaLabel": "Main action",
-			"ctaLink": {
-				"type": "url",
-				"target": "https://example.com/action"
-			}
-		}
-	},
-	"not-sticky": {
-		"props": {
-			"sticky": false,
-			"links": [
-				{
-					"id": "n1",
 					"label": "About",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/about"
 					}
 				}
-			]
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			}
+		}
+	},
+	"sticky": {
+		"props": {
+			"sticky": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "Latest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/latest"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Topics",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			}
 		}
 	},
 	"brand-only": {

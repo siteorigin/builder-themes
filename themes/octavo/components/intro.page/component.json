@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "A publication page header: an optional breadcrumb trail, a kicker, a plain title and a serif deck, start-aligned and ruled underneath. It opens inner pages (a topic archive, About, Contributors) without becoming a banner.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -17,13 +17,13 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A title for this page",
+			"default": "What the bus shelter taught the town",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,8 +60,8 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Description",
-			"default": "A sentence that says what this page covers.",
+			"label": "Deck",
+			"default": "A deck says in a sentence or two what the page covers and why it is worth the time.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -69,7 +69,7 @@
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "A small trail of links back up to Home above the kicker (Home / Topics / Objects), from the pages this one sits under. Nothing shows on Home."
 		}
 	},
 	"copyFields": [
@@ -171,18 +171,53 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "muted",
+			"default": "default",
 			"options": {
 				"default": {
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Soft ground"
 				},
 				"inverse": {
 					"label": "Dark"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The header of a topic archive page, with its breadcrumb",
+			"props": {
+				"eyebrow": "Topic",
+				"heading": "Objects",
+				"lead": "Chairs, kettles, door handles and the other things a household touches every day, and the reasons they look the way they do.",
+				"showBreadcrumbs": true
+			}
+		},
+		{
+			"description": "An About page for a small publication",
+			"props": {
+				"eyebrow": "About",
+				"heading": "A small publication about everyday design and places",
+				"lead": "Field Notes Quarterly is written by a handful of contributors and published four times a year."
+			}
+		},
+		{
+			"description": "A newsletter's archive page, with a title alone",
+			"props": {
+				"eyebrow": "",
+				"heading": "Every edition so far",
+				"lead": ""
+			}
+		},
+		{
+			"description": "A podcast's guest list",
+			"props": {
+				"eyebrow": "The Open Notebook",
+				"heading": "Guests",
+				"lead": "The people who have sat down with us, newest first, with the episode each one is in."
+			}
+		}
+	]
 }

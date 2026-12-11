@@ -1,8 +1,8 @@
 {
 	"componentId": "content.steps",
 	"contractVersion": 1,
-	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"name": "Numbered steps",
+	"description": "A process in order: numbered steps hung on a single rule, each with a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -19,13 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "For contributors",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "How a piece gets into the magazine",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -65,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A plain route with no surprises, from the first paragraph to the printed page.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -78,18 +79,19 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "circle-check"
+					"default": "",
+					"description": "Shown in place of the step’s number. Leave it empty to keep the number."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Step title",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the client gets from it.",
+					"default": "Say what happens at this step in a sentence or two.",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -97,27 +99,27 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"icon": "",
+					"title": "Pitch",
+					"description": "Send a paragraph on what you want to look at, and where. We reply within two weeks."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"icon": "",
+					"title": "Go and look",
+					"description": "Spend real time in the place and keep notes, including how long you stayed."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"icon": "",
+					"title": "Draft and edit",
+					"description": "Your editor reads the draft twice and sends back questions, not rewrites."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"icon": "",
+					"title": "Publish",
+					"description": "The piece runs in print and online on the same day, with your notes at the end."
 				}
 			],
 			"max": 6,
@@ -284,11 +286,9 @@
 		},
 		"marker": {
 			"nodeId": "marker",
-			"label": "Marker",
+			"label": "Step number",
 			"styleControls": [
-				"color",
-				"background",
-				"border"
+				"color"
 			],
 			"list": "steps"
 		},

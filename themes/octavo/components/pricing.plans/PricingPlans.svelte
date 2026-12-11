@@ -1,19 +1,21 @@
 <script>
 	/**
-	 * Pricing, plain: an eyebrow, a heading and supporting copy, then a list of plans, each with its name, a badge, a
-	 * description, its price (with the words before and after it), what it includes and an action. The plan with a badge
-	 * is the recommended one: it takes a modifier class and the primary button. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Ruled plans: membership plans as hairline columns, the recommended one marked in words and by a heavier rule.
+	 *
+	 * The strong move: no cards and no shadows. Each plan is a column hung from a rule (the recommended plan from a
+	 * three-times heavier one, with its label above the name), with the same six rows in every column on the grid's own
+	 * rows (a subgrid), so names, prices, features and buttons line up. Prices are tabular figures in the statistic style;
+	 * buttons are the theme's square ones, the recommended plan's the primary.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Membership',
+		heading = 'Three ways to support the magazine',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Membership pays for the reporting, the printing and the postage. Join at the level that suits you, and change it whenever you like.',
 		plans,
 		variant_tone = 'default',
 		so_text,
@@ -25,12 +27,11 @@
 		class: className = ''
 	} = $props();
 
-	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
-	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -75,22 +76,173 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
 	:where(.pricing--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--pricing-rule: var(--so-color-border);
+		--pricing-muted: var(--so-color-muted);
+		--pricing-kicker: var(--so-color-brand);
 	}
 	:where(.pricing--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--pricing-rule: var(--so-color-border);
+		--pricing-muted: var(--so-color-muted);
+		--pricing-kicker: var(--so-color-brand);
 	}
 	:where(.pricing--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--pricing-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--pricing-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--pricing-kicker: var(--so-color-accent);
+	}
+
+	.pricing {
+		padding-block: var(--so-space-section);
+	}
+	.pricing__inner {
+		display: grid;
+		row-gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.pricing__intro {
+		display: grid;
+		justify-items: start;
+		row-gap: var(--so-space-xs);
+		max-width: 44rem;
+	}
+	.pricing__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--pricing-kicker);
+	}
+	.pricing__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.pricing__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		max-width: 34em;
+		margin-block-start: var(--so-space-xs);
+	}
+
+	/* Columns on the site grid's gutter; each plan lays its six rows on the list's rows (subgrid), so names, prices,
+	   features and buttons line up across plans whatever each one holds. The list's own row gap is none. */
+	.pricing__plans {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+		margin-block-end: calc(-1 * var(--so-space-xl));
+	}
+	.pricing__plan {
+		display: grid;
+		grid-row: span 6;
+		grid-template-rows: subgrid;
+		align-content: start;
+		min-width: 0;
+		margin-block-end: var(--so-space-xl);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid currentColor;
+	}
+	/* The recommended plan: its label says so in text, and its rule is the strong one, three times as heavy. */
+	.pricing__plan--featured {
+		border-block-start-width: 3px;
+	}
+	.pricing__badge {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		grid-row: 1;
+		margin-block-end: var(--so-space-xs);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--pricing-kicker);
+	}
+	.pricing__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		grid-row: 2;
+		margin-block-end: var(--so-space-xs);
+		text-transform: var(--so-text-h3-transform);
+	}
+	.pricing__description {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		grid-row: 3;
+		max-width: 28em;
+		margin-block-end: var(--so-space-md);
+		color: var(--pricing-muted);
+	}
+
+	.pricing__price-row {
+		grid-row: 4;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		margin-block-end: var(--so-space-md);
+	}
+	.pricing__price {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+	.pricing__prefix, .pricing__period, .pricing__price-note {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--pricing-muted);
+	}
+	.pricing__price-note {
+		flex-basis: 100%;
+	}
+	:where(.pricing__plan) :global(.pricing__features) {
+		grid-row: 5;
+		margin-block-end: var(--so-space-lg);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	:where(.pricing__plan) :global(.pricing__action) {
+		grid-row: 6;
+		align-self: end;
+		width: 100%;
+	}
+	@media (min-width: 768px) {
+		.pricing__plans {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		}
 	}
 </style>

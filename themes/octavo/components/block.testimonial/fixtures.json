@@ -1,26 +1,80 @@
 {
-	"long-copy": {
-		"props": {
-			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"name": "A longer name for the person quoted",
-			"role": "A longer line on what they had done, running onto a second line on a phone",
-			"sourceLabel": "Where the quote first appeared",
-			"sourceLink": {
-				"type": "url",
-				"target": "https://example.com/source"
-			},
-			"disclosure": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-		}
-	},
-	"no-initials": {
-		"props": {
-			"initials": ""
-		}
-	},
-	"empty": {
-		"props": {
-			"role": "",
-			"disclosure": ""
-		}
-	}
+  "long-copy": {
+    "props": {
+      "quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+      "name": "A longer name for the person quoted",
+      "role": "A longer line on what they had done, running onto a second line on a phone",
+      "sourceLabel": "Where the quote first appeared",
+      "sourceLink": {
+        "type": "url",
+        "target": "https://example.com/source"
+      },
+      "disclosure": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+    }
+  },
+  "no-initials": {
+    "props": {
+      "initials": ""
+    }
+  },
+  "empty": {
+    "props": {
+      "role": "",
+      "disclosure": ""
+    }
+  },
+  "portrait": {
+    "props": {
+      "quote": "You can put a blank surface wherever people wait, but it only becomes a noticeboard if the bus is late often enough to matter.",
+      "name": "Nell Okafor",
+      "role": "Contributor, “What the bus shelter taught the town”",
+      "portrait": {
+        "assetId": "@media:portrait-nell",
+        "alt": "Portrait of Nell Okafor"
+      },
+      "initials": "",
+      "sourceLabel": "Read the essay",
+      "sourceLink": {
+        "type": "url",
+        "target": "https://example.com/essay"
+      },
+      "disclosure": "Shortened from the original."
+    }
+  },
+  "featured-portrait": {
+    "variants": {
+      "size": "featured"
+    },
+    "props": {
+      "quote": "A shelter that is given over to whatever people want to put on it soon has nobody standing in it.",
+      "name": "Nell Okafor",
+      "role": "Contributor",
+      "portrait": {
+        "assetId": "@media:portrait-nell",
+        "alt": "Portrait of Nell Okafor"
+      },
+      "initials": "",
+      "sourceLabel": "Read the essay",
+      "sourceLink": {
+        "type": "url",
+        "target": "https://example.com/essay"
+      }
+    }
+  },
+  "no-source": {
+    "props": {
+      "name": "",
+      "role": "",
+      "initials": ""
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "quote": "الحرية صغيرة والإطار من حولها متين.",
+      "name": "ملاحظات ميدانية",
+      "role": "من مقال محطة الحافلات",
+      "initials": "م"
+    }
+  }
 }

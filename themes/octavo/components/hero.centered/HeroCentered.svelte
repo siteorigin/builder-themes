@@ -1,23 +1,26 @@
 <script>
 	/**
-	 * Centered hero, plain: an eyebrow, a heading, supporting copy, up to two actions and a short note under them, with
-	 * no picture. Its layout (centred or start-aligned) is a modifier class for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Opening statement (hero.centered keeps its ID for the contract; Octavo's is start-aligned, never centred).
+	 *
+	 * The strong move: a one-line strong rule over a sans headline and a serif deck, so a page opens like a masthead
+	 * statement rather than a banner. Stacked it is a kicker, the headline, the deck, one primary action with an optional
+	 * text link, and a small note. "Deck beside" (layout start) hangs the deck and actions from the same rule in the
+	 * columns beside the headline, on the site grid. No badge, no gradient, no centred paragraph.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'About the magazine',
+		heading = 'Everyday design, looked at closely',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'Field Notes Quarterly is a small magazine about the signs, objects and places we use without noticing. Four issues a year, each written by someone who went and looked.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'A short note under the buttons, such as when you open or what the first step costs.',
+		note = 'Free to read online. Print copies of each issue go out by post.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -57,7 +60,7 @@
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
 						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
 				{/if}
@@ -68,26 +71,123 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
 	:where(.hero--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--hero-muted: var(--so-color-muted);
+		--hero-kicker: var(--so-color-brand);
 	}
 	:where(.hero--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--hero-muted: var(--so-color-muted);
+		--hero-kicker: var(--so-color-brand);
 	}
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--hero-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--hero-kicker: var(--so-color-accent);
 	}
 	:where(.hero--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+		--hero-muted: color-mix(in srgb, var(--so-color-on-brand) 82%, var(--so-color-brand));
+		--hero-kicker: var(--so-color-on-brand);
+	}
+
+	/* Compact: a statement, not a banner. */
+	.hero {
+		padding-block: var(--so-space-2xl);
+	}
+	.hero__container {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The strong rule the statement hangs from. */
+	.hero__content {
+		display: grid;
+		justify-items: start;
+		align-content: start;
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid currentColor;
+	}
+	.hero__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--hero-kicker);
+	}
+	.hero__heading {
+		max-width: 22em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	.hero__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md) var(--so-space-lg);
+		margin-block-start: var(--so-space-lg);
+	}
+	/* The text link keeps a 44px target. */
+	:where(.hero__actions) :global(.hero__action:where(.so-btn--text)) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+	.hero__note {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--hero-muted);
+	}
+
+	/*
+	 * Deck beside: the headline takes the first seven columns of the site grid, the deck, actions and note the last
+	 * four, all hung from the same rule. Stacked below desktop.
+	 */
+	@media (min-width: 1024px) {
+		:where(.hero--layout-start) .hero__content {
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.hero--layout-start) .hero__eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.hero--layout-start) .hero__heading {
+			grid-column: 1 / span 7;
+			grid-row: 2 / span 3;
+		}
+		:where(.hero--layout-start) :is(.hero__lead, .hero__actions, .hero__note) {
+			grid-column: 9 / -1;
+		}
+		:where(.hero--layout-start) .hero__lead {
+			margin-block-start: 0;
+		}
 	}
 </style>

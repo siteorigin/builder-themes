@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "An opening for a page that shows the product: a heading, supporting copy and up to two actions with a large framed picture, such as a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"name": "Statement with figure",
+	"description": "An opening statement above a framed figure: a strong rule, a kicker, a sans headline and serif deck, then a plate with hairline chrome and an editorial caption.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -22,14 +22,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "The winter issue",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"default": "A reader’s guide to the winter issue",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,20 +86,20 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "Fifteen short pieces on bus shelters, door handles and the maps we keep in drawers, with a reading order for a slow Sunday.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"primaryLabel": {
 			"type": "string",
-			"label": "Primary button label",
+			"label": "Primary action label",
 			"default": "",
 			"group": "Actions"
 		},
 		"primaryLink": {
 			"type": "link",
-			"label": "Primary button link",
+			"label": "Primary action link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -108,13 +108,13 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Secondary button label",
+			"label": "Text link label",
 			"default": "",
 			"group": "Actions"
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Secondary button link",
+			"label": "Text link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -123,27 +123,27 @@
 		},
 		"image": {
 			"type": "image",
-			"label": "Picture",
+			"label": "Figure",
 			"default": {
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A 3:2 picture: a page, a spread, a cover or a photograph. On a phone the same frame shows a smaller area around its Image focus.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
-			"label": "Window title",
-			"default": "Window title",
-			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
+			"label": "Frame title",
+			"default": "Winter issue: contents",
+			"description": "A one-line title above the picture when the frame is a window: the page or issue name. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
-			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
+			"default": "The contents page of the winter issue, as it is printed.",
+			"description": "A line under the figure: what it shows and where it is from.",
 			"group": "Picture",
 			"sampleDefault": true
 		}
@@ -231,7 +231,7 @@
 											"label": {
 												"$prop": "secondaryLabel"
 											},
-											"appearance": "secondary",
+											"appearance": "text",
 											"when": {
 												"$prop": "secondaryLabel"
 											}
@@ -389,7 +389,7 @@
 		},
 		"secondaryAction": {
 			"nodeId": "secondaryAction",
-			"label": "Secondary button",
+			"label": "Text link",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -411,9 +411,7 @@
 			"label": "Screenshot",
 			"styleControls": [
 				"width",
-				"maxWidth",
-				"aspectRatio",
-				"columnSpan"
+				"maxWidth"
 			]
 		},
 		"frame": {
@@ -480,10 +478,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Split introduction"
+					"label": "Headline and deck side by side"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Stacked"
 				}
 			}
 		},
@@ -493,10 +491,10 @@
 			"default": "window",
 			"options": {
 				"window": {
-					"label": "Window"
+					"label": "Titled frame"
 				},
 				"plain": {
-					"label": "Plain"
+					"label": "Plain picture"
 				}
 			}
 		}

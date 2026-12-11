@@ -1,8 +1,8 @@
 {
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
-	"name": "Testimonials",
-	"description": "Quotes from clients with attribution, where the quote came from, and an optional portrait. One quote can be featured.",
+	"name": "Pull quotes",
+	"description": "Typeset quotes with the source named beneath, each under a strong rule: an optional role and source and a small square portrait. One quote can be set large across two columns. No stars, no ratings.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -22,7 +22,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What readers write back",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,19 +60,19 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample quotes: replace them with your clients’ own words, used with their permission.",
+			"default": "Sample quotes: replace them with your readers’ own words, used with their permission.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
-			"label": "Testimonials",
-			"itemLabel": "Testimonial",
+			"label": "Quotes",
+			"itemLabel": "Quote",
 			"fields": {
 				"quote": {
 					"type": "string",
 					"label": "Quote",
-					"default": "A short quote from a client, in their own words.",
+					"default": "A line or two from a reader, in their own words.",
 					"multiline": true,
 					"required": true,
 					"sampleDefault": true
@@ -80,19 +80,20 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Client name",
+					"default": "Reader name",
 					"sampleDefault": true
 				},
 				"role": {
 					"type": "string",
 					"label": "Role",
-					"default": ""
+					"default": "",
+					"description": "Shown under the name, muted."
 				},
 				"source": {
 					"type": "string",
 					"label": "Source",
 					"default": "",
-					"description": "Where and when the quote was given, such as \"Client survey, May 2026\", so readers can tell a real quote from marketing copy."
+					"description": "Where it was said or written, such as “Letter, March”. Shown under the role, muted."
 				},
 				"portrait": {
 					"type": "image",
@@ -100,7 +101,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A small square portrait beside the name. Leave it empty for none."
 				},
 				"featured": {
 					"type": "boolean",
@@ -112,9 +114,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "First client",
-					"role": "Their role, organisation",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "First reader",
+					"role": "Where they read, or what they do",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -124,9 +126,9 @@
 				},
 				{
 					"id": "item-2",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Second client",
-					"role": "Their role, organisation",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Second reader",
+					"role": "Where they read, or what they do",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -136,9 +138,9 @@
 				},
 				{
 					"id": "item-3",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Third client",
-					"role": "Their role, organisation",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Third reader",
+					"role": "Where they read, or what they do",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -148,9 +150,9 @@
 				},
 				{
 					"id": "item-4",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fourth client",
-					"role": "Their role, organisation",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Fourth reader",
+					"role": "Where they read, or what they do",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -160,9 +162,9 @@
 				},
 				{
 					"id": "item-5",
-					"quote": "A short quote from a client, in their own words.",
-					"name": "Fifth client",
-					"role": "Their role, organisation",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Fifth reader",
+					"role": "Where they read, or what they do",
 					"source": "",
 					"portrait": {
 						"assetId": null,
@@ -396,7 +398,7 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "Quotes grid",
 			"styleControls": [
 				"gridTemplate",
 				"gridAutoFlow",
@@ -405,12 +407,11 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Quote",
 			"styleControls": [
 				"background",
 				"border",
 				"radius",
-				"shadow",
 				"paddingBlock",
 				"paddingInline",
 				"translateX",
@@ -434,7 +435,7 @@
 		},
 		"featuredCard": {
 			"nodeId": "featuredCard",
-			"label": "Large testimonial",
+			"label": "Large quote",
 			"styleControls": [
 				"background",
 				"border",

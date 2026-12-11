@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time, a title, optional details and place, grouped under day headings, in the order the author sets.",
+	"description": "A dated, ruled list: each row has a date block (month, day and year) or a time at its start, a title with its place and time, a status in words (Upcoming, Past, Sold out) and an optional link. Use it for an author's appearances, a publication's calendar or the programme of an event, with an optional action after the list.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -31,7 +31,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Schedule",
+			"default": "Appearances",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -70,7 +70,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what the schedule covers and where it happens.",
+			"default": "Readings, talks and signings, listed as they are confirmed.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -86,13 +86,19 @@
 					"default": "",
 					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
 				},
+				"date": {
+					"type": "string",
+					"label": "Date",
+					"default": "",
+					"format": "date",
+					"description": "The day it happens, written as a date. It is set as a date block (month, day and year) at the start of the row. Leave it empty to show the time there instead."
+				},
 				"time": {
 					"type": "string",
 					"label": "Time or time range",
-					"default": "09:00",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
-					"sampleDefault": true,
-					"required": true
+					"default": "",
+					"description": "As visitors should read it, such as 7:00 pm, 10:30–11:15 or Evening. With a date, it sits beside the place; without one, it takes the start of the row.",
+					"required": false
 				},
 				"title": {
 					"type": "string",
@@ -111,54 +117,148 @@
 					"type": "string",
 					"label": "Place",
 					"default": "",
-					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+					"description": "Where it happens: a venue and its town, or a room or a stage. Leave it empty to show none."
+				},
+				"status": {
+					"type": "enum",
+					"label": "Status",
+					"default": "none",
+					"options": [
+						{
+							"value": "none",
+							"label": "None"
+						},
+						{
+							"value": "upcoming",
+							"label": "Upcoming"
+						},
+						{
+							"value": "past",
+							"label": "Past (shown quieter)"
+						},
+						{
+							"value": "sold-out",
+							"label": "Sold out"
+						}
+					],
+					"description": "Said in words beside the row. A past row is also set quieter."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "A link at the end of the row, such as “Details” or “Register”. It shows only with a destination."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"day": "First day",
-					"time": "9:00",
-					"title": "First item",
-					"details": "A sentence or two about the first item.",
-					"place": "First place"
+					"day": "",
+					"date": "2027-01-23",
+					"time": "7:00 pm",
+					"title": "Reading and conversation: The Salt Ledger",
+					"details": "",
+					"place": "The Reading Room, Port Marlow",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
-					"time": "10:00–11:00",
-					"title": "Second item",
-					"details": "A sentence or two about the second item.",
-					"place": ""
+					"day": "",
+					"date": "2027-02-11",
+					"time": "6:30 pm",
+					"title": "Paperback launch evening",
+					"details": "",
+					"place": "Ferrier Books, Stillwater Bay",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
-					"day": "First day",
-					"time": "11:30",
-					"title": "Third item",
-					"details": "",
-					"place": ""
+					"day": "",
+					"date": "2027-03-06",
+					"time": "2:00 pm",
+					"title": "On keeping tide tables: a talk",
+					"details": "A short talk on the family in the novel who keep them, followed by questions.",
+					"place": "Harbour Festival, Netherby",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Fourth item",
-					"details": "A sentence or two about the fourth item.",
-					"place": "Second place"
+					"day": "",
+					"date": "2027-03-20",
+					"time": "10:00 am",
+					"title": "Writers' weekend: the quiet novel",
+					"details": "",
+					"place": "Ashgrove Hall, Corran",
+					"status": "sold-out",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-5",
-					"day": "Second day",
-					"time": "10:00–11:00",
-					"title": "Fifth item",
+					"day": "",
+					"date": "2026-11-14",
+					"time": "7:30 pm",
+					"title": "Evening reading",
 					"details": "",
-					"place": ""
+					"place": "Larkmoor Library, Larkmoor",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 80,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"upcomingLabel": {
+			"type": "string",
+			"label": "Upcoming word",
+			"default": "Upcoming",
+			"maxLength": 40,
+			"group": "Status words"
+		},
+		"pastLabel": {
+			"type": "string",
+			"label": "Past word",
+			"default": "Past",
+			"maxLength": 40,
+			"group": "Status words"
+		},
+		"soldOutLabel": {
+			"type": "string",
+			"label": "Sold out word",
+			"default": "Sold out",
+			"maxLength": 40,
+			"group": "Status words"
 		},
 		"actionLabel": {
 			"type": "string",
@@ -184,6 +284,10 @@
 		"items.title",
 		"items.details",
 		"items.place",
+		"items.linkLabel",
+		"upcomingLabel",
+		"pastLabel",
+		"soldOutLabel",
 		"actionLabel"
 	],
 	"outline": {
@@ -203,6 +307,27 @@
 							"id": "md-body",
 							"tag": "div",
 							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-row-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								},
 								{
 									"kind": "link",
 									"id": "action",
@@ -276,6 +401,13 @@
 				"color"
 			]
 		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date blocks",
+			"styleControls": [
+				"color"
+			]
+		},
 		"item": {
 			"nodeId": "item",
 			"label": "Items",
@@ -294,6 +426,22 @@
 		"title": {
 			"nodeId": "title",
 			"label": "Item titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Status",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Row links",
 			"styleControls": [
 				"textStyle",
 				"color"

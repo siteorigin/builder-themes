@@ -1,64 +1,8 @@
 {
-	"long-copy": {
+	"with-recording": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"artist": "A longer line about the recording, such as the name of the series it belongs to",
-			"transcript": [
-				{
-					"type": "p",
-					"spans": [
-						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-						}
-					]
-				},
-				{
-					"type": "h3",
-					"spans": [
-						{
-							"text": "A subheading inside the text"
-						}
-					]
-				},
-				{
-					"type": "ul",
-					"items": [
-						[
-							{
-								"text": "A first point in a list"
-							}
-						],
-						[
-							{
-								"text": "A second point, a little longer than the first"
-							}
-						],
-						[
-							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
-							}
-						]
-					]
-				}
-			]
-		}
-	},
-	"recording": {
-		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "A title for the recording",
-			"artist": "Who made it",
+			"title": "Episode 12: The notebook that outlived its owner",
+			"artist": "The Open Notebook",
 			"audio": {
 				"url": "https://example.com/recording.mp3"
 			},
@@ -67,7 +11,225 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A sentence or two of what is said in the recording."
+							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Chapter two"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Guest: Every page is a street, a date and a "
+						},
+						{
+							"text": "few lines",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " about what was there."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"heading": "Listen"
+		}
+	},
+	"no-recording": {
+		"props": {
+			"audio": {
+				"url": ""
+			},
+			"heading": "Listen"
+		}
+	},
+	"no-recording-no-transcript": {
+		"props": {
+			"audio": {
+				"url": ""
+			},
+			"transcript": [],
+			"heading": "Listen"
+		}
+	},
+	"recording-only": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [],
+			"heading": "Listen"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Chapter two"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Guest: Every page is a street, a date and a "
+						},
+						{
+							"text": "few lines",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " about what was there."
+						}
+					]
+				}
+			],
+			"heading": "Listen"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"title": "A much longer title that runs over two or three lines on a phone, to show how the block holds it above the player",
+			"artist": "A longer line about the recording, such as the name of the series it belongs to and the season",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Chapter two"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Guest: Every page is a street, a date and a "
+						},
+						{
+							"text": "few lines",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " about what was there."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the full transcript of this episode",
+			"heading": "Listen"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "الحلقة 12: الدفتر الذي عاش أطول من صاحبه",
+			"artist": "الدفتر المفتوح",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "المضيف: نبدأ هذا الأسبوع بدفتر واحد وجدناه في درج."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "النص",
+			"heading": "Listen"
+		}
+	},
+	"with-intro": {
+		"props": {
+			"eyebrow": "The Open Notebook",
+			"heading": "Listen to the latest episode",
+			"lead": "An hour with a guest, an object and a walk. The transcript is below the player.",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Chapter two"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Guest: Every page is a street, a date and a "
+						},
+						{
+							"text": "few lines",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " about what was there."
 						}
 					]
 				}
@@ -75,16 +237,50 @@
 			"showDownload": true
 		}
 	},
-	"no-recording": {
+	"no-recording-with-intro": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
-			"title": "",
-			"artist": "",
+			"eyebrow": "The Open Notebook",
+			"heading": "Listen to the latest episode",
+			"lead": "An hour with a guest, an object and a walk.",
 			"audio": {
 				"url": ""
 			},
-			"transcript": []
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Host: This week we start with a single notebook, found in a drawer, and the walks it records."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Chapter two"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Guest: Every page is a street, a date and a "
+						},
+						{
+							"text": "few lines",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " about what was there."
+						}
+					]
+				}
+			]
 		}
 	}
 }

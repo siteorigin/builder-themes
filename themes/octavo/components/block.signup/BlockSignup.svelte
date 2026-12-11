@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Signup form, plain: a block for a column, a grid cell or a slot, with an eyebrow, a heading and supporting copy,
-	 * then the form's fields (an email address to start with), an optional privacy notice and the send button, with the
-	 * form's own messages under it. It is the contact form's code in a block, and its tone options are modifier classes
-	 * for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Signup form, Octavo's way. The move: one wide control row treated as a single object. The email field and the
+	 * Subscribe button are one shape on one baseline (stacking on a phone), with the privacy notice set under it, in a
+	 * ruled panel rather than a card: a rule across the top, the soft or dark tones filling it. Any further fields the
+	 * contract allows stack above the button instead, and the row becomes an ordinary form.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -27,19 +27,19 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Get our newsletter',
+		heading = 'Useful on Fridays',
 		headingLevel = 'h3',
-		lead = 'A sentence on what people receive when they sign up, and how often.',
+		lead = 'One short email each Friday: three things worth knowing about everyday design and places, and a link to the archive. Nothing else is sent.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
 		turnstileSiteKey = '',
 		formName = 'newsletter',
 		fields,
-		submitLabel = 'Sign up',
+		submitLabel = 'Subscribe',
 		successMessage = '',
 		errorMessage = '',
-		privacyNotice = [],
+		privacyNotice = [{ type: 'p', spans: [{ text: 'Your address is used only to send this newsletter, and every email has a link to unsubscribe.' }] }],
 		redirect = null,
 		variant_tone = 'default',
 		so_text,
@@ -95,6 +95,11 @@
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
+	// One short answer and the button make a single control row; any more, or a long answer, stacks as an ordinary form.
+	const oneRow = $derived.by(() => {
+		const shown = (fields ?? []).filter((field) => !isHidden(field));
+		return shown.length === 1 && !['textarea', 'choice', 'checkboxes', 'select', 'file', 'checkbox'].includes(shown[0].type);
+	});
 
 	// The line under the form: why it cannot send yet, or how sending went.
 	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
@@ -422,7 +427,7 @@
 			</div>
 		{/if}
 		<form
-			class="so-form__form"
+			class={['so-form__form', oneRow && 'so-form__form--row']}
 			method="POST"
 			action={nativeAction}
 			enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -507,7 +512,6 @@
 					<label>{text().formHoneypot} <input type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
 				{/if}
 			</div>
-			{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 			{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 			<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
 			<div class="so-form__actions">
@@ -515,6 +519,8 @@
 					{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 				</button>
 			</div>
+			<!-- Under the button, where it is read as the visitor decides to press it. -->
+			{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 		</form>
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 		     yet or how sending goes, and an error. Empty, they show nothing. -->
@@ -527,21 +533,304 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * A ruled panel: a rule across the top, a lighter one under, the page's own ground between them. The soft and dark
+	 * tones fill it and keep the rules, so it never becomes a card. --so-form-edge is the colour of a field's edge, at
+	 * least 3:1 against the ground it sits on.
 	 */
-	:where(.so-form--tone-default) {
+	.so-form {
+		--so-form-edge: var(--so-color-muted);
+		padding-block: var(--so-space-lg);
+		padding-inline: 0;
+		border-block-start: 1px solid currentColor;
+		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.so-form--tone-muted) {
+	.so-form:where(.so-form--tone-muted) {
+		--so-form-edge: var(--so-color-muted);
+		padding-block: var(--so-space-xl);
+		padding-inline: var(--so-space-xl);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.so-form--tone-inverse) {
+	.so-form:where(.so-form--tone-inverse) {
+		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 64%, transparent);
+		padding-block: var(--so-space-xl);
+		padding-inline: var(--so-space-xl);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.so-form__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+	}
+	.so-form__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 34em;
+	}
+	.so-form__eyebrow {
+		margin: 0 0 calc(var(--so-space-2xs) * -1);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+	}
+	:where(.so-form--tone-inverse) .so-form__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.so-form__heading {
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform);
+	}
+	.so-form__lead {
+		margin: 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.so-form--tone-inverse) .so-form__lead {
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The form: fields stacked, label above (8 px), the button after them. */
+	.so-form__form {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-lg);
+		max-width: 34em;
+	}
+	.so-form__field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		align-self: stretch;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	.so-form__label {
+		padding: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.so-form__required {
+		margin-inline-start: 0.2em;
+	}
+	.so-form__control {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 48px;
+		margin: 0;
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.so-form--tone-inverse) .so-form__control {
+		background-color: transparent;
+		color: var(--so-color-on-inverse);
+	}
+	.so-form__control::placeholder {
+		color: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.so-form__control:where([readonly]) {
+		cursor: progress;
+	}
+	/* Focus is the theme's outline; the edge darkens to the text colour so the field reads as the one in use. */
+	.so-form__control:where(:focus-visible) {
+		border-color: currentColor;
+	}
+	/* A field to put right: a heavier edge in the error colour, and the message under it names what is wrong. */
+	.so-form__control:where([aria-invalid='true']) {
+		border-color: var(--so-color-error);
+		box-shadow: inset 0 0 0 1px var(--so-color-error);
+	}
+	:where(.so-form--tone-inverse) .so-form__control:where([aria-invalid='true']) {
+		border-color: var(--so-color-error-on-inverse);
+		box-shadow: inset 0 0 0 1px var(--so-color-error-on-inverse);
+	}
+	.so-form__error {
+		margin: calc(var(--so-space-2xs) * -1) 0 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+		color: var(--so-color-error);
+	}
+	:where(.so-form--tone-inverse) .so-form__error {
+		color: var(--so-color-error-on-inverse);
+	}
+	.so-form__hint {
+		margin: calc(var(--so-space-2xs) * -1) 0 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.so-form--tone-inverse) .so-form__hint {
+		color: var(--so-color-on-inverse);
+	}
+	.so-form__control:where(textarea) {
+		min-height: 8em;
+		resize: vertical;
+	}
+
+	/* A choice or a box: the whole row is the target, at least 44 px tall. */
+	.so-form__choices {
+		gap: 0;
+	}
+	:where(.so-form__choices) > .so-form__label {
+		margin-block-end: var(--so-space-xs);
+	}
+	.so-form__option {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-height: 44px;
+		cursor: pointer;
+	}
+	.so-form__option-text {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.so-form__toggle {
+		flex: none;
+		width: 20px;
+		height: 20px;
+		margin: 0;
+		accent-color: var(--so-color-brand);
+	}
+	:where(.so-form--tone-inverse) .so-form__toggle {
+		accent-color: var(--so-color-on-inverse);
+	}
+
+	.so-form__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-sm);
+	}
+	.so-form__send {
+		min-height: 48px;
+	}
+	/* The notice under the button: small, muted, its links underlined like prose. */
+	:where(.so-form__form) :global(.so-form__privacy) {
+		max-width: 32em;
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.so-form--tone-inverse .so-form__form) :global(.so-form__privacy) {
+		color: var(--so-color-on-inverse);
+	}
+
+	/* What the form says of its own progress: a plain line under it, marked by a rule as well as by its words. */
+	.so-form__messages {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 34em;
+	}
+	.so-form__status {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.so-form__status:where(:not(:empty)) {
+		padding-inline-start: var(--so-space-sm);
+		border-inline-start: 2px solid currentColor;
+	}
+	.so-form__status:where(.so-form__status--setup) {
+		color: var(--so-color-muted);
+	}
+	:where(.so-form--tone-inverse) .so-form__status:where(.so-form__status--setup) {
+		color: var(--so-color-on-inverse);
+	}
+	.so-form__status:where(.so-form__status--error) {
+		color: var(--so-color-error);
+		font-weight: var(--so-text-h3-weight);
+	}
+	:where(.so-form--tone-inverse) .so-form__status:where(.so-form__status--error) {
+		color: var(--so-color-error-on-inverse);
+	}
+	.so-form__status:where(.so-form__status--sent) {
+		font-weight: var(--so-text-h3-weight);
+	}
+
+	/*
+	 * One field and the button: a single control row. The field's label, its control and its messages join the form's
+	 * grid (display: contents), so the control and the button sit side by side on one baseline and share an edge.
+	 */
+	@media (min-width: 560px) {
+		.so-form__form:where(.so-form__form--row) {
+			display: grid;
+			grid-template-columns: minmax(10rem, 1fr) auto;
+			align-items: stretch;
+			gap: var(--so-space-xs) 0;
+			max-width: 36em;
+		}
+		:where(.so-form__form--row) > .so-form__field {
+			display: contents;
+		}
+		:where(.so-form__form--row) .so-form__label {
+			grid-column: 1 / -1;
+			grid-row: 1;
+		}
+		:where(.so-form__form--row) .so-form__control {
+			grid-column: 1;
+			grid-row: 2;
+			border-start-end-radius: 0;
+			border-end-end-radius: 0;
+		}
+		:where(.so-form__form--row) .so-form__control:where(:focus-visible) {
+			position: relative;
+			z-index: 1;
+		}
+		:where(.so-form__form--row) .so-form__error,
+		:where(.so-form__form--row) .so-form__hint {
+			grid-column: 1 / -1;
+			grid-row: 3;
+		}
+		:where(.so-form__form--row) > .so-form__actions {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		:where(.so-form__form--row) > .so-form__actions {
+			align-items: stretch;
+		}
+		:where(.so-form__form--row) .so-form__send {
+			border-start-start-radius: 0;
+			border-end-start-radius: 0;
+		}
+		:where(.so-form__form--row) > :global(.so-form__privacy) {
+			grid-column: 1 / -1;
+			margin-block-start: var(--so-space-xs);
+		}
 	}
 </style>

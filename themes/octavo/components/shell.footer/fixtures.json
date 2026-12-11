@@ -1,104 +1,114 @@
 {
 	"full": {
 		"props": {
-			"linksHeading": "Pages",
-			"links2Heading": "More pages",
-			"links3Heading": "Help",
-			"links4Heading": "Policies",
+			"siteName": "Field Notes Quarterly",
+			"tagline": "A small quarterly about everyday design and the places we share.",
+			"linksHeading": "Topics",
+			"links2Heading": "The publication",
 			"links": [
 				{
-					"id": "l1",
-					"label": "About",
+					"id": "l0",
+					"label": "Objects",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/objects"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/streets"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l2",
-					"label": "Services",
+					"label": "Interiors",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/interiors"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l3",
-					"label": "Work",
+					"label": "Materials",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/materials"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l4",
-					"label": "News",
+					"label": "Maps",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/news"
+						"target": "https://example.com/maps"
 					},
-					"column": "2"
+					"column": "1"
 				},
 				{
 					"id": "l5",
-					"label": "Events",
+					"label": "Essays",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/events"
+						"target": "https://example.com/essays"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l10",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
 					},
 					"column": "2"
 				},
 				{
-					"id": "l6",
-					"label": "Questions",
+					"id": "l11",
+					"label": "Contributors",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/questions"
+						"target": "https://example.com/contributors"
 					},
-					"column": "3"
+					"column": "2"
 				},
 				{
-					"id": "l7",
-					"label": "Contact",
+					"id": "l12",
+					"label": "Archive",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/archive"
 					},
-					"column": "3"
+					"column": "2"
 				},
 				{
-					"id": "l8",
-					"label": "Accessibility",
+					"id": "l13",
+					"label": "Subscribe",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/accessibility"
+						"target": "https://example.com/subscribe"
 					},
-					"column": "4"
+					"column": "2"
 				}
 			],
 			"contact": [
 				{
 					"id": "c1",
-					"label": "hello@example.com",
+					"label": "editors@example.com",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "editors@example.com"
 					}
 				},
 				{
 					"id": "c2",
-					"label": "+1 555 0134",
-					"link": {
-						"type": "tel",
-						"target": "+15550134"
-					}
-				},
-				{
-					"id": "c3",
-					"label": "Street address, Town",
+					"label": "We reply within two working days",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -107,11 +117,19 @@
 			],
 			"legal": [
 				{
-					"id": "p1",
+					"id": "p0",
 					"label": "Privacy",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Corrections",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/corrections"
 					}
 				},
 				{
@@ -121,21 +139,13 @@
 						"type": "url",
 						"target": "https://example.com/terms"
 					}
-				},
-				{
-					"id": "p3",
-					"label": "Cookies",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/cookies"
-					}
 				}
 			],
 			"social": [
 				{
 					"id": "s1",
 					"icon": "instagram",
-					"label": "Site name on Instagram",
+					"label": "Field Notes Quarterly on Instagram",
 					"link": {
 						"type": "url",
 						"target": "https://www.instagram.com/"
@@ -143,20 +153,167 @@
 				},
 				{
 					"id": "s2",
-					"icon": "facebook",
-					"label": "Site name on Facebook",
-					"link": {
-						"type": "url",
-						"target": "https://www.facebook.com/"
-					}
-				},
-				{
-					"id": "s3",
 					"icon": "linkedin",
-					"label": "Site name on LinkedIn",
+					"label": "Field Notes Quarterly on LinkedIn",
 					"link": {
 						"type": "url",
 						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"copyright": "© {year} Field Notes Quarterly"
+		}
+	},
+	"four-columns": {
+		"props": {
+			"linksHeading": "Topics",
+			"links2Heading": "The publication",
+			"links3Heading": "Elsewhere",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/objects"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/streets"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/interiors"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l10",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l11",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l12",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l13",
+					"label": "Subscribe",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscribe"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l30",
+					"label": "Newsletter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/newsletter"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l31",
+					"label": "Podcast",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/podcast"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l32",
+					"label": "RSS feed",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rss-feed"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l33",
+					"label": "Corrections",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/corrections"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l34",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "editors@example.com",
+					"link": {
+						"type": "email",
+						"target": "editors@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "We reply within two working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
 					}
 				}
 			]
@@ -167,39 +324,125 @@
 			"tone": "light"
 		},
 		"props": {
+			"linksHeading": "Topics",
+			"links2Heading": "The publication",
 			"links": [
 				{
+					"id": "l0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/objects"
+					},
+					"column": "1"
+				},
+				{
 					"id": "l1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/streets"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/interiors"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Maps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maps"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l5",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essays"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l10",
 					"label": "About",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/about"
-					}
+					},
+					"column": "2"
 				},
 				{
-					"id": "l2",
-					"label": "Services",
+					"id": "l11",
+					"label": "Contributors",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
-					}
+						"target": "https://example.com/contributors"
+					},
+					"column": "2"
 				},
 				{
-					"id": "l3",
-					"label": "Contact",
+					"id": "l12",
+					"label": "Archive",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/archive"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l13",
+					"label": "Subscribe",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscribe"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "editors@example.com",
+					"link": {
+						"type": "email",
+						"target": "editors@example.com"
 					}
 				}
 			],
 			"legal": [
 				{
-					"id": "p1",
+					"id": "p0",
 					"label": "Privacy",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Corrections",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/corrections"
 					}
 				}
 			]
@@ -210,33 +453,33 @@
 			"layout": "minimal"
 		},
 		"props": {
-			"linksHeading": "Pages",
-			"links2Heading": "More pages",
+			"siteName": "Useful on Fridays",
+			"tagline": "One short email, every Friday.",
 			"links": [
 				{
 					"id": "l1",
-					"label": "About",
+					"label": "Archive",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/archive"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l2",
-					"label": "Services",
+					"label": "About",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/about"
 					},
 					"column": "2"
 				},
 				{
 					"id": "l3",
-					"label": "Work",
+					"label": "Subscribe",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/subscribe"
 					},
 					"column": "1"
 				},
@@ -252,7 +495,7 @@
 			],
 			"legal": [
 				{
-					"id": "p1",
+					"id": "p0",
 					"label": "Privacy",
 					"link": {
 						"type": "url",
@@ -260,11 +503,50 @@
 					}
 				},
 				{
-					"id": "p2",
-					"label": "Terms",
+					"id": "p1",
+					"label": "Corrections",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/terms"
+						"target": "https://example.com/corrections"
+					}
+				}
+			],
+			"copyright": "© {year} Useful on Fridays"
+		}
+	},
+	"one-row-light": {
+		"variants": {
+			"layout": "minimal",
+			"tone": "light"
+		},
+		"props": {
+			"links": [
+				{
+					"id": "l1",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
 					}
 				}
 			]
@@ -275,28 +557,42 @@
 			"links": [
 				{
 					"id": "l1",
-					"label": "This page",
+					"label": "Topic archive (this page)",
 					"link": {
 						"type": "page",
-						"target": "pg_capture6"
-					}
+						"target": "pg_capture8"
+					},
+					"column": "1"
 				},
 				{
 					"id": "l2",
-					"label": "Another page",
+					"label": "Streets",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/another"
-					}
+						"target": "https://example.com/streets"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
 				}
-			]
+			],
+			"linksHeading": "Topics",
+			"links2Heading": "The publication"
 		}
 	},
 	"long-copy": {
 		"props": {
-			"siteName": "A much longer site name that runs over two lines on a phone",
-			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"siteName": "A much longer publication name that runs over two lines on a phone",
+			"tagline": "A longer tagline that runs to three or four sentences, to show how the colophon holds more text than its defaults give. Long words and short ones all wrap as they should.",
 			"linksHeading": "A longer column heading that wraps",
+			"links2Heading": "Another longer column heading",
 			"contactHeading": "A longer heading for the contact details",
 			"links": [
 				{
@@ -305,7 +601,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/one"
-					}
+					},
+					"column": "1"
 				},
 				{
 					"id": "l2",
@@ -313,7 +610,8 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/two"
-					}
+					},
+					"column": "2"
 				}
 			],
 			"contact": [
@@ -324,17 +622,9 @@
 						"type": "email",
 						"target": "a-much-longer-address@an-example-domain.example.com"
 					}
-				},
-				{
-					"id": "c2",
-					"label": "Building name, a longer street address, District, Town, Postcode",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
 				}
 			],
-			"copyright": "© {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"copyright": "© {year} A much longer publication name that runs over two lines on a phone",
 			"legal": [
 				{
 					"id": "p1",
@@ -356,22 +646,23 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/about"
-					}
+					},
+					"column": "1"
 				}
 			],
 			"contact": [
 				{
 					"id": "c1",
-					"label": "hello@example.com",
+					"label": "editors@example.com",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "editors@example.com"
 					}
 				}
 			],
 			"legal": [
 				{
-					"id": "p1",
+					"id": "p0",
 					"label": "Privacy",
 					"link": {
 						"type": "url",
@@ -383,10 +674,77 @@
 				{
 					"id": "s1",
 					"icon": "instagram",
-					"label": "Site name on Instagram",
+					"label": "Field Notes Quarterly on Instagram",
 					"link": {
 						"type": "url",
 						"target": "https://www.instagram.com/"
+					}
+				}
+			]
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"siteName": "دفاتر الميدان",
+			"tagline": "فصلية صغيرة عن التصميم اليومي والأماكن التي نتشاركها.",
+			"linksHeading": "المواضيع",
+			"links2Heading": "المنشور",
+			"links": [
+				{
+					"id": "l1",
+					"label": "الأشياء",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/الأشياء"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "الشوارع",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/الشوارع"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "عن المنشور",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/عن-المنشور"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l4",
+					"label": "الأرشيف",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/الأرشيف"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "editors@example.com",
+					"link": {
+						"type": "email",
+						"target": "editors@example.com"
+					}
+				}
+			],
+			"copyright": "© {year} دفاتر الميدان",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "الخصوصية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
 					}
 				}
 			]
@@ -396,6 +754,7 @@
 		"props": {
 			"tagline": "",
 			"linksHeading": "",
+			"links2Heading": "",
 			"contactHeading": "",
 			"links": [],
 			"contact": [],

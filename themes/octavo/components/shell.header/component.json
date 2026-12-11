@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "The publication’s masthead on every page: a wordmark or logo, the primary routes on one ruled line beneath it (a link can hold a submenu), an optional subscribe action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice bar, and a Menu button that opens an opaque panel on a phone.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -19,7 +19,7 @@
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "Field Notes Quarterly",
 			"sampleDefault": true
 		},
 		"logo": {
@@ -82,29 +82,67 @@
 					"description": "In the submenu of the nearest top-level link above."
 				}
 			},
-			"default": [],
+			"default": [
+				{
+					"id": "nav-1",
+					"label": "Latest",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				},
+				{
+					"id": "nav-2",
+					"label": "Topics",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				},
+				{
+					"id": "nav-3",
+					"label": "Contributors",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				},
+				{
+					"id": "nav-4",
+					"label": "About",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				}
+			],
 			"max": 40,
 			"maxTopLevel": 10,
-			"titleField": "label"
+			"titleField": "label",
+			"sampleDefault": true
 		},
 		"ctaLabel": {
 			"type": "string",
-			"label": "Action label",
+			"label": "Subscribe label",
 			"default": "",
-			"group": "Action"
+			"group": "Subscribe action"
 		},
 		"ctaLink": {
 			"type": "link",
-			"label": "Action link",
+			"label": "Subscribe link",
 			"default": {
 				"type": "none",
 				"target": ""
 			},
-			"group": "Action"
+			"group": "Subscribe action"
 		},
 		"ctaStyle": {
 			"type": "enum",
-			"label": "Action style",
+			"label": "Subscribe style",
 			"default": "primary",
 			"options": [
 				{
@@ -116,13 +154,13 @@
 					"label": "Outlined button"
 				}
 			],
-			"group": "Action"
+			"group": "Subscribe action"
 		},
 		"showSearch": {
 			"type": "boolean",
 			"label": "Show search",
 			"default": false,
-			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+			"description": "A link in the masthead to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
 		},
 		"notice": {
 			"type": "string",
@@ -181,14 +219,15 @@
 		},
 		"sticky": {
 			"type": "boolean",
-			"label": "Stick to top while scrolling",
-			"default": true
+			"label": "Stay at the top while scrolling",
+			"default": false,
+			"description": "Off by default: a publication’s reading text should never slide under its masthead. Turn it on for a header that follows the reader."
 		}
 	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Header",
+			"label": "Masthead",
 			"styleControls": [
 				"paddingBlock",
 				"background",
@@ -201,7 +240,7 @@
 		},
 		"container": {
 			"nodeId": "container",
-			"label": "Header row",
+			"label": "Masthead row",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -210,7 +249,7 @@
 		},
 		"brand": {
 			"nodeId": "brand",
-			"label": "Site name",
+			"label": "Wordmark",
 			"styleControls": [
 				"textStyle",
 				"fontFamily",
@@ -248,7 +287,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Action button",
+			"label": "Subscribe action",
 			"styleControls": [
 				"textStyle",
 				"fontFamily",
@@ -263,5 +302,121 @@
 				"minHeight"
 			]
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A small design quarterly's masthead, with a subscribe action",
+			"props": {
+				"siteName": "Field Notes Quarterly",
+				"links": [
+					{
+						"id": "a",
+						"label": "Latest",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "b",
+						"label": "Topics",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "c",
+						"label": "Contributors",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "d",
+						"label": "Archive",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e",
+						"label": "About",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"showSearch": false
+			}
+		},
+		{
+			"description": "A newsletter writer's masthead",
+			"props": {
+				"siteName": "Useful on Fridays",
+				"links": [
+					{
+						"id": "a",
+						"label": "Archive",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "b",
+						"label": "About",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "A podcast's masthead, with a notice about the schedule",
+			"props": {
+				"siteName": "The Open Notebook",
+				"notice": "New episodes land every second Tuesday.",
+				"links": [
+					{
+						"id": "a",
+						"label": "Episodes",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "b",
+						"label": "Guests",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "c",
+						"label": "Listen",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "d",
+						"label": "About",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

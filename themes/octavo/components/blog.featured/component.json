@@ -2,12 +2,13 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "One story set large: the newest entry of a collection (the blog unless you choose another), or the one you pin, filled in automatically. It shows its category, headline, deck, author and date, and its picture beside the text or above it when it has one; with no picture it stands on type alone under a rule. Choose a category or tag to feature the newest of those. Use it for the home page's lead story, an issue's cover story or “Read this next”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related reading”.",
 	"category": "content",
 	"tags": [
 		"blog",
 		"posts",
 		"articles",
+		"stories",
 		"latest",
 		"recent",
 		"news",
@@ -15,13 +16,15 @@
 		"feed",
 		"collection",
 		"entries",
-		"case studies",
 		"related posts",
+		"related reading",
 		"featured",
 		"featured post",
-		"hero",
 		"lead story",
-		"highlight"
+		"cover story",
+		"highlight",
+		"magazine",
+		"newsletter"
 	],
 	"icon": "star",
 	"properties": {
@@ -231,30 +234,8 @@
 									"label": {
 										"$item": "title"
 									},
-									"appearance": "plain"
-								},
-								{
-									"kind": "element",
-									"id": "cardMeta",
-									"tag": "p",
-									"children": [
-										{
-											"kind": "text",
-											"id": "cardMeta-date",
-											"tag": "span",
-											"text": {
-												"$item": "dateLabel"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "cardMeta-byline",
-											"tag": "span",
-											"text": {
-												"$item": "byline"
-											}
-										}
-									]
+									"appearance": "plain",
+									"itemHeading": true
 								},
 								{
 									"kind": "text",
@@ -263,6 +244,29 @@
 									"text": {
 										"$item": "excerpt"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "cardMeta",
+									"tag": "p",
+									"children": [
+										{
+											"kind": "text",
+											"id": "cardMeta-byline",
+											"tag": "span",
+											"text": {
+												"$item": "byline"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "cardMeta-date",
+											"tag": "span",
+											"text": {
+												"$item": "dateLabel"
+											}
+										}
+									]
 								}
 							]
 						}
@@ -309,7 +313,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Story",
 			"styleControls": [
 				"background",
 				"border",
@@ -330,7 +334,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the image-left layout, from tablet up; the text takes the rest.",
+					"description": "How many of twelve columns the cover takes beside the text in the Image left layout, from tablet up; the text takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -354,7 +358,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Featured image",
+			"label": "Cover",
 			"styleControls": [
 				"aspectRatio",
 				"radius",
@@ -366,7 +370,7 @@
 		},
 		"cardBody": {
 			"nodeId": "cardBody",
-			"label": "Card text",
+			"label": "Story text",
 			"styleControls": [
 				"gap",
 				"paddingBlock",
@@ -383,7 +387,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Title",
+			"label": "Headline",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -399,7 +403,7 @@
 		},
 		"cardText": {
 			"nodeId": "cardText",
-			"label": "Excerpt",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color"

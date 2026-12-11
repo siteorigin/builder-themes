@@ -36,5 +36,52 @@
 				"url": ""
 			}
 		}
+	},
+	"youtube": {
+		"props": {
+			"eyebrow": "Watch",
+			"heading": "A walk through the issue",
+			"lead": "Fieldwork notes from the autumn issue, filmed on the street where the piece begins.",
+			"title": "A walk through the issue",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		}
+	},
+	"with-poster": {
+		"props": {
+			"eyebrow": "Watch",
+			"heading": "A walk through the issue",
+			"lead": "Fieldwork notes from the autumn issue.",
+			"title": "A walk through the issue",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:map-desk",
+				"alt": "",
+				"decorative": true
+			}
+		}
+	},
+	"no-intro": {
+		"props": {
+			"title": "A walk through the issue",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "شاهد",
+			"heading": "جولة في العدد",
+			"lead": "ملاحظات ميدانية من عدد الخريف.",
+			"title": "جولة في العدد",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		},
+		"lang": "ar"
 	}
 }

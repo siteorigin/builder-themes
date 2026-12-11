@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Team, plain: an eyebrow, a heading and supporting copy, then a list of people, each an optional portrait, a name
-	 * (a link to their profile when they have one), a role and a short bio. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Team: Octavo's contributors and guests. The strong move is the ruled cell: every person hangs from a 1px rule with
+	 * a square portrait (a quiet placeholder where the others have one and this person does not), the name as a headline,
+	 * the role in small muted sans and a short biography in the reading serif. With no portraits at all the cells are
+	 * type alone, and the grid fills as many columns as fit, two to four, never a stranded one.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -10,9 +11,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Contributors',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'The people who write, photograph and draw for Field Notes Quarterly.',
 		people,
 		variant_tone = 'default',
 		so_text,
@@ -26,6 +27,8 @@
 
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// Once anyone has a portrait, everyone keeps the place for one, so the names line up.
+	const portraits = $derived(Array.isArray(people) && people.some((person) => has(person.portrait)));
 </script>
 
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -43,18 +46,20 @@
 			<ul class={['team__grid', so_o?.grid]}>
 				{#each people as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
-						{#if has(person.portrait)}
-							<SoImage image={person.portrait} sizes="auto, 100vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+						{#if portraits}
+							<SoImage image={person.portrait} sizes="(min-width: 56rem) 14rem, 40vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 						{/if}
-						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-							{#if has(person.link)}
-								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
-							{:else}
-								<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
-							{/if}
-						</svelte:element>
-						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+						<div class="team__text">
+							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+								{#if has(person.link)}
+									<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+								{/if}
+							</svelte:element>
+							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
+							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+						</div>
 					</li>
 				{/each}
 			</ul>
@@ -64,21 +69,143 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Each tone sets its ground and the three colours the rest reads: the rule, the muted text and the kicker.
 	 */
+	.team {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
+	:where(.team--tone-default, .team--tone-muted) {
+		color: var(--so-color-text);
+		--team-rule: var(--so-color-border);
+		--team-muted: var(--so-color-muted);
+		--team-kicker: var(--so-color-brand);
+	}
 	:where(.team--tone-default) {
 		background-color: var(--so-color-background);
-		color: var(--so-color-text);
 	}
 	:where(.team--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
 	:where(.team--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--team-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--team-muted: color-mix(in srgb, currentColor 74%, transparent);
+		--team-kicker: var(--so-color-accent);
+	}
+
+	.team__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-lg);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The head: a strong rule, then the kicker, the heading and the deck. */
+	.team__intro {
+		display: grid;
+		row-gap: var(--so-space-xs);
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
+	}
+	.team__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--team-kicker);
+	}
+	.team__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.team__lead {
+		max-width: 32em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--team-muted);
+	}
+
+	/* The cells: as many columns as fit (two to four from tablet to desktop, one on a phone), each hung from its rule. */
+	.team__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+		column-gap: var(--so-space-xl);
+		row-gap: var(--so-space-lg);
+	}
+	.team__member {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		row-gap: var(--so-space-md);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--team-rule);
+	}
+	.team__text {
+		display: grid;
+		row-gap: var(--so-space-xs);
+		align-content: start;
+		min-width: 0;
+	}
+	:where(.team__member) :global(.team__portrait) {
+		width: min(100%, 14rem);
+		height: auto;
+		min-height: 0;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	.team__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.team__member) :global(.team__link) {
+		color: inherit;
+		text-decoration: none;
+	}
+	/* A name that links makes the whole cell the link. */
+	:where(.team__member) :global(.team__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.team__role {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--team-muted);
+	}
+	.team__bio {
+		max-width: 30em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+
+	@media (hover: hover) {
+		:where(.team__member:hover) :global(.team__link) {
+			text-decoration: underline;
+			text-decoration-thickness: max(1px, 0.0625em);
+			text-underline-offset: 0.18em;
+		}
 	}
 </style>

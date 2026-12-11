@@ -1,1 +1,227 @@
-{}
+{
+	"with-link": {
+		"props": {
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		}
+	},
+	"with-link-and-note": {
+		"props": {
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			},
+			"note": "Useful on Fridays arrives once a week and takes about five minutes to read."
+		}
+	},
+	"soft": {
+		"props": {
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			},
+			"note": "Useful on Fridays arrives once a week."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-excerpt": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Most leases run to thirty pages, and most of those pages say the same thing. The five clauses that decide whether it is a good tenancy are short, and they are rarely where you expect them to be."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Start with the money"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Find the rent, the deposit and the notice period, and read the sentence around each one twice. Then look for the words “at the landlord’s discretion”: every one is a place where the answer could change after you sign."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The rest can wait until the weekend. Here is the order I read them in, and the question I ask of each."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "The term: "
+							},
+							{
+								"text": "is it fixed, and what happens on the last day?"
+							}
+						],
+						[
+							{
+								"text": "The deposit: "
+							},
+							{
+								"text": "where is it held, and when does it come back?"
+							}
+						],
+						[
+							{
+								"text": "The repairs: "
+							},
+							{
+								"text": "who pays for what, and who decides?"
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Read in that order, the whole lease takes about ten minutes. "
+						},
+						{
+							"text": "Subscribers get the checklist, ",
+							"strong": true
+						},
+						{
+							"text": "and a plain-English version of the five clauses, in the full edition."
+						}
+					]
+				}
+			],
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		}
+	},
+	"no-link": {
+		"props": {
+			"note": "The full edition goes out on Fridays."
+		}
+	},
+	"short-specimen": {
+		"props": {
+			"body": [],
+			"actionLabel": "Read the edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		}
+	},
+	"headline-only": {
+		"props": {
+			"eyebrow": "",
+			"issue": "",
+			"date": "",
+			"lead": "",
+			"body": []
+		}
+	},
+	"no-masthead": {
+		"props": {
+			"eyebrow": "",
+			"issue": "",
+			"date": "",
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		}
+	},
+	"issue-only": {
+		"props": {
+			"eyebrow": "",
+			"date": "",
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		}
+	},
+	"long-headline": {
+		"props": {
+			"heading": "How a small-town library, three borrowed folding tables and a Saturday morning rota rebuilt the high street, with a short list of what to copy",
+			"issue": "Special edition, issue number fourteen",
+			"date": "Friday 4 December 2026, early edition",
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		}
+	},
+	"arabic": {
+		"props": {
+			"eyebrow": "عدد تجريبي",
+			"issue": "العدد ١٤",
+			"date": "٤ ديسمبر ٢٠٢٦",
+			"heading": "كيف تقرأ عقد الإيجار في عشر دقائق",
+			"lead": "خمسة بنود تحمل معظم المخاطر. اعثر عليها أولاً، واقرأها مرتين، واترك الباقي لعطلة نهاية الأسبوع.",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تمتد معظم عقود الإيجار إلى ثلاثين صفحة، وتقول معظم هذه الصفحات الشيء نفسه. أما البنود الخمسة التي تحدد جودة الإيجار فقصيرة، وقلّما تكون حيث تتوقعها."
+						}
+					]
+				}
+			],
+			"actionLabel": "اقرأ العدد كاملاً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		},
+		"lang": "ar"
+	}
+}

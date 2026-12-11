@@ -1,76 +1,114 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
 			"items": [
 				{
 					"id": "item-1",
-					"category": "",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"price": "$1,250",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"tags": "First badge, Second badge, A longer third badge, 45 min"
+					"category": "A much longer category name that runs over two or three lines",
+					"name": "A much longer item name that runs over two or three lines on a phone, to show how it wraps",
+					"price": "From $1,250.00",
+					"description": "A longer passage that runs to three or four sentences, to show how an item holds more text than its defaults give. Long words and short ones all wrap as they should.",
+					"tags": "Print, Digital, A longer badge label, Another"
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "From $85",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"category": "A much longer category name that runs over two or three lines",
+					"name": "Item 2",
+					"price": "$20",
+					"description": "A short description.",
+					"tags": ""
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$12–$15",
-					"description": "A sentence or two about the third item.",
+					"category": "A much longer category name that runs over two or three lines",
+					"name": "Item 3",
+					"price": "$30",
+					"description": "A short description.",
 					"tags": ""
 				},
 				{
 					"id": "item-4",
-					"category": "A category with a much longer name than the others",
-					"name": "Fourth item",
-					"price": "By quote",
-					"description": "A sentence or two about the fourth item.",
-					"tags": "45 min"
+					"category": "Second",
+					"name": "Item 4",
+					"price": "$40",
+					"description": "A short description.",
+					"tags": ""
 				},
 				{
 					"id": "item-5",
-					"category": "A category with a much longer name than the others",
-					"name": "Fifth item",
-					"price": "",
-					"description": "A sentence or two about the fifth item.",
+					"category": "Second",
+					"name": "Item 5",
+					"price": "$50",
+					"description": "A short description.",
 					"tags": ""
 				},
 				{
 					"id": "item-6",
-					"category": "first group ",
-					"name": "Sixth item",
+					"category": "Second",
+					"name": "Item 6",
 					"price": "$60",
-					"description": "",
+					"description": "A short description.",
 					"tags": ""
 				},
 				{
 					"id": "item-7",
-					"category": "Third group",
-					"name": "Seventh item",
+					"category": "Second",
+					"name": "Item 7",
 					"price": "$70",
-					"description": "A sentence or two about the seventh item.",
+					"description": "A short description.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"two-columns": {
+		"props": {},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"two-columns-three-groups": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "One",
+					"name": "First",
+					"price": "$10",
+					"description": "Short.",
+					"tags": "Print"
+				},
+				{
+					"id": "item-2",
+					"category": "One",
+					"name": "Second",
+					"price": "$20",
+					"description": "",
 					"tags": ""
 				},
 				{
-					"id": "item-8",
-					"category": "Third group",
-					"name": "Eighth item",
-					"price": "$80",
-					"description": "A sentence or two about the eighth item.",
-					"tags": "Online, 45 min"
+					"id": "item-3",
+					"category": "Two",
+					"name": "Third",
+					"price": "$30",
+					"description": "Short.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "Three",
+					"name": "Fourth",
+					"price": "By quote",
+					"description": "Short.",
+					"tags": "Online"
 				}
 			]
+		},
+		"variants": {
+			"layout": "columns"
 		}
 	},
 	"without-categories": {
@@ -81,23 +119,45 @@
 					"category": "",
 					"name": "First item",
 					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"description": "A sentence about it.",
+					"tags": "Print"
 				},
 				{
 					"id": "item-2",
 					"category": "",
 					"name": "Second item",
 					"price": "$20",
-					"description": "A sentence or two about the second item.",
+					"description": "A sentence about it.",
 					"tags": ""
 				},
 				{
 					"id": "item-3",
 					"category": "",
 					"name": "Third item",
-					"price": "By quote",
-					"description": "A sentence or two about the third item.",
+					"price": "$30",
+					"description": "",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"no-prices": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Back issues",
+					"name": "First item",
+					"price": "",
+					"description": "A sentence about it.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "Back issues",
+					"name": "Second item",
+					"price": "",
+					"description": "A sentence about it.",
 					"tags": ""
 				}
 			]
@@ -108,21 +168,60 @@
 			"items": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": ""
+					"category": "Back issues",
+					"name": "Single issue, print",
+					"price": "$14",
+					"description": "Posted within a week.",
+					"tags": "Print"
 				}
 			]
 		}
 	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
 			"lead": "",
 			"items": [],
 			"note": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "اشترك",
+			"heading": "الاشتراكات والأعداد السابقة",
+			"lead": "كل سعر يشمل البريد.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "الاشتراكات",
+					"name": "سنة واحدة رقمية",
+					"price": "٢٤ $",
+					"description": "أربعة أعداد.",
+					"tags": "رقمي"
+				},
+				{
+					"id": "item-2",
+					"category": "الاشتراكات",
+					"name": "سنة مطبوعة ورقمية",
+					"price": "٤٨ $",
+					"description": "أربعة أعداد مطبوعة.",
+					"tags": "مطبوع، رقمي"
+				},
+				{
+					"id": "item-3",
+					"category": "أعداد سابقة",
+					"name": "عدد واحد مطبوع",
+					"price": "١٤ $",
+					"description": "",
+					"tags": ""
+				}
+			]
 		}
 	}
 }

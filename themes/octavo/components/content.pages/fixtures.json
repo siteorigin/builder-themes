@@ -1,18 +1,18 @@
 {
-	"long-copy": {
+	"one-column": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Field Notes Quarterly",
+			"heading": "Start here",
+			"lead": "A short guide to what is on this site.",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.com/about"
 					},
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -23,10 +23,10 @@
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.com/contributors"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -37,10 +37,10 @@
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.com/pitch"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -51,9 +51,636 @@
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.com/issues"
 					},
-					"title": "Fourth page",
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"two-columns": {
+		"props": {
+			"heading": "Start here",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"two-columns-odd": {
+		"props": {
+			"heading": "Topics",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"with-thumbnails": {
+		"props": {
+			"heading": "Start here",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"two-columns-thumbnails": {
+		"props": {
+			"heading": "Start here",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"categories": {
+		"props": {
+			"eyebrow": "Field Notes Quarterly",
+			"heading": "Everything on this site",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Magazine"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Writing for us"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Archive"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Topics"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Topics"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "A much longer page title that runs over two or three lines on a phone to show how a row holds it, and then some more words",
+					"description": "A longer description that runs to three or four sentences, to show how the row holds more text than its defaults give. It is clamped to two lines. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"no-description": {
+		"props": {
+			"heading": "Topics",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
 					"description": "",
 					"image": {
 						"assetId": null,
@@ -62,139 +689,62 @@
 					"group": ""
 				},
 				{
-					"id": "item-5",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/fifth-page"
-					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": ""
-				},
-				{
-					"id": "item-6",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/sixth-page"
-					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": ""
-				}
-			]
-		}
-	},
-	"categories": {
-		"props": {
-			"heading": "A heading for this section",
-			"items": [
-				{
-					"id": "item-1",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/first-page"
-					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": "First category"
-				},
-				{
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.com/contributors"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Contributors",
+					"description": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "Second category"
+					"group": ""
 				},
 				{
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.com/pitch"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "How to pitch us",
+					"description": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "A third, longer category"
+					"group": ""
 				},
 				{
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.com/issues"
 					},
-					"title": "Fourth page",
-					"description": "A sentence or two about the fourth page.",
+					"title": "Back issues",
+					"description": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "First category"
-				},
-				{
-					"id": "item-5",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/fifth-page"
-					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": "Second category"
-				},
-				{
-					"id": "item-6",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/sixth-page"
-					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": "A third, longer category"
+					"group": ""
 				}
 			]
 		}
 	},
 	"one-item": {
 		"props": {
-			"heading": "A heading for this section",
+			"heading": "Start here",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.com/about"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -204,9 +754,169 @@
 			]
 		}
 	},
+	"soft": {
+		"props": {
+			"heading": "Start here",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/places"
+					},
+					"title": "Places",
+					"description": "Essays on streets, shelters, markets and the small things that hold a town together.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/topics/design"
+					},
+					"title": "Design",
+					"description": "How everyday objects get their shape, and who decided.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"heading": "Start here",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/pitch"
+					},
+					"title": "How to pitch us",
+					"description": "What we commission, what we do not, and how long we take to reply.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/issues"
+					},
+					"title": "Back issues",
+					"description": "Every issue since the first, in the order it appeared.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
 	"empty": {
 		"props": {
-			"heading": "A heading for this section",
+			"heading": "Start here",
 			"items": []
 		}
 	}

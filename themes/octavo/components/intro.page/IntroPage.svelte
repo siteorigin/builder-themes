@@ -1,8 +1,10 @@
 <script>
 	/**
-	 * Page introduction, plain: an inner page's title with an eyebrow and a line of copy, and with Breadcrumbs on, the
-	 * trail from Home to the page above them. It keeps the contract and carries no design: redesign it in the theme's
-	 * own language.
+	 * Page introduction: a publication's page header, not a banner. A small breadcrumb trail when Breadcrumbs are on,
+	 * a kicker, a plain sans title, a serif deck, and a hairline under it all, everything start-aligned.
+	 *
+	 * The strong move: a compact, ruled header. The title sits on the page's own ground (no band, no centring) and the
+	 * hairline foot is the only decoration, so a very long title or no deck at all still reads as the top of a page.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -15,7 +17,7 @@
 		headingLevel = 'h1',
 		lead = 'A sentence that says what this page covers.',
 		showBreadcrumbs = false,
-		variant_tone = 'muted',
+		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -47,10 +49,11 @@
 						<ol class="intro__crumbs">
 							{#each steps as step, i (i)}
 								<li class="intro__crumb">
+									{#if i > 0}<span class="intro__sep" aria-hidden="true">/</span>{/if}
 									{#if i < steps.length - 1}
 										<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
 									{:else}
-										<span aria-current="page">{step.name}</span>
+										<span class="intro__current" aria-current="page">{step.name}</span>
 									{/if}
 								</li>
 							{/each}
@@ -68,22 +71,126 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.intro--tone-default) {
+	/* Each tone paints its ground from the core tokens; the section sits on the page by default, never in a band. */
+	.intro {
+		padding-block: var(--so-space-xl) 0;
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--intro-rule: var(--so-color-border);
+		--intro-quiet: var(--so-color-muted);
 	}
-	:where(.intro--tone-muted) {
+	.intro:where(.intro--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.intro--tone-inverse) {
+	.intro:where(.intro--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--intro-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--intro-quiet: var(--so-color-accent);
+	}
+
+	.intro__inner {
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+		padding-block-end: var(--so-space-lg);
+		border-block-end: 1px solid var(--intro-rule);
+	}
+
+	.intro__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		max-width: calc(var(--so-container-reading) + 12rem);
+		min-width: 0;
+	}
+
+	/* The breadcrumb: a small muted line of links, a slash between them, the page itself last and set apart by weight. */
+	.intro__breadcrumb {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--intro-quiet);
+	}
+	.intro__crumbs {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-xs);
+	}
+	.intro__crumb {
+		display: inline-flex;
+		align-items: center;
+		column-gap: var(--so-space-xs);
+		min-block-size: 44px;
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+	.intro__sep {
+		opacity: 0.6;
+	}
+	.intro__crumb-link {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: inherit;
+		min-inline-size: 44px;
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+	}
+	@media (hover: hover) {
+		.intro__crumb-link:where(:hover) {
+			text-decoration-color: currentColor;
+			text-decoration-thickness: 2px;
+		}
+	}
+	.intro__current {
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--so-color-text);
+	}
+	:where(.intro--tone-inverse) .intro__current {
+		color: var(--so-color-on-inverse);
+	}
+
+	.intro__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-brand);
+	}
+	:where(.intro--tone-inverse) .intro__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.intro__heading {
+		max-width: 22em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform);
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+
+	/* The deck: serif, a size above reading text, held to a reading measure. */
+	.intro__lead {
+		max-width: var(--so-container-reading);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-wrap: pretty;
+		overflow-wrap: anywhere;
 	}
 </style>

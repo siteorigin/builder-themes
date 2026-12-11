@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
-	"name": "Pricing comparison",
-	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"name": "Ruled comparison",
+	"description": "A hairline table comparing two to four plans feature by feature, the recommended plan named in words and marked by a heavier rule over its column. On a phone it scrolls sideways inside its own region. Prices are examples to replace.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -21,13 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Membership",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What each level includes",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what every plan has in common.",
+			"default": "Every level reads the whole magazine online. The sample prices here are examples only.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -79,20 +80,19 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan one",
+					"default": "Reader",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$20",
+					"default": "Free",
 					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per month",
-					"sampleDefault": true
+					"default": ""
 				},
 				"actionLabel": {
 					"type": "string",
@@ -109,9 +109,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan one",
-				"price": "$20",
-				"period": "per month",
+				"name": "Reader",
+				"price": "Free",
+				"period": "",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -128,13 +128,13 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan two",
+					"default": "Member",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$40",
+					"default": "$6",
 					"sampleDefault": true
 				},
 				"period": {
@@ -157,8 +157,8 @@
 				}
 			},
 			"default": {
-				"name": "Plan two",
-				"price": "$40",
+				"name": "Member",
+				"price": "$6",
 				"period": "per month",
 				"actionLabel": "",
 				"actionLink": {
@@ -176,13 +176,13 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan three",
+					"default": "Patron",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom"
+					"default": "$18"
 				},
 				"period": {
 					"type": "string",
@@ -205,8 +205,8 @@
 				}
 			},
 			"default": {
-				"name": "Plan three",
-				"price": "Custom",
+				"name": "Patron",
+				"price": "$18",
 				"period": "per month",
 				"actionLabel": "",
 				"actionLink": {
@@ -278,7 +278,7 @@
 				"feature": {
 					"type": "string",
 					"label": "Feature",
-					"default": "A feature",
+					"default": "Feature",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -387,8 +387,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"feature": "First feature",
-					"detail": "A short line on what this feature covers",
+					"feature": "Every article online",
+					"detail": "",
 					"one": "included",
 					"oneNote": "",
 					"two": "included",
@@ -400,8 +400,8 @@
 				},
 				{
 					"id": "item-2",
-					"feature": "Second feature",
-					"detail": "",
+					"feature": "The full archive",
+					"detail": "Back to the first issue",
 					"one": "included",
 					"oneNote": "",
 					"two": "included",
@@ -413,9 +413,9 @@
 				},
 				{
 					"id": "item-3",
-					"feature": "Third feature",
-					"detail": "",
-					"one": "excluded",
+					"feature": "The Friday letter",
+					"detail": "If you ask for it",
+					"one": "included",
 					"oneNote": "",
 					"two": "included",
 					"twoNote": "",
@@ -426,66 +426,27 @@
 				},
 				{
 					"id": "item-4",
-					"feature": "Fourth feature",
-					"detail": "",
+					"feature": "Printed issues by post",
+					"detail": "Posted to you",
 					"one": "excluded",
 					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"two": "text",
+					"twoNote": "4 a year",
+					"three": "text",
+					"threeNote": "4 a year",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-5",
-					"feature": "Fifth feature",
+					"feature": "Copies to give away",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
-					"two": "text",
-					"twoNote": "A note",
+					"two": "excluded",
+					"twoNote": "",
 					"three": "text",
-					"threeNote": "A note",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-6",
-					"feature": "Sixth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-7",
-					"feature": "Seventh feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "A note",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-8",
-					"feature": "Eighth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"threeNote": "2 an issue",
 					"four": "text",
 					"fourNote": ""
 				}
@@ -511,7 +472,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "A short note on what the prices leave out.",
+			"default": "Prices are samples. Postage is included in every printed issue.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",

@@ -1,28 +1,100 @@
 <script>
 	/**
-	 * Describe the section here: what it shows, and how its layout changes from phone to desktop.
+	 * Book feature, Octavo's own. The move: a book at trade proportion beside its catalogue entry. The cover keeps its
+	 * own 2:3 shape, never cropped (a quiet frame stands in until there is one), on a third of the site grid; beside it
+	 * run the title and deck, the description, the book's facts as a compact ruled list of figures, a primary action,
+	 * and a uniform group of outline buttons, one for each retailer that has a link. The cover comes first and stacks
+	 * above the text on a phone; a layout option sets it at the end on a wide screen instead.
+	 *
+	 * A retailer with no link shows nothing, and with no retailer at all the whole group, its heading included, is
+	 * left out: no dead buy button, no heading over nothing. Awards, quotes and sales are never part of it.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		heading = 'Feature',
+		eyebrow = 'A novel',
+		heading = 'The Salt Ledger',
 		headingLevel = 'h2',
-		body = [],
+		subtitle = 'A quiet novel about a family that keeps tide tables.',
+		cover = { assetId: null, alt: '' },
+		body = [
+			{ type: 'p', spans: [{ text: 'For four generations the Maren family has kept the tide tables for a small harbour, copying each year’s figures by hand into a ledger that nobody else is allowed to touch. When the last keeper falls ill, his granddaughter comes home to finish the year.' }] },
+			{ type: 'p', spans: [{ text: 'The Salt Ledger is a novel about inheritance and attention: what a family hands down when it hands down a habit, and what it costs to keep one.' }] }
+		],
+		facts,
+		retailerHeading = 'Where to buy',
+		retailers = [],
+		actionLabel = '',
+		actionLink = null,
+		variant_layout = 'cover-start',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const uid = $props.id();
+	/** A fact needs both its label and its value; a retailer needs its label and its link, or it shows nothing. */
+	const factList = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.label) && has(fact?.value)));
+	const retailerList = $derived((Array.isArray(retailers) ? retailers : []).filter((retailer) => has(retailer?.label) && has(retailer?.link)));
+	const hasHead = $derived(has(eyebrow) || has(heading) || has(subtitle));
 </script>
 
-<section class={['book', 'so-section', `book--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
-	<div class="book__inner">
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['book__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['book__body', so_o?.body]} />{/if}
+<section
+	class={['book', 'so-section', `book--layout-${variant_layout}`, `book--tone-${variant_tone}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['book__inner', so_o?.container]}>
+		<figure class={['book__figure', !has(cover) && 'book__figure--empty', so_o?.figure]}>
+			<SoImage image={cover} fallbackAlt={has(cover) ? heading : ''} sizes="(min-width: 768px) 33vw, 240px" class={['book__cover', so_o?.cover]} />
+		</figure>
+		<div class={['book__content', so_o?.content]}>
+			{#if hasHead}
+				<div class="book__head">
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['book__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['book__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(subtitle)}<p data-so-text={so_text?.('subtitle')} class={['book__subtitle', so_o?.subtitle]}>{subtitle}</p>{/if}
+				</div>
+			{/if}
+			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['book__body', so_o?.body]} />{/if}
+			{#if factList.length}
+				<dl class={['book__facts', so_o?.facts]}>
+					{#each factList as fact (fact.id)}
+						<div class="book__fact">
+							<dt data-so-text={so_text?.('facts.label', fact.id)} class="book__fact-label">{fact.label}</dt>
+							<dd data-so-text={so_text?.('facts.value', fact.id)} class="book__fact-value">{fact.value}</dd>
+						</div>
+					{/each}
+				</dl>
+			{/if}
+			{#if has(actionLabel) || retailerList.length}
+				<div class="book__buy">
+					{#if has(actionLabel)}
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['book__action', so_o?.action]}>{actionLabel}</SoLink>
+					{/if}
+					{#if retailerList.length}
+						<div class="book__retail" role="group" aria-labelledby={has(retailerHeading) ? uid + '-retail' : undefined}>
+							{#if has(retailerHeading)}<p data-so-text={so_text?.('retailerHeading')} class={['book__retail-heading', so_o?.retailHeading]} id={uid + '-retail'}>{retailerHeading}</p>{/if}
+							<ul class={['book__retailers', so_o?.retailers]} role="list">
+								{#each retailerList as retailer (retailer.id)}
+									<li class="book__retailer-item">
+										<SoLink data-so-text={so_text?.('retailers.label', retailer.id)} link={retailer.link} appearance="secondary" class={['book__retailer', so_o?.retailer]}>{retailer.label}</SoLink>
+									</li>
+								{/each}
+							</ul>
+						</div>
+					{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
 </section>
 
@@ -30,36 +102,212 @@
 	.book {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-background);
+		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	.book:where(.book--tone-muted) {
-		background: var(--so-color-surface-alt);
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.book:where(.book--tone-inverse) {
-		background: var(--so-color-inverse);
+		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The cover comes first and stacks above the text; the cover's share of the site grid is the part's own variable. */
 	.book__inner {
+		--book-split: 4;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-md);
+		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-
-	.book__heading {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform);
+	.book__figure {
+		max-width: 15rem;
+		margin: 0;
+	}
+	/* The cover is never cropped: it takes its own height. With none chosen, the theme's quiet frame stands at 2:3. */
+	:where(.book__figure) :global(.book__cover) {
+		display: block;
+		width: 100%;
+		height: auto;
+		object-fit: contain;
+	}
+	:where(.book__figure) :global(.book__cover:where(.so-img)) {
+		outline: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+		outline-offset: -1px;
+	}
+	:where(.book__figure--empty) :global(.book__cover) {
+		height: 100%;
+		align-content: center;
+	}
+	.book__figure--empty {
+		aspect-ratio: 2 / 3;
 	}
 
-	/* The text is SoRichText's element, so it is reached through :global() from the section's own scoped element. */
-	:where(.book__inner) :global(.book__body) {
-		max-width: var(--so-container-reading);
+	.book__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xl);
+		min-width: 0;
+	}
+	.book__head {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 34em;
+	}
+	.book__eyebrow {
+		margin: 0 0 calc(var(--so-space-2xs) * -1);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+	}
+	:where(.book--tone-inverse) .book__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.book__heading {
+		margin: 0;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform);
+	}
+	/* The deck is set in the reading face. */
+	.book__subtitle {
+		margin: 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.book--tone-inverse) .book__subtitle {
+		color: var(--so-color-on-inverse);
+	}
+	/* The description is SoRichText's element: reached through :global() from the content column that holds it. */
+	:where(.book__content) :global(.book__body) {
+		max-width: 36em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+
+	/* The facts: a compact ruled list in muted sans, figures set tabular, the label in a fixed column. */
+	.book__facts {
+		align-self: stretch;
+		max-width: 26rem;
+		margin: 0;
+		border-block-start: 1px solid currentColor;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-color-muted);
+	}
+	:where(.book--tone-inverse) .book__facts {
+		color: var(--so-color-on-inverse);
+	}
+	.book__fact {
+		display: grid;
+		grid-template-columns: 7rem minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		padding-block: var(--so-space-xs);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	}
+	.book__fact-label,
+	.book__fact-value {
+		margin: 0;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	.book__fact-value {
+		font-weight: var(--so-text-h3-weight);
+	}
+
+	/* The primary action, then the retailer group under it: one outline button each, all the same width. */
+	.book__buy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-lg);
+		align-self: stretch;
+	}
+	.book__retail {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		align-self: stretch;
+	}
+	.book__retail-heading {
+		margin: 0;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+	}
+	:where(.book--tone-inverse) .book__retail-heading {
+		color: var(--so-color-on-inverse);
+	}
+	.book__retailers {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+		gap: var(--so-space-sm);
+		max-width: 34rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.book__retailer-item {
+		display: flex;
+		min-width: 0;
+	}
+	:where(.book__retailer-item) :global(.book__retailer) {
+		width: 100%;
+		min-height: 46px;
+	}
+
+	/* From a tablet up the cover and the text sit side by side on the site's grid, the cover on its share of it. */
+	@media (min-width: 768px) {
+		.book__inner {
+			--book-columns: max(2, var(--so-grid-columns));
+			--book-span: round(max(1, min(var(--book-columns) - 1, var(--book-columns) * var(--book-split) / 12)), 1);
+			--book-line: calc(var(--book-span) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--book-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.book__figure {
+			grid-row: 1;
+			grid-column: 1 / var(--book-line);
+			max-width: none;
+		}
+		.book__content {
+			grid-row: 1;
+			grid-column: var(--book-line) / -1;
+		}
+		/* The cover at the end: the text keeps its columns, at the start. */
+		:where(.book--layout-cover-end) .book__inner {
+			--book-line: calc(var(--book-columns) - var(--book-span) + 1);
+		}
+		:where(.book--layout-cover-end) .book__figure {
+			grid-column: var(--book-line) / -1;
+		}
+		:where(.book--layout-cover-end) .book__content {
+			grid-column: 1 / var(--book-line);
+		}
 	}
 </style>

@@ -1,9 +1,16 @@
 <script>
 	/**
-	 * Header, plain: an optional notice with its link, then the brand (the logo, the site name or both) leading home,
-	 * an optional link to the site's search page, the button that opens the phone menu, and the navigation: the site's
-	 * links, each link marked to show under the one above in the submenu of the nearest top-level link, and one
-	 * action. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Header, a publication masthead: an optional notice with its link, then the brand (the logo, the site name or
+	 * both) leading home, an optional link to the site's search page, the button that opens the phone menu, and the
+	 * navigation: the site's links, each link marked to show under the one above in the submenu of the nearest
+	 * top-level link, and one action.
+	 *
+	 * The strong move: a compact masthead with one heavy line. The wordmark (a sans at weight 700, 32 to 41px) leads
+	 * its own row with the search link at the far end; the primary routes follow on one ruled line beneath it, with the
+	 * subscribe action at its end; and the strong 1px ink rule closes the whole masthead, the only heavy line in the
+	 * theme's chrome. It does not stick by default, so reading text never slides under it. On a phone the routes fold
+	 * into an opaque, ruled panel opened by a labelled Menu button (the native disclosure, so keys and focus work
+	 * without script); there is no swipe rail at any width.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -26,7 +33,7 @@
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
-		siteName = 'Site name',
+		siteName = 'Field Notes Quarterly',
 		logo = { src: null, alt: '' },
 		showSiteName = true,
 		logoSize = 'medium',
@@ -41,7 +48,7 @@
 		// A reminder for the author (Project health reads it); the header shows the notice until it is cleared.
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
-		sticky = true,
+		sticky = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -373,10 +380,10 @@
 		{#if hasMenu}
 			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
 			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
-				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span></summary>
+				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span><span class="so-header__bars" aria-hidden="true"></span></summary>
 			</details>
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
+			<nav id="so-site-nav" class={['so-header__nav', !groups.length && 'so-header__nav--bare']} aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
 					<ul class="so-header__list">
@@ -442,3 +449,384 @@
 		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink
 	>
 {/snippet}
+
+<style>
+	/* The masthead's ground and ink. Each surface sets them once; every rule below reads them. */
+	.so-header {
+		position: relative;
+		z-index: 20;
+		padding-inline: var(--so-container-gutter);
+		background-color: var(--header-ground);
+		color: var(--header-ink);
+		border-block-end: 1px solid var(--header-edge);
+		--header-ground: var(--so-color-background);
+		--header-ink: var(--so-color-text);
+		--header-edge: var(--so-color-text);
+		--header-rule: var(--so-color-border);
+		--header-quiet: var(--so-color-muted);
+	}
+	.so-header:where(.so-header--surface-surface) {
+		--header-ground: var(--so-color-surface);
+	}
+	.so-header:where(.so-header--surface-subtle) {
+		--header-ground: var(--so-color-surface-alt);
+	}
+	/* Dark: the colours drawn on it (focus ring, filled button) are the dark ground's, as a dark section's are. */
+	.so-header:where(.so-header--surface-inverse) {
+		--header-ground: var(--so-color-inverse);
+		--header-ink: var(--so-color-on-inverse);
+		--header-edge: var(--so-color-on-inverse);
+		--header-rule: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
+		--header-quiet: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+	/* Stays at the top only when asked. The notice scrolls away first: the header is pinned that far above the window. */
+	.so-header:where(.so-header--sticky) {
+		position: sticky;
+		inset-block-start: calc(-1 * var(--so-header-notice, 0px));
+	}
+
+	/* The notice: a quiet bar of ink above the masthead, its words and one link. */
+	.so-header__notice {
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		padding: var(--so-space-xs) var(--so-container-gutter);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+	:where(.so-header--surface-inverse) .so-header__notice {
+		background-color: var(--so-color-brand-strong);
+		color: var(--so-color-on-brand);
+	}
+	:where(.so-header__notice) :global(.so-header__notice-link) {
+		margin-inline-start: var(--so-space-xs);
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		white-space: nowrap;
+	}
+
+	/* The masthead row: brand, search, and the phone menu button share a line; the navigation wraps to the next. */
+	.so-header__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-md);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+		padding-block-start: var(--so-space-md);
+	}
+
+	.so-header__brand {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		padding-block-end: var(--so-space-sm);
+		color: inherit;
+		text-decoration: none;
+	}
+	/* The wordmark: the display face at weight 700, a step over the second heading, so it spans 32 to 41px. */
+	.so-header__name {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-h2-size) * 1.35);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+		overflow-wrap: anywhere;
+	}
+	:where(.so-header__brand) :global(.so-header__logo) {
+		width: auto;
+		max-width: 100%;
+		height: 2.25rem;
+		object-fit: contain;
+	}
+	:where(.so-header__brand--small) :global(.so-header__logo) {
+		height: 1.75rem;
+	}
+	:where(.so-header__brand--large) :global(.so-header__logo) {
+		height: 3rem;
+	}
+
+	/* The search link: a plain labelled link at the end of the masthead row. */
+	.so-header__search {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		margin-block-end: var(--so-space-xs);
+		padding-inline: var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		color: inherit;
+		text-decoration: none;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
+	}
+	.so-header__search:where([aria-current='page']) {
+		font-weight: var(--so-text-eyebrow-weight);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: var(--so-color-brand);
+	}
+	:where(.so-header--surface-inverse) .so-header__search:where([aria-current='page']) {
+		text-decoration-color: var(--so-color-accent);
+	}
+	@media (hover: hover) {
+		.so-header__search:where(:hover) {
+			text-decoration: underline;
+		}
+	}
+
+	/* The phone menu button is hidden above phone width; the native disclosure is its whole mechanism. */
+	.so-header__toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-block-size: 44px;
+		padding-inline: var(--so-space-sm);
+		border: 1px solid var(--header-edge);
+		border-radius: var(--so-radius-sm);
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		list-style: none;
+		cursor: pointer;
+		user-select: none;
+	}
+	.so-header__toggle::-webkit-details-marker {
+		display: none;
+	}
+	/* Two bars that close into a cross while the menu is open: the state is drawn, not only coloured. */
+	.so-header__bars {
+		position: relative;
+		width: 1rem;
+		height: 0.5rem;
+		border-block: 2px solid currentColor;
+	}
+	.so-header__bars::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: calc(50% - 1px);
+		height: 2px;
+		background: currentColor;
+		opacity: 0;
+	}
+	:where(.so-header__menu[open]) .so-header__bars {
+		border-block-color: transparent;
+	}
+	:where(.so-header__menu[open]) .so-header__bars::after {
+		opacity: 1;
+	}
+
+	/* The navigation: one ruled line under the masthead row, the routes at its start and the action at its end. */
+	.so-header__nav {
+		display: flex;
+		flex: 0 0 100%;
+		align-items: center;
+		justify-content: space-between;
+		column-gap: var(--so-space-lg);
+		border-block-start: 1px solid var(--header-rule);
+	}
+	/* With no routes the action simply joins the masthead row. */
+	.so-header__nav:where(.so-header__nav--bare) {
+		flex: 0 0 auto;
+		order: 2;
+		border-block-start: 0;
+		margin-block-end: var(--so-space-xs);
+	}
+	.so-header__list {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-lg);
+		min-width: 0;
+	}
+	.so-header__item {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+	}
+	:where(.so-header__item) :global(.so-header__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		justify-content: center;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: inherit;
+		text-decoration: none;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.4em;
+		overflow-wrap: anywhere;
+	}
+	@media (hover: hover) {
+		:where(.so-header__item) :global(.so-header__link):where(:hover) {
+			text-decoration: underline;
+		}
+	}
+	/* The page being read, or the section it sits in: heavier and underlined in the brand colour. */
+	:where(.so-header__item--current) > :global(.so-header__link) {
+		font-weight: var(--so-text-eyebrow-weight);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: var(--so-color-brand);
+	}
+	:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link) {
+		text-decoration-color: var(--so-color-accent);
+	}
+
+	/* The subscribe action takes the end of the navigation line; at 44px it is as tall as the links beside it. */
+	:where(.so-header__nav) :global(.so-header__cta) {
+		flex: none;
+		min-height: 44px;
+		margin-block: var(--so-space-xs);
+		margin-inline-start: auto;
+	}
+
+	/* A submenu's button: a drawn chevron in a fingertip-sized square beside its link, shown once the script runs. */
+	.so-header__sub-toggle:where(:not([hidden])) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex: none;
+		min-width: 44px;
+		min-height: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+	.so-header__caret {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-inline-end: 2px solid currentColor;
+		border-block-end: 2px solid currentColor;
+		transform: translateY(-2px) rotate(45deg);
+	}
+	:where(.so-header__sub-toggle[aria-expanded='true']) .so-header__caret {
+		transform: translateY(2px) rotate(225deg);
+	}
+
+	/* A submenu is a ruled panel under its link. Without script it opens on hover or focus; with it, by its button. */
+	.so-header__sub {
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline-start: 0;
+		z-index: 30;
+		min-width: 15rem;
+		padding-block: var(--so-space-xs);
+		border: 1px solid var(--header-edge);
+		background-color: var(--header-ground);
+		box-shadow: var(--so-shadow-lg);
+		visibility: hidden;
+	}
+	:global(:where(.so-js)) .so-header__sub {
+		visibility: visible;
+	}
+	@media (hover: hover) {
+		:where(.so-header__group:hover, .so-header__group:focus-within) > .so-header__sub {
+			visibility: visible;
+		}
+	}
+	.so-header__group {
+		position: relative;
+	}
+	.so-header__sub :where(li) {
+		display: block;
+	}
+	:where(.so-header__sub) :global(.so-header__link) {
+		justify-content: flex-start;
+		inline-size: 100%;
+		padding-inline: var(--so-space-md);
+	}
+
+	/* Phone: the routes fold into an opaque, ruled panel under the masthead row, opened by the Menu button. */
+	@media (min-width: 768px) {
+		.so-header__menu {
+			display: none;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.so-header__brand {
+			flex-basis: 0;
+		}
+		.so-header__menu {
+			display: block;
+			margin-block-end: var(--so-space-sm);
+		}
+		.so-header__search {
+			margin-block-end: var(--so-space-sm);
+		}
+		.so-header__nav {
+			display: none;
+			flex-direction: column;
+			align-items: stretch;
+			justify-content: flex-start;
+			max-height: calc(100dvh - 5rem);
+			overflow-y: auto;
+			padding-block: var(--so-space-xs) var(--so-space-md);
+			background-color: var(--header-ground);
+		}
+		:where(.so-header__menu[open]) ~ .so-header__nav {
+			display: flex;
+		}
+		.so-header__nav:where(.so-header__nav--bare) {
+			order: 3;
+			flex-basis: 100%;
+			margin-block-end: 0;
+		}
+		.so-header__list {
+			display: block;
+		}
+		.so-header__item {
+			flex-wrap: wrap;
+			border-block-end: 1px solid var(--header-rule);
+		}
+		:where(.so-header__item) :global(.so-header__link) {
+			flex: 1 1 0;
+			justify-content: flex-start;
+			min-block-size: 48px;
+			font-size: var(--so-text-body-size);
+		}
+		.so-header__sub {
+			position: static;
+			flex: 0 0 100%;
+			min-width: 0;
+			margin-inline-start: var(--so-space-md);
+			padding-block: 0;
+			border: 0;
+			border-inline-start: 1px solid var(--header-rule);
+			box-shadow: none;
+			visibility: visible;
+		}
+		:where(.so-header__sub) :global(.so-header__link) {
+			padding-inline: var(--so-space-md);
+			font-size: var(--so-text-small-size);
+		}
+		:where(.so-header__nav) :global(.so-header__cta) {
+			margin-block: var(--so-space-md) 0;
+			margin-inline-start: 0;
+			width: 100%;
+		}
+	}
+</style>

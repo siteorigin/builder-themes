@@ -33,5 +33,20 @@
 			"lead": "A sentence or two that introduces this section.",
 			"url": ""
 		}
+	},
+	"no-intro": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A title for the content"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "محتوى من موقع آخر",
+			"lead": "جملة تقدّم هذا القسم.",
+			"url": "https://example.com/embed",
+			"title": "المحتوى"
+		},
+		"lang": "ar"
 	}
 }

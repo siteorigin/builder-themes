@@ -9,11 +9,12 @@
 				"type": "url",
 				"target": "https://example.com/primary"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Read the first issue",
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/secondary"
-			}
+			},
+			"eyebrow": "Notes from the winter issue, with a kicker that runs long"
 		}
 	},
 	"empty": {
@@ -21,6 +22,50 @@
 			"eyebrow": "",
 			"lead": "",
 			"note": ""
+		}
+	},
+	"deck-beside": {
+		"props": {
+			"primaryLabel": "Read the lead story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/lead"
+			},
+			"secondaryLabel": "See all issues",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"heading": "Contact the editors"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "عن المجلة",
+			"heading": "تصميم الأشياء اليومية، من قريب",
+			"lead": "مجلة صغيرة عن اللافتات والأشياء والأماكن التي نستخدمها دون أن نلاحظها. أربعة أعداد في السنة.",
+			"note": "القراءة مجانية على الإنترنت.",
+			"primaryLabel": "اقرأ القصة الرئيسية",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/lead"
+			},
+			"secondaryLabel": "كل الأعداد",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues"
+			}
 		}
 	}
 }

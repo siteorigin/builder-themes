@@ -1,18 +1,19 @@
 <script>
 	/**
-	 * Testimonials, plain: an eyebrow, a heading and supporting copy, then a list of quotes, each signed with a name, a
-	 * role, where it was given and an optional portrait. A quote set large is a featured card, its card and quote
-	 * taking the featured parts' classes and a modifier class for the theme to design. It keeps the contract and
-	 * carries no design: redesign it in the theme's own language.
+	 * Pull quotes: typeset quotes, each over a strong rule, the source named beneath.
+	 *
+	 * The strong move: a quote is set as a pull quote (serif, with its typographic marks, no stars and no cards) under its
+	 * own strong rule, with the name in sans and the role and source muted beneath; the featured quote is set one size up
+	 * across two columns. A portrait, where there is one, is a small square beside the name.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'What readers write back',
 		headingLevel = 'h2',
-		lead = 'Sample quotes: replace them with your clients’ own words, used with their permission.',
+		lead = 'Sample quotes: replace them with your readers’ own words, used with their permission.',
 		items,
 		variant_tone = 'muted',
 		so_text,
@@ -43,6 +44,7 @@
 						class={[
 							'testimonials__card',
 							item.featured && 'testimonials__card--featured',
+							!has(item.portrait) && 'testimonials__card--plain',
 							item.featured ? so_o?.featuredCard : so_o?.card,
 							item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
 						]}
@@ -69,22 +71,161 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
 	:where(.testimonials--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--testimonials-rule: var(--so-color-border);
+		--testimonials-muted: var(--so-color-muted);
+		--testimonials-kicker: var(--so-color-brand);
 	}
 	:where(.testimonials--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--testimonials-rule: var(--so-color-border);
+		--testimonials-muted: var(--so-color-muted);
+		--testimonials-kicker: var(--so-color-brand);
 	}
 	:where(.testimonials--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--testimonials-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--testimonials-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--testimonials-kicker: var(--so-color-accent);
+	}
+
+	.testimonials {
+		padding-block: var(--so-space-section);
+	}
+	.testimonials__inner {
+		display: grid;
+		row-gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.testimonials__intro {
+		display: grid;
+		justify-items: start;
+		row-gap: var(--so-space-xs);
+		max-width: 44rem;
+	}
+	.testimonials__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--testimonials-kicker);
+	}
+	.testimonials__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.testimonials__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		max-width: 34em;
+		margin-block-start: var(--so-space-xs);
+	}
+
+	.testimonials__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+		row-gap: var(--so-space-xl);
+	}
+	/* The portrait, where there is one, takes the first column beside the name, role and source. */
+	.testimonials__card {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-content: start;
+		min-width: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.testimonials__card--plain) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.testimonials__blockquote {
+		grid-column: 1 / -1;
+		margin-block-end: var(--so-space-md);
+	}
+	:where(.testimonials__card--plain) > :is(.testimonials__name, .testimonials__role, .testimonials__source) {
+		grid-column: 1;
+	}
+	:where(.testimonials__card:not(.testimonials__card--plain)) > :is(.testimonials__name, .testimonials__role, .testimonials__source) {
+		grid-column: 2;
+	}
+	.testimonials__quote {
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		quotes: auto;
+	}
+	.testimonials__quote::before {
+		content: open-quote;
+	}
+	.testimonials__quote::after {
+		content: close-quote;
+	}
+	:where(.testimonials__card--featured) .testimonials__quote {
+		max-width: 26em;
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+	}
+	:where(.testimonials__card) :global(.testimonials__portrait) {
+		grid-row: 2 / span 3;
+		width: 3.5rem;
+		height: 3.5rem;
+		min-height: 0;
+		aspect-ratio: 1 / 1;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	.testimonials__name {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.testimonials__role, .testimonials__source {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--testimonials-muted);
+	}
+
+	@media (min-width: 768px) {
+		.testimonials__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.testimonials__card--featured {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.testimonials__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.testimonials__card--featured {
+			grid-column: span 2;
+		}
 	}
 </style>

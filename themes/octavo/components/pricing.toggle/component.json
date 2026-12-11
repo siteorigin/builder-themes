@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
-	"name": "Pricing with billing switch",
-	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan marked. There is no checkout.",
+	"name": "Ruled plans with a billing switch",
+	"description": "Ruled plan columns with a Monthly and Annual switch above them: choosing a period changes every plan's price in place. The recommended plan is marked by its label and a heavier rule.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -21,13 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Membership",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Pay monthly, or once a year",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Paying once a year costs two months less. Change how you pay at any time, and the sample prices here are only examples.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -99,7 +100,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
+					"default": "Plan name",
 					"sampleDefault": true
 				},
 				"description": {
@@ -170,36 +171,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
+					"name": "Reader",
+					"description": "Read everything online, and get the Friday letter if you want it.",
 					"badge": "",
-					"monthlyPrice": "$10",
-					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year",
+					"monthlyPrice": "Free",
+					"monthlyNote": "",
+					"annualPrice": "Free",
+					"annualNote": "",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Every article, free to read"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "The full archive"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Start reading",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -207,12 +203,12 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
+					"name": "Member",
+					"description": "Print copies by post, and a say in what we cover next.",
 					"badge": "Recommended",
-					"monthlyPrice": "$20",
+					"monthlyPrice": "$6",
 					"monthlyNote": "per month",
-					"annualPrice": "$200",
+					"annualPrice": "$60",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -220,28 +216,23 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Everything in Reader"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Four printed issues a year, posted to you"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "A monthly letter from the editors"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Become a member",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -249,12 +240,12 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"name": "Patron",
+					"description": "For readers who want to fund more of the reporting.",
 					"badge": "",
-					"monthlyPrice": "$40",
+					"monthlyPrice": "$18",
 					"monthlyNote": "per month",
-					"annualPrice": "$400",
+					"annualPrice": "$180",
 					"annualNote": "per year",
 					"features": [
 						{
@@ -262,23 +253,18 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Everything in Member"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Two extra copies of each issue to give away"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Become a patron",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -500,9 +486,7 @@
 			"styleControls": [
 				"gap",
 				"paddingBlock",
-				"paddingInline",
-				"background",
-				"radius"
+				"paddingInline"
 			]
 		},
 		"option": {
@@ -532,8 +516,6 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius",
-				"shadow",
 				"paddingBlock",
 				"paddingInline",
 				"gap",

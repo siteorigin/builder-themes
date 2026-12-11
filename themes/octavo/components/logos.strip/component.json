@@ -1,8 +1,8 @@
 {
 	"componentId": "logos.strip",
 	"contractVersion": 1,
-	"name": "Logo strip",
-	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. Logos without an image show the name as a wordmark.",
+	"name": "Ruled names",
+	"description": "The names or marks of publications, partners or stockists as a quiet line between two hairlines under a small label. Use it only with names the owner can stand behind. A name without a picture shows as a wordmark.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -20,18 +20,18 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Names we work with",
+			"default": "Contributors have also written for",
 			"sampleDefault": true
 		},
 		"logos": {
 			"type": "list",
-			"label": "Logos",
-			"itemLabel": "Logo",
+			"label": "Names",
+			"itemLabel": "Name",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Company",
+					"default": "Name",
 					"sampleDefault": true
 				},
 				"logo": {
@@ -46,7 +46,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Pennant Press",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -54,7 +54,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "The Slow Lantern",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -62,7 +62,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Quire & Rowe",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -70,7 +70,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Marsh Road Review",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -78,7 +78,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Thistle Quarterly",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -102,7 +102,8 @@
 					"value": "standard",
 					"label": "Standard"
 				}
-			]
+			],
+			"description": "Kept for sites that switch themes; this theme draws the strip still."
 		},
 		"direction": {
 			"type": "enum",
@@ -117,7 +118,8 @@
 					"value": "end",
 					"label": "Toward the end"
 				}
-			]
+			],
+			"description": "Kept for sites that switch themes; this theme draws the strip still."
 		}
 	},
 	"copyFields": [
@@ -255,7 +257,7 @@
 					"label": "Wrapping row"
 				},
 				"ticker": {
-					"label": "Ticker"
+					"label": "Ticker (a still row in this theme)"
 				}
 			}
 		}

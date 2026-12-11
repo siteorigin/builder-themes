@@ -1,1 +1,521 @@
-{}
+{
+	"no-cover": {
+		"props": {
+			"cover": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"cover-and-retailers": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				},
+				{
+					"id": "r-3",
+					"label": "Publisher",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/3"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			}
+		}
+	},
+	"cover-last": {
+		"variants": {
+			"layout": "cover-end"
+		},
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				},
+				{
+					"id": "r-3",
+					"label": "Publisher",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/3"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			}
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				},
+				{
+					"id": "r-3",
+					"label": "Publisher",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/3"
+					}
+				},
+				{
+					"id": "r-4",
+					"label": "Audiobook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/4"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			}
+		}
+	},
+	"soft": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				}
+			]
+		}
+	},
+	"no-retailers": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			},
+			"retailers": []
+		}
+	},
+	"retailer-without-link": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Coming soon",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-title": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"eyebrow": "A novel in four seasons, with a long kicker",
+			"heading": "The Salt Ledger and the Long Account of Everything the Maren Family Kept",
+			"subtitle": "A quiet novel about a family that keeps tide tables, and about the generations who inherit the habit before they inherit the house.",
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				},
+				{
+					"id": "r-3",
+					"label": "Publisher",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/3"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			}
+		}
+	},
+	"six-facts": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "Format",
+					"value": "Hardback"
+				},
+				{
+					"id": "fact-2",
+					"label": "Pages",
+					"value": "312"
+				},
+				{
+					"id": "fact-3",
+					"label": "Imprint",
+					"value": "Quay Row Books"
+				},
+				{
+					"id": "fact-4",
+					"label": "Published",
+					"value": "3 March 2027"
+				},
+				{
+					"id": "fact-5",
+					"label": "Language",
+					"value": "English"
+				},
+				{
+					"id": "fact-6",
+					"label": "ISBN",
+					"value": "978-1-00000-000-0"
+				}
+			],
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				},
+				{
+					"id": "r-3",
+					"label": "Publisher",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/3"
+					}
+				},
+				{
+					"id": "r-4",
+					"label": "Audiobook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/4"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			}
+		}
+	},
+	"no-facts": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"facts": [],
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				}
+			]
+		}
+	},
+	"sparse": {
+		"props": {
+			"eyebrow": "",
+			"subtitle": "",
+			"body": [],
+			"facts": [],
+			"retailers": [],
+			"cover": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"tall-cover-wide-share": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				},
+				{
+					"id": "r-3",
+					"label": "Publisher",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/3"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:coverShare": 6
+				}
+			}
+		}
+	},
+	"narrow-share": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				},
+				{
+					"id": "r-3",
+					"label": "Publisher",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/3"
+					}
+				}
+			],
+			"actionLabel": "Read an excerpt",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:coverShare": 3
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"eyebrow": "رواية",
+			"heading": "دفتر الملح",
+			"subtitle": "رواية هادئة عن عائلة تحتفظ بجداول المد والجزر.",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "منذ أربعة أجيال تحتفظ عائلة مارين بجداول المد والجزر لميناء صغير."
+						}
+					]
+				}
+			],
+			"facts": [
+				{
+					"id": "fact-1",
+					"label": "الشكل",
+					"value": "غلاف مقوى"
+				},
+				{
+					"id": "fact-2",
+					"label": "الصفحات",
+					"value": "312"
+				}
+			],
+			"retailerHeading": "أين تشتريه",
+			"retailers": [
+				{
+					"id": "r-1",
+					"label": "Bookshop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/1"
+					}
+				},
+				{
+					"id": "r-2",
+					"label": "Independent sellers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/buy/2"
+					}
+				}
+			],
+			"actionLabel": "اقرأ مقتطفًا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/excerpt"
+			}
+		}
+	}
+}

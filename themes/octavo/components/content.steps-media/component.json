@@ -1,8 +1,8 @@
 {
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
-	"name": "Steps with pictures",
-	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"name": "Numbered tour",
+	"description": "Numbered, ruled steps that open one at a time: choosing a step opens its description and shows its own 3:2 picture on a stage of one fixed ratio. Use it for a process, how it works, or a tour of an issue.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "A walk through one issue",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Where to start, and where to stop",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every issue is built in the same order. Choose a part to see what it holds and why it sits where it does.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -79,13 +80,13 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "Step title",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "Say what this part holds in a sentence or two.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -101,29 +102,29 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "The long read",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": null,
-						"alt": ""
+						"alt": "A picture of this step"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": null,
-						"alt": ""
+						"alt": "A picture of this step"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "The reading list",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
 					"image": {
 						"assetId": null,
-						"alt": ""
+						"alt": "A picture of this step"
 					}
 				}
 			],
@@ -330,7 +331,7 @@
 		},
 		"stage": {
 			"nodeId": "stage",
-			"label": "Picture column",
+			"label": "Picture stage",
 			"styleControls": []
 		},
 		"picture": {

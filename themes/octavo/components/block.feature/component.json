@@ -1,8 +1,8 @@
 {
 	"componentId": "block.feature",
 	"contractVersion": 1,
-	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Feature note",
+	"description": "One short ruled note: a small sans title, an optional label, a few lines of serif text and an optional link, with a picture or a plain icon if wanted. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": ""
 		},
 		"image": {
 			"type": "image",
@@ -33,7 +33,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
+			"default": "Edited by hand, not by feed",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,13 +71,13 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
+			"default": "Method",
 			"sampleDefault": true
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "Every piece is read twice and checked against its sources before it goes out. If we change it afterwards, the change is noted at the foot.",
 			"multiline": true,
 			"sampleDefault": true
 		},

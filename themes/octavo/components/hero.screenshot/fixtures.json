@@ -23,5 +23,65 @@
 			"lead": "",
 			"caption": ""
 		}
+	},
+	"with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:door-handles",
+				"alt": "Old brass door handles and keys on a cream table"
+			},
+			"primaryLabel": "Read the issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"secondaryLabel": "Back issues",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/back"
+			}
+		}
+	},
+	"stacked-plain": {
+		"props": {
+			"image": {
+				"assetId": "@media:door-handles",
+				"alt": "Old brass door handles and keys on a cream table"
+			},
+			"frameTitle": ""
+		},
+		"variants": {
+			"layout": "centered",
+			"frame": "plain"
+		}
+	},
+	"no-caption": {
+		"props": {
+			"image": {
+				"assetId": "@media:door-handles",
+				"alt": "Old brass door handles and keys on a cream table"
+			},
+			"caption": "",
+			"frameTitle": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "عدد الشتاء",
+			"heading": "دليل القارئ إلى عدد الشتاء",
+			"lead": "خمس عشرة مقالة قصيرة عن محطات الحافلات ومقابض الأبواب والخرائط التي نحتفظ بها في الأدراج.",
+			"frameTitle": "عدد الشتاء: المحتويات",
+			"caption": "صفحة المحتويات كما طُبعت.",
+			"image": {
+				"assetId": "@media:door-handles",
+				"alt": "Old brass door handles and keys on a cream table"
+			},
+			"primaryLabel": "اقرأ العدد",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		}
 	}
 }

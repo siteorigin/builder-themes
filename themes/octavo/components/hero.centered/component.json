@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.centered",
 	"contractVersion": 1,
-	"name": "Centered hero",
-	"description": "A type-only opening for a page: an eyebrow, a large heading, supporting copy, up to two actions and an optional note under them.",
+	"name": "Opening statement",
+	"description": "A type-only opening for a page, hung from a strong rule: a kicker, a sans headline, a serif deck, one primary action with an optional text link and a small note. Start-aligned.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -12,19 +12,19 @@
 		"landing",
 		"top"
 	],
-	"icon": "text-align-center",
+	"icon": "text-align-left",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "About the magazine",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Everyday design, looked at closely",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -81,20 +81,20 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "Field Notes Quarterly is a small magazine about the signs, objects and places we use without noticing. Four issues a year, each written by someone who went and looked.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"primaryLabel": {
 			"type": "string",
-			"label": "Primary button label",
+			"label": "Primary action label",
 			"default": "",
 			"group": "Actions"
 		},
 		"primaryLink": {
 			"type": "link",
-			"label": "Primary button link",
+			"label": "Primary action link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -103,13 +103,13 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Secondary button label",
+			"label": "Text link label",
 			"default": "",
 			"group": "Actions"
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Secondary button link",
+			"label": "Text link",
 			"default": {
 				"type": "none",
 				"target": ""
@@ -119,8 +119,8 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "A short note under the buttons, such as when you open or what the first step costs.",
-			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
+			"default": "Free to read online. Print copies of each issue go out by post.",
+			"description": "A short line under the actions with the practical detail a reader wants before they click: the cost, the cadence, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
 		}
@@ -201,7 +201,7 @@
 									"label": {
 										"$prop": "secondaryLabel"
 									},
-									"appearance": "secondary",
+									"appearance": "text",
 									"when": {
 										"$prop": "secondaryLabel"
 									}
@@ -306,7 +306,7 @@
 		},
 		"secondaryAction": {
 			"nodeId": "secondaryAction",
-			"label": "Secondary button",
+			"label": "Text link",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -359,10 +359,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Stacked"
 				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "Deck beside the headline"
 				}
 			}
 		}

@@ -1,59 +1,77 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
 			"plans": [
 				{
 					"id": "item-1",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"name": "A much longer plan name that runs over two or three lines",
 					"pricePrefix": "From",
-					"price": "$20",
-					"period": "per month",
-					"priceNote": "plus tax",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"badge": "",
+					"price": "$1,250",
+					"period": "per month, billed once a year",
+					"priceNote": "Billed in local currency",
+					"description": "A longer description that runs to three or four sentences, to show how a plan holds more text than its defaults give. Long words and short ones all wrap as they should.",
+					"badge": "Recommended by the editors for most readers",
 					"features": [
 						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-								}
-							]
-						},
-						{
-							"type": "h3",
-							"spans": [
-								{
-									"text": "A subheading inside the text"
-								}
-							]
-						},
-						{
-							"type": "ul",
+							"type": "check",
 							"items": [
 								[
 									{
-										"text": "A first point in a list"
+										"text": "A very long feature that runs over two lines in a narrow column to show wrapping"
 									}
 								],
 								[
 									{
-										"text": "A second point, a little longer than the first"
+										"text": "Second feature"
 									}
 								],
 								[
 									{
-										"text": "A third point with "
-									},
+										"text": "Third feature"
+									}
+								],
+								[
 									{
-										"text": "a link",
-										"link": {
-											"type": "url",
-											"target": "https://example.com/"
-										}
+										"text": "Fourth feature"
+									}
+								],
+								[
+									{
+										"text": "Fifth feature"
+									}
+								],
+								[
+									{
+										"text": "Sixth feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "A button with a longer label",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Short",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "per month",
+					"priceNote": "",
+					"description": "Short.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One"
 									}
 								]
 							]
@@ -64,15 +82,326 @@
 						"type": "email",
 						"target": "hello@example.com"
 					}
+				}
+			]
+		}
+	},
+	"one-plan": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Member",
+					"pricePrefix": "",
+					"price": "$6",
+					"period": "per month",
+					"priceNote": "",
+					"description": "Print copies by post.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four issues a year"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a member",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"max-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Plan 1",
+					"pricePrefix": "",
+					"price": "$5",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description of this plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
+					"name": "Plan 2",
 					"pricePrefix": "",
-					"price": "$40",
+					"price": "$10",
 					"period": "per month",
 					"priceNote": "",
-					"description": "A sentence or two about the second plan.",
+					"description": "A short description of this plan.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Plan 3",
+					"pricePrefix": "",
+					"price": "$15",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description of this plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Plan 4",
+					"pricePrefix": "",
+					"price": "$20",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description of this plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Plan 5",
+					"pricePrefix": "",
+					"price": "$25",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description of this plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Plan 6",
+					"pricePrefix": "",
+					"price": "$30",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description of this plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"four-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Plan 1",
+					"pricePrefix": "",
+					"price": "$5",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description of this plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Plan 2",
+					"pricePrefix": "",
+					"price": "$10",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description of this plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Plan 3",
+					"pricePrefix": "",
+					"price": "$15",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description of this plan.",
 					"badge": "Recommended",
 					"features": [
 						{
@@ -96,44 +425,7 @@
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-3",
-					"name": "Third plan",
-					"pricePrefix": "",
-					"price": "By quote",
-					"period": "",
-					"priceNote": "",
-					"description": "A sentence or two about the third plan.",
-					"badge": "",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Choose",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -141,129 +433,12 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth plan",
-					"pricePrefix": "",
-					"price": "$80",
-					"period": "per month",
-					"priceNote": "",
-					"description": "A sentence or two about the fourth plan.",
-					"badge": "",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-5",
-					"name": "Fifth plan",
-					"pricePrefix": "",
-					"price": "$100",
-					"period": "per month",
-					"priceNote": "",
-					"description": "A sentence or two about the fifth plan.",
-					"badge": "",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-6",
-					"name": "Sixth plan",
-					"pricePrefix": "",
-					"price": "$120",
-					"period": "per month",
-					"priceNote": "",
-					"description": "A sentence or two about the sixth plan.",
-					"badge": "",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				}
-			]
-		}
-	},
-	"one-item": {
-		"props": {
-			"plans": [
-				{
-					"id": "item-1",
-					"name": "First plan",
+					"name": "Plan 4",
 					"pricePrefix": "",
 					"price": "$20",
 					"period": "per month",
 					"priceNote": "",
-					"description": "A sentence or two about the first plan.",
+					"description": "A short description of this plan.",
 					"badge": "",
 					"features": [
 						{
@@ -287,7 +462,7 @@
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Choose",
 					"actionLink": {
 						"type": "email",
 						"target": "hello@example.com"
@@ -296,11 +471,220 @@
 			]
 		}
 	},
+	"no-badge": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Plan 1",
+					"pricePrefix": "",
+					"price": "$5",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Plan 2",
+					"pricePrefix": "",
+					"price": "$10",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Plan 3",
+					"pricePrefix": "",
+					"price": "$15",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A short description.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"muted": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
 			"lead": "",
 			"plans": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "العضوية",
+			"heading": "ثلاث طرق لدعم المجلة",
+			"lead": "تدفع العضوية تكاليف التحقيق والطباعة والبريد.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "قارئ",
+					"pricePrefix": "",
+					"price": "مجاني",
+					"period": "",
+					"priceNote": "",
+					"description": "اقرأ كل شيء على الإنترنت.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "كل مقالة مجانية"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "ابدأ القراءة",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "عضو",
+					"pricePrefix": "",
+					"price": "٦٫٠٠ $",
+					"period": "شهرياً",
+					"priceNote": "",
+					"description": "نسخ مطبوعة بالبريد.",
+					"badge": "موصى به",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "أربعة أعداد مطبوعة في السنة"
+									}
+								],
+								[
+									{
+										"text": "رسالة شهرية"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "كن عضواً",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "راعٍ",
+					"pricePrefix": "",
+					"price": "١٨٫٠٠ $",
+					"period": "شهرياً",
+					"priceNote": "",
+					"description": "لمن يريد تمويل المزيد.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "كل ما في العضو"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "كن راعياً",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
 		}
 	}
 }

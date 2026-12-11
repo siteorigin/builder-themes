@@ -1,8 +1,8 @@
 {
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
-	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"name": "Underlined tabs",
+	"description": "Two to six tabs as underlined sans labels, each opening a heading, rich text, an optional text link and an optional 3:2 picture. Switching tabs never moves what is below.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -20,13 +20,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Browse by subject",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Three things we keep looking at",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,15 +67,15 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Every piece in the magazine is filed under one of them. Choose a subject to see what it covers.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"tabIcons": {
 			"type": "boolean",
-			"label": "Show tab icons",
-			"default": true,
+			"label": "Icons in the tabs",
+			"default": false,
 			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
 		},
 		"tabs": {
@@ -87,19 +88,19 @@
 				"label": {
 					"type": "string",
 					"label": "Tab label",
-					"default": "Tab",
+					"default": "Subject",
 					"sampleDefault": true
 				},
 				"icon": {
 					"type": "icon",
 					"label": "Tab icon",
-					"default": "sparkles",
-					"description": "Shown before the tab's label when Show tab icons is on."
+					"default": "",
+					"description": "Shown beside the tab’s label when “Icons in the tabs” is on."
 				},
 				"heading": {
 					"type": "string",
 					"label": "Heading",
-					"default": "What this tab covers",
+					"default": "What this subject covers",
 					"sampleDefault": true
 				},
 				"copy": {
@@ -110,7 +111,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Say what this involves and who it is for, in a sentence or two."
+									"text": "Say what this covers and who it is for, in a sentence or two."
 								}
 							]
 						}
@@ -137,21 +138,22 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A 3:2 picture beside the text. Leave it empty and the panel is set in text alone."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First tab",
-					"icon": "pen-tool",
-					"heading": "What the first tab covers",
+					"label": "Places",
+					"icon": "",
+					"heading": "Streets, stops and squares",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Reports from the shared spaces of a town: the bus shelter, the market square, the library steps. Each piece says how long the writer stayed."
 								}
 							]
 						}
@@ -168,15 +170,15 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
-					"icon": "hammer",
-					"heading": "What the second tab covers",
+					"label": "Objects",
+					"icon": "",
+					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Door handles, light switches, school chairs: objects that have been redesigned a dozen times without anyone noticing."
 								}
 							]
 						}
@@ -193,15 +195,15 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
-					"icon": "shield-check",
-					"heading": "What the third tab covers",
+					"label": "Signs",
+					"icon": "",
+					"heading": "The words we read without reading",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "Street names, timetables, warning notices and menus. How a few words on a wall tell a stranger what to do."
 								}
 							]
 						}
@@ -441,12 +443,11 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Image frame",
+			"label": "Picture frame",
 			"styleControls": [
 				"background",
 				"border",
 				"radius",
-				"shadow",
 				"paddingBlock",
 				"paddingInline"
 			]

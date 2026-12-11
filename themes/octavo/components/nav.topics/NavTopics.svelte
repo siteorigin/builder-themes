@@ -1,65 +1,212 @@
 <script>
 	/**
-	 * Describe the section here: what it shows, and how its layout changes from phone to desktop.
+	 * Topic navigation: a labelled row of plain text links that wraps onto as many lines as it needs, never a swipe
+	 * rail. A small sans kicker (the label) starts the row, the topics follow, and an optional "all stories" link ends
+	 * it, set off by a hairline. The strip hangs under the masthead, ruled below, on the page's own ground.
+	 *
+	 * The strong move: topics are text, not buttons. Each is a 44px-tall target with no box around it; the topic the
+	 * visitor is on carries a heavier weight and a 2px underline, and aria-current, so the selected state never rests
+	 * on colour alone.
+	 *
+	 * The selected topic is the link that points at the page being shown: its path (and its query, when it has one)
+	 * equals the page's, with the site's base path allowed for. A link to a hash, to another site or to nowhere is
+	 * never selected.
 	 */
+	import { page } from '$app/state';
+	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
-	import SoRichText from '../runtime/RichText.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Topics',
-		headingLevel = 'h2',
-		body = [],
+		label = 'Browse by topic',
+		links = [],
+		allLabel = '',
+		allLink = null,
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const uid = $props.id();
+	const labelId = `so-topics:${uid}`;
+
+	// A path as the address bar spells it, without a trailing slash (except the root itself).
+	const trim = (path) => (path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path);
+	const here = $derived(trim(page.url.pathname));
+	const search = $derived(page.url.search);
+
+	/** Whether a link goes to the page being shown: a site page, the same path, the same query where it names one. */
+	function isCurrent(link) {
+		const href = link?.href;
+		if (typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//') || href.includes('#')) return false;
+		const [path, query = ''] = href.split('?');
+		return trim(resolve(path)) === here && (!query || `?${query}` === search);
+	}
+
+	const items = $derived(Array.isArray(links) ? links.filter((item) => has(item.label)) : []);
+	const allShown = $derived(has(allLabel) && !!allLink?.href);
 </script>
 
-<section class={['nav', 'so-section', `nav--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
-	<div class="nav__inner">
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['nav__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['nav__body', so_o?.body]} />{/if}
-	</div>
+<section class={['topics', 'so-section', `topics--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+	{#if items.length || allShown}
+		<nav class="topics__inner" aria-labelledby={has(label) ? labelId : undefined} aria-label={has(label) ? undefined : 'Topics'}>
+			{#if has(label)}<p id={labelId} data-so-text={so_text?.('label')} class={['topics__label', so_o?.label]}>{label}</p>{/if}
+			<ul class={['topics__list', so_o?.list]}>
+				{#each items as item (item.id)}
+					{@const current = isCurrent(item.link)}
+					<li class="topics__item">
+						<SoLink
+							data-so-text={so_text?.('links.label', item.id)}
+							link={item.link}
+							appearance="plain"
+							aria-current={current ? 'page' : undefined}
+							lang={item.lang}
+							dir={item.dir}
+							data-siteorigin-event={item.link?.event}
+							class={['topics__link', so_o?.link, current && 'topics__link--current']}>{item.label}</SoLink
+						>
+					</li>
+				{/each}
+				{#if allShown}
+					<li class="topics__item topics__item--all">
+						<SoLink
+							data-so-text={so_text?.('allLabel')}
+							link={allLink}
+							appearance="plain"
+							aria-current={isCurrent(allLink) ? 'page' : undefined}
+							data-siteorigin-event={allLink.event}
+							class={['topics__link', 'topics__link--all', so_o?.link, isCurrent(allLink) && 'topics__link--current']}>{allLabel}</SoLink
+						>
+					</li>
+				{/if}
+			</ul>
+		</nav>
+	{/if}
 </section>
 
 <style>
-	.nav {
-		padding-block: var(--so-space-section);
+	/* Each tone paints its ground from the core tokens; the default is the page itself, so the strip is only ruled. */
+	.topics {
 		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-background);
+		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--topics-rule: var(--so-color-border);
+		--topics-mark: var(--so-color-brand);
 	}
-	.nav:where(.nav--tone-muted) {
-		background: var(--so-color-surface-alt);
+	.topics:where(.topics--tone-muted) {
+		background-color: var(--so-color-surface-alt);
 	}
-	.nav:where(.nav--tone-inverse) {
-		background: var(--so-color-inverse);
+	.topics:where(.topics--tone-inverse) {
+		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--topics-rule: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
+		--topics-mark: var(--so-color-accent);
 	}
 
-	.nav__inner {
+	/* The row: the kicker and the topics share lines and wrap together. */
+	.topics__inner {
 		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-md);
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-lg);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+		border-block-end: 1px solid var(--topics-rule);
+	}
+	/* On a ground of its own the band is the rule, so the hairline goes. */
+	:where(.topics--tone-muted, .topics--tone-inverse) .topics__inner {
+		border-block-end-color: transparent;
 	}
 
-	.nav__heading {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform);
+	.topics__label {
+		flex: 0 1 auto;
+		max-inline-size: 16rem;
+		overflow-wrap: anywhere;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+	}
+	:where(.topics--tone-inverse) .topics__label {
+		color: var(--so-color-accent);
+	}
+	.topics__list {
+		display: flex;
+		flex: 1 1 24rem;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-lg);
+		min-width: 0;
+	}
+	.topics__item {
+		min-width: 0;
+	}
+	/* The end of the row: the way to everything, set off from the topics by a hairline. */
+	.topics__item--all {
+		padding-inline-start: var(--so-space-lg);
+		border-inline-start: 1px solid var(--topics-rule);
 	}
 
-	/* The text is SoRichText's element, so it is reached through :global() from the section's own scoped element. */
-	:where(.nav__inner) :global(.nav__body) {
-		max-width: var(--so-container-reading);
+	/* The links are the runtime's elements, so they are reached through :global() from the item that holds them. */
+	:where(.topics__item) :global(.topics__link) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-block-size: 44px;
+		min-inline-size: 44px;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: inherit;
+		text-decoration: none;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.35em;
+		overflow-wrap: anywhere;
+	}
+	:where(.topics__item) :global(.topics__link--all) {
+		color: var(--so-color-brand);
+	}
+	:where(.topics--tone-inverse .topics__item) :global(.topics__link--all) {
+		color: var(--so-color-on-inverse);
+	}
+	@media (hover: hover) {
+		:where(.topics__item) :global(.topics__link):where(:hover) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+		}
+	}
+	/* The topic being read: heavier, underlined and in the brand colour; any one of the three would show it. */
+	:where(.topics__item) :global(.topics__link--current) {
+		font-weight: var(--so-text-eyebrow-weight);
+		color: var(--topics-mark);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-decoration-color: currentColor;
+	}
+
+	/* On a phone the kicker takes its own line, the topics wrap under it, and the all-stories link loses its hairline. */
+	@media (max-width: 767.98px) {
+		.topics__inner {
+			column-gap: var(--so-space-md);
+		}
+		.topics__label {
+			flex-basis: 100%;
+			padding-block-start: var(--so-space-sm);
+		}
+		.topics__list {
+			flex-basis: 100%;
+			column-gap: var(--so-space-md);
+		}
+		.topics__item--all {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
 	}
 </style>

@@ -2,7 +2,7 @@
 	"componentId": "block.signup",
 	"contractVersion": 1,
 	"name": "Signup form",
-	"description": "A compact signup card with a heading, a sentence and an email field, for a newsletter or a waiting list. It sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms) and cannot send until it is connected to one. A block: it goes inside a column, a grid cell or a component’s slot. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A compact ruled signup for a newsletter or a waiting list: a heading, a sentence and one email field joined to its button, with the privacy notice under it. It sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms) and cannot send until it is connected to one. A block: it goes inside a column, a grid cell or a component’s slot. Further fields can be added (text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from), and the form then stacks above its button. Once sent it can take visitors to a thank-you page.",
 	"category": "conversion",
 	"tags": [
 		"signup",
@@ -27,8 +27,9 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Get our newsletter",
-			"group": "Text"
+			"default": "Useful on Fridays",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what people receive when they sign up, and how often.",
+			"default": "One short email each Friday: three things worth knowing about everyday design and places, and a link to the archive. Nothing else is sent.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -189,7 +190,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "Email",
+					"label": "Email address",
 					"name": "email",
 					"type": "email",
 					"required": true,
@@ -251,8 +252,8 @@
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "Sign up",
-			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
+			"default": "Subscribe",
+			"description": "Say what pressing it does. Empty: the send button of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
 		},
 		"successMessage": {
@@ -274,10 +275,20 @@
 		"privacyNotice": {
 			"type": "richtext",
 			"label": "Privacy notice",
-			"default": [],
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Your address is used only to send this newsletter, and every email has a link to unsubscribe."
+						}
+					]
+				}
+			],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
-			"group": "Messages"
+			"description": "Shown under the send button: how the address is used, with a link to the privacy policy or terms.",
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"redirect": {
 			"type": "link",
@@ -293,7 +304,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Form card",
+			"label": "Panel",
 			"styleControls": [
 				"background",
 				"border",
@@ -304,7 +315,7 @@
 		},
 		"inner": {
 			"nodeId": "inner",
-			"label": "Card padding",
+			"label": "Panel padding",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
@@ -390,13 +401,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Ruled"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Soft panel"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Dark panel"
 				}
 			}
 		}

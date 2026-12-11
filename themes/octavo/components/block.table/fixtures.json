@@ -1,3 +1,610 @@
 {
-	"default": {}
+  "captioned": {
+    "props": {
+      "caption": "Issues of the quarterly, 2026"
+    }
+  },
+  "row-headings": {
+    "props": {
+      "caption": "Essays this season",
+      "rowHeaders": true,
+      "table": {
+        "columns": [
+          {
+            "id": "c0",
+            "label": "Essay"
+          },
+          {
+            "id": "c1",
+            "label": "Topic"
+          },
+          {
+            "id": "c2",
+            "label": "Words",
+            "align": "end"
+          },
+          {
+            "id": "c3",
+            "label": "Reads",
+            "align": "end"
+          },
+          {
+            "id": "c4",
+            "label": "Contributor"
+          },
+          {
+            "id": "c5",
+            "label": "Minutes to read",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [
+                {
+                  "text": "What the bus shelter taught the town"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Streets"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "3,040"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "1,204"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Dara Quill"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "14"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [
+                {
+                  "text": "Why the 14 is always late on Fridays"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Streets"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "1,120"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "2,310"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Tomas Reyes"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "6"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [
+                {
+                  "text": "The handles in the shop on Cross Lane"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Objects"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "2,480"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "860"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Nell Okafor"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "11"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r3",
+            "cells": {
+              "c0": [
+                {
+                  "text": "A map you are meant to get wrong"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Places"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "1,960"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "1,455"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Dara Quill"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "9"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "wide-table": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "c0",
+            "label": "Essay"
+          },
+          {
+            "id": "c1",
+            "label": "Topic"
+          },
+          {
+            "id": "c2",
+            "label": "Words",
+            "align": "end"
+          },
+          {
+            "id": "c3",
+            "label": "Reads",
+            "align": "end"
+          },
+          {
+            "id": "c4",
+            "label": "Contributor"
+          },
+          {
+            "id": "c5",
+            "label": "Minutes to read",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [
+                {
+                  "text": "What the bus shelter taught the town"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Streets"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "3,040"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "1,204"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Dara Quill"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "14"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [
+                {
+                  "text": "Why the 14 is always late on Fridays"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Streets"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "1,120"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "2,310"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Tomas Reyes"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "6"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [
+                {
+                  "text": "The handles in the shop on Cross Lane"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Objects"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "2,480"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "860"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Nell Okafor"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "11"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r3",
+            "cells": {
+              "c0": [
+                {
+                  "text": "A map you are meant to get wrong"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Places"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "1,960"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "1,455"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Dara Quill"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "9"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "wide-compact": {
+    "variants": {
+      "density": "compact"
+    },
+    "props": {
+      "caption": "Essays this season",
+      "table": {
+        "columns": [
+          {
+            "id": "c0",
+            "label": "Essay"
+          },
+          {
+            "id": "c1",
+            "label": "Topic"
+          },
+          {
+            "id": "c2",
+            "label": "Words",
+            "align": "end"
+          },
+          {
+            "id": "c3",
+            "label": "Reads",
+            "align": "end"
+          },
+          {
+            "id": "c4",
+            "label": "Contributor"
+          },
+          {
+            "id": "c5",
+            "label": "Minutes to read",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "r0",
+            "cells": {
+              "c0": [
+                {
+                  "text": "What the bus shelter taught the town"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Streets"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "3,040"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "1,204"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Dara Quill"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "14"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r1",
+            "cells": {
+              "c0": [
+                {
+                  "text": "Why the 14 is always late on Fridays"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Streets"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "1,120"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "2,310"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Tomas Reyes"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "6"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "c0": [
+                {
+                  "text": "The handles in the shop on Cross Lane"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Objects"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "2,480"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "860"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Nell Okafor"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "11"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r3",
+            "cells": {
+              "c0": [
+                {
+                  "text": "A map you are meant to get wrong"
+                }
+              ],
+              "c1": [
+                {
+                  "text": "Places"
+                }
+              ],
+              "c2": [
+                {
+                  "text": "1,960"
+                }
+              ],
+              "c3": [
+                {
+                  "text": "1,455"
+                }
+              ],
+              "c4": [
+                {
+                  "text": "Dara Quill"
+                }
+              ],
+              "c5": [
+                {
+                  "text": "9"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "caption": "أعداد المجلة",
+      "table": {
+        "columns": [
+          {
+            "id": "a",
+            "label": "العدد"
+          },
+          {
+            "id": "b",
+            "label": "الشهر"
+          },
+          {
+            "id": "c",
+            "label": "الصفحات",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "r1",
+            "cells": {
+              "a": [
+                {
+                  "text": "الربيع"
+                }
+              ],
+              "b": [
+                {
+                  "text": "مارس"
+                }
+              ],
+              "c": [
+                {
+                  "text": "96"
+                }
+              ]
+            }
+          },
+          {
+            "id": "r2",
+            "cells": {
+              "a": [
+                {
+                  "text": "الصيف"
+                }
+              ],
+              "b": [
+                {
+                  "text": "يونيو"
+                }
+              ],
+              "c": [
+                {
+                  "text": "104"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "standard": {}
 }

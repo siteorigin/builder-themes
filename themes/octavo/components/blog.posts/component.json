@@ -2,12 +2,13 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Lead story (one dominant story, two supporting and a ruled “latest” rail), Story rows, Ledger (an archive with the date first), Grid of 3:2 covers or Headlines only. Each entry shows its title (its link) and, as you choose, its category, deck, author, date and picture; every layout is complete with no picture. Choose a category or tag, and how many to show. Use for the home page's latest stories, a topic or blog index, an edition archive or “Related reading”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related reading”.",
 	"category": "content",
 	"tags": [
 		"blog",
 		"posts",
 		"articles",
+		"stories",
 		"latest",
 		"recent",
 		"news",
@@ -15,34 +16,32 @@
 		"feed",
 		"collection",
 		"entries",
-		"case studies",
 		"related posts",
-		"latest articles",
-		"latest posts",
-		"recent posts",
-		"post grid",
-		"post list",
-		"grid",
-		"cards",
-		"list",
-		"compact",
-		"headlines",
+		"related reading",
+		"latest stories",
+		"lead story",
+		"story rows",
 		"archive",
-		"masonry",
-		"featured first",
-		"text only"
+		"ledger",
+		"editions",
+		"grid",
+		"headlines",
+		"text only",
+		"magazine",
+		"newsletter"
 	],
 	"icon": "layout-grid",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Field Notes Quarterly",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Latest articles"
+			"default": "Latest stories"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -82,6 +81,12 @@
 			"default": "",
 			"multiline": true
 		},
+		"railLabel": {
+			"type": "string",
+			"label": "Latest rail label",
+			"default": "Latest",
+			"description": "The small heading over the rail of compact rows in the Lead story layout."
+		},
 		"collection": {
 			"type": "string",
 			"label": "Collection",
@@ -106,7 +111,7 @@
 		"count": {
 			"type": "number",
 			"label": "Number of entries",
-			"default": 3,
+			"default": 6,
 			"min": 1,
 			"max": 24,
 			"description": "The most entries shown, newest first.",
@@ -124,46 +129,9 @@
 				{
 					"value": "3",
 					"label": "Three"
-				},
-				{
-					"value": "4",
-					"label": "Four"
 				}
 			],
-			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
-			"group": "Layout options"
-		},
-		"imageShape": {
-			"type": "enum",
-			"label": "Image shape",
-			"default": "auto",
-			"options": [
-				{
-					"value": "auto",
-					"label": "Layout default"
-				},
-				{
-					"value": "16/9",
-					"label": "Wide (16:9)"
-				},
-				{
-					"value": "3/2",
-					"label": "Landscape (3:2)"
-				},
-				{
-					"value": "4/3",
-					"label": "Classic (4:3)"
-				},
-				{
-					"value": "1/1",
-					"label": "Square (1:1)"
-				},
-				{
-					"value": "3/4",
-					"label": "Portrait (3:4)"
-				}
-			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
+			"description": "How many columns of covers on a wide screen, for Grid. Fewer where the section is narrow.",
 			"group": "Layout options"
 		},
 		"showExcerpt": {
@@ -347,36 +315,8 @@
 													"label": {
 														"$item": "title"
 													},
-													"appearance": "plain"
-												},
-												{
-													"kind": "element",
-													"id": "cardMeta",
-													"tag": "p",
-													"children": [
-														{
-															"kind": "text",
-															"id": "cardMeta-date",
-															"tag": "span",
-															"text": {
-																"$item": "dateLabel"
-															},
-															"when": {
-																"$prop": "showDate"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "cardMeta-byline",
-															"tag": "span",
-															"text": {
-																"$item": "byline"
-															},
-															"when": {
-																"$prop": "showAuthor"
-															}
-														}
-													]
+													"appearance": "plain",
+													"itemHeading": true
 												},
 												{
 													"kind": "text",
@@ -388,6 +328,35 @@
 													"when": {
 														"$prop": "showExcerpt"
 													}
+												},
+												{
+													"kind": "element",
+													"id": "cardMeta",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "cardMeta-byline",
+															"tag": "span",
+															"text": {
+																"$item": "byline"
+															},
+															"when": {
+																"$prop": "showAuthor"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "cardMeta-date",
+															"tag": "span",
+															"text": {
+																"$item": "dateLabel"
+															},
+															"when": {
+																"$prop": "showDate"
+															}
+														}
+													]
 												}
 											]
 										}
@@ -438,7 +407,7 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "Entries",
+			"label": "Stories",
 			"styleControls": [
 				"gap",
 				"maxWidth"
@@ -446,7 +415,7 @@
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Story",
 			"styleControls": [
 				"background",
 				"border",
@@ -465,7 +434,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card image",
+			"label": "Cover",
 			"styleControls": [
 				"aspectRatio",
 				"radius",
@@ -477,7 +446,7 @@
 		},
 		"cardBody": {
 			"nodeId": "cardBody",
-			"label": "Card text",
+			"label": "Story text",
 			"styleControls": [
 				"gap",
 				"paddingBlock",
@@ -494,7 +463,7 @@
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Headline",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -510,7 +479,7 @@
 		},
 		"cardText": {
 			"nodeId": "cardText",
-			"label": "Card excerpt",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -545,31 +514,22 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "grid",
+			"default": "rows",
 			"options": {
-				"standard": {
-					"label": "Standard"
+				"lead": {
+					"label": "Lead story"
 				},
-				"image-left": {
-					"label": "Image left"
+				"rows": {
+					"label": "Story rows"
 				},
-				"image-right": {
-					"label": "Image right"
-				},
-				"alternating": {
-					"label": "Alternating"
+				"ledger": {
+					"label": "Ledger"
 				},
 				"grid": {
 					"label": "Grid"
 				},
-				"masonry": {
-					"label": "Masonry"
-				},
-				"featured": {
-					"label": "Featured first"
-				},
 				"text": {
-					"label": "Text only"
+					"label": "Headlines only"
 				}
 			}
 		}
