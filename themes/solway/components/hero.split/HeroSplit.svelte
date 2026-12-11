@@ -9,7 +9,9 @@
 	 * beside the copy, so there is never an empty box: a photograph is the owner's to add.
 	 *
 	 * The strip option drops the card for a quieter opening (an inner page, a second hero): the facts become a ruled
-	 * line above the actions. Facts left empty vanish; with none, the actions sit under the lead on their own.
+	 * line above the actions. Facts left empty vanish; with none, the actions sit under the lead on their own. An action
+	 * waits for both its words and its link, and a hero with nothing to show is left out of the page; the editor's Edit
+	 * (so_editing) keeps it, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -47,12 +49,18 @@
 	// A fact needs its words: an icon alone says nothing, so a fact without a label is left out.
 	const shownFacts = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.label)));
 	const pictured = $derived(has(image));
-	const acts = $derived(has(primaryLabel) || has(secondaryLabel));
+	// An action needs both its words and somewhere to go: a label whose link is not set yet is not an action.
+	const primary = $derived(has(primaryLabel) && has(primaryLink));
+	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const acts = $derived(primary || secondary);
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
 	// The card is drawn only around facts: two buttons on their own need no card.
 	const carded = $derived(variant_facts !== 'strip' && shownFacts.length > 0);
+	// A hero with nothing to show is left out of the page; the editor's Edit (so_editing) keeps it, to be filled.
+	const shown = $derived(so_editing || hasCopy || shownFacts.length > 0 || acts || pictured);
 </script>
 
+{#if shown}
 <section
 	class={[
 		'hero',
@@ -100,10 +108,10 @@
 				{/if}
 				{#if acts}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if primary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
+						{#if secondary}
 							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={carded ? 'text' : 'secondary'} class={['hero__action', carded && 'hero__action--quiet', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>
@@ -118,6 +126,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hero {
@@ -239,9 +248,11 @@
 	:where(.hero--carded) .hero__fact {
 		padding-block: var(--so-space-xs);
 	}
-	/* The words' first line sits on the middle of the icon's tile (2.05em tall), however many lines they run to. */
+	/* The words' first line sits on the middle of the icon's tile (2.05em tall), however many lines they run to, and
+	   a fact that wraps does so evenly rather than leaving one word on a line of its own. */
 	.hero__fact-label {
 		padding-block-start: max(0px, calc((2.05em - 1lh) / 2));
+		text-wrap: balance;
 	}
 	.hero__fact:where(.hero--carded .hero__fact + .hero__fact) {
 		border-block-start: 1px solid var(--so-color-border);
@@ -303,12 +314,13 @@
 		}
 	}
 
-	/* A card wide enough sets its facts side by side as equal columns, a hairline between them, and its actions in a
-	   row beneath a hairline of their own. */
+	/* A card wide enough sets its facts side by side, a hairline between them, and its actions in a row beneath a
+	   hairline of their own. Each fact takes the room its words need, so a long one has what a short one leaves; the
+	   first starts and the last ends on the card's own padding. */
 	@container hero-card (min-width: 30rem) {
 		.hero__facts {
 			display: grid;
-			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-columns: minmax(min-content, auto);
 			grid-auto-flow: column;
 		}
 		.hero__fact {
@@ -316,6 +328,9 @@
 		}
 		.hero__fact:where(:first-child) {
 			padding-inline-start: 0;
+		}
+		.hero__fact:where(:last-child) {
+			padding-inline-end: 0;
 		}
 		.hero__fact:where(.hero--carded .hero__fact + .hero__fact) {
 			border-block-start: 0;
@@ -333,6 +348,9 @@
 		.hero__fact:where(.hero__facts:has(> li:nth-child(4)) > li:nth-child(odd)) {
 			padding-inline-start: 0;
 			border-inline-start: 0;
+		}
+		.hero__fact:where(.hero__facts:has(> li:nth-child(4)) > li:nth-child(even)) {
+			padding-inline-end: 0;
 		}
 		.hero__fact:where(.hero__facts:has(> li:nth-child(4)) > li:nth-child(n + 3)) {
 			border-block-start: 1px solid var(--so-color-border);
@@ -387,11 +405,12 @@
 	/* Stacked (a phone and a tablet), the picture follows the visit card and its top edge slides a step beneath it,
 	   inset by the same step on both sides so its corners are hidden under the card's straight edge. What slides
 	   under is the frame, not the photograph: the step is padding, so the photograph starts at the card's edge and
-	   nothing in it, a head least of all, is ever covered. Its crop keeps the top of the picture for the same reason. */
+	   nothing in it, a head least of all, is ever covered. The frame's ratio is the photograph's (the padding sits
+	   outside it), so the step never flattens the picture. Its crop keeps the top of the picture for the same reason. */
 	@media (max-width: 1023.98px) {
 		:where(.hero--carded) .hero__figure {
 			--hero-tuck: var(--so-space-lg);
-			box-sizing: border-box;
+			box-sizing: content-box;
 			width: auto;
 			margin-block-start: calc(-1 * var(--so-space-lg) - var(--hero-tuck));
 			margin-inline: var(--so-space-lg);

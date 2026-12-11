@@ -67,6 +67,11 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** A booking link shows only with both its words and somewhere to go. */
 	const books = (item) => has(words(item.linkLabel)) && has(item.link);
+	/**
+	 * A price said in words ("Included in your check-up", "Free for under-18s"): two words or more with letters in them.
+	 * It wraps as words do; an amount or a short range ("$65", "£40–£60") never breaks.
+	 */
+	const spoken = (price) => words(price).split(/\s+/).filter((word) => /\p{L}/u.test(word)).length > 1;
 </script>
 
 <!-- A menu with no service to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
@@ -109,7 +114,7 @@
 													     while a long qualifier wraps onto the lines before it; the unit may drop under them when the row is
 													     tight. -->
 													<span class="menu__cost">
-														<span class="menu__amount">{#if has(words(item.qualifier))}<span data-so-text={so_text?.('items.qualifier', item.id)} class="menu__qualifier">{item.qualifier}</span>&nbsp;{/if}<bdi data-so-text={so_text?.('items.price', item.id)} class={['menu__price', so_o?.price]}>{item.price}</bdi></span>
+														<span class="menu__amount">{#if has(words(item.qualifier))}<span data-so-text={so_text?.('items.qualifier', item.id)} class="menu__qualifier">{item.qualifier}</span>&nbsp;{/if}<bdi data-so-text={so_text?.('items.price', item.id)} class={['menu__price', spoken(item.price) && 'menu__price--words', so_o?.price]}>{item.price}</bdi></span>
 														{#if has(words(item.unit))}<span data-so-text={so_text?.('items.unit', item.id)} class="menu__unit">{item.unit}</span>{/if}
 													</span>
 												{/if}
@@ -312,11 +317,11 @@
 		line-height: var(--so-text-small-line-height);
 		text-align: end;
 	}
-	/* The cost takes one width in every row, so the durations beside it stand in one column down the list. A longer
-	   one puts its unit under the price, kept to the end, and a long qualifier wraps onto lines before it; the price
-	   never breaks, and one wider than the column widens it rather than spill. */
+	/* The cost takes one width in every row, so the durations beside it stand in one column down the list, near the
+	   price. A longer one puts its unit under the price, kept to the end, and a long qualifier wraps onto lines before
+	   it; an amount never breaks, and one wider than the column widens it rather than spill. */
 	.menu__cost {
-		inline-size: 11rem;
+		inline-size: 9rem;
 		min-inline-size: min-content;
 		text-align: end;
 	}
@@ -337,6 +342,10 @@
 		font-family: var(--so-text-h3-family);
 		font-weight: var(--so-text-h3-weight);
 		white-space: nowrap;
+	}
+	/* A price in words wraps within the column, so it never holds the row wider than the screen. */
+	.menu__price--words {
+		white-space: normal;
 	}
 	.menu__description {
 		max-width: 34em;
@@ -411,14 +420,16 @@
 			flex-direction: column;
 			align-items: flex-end;
 			gap: 0;
+			max-inline-size: 100%;
 			margin-inline-start: auto;
 			text-align: end;
 		}
-		/* Wide enough for "£65 per session" on one line; a longer price and unit put the unit on the line under it. */
+		/* Wide enough for "from £90 per visit" on one line, and for a long qualifier to run over two lines rather than
+		   a narrow sliver; a longer price and unit put the unit on the line under it. */
 		.menu__cost {
 			order: -1;
 			inline-size: auto;
-			max-inline-size: 9rem;
+			max-inline-size: 15rem;
 		}
 		.menu__duration {
 			min-width: 0;

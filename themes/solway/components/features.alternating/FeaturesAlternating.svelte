@@ -84,8 +84,8 @@
 									{/if}
 									{#if has(item.duration) || has(item.format)}
 										<ul class="alternating__facts">
-											{#if has(item.duration)}<li class="alternating__fact"><SoIcon name="clock" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)}>{@render prose(item.duration)}</span></li>{/if}
-											{#if has(item.format)}<li class="alternating__fact"><SoIcon name="layers" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)}>{@render prose(item.format)}</span></li>{/if}
+											{#if has(item.duration)}<li class="alternating__fact"><SoIcon name="clock" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="alternating__fact-label">{@render prose(item.duration)}</span></li>{/if}
+											{#if has(item.format)}<li class="alternating__fact"><SoIcon name="layers" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="alternating__fact-label">{@render prose(item.format)}</span></li>{/if}
 										</ul>
 									{/if}
 								</div>
@@ -253,8 +253,7 @@
 		max-width: 30em;
 		color: var(--so-color-muted);
 	}
-	:where(.alternating--tone-inverse) .alternating__text,
-	:where(.alternating--tone-inverse) .alternating__facts {
+	:where(.alternating--tone-inverse) .alternating__text {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 	.alternating__details {
@@ -287,19 +286,36 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
 	}
+	:where(.alternating--tone-inverse) .alternating__facts {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+	/* Each icon on Solway's small accent-washed tile, as the service guide's panels and the facts panel set them: a
+	   1.85em tile with the glyph on its middle, the words beside it level with that middle. */
 	.alternating__fact {
 		display: inline-flex;
-		align-items: baseline;
+		align-items: start;
 		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.alternating__fact-label {
+		padding-block-start: max(0px, calc((1.85em - 1lh) / 2));
 	}
 	:where(.alternating__fact) :global(.alternating__fact-icon) {
 		flex: none;
-		align-self: center;
-		font-size: 1.1em;
-		color: var(--so-color-brand);
+		box-sizing: content-box;
+		width: 1.05em;
+		height: 1.05em;
+		padding: calc((1.85em - 1.05em) / 2);
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
+		color: var(--so-color-brand-strong);
 	}
+	/* On a dark ground the tile takes the section's light ink, as the service guide's list does there. */
 	:where(.alternating--tone-inverse .alternating__fact) :global(.alternating__fact-icon) {
-		color: var(--so-color-accent);
+		background: color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
+		box-shadow: none;
+		color: var(--so-color-on-inverse);
 	}
 	/* A fingertip tall, the arrow still on the label's line. */
 	:where(.alternating__copy) :global(.alternating__link) {

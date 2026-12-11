@@ -445,7 +445,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the panels in the sticky-split layout, from tablet up; the panels take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the panels in the sticky-split layout, from desktop up; the panels take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,

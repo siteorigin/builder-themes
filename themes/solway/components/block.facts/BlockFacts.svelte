@@ -37,11 +37,35 @@
 	 */
 	const CLOCK_RANGE =
 		/((?<![\p{N}:.])\p{Nd}{1,2}(?:[:.]\p{Nd}{2})?(?:[ \u00a0\u202f]?[AaPp]\.?[Mm]\.?)?(?:[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*|[ \t\u00a0\u202f]+to[ \t\u00a0\u202f]+)\p{Nd}{1,2}(?:[:.]\p{Nd}{2})?(?:[ \u00a0\u202f]?[AaPp]\.?[Mm]\.?)?(?![\p{L}\p{N}:]))/u;
+	/**
+	 * Opening hours written as one sentence ("Monday to Thursday 8:00 to 19:00, Friday 8:00 to 16:00"): with two or
+	 * more clock ranges, each after the first following a comma or semicolon and then words (the days), each day and its
+	 * times start a line of their own, the punctuation kept where it was. The parts of a line alternate as a split value's
+	 * do. Anything else (a value with its own line breaks, two ranges on one day, words with no times) gets null and runs
+	 * as written.
+	 */
+	const hoursLines = (value) => {
+		const text = String(value ?? '');
+		if (text.includes('\n')) return null;
+		const parts = text.split(CLOCK_RANGE);
+		if (parts.length < 5) return null;
+		const lines = [[parts[0], parts[1]]];
+		for (let i = 2; i < parts.length - 1; i += 2) {
+			const turn = /^([,;])[ \t\u00a0\u202f]+(.*\p{L}.*)$/su.exec(parts[i]);
+			if (!turn) return null;
+			lines[lines.length - 1].push(turn[1]);
+			lines.push([turn[2], parts[i + 1]]);
+		}
+		lines[lines.length - 1].push(parts[parts.length - 1]);
+		return lines;
+	};
 </script>
 
 <!-- An email address may break after its @ and before each dot, never mid-word, and a range of times ("10 am–2 pm") stays
-     on one line while the words around it wrap; the text stays the same to copy or hear. -->
-{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{#each String(value).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<span class="facts__range">{part}</span>{:else}{part}{/if}{/each}{/if}{/snippet}
+     on one line while the words around it wrap; unlinked hours for several days take a line a day. The words stay the
+     same to copy or hear. -->
+{#snippet ranges(parts)}{#each parts as part, i (i)}{#if i % 2}<span class="facts__range">{part}</span>{:else}{part}{/if}{/each}{/snippet}
+{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else if !has(link) && hoursLines(value)}{#each hoursLines(value) as line, i (i)}<span class="facts__line">{@render ranges(line)}</span>{/each}{:else}{@render ranges(String(value).split(CLOCK_RANGE))}{/if}{/snippet}
 
 <!-- With no fact to show the block is left out, heading and frame too; in Edit it stays to be filled. -->
 {#if shown.length || so_editing}
@@ -53,7 +77,7 @@
 		<dl class="facts__list">
 			{#each shown as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
-					{#if has(item.icon)}<span class={['facts__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} /></span>{/if}
+					{#if has(item.icon)}<span class={['facts__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} class="facts__glyph" /></span>{/if}
 					<div class="facts__text">
 						{#if has(item.label)}<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>{/if}
 						<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
@@ -144,7 +168,11 @@
 		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
 		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
 		color: var(--so-color-brand-strong);
-		font-size: 1.1em;
+	}
+	/* The mark a little over the text's size, sized on its own box rather than the tile's type. */
+	:where(.facts__icon) :global(.facts__glyph) {
+		inline-size: 1.375em;
+		block-size: 1.375em;
 	}
 	:where(.facts--tone-inverse) .facts__icon {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
@@ -180,6 +208,9 @@
 	}
 	.facts__range {
 		white-space: nowrap;
+	}
+	.facts__line {
+		display: block;
 	}
 
 	/* On a phone the panel and its rows tighten a step, so the facts keep their width. */

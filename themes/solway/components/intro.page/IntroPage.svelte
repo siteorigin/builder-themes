@@ -6,7 +6,9 @@
 	 * practical facts of its own (what a first appointment costs, how long it lasts, how to pay) gathers them with its
 	 * next step into a small visit card, the white card the home page opens on and every page closes on, which hangs
 	 * from the foot of the panel. A single fact with no next step is a quiet note under the sentence instead, and with
-	 * no facts the next step is a text link there. Breadcrumbs are off unless asked for, and then small and muted.
+	 * no facts the next step is a text link there. Breadcrumbs are off unless asked for, and then small and muted. An
+	 * introduction with nothing to show is left out of the page, panel and all; the editor's Edit (so_editing) keeps it,
+	 * to be filled.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -26,6 +28,7 @@
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -63,6 +66,8 @@
 	</li>
 {/snippet}
 
+<!-- An introduction with nothing to show is left out of the page; in Edit it stays to be filled. -->
+{#if hasContent || so_editing}
 <section
 	class={['intro', 'so-section', `intro--tone-${variant_tone}`, carded && 'intro--carded', !has(lead) && !carded && !noted && 'intro--title-only', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -124,6 +129,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* The section is the page's own ground; its tone paints the panel inside it (the Container part), as the closing

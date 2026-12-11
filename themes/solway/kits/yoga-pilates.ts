@@ -221,7 +221,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               ],
               image: sampleImage('studio-hero')
             },
-            { variant: { frame: 'space', layout: 'media-start' } }
+            { variant: { frame: 'space', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { desktop: { aspectRatio: '4/3' } } } }
           );
           const newHere = b.place(
             'content.media',

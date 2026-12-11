@@ -5,7 +5,9 @@
 	 * before they ask (hours, place, how long a call takes) and the honest alternative, a phone number or an email
 	 * address, so someone who would rather talk is not sent through a form. The soft tone's panel is the only surface in
 	 * the theme that rests on a shadow; the brand and dark tones are calm solid grounds, never a gradient band. The panel
-	 * is as plain as it needs to be: with no details it is a single column of words and a button.
+	 * is as plain as it needs to be: with no details it is a single column of words and a button, and with only details
+	 * they take the whole panel. An action waits for both its words and its link, and a panel with nothing to show is
+	 * left out of the page; the editor's Edit (so_editing) keeps it, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -27,6 +29,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_px = undefined,
@@ -38,10 +41,14 @@
 
 	const shownFacts = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.label)));
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// An action needs both its words and somewhere to go: a label whose link is not set yet is not an action.
+	const primary = $derived(has(primaryLabel) && has(primaryLink));
+	const secondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const hasActions = $derived(primary || secondary);
 	// The alternative needs somewhere to go: a label with no link would be a dead end, so it waits for both.
 	const hasAlt = $derived(has(altLabel) && has(altLink));
 	const hasDetails = $derived(shownFacts.length > 0 || hasAlt);
+	const hasMain = $derived(hasCopy || hasActions);
 	// The alternative's icon says what it does: a call, a message, or just onwards.
 	const altIcon = $derived(String(altLink?.href ?? '').startsWith('tel:') ? 'phone' : String(altLink?.href ?? '').startsWith('mailto:') ? 'mail' : 'arrow-right');
 	/** An email address: a mailto: link, or one word with an @ in it. */
@@ -51,14 +58,16 @@
 <!-- An email address may break after its @ and before each dot, never mid-word; the text stays the same to copy or hear. -->
 {#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{value}{/if}{/snippet}
 
+<!-- A panel with nothing to show is left out of the page; in Edit it stays to be filled. -->
+{#if hasMain || hasDetails || so_editing}
 <section
-	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, !hasDetails && 'cta--plain', so_o?.root, className]}
+	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, !hasDetails && 'cta--plain', hasDetails && !hasMain && 'cta--details-only', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
 		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-			{#if hasCopy || hasActions}
+			{#if hasMain}
 				<div class={['cta__main', so_o?.content]}>
 					{#if hasCopy}
 						<div class="cta__copy">
@@ -71,10 +80,10 @@
 					{/if}
 					{#if hasActions}
 						<div class={['cta__actions', so_o?.actions]}>
-							{#if has(primaryLabel)}
+							{#if primary}
 								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
 							{/if}
-							{#if has(secondaryLabel)}
+							{#if secondary}
 								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
 							{/if}
 						</div>
@@ -108,6 +117,7 @@
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	.cta {
@@ -394,6 +404,26 @@
 			column-gap: var(--so-space-xl);
 		}
 		.cta__fact:where(.cta--layout-centered .cta__fact + .cta__fact) {
+			border-block-start: 0;
+		}
+	}
+
+	/* Only details: no words to divide them from, so no hairline, and they take the panel's whole width, the facts a
+	   row from tablet up. */
+	.cta__details:where(.cta--details-only .cta__details) {
+		grid-column: 1 / -1;
+		padding-block-start: 0;
+		padding-inline-start: 0;
+		border-block-start: 0;
+		border-inline-start: 0;
+	}
+	@media (min-width: 768px) {
+		:where(.cta--details-only) .cta__facts {
+			flex-direction: row;
+			flex-wrap: wrap;
+			column-gap: var(--so-space-xl);
+		}
+		.cta__fact:where(.cta--details-only .cta__fact + .cta__fact) {
 			border-block-start: 0;
 		}
 	}

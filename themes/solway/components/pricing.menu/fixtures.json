@@ -599,5 +599,93 @@
 				}
 			]
 		}
+	},
+	"prices-in-words": {
+		"props": {
+			"heading": "Fees",
+			"lead": "Some fees are an amount, some are said in words.",
+			"items": [
+				{
+					"id": "w1",
+					"category": "Check-ups",
+					"name": "Routine check-up",
+					"description": "An unhurried look at your teeth and gums.",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "Free for under-18s",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"category": "Check-ups",
+					"name": "Follow-up review",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "Included in your check-up",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"category": "Check-ups",
+					"name": "Hygiene appointment",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "from",
+					"price": "£130",
+					"unit": "per session",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"category": "Treatment",
+					"name": "Fissure sealants",
+					"description": "",
+					"duration": "20 min",
+					"qualifier": "",
+					"price": "£40–£60",
+					"unit": "per tooth",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w5",
+					"category": "Treatment",
+					"name": "Implant treatment",
+					"description": "Planned with you over two or more visits.",
+					"duration": "",
+					"qualifier": "",
+					"price": "Agreed at consultation",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

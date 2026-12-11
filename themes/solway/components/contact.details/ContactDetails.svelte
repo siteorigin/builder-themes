@@ -80,7 +80,7 @@
 					<ul class={['contact__list', so_o?.list]}>
 						{#each methods as item (item.id)}
 							<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} class="contact__glyph" /></div>
 								{#if has(words(item.label))}<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>{/if}
 								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render address(item.value, item.link)}</SoLink>
 							</li>
@@ -214,7 +214,11 @@
 		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
 		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
 		color: var(--so-color-brand-strong);
-		font-size: 1.1em;
+	}
+	/* The mark a little over the text's size, sized on its own box rather than the tile's type. */
+	:where(.contact__icon) :global(.contact__glyph) {
+		inline-size: 1.375em;
+		block-size: 1.375em;
 	}
 	:where(.contact--tone-inverse) .contact__icon {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);

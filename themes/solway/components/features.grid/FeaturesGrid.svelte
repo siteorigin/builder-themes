@@ -195,11 +195,12 @@
 	}
 
 	/* The Container's split, in the sticky-split layout: how many of twelve columns the heading takes beside the panels
-	   (tablet up, on the site's grid). The heading stays in view while the panels pass. */
+	   (desktop up, on the site's grid). The heading stays in view while the panels pass. Below that the heading stands
+	   above the panels, which run two across, so it is never squeezed into a narrow rail. */
 	.features__inner {
 		--features-split: 5;
 	}
-	@media (min-width: 768px) {
+	@media (min-width: 1024px) {
 		:where(.features--layout-sticky-split) .features__inner {
 			--features-columns: max(2, var(--so-grid-columns));
 			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
@@ -243,11 +244,6 @@
 		}
 		:where(.features--layout-two-columns, .features--layout-sticky-split) .features__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:where(.features--layout-sticky-split) .features__grid {
-			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
@@ -354,12 +350,12 @@
 	}
 
 	/* The foot: the visit card's practical half, on a soft tint under a hairline. How long and in what format first,
-	   then one line with who you would see at the start and the way in at the end. */
+	   then one line with who you would see at the start and the way in at the end. When the feet of a row are taller
+	   than one needs, its facts stay at the top and the way in goes to the bottom, so both line up across the row. */
 	.features__details {
 		grid-row: 3;
 		display: flex;
 		flex-direction: column;
-		justify-content: end;
 		gap: var(--so-space-xs);
 		padding: var(--so-space-md) var(--so-space-lg);
 		border-block-start: 1px solid var(--so-color-border);
@@ -408,6 +404,7 @@
 	   with" and a name) at the start, the link at the end, both a fingertip tall; they wrap onto two lines when the
 	   panel is narrow. */
 	.features__way {
+		margin-block-start: auto;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -494,103 +491,196 @@
 	/* Side by side, a pictured panel in such a guide opens with its picture small (the theme's 1:1 for a small entry, as
 	   a team's compact card does) beside the service's name, so every name in a row starts on one line and no
 	   unpictured panel is left with a picture's height of white. The words run the full width beneath; the tinted
-	   foot still ends on the row's line. On a phone, one panel to a row, the picture keeps its full width. */
+	   foot still ends on the row's line. On a phone, one panel to a row, the picture keeps its full width. A lone
+	   panel (below) sets its own picture beside its words instead. */
 	@media (min-width: 768px) {
-		.features__card:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd))) {
+		.features__card:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured) {
 			display: grid;
 			grid-template-columns: var(--so-space-lg) 4.5rem minmax(0, 1fr) var(--so-space-lg);
 			grid-template-rows: var(--so-space-lg) auto auto auto minmax(var(--so-space-lg), 1fr) auto;
 		}
-		:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd))) :global(.features__image) {
+		:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured) :global(.features__image) {
 			grid-column: 2;
 			grid-row: 2;
 			align-self: start;
 			aspect-ratio: 1;
 			border-radius: var(--so-radius-sm);
 		}
-		.features__body:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) > *) {
+		.features__body:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured > *) {
 			display: contents;
 		}
-		.features__title:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) *) {
+		.features__title:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured *) {
 			grid-column: 3 / -2;
 			grid-row: 2;
 			align-self: start;
 			padding-inline-start: var(--so-space-md);
 		}
-		.features__text:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) *) {
+		.features__text:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured *) {
 			grid-column: 2 / -2;
 			grid-row: 3;
 			margin-block-start: var(--so-space-md);
 		}
-		.features__suits:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) *) {
+		.features__suits:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured *) {
 			grid-column: 2 / -2;
 			grid-row: 4;
 			margin-block-start: var(--so-space-md);
 		}
-		.features__details:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured:not(.features--layout-two-columns .features__card:last-child:nth-child(odd)) > *) {
+		.features__details:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured > *) {
 			grid-column: 1 / -1;
 			grid-row: 6;
 		}
 	}
 
-	/* A lone panel (the only one, or the last of an odd number in the two-column layout) runs the full width. Its words
-	   take two columns, the name and what it is in the first and who it suits in the second, each starting where the
-	   panels above start their words; the foot runs under both, how long and how in the first column, who you would
-	   see and the way in the second. With a picture, the picture takes the first half and the rest the second. */
+	/* A lone panel (the only one, or the last of an odd number wherever the panels run two across: the two-column and
+	   sticky-split layouts from tablet up, the default layout on a tablet) runs the full width. Its words take two
+	   columns, the name and what it is in the first and who it suits in the second, each starting where the panels
+	   above start their words; the foot runs under both, how long and how in the first column, who you would see and
+	   the way in the second. With a picture, the picture takes the first half and the rest the second. The same rules
+	   twice: from tablet up for the layouts that stay two across, and on a tablet alone for the default layout, which
+	   runs three across from desktop up. */
 	@media (min-width: 768px) {
-		.features__card:where(.features:not(.features--layout-list) .features__card:only-child, .features--layout-two-columns .features__card:last-child:nth-child(odd)) {
+		.features__card:where(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)) {
 			--features-lone-gap: calc(var(--so-space-lg) * 3 + 2px);
 			grid-column: 1 / -1;
 		}
-		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__body:where(:has(> .features__suits)) {
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__body:where(:has(> .features__suits)) {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-auto-flow: dense;
 			align-content: start;
 			column-gap: var(--features-lone-gap);
 		}
-		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__suits {
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__suits {
 			grid-column: 2;
 			grid-row: 1 / span 3;
 			margin: 0;
 		}
-		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__details {
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__details {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: center;
 			column-gap: var(--features-lone-gap);
 		}
-		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__way {
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__way {
 			grid-column: 2;
+			margin-block-start: 0;
 		}
 		/* With no facts to fill the first column, who you would see starts at the panel's edge. */
-		:where(.features:not(.features--layout-list) .features__card:only-child:not(.features__card--pictured), .features--layout-two-columns .features__card:last-child:nth-child(odd):not(.features__card--pictured)) .features__way:where(:only-child) {
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__way:where(:only-child) {
 			grid-column: 1 / -1;
 		}
-		:where(.features:not(.features--layout-list) .features__card:only-child, .features--layout-two-columns .features__card:last-child:nth-child(odd)) :global(.features__link) {
+		:where(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)) :global(.features__link) {
 			margin-inline-start: auto;
 		}
-		/* With a picture: the picture in the first half, the words and the foot in the second. */
-		.features__card:where(.features:not(.features--layout-list) .features__card--pictured:only-child, .features--layout-two-columns .features__card--pictured:last-child:nth-child(odd)) {
+		/* With a picture: the picture in the first half, the words and the foot in the second (in a guide that pictures
+		   only some services too, so the small-picture arrangement above is set back here). */
+		.features__card:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) {
 			display: grid;
 			grid-row: span 1;
 			grid-template-rows: 1fr auto;
 			grid-template-columns: calc(50% - var(--so-space-lg) / 2) minmax(0, 1fr);
 		}
-		:where(.features:not(.features--layout-list) .features__card--pictured:only-child, .features--layout-two-columns .features__card--pictured:last-child:nth-child(odd)) :global(.features__image) {
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) :global(.features__image) {
 			grid-row: 1 / -1;
 			grid-column: 1;
+			align-self: stretch;
 			height: 100%;
 			aspect-ratio: auto;
 			min-height: 14rem;
-			border-start-end-radius: 0;
+			border-radius: 0;
+			border-start-start-radius: calc(var(--so-radius-md) - 1px);
 			border-end-start-radius: calc(var(--so-radius-md) - 1px);
 		}
-		:where(.features:not(.features--layout-list) .features__card--pictured:only-child, .features--layout-two-columns .features__card--pictured:last-child:nth-child(odd)) .features__body {
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) .features__body {
+			display: flex;
 			grid-row: 1;
 			grid-column: 2;
 		}
-		:where(.features:not(.features--layout-list) .features__card--pictured:only-child, .features--layout-two-columns .features__card--pictured:last-child:nth-child(odd)) .features__details {
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) .features__title {
+			align-self: auto;
+			padding-inline-start: 0;
+		}
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) .features__text {
+			margin-block-start: 0;
+		}
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) .features__suits {
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) .features__details {
+			grid-row: 2;
+			grid-column: 2;
+			border-end-start-radius: 0;
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.features__card:where(.features--layout-default .features__card:last-child:nth-child(odd)) {
+			--features-lone-gap: calc(var(--so-space-lg) * 3 + 2px);
+			grid-column: 1 / -1;
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__body:where(:has(> .features__suits)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-auto-flow: dense;
+			align-content: start;
+			column-gap: var(--features-lone-gap);
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__suits {
+			grid-column: 2;
+			grid-row: 1 / span 3;
+			margin: 0;
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__details {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+			column-gap: var(--features-lone-gap);
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__way {
+			grid-column: 2;
+			margin-block-start: 0;
+		}
+		/* With no facts to fill the first column, who you would see starts at the panel's edge. */
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)):not(.features__card--pictured)) .features__way:where(:only-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-default .features__card:last-child:nth-child(odd)) :global(.features__link) {
+			margin-inline-start: auto;
+		}
+		/* With a picture: the picture in the first half, the words and the foot in the second (in a guide that pictures
+		   only some services too, so the small-picture arrangement above is set back here). */
+		.features__card:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) {
+			display: grid;
+			grid-row: span 1;
+			grid-template-rows: 1fr auto;
+			grid-template-columns: calc(50% - var(--so-space-lg) / 2) minmax(0, 1fr);
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) :global(.features__image) {
+			grid-row: 1 / -1;
+			grid-column: 1;
+			align-self: stretch;
+			height: 100%;
+			aspect-ratio: auto;
+			min-height: 14rem;
+			border-radius: 0;
+			border-start-start-radius: calc(var(--so-radius-md) - 1px);
+			border-end-start-radius: calc(var(--so-radius-md) - 1px);
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) .features__body {
+			display: flex;
+			grid-row: 1;
+			grid-column: 2;
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) .features__title {
+			align-self: auto;
+			padding-inline-start: 0;
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) .features__text {
+			margin-block-start: 0;
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) .features__suits {
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) .features__details {
 			grid-row: 2;
 			grid-column: 2;
 			border-end-start-radius: 0;

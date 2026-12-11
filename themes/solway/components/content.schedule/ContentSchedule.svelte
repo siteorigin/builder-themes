@@ -3,8 +3,9 @@
 	 * The timetable: an eyebrow, a heading and supporting copy, then sessions grouped under their day, each with a time,
 	 * a title, details, a place, level and format as plain words, and an optional link. Two layouts read the same markup,
 	 * which is always day by day, each day a heading over a list of sessions in the author's order:
-	 *   week: from desktop each day is a column of session cards (as many columns as there are days, up to seven); on a
-	 *         phone and tablet the days stack as a day-by-day list. Never a table, so nothing scrolls sideways.
+	 *   week: from desktop each day is a column of session cards (as many columns as there are days, up to seven); with
+	 *         room for two (a tablet) the days run two across in rows, and on a phone they stack as a day-by-day list.
+	 *         Never a table, so nothing scrolls sideways.
 	 *   list: each day a heading in a start rail beside its rows, a time column and the session beside it.
 	 * It shows only what the owner wrote: no live capacity, and a note under the timetable says where to book.
 	 *
@@ -189,6 +190,11 @@
 	}
 
 
+	/* The inner box is a size container, so the week's days go two across when the timetable has the room. */
+	.schedule__inner {
+		container: schedule / inline-size;
+	}
+
 	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
 	.schedule__intro {
 		display: grid;
@@ -357,6 +363,16 @@
 		:where(.schedule--layout-list .schedule__body) > .schedule__tags,
 		:where(.schedule--layout-list .schedule__body) > :global(.schedule__link) {
 			grid-column: auto;
+		}
+	}
+	/* The week with room for two (a tablet, or a wide placement below desktop): the days two across, in rows, so Monday
+	   and Tuesday sit side by side and the week reads on as text does, and a later day is a short scroll away. From
+	   desktop the week's seven columns below take over. */
+	@container schedule (min-width: 40rem) {
+		:where(.schedule--layout-week) .schedule__days:where(:has(> :nth-child(2))) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+			align-items: start;
 		}
 	}
 	@media (min-width: 1024px) {

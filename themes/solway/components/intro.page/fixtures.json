@@ -249,5 +249,14 @@
 				"target": ""
 			}
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"facts": [],
+			"actionLabel": ""
+		}
 	}
 }

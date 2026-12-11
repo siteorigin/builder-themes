@@ -221,12 +221,14 @@
 		align-items: baseline;
 		gap: var(--so-space-xs);
 	}
+	/* At display size the figures are proportional, so "£110" sets close rather than spaced out in tabular cells. */
 	.pricing__price {
 		font-family: var(--so-text-stat-family);
 		font-size: var(--so-text-stat-size);
 		line-height: var(--so-text-stat-line-height);
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
+		font-variant-numeric: lining-nums proportional-nums;
 	}
 	.pricing__prefix,
 	.pricing__period {

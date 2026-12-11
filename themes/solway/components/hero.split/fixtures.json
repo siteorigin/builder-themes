@@ -336,5 +336,137 @@
 				}
 			}
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"facts": [],
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"label-no-link": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		}
+	},
+	"long-fact": {
+		"props": {
+			"eyebrow": "Hair salon in Little Harbour",
+			"heading": "Haircuts and colour, unhurried, by appointment",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See services and prices",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Fenwick Yard, Quay Street"
+				},
+				{
+					"id": "fact-2",
+					"icon": "calendar",
+					"label": "Open Tuesday to Saturday"
+				},
+				{
+					"id": "fact-3",
+					"icon": "clock",
+					"label": "A cut and finish takes about an hour"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "A quiet room with two armchairs and a plant"
+			}
+		},
+		"variants": {
+			"frame": "space"
+		}
+	},
+	"two-facts": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "50-minute sessions, weekday evenings and Saturday mornings"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		}
+	},
+	"four-facts": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "50-minute sessions"
+				},
+				{
+					"id": "fact-3",
+					"icon": "video",
+					"label": "In person or online"
+				},
+				{
+					"id": "fact-4",
+					"icon": "pound-sterling",
+					"label": "£60 a session, reduced fees for students"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		}
 	}
 }

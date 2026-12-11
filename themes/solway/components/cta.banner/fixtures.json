@@ -227,5 +227,57 @@
 			"lead": "",
 			"facts": []
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"facts": [],
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"altLabel": ""
+		}
+	},
+	"labels-no-links": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"facts": [],
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"facts-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": ""
+		}
+	},
+	"facts-only-alt": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		}
 	}
 }

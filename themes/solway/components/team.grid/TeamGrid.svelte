@@ -478,12 +478,14 @@
 	   screens; where only some people have portraits it is compact at every width, so no one's name sits a portrait's
 	   height below another's, and a person without one starts with the name. The cards of a row still stretch to one
 	   height: the head, the words and the foot each take a row of the list's grid (a subgrid, as the cards alike do),
-	   so the words share a height and the tinted feet start and end on one line. */
+	   so the words share a height and the tinted feet start and end on one line. The portrait is 4.5rem square, as a
+	   service panel's small picture is; its column adds the card's inset. Every name starts at the card's top inset,
+	   with a portrait or without, so the names of a row sit on one line. */
 	.team__member:where(.team--layout-default.team--portraits-some *) {
 		display: grid;
 		grid-row: span 3;
 		grid-template-rows: subgrid;
-		grid-template-columns: 4.5rem minmax(0, 1fr);
+		grid-template-columns: calc(4.5rem + var(--so-space-md)) minmax(0, 1fr);
 	}
 	.team__member:where(.team--layout-default.team--portraits-some .team__member--unpictured) {
 		grid-template-columns: minmax(0, 1fr);
@@ -505,7 +507,7 @@
 	.team__head:where(.team--layout-default.team--portraits-some *) {
 		grid-column: -2;
 		grid-row: 1;
-		align-self: center;
+		align-self: start;
 		padding: var(--so-space-md) var(--so-space-md) 0;
 	}
 	.team__head:where(.team--layout-default.team--portraits-some .team__member--unpictured *) {
@@ -533,7 +535,7 @@
 			display: grid;
 			grid-row: auto;
 			grid-template-rows: none;
-			grid-template-columns: 4.5rem minmax(0, 1fr);
+			grid-template-columns: calc(4.5rem + var(--so-space-md)) minmax(0, 1fr);
 			align-self: start;
 		}
 		.team__member:where(.team--layout-default .team__member--unpictured) {
