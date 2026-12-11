@@ -1,0 +1,104 @@
+{
+	"calendar": {
+		"props": {
+			"eyebrow": "Book a call",
+			"heading": "Choose a time for a first conversation",
+			"lead": "Thirty minutes, no preparation needed.",
+			"url": "https://cal.com/example/intro",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 640
+		}
+	},
+	"widescreen": {
+		"props": {
+			"url": "https://open.spotify.com/embed/episode/example",
+			"title": "A podcast episode",
+			"size": "16:9"
+		}
+	},
+	"standard-4-3": {
+		"props": {
+			"url": "https://example.com/form",
+			"title": "Newsletter form",
+			"size": "4:3"
+		}
+	},
+	"square": {
+		"props": {
+			"url": "https://example.com/form",
+			"title": "Newsletter form",
+			"size": "1:1"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"url": "https://cal.com/example/intro",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 480
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"url": "https://cal.com/example/intro",
+			"title": "Booking calendar",
+			"size": "fixed",
+			"height": 480
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"url": "https://cal.com/example/intro",
+			"title": "A booking calendar with a rather long title that runs to a second line",
+			"size": "fixed",
+			"height": 480
+		}
+	},
+	"no-embed": {
+		"props": {
+			"url": "",
+			"lead": "A sentence or two that sets out what the recording, film or map shows, and why it is here."
+		}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"url": "https://cal.com/example/intro",
+			"title": "Booking calendar"
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "ご予約",
+			"heading": "最初の相談の日時を選ぶ",
+			"lead": "30分、事前準備は不要です。",
+			"url": "https://cal.com/example/intro",
+			"title": "予約カレンダー",
+			"size": "fixed",
+			"height": 480
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "احجز مكالمة",
+			"heading": "اختر موعدًا لأول محادثة",
+			"lead": "ثلاثون دقيقة دون حاجة إلى تحضير.",
+			"url": "https://cal.com/example/intro",
+			"title": "تقويم الحجز",
+			"size": "fixed",
+			"height": 480
+		}
+	}
+}

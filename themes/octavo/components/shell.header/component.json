@@ -1,0 +1,439 @@
+{
+	"componentId": "shell.header",
+	"contractVersion": 1,
+	"name": "Header",
+	"description": "The publication’s masthead on every page: a wordmark or logo with an optional strapline, the primary routes beside the strapline on the page’s grid (a link can hold a submenu), one optional action (Subscribe, Listen) that stays visible on a phone, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice bar, and a Menu button that opens an opaque panel on a phone.",
+	"category": "shell",
+	"tags": [
+		"header",
+		"navigation",
+		"menu",
+		"nav",
+		"logo",
+		"notice",
+		"announcement",
+		"search"
+	],
+	"icon": "panel-top",
+	"properties": {
+		"siteName": {
+			"type": "string",
+			"label": "Site name",
+			"default": "Field Notes Quarterly",
+			"sampleDefault": true
+		},
+		"tagline": {
+			"type": "string",
+			"label": "Strapline",
+			"default": "",
+			"maxLength": 120,
+			"description": "What the publication is, in a line: shown under the name, beside the routes. Leave it empty for none."
+		},
+		"logo": {
+			"type": "image",
+			"label": "Logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "With a logo, turn this off to show the logo alone."
+		},
+		"logoSize": {
+			"type": "enum",
+			"label": "Logo size",
+			"default": "medium",
+			"options": [
+				{
+					"value": "small",
+					"label": "Small"
+				},
+				{
+					"value": "medium",
+					"label": "Medium"
+				},
+				{
+					"value": "large",
+					"label": "Large"
+				}
+			],
+			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
+		},
+		"links": {
+			"type": "list",
+			"label": "Navigation",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Page",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"sub": {
+					"type": "boolean",
+					"label": "Show under the link above",
+					"default": false,
+					"description": "In the submenu of the nearest top-level link above."
+				}
+			},
+			"default": [
+				{
+					"id": "nav-1",
+					"label": "Latest",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				},
+				{
+					"id": "nav-2",
+					"label": "Topics",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				},
+				{
+					"id": "nav-3",
+					"label": "Contributors",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				},
+				{
+					"id": "nav-4",
+					"label": "About",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"sub": false
+				}
+			],
+			"max": 40,
+			"maxTopLevel": 10,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"ctaLabel": {
+			"type": "string",
+			"label": "Subscribe label",
+			"default": "",
+			"group": "Subscribe action"
+		},
+		"ctaLink": {
+			"type": "link",
+			"label": "Subscribe link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Subscribe action"
+		},
+		"ctaStyle": {
+			"type": "enum",
+			"label": "Subscribe style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"group": "Subscribe action"
+		},
+		"showSearch": {
+			"type": "boolean",
+			"label": "Show search",
+			"default": false,
+			"description": "A link in the masthead to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+		},
+		"notice": {
+			"type": "string",
+			"label": "Notice text",
+			"default": "",
+			"maxLength": 160,
+			"description": "A sentence or two, shown in a bar above the header on every page that shows the header. Clear it to remove the notice and its link.",
+			"group": "Notice"
+		},
+		"noticeLabel": {
+			"type": "string",
+			"label": "Notice link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Notice"
+		},
+		"noticeLink": {
+			"type": "link",
+			"label": "Notice link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Notice"
+		},
+		"noticeEndDate": {
+			"type": "string",
+			"label": "End date",
+			"default": "",
+			"format": "date",
+			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
+			"group": "Notice"
+		},
+		"surface": {
+			"type": "enum",
+			"label": "Background",
+			"default": "background",
+			"options": [
+				{
+					"value": "background",
+					"label": "Page background"
+				},
+				{
+					"value": "surface",
+					"label": "Cards and panels"
+				},
+				{
+					"value": "subtle",
+					"label": "Alternate background"
+				},
+				{
+					"value": "inverse",
+					"label": "Dark"
+				}
+			]
+		},
+		"sticky": {
+			"type": "boolean",
+			"label": "Stay at the top while scrolling",
+			"default": false,
+			"description": "Off by default: a publication’s reading text should never slide under its masthead. Turn it on for a header that follows the reader."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Masthead",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"border",
+				"shadow",
+				"backdropBlur",
+				"hidden"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Masthead row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"brand": {
+			"nodeId": "brand",
+			"label": "Wordmark",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Menu links",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"linkCurrent": {
+			"nodeId": "linkCurrent",
+			"label": "Current page link",
+			"styleControls": [
+				"fontWeight",
+				"color",
+				"background"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Subscribe action",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"strap": {
+			"nodeId": "strap",
+			"label": "Strapline",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"color"
+			]
+		}
+	},
+	"examples": [
+		{
+			"description": "A small design quarterly's masthead, with a subscribe action",
+			"props": {
+				"siteName": "Field Notes Quarterly",
+				"links": [
+					{
+						"id": "a",
+						"label": "Latest",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "b",
+						"label": "Topics",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "c",
+						"label": "Contributors",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "d",
+						"label": "Archive",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "e",
+						"label": "About",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"showSearch": false
+			}
+		},
+		{
+			"description": "A newsletter writer's masthead",
+			"props": {
+				"siteName": "Useful on Fridays",
+				"links": [
+					{
+						"id": "a",
+						"label": "Archive",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "b",
+						"label": "About",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "A podcast's masthead, with a notice about the schedule",
+			"props": {
+				"siteName": "The Open Notebook",
+				"notice": "New episodes land every second Tuesday.",
+				"links": [
+					{
+						"id": "a",
+						"label": "Episodes",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "b",
+						"label": "Guests",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "c",
+						"label": "Listen",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "d",
+						"label": "About",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
+}

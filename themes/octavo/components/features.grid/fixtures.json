@@ -1,0 +1,462 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A much longer note title that runs over two or three lines on a phone, to show how it holds",
+					"description": "A longer passage that runs to three or four sentences, to show how a note holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Field notes",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reading lists",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Letters",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Indexes",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Long reads",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Long reads",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Field notes",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reading lists",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Letters",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Indexes",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Back issues",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Maps",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Signs",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Doors",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Benches",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Lamps",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Steps",
+					"description": "A sentence or two about this part of the issue, long enough to wrap onto a second line.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"with-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"title": "The bus shelter",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"title": "Door handles",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"title": "A map on a desk",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				}
+			]
+		}
+	},
+	"with-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Read",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "headphones",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Listen",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "pen-tool",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Write",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "داخل المجلة",
+			"heading": "ما في كل عدد",
+			"lead": "مجلة صغيرة تلتزم بشكل صغير. في كل عدد الأجزاء الستة نفسها بالترتيب نفسه.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "مقالة طويلة",
+					"description": "قطعة واحدة مكتوبة بعد تقصٍّ عن شيء أو لافتة أو مكان.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "ملاحظات ميدانية",
+					"description": "ملاحظات قصيرة من الكتّاب، كل منها دون أربعمئة كلمة.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "قائمة قراءة",
+					"description": "كتب ومقالات وخرائط اختارها كاتب المقال.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

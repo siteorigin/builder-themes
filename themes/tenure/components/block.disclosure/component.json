@@ -1,0 +1,150 @@
+{
+	"componentId": "block.disclosure",
+	"contractVersion": 1,
+	"name": "Disclosure",
+	"description": "A required notice (general advice, investment risk, past performance, no client relationship from a form) with a label, under a hairline at a readable size. A block: place it beside the table, fees or form it qualifies.",
+	"category": "content",
+	"tags": [
+		"disclosure",
+		"notice",
+		"risk",
+		"warning",
+		"regulatory",
+		"legal",
+		"block"
+	],
+	"icon": "info",
+	"properties": {
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "Important information"
+		},
+		"text": {
+			"type": "string",
+			"label": "Wording",
+			"default": "The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns. [Replace with the wording your regulator requires.]",
+			"multiline": true,
+			"sampleDefault": true,
+			"description": "The notice as your regulator or professional body requires it. Replace the bracketed sample with your own wording."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"description": "A link to the full wording, such as Read our risk disclosure."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Notice",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth",
+				"gap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Wording",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Under a rule"
+				},
+				"muted": {
+					"label": "Sand"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	},
+	"examples": [],
+	"copyFields": [
+		"label",
+		"text",
+		"linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "label",
+					"tag": "p",
+					"text": {
+						"$prop": "label"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "text",
+					"tag": "p",
+					"text": {
+						"$prop": "text"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "link",
+					"link": {
+						"$prop": "link"
+					},
+					"label": {
+						"$prop": "linkLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "linkLabel"
+					}
+				}
+			]
+		}
+	}
+}

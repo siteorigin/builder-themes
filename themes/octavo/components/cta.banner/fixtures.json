@@ -1,0 +1,106 @@
+{
+	"default-actions": {
+		"props": {
+			"primaryLabel": "Read the current issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues/current"
+			},
+			"secondaryLabel": "Browse the archive",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		}
+	},
+	"row": {
+		"variants": {
+			"layout": "row"
+		},
+		"props": {
+			"primaryLabel": "Read the current issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues/current"
+			},
+			"secondaryLabel": "Browse the archive",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		}
+	},
+	"soft": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"primaryLabel": "Read the current issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues/current"
+			}
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "row"
+		},
+		"props": {
+			"primaryLabel": "Read the current issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues/current"
+			},
+			"secondaryLabel": "Browse the archive",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the panel holds it without crowding the action",
+			"lead": "A longer passage that runs to three or four sentences, to show how the panel holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one publication.",
+			"primaryLabel": "Read the current issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A longer secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"no-action": {
+		"props": {}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "ملاحظات ميدانية",
+			"heading": "أربعة أعداد في السنة، تصل حين تكون جاهزة",
+			"lead": "يجمع كل عدد ستة مقالات عن التصميم اليومي والأماكن التي نعيش فيها.",
+			"primaryLabel": "اقرأ العدد الحالي",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "تصفح الأرشيف",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"lang": "ar"
+	}
+}

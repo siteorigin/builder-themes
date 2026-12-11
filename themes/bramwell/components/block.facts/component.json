@@ -1,0 +1,429 @@
+{
+	"componentId": "block.facts",
+	"contractVersion": 1,
+	"name": "Key facts",
+	"description": "A compact ruled panel of labelled facts: a heading over one rule, then label and value rows, each value optionally a link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "content",
+	"tags": [
+		"facts",
+		"details",
+		"hours",
+		"opening hours",
+		"specification",
+		"key value",
+		"at a glance",
+		"summary",
+		"list",
+		"block"
+	],
+	"icon": "list",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "An introductory conversation",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"items": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Makes the value a link, such as a telephone number or a map."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Length",
+					"value": "45 minutes",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Format",
+					"value": "Video call or at our office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "No charge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Afterwards",
+					"value": "A short written note of what we heard and what we suggest",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 16,
+			"titleField": "label",
+			"min": 1,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"items.label",
+		"items.value"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-facts",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "row",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "label",
+											"tag": "dt",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-value",
+											"tag": "dd",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-none",
+													"tag": "span",
+													"text": "—",
+													"unless": {
+														"$item": "value"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-shown",
+													"tag": "span",
+													"when": {
+														"$item": "value"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "value"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "value",
+															"tag": "span",
+															"text": {
+																"$item": "value"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Fact",
+			"styleControls": [
+				"gridTemplate",
+				"paddingBlock",
+				"border",
+				"gap"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Labels beside values"
+				},
+				"stacked": {
+					"label": "Labels above values"
+				},
+				"grid": {
+					"label": "Grid of pairs"
+				}
+			}
+		}
+	},
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A law firm’s first meeting",
+			"props": {
+				"heading": "Your first meeting",
+				"items": [
+					{
+						"id": "item-1",
+						"label": "Length",
+						"value": "Thirty minutes",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-2",
+						"label": "Fee",
+						"value": "None for the first meeting",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-3",
+						"label": "Bring",
+						"value": "Any letters or documents about the matter",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-4",
+						"label": "Confidential",
+						"value": "Yes, from the first message",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "An engineering firm’s capability at a glance",
+			"props": {
+				"heading": "Machining capability",
+				"items": [
+					{
+						"id": "item-1",
+						"label": "Materials",
+						"value": "Aluminium, mild and stainless steel, brass",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-2",
+						"label": "Tolerance",
+						"value": "±0.02 mm on turned diameters",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-3",
+						"label": "Batch size",
+						"value": "One-off prototypes to 5,000 parts",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-4",
+						"label": "Files",
+						"value": "STEP, DXF or PDF drawings",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			},
+			"variants": {
+				"layout": "grid"
+			}
+		}
+	]
+}

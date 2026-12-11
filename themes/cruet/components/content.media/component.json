@@ -1,0 +1,494 @@
+{
+	"componentId": "content.media",
+	"contractVersion": 1,
+	"name": "Story with picture",
+	"description": "A story block: a 3:2 picture on a paper mat beside the copy, a short italic note, an optional ruled list of points and up to two actions. Use it for where the food comes from, how it is made or the room it is served in. The picture can be placed first or last. Without a picture the copy is set as a spread: the heading and text at the start, the note, points and actions beside them; with no note or points, the actions follow the text in one column.",
+	"category": "content",
+	"tags": [
+		"story",
+		"about",
+		"origin",
+		"kitchen",
+		"space",
+		"image",
+		"text",
+		"picture"
+	],
+	"icon": "panel-left",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Our bread",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Baked every morning before we open",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Text",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The dough is mixed the afternoon before and left alone overnight, so by five the next morning it is ready to shape. We bake in small batches in a deck oven, and what is not sold by closing goes to a neighbour's soup kitchen."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The flour comes from a mill two hours north, and the loaves are only as good as it is."
+						}
+					]
+				}
+			],
+			"group": "Text",
+			"codeForm": "blocks",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Italic note",
+			"default": "Cooked on the day, in small batches.",
+			"description": "A short note shown in italics below the text, in the voice of a line pencilled on a menu.",
+			"sampleDefault": true
+		},
+		"points": {
+			"type": "list",
+			"label": "Points",
+			"itemLabel": "Point",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Point",
+					"default": "A short detail worth checking off",
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"text": "Flour milled two hours north"
+				},
+				{
+					"id": "item-2",
+					"text": "Mixed the day before, shaped at dawn"
+				},
+				{
+					"id": "item-3",
+					"text": "Out of the oven by seven"
+				}
+			],
+			"max": 6,
+			"titleField": "text",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A natural-light photograph, about 3:2, on a thin paper mat. Left empty, there is no mat: the copy takes the whole width."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"group": "Actions"
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"body",
+		"note",
+		"image",
+		"points.text",
+		"actionLabel",
+		"linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "content",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "rich",
+							"id": "body",
+							"text": {
+								"$prop": "body"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "points",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-points",
+									"list": "points",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-point",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-point-text",
+													"tag": "span",
+													"text": {
+														"$item": "text"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "link",
+							"link": {
+								"$prop": "link"
+							},
+							"label": {
+								"$prop": "linkLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "linkLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--media-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						},
+						{
+							"value": 8,
+							"label": "Widest picture"
+						}
+					]
+				}
+			}
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy column",
+			"styleControls": []
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"points": {
+			"nodeId": "points",
+			"label": "Points",
+			"styleControls": [
+				"gap",
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Point mark",
+			"styleControls": [
+				"color"
+			],
+			"list": "points"
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture mat",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Italic note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and copy",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"frame",
+				"content"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture first"
+				},
+				"media-end": {
+					"label": "Picture last"
+				},
+				"rail": {
+					"label": "Heading in a rail, picture last"
+				}
+			}
+		}
+	}
+}

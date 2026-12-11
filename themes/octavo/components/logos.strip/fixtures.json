@@ -1,0 +1,275 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"logos": [
+				{
+					"id": "item-long",
+					"name": "A much longer name that runs over two or three lines on a phone, to show how it holds",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Slow Lantern",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Quire & Rowe",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marsh Road Review",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Thistle Quarterly",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Almanac of Small Things",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Rowe & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-name": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"max-names": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Slow Lantern",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Quire & Rowe",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marsh Road Review",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Thistle Quarterly",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Almanac of Small Things",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Rowe & Daughters",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "The Brass Notice",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Pennant Press 2",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "The Slow Lantern 2",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Quire & Rowe 2",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Marsh Road Review 2",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"marks": {
+		"props": {
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Bus shelter",
+					"logo": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Door handles",
+					"logo": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marsh Road Review",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"ticker-still": {
+		"props": {},
+		"variants": {
+			"layout": "ticker"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"logos": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "كتب المساهمون أيضاً في",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "دار الراية",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "المصباح البطيء",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "مراجعة شارع المستنقع",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	}
+}

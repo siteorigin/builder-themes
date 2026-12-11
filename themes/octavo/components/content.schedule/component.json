@@ -1,0 +1,488 @@
+{
+	"componentId": "content.schedule",
+	"contractVersion": 1,
+	"name": "Schedule",
+	"description": "A dated, ruled list: each row has a date block (month, day and year) or a time at its start, a title with its place and time, a status in words (Upcoming, Past, Sold out) and an optional link. Use it for an author's appearances, a publication's calendar or the programme of an event, with an optional action after the list.",
+	"category": "content",
+	"tags": [
+		"schedule",
+		"agenda",
+		"itinerary",
+		"timeline",
+		"programme",
+		"program",
+		"running order",
+		"order of the day",
+		"event",
+		"conference",
+		"wedding",
+		"festival",
+		"workshop",
+		"times"
+	],
+	"icon": "calendar-clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Appearances",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Readings, talks and signings, listed as they are confirmed.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "",
+					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+				},
+				"date": {
+					"type": "string",
+					"label": "Date",
+					"default": "",
+					"format": "date",
+					"description": "The day it happens, written as a date. It is set as a date block (month, day and year) at the start of the row. Leave it empty to show the time there instead."
+				},
+				"time": {
+					"type": "string",
+					"label": "Time or time range",
+					"default": "",
+					"description": "As visitors should read it, such as 7:00 pm, 10:30–11:15 or Evening. With a date, it sits beside the place; without one, it takes the start of the row.",
+					"required": false
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Item title",
+					"required": true,
+					"sampleDefault": true
+				},
+				"details": {
+					"type": "string",
+					"label": "Details",
+					"default": "",
+					"multiline": true
+				},
+				"place": {
+					"type": "string",
+					"label": "Place",
+					"default": "",
+					"description": "Where it happens: a venue and its town, or a room or a stage. Leave it empty to show none."
+				},
+				"status": {
+					"type": "enum",
+					"label": "Status",
+					"default": "none",
+					"options": [
+						{
+							"value": "none",
+							"label": "None"
+						},
+						{
+							"value": "upcoming",
+							"label": "Upcoming"
+						},
+						{
+							"value": "past",
+							"label": "Past (shown quieter)"
+						},
+						{
+							"value": "sold-out",
+							"label": "Sold out"
+						}
+					],
+					"description": "Said in words beside the row. A past row is also set quieter."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "A link at the end of the row, such as “Details” or “Register”. It shows only with a destination."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"day": "",
+					"date": "2027-01-23",
+					"time": "7:00 pm",
+					"title": "Reading and conversation: The Salt Ledger",
+					"details": "",
+					"place": "The Reading Room, Port Marlow",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"date": "2027-02-11",
+					"time": "6:30 pm",
+					"title": "Paperback launch evening",
+					"details": "",
+					"place": "Ferrier Books, Stillwater Bay",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"date": "2027-03-06",
+					"time": "2:00 pm",
+					"title": "On keeping tide tables: a talk",
+					"details": "A short talk on the family in the novel who keep them, followed by questions.",
+					"place": "Harbour Festival, Netherby",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"date": "2027-03-20",
+					"time": "10:00 am",
+					"title": "Writers' weekend: the quiet novel",
+					"details": "",
+					"place": "Ashgrove Hall, Corran",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "",
+					"date": "2026-11-14",
+					"time": "7:30 pm",
+					"title": "Evening reading",
+					"details": "",
+					"place": "Larkmoor Library, Larkmoor",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 80,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"upcomingLabel": {
+			"type": "string",
+			"label": "Upcoming word",
+			"default": "Upcoming",
+			"maxLength": 40,
+			"group": "Status words"
+		},
+		"pastLabel": {
+			"type": "string",
+			"label": "Past word",
+			"default": "Past",
+			"maxLength": 40,
+			"group": "Status words"
+		},
+		"soldOutLabel": {
+			"type": "string",
+			"label": "Sold out word",
+			"default": "Sold out",
+			"maxLength": 40,
+			"group": "Status words"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.time",
+		"items.title",
+		"items.details",
+		"items.place",
+		"items.linkLabel",
+		"upcomingLabel",
+		"pastLabel",
+		"soldOutLabel",
+		"actionLabel"
+	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-row-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date blocks",
+			"styleControls": [
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Times",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Item titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Status",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Row links",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

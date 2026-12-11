@@ -1,0 +1,456 @@
+{
+	"with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "Colleagues reviewing a printed process diagram"
+			},
+			"caption": "A scoping session with a client team, before any work is agreed",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"three-two": {
+		"variants": {
+			"ratio": "three-two"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "A meeting room with a long oak table"
+			},
+			"caption": "The meeting room at our office",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			]
+		}
+	},
+	"portrait-end": {
+		"variants": {
+			"ratio": "portrait",
+			"layout": "media-end"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:consultation-room",
+				"alt": "A small consultation room"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"dark-picture": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:strategy-desk",
+				"alt": "An advisory desk"
+			},
+			"caption": "A working desk during a review",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"muted-picture": {
+		"variants": {
+			"tone": "muted",
+			"ratio": "three-two"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:planning-table",
+				"alt": "A planning table"
+			},
+			"caption": "Planning table",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:open-office",
+				"alt": "Colleagues at desks"
+			},
+			"caption": "A caption that runs a little longer than usual, to show that the caption line wraps inside the frame and keeps its padding",
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the copy holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " in it."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "A first point that is long enough to wrap onto a second line on a phone and shows the row's hanging indent"
+				},
+				{
+					"id": "p2",
+					"text": "A second point"
+				},
+				{
+					"id": "p3",
+					"text": "A third point"
+				},
+				{
+					"id": "p4",
+					"text": "A fourth point"
+				},
+				{
+					"id": "p5",
+					"text": "A fifth point"
+				},
+				{
+					"id": "p6",
+					"text": "A sixth point, the most this section holds"
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"one-point": {
+		"props": {
+			"points": [
+				{
+					"id": "p1",
+					"text": "A single point"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-points": {
+		"props": {
+			"points": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"body": [],
+			"points": []
+		}
+	},
+	"missing-picture": {
+		"props": {
+			"caption": "No picture has been chosen yet",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			]
+		}
+	},
+	"engineering": {
+		"props": {
+			"image": {
+				"assetId": "@media:inspection-bench",
+				"alt": "A measuring machine inspecting a machined part"
+			},
+			"caption": "First-off inspection on the coordinate measuring machine",
+			"eyebrow": "Stonebridge Engineering",
+			"heading": "Inspection before anything leaves the bay",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Every batch is measured against the drawing and the result is filed with the order, so a part can be traced back to the day it was made."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "First-off and final inspection on every batch"
+				},
+				{
+					"id": "p2",
+					"text": "Measurement records kept with the job"
+				},
+				{
+					"id": "p3",
+					"text": "Material certificates supplied on request"
+				}
+			],
+			"actionLabel": "Request a quotation",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "会議室"
+			},
+			"caption": "打ち合わせの様子",
+			"eyebrow": "私たちの進め方",
+			"heading": "事業の実態から始める支援",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "提案の前に、帳簿、人、意思決定の流れを確かめます。多くの課題は社内ではすでに知られていますが、一か所にまとめられていません。"
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "最初の相談から最終報告まで同じ担当者"
+				},
+				{
+					"id": "p2",
+					"text": "作業前に書面で範囲を合意"
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "غرفة اجتماعات"
+			},
+			"caption": "جلسة تحديد النطاق",
+			"eyebrow": "طريقتنا",
+			"heading": "عمل يبدأ من النشاط الذي تديره فعلاً",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "قبل أي توصية نقضي وقتاً داخل العمل: الحسابات والأشخاص وطريقة اتخاذ القرارات."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "مسؤول واحد من أول مكالمة"
+				},
+				{
+					"id": "p2",
+					"text": "نطاق مكتوب قبل البدء"
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		}
+	},
+	"split-wide": {
+		"props": {
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "Colleagues at a table"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"split-narrow": {
+		"props": {
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "Colleagues at a table"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	}
+}

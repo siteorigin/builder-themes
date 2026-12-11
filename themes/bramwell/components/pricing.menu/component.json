@@ -1,0 +1,477 @@
+{
+	"componentId": "pricing.menu",
+	"contractVersion": 1,
+	"name": "Menu / price list",
+	"description": "An itemized price list or schedule of services, grouped by category: each category hangs from a rule, each item a ruled row with its price at the end, a short description and small tags such as Fixed fee or 45 min.",
+	"category": "conversion",
+	"tags": [
+		"menu",
+		"price list",
+		"dishes",
+		"services",
+		"food",
+		"drinks",
+		"restaurant",
+		"cafe",
+		"bakery",
+		"salon",
+		"spa",
+		"clinic",
+		"treatments",
+		"rates"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Fees"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Services and fees"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Each engagement is priced before it begins. These are the usual shapes of work and what they cost.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"category": {
+					"type": "string",
+					"label": "Course or category",
+					"default": "",
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Item name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"tags": {
+					"type": "string",
+					"label": "Badges",
+					"default": "",
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"category": "Reviews",
+					"name": "Business review",
+					"price": "$1,800",
+					"description": "Two sessions with a partner and a written report of findings.",
+					"tags": "Fixed fee, 2 sessions"
+				},
+				{
+					"id": "item-2",
+					"category": "Reviews",
+					"name": "Cash-flow review",
+					"price": "$950",
+					"description": "A focused look at cash, with a 13-week forecast.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-3",
+					"category": "Advisory",
+					"name": "Quarterly advisory",
+					"price": "$2,400 per quarter",
+					"description": "A planning session each quarter and a monthly check-in call.",
+					"tags": "Online or in person"
+				},
+				{
+					"id": "item-4",
+					"category": "Advisory",
+					"name": "Monthly check-in",
+					"price": "$450 per month",
+					"description": "One call a month with a named partner.",
+					"tags": "Online"
+				},
+				{
+					"id": "item-5",
+					"category": "Projects",
+					"name": "Reporting set-up",
+					"price": "$3,500",
+					"description": "A monthly reporting pack built around the way you run the business.",
+					"tags": "Fixed fee"
+				},
+				{
+					"id": "item-6",
+					"category": "Projects",
+					"name": "Restructure support",
+					"price": "Quoted",
+					"description": "Scoped with you and agreed in writing before work begins.",
+					"tags": ""
+				}
+			],
+			"max": 100,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the list",
+			"default": "",
+			"multiline": true,
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.name",
+		"items.price",
+		"items.description"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Item names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Item descriptions",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "One column"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "repeat",
+					"id": "md-items",
+					"list": "items",
+					"children": [
+						{
+							"kind": "element",
+							"id": "item",
+							"tag": "li",
+							"children": [
+								{
+									"kind": "text",
+									"id": "name",
+									"tag": "p",
+									"text": {
+										"$item": "name"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "price",
+									"tag": "p",
+									"text": {
+										"$item": "price"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "description",
+									"tag": "p",
+									"text": {
+										"$item": "description"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"examples": [
+		{
+			"description": "An accountant’s fee schedule",
+			"props": {
+				"eyebrow": "Fees",
+				"heading": "Our fees",
+				"lead": "Fixed monthly fees for regular work, and fixed prices for one-off jobs.",
+				"note": "Prices exclude VAT. We confirm every fee in writing before starting.",
+				"items": [
+					{
+						"id": "item-1",
+						"category": "Every month",
+						"name": "Bookkeeping and VAT returns",
+						"price": "$180 per month",
+						"description": "For businesses with up to 100 transactions a month.",
+						"tags": "Monthly"
+					},
+					{
+						"id": "item-2",
+						"category": "Every month",
+						"name": "Payroll",
+						"price": "$12 per employee",
+						"description": "Weekly or monthly, with payslips and filings.",
+						"tags": "Monthly"
+					},
+					{
+						"id": "item-3",
+						"category": "Once a year",
+						"name": "Limited company accounts",
+						"price": "$900",
+						"description": "Statutory accounts and corporation tax return.",
+						"tags": "Annual"
+					},
+					{
+						"id": "item-4",
+						"category": "Once a year",
+						"name": "Self assessment",
+						"price": "$320",
+						"description": "For directors and sole traders.",
+						"tags": "Annual"
+					}
+				]
+			}
+		},
+		{
+			"description": "A solicitor’s fixed-fee services",
+			"props": {
+				"eyebrow": "Fixed fees",
+				"heading": "What common matters cost",
+				"lead": "Where the work can be priced in advance, it is.",
+				"items": [
+					{
+						"id": "item-1",
+						"category": "",
+						"name": "Initial consultation",
+						"price": "$250",
+						"description": "One hour with a solicitor, with a written summary.",
+						"tags": "1 hour"
+					},
+					{
+						"id": "item-2",
+						"category": "",
+						"name": "Residential conveyancing",
+						"price": "$1,400",
+						"description": "Purchase or sale, from instruction to completion.",
+						"tags": "Fixed fee"
+					},
+					{
+						"id": "item-3",
+						"category": "",
+						"name": "Will and lasting power of attorney",
+						"price": "$650",
+						"description": "Prepared, signed and stored.",
+						"tags": "Fixed fee"
+					}
+				]
+			}
+		}
+	]
+}

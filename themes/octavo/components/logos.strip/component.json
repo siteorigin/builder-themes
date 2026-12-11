@@ -1,0 +1,265 @@
+{
+	"componentId": "logos.strip",
+	"contractVersion": 1,
+	"name": "Ruled names",
+	"description": "The names or marks of publications, partners or stockists as a quiet line between two hairlines under a small label. Use it only with names the owner can stand behind. A name without a picture shows as a wordmark.",
+	"category": "social-proof",
+	"tags": [
+		"logos",
+		"clients",
+		"partners",
+		"brands",
+		"trusted by",
+		"press",
+		"stockists",
+		"ticker",
+		"marquee"
+	],
+	"icon": "gallery-horizontal",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Publications we read",
+			"sampleDefault": true
+		},
+		"logos": {
+			"type": "list",
+			"label": "Names",
+			"itemLabel": "Name",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Name",
+					"sampleDefault": true
+				},
+				"logo": {
+					"type": "image",
+					"label": "Logo image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Pennant Press",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The Slow Lantern",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Quire & Rowe",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Marsh Road Review",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Thistle Quarterly",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"speed": {
+			"type": "enum",
+			"label": "Ticker speed",
+			"default": "standard",
+			"options": [
+				{
+					"value": "slow",
+					"label": "Slow"
+				},
+				{
+					"value": "standard",
+					"label": "Standard"
+				}
+			],
+			"description": "Kept for sites that switch themes; this theme draws the strip still."
+		},
+		"direction": {
+			"type": "enum",
+			"label": "Ticker direction",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Toward the start"
+				},
+				{
+					"value": "end",
+					"label": "Toward the end"
+				}
+			],
+			"description": "Kept for sites that switch themes; this theme draws the strip still."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"logos.logo"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": "p",
+					"text": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "row",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-logos",
+							"list": "logos",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-logo",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "wordmark",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$item": "logo"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"textAlign",
+				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Logo row",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			],
+			"list": "logos"
+		},
+		"wordmark": {
+			"nodeId": "wordmark",
+			"label": "Wordmark",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontFamily"
+			],
+			"list": "logos"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Wrapping row"
+				},
+				"ticker": {
+					"label": "Ticker (a still row in this theme)"
+				}
+			}
+		}
+	}
+}

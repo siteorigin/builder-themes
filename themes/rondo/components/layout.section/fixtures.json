@@ -1,0 +1,1381 @@
+{
+  "note": {
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Studio visits",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Come and see the work in person",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The studio is open Tuesday to Saturday. Bring your brand guidelines, your website and your questions, and we will go through them together.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "color": {
+                "token": "color.muted"
+              },
+              "maxWidth": "34em"
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/visit"
+              },
+              "label": "Book a studio visit",
+              "appearance": "primary"
+            },
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/directions"
+              },
+              "label": "Get directions",
+              "appearance": "secondary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "brand-compact": {
+    "variants": {
+      "tone": "brand",
+      "spacing": "compact"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "Order by 4pm for bread tomorrow morning",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h2"
+              },
+              "maxWidth": "760px"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Hartley’s Bakery, 12 Mill Lane. Collection from 7am.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              }
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/order"
+              },
+              "label": "Order for tomorrow",
+              "appearance": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dark-spacious": {
+    "variants": {
+      "tone": "inverse",
+      "spacing": "spacious",
+      "width": "reading"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Riverside Food Bank",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.accent"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "No one in this town should choose between heating and eating",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We hand out food parcels three days a week from the church hall on Bridge Street, to anyone with a referral from a doctor, a school or the council.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              }
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/give"
+              },
+              "label": "Give a parcel",
+              "appearance": "primary"
+            },
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/volunteer"
+              },
+              "label": "Volunteer with us",
+              "appearance": "secondary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reading-letter": {
+    "variants": {
+      "width": "reading"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A note from the studio",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Why one person owns each project",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "div",
+          "rich": true,
+          "text": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "I spent years in agencies where a brief changed hands four times before it reached the person drawing the logo. The studio is the opposite: the person you meet is the person who does the work."
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "We run on one rule: every project has one owner from the first call to launch day. We still start with a conversation and a sketch long before anyone opens a font menu."
+                }
+              ]
+            }
+          ],
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "30em"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "full-image": {
+    "variants": {
+      "width": "full",
+      "spacing": "none"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Posters, sketches and type specimens laid out on a studio table"
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "21/9",
+              "objectFit": "cover"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "same-tone-neighbours": {
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Studio visits",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Come and see the work in person",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The studio is open Tuesday to Saturday. Bring your brand guidelines, your website and your questions, and we will go through them together.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "color": {
+                "token": "color.muted"
+              },
+              "maxWidth": "34em"
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/visit"
+              },
+              "label": "Book a studio visit",
+              "appearance": "primary"
+            },
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/directions"
+              },
+              "label": "Get directions",
+              "appearance": "secondary"
+            }
+          ]
+        }
+      ]
+    },
+    "after": [
+      {
+        "component": "content.text",
+        "props": {}
+      },
+      {
+        "component": "layout.section",
+        "variants": {
+          "tone": "muted"
+        },
+        "slots": {
+          "content": [
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "A muted band keeps its own padding",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A neighbour on another tone is a separate band, so both keep their space.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.lead"
+                  },
+                  "color": {
+                    "token": "color.muted"
+                  },
+                  "maxWidth": "34em"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "long-copy": {
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Identity and website for a heritage organisation, from the first workshop to the final sign-off",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "We work with archivists, printers and the people who answer the phone, so a long-standing name keeps its character",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Older organisations rarely have a single logo or a consistent voice. We start with an audit of everything that is already in use and a conversation about what has to stay, then draw every change so it can be discussed with your board before anything is printed or published.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "color": {
+                "token": "color.muted"
+              },
+              "maxWidth": "34em"
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/survey"
+              },
+              "label": "Arrange an audit of your identity this spring",
+              "appearance": "primary"
+            },
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/consent"
+              },
+              "label": "Read how a rebrand runs, step by step",
+              "appearance": "secondary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "slots": {
+      "content": [
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Closed on bank holidays. Everything else stays the same.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "color": {
+                "token": "color.muted"
+              },
+              "maxWidth": "34em"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "زيارات الاستوديو",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "تعال وشاهد الأعمال بنفسك",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "الاستوديو مفتوح من الثلاثاء إلى السبت. أحضر إرشادات علامتك وموقعك وأسئلتك، وسنراجعها معًا.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "color": {
+                "token": "color.muted"
+              },
+              "maxWidth": "34em"
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/visit"
+              },
+              "label": "احجز مكالمة",
+              "appearance": "primary"
+            },
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/directions"
+              },
+              "label": "الاتجاهات",
+              "appearance": "secondary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "スタジオ訪問",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "制作物を、実際に手に取ってご覧ください",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "スタジオは火曜日から土曜日まで営業しています。ブランドのガイドラインやウェブサイト、ご質問をお持ちください。一緒に確認します。",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "color": {
+                "token": "color.muted"
+              },
+              "maxWidth": "34em"
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/visit"
+              },
+              "label": "見学を予約する",
+              "appearance": "primary"
+            },
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/directions"
+              },
+              "label": "アクセス",
+              "appearance": "secondary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "photo-band": {
+    "variants": {
+      "tone": "inverse",
+      "height": "tall",
+      "position": "end"
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "backgroundImage": {
+            "assetId": "@media:fs-process",
+            "scrim": "linear-gradient(to top, rgba(22, 22, 22, 0.92) 0%, rgba(22, 22, 22, 0.86) 40%, rgba(22, 22, 22, 0.7) 65%, rgba(22, 22, 22, 0.4) 85%, rgba(22, 22, 22, 0.2) 100%)",
+            "position": "50% 60%"
+          }
+        },
+        "phone": {
+          "backgroundImage": {
+            "assetId": "@media:fs-process",
+            "scrim": "linear-gradient(to top, rgba(22, 22, 22, 0.92) 0%, rgba(22, 22, 22, 0.86) 55%, rgba(22, 22, 22, 0.72) 80%, rgba(22, 22, 22, 0.5) 100%)",
+            "position": "50% 60%"
+          }
+        }
+      }
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Open studio",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.accent"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "See the printed work before you commission your own",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The wall is full of finished work: packaging, posters and type specimens. Pick them up, turn them over and ask what each one cost.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em"
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/visit"
+              },
+              "label": "Book a studio visit",
+              "appearance": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "supper-club-screen": {
+    "variants": {
+      "tone": "inverse",
+      "height": "screen",
+      "position": "center"
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "backgroundImage": {
+            "assetId": "@media:fs-orchard-cover",
+            "scrim": "linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.8) 30%, rgba(0, 0, 0, 0.8) 70%, rgba(0, 0, 0, 0.5) 100%)"
+          }
+        }
+      }
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "The Long Table, Hebden Bridge",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.accent"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Friday supper club: six courses at one long table",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The menu is written on Friday morning from what the farm brought in. Bring a bottle; we will open it.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em"
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/book"
+              },
+              "label": "Book a seat",
+              "appearance": "primary"
+            },
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/menus"
+              },
+              "label": "See past menus",
+              "appearance": "secondary"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "light-wash-medium": {
+    "variants": {
+      "tone": "muted",
+      "height": "medium",
+      "position": "end"
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "backgroundImage": {
+            "assetId": "@media:fs-marrow-cover",
+            "scrim": "rgba(255, 255, 255, 0.78)"
+          }
+        }
+      }
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Westgate Library",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "The reading room is open late on Thursdays",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Until eight in the evening, with the local history shelves and the quiet desks upstairs.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.text"
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "same-tone-explicit": {
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Studio visits",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Come and see the work in person",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The studio is open Tuesday to Saturday.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "after": [
+      {
+        "component": "layout.section",
+        "variants": {
+          "spacing": "spacious"
+        },
+        "slots": {
+          "content": [
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "A neighbour that chose Spacious keeps its room",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Its author picked the spacing, so the band's own top padding stays.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.lead"
+                  },
+                  "maxWidth": "34em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "component": "layout.section",
+        "overrides": {
+          "root": {
+            "base": {
+              "paddingBlock": {
+                "token": "space.3xl"
+              }
+            }
+          }
+        },
+        "slots": {
+          "content": [
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "So does one given its own padding",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Padding set on the section in the inspector beats the joined band.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.lead"
+                  },
+                  "maxWidth": "34em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "rtl-photo": {
+    "lang": "ar",
+    "variants": {
+      "tone": "inverse",
+      "height": "tall",
+      "position": "end"
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "backgroundImage": {
+            "assetId": "@media:fs-wall",
+            "scrim": "linear-gradient(to top, rgba(22, 22, 22, 0.92) 0%, rgba(22, 22, 22, 0.86) 40%, rgba(22, 22, 22, 0.7) 65%, rgba(22, 22, 22, 0.4) 85%, rgba(22, 22, 22, 0.2) 100%)"
+          }
+        },
+        "phone": {
+          "backgroundImage": {
+            "assetId": "@media:fs-wall",
+            "scrim": "linear-gradient(to top, rgba(22, 22, 22, 0.92) 0%, rgba(22, 22, 22, 0.86) 55%, rgba(22, 22, 22, 0.72) 80%, rgba(22, 22, 22, 0.5) 100%)"
+          }
+        }
+      }
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "الاستوديو المفتوح",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.accent"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "شاهد العمل المطبوع قبل أن تطلب عملك",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  },
+                  "maxWidth": "760px"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "الجدار مليء بأعمال منجزة: عبوات وملصقات ونماذج خطوط. أمسكها وقلّبها واسأل عن تكلفة كل منها.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em"
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "align": "center"
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/visit"
+              },
+              "label": "احجز مكالمة",
+              "appearance": "primary"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

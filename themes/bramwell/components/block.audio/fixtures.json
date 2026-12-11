@@ -1,0 +1,120 @@
+{
+	"player": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome to the third briefing. Today we look at how to read a set of management accounts in ten minutes."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The first page is the profit and loss statement: what came in, what went out and what was left."
+						}
+					]
+				}
+			],
+			"showDownload": false
+		}
+	},
+	"player-download": {
+		"props": {
+			"audio": {
+				"url": "/files/briefing.mp3",
+				"download": "briefing.mp3"
+			},
+			"showDownload": true,
+			"downloadLabel": "Download the recording"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.mp3"
+			},
+			"title": "A much longer title that runs over two or three lines on a phone, to show how the block holds it",
+			"artist": "A much longer byline that runs over two or three lines on a phone, to show how the block holds it",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the transcript"
+		}
+	},
+	"title-only": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.mp3"
+			},
+			"artist": ""
+		}
+	},
+	"no-recording": {
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Only a transcript, with nothing to play."
+						}
+					]
+				}
+			]
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.mp3"
+			},
+			"title": "第3回 月次の決算書を読む",
+			"artist": "ノースライン・アドバイザリー、14分",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "今回は、月次の決算書を十分で読むための手順を紹介します。"
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.mp3"
+			},
+			"title": "الحلقة 3: قراءة حساباتك الإدارية",
+			"artist": "نورثلاين، 14 دقيقة",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نتناول اليوم كيفية قراءة الحسابات الإدارية في عشر دقائق."
+						}
+					]
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,482 @@
+{
+	"componentId": "tabs.showcase",
+	"contractVersion": 1,
+	"name": "Tabbed showcase",
+	"description": "A ruled index of tabs over the open panel: a serif heading, text and a link beside a picture mounted in a sand mat. Use for audiences, stages or services a visitor chooses between.",
+	"category": "content",
+	"tags": [
+		"tabs",
+		"tabbed",
+		"showcase",
+		"services",
+		"features",
+		"process",
+		"steps",
+		"switcher",
+		"product tour"
+	],
+	"icon": "layout-panel-top",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Who we help",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Advice shaped to where you are",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "The questions change with the stage of life you are in. Choose the one closest to yours.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"tabIcons": {
+			"type": "boolean",
+			"label": "Show tab icons",
+			"default": false,
+			"description": "Turn on to show each tab's mark before its label. Each tab keeps the icon it was given."
+		},
+		"tabs": {
+			"type": "list",
+			"label": "Tabs",
+			"itemLabel": "Tab",
+			"titleField": "label",
+			"description": "Two to six. The first tab is open when the page loads.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": "Tab",
+					"sampleDefault": true
+				},
+				"icon": {
+					"type": "icon",
+					"label": "Tab icon",
+					"default": "sparkles",
+					"description": "Shown before the tab's label when Show tab icons is on."
+				},
+				"heading": {
+					"type": "string",
+					"label": "Heading",
+					"default": "What this tab covers",
+					"sampleDefault": true
+				},
+				"copy": {
+					"type": "richtext",
+					"label": "Text",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Building up",
+					"icon": "pen-tool",
+					"heading": "Saving with a purpose",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For people in the middle of their careers: pensions, savings and protection arranged around the life you want in twenty years, not the next product."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Nearing retirement",
+					"icon": "hammer",
+					"heading": "Deciding when, and how",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "How much you need, which pots to draw on first, and what to do with a pension you have not looked at in years."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In retirement",
+					"icon": "shield-check",
+					"heading": "Making it last, and passing it on",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A steady income, a plan for care if it is ever needed, and gifts made while you can see them used."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"min": 2,
+			"max": 6,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"tabs.label",
+		"tabs.heading",
+		"tabs.copy",
+		"tabs.actionLabel",
+		"tabs.image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "repeat",
+					"id": "md-tabs",
+					"list": "tabs",
+					"children": [
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-tab",
+									"tag": "dt",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-label",
+											"tag": "span",
+											"text": {
+												"$item": "label"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "panels",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-panel",
+									"tag": "div",
+									"shownWhenChosen": true,
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-heading",
+											"tag": "h3",
+											"text": {
+												"$item": "heading"
+											},
+											"when": {
+												"$item": "heading"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "rich",
+											"id": "md-copy",
+											"text": {
+												"$item": "copy"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-action",
+											"link": {
+												"$item": "actionLink"
+											},
+											"label": {
+												"$item": "actionLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "actionLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Tab list",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"panels": {
+			"nodeId": "panels",
+			"label": "Panels",
+			"styleControls": [
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--tabs-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns each panel's copy takes beside its picture, from tablet up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest picture"
+						},
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Mount",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Image",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Sand"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true
+}

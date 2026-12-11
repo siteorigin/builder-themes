@@ -1,0 +1,80 @@
+<script>
+	/**
+	 * Map, Bramwell: a map in the runtime's own hairline frame with a small muted caption under it, no box around it; the Card and Dark
+	 * tones set it in a flat panel.
+	 *
+	 * The site's runtime MapFrame does the mapping: it loads the OpenStreetMap or Google Maps frame only once a visitor
+	 * presses Show map, and gives the address and a directions link before then too. With no place named, nothing
+	 * shows.
+	 */
+	import { has } from '../runtime/util.js';
+	import MapFrame from '../runtime/MapFrame.svelte';
+	import { readMap } from '../runtime/map.js';
+
+	let {
+		provider = 'openstreetmap',
+		address = '',
+		latitude = '',
+		longitude = '',
+		title = '',
+		caption = '',
+		variant_tone = 'default',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
+	const empty = $derived(!readMap({ provider, address, latitude, longitude }));
+</script>
+
+<figure class={['map-block', `map-block--tone-${variant_tone}`, empty && `map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<MapFrame {provider} {address} {latitude} {longitude} {title} class={so_o?.frame} />
+	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+</figure>
+
+<style>
+	/* Plain has no ground: its caption takes the colour of the text around it, so it reads on a dark section as on a
+	   light one. The Card and Dark tones paint their own. */
+	.map-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		container-type: inline-size;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		margin: 0;
+	}
+	.map-block:where(.map-block--tone-card) {
+		padding: var(--so-space-sm);
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.map-block:where(.map-block--tone-inverse) {
+		padding: var(--so-space-sm);
+		border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.map-block__caption {
+		max-width: 44em;
+		color: color-mix(in srgb, currentColor 72%, transparent);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
+	   placement's own layout would otherwise bring the box back. */
+	:global(:where(html:not([data-so-editing]))) .map-block--empty {
+		display: none !important;
+	}
+</style>

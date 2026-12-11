@@ -1,0 +1,98 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "A much longer file name that runs over two or three lines on a phone, to show how a row holds it",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "A longer passage that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/first-file.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second file",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "A short line.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/second.docx"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third, no size or format",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/third.pdf"
+					}
+				}
+			]
+		}
+	},
+	"linked": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Dinner menu",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "The full evening menu, as we print it.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/dinner.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Catering guide",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "Packages, notice periods and how to enquire.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/catering.docx"
+					}
+				}
+			]
+		}
+	},
+	"one-file": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Dinner menu",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "The full evening menu, as we print it.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/dinner.pdf"
+					}
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"files": []
+		}
+	}
+}

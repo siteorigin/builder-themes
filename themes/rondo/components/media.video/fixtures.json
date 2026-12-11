@@ -1,0 +1,40 @@
+{
+  "poster": {
+    "props": {
+      "eyebrow": "Studio reel",
+      "heading": "A look inside the studio",
+      "lead": "A sample reel: swap in your own film and the title below becomes the play control's label.",
+      "title": "Sample reel: a day on a brand project",
+      "url": {
+        "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      },
+      "poster": {
+        "assetId": "@media:fc-reel",
+        "alt": "A film still of a design table lit from the side"
+      }
+    }
+  },
+  "no-poster": {
+    "props": {
+      "heading": "No poster picture",
+      "title": "Sample reel",
+      "url": {
+        "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      }
+    }
+  },
+  "long-title": {
+    "props": {
+      "eyebrow": "Film",
+      "heading": "A very long heading for a single reel that has to wrap across several lines on a phone",
+      "title": "Sample reel: a long title that runs across more than one line of the play control, set in display type",
+      "url": {
+        "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      },
+      "poster": {
+        "assetId": "@media:fc-tidewater-still",
+        "alt": "A still of a harbour at dusk"
+      }
+    }
+  }
+}
