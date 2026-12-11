@@ -56,10 +56,13 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const pictured = $derived(variant_layout !== 'text');
 	const beside = $derived(BESIDE.includes(variant_layout));
-	const across = $derived(IN_COLUMNS.includes(variant_layout) && ['2', '3', '4'].includes(String(columns)) ? String(columns) : '3');
+	// Featured first sets out the entries after the lead in no more columns than it has entries for, so two never leave a
+	// third column empty; one alone lies across the row, its picture beside its text, like the lead.
+	const chosen = $derived(IN_COLUMNS.includes(variant_layout) && ['2', '3', '4'].includes(String(columns)) ? String(columns) : '3');
+	const across = $derived(variant_layout === 'featured' && entries.length === 3 ? '2' : chosen);
 	const shape = $derived(Object.hasOwn(SHAPES, variant_layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[variant_layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
-	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : variant_layout === 'standard' ? SIZES.column : SIZES[across]);
+	const sizes = (first, lone = false) => (first ? SIZES.lead : beside || lone ? SIZES.side : variant_layout === 'standard' ? SIZES.column : SIZES[across]);
 </script>
 
 <section
@@ -82,14 +85,15 @@
 			<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
 				{#each entries as item, index (item.id)}
 					{@const first = variant_layout === 'featured' && index === 0}
+					{@const lone = variant_layout === 'featured' && index === 1 && entries.length === 2}
 					{@const image = pictured && has(item.image)}
-					<li class={['posts__item', first && 'posts__item--lead']}>
+					<li class={['posts__item', (first || lone) && 'posts__item--lead']}>
 						<article
 							class={[
 								'posts__card',
 								first && 'posts__card--lead',
 								image && first && 'posts__card--split',
-								image && beside && 'posts__card--side',
+								image && (beside || lone) && 'posts__card--side',
 								image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
 								more && 'posts__card--more',
 								so_o?.card
@@ -97,7 +101,7 @@
 						>
 							{#if image}
 								<div class="posts__media">
-									<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
+									<SoImage image={item.image} sizes={sizes(first, lone)} class={['posts__image', so_o?.cardImage]} />
 								</div>
 							{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
@@ -257,9 +261,9 @@
 		break-inside: avoid;
 		margin-block-end: var(--so-space-xl);
 	}
-	/* A card in Masonry and Featured first is a bordered box with no fill, so an entry without a picture is plainly its
-	   own. Grid is Barrow's flat index instead (below): no box, the picture, the title and the excerpt on the ground. */
-	:where(.posts--layout-masonry, .posts--layout-featured) .posts__card:where(:not(.posts__card--lead)) {
+	/* A card in Masonry is a bordered box with no fill, so an entry without a picture is plainly its own. Grid and
+	   Featured first are Barrow's flat index instead: no box, the picture, the title and the excerpt on the ground. */
+	:where(.posts--layout-masonry) .posts__card {
 		height: 100%;
 		padding: var(--so-space-md);
 		border: var(--so-border-default);

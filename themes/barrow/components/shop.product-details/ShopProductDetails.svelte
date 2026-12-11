@@ -19,7 +19,7 @@
 	import ShopOptions from '../runtime/ShopOptions.svelte';
 	import ShopPrice from '../runtime/ShopPrice.svelte';
 	import ShopPurchase from '../runtime/ShopPurchase.svelte';
-	import { productDetails } from '../runtime/shop.svelte.js';
+	import { productDetails, shopOn } from '../runtime/shop.svelte.js';
 
 	let {
 		product = null,
@@ -42,8 +42,8 @@
 		buyLink = undefined,
 		soldOutLabel = '',
 		notes = [
-			{ id: 'note-delivery', title: 'Delivery', body: 'Delivery options, costs and times for your address are shown at checkout, from the store’s own shipping settings.' },
-			{ id: 'note-returns', title: 'Returns', body: 'How to start a return, and how long you have, are set out in the store’s returns policy.' }
+			{ id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options, cost and expected time for your address are shown before you pay.' },
+			{ id: 'note-returns', title: 'Returns', body: 'Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have.' }
 		],
 		emptyMessage = '',
 		loadingMessage = '',
@@ -80,6 +80,9 @@
 	{/if}
 {/snippet}
 
+<!-- With no store connected and no samples to show (a published site before its store is connected), the section
+     draws nothing: no heading, control or note over an empty space. -->
+{#if shopOn}
 <section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, soldOut && 'product-details--sold-out', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-details__inner', so_o?.container]}>
 		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
@@ -148,6 +151,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.product-details {

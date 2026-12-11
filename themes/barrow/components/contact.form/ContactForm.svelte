@@ -286,7 +286,9 @@
 	}
 
 	// The ids of what describes a field's control: its hint, then what is wrong with it.
-	const describedBy = (field, i) => [hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error'].filter(Boolean).join(' ') || undefined;
+	// Until the form can send, each field is read-only and points to the notice that says why, so a visitor never writes
+	// a message the form cannot send (a dropdown or a file chooser, which cannot be read-only, stays usable).
+	const describedBy = (field, i) => [hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error', !ready && uid + '-status'].filter(Boolean).join(' ') || undefined;
 
 	// The sent or error message describes the last attempt; once the visitor edits again it no longer does. A field
 	// that was wrong keeps saying what is wrong with it now, and loses its message as soon as its answer is right.
@@ -418,7 +420,7 @@
 			data-field={i}
 			data-draft-field={field.id ?? i}
 			required={field.required}
-			readonly={status === 'sending'}
+			readonly={status === 'sending' || !ready}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			rows="5"
@@ -475,7 +477,7 @@
 			data-field={i}
 			data-draft-field={field.id ?? i}
 			required={field.required}
-			readonly={status === 'sending'}
+			readonly={status === 'sending' || !ready}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			autocomplete={AUTOCOMPLETE[field.type] ?? (names[i] === 'name' ? 'name' : undefined)}
@@ -628,7 +630,7 @@
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages">
-				<p class={['so-form__status', 'so-form__status--' + noticeKind]} role="status">{#if notice}{#if noticeKind === 'setup' || noticeKind === 'sent'}{@render mark(noticeKind)}{/if}<span>{notice}</span>{/if}</p>
+				<p class={['so-form__status', 'so-form__status--' + noticeKind]} id={uid + '-status'} role="status">{#if notice}{#if noticeKind === 'setup' || noticeKind === 'sent'}{@render mark(noticeKind)}{/if}<span>{notice}</span>{/if}</p>
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{@render mark('error')}<span>{errorMessage || text().formFailed}</span>{/if}</p>
 			</div>
 		</div>

@@ -42,7 +42,7 @@ export const KINDRED_FORM_SHOP = {
   collections: [
     { handle: 'cleanse-and-tone', title: 'Cleanse and tone', description: 'A gel cleanser, a water-based toner and a weekly clay mask.', image: img('kindred-cleanser', 'A pump bottle of gel cleanser in pale green frosted glass'), products: ['gel-cleanser', 'balancing-toner', 'clay-mask'] },
     { handle: 'treat-and-moisturise', title: 'Treat and moisturise', description: 'A daily serum and a daily moisturiser.', image: img('kindred-serum', 'An amber glass dropper bottle'), products: ['daily-serum', 'daily-moisturiser'] },
-    { handle: 'body-and-lips', title: 'Body and lips', description: 'Oil, balm and a lip balm for the rest.', image: img('kindred-oil', 'A body oil in an amber glass bottle with a pump'), products: ['body-oil', 'hand-balm', 'lip-balm'] }
+    { handle: 'body-and-lips', title: 'Body and lips', description: 'Oil, balm and a lip balm for the rest.', image: img('kindred-balm', 'A brushed aluminium tin of hand balm'), products: ['body-oil', 'hand-balm', 'lip-balm'] }
   ],
   products: [
     { handle: 'gel-cleanser', title: 'Gel cleanser', vendor: 'Kindred Form', price: '24.00', description: 'A light gel cleanser that rinses clean and leaves skin comfortable.\n\nUse morning and evening on damp skin, then rinse with water.', images: [img('kindred-cleanser', 'A pump bottle of gel cleanser in pale green frosted glass')], options: [{ name: 'Size', values: ['100 ml', '200 ml'] }] },
@@ -60,9 +60,9 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
   {
     id: 'kindred-form',
     name: 'Kindred Form',
-    description: 'A skin and body care shop: the full ingredient list, size and use on every product, a simple routine guide, and plain copy with no claims.',
+    description: 'A skin and body care shop for a small beauty label: products by routine step, the full ingredient list on every product, an ingredients glossary, a routine guide and a guides blog, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
-    tags: ['skincare', 'beauty', 'cosmetics', 'retail', 'body care', 'shopify'],
+    tags: ['skincare', 'beauty', 'cosmetics', 'body care', 'ingredients', 'routine', 'online store', 'ecommerce', 'shopify'],
     siteDescription: '{siteName}: simple skin and body care, with every ingredient listed.',
     variation: 'neutral',
     shopSamples: KINDRED_FORM_SHOP,
@@ -79,7 +79,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           image: sampleImage('kindred-hero', 'The gel cleanser in a pale green pump bottle, the serum in an amber dropper bottle and the moisturiser in a cream jar, on a travertine shelf')
         }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '62% 55%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by step', lead: '' }),
-        b.place('shop.product-grid', { heading: 'In the shop now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 3, fullRows: true, showBadge: true }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.product-grid', { heading: 'In the shop now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 4, fullRows: true, showBadge: true }),
         // The routine is the way through the shop: each step leads to what it uses, and the serum's page shows the full
         // ingredient list and both sizes beside the price.
         b.place('content.steps', {
@@ -117,7 +117,8 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             { label: 'Ingredient glossary', value: 'What each one is for', link: pageLink('ingredients') }
           ],
           care: 'Keep the cap on and store it away from direct sunlight. Patch test a new product on a small area first.',
-          moreHeading: 'Browse skin and body care'
+          careTitle: 'Storage and use',
+          moreHeading: 'Keep browsing'
         })
       ),
       kitPage({ key: 'routine', title: 'Routine', route: '/routine/', description: 'A simple skin care routine from {siteName}.' }, (b) => [
@@ -133,7 +134,8 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Shop the routine',
           actionLink: collectionRoute('treat-and-moisturise')
-        }, muted),
+          // On the page's own ground, so the tinted title band above it ends where the steps begin.
+        }),
         b.place('data.table', {
           eyebrow: '',
           heading: 'Compare the products',
@@ -141,7 +143,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           caption: 'Products compared by step, size and use',
           table: table(['Product', 'Step', 'Sizes', 'Use'], [['Gel cleanser', 'Cleanse', '100 ml, 200 ml', 'Morning and evening'], ['Balancing toner', 'Cleanse (optional)', '100 ml, 200 ml', 'After cleansing'], ['Daily serum', 'Treat (optional)', '15 ml, 30 ml', 'Before moisturiser'], ['Daily moisturiser', 'Moisturise', '50 ml, 100 ml', 'Morning and evening'], ['Clay mask', 'Weekly', '75 ml', 'Ten minutes, then rinse']]),
           rowHeaders: true
-        }),
+        }, muted),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Using the routine',
@@ -150,14 +152,16 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             { question: 'Do I need every step?', answer: para('No. Start with a cleanser and a moisturiser, and add the others when you want to.') },
             { question: 'Can I use these on sensitive skin?', answer: para('Each product page lists every ingredient. Check the list against anything you know bothers your skin, and patch test first. For specific concerns, speak to a doctor or pharmacist.') }
           ]
-        }, muted)
+        })
       ]),
       kitPage({ key: 'ingredients', title: 'Ingredients', route: '/ingredients/', description: 'How to read an ingredient list, and the lists at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Transparency', heading: 'Ingredients', lead: 'Every product page lists all of its ingredients, in the order the label does: the most first, the least last.' }),
+        // The product lists in the sample catalogue are sample text: a merchant replaces each with the exact list printed on
+        // the real product's label.
         b.place('content.text', {
           eyebrow: '',
           heading: 'How to read a list',
-          body: ['Ingredients appear in descending order of amount, down to one per cent. Below that, they can appear in any order.', 'Names are in INCI, the international naming system, so Aqua is water and Glycerin is glycerine.', '**These lists are sample text for a fictional shop.** Replace them with the exact list printed on each real product’s label.']
+          body: ['Ingredients appear in descending order of amount, down to one per cent. Below that, they can appear in any order.', 'Names are in INCI, the international naming system, so Aqua is water and Glycerin is glycerine.', 'If a list here ever differs from the label on the product you receive, go by the label, and tell us so we can correct the page.']
         }),
         b.place('data.table', {
           eyebrow: '',
@@ -185,8 +189,8 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         deliveryPage(b, {
           intro: 'How orders arrive, and what to do if something is not right.',
           items: [
-            { question: 'How is my order delivered?', answer: 'Delivery options and times for your address are shown at checkout from the store’s shipping settings.' },
-            { question: 'Can I return a product I have opened?', answer: 'This is set by the store’s returns policy. Where returns of opened skin care are not accepted, the policy says so; email us and we will help.' },
+            { question: 'How is my order delivered?', answer: 'Choose a delivery option at checkout, where the cost and expected time for your address are shown.' },
+            { question: 'Can I return a product I have opened?', answer: 'Our returns policy, shown at checkout, says whether opened skin care can come back. If something does not suit you, email us and we will help.' },
             { question: 'What if something arrives damaged?', answer: 'Email us a photograph and your order number and we will reply with what to do next.' }
           ]
         })

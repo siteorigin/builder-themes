@@ -441,7 +441,8 @@
 			"label": "Row image",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio"
+				"aspectRatio",
+				"objectFit"
 			],
 			"list": "items"
 		}

@@ -84,7 +84,7 @@ export const BARROW_EXAMPLES: AiExample[] = [
       heading: 'Delivery and returns',
       items: [
         { question: 'How much is delivery?', answer: [{ type: 'p', spans: [{ text: 'Delivery options and prices for your address are shown at checkout.' }] }] },
-        { question: 'How do I return something?', answer: [{ type: 'p', spans: [{ text: 'Email us with your order number. The returns window is in the store’s policy.' }] }] }
+        { question: 'How do I return something?', answer: [{ type: 'p', spans: [{ text: 'Email us with your order number. Our returns policy, shown at checkout, says how long you have.' }] }] }
       ]
     }
   },

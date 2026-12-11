@@ -11,7 +11,7 @@
 	import { tick } from 'svelte';
 	import ShopFilters from '../runtime/ShopFilters.svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
-	import { gridAround } from '../runtime/shop.svelte.js';
+	import { gridAround, shopOn } from '../runtime/shop.svelte.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
@@ -125,6 +125,9 @@
 	});
 </script>
 
+<!-- With no store connected and no samples to show (a published site before its store is connected), the section
+     draws nothing: no heading, control or note over an empty space. -->
+{#if shopOn}
 <div class={['collection-filters', so_o?.root, className]} id={so_id} tabindex="-1" bind:this={root} onfocusin={(event) => (last = event.target)}>
 	{#if grid?.canSort}
 		<!-- The filters, then the sort at the row's end: two runs of the runtime's controls, so the order they are read and
@@ -153,6 +156,7 @@
 		{/if}
 	{:else}<ShopHint needs="Product grid (showing a collection)" />{/if}
 </div>
+{/if}
 
 <style>
 	.collection-filters {

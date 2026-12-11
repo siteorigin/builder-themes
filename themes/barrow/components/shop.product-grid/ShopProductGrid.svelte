@@ -12,7 +12,7 @@
 	import SoLink from '../runtime/Link.svelte';
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
-	import { productGrid } from '../runtime/shop.svelte.js';
+	import { productGrid, shopOn } from '../runtime/shop.svelte.js';
 	import { tick } from 'svelte';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
@@ -73,6 +73,9 @@
 	const cardLevel = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
 </script>
 
+<!-- With no store connected and no samples to show (a published site before its store is connected), the section
+     draws nothing: no heading, control or note over an empty space. -->
+{#if shopOn}
 <section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead) || has(linkLabel)}
@@ -111,6 +114,7 @@
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	.product-grid {

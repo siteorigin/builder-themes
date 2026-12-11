@@ -70,8 +70,8 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     return [
       b.place('shop.product-details', { trail: [{ id: 'step-shop', label: 'Shop', link: pageLink('shop') }], buyLinkLabel: 'Delivery and returns', buyLink: pageLink('delivery'), soldOutLabel: 'Browse the shop',
         notes: [
-          { id: 'note-delivery', title: 'Delivery', body: 'Delivery options, costs and times for your address are shown at checkout, from the store’s own shipping settings.', linkLabel: '', link: { type: 'none', target: '' } },
-          { id: 'note-returns', title: 'Returns', body: 'How to start a return, and how long you have, are set out in the store’s returns policy.', linkLabel: 'Delivery and returns', link: pageLink('delivery') }
+          { id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options, cost and expected time for your address are shown before you pay.', linkLabel: '', link: { type: 'none', target: '' } },
+          { id: 'note-returns', title: 'Returns', body: 'Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have.', linkLabel: 'Delivery and returns', link: pageLink('delivery') }
         ] }, { slots: { details: [facts] } }),
       b.place('shop.collection-grid', { heading: 'Keep browsing', lead: '' })
     ];
@@ -85,8 +85,8 @@ export const BARROW_LAYOUTS: PageLayout[] = [
       eyebrow: '',
       heading: 'How it works',
       body: [
-        'Delivery options, prices and times for an address are shown at checkout, from the store’s own shipping settings. Never state one here that checkout does not show.',
-        'Say how to start a return, and point to the store’s returns policy for the window.'
+        'Delivery options, prices and times for your address are shown at checkout, before you pay, so the cost and the time you see there are the ones that apply to your order.',
+        'To send something back, email us with your order number. Our returns policy, shown at checkout, says how long you have.'
       ]
     }),
     b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and orders' }, muted),

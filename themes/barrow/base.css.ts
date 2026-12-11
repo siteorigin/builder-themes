@@ -584,9 +584,70 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-filters__option input { flex: none; margin: 0; accent-color: var(--so-color-brand); width: 1rem; height: 1rem; }
 .shop-filters__count.shop-filters__count.shop-filters__count { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-variant-numeric: tabular-nums; }
 .shop-filters__price.shop-filters__price.shop-filters__price input, .shop-filters__sort.shop-filters__sort.shop-filters__sort select { border-radius: var(--so-radius-sm); border-color: var(--so-surface-ink-secondary-edge, var(--so-color-muted)); }
+/* The sort's label stays on one line, and its select leaves its arrow room past the longest option's words. */
+.shop-filters__sort.shop-filters__sort.shop-filters__sort label { white-space: nowrap; }
+.shop-filters__sort.shop-filters__sort.shop-filters__sort select { min-height: 44px; padding-inline-end: 2.25rem; }
+`;
+
+/**
+ * The cart a connected store adds: the drawer and the /cart/ page, which the runtime draws with plain markup and
+ * zero-specificity rules. Barrow sets them like its product page: the page's title and edges on the site's grid, the
+ * lines between hairlines, prices in tabular figures, square-cornered controls, and a retry that is a real button.
+ */
+const CART_SKIN = `.so-cart-page {
+  max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); padding-block: var(--so-space-2xl) var(--so-space-section); padding-inline: var(--so-container-gutter);
+}
+.so-cart-page > h1 {
+  margin: 0 0 var(--so-space-lg); font-family: var(--so-text-h1-family); font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); font-weight: var(--so-text-h1-weight); letter-spacing: var(--so-text-h1-tracking);
+}
+.so-cart-page > .so-cart { max-width: 40rem; }
+.so-cart-drawer__head { padding-inline: var(--so-space-lg) var(--so-space-sm); }
+.so-cart-drawer__title { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
+.so-cart-drawer__close { border-radius: var(--so-radius-sm); }
+.so-cart-drawer .so-cart { padding: var(--so-space-md) var(--so-space-lg) var(--so-space-lg); }
+.so-cart__lines { gap: 0; border-block-start: 1px solid var(--so-color-border); }
+.so-cart__line { grid-template-columns: 4rem minmax(0, 1fr); padding-block: var(--so-space-md); border-block-end: 1px solid var(--so-color-border); }
+.so-cart__image { width: 4rem; height: 5rem; border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
+.so-cart__title { font-weight: 500; }
+.so-cart__variant, .so-cart__empty, .so-cart__note, .so-cart__status { color: var(--so-color-muted); font-size: var(--so-text-small-size); }
+.so-cart__price, .so-cart__totals dd, .so-cart__count { font-variant-numeric: tabular-nums; }
+.so-cart__price { font-weight: 600; }
+.so-cart__quantity, .so-cart__remove, .so-cart__discount input { border-radius: var(--so-radius-sm); }
+.so-cart__quantity { border-color: var(--so-color-muted); }
+.so-cart__notice { border-radius: var(--so-radius-sm); border-inline-start-width: 2px; font-size: var(--so-text-small-size); }
+.so-cart__retry {
+  align-self: start; min-height: 44px; padding-inline: var(--so-space-md); border: var(--so-space-button-secondary-edge, 1px) solid var(--so-color-button-secondary-edge, var(--so-color-text)); border-radius: var(--so-radius-button, var(--so-radius-sm));
+  background: var(--so-color-button-secondary, transparent); color: inherit; font: inherit; font-size: var(--so-text-small-size); font-weight: 600; cursor: pointer;
+}
+.so-cart__retry:focus-visible { outline: 2px solid var(--so-color-focus); outline-offset: 2px; }
+.so-cart__code { padding-block: 0; border-radius: var(--so-radius-sm); border: 1px solid var(--so-color-border); background: var(--so-color-surface-alt); font-size: var(--so-text-small-size); font-weight: 500; }
+.so-cart__totals { padding-block-start: var(--so-space-sm); }
+.so-cart__totals .so-cart__total { padding-block-start: var(--so-space-xs); border-block-start: 1px solid var(--so-color-border); }
+/* An empty drawer does not offer a page that would be just as empty. */
+.so-cart:has(> .so-cart__empty) > .so-cart__page { display: none; }
+.so-cart__page { align-self: center; min-height: 44px; display: inline-flex; align-items: center; color: inherit; font-size: var(--so-text-small-size); font-weight: 600; text-underline-offset: 0.2em; }
+`;
+
+/**
+ * The archive page of a collection of guides or stories, which the Builder draws with its own scoped rules (two to four
+ * classes, so these name theirs more often): Barrow's flat index, as on its home pages. The cards after the lead have
+ * no box; they take as many columns as there are of them, up to three, and one alone lies beside its picture like the
+ * lead. Every picture stands whole in its frame on the quiet product ground, so a portrait product shot is never cut.
+ */
+const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-archive__card.so-archive__card { padding: 0; border: 0; border-radius: 0; }
+.so-archive__card .so-archive__image.so-archive__image.so-archive__image { object-fit: contain; background: var(--so-color-surface-alt); border-radius: var(--so-radius-sm); }
+@media (min-width: 1024px) {
+  .so-archive__grid.so-archive__grid.so-archive__grid:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .so-archive__grid.so-archive__grid.so-archive__grid:has(> li:only-child) { grid-template-columns: minmax(0, 1fr); }
+  .so-archive__grid.so-archive__grid > li:only-child > .so-archive__card.so-archive__card.so-archive__card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--so-space-xl); }
+}
 `;
 
 /** Barrow base stylesheet: reset, document defaults, shared primitive styles and the shop skin. */
 export const BARROW_BASE_CSS = `/* Barrow theme base styles */
 ${SHARED_BASE_CSS}
-${SHOP_SKIN}`;
+${SHOP_SKIN}
+${CART_SKIN}
+${ARCHIVE_SKIN}`;

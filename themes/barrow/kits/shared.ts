@@ -78,8 +78,8 @@ export function deliveryPage(b: ContentBuilder, what: { intro: string; items: Ar
       eyebrow: '',
       heading: 'How delivery and returns work',
       body: [
-        'Delivery options, prices and times for your address are shown at checkout, from the store’s own shipping settings. We never quote a time here that checkout does not show.',
-        '**Returns** are handled by email: tell us the order and what you would like to send back, and we will reply with what to do next. The returns window is the one in the store’s policy settings.'
+        'Delivery options, prices and times for your address are shown at checkout, before you pay, so the cost and the time you see there are the ones that apply to your order.',
+        '**Returns** are handled by email: tell us the order and what you would like to send back, and we will reply with what to do next. Our returns policy, shown at checkout and on your order confirmation, says how long you have.'
       ]
     }),
     b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and orders', lead: '', items: what.items.map((i) => ({ question: i.question, answer: para(i.answer) })) }, muted)
@@ -139,14 +139,16 @@ export function productBody(
     choice: { note: string; linkLabel?: string; link?: LinkValue; before?: boolean };
     facts: Array<{ label: string; value: string; link?: LinkValue }>;
     care?: string;
+    /** The name of the care row: what it covers for this kind of product (Care, Storage, Storage and use). */
+    careTitle?: string;
     moreHeading: string;
   }
 ): string[] {
   const facts = b.place('block.facts', { heading: 'Details', headingLevel: 'h2', items: what.facts.map((f) => ({ ...f, link: f.link ?? NO_LINK })) });
   const notes = [
-    { id: 'note-delivery', title: 'Delivery', body: 'Delivery options, costs and times for your address are shown at checkout, from the store’s own shipping settings.', linkLabel: '', link: NO_LINK },
-    { id: 'note-returns', title: 'Returns', body: 'Email us with the order and what you would like to send back, and we will reply with what to do next. The returns window is the one in the store’s policy.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },
-    ...(what.care ? [{ id: 'note-care', title: 'Care', body: what.care, linkLabel: '', link: NO_LINK }] : [])
+    { id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options, cost and expected time for your address are shown before you pay.', linkLabel: '', link: NO_LINK },
+    { id: 'note-returns', title: 'Returns', body: 'Email us with your order number and what you would like to send back, and we will reply with how to return it. Our returns policy, shown at checkout, says how long you have.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },
+    ...(what.care ? [{ id: 'note-care', title: what.careTitle ?? 'Care', body: what.care, linkLabel: '', link: NO_LINK }] : [])
   ];
   return [
     b.place(
@@ -154,7 +156,8 @@ export function productBody(
       {
         showVendor: false,
         trail: [
-          { id: 'step-shop', label: 'Shop', link: SHOP_LINK },
+          // The same trail as the category page's own breadcrumb (Home, then the category), with the product last.
+          { id: 'step-home', label: 'Home', link: homeLink },
           { id: 'step-category', label: what.category.title, link: collectionRoute(what.category.handle) }
         ],
         choiceNote: what.choice.note,

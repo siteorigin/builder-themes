@@ -41,7 +41,7 @@ const GUIDES = '@collection:guides';
 
 export const FORM_AND_GRAIN_SHOP = {
   collections: [
-    { handle: 'furniture', title: 'Furniture', description: 'Tables, stools, shelving and lamps in solid oak.', image: img('form-table', 'A wide low oak coffee table'), products: ['oak-coffee-table', 'oak-stool', 'tall-shelving', 'floor-lamp'] },
+    { handle: 'furniture', title: 'Furniture', description: 'Tables, stools, shelving and lamps in solid oak.', image: img('form-stool', 'A round oak stool with turned legs'), products: ['oak-coffee-table', 'oak-stool', 'tall-shelving', 'floor-lamp'] },
     { handle: 'decor', title: 'Decor', description: 'Stoneware, mirrors and trays for shelves and tables.', image: img('form-vase', 'A tall matt stoneware vase'), products: ['stoneware-vase', 'serving-bowl', 'oak-tray', 'round-mirror'] },
     { handle: 'textiles', title: 'Textiles', description: 'Wool and linen for sofas and beds.', image: img('form-throw', 'An oat wool throw, folded'), products: ['wool-throw', 'linen-cushion'] }
   ],
@@ -63,9 +63,9 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
   {
     id: 'form-and-grain',
     name: 'Form & Grain',
-    description: 'A homeware and furniture shop: room-led browsing, clear dimensions and finishes, materials and care, and guides for choosing well.',
+    description: 'A homeware and furniture shop: categories and selected pieces first, dimensions and materials beside every product, room ideas, a materials and care page and a guides blog, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
-    tags: ['homeware', 'interiors', 'furniture', 'decor', 'home', 'shopify'],
+    tags: ['homeware', 'furniture', 'home decor', 'interiors', 'ceramics', 'textiles', 'online store', 'ecommerce', 'shopify'],
     siteDescription: '{siteName}: furniture, ceramics and textiles for the home, in oak, stoneware and linen.',
     variation: 'warm-goods',
     shopSamples: FORM_AND_GRAIN_SHOP,
@@ -139,7 +139,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             { label: 'Care', value: 'Looking after oiled oak', link: pageLink('materials-and-care') }
           ],
           care: 'Wipe with a damp cloth and dry it. Re-oil once a year to keep the grain protected; see Materials and care.',
-          moreHeading: 'Shop by category'
+          moreHeading: 'Keep browsing'
         })
       ),
       kitPage({ key: 'product-tall-shelving', title: 'Tall shelving unit', route: '/products/tall-shelving/', description: 'The tall shelving unit from {siteName}.', inMenu: false }, (b) =>
@@ -166,7 +166,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             { eyebrow: 'Living room', title: 'Start with a low table', text: 'A coffee table sets the proportions of the room. Choose it first, then add a lamp for the evenings and a throw for the sofa.', image: sampleImage('form-hero', 'The wide, low oak coffee table with a stoneware vase on it, and the oak floor lamp beside it'), side: 'end', linkLabel: 'Shop furniture', link: collectionRoute('furniture') },
             { eyebrow: 'Hallway and bedroom', title: 'Small pieces that earn their place', text: 'A stool, a tray and a round mirror give a hall or a bedroom somewhere to put things down and a place to look up.', image: sampleImage('form-mirror', 'A round oak-framed mirror leaning on a wall'), side: 'start', linkLabel: 'Shop decor', link: collectionRoute('decor') }
           ]
-        }),
+          // Each picture whole in its frame: the room fills it, and the portrait mirror stands in it uncropped.
+        }, { overrides: { rowImage: { base: { objectFit: 'contain' } } } }),
         b.place('cta.banner', { eyebrow: 'Dimensions', heading: 'Plan it with the sizes in front of you', lead: 'Every product lists its dimensions. Measure the space, then choose.', primaryLabel: 'Shop furniture', primaryLink: collectionRoute('furniture'), secondaryLabel: '' }, muted)
       ]),
       kitPage({ key: 'materials-and-care', title: 'Materials and care', route: '/materials-and-care/', description: 'Materials and care at {siteName}.' }, (b) => [
@@ -207,8 +208,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         deliveryPage(b, {
           intro: 'How large and small orders arrive, and how to send something back.',
           items: [
-            { question: 'How do larger pieces arrive?', answer: 'The delivery options for furniture, including any room-of-choice or assembly service, are shown at checkout from the store’s shipping settings.' },
-            { question: 'Can I return furniture?', answer: 'Email us with your order number. The returns window and any conditions are the ones in the store’s policy settings.' },
+            { question: 'How do larger pieces arrive?', answer: 'Larger pieces have their own delivery options, including any room-of-choice or assembly service we offer, shown at checkout with their cost once you enter your address.' },
+            { question: 'Can I return furniture?', answer: 'Yes: email us with your order number. Our returns policy, shown at checkout, gives the window and any conditions for furniture.' },
             { question: 'What if something arrives damaged?', answer: 'Photograph the packaging and the damage and email us the same day, and we will reply with what to do next.' }
           ]
         })
@@ -259,6 +260,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
   {
     header: (b) =>
       shopHeader(b, [
+        { label: 'Shop', link: SHOP_LINK },
         { label: 'Furniture', link: collectionRoute('furniture') },
         { label: 'Decor', link: collectionRoute('decor') },
         { label: 'Textiles', link: collectionRoute('textiles') },

@@ -44,7 +44,7 @@ const GRIND = { name: 'Grind', values: GRINDS };
 
 export const EMBER_PARCEL_SHOP = {
   collections: [
-    { handle: 'single-origin', title: 'Single origin', description: 'One farm or region, roasted to show it.', image: img('ember-ridge', 'A kraft coffee bag with a plain label, standing upright'), products: ['ridge-washed', 'lantern-honey', 'harbour-natural'] },
+    { handle: 'single-origin', title: 'Single origin', description: 'One farm or region, roasted to show it.', image: img('ember-lantern', 'A matte terracotta coffee bag with a blank label, standing upright'), products: ['ridge-washed', 'lantern-honey', 'harbour-natural'] },
     { handle: 'blends-and-decaf', title: 'Blends and decaf', description: 'Everyday coffees for the espresso machine and the filter.', image: img('ember-espresso', 'A cream coffee bag with a thin caramel band'), products: ['house-espresso', 'house-filter', 'night-decaf'] },
     { handle: 'brewing-gear', title: 'Brewing gear', description: 'A pour-over dripper, a hand grinder and a stoneware mug.', image: img('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), products: ['ceramic-dripper', 'stoneware-mug', 'hand-grinder'] }
   ],
@@ -65,9 +65,9 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
   {
     id: 'ember-parcel',
     name: 'Ember Parcel Coffee',
-    description: 'A coffee roaster’s shop: origin, process, roast and tasting notes on every bag, grind by brew method, producer stories and brewing guides.',
+    description: 'A coffee roaster’s online shop: origin, process, roast and grind by brew method on every bag, brewing gear, a brew ratios page, and brew guides and producer stories as blogs, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
-    tags: ['coffee', 'specialty-food', 'packaged-goods', 'retail', 'roaster', 'shopify'],
+    tags: ['coffee', 'coffee roaster', 'specialty coffee', 'food and drink', 'packaged goods', 'brewing', 'online store', 'ecommerce', 'shopify'],
     siteDescription: '{siteName}: small-batch coffee, roasted to order and described plainly.',
     variation: 'warm-goods',
     shopSamples: EMBER_PARCEL_SHOP,
@@ -84,7 +84,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           image: sampleImage('ember-hero', 'A ceramic dripper brewing into a glass server on a wooden counter beside a kraft coffee bag')
         }, { variant: { tone: 'muted', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 7 } }, figure: { phone: { aspectRatio: '16/9' } }, media: { base: { objectPosition: '68% 50%' }, phone: { objectPosition: '55% 50%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '' }),
-        b.place('shop.product-grid', { heading: 'On the shelf now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 3, fullRows: true, showBadge: true }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.product-grid', { heading: 'On the shelf now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 4, fullRows: true, showBadge: true }),
         // Shopping starts from how you brew: each method is a route to the coffee and kit for it, and the grind is
         // chosen on each coffee's own page, beside its price.
         b.place('features.grid', {
@@ -97,7 +97,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { icon: 'timer', image: { assetId: null, alt: '' }, title: 'Grind and ratio', description: 'Every coffee comes whole or ground for your method, chosen on its page. Start at 1 part coffee to 16 parts water for filter.', linkLabel: 'Ratios by method', link: pageLink('brewing') }
           ]
         }, { variant: { tone: 'muted', layout: 'routes' } }),
-        b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: 'Guides', heading: 'Brew guides', lead: 'Pour-over, espresso and grind, step by step.', count: 3, imageShape: '4/3', showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: 'Guides', heading: 'Brew guides', lead: 'Pour-over, espresso and grind, step by step.', count: 3, imageShape: '1/1', showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
         // Provenance last, tied to a coffee on the shelf: the farm photograph is Lantern's own second picture.
         b.place('content.media', {
           eyebrow: 'Producers',
@@ -133,7 +133,8 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { label: 'Brewing', value: 'Ratios and steps by method', link: pageLink('brewing') }
           ],
           care: 'Store in the bag, sealed, away from light and heat, and grind just before brewing. The roast date is printed on the bag.',
-          moreHeading: 'Shop by kind'
+          careTitle: 'Storage',
+          moreHeading: 'Keep browsing'
         })
       ),
       kitPage({ key: 'brewing', title: 'Brewing', route: '/brewing/', description: 'How to brew coffee at home, from {siteName}.' }, (b) => [
@@ -177,8 +178,8 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         deliveryPage(b, {
           intro: 'How coffee arrives, and what to do if it is not right.',
           items: [
-            { question: 'How is coffee delivered?', answer: 'Delivery options and times for your address are shown at checkout from the store’s shipping settings. The roast date is printed on each bag.' },
-            { question: 'Can I return coffee?', answer: 'Food is covered by the store’s returns policy, which says what can be returned. If something is wrong with your order, email us.' },
+            { question: 'How is coffee delivered?', answer: 'Choose a delivery option at checkout, where the cost and expected time for your address are shown. The roast date is printed on each bag.' },
+            { question: 'Can I return coffee?', answer: 'Coffee is food, so our returns policy, shown at checkout, says what we can take back. If something is wrong with your order, email us and we will reply with what to do.' },
             { question: 'What if my bag arrives damaged?', answer: 'Email us a photograph and your order number, and we will reply with what to do next.' }
           ]
         })
@@ -225,6 +226,8 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         ]
       },
       {
+        // Sample producers: a merchant replaces them with the real farms and stations behind each coffee, and claims no
+        // certification, premium or impact it cannot document.
         key: 'producers',
         settings: { name: 'Producers', singularName: 'Producer', route: '/producers/', kind: 'editorial' },
         entryLayout: 'article',
@@ -235,18 +238,18 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             publishedAt: '2026-10-01',
             draft: false,
             authors: [{ credit: 'Ember Parcel' }],
-            excerpt: 'A fictional family farm on the slopes of southern Colombia, the home of Lantern.',
+            excerpt: 'A family farm on the slopes of southern Colombia, the home of Lantern.',
             featuredImage: sampleRef('ember-farm'),
-            body: ['Lantern comes from Finca La Aurora, a family farm on the slopes of Huila, in southern Colombia. The farm is a sample, imagined for this shop: replace it with the real farm behind each of your coffees, and claim no certification, premium or impact you cannot document.', '## The process', 'Lantern is honey processed: the cherries are pulped and the beans dried with some of the sticky fruit still on them, which gives a rounder, sweeter cup than a washed coffee.', '## On the bag', 'The farm, the region, the process and the roast date are printed on every bag.', '## The coffee', '[Lantern, honey process](/products/lantern-honey/), roasted to order.'].join('\n\n')
+            body: ['Lantern comes from Finca La Aurora, a family farm on the slopes of Huila, in southern Colombia, where the coffee grows on steep terraces under shade trees.', '## The process', 'Lantern is honey processed: the cherries are pulped and the beans dried with some of the sticky fruit still on them, which gives a rounder, sweeter cup than a washed coffee.', '## On the bag', 'The farm, the region, the process and the roast date are printed on every bag.', '## The coffee', '[Lantern, honey process](/products/lantern-honey/), roasted to order.'].join('\n\n')
           },
           {
             title: 'Cooperativa Alto Vale, Ethiopia',
             publishedAt: '2026-08-12',
             draft: false,
             authors: [{ credit: 'Ember Parcel' }],
-            excerpt: 'A fictional washing station and the farms around it, the home of Ridge.',
+            excerpt: 'A washing station in the Ethiopian highlands and the small farms around it, the home of Ridge.',
             featuredImage: sampleRef('ember-story'),
-            body: ['Cooperativa Alto Vale is an imagined washing station used to show a second producer story. Replace it with your own.', '## Process', 'Describe what happens to the cherry after picking: sorting, washing, drying and how long. State it as it happens.'].join('\n\n')
+            body: ['Ridge comes from Cooperativa Alto Vale, a washing station in the Ethiopian highlands that takes in the cherries of the small farms around it.', '## The process', 'Ridge is washed: the cherries are sorted and pulped, and the beans soaked and rinsed clean of fruit before they dry on raised beds. That is where its bright, tea-like cup comes from.', '## Here', 'It reaches us as green coffee in jute sacks, and we roast it light, in small batches, to keep that brightness. The roast date is printed on every bag.', '## The coffee', 'Ridge, washed, is in [Single origin](/collections/single-origin/), roasted to order.'].join('\n\n')
           }
         ]
       }
@@ -255,6 +258,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
   {
     header: (b) =>
       shopHeader(b, [
+        { label: 'Shop', link: SHOP_LINK },
         { label: 'Single origin', link: collectionRoute('single-origin') },
         { label: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
         { label: 'Brewing gear', link: collectionRoute('brewing-gear') },
@@ -271,7 +275,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           { label: 'Brewing gear', link: collectionRoute('brewing-gear') }
         ],
         help: [
-          { label: 'Brewing guide', link: pageLink('brewing') },
+          { label: 'Ratios by method', link: pageLink('brewing') },
           { label: 'Brew guides', link: collectionLink('brew-guides') },
           { label: 'Delivery and returns', link: pageLink('delivery-and-returns') },
           { label: 'Contact', link: pageLink('contact') }

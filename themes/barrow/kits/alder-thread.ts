@@ -60,9 +60,9 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
   {
     id: 'alder-thread',
     name: 'Alder Thread',
-    description: 'A clothing and accessories shop: a clear opening, category routes, new arrivals, the cloth behind them, and size and care guidance before the first purchase.',
+    description: 'A clothing and accessories shop for a small fashion label: category routes and new arrivals first, then a size chart, a washing guide for each fibre and a delivery and returns page, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
-    tags: ['fashion', 'apparel', 'accessories', 'retail', 'clothing', 'shopify'],
+    tags: ['clothing', 'fashion', 'apparel', 'accessories', 'boutique', 'size guide', 'online store', 'ecommerce', 'shopify'],
     siteDescription: '{siteName}: everyday clothes and accessories in natural fibres, cut for use.',
     variation: 'neutral',
     shopSamples: ALDER_THREAD_SHOP,
@@ -180,7 +180,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           items: [
             { question: 'Does the overshirt shrink?', answer: para('Wash it cool and dry it flat the first time to keep the fit as measured. Tumble drying can tighten twill slightly.') },
             { question: 'Which size should I take?', answer: para('Measure a similar garment laid flat and compare it with the chart. The overshirt is cut to layer, so most people stay with their usual size.') },
-            { question: 'Can I send back something that does not fit?', answer: para('Yes. Follow the steps on the Delivery and returns page, using the window set in the store’s policy.') }
+            { question: 'Can I send back something that does not fit?', answer: para('Yes. Email us with your order number, and we will reply with how to send it back. Our returns policy, shown at checkout, says how long you have.') }
           ]
         })
       ]),
@@ -188,10 +188,10 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         deliveryPage(b, {
           intro: 'What happens after you order, and how to send something back.',
           items: [
-            { question: 'Where do you deliver?', answer: 'The destinations you can order to are listed at checkout from the store’s shipping settings.' },
+            { question: 'Where do you deliver?', answer: 'Every place we deliver to is listed at checkout: enter your address there to see the options and what they cost.' },
             { question: 'How do I track my order?', answer: 'When an order ships, the store sends a confirmation email with the carrier’s tracking link.' },
             { question: 'How do I return something?', answer: 'Email us with your order number and what you would like to send back, and we will reply with what to do next.' },
-            { question: 'Who pays for returns?', answer: 'This is set by the store’s returns policy. It is shown with the policy at checkout and on your order confirmation.' }
+            { question: 'Who pays for returns?', answer: 'Our returns policy says, and it is shown at checkout and on your order confirmation. If you are unsure, ask us before you send anything.' }
           ]
         })
       ),

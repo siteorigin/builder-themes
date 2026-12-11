@@ -10,7 +10,7 @@
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { rememberSearch } from '../runtime/search-history.js';
-	import { collectionHref, productHref, productSearch } from '../runtime/shop.svelte.js';
+	import { collectionHref, productHref, productSearch, shopOn } from '../runtime/shop.svelte.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
@@ -72,6 +72,9 @@
 	}
 </script>
 
+<!-- With no store connected and no samples to show (a published site before its store is connected), the section
+     draws nothing: no heading, control or note over an empty space. -->
+{#if shopOn}
 <section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['shop-search__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
@@ -109,6 +112,7 @@
 		</div>
 	</div>
 </section>
+{/if}
 
 <style>
 	.shop-search {

@@ -4,7 +4,7 @@
 	 */
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
-	import { productCard } from '../runtime/shop.svelte.js';
+	import { productCard, shopOn } from '../runtime/shop.svelte.js';
 
 	let {
 		product = null,
@@ -29,6 +29,9 @@
 	const card = productCard(() => ({ product }));
 </script>
 
+<!-- With no store connected and no samples to show (a published site before its store is connected), the section
+     draws nothing: no heading, control or note over an empty space. -->
+{#if shopOn}
 <section class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-feature__inner', so_o?.container]}>
 		<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
@@ -37,6 +40,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.product-feature {

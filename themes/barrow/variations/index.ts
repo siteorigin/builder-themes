@@ -13,14 +13,14 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'neutral',
     name: 'Neutral',
-    description: 'A white canvas with soft grey-green panels and a deep green brand colour: the product colours carry the page.',
+    description: 'Light: a white canvas with soft grey-green panels and a deep green brand colour, sans-serif Inter headings and text, so the product photographs carry the colour.',
     tags: ['neutral', 'white', 'green', 'clean'],
     tokens: {}
   }),
   styleVariation({
     id: 'warm-goods',
     name: 'Warm goods',
-    description: 'A light warm canvas, sand panels and a dark earthy brown brand colour, for home, food and craft.',
+    description: 'Light: a warm cream canvas with sand panels and a dark earthy brown brand colour, sans-serif Inter headings and text, for homeware, food, coffee and craft.',
     tags: ['warm', 'earthy', 'brown', 'craft', 'home'],
     tokens: {
       'color.background': '#fcfaf6',
@@ -38,7 +38,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'cool-goods',
     name: 'Cool goods',
-    description: 'A near-white cool canvas, pale blue-grey panels and a dark blue brand colour, for beauty, tech and tools.',
+    description: 'Light: a cool near-white canvas with pale slate blue-grey panels and a dark navy brand colour, sans-serif Inter headings and text, for beauty, tech and tools.',
     tags: ['cool', 'blue', 'clean', 'beauty'],
     tokens: {
       'color.background': '#fafbfc',

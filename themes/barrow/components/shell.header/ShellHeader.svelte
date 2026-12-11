@@ -928,12 +928,35 @@
 	:where(.so-header__search) ~ :global(.so-theme-toggle) {
 		margin-inline-start: 0;
 	}
+	/* A connected store's Cart button and the colour scheme switch (the runtime puts both before the phone menu button,
+	   which comes before the links in the markup) close the row after the links, where shoppers look for the cart, and
+	   the phone menu button ends it. The cart's own spare room before it goes to the links while they show on the row. */
+	:where(.so-header__inner) > :global(.so-cart-button),
+	:where(.so-header__inner) > :global(.so-theme-toggle) {
+		order: 1;
+	}
+	:where(.so-header__search) ~ :global(.so-cart-button) {
+		margin-inline-start: 0;
+	}
+	@media (min-width: 768px) {
+		:where(.so-header:not(.so-header--compact)) .so-header__nav {
+			margin-inline-start: auto;
+		}
+		:where(.so-header__search) ~ .so-header__nav {
+			margin-inline-start: 0;
+		}
+		:where(.so-header:not(.so-header--compact) .so-header__inner) > :global(.so-cart-button),
+		:where(.so-header:not(.so-header--compact) .so-header__inner) > :global(.so-theme-toggle) {
+			margin-inline-start: 0;
+		}
+	}
 
 	/* The menu button keeps its whole 44 × 44 target beside the brand, however long the name: the brand wraps instead.
 	   Pulled out by its own padding, so the icon ends on the page's edge. */
 	.so-header__menu {
 		display: none;
 		flex: none;
+		order: 2;
 		margin-inline-end: -10px;
 	}
 	.so-header__toggle {

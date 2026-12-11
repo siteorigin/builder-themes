@@ -44,7 +44,7 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('content.text', {
       eyebrow: '',
       heading: 'Delivery and returns',
-      body: ['Delivery options, prices and times for your address are shown at checkout, from the store’s own settings.', 'To send something back, email us with the order number. The returns window is in the store’s policy settings.']
+      body: ['Delivery options, prices and times for your address are shown at checkout, before you pay.', 'To send something back, email us with the order number. Our returns policy, shown at checkout, says how long you have.']
     })
   ]),
   pattern({ id: 'contact-and-form', name: 'Contact details and form', description: 'The ways to get in touch, then a contact form on a soft background.', category: 'conversion', tags: ['contact', 'form', 'enquiry'] }, (b) => [

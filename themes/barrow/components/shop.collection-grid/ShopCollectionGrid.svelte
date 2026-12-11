@@ -8,7 +8,7 @@
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
-	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
+	import { collectionHref, collectionList, picture, shopOn } from '../runtime/shop.svelte.js';
 
 	let {
 		heading = 'Collections',
@@ -45,6 +45,9 @@
 	const here = $derived(page.params?.handle ?? /\/collections\/([^/[\]]+)\/?$/.exec(page.route?.id ?? '')?.[1]);
 </script>
 
+<!-- With no store connected and no samples to show (a published site before its store is connected), the section
+     draws nothing: no heading, control or note over an empty space. -->
+{#if shopOn}
 <section class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['collection-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
@@ -83,6 +86,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 <style>
 	/* A directory is a handoff between sections, so it takes less room than a section of its own: 32 px above and
 	   below on a phone, 48 px from 768 px, and its heading close to the list it names. */
@@ -331,7 +335,8 @@
 		}
 	}
 
-	/* Two columns from 768 px, the last of an odd number across both; rules between rows, a gutter between columns. */
+	/* Two columns from 768 px, the last of an odd number in the first column at the others' width, so its arrow stays
+	   beside its name; rules between rows, a gutter between columns. */
 	@media (min-width: 768px) {
 		.collection-grid__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -346,9 +351,6 @@
 		.collection-grid__card:where(:nth-child(n + 3)) {
 			border-block-start: 1px solid var(--collection-grid-rule);
 		}
-		.collection-grid__card:where(:last-child:nth-child(odd)) {
-			grid-column: 1 / -1;
-		}
 	}
 	@media (min-width: 1100px) {
 		.collection-grid__grid:where(.collection-grid__grid--columns-3) {
@@ -359,9 +361,6 @@
 		}
 		.collection-grid__card:where(:nth-child(n + 3)) {
 			border-block-start: 0;
-		}
-		.collection-grid__card:where(:last-child:nth-child(odd)) {
-			grid-column: auto;
 		}
 		:where(.collection-grid__grid--columns-2) .collection-grid__card:where(:nth-child(n + 3)),
 		:where(.collection-grid__grid--columns-3) .collection-grid__card:where(:nth-child(n + 4)),
@@ -383,6 +382,10 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	/* Each item holds its link alone; laid out as a row so the card gap control has a layout to space. */
+	.collection-grid__link-item {
+		display: flex;
 	}
 	.collection-grid__link {
 		display: inline-flex;

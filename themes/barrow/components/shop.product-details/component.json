@@ -260,12 +260,12 @@
 				{
 					"id": "note-delivery",
 					"title": "Delivery",
-					"body": "Delivery options, costs and times for your address are shown at checkout, from the store’s own shipping settings."
+					"body": "You choose how your order is delivered at checkout, where the options, cost and expected time for your address are shown before you pay."
 				},
 				{
 					"id": "note-returns",
 					"title": "Returns",
-					"body": "How to start a return, and how long you have, are set out in the store’s returns policy."
+					"body": "Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have."
 				}
 			],
 			"max": 6,
