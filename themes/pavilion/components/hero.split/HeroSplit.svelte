@@ -355,7 +355,7 @@
 		.hero__fact {
 			padding-inline: var(--so-space-md);
 		}
-		.hero__fact:first-child {
+		.hero__fact:where(:first-child) {
 			padding-inline-start: 0;
 		}
 		.hero__fact:where(:not(:first-child)) {

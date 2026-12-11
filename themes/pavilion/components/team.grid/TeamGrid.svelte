@@ -287,13 +287,16 @@
 			column-gap: var(--so-space-lg);
 			align-content: start;
 		}
-		:where(.team__grid--pair) .team__member > :global(*) {
-			grid-column: 2;
-		}
-		:where(.team__grid--pair) .team__member > :global(.team__portrait),
-		:where(.team__grid--pair) .team__member > .team__monogram {
+		/* The portrait (an image the runtime draws, or the monogram) takes the first column; name, role and bio the second. */
+		:where(.team__grid--pair) :global(.team__portrait),
+		:where(.team__grid--pair) .team__monogram {
 			grid-column: 1;
 			grid-row: 1 / span 3;
+		}
+		:where(.team__grid--pair) .team__name,
+		:where(.team__grid--pair) .team__role,
+		:where(.team__grid--pair) .team__bio {
+			grid-column: 2;
 		}
 		:where(.team__grid--pair) .team__name {
 			margin-block-start: 0;
