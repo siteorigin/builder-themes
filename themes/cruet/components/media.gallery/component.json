@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "A quiet contact sheet of pictures on one 3:2 ratio, each on a thin paper mat with its caption beneath it: three columns on a desktop, two on a tablet, one on a phone. Each picture can do nothing when clicked, open full size, or link to a page, and the pictures can settle in as they scroll into view. Use for the room, the kitchen, the dishes or an event.",
+	"description": "A quiet contact sheet of pictures on one 3:2 ratio, each on a thin paper mat with its caption beneath it: three columns on a desktop, two on a tablet, one on a phone. Each picture can do nothing when clicked, open full size, or link to a page, and the pictures can settle in as they scroll into view. Use for the room, the kitchen, the dishes or an event. Without pictures it is a list of the captions; an entry without a picture among pictured ones is a paper card with its caption.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -215,7 +215,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"images.caption"
 	],
 	"outline": {
 		"root": {
@@ -282,6 +283,27 @@
 													"kind": "text",
 													"id": "caption",
 													"tag": "figcaption",
+													"text": {
+														"$item": "caption"
+													}
+												}
+											],
+											"when": {
+												"$item": "image"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "card",
+											"tag": "div",
+											"unless": {
+												"$item": "image"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "card-caption",
+													"tag": "p",
 													"text": {
 														"$item": "caption"
 													}

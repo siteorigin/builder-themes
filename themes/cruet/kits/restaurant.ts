@@ -177,7 +177,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           heading: 'A look around',
           lead: 'Tables, plates and the kitchen as it is on an ordinary evening.',
           images: [
-            { image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window'), caption: 'The dining room, late afternoon', action: 'image' },
+            { image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window'), caption: 'Linen-laid tables by the window', action: 'image' },
             { image: sampleImage('table-bread', 'Torn bread, olive oil and a glass of red wine'), caption: 'Bread and oil on the table', action: 'image' },
             { image: sampleImage('dish-tart', 'A plum and almond tart with one slice cut'), caption: 'Plum and almond tart', action: 'image' }
           ]

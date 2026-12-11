@@ -6,8 +6,9 @@
 	 * picture at the start). Only the picture is framed, and no rule runs over the hero: the header's own rule is right
 	 * above it. The copy takes the share of twelve site-grid columns its split sets,
 	 * from desktop up; below that the copy comes first, so the offer and its action are on a phone's first screen, and
-	 * the picture follows. With no picture the picture's side is a quiet paper panel with a printer's ornament, and on a
-	 * phone it is left out.
+	 * the picture follows. With no picture there is no picture side at all: the masthead takes the whole width, the
+	 * heading set larger across it over the double rule, then the supporting text at the start and the actions and service
+	 * note at the end, so the opening is a finished printed masthead rather than copy beside a gap.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -36,16 +37,16 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const pictured = $derived(has(image));
 </script>
 
 {#snippet picture()}
-	<figure class={['hero__figure', !image?.src && 'hero__figure--empty', so_o?.figure]}>
-		{#if image?.src}
+	{#if pictured}
+		<figure class={['hero__figure', so_o?.figure]}>
 			<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-		{:else}
-			<span class="hero__panel" aria-hidden="true"><span class="hero__ornament"></span></span>
-		{/if}
-	</figure>
+		</figure>
+	{/if}
 {/snippet}
 
 <section
@@ -54,7 +55,8 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
-		image?.src && 'hero--picture',
+		pictured ? 'hero--picture' : 'hero--bare',
+		!pictured && !has(lead) && 'hero--bare-unled',
 		so_o?.root,
 		className
 	]}
@@ -93,12 +95,11 @@
 
 <style>
 	/*
-	 * Each tone paints its ground and three paper values the card, the mat and the empty panel read: on the light tones
+	 * Each tone paints its ground and the paper values the card and the mat read: on the light tones
 	 * the card and mat are the paper-white panel colour, on the dark tone they are the ground tinted by its own text.
 	 */
 	:where(.hero--tone-default) {
 		--hero-card: var(--so-color-surface);
-		--hero-panel: var(--so-color-surface-alt);
 		--hero-edge: var(--so-color-border);
 		--hero-ink: var(--so-color-text);
 		background-color: var(--so-color-background);
@@ -106,7 +107,6 @@
 	}
 	:where(.hero--tone-muted) {
 		--hero-card: var(--so-color-surface);
-		--hero-panel: color-mix(in srgb, var(--so-color-border) 30%, var(--so-color-surface-alt));
 		--hero-edge: var(--so-color-border);
 		--hero-ink: var(--so-color-text);
 		background-color: var(--so-color-surface-alt);
@@ -114,7 +114,6 @@
 	}
 	:where(.hero--tone-inverse) {
 		--hero-card: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
-		--hero-panel: color-mix(in srgb, var(--so-color-on-inverse) 4%, var(--so-color-inverse));
 		--hero-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
 		--hero-ink: var(--so-color-on-inverse);
 		background-color: var(--so-color-inverse);
@@ -246,56 +245,12 @@
 		outline-offset: -1px;
 	}
 
-	/* No picture: a tinted panel on the same mat, with two hairlines and an olive diamond between them. */
-	.hero__figure--empty {
-		display: none;
-	}
-	.hero__panel {
-		position: relative;
-		display: grid;
-		flex: 1 1 auto;
-		place-items: center;
-		border-radius: var(--so-radius-sm);
-		background: var(--hero-panel);
-		outline: 1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent);
-		outline-offset: -1px;
-	}
-	.hero__panel::before {
-		content: '';
-		position: absolute;
-		inset: var(--so-space-md);
-		border: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent);
-		border-radius: var(--so-radius-sm);
-	}
-	.hero__ornament {
-		position: relative;
-		inline-size: min(12rem, 50%);
-		block-size: var(--so-space-md);
-		border-block: 1px solid color-mix(in srgb, var(--hero-ink) 36%, transparent);
-	}
-	.hero__ornament::before {
-		content: '';
-		position: absolute;
-		inset-block-start: 50%;
-		inset-inline-start: 50%;
-		inline-size: var(--so-space-xs);
-		block-size: var(--so-space-xs);
-		transform: translate(-50%, -50%) rotate(45deg);
-		background: var(--so-color-olive, var(--so-color-muted));
-	}
-	:where(.hero--tone-inverse) .hero__ornament::before {
-		background: var(--so-color-accent);
-	}
-
 	/* Below desktop the copy comes first and the picture follows it, a step further down. */
 	:where(.hero--picture) .hero__figure {
 		margin-block-start: var(--so-space-md);
 	}
 
 	@media (min-width: 1024px) {
-		.hero__figure--empty {
-			display: flex;
-		}
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
@@ -327,6 +282,51 @@
 		}
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
+		}
+		/*
+		 * No picture: the masthead across the whole width. The heading is set at display size over the double rule, which
+		 * runs the full measure; the supporting text takes the start columns and the actions and service note the end.
+		 */
+		:where(.hero--bare) .hero__content,
+		:where(.hero--bare.hero--layout-media-start) .hero__content {
+			--hero-bare-line: calc(round(var(--hero-columns) * 7 / 12, 1) + 1);
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+			align-self: auto;
+			padding-inline: 0;
+		}
+		:where(.hero--bare) :is(.hero__eyebrow, .hero__heading) {
+			grid-column: 1 / -1;
+		}
+		:where(.hero--bare) .hero__heading {
+			max-width: none;
+			font-family: var(--so-text-display-family);
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			font-weight: var(--so-text-display-weight);
+			letter-spacing: var(--so-text-display-tracking);
+			text-wrap: balance;
+		}
+		:where(.hero--bare) .hero__heading::after {
+			margin-block-start: var(--so-space-lg);
+		}
+		:where(.hero--bare) .hero__lead {
+			grid-column: 1 / var(--hero-bare-line);
+			grid-row: span 2;
+			margin-block-start: var(--so-space-lg);
+		}
+		:where(.hero--bare) :is(.hero__actions, .hero__note) {
+			grid-column: var(--hero-bare-line) / -1;
+		}
+		/* With no supporting text, the actions and note stay at the start rather than across an empty column. */
+		:where(.hero--bare-unled) :is(.hero__actions, .hero__note) {
+			grid-column: 1 / var(--hero-bare-line);
+		}
+		:where(.hero--bare) .hero__actions {
+			margin-block-start: var(--so-space-lg);
 		}
 	}
 

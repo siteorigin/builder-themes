@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "The opening of a page as a printed menu's masthead: an eyebrow, a heading, supporting text and up to two actions on a paper card hung from a double rule, beside a 3:2 picture on a paper mat, the picture placed first or last. Without a picture the picture's side is a quiet paper panel.",
+	"description": "The opening of a page as a printed menu's masthead: an eyebrow, a heading, supporting text and up to two actions on a paper card hung from a double rule, beside a 3:2 picture on a paper mat, the picture placed first or last. Without a picture the masthead takes the whole width: the heading larger over a full-width double rule, the supporting text at the start and the actions and service note at the end.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -132,7 +132,7 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A natural-light photograph of the food or the room, about 3:2. It sits on a thin paper mat. Left empty, a quiet paper panel takes its place on wide screens."
+			"description": "A natural-light photograph of the food or the room, about 3:2. It sits on a thin paper mat. Left empty, there is no picture side: the masthead takes the whole width."
 		}
 	},
 	"copyFields": [

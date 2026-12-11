@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "An opening for a page built on one wide picture: a centred masthead (a double rule, an eyebrow, a heading, supporting text and up to two actions) over a photograph of the table or the room, on a paper mat with a plate line (Window) or bare (Plain), with a caption under it.",
+	"description": "An opening for a page built on one wide picture: a centred masthead (an eyebrow, a heading, supporting text and up to two actions) over a photograph of the table or the room, on a paper mat with a plate line (Window) or bare (Plain), with a caption under it. Without a picture the masthead stands alone and closes on a double rule.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -132,14 +132,14 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide natural-light photograph of the table, the room or the counter. It shows at 2:1 on wide screens and taller on a phone, around its Image focus. Left empty, a quiet paper panel takes its place.",
+			"description": "A wide natural-light photograph of the table, the room or the counter. It shows at 2:1 on wide screens and taller on a phone, around its Image focus. Left empty, the picture, its plate line and its caption are left out and the masthead closes on a double rule.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Plate line",
 			"default": "The long table, Friday at seven",
-			"description": "Shown above the picture on its mat when the frame is the Window, such as the room or the occasion. Leave it empty for none.",
+			"description": "Shown above the picture on its mat when the frame is the Window, such as the room or the occasion. Shown only with a picture. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
 		},
@@ -147,7 +147,7 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "The long table by the window, laid for Friday supper.",
-			"description": "A short line under the picture, such as when the photograph was taken or which dish it shows.",
+			"description": "A short line under the picture, such as when the photograph was taken or which dish it shows. Shown only with a picture.",
 			"group": "Picture",
 			"sampleDefault": true
 		}
@@ -269,7 +269,10 @@
 										"$prop": "caption"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}

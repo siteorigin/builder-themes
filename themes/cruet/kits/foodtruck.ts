@@ -99,9 +99,9 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           heading: 'A look at the hatch',
           lead: 'From the grill to the picnic table.',
           images: [
-            { image: sampleImage('truck-grill', 'Charred vegetables and flatbreads cooking on a flat-top grill'), caption: 'The flat-top, mid-service', action: 'image' },
+            { image: sampleImage('truck-grill', 'Charred vegetables and flatbreads cooking on a flat-top grill'), caption: 'Charred on the flat-top, to order', action: 'image' },
             { image: sampleImage('street-dish', 'A flatbread wrap with pickled onions and crisp potatoes in a paper tray'), caption: 'Flatbread and crisp potatoes', action: 'image' },
-            { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Through the hatch', action: 'image' }
+            { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Wrapped hot and handed through the hatch', action: 'image' }
           ]
         }),
         // 6. The private-event offer.
@@ -197,8 +197,8 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           heading: 'Around the truck',
           lead: '',
           images: [
-            { image: sampleImage('truck-street', 'A rust-red food truck at dusk'), caption: 'Parked up', action: 'image' },
-            { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Through the hatch', action: 'image' },
+            { image: sampleImage('truck-street', 'A rust-red food truck at dusk'), caption: 'Picnic tables beside the truck', action: 'image' },
+            { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Wrapped hot and handed through the hatch', action: 'image' },
             { image: sampleImage('street-dish', 'A charred flatbread wrap in a paper tray'), caption: 'A flatbread and crisp potatoes', action: 'image' }
           ]
         }, muted)

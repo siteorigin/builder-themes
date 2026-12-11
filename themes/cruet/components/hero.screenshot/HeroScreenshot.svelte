@@ -3,7 +3,9 @@
 	 * Screenshot hero, Cruet's table picture: a masthead (the eyebrow, heading, supporting text, up to two actions
 	 * and an optional service note, centred by default; no rule of its own, since the header's is right above) over one wide picture of the table, the room or the counter. The Window frame
 	 * sets the picture on a paper mat with its title on a plate line above it; the Plain frame leaves the picture bare.
-	 * Either way a caption sits under it. With no picture a quiet paper panel keeps its place.
+	 * Either way a caption sits under it. With no picture there is no figure at all, plate line and caption included (both
+	 * describe the picture): the masthead stands alone and closes on the double rule, a short one under the centred
+	 * heading or one across both columns of the split, and the next section follows straight on.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -34,6 +36,8 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const pictured = $derived(has(image));
 </script>
 
 <section
@@ -43,6 +47,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		!pictured && 'hero--bare',
 		so_o?.root,
 		className
 	]}
@@ -82,30 +87,27 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class={['hero__figure', so_o?.figure]}>
-			<div class={['hero__frame', so_o?.frame]}>
-				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
-				{/if}
-				{#if image?.src}
+		{#if pictured}
+			<figure class={['hero__figure', so_o?.figure]}>
+				<div class={['hero__frame', so_o?.frame]}>
+					{#if variant_frame === 'window' && has(frameTitle)}
+						<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+					{/if}
 					<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
-				{:else}
-					<span class={['hero__panel', so_o?.media]} aria-hidden="true"><span class="hero__ornament"></span></span>
-				{/if}
-			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
+				</div>
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
+		{/if}
 	</div>
 </section>
 
 <style>
 	/*
-	 * Each tone paints its ground and the paper values the masthead rules, the mat and the empty panel read: on the light
+	 * Each tone paints its ground and the paper values the masthead rules and the mat read: on the light
 	 * tones the mat is the paper-white panel colour, on the dark tone it is the ground tinted by its own text.
 	 */
 	:where(.hero--tone-default) {
 		--hero-card: var(--so-color-surface);
-		--hero-panel: var(--so-color-surface-alt);
 		--hero-edge: var(--so-color-border);
 		--hero-ink: var(--so-color-text);
 		background-color: var(--so-color-background);
@@ -113,7 +115,6 @@
 	}
 	:where(.hero--tone-muted) {
 		--hero-card: var(--so-color-surface);
-		--hero-panel: color-mix(in srgb, var(--so-color-border) 30%, var(--so-color-surface-alt));
 		--hero-edge: var(--so-color-border);
 		--hero-ink: var(--so-color-text);
 		background-color: var(--so-color-surface-alt);
@@ -121,7 +122,6 @@
 	}
 	:where(.hero--tone-inverse) {
 		--hero-card: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
-		--hero-panel: color-mix(in srgb, var(--so-color-on-inverse) 4%, var(--so-color-inverse));
 		--hero-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
 		--hero-ink: var(--so-color-on-inverse);
 		background-color: var(--so-color-inverse);
@@ -246,6 +246,29 @@
 		justify-content: flex-start;
 	}
 
+	/*
+	 * No picture: the masthead closes on the double rule (a heavy ink line over a hairline), so the opening ends as a
+	 * printed masthead does rather than on a gap. Centred, a short rule under the heading; split, one rule across both
+	 * columns, under the copy.
+	 */
+	:where(.hero--bare.hero--layout-centered) .hero__title::after {
+		content: '';
+		display: block;
+		inline-size: 4.5rem;
+		block-size: 4px;
+		margin: var(--so-space-md) auto 0;
+		border-block-start: 2px solid var(--hero-ink);
+		border-block-end: 1px solid var(--hero-edge);
+	}
+	:where(.hero--bare.hero--layout-split) .hero__intro::after {
+		content: '';
+		display: block;
+		block-size: 4px;
+		margin-block-start: var(--so-space-lg);
+		border-block-start: 2px solid var(--hero-ink);
+		border-block-end: 1px solid var(--hero-edge);
+	}
+
 	/* The table picture: a wide figure under the masthead (4:3 on a phone, 3:2, 2:1 from desktop), on a mat (Window) or bare (Plain). */
 	.hero__figure {
 		margin-block-start: var(--so-space-2xl);
@@ -287,44 +310,6 @@
 		outline: 1px solid color-mix(in srgb, var(--hero-ink) 16%, transparent);
 		outline-offset: -1px;
 	}
-	/* No picture: the same shape as a tinted panel with an inner hairline and an olive diamond between two rules. */
-	.hero__panel {
-		position: relative;
-		display: grid;
-		place-items: center;
-		width: 100%;
-		aspect-ratio: 3 / 2;
-		border-radius: var(--so-radius-sm);
-		background: var(--hero-panel);
-		outline: 1px solid color-mix(in srgb, var(--hero-ink) 12%, transparent);
-		outline-offset: -1px;
-	}
-	.hero__panel::before {
-		content: '';
-		position: absolute;
-		inset: var(--so-space-md);
-		border: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent);
-		border-radius: var(--so-radius-sm);
-	}
-	.hero__ornament {
-		position: relative;
-		inline-size: min(12rem, 50%);
-		block-size: var(--so-space-md);
-		border-block: 1px solid color-mix(in srgb, var(--hero-ink) 36%, transparent);
-	}
-	.hero__ornament::before {
-		content: '';
-		position: absolute;
-		inset-block-start: 50%;
-		inset-inline-start: 50%;
-		inline-size: var(--so-space-xs);
-		block-size: var(--so-space-xs);
-		transform: translate(-50%, -50%) rotate(45deg);
-		background: var(--so-color-olive, var(--so-color-muted));
-	}
-	:where(.hero--tone-inverse) .hero__ornament::before {
-		background: var(--so-color-accent);
-	}
 	.hero__caption {
 		margin-block-start: var(--so-space-sm);
 		color: var(--so-color-muted);
@@ -346,15 +331,13 @@
 		:where(.hero__actions) :global(.hero__action) {
 			width: 100%;
 		}
-		:where(.hero__frame) :global(.hero__media),
-		.hero__panel {
+		:where(.hero__frame) :global(.hero__media) {
 			aspect-ratio: 4 / 3;
 		}
 	}
 
 	@media (min-width: 1024px) {
-		:where(.hero__frame) :global(.hero__media),
-		.hero__panel {
+		:where(.hero__frame) :global(.hero__media) {
 			aspect-ratio: 2 / 1;
 		}
 		:where(.hero--layout-split) .hero__intro {
@@ -376,6 +359,10 @@
 		}
 		:where(.hero--layout-split) .hero__lead {
 			margin-block-start: 0;
+		}
+		:where(.hero--bare.hero--layout-split) .hero__intro::after {
+			grid-row: 2;
+			grid-column: 1 / -1;
 		}
 	}
 </style>

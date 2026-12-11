@@ -117,5 +117,25 @@
 			"note": "",
 			"points": []
 		}
+	},
+	"no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"no-picture-text-only": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"note": "",
+			"points": [],
+			"actionLabel": "",
+			"linkLabel": ""
+		}
 	}
 }

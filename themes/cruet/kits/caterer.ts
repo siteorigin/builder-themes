@@ -155,8 +155,8 @@ export const CATERER_KIT: SiteKit = siteKit(
           lead: 'Family-style food at the table and canapés on the lawn.',
           images: [
             { image: sampleImage('garden-table', 'A long banquet table laid under trees'), caption: 'A garden table, family-style', action: 'image' },
-            { image: sampleImage('canapes', 'A slate tray of small tartlets and skewers'), caption: 'Passed canapés', action: 'image' },
-            { image: sampleImage('dessert-table', 'A tiered stand of small cakes, tarts and macarons'), caption: 'A dessert table', action: 'image' }
+            { image: sampleImage('canapes', 'A slate tray of small tartlets and skewers'), caption: 'Passed tartlets and skewers', action: 'image' },
+            { image: sampleImage('dessert-table', 'A tiered stand of small cakes, tarts and macarons'), caption: 'Small cakes, tarts and macarons', action: 'image' }
           ]
         }),
         b.place('media.gallery', {
@@ -166,7 +166,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           images: [
             { image: sampleImage('lunch-boxes', 'Kraft boxes of grain salad, chicken and fruit'), caption: 'Boxed lunches for a team day', action: 'image' },
             { image: sampleImage('buffet', 'A buffet of roasted vegetables and grain salads'), caption: 'A buffet for a conference lunch', action: 'image' },
-            { image: sampleImage('prep-kitchen', 'Starters being plated on a stainless steel counter'), caption: 'Plating in the prep kitchen', action: 'image' }
+            { image: sampleImage('prep-kitchen', 'Starters being plated on a stainless steel counter'), caption: 'Plated starters, finished in our kitchen', action: 'image' }
           ]
         }, muted),
         b.place('cta.banner', { eyebrow: '', heading: 'Planning an event?', lead: 'Tell us the date and the numbers.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)

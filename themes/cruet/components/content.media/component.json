@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Story with picture",
-	"description": "A story block: a 3:2 picture on a paper mat beside the copy, a short italic note, an optional ruled list of points and up to two actions. Use it for where the food comes from, how it is made or the room it is served in. The picture can be placed first or last.",
+	"description": "A story block: a 3:2 picture on a paper mat beside the copy, a short italic note, an optional ruled list of points and up to two actions. Use it for where the food comes from, how it is made or the room it is served in. The picture can be placed first or last. Without a picture the copy is set as a spread: the heading and text at the start, the note, points and actions beside them.",
 	"category": "content",
 	"tags": [
 		"story",
@@ -133,7 +133,8 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "A natural-light photograph, about 3:2, on a thin paper mat. Left empty, there is no mat: the copy takes the whole width."
 		},
 		"actionLabel": {
 			"type": "string",

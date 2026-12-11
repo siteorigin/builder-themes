@@ -268,10 +268,11 @@
 		content: '';
 		position: absolute;
 		inset-block-start: 50%;
-		inset-inline-start: 50%;
+		inset-inline: 0;
 		inline-size: 7px;
 		block-size: 7px;
-		transform: translate(-50%, -50%) rotate(45deg);
+		margin-inline: auto;
+		transform: translateY(-50%) rotate(45deg);
 		background: var(--so-color-olive, var(--so-color-muted));
 	}
 	:where(.features--tone-inverse) .features__ornament::before {

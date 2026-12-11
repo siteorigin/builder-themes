@@ -476,5 +476,53 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"some-pictures": {
+		"props": {
+			"eyebrow": "The room",
+			"heading": "A morning at the bakery",
+			"lead": "Two of the three have a picture; the third keeps its place as a card.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:cafe-interior",
+						"alt": "A small café with window seating and a long counter"
+					},
+					"caption": "Eight seats and a long counter",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Cardamom buns out of the oven",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:sourdough",
+						"alt": "A sourdough loaf cut open"
+					},
+					"caption": "Long-ferment sourdough, open-crumbed",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

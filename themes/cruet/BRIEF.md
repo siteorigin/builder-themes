@@ -77,13 +77,20 @@ owner has not supplied.
   the masthead rule beneath; a dark footer whose columns hang from the same double rule over small print.
 - **hero**: `hero.split`, an unboxed masthead (one double rule across the composition, then eyebrow, display heading,
   lead and two actions on the paper) beside a 3:2 picture on a paper mat, copy first on a phone; `hero.centered`, the name and the day's offer centred between rules with a note in italic; `hero.screenshot`,
-  re-imagined as a wide table picture under a centred masthead (no window chrome).
+  re-imagined as a wide table picture under a centred masthead (no window chrome). Without a picture there is no
+  picture side and no empty mat: `hero.split`'s masthead takes the whole width (the heading larger over a full-width
+  double rule, the lead at the start, the actions and service note at the end), and `hero.screenshot`'s masthead
+  stands alone and closes on a double rule, its plate line and caption left out with the picture.
 - **visit** (new, `visit.strip`): address, hours and the next action in three columns divided by dotted rules, directly
   under the hero; a `stop` layout makes the date and place the headline for a truck.
 - **intro**: a printed title: eyebrow, display title, double rule beneath, breadcrumb above.
 - **features / content**: dishes and products as open columns on dotted verticals, no cards (in a pictured set, an
   entry without a picture keeps its place with a paper panel and an olive diamond); alternating rows with 4:3
-  pictures on mats; numbered process steps joined by a dotted line.
+  pictures on mats, which without a picture become a spread (heading and text at the start, the note, points and
+  actions beside them across a dotted vertical) or one reading column; numbered process steps joined by a dotted line.
+- **gallery**: pictures on paper mats with italic captions; with no pictures at all, a list of captions on dotted rules
+  with olive diamonds, and in a pictured set, an entry without a picture is a paper panel with its caption over a
+  printer's ornament. An entry without a picture opens nothing; a gallery with nothing in it draws nothing.
 - **pricing**: `pricing.menu` is the menu: anchored category chips, category headings with a rule, item name, badges and
   price on one reading line, description beneath, two columns on wide screens; plans become set menus and packages.
 - **content.schedule**: dated rows (day, time, place) that turn into date and place cards on a phone; hours as a list.

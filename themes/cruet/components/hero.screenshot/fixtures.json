@@ -142,5 +142,34 @@
 				"target": "https://example.com/reserve"
 			}
 		}
+	},
+	"no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"no-picture-split": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Reserve a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"secondaryLabel": "See the menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
 	}
 }

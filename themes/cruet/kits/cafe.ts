@@ -53,7 +53,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           primaryLink: pageLink('menu'),
           secondaryLabel: 'Hours and directions',
           secondaryLink: pageLink('visit'),
-          note: 'Tuesday to Friday from 7 am, weekends from 8 am · 9 Cooper Street',
+          note: '9 Cooper Street. Tuesday to Friday from 7 am, weekends from 8 am.',
           image: sampleImage('bakery-counter', 'A glass counter of croissants, buns and sourdough loaves in morning light'),
           frameTitle: 'The cabinet, most mornings',
           caption: 'What the counter usually holds at opening: sourdough, buns and butter pastries.'
@@ -149,12 +149,12 @@ export const CAFE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end' } }),
         b.place('media.gallery', {
           eyebrow: 'The room',
-          heading: 'A morning in pictures',
+          heading: 'A morning at the bakery',
           lead: 'The oven, the counter and the room before it fills.',
           images: [
-            { image: sampleImage('cafe-interior', 'A small café with window seating and a long counter'), caption: 'The room, just after opening', action: 'image' },
+            { image: sampleImage('cafe-interior', 'A small café with window seating and a long counter'), caption: 'Eight seats and a long counter', action: 'image' },
             { image: sampleImage('buns', 'A tray of glazed cardamom buns'), caption: 'Cardamom buns out of the oven', action: 'image' },
-            { image: sampleImage('sourdough', 'A sourdough loaf cut open'), caption: 'Sourdough, cut open', action: 'image' }
+            { image: sampleImage('sourdough', 'A sourdough loaf cut open'), caption: 'Long-ferment sourdough, open-crumbed', action: 'image' }
           ]
         }, muted),
         b.place('cta.banner', { eyebrow: '', heading: 'Come by for breakfast', lead: 'Open Tuesday to Sunday: from 7 am on weekdays, 8 am at the weekend.', primaryLabel: 'Hours and directions', primaryLink: pageLink('visit'), secondaryLabel: '' })
