@@ -64,11 +64,12 @@ function withPacks<T>(extra: ThemePack[], run: () => T): T {
 describe('the showcase', () => {
   it('shows one theme as before when no themes are mixed', () => {
     const state = showcaseState({ site: 'foundation', packs, fixture });
-    // Foundation's pages as the showcase has always made them (it puts nothing on More).
+    // Foundation's pages: the lead story, the issue archive and the search are on More, so Blog lists the writing alone.
     expect(showcasePages(state).map((p) => `${p.title} ${p.route}`)).toEqual([
       'Home /', 'Heroes /heroes/', 'Features /features/', 'Content /content/', 'Media /media/', 'Proof /proof/',
-      'Pricing /pricing/', 'Contact /contact/', 'Blog /blog/', 'Shop /shop/', 'Blocks /blocks/'
+      'Pricing /pricing/', 'Contact /contact/', 'Blog /blog/', 'Shop /shop/', 'Blocks /blocks/', 'More /more/'
     ]);
+    expect(sections(state, '/blog/')).toEqual(['foundation/blog.posts']);
     expect(sections(state, '/')).toEqual(HOME.map((id) => `foundation/${id}`));
     expect(sections(state, '/heroes/')).toEqual(['hero.centered', 'hero.split', 'hero.screenshot', 'intro.page'].map((id) => `foundation/${id}`));
     // Every section the theme ships is on one of its pages.
@@ -89,7 +90,7 @@ describe('the showcase', () => {
     expect([...packsUsed]).toEqual(['foundation']);
   });
 
-  it('ends Pricing with the call to action, and opens Contact with the page opening a theme wrote for it', () => {
+  it('ends Pricing with the call to action, opens Contact and Blog with the openings a theme wrote, and lists its default kit\'s writing', () => {
     const opening = (pack: string, page: string) => openingFixture(process.cwd(), pack, page);
     const plain = showcaseState({ site: 'foundation', packs, fixture, opening });
     expect(sections(plain, '/pricing/').at(-1)).toBe('foundation/cta.banner');
@@ -99,6 +100,12 @@ describe('the showcase', () => {
     expect(sections(own, '/contact/')).toEqual(['broadsheet/intro.page', 'broadsheet/contact.details', 'broadsheet/contact.form']);
     const head = pageAt(own, '/contact/')!.nodes[pageAt(own, '/contact/')!.rootIds[0]] as InstanceNode;
     expect(head.props.heading).toBe(openingFixture(process.cwd(), 'broadsheet', 'contact')!.props.heading);
+    // Blog: the opening and one list of the default kit's writing, which the site now holds.
+    expect(sections(own, '/blog/')).toEqual(['broadsheet/intro.page', 'broadsheet/blog.posts']);
+    expect(Object.keys(own.collections)).toContain('essays');
+    expect(Object.keys(own.collections.essays.entries).length).toBeGreaterThan(3);
+    // Foundation's default kit has no collections: its site holds none.
+    expect(Object.keys(plain.collections)).toEqual([]);
     // The Heroes page keeps the opening's first fixture.
     expect(sections(own, '/heroes/')).toContain('broadsheet/intro.page');
   });

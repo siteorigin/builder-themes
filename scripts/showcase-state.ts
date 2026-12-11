@@ -6,7 +6,7 @@
 import type { GraphNode, ProjectState } from '@shared/types';
 import type { ThemePack } from '@catalogue/pack';
 import { catalogueEntries, findTheme } from '@catalogue/index';
-import { createStarterState } from '@catalogue/starters';
+import { createStarterState, type StarterId } from '@catalogue/starters';
 import { resolveRefs } from '@engine/theme-content';
 import { provisionalSamples } from '@pipeline/site-kits';
 import { installComponent, makeInstance } from '@engine/install';
@@ -42,14 +42,16 @@ export const PAGES: Array<{ title: string; route: string; match: (id: string) =>
   { title: 'Home', route: '/', match: (id) => HOME.includes(id) },
   { title: 'Heroes', route: '/heroes/', match: (id) => id.startsWith('hero.') || id === 'intro.page' },
   { title: 'Features', route: '/features/', match: (id) => id.startsWith('features.') || id.startsWith('tabs.') || id.startsWith('content.steps') },
-  { title: 'Content', route: '/content/', match: (id) => ['content.media', 'content.text', 'content.schedule', 'data.table'].includes(id) || id.startsWith('layout.') },
+  { title: 'Content', route: '/content/', match: (id) => ['content.media', 'content.text', 'content.schedule', 'data.table', 'content.pages'].includes(id) || id.startsWith('layout.') },
   { title: 'Media', route: '/media/', match: (id) => id.startsWith('media.') },
   { title: 'Proof', route: '/proof/', match: (id) => ['logos.strip', 'stats.row', 'testimonials.grid', 'team.grid'].includes(id) },
   // The call to action closes the page that sells: after the plans and their questions, as on Home.
   { title: 'Pricing', route: '/pricing/', match: (id) => id.startsWith('pricing.') || id === 'faq.list' || id === 'cta.banner' },
   // A contact page names itself and lists where to write, then the form: its opening is the theme's to write (`opening`).
   { title: 'Contact', route: '/contact/', match: (id) => id.startsWith('contact.'), opening: 'contact' },
-  { title: 'Blog', route: '/blog/', match: (id) => id.startsWith('blog.') || ['content.pages', 'site.search'].includes(id) },
+  // The writing, newest first: the page's name and one list of pieces, as an editorial index has it. The lead story,
+  // the issue archive and the search are other jobs: they go to More, so the menu stays on one line.
+  { title: 'Blog', route: '/blog/', match: (id) => id === 'blog.posts', opening: 'blog' },
   { title: 'Shop', route: '/shop/', match: (id) => id.startsWith('shop.') },
   { title: 'Blocks', route: '/blocks/', match: (id) => id.startsWith('block.') },
   { title: 'More', route: '/more/', match: () => true }
@@ -116,6 +118,18 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
   for (const id of new Set([site, ...(mix ?? [])])) {
     const pack = packOf(id);
     provisionalSamples(state, pack, (pack.media ?? []).map((m) => m.id));
+  }
+  // The theme's writing: its default site kit's collections and their entries, so a list of posts lists real ones and
+  // links to their pages. A kit with none (or a theme with no kit) leaves the site with none, as before.
+  const kitId = sitePack.defaults?.siteKit ?? sitePack.siteKits?.[0]?.id;
+  if (kitId && sitePack.siteKits?.find((k) => k.id === kitId)?.collections?.length) {
+    const made = createStarterState(kitId as StarterId, state.site.name, false, site);
+    for (const [id, def] of Object.entries(made.components)) {
+      if (state.components[id]) continue;
+      state.components[id] = def;
+      state.themeLock.components[id] = made.themeLock.components[id];
+    }
+    state.collections = made.collections;
   }
   const place = (componentId: string, packId = site, given?: Fixture) => {
     const def = state.components[installComponent(state, componentId, packId)];
