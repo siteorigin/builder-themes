@@ -771,6 +771,16 @@ describe("Broadsheet's gallery", () => {
   });
 });
 
+describe("Broadsheet's video", () => {
+  const source = readFileSync('themes/broadsheet/components/media.video/MediaVideo.svelte', 'utf8');
+  it('shows the poster undimmed with a small square mark to play and no words over it (REVIEW.md D53)', () => {
+    expect(source).toMatch(/:global\(:where\(\.so-video--poster\) \.so-video__play\) \{\s*background-color: transparent !important;/);
+    expect(source).toMatch(/:global\(\.so-video__icon\) \{[^}]*width: var\(--so-space-2xl\) !important;[^}]*border-radius: 0 !important;[^}]*background-color: var\(--video-mark\) !important;/);
+    expect(source).toMatch(/:global\(\.so-video__label\) \{[^}]*clip-path: inset\(50%\);/);
+    expect(source).toMatch(/:global\(\.so-video__note\) \{[^}]*position: absolute;[^}]*inset-block-end: var\(--so-space-sm\);/);
+  });
+});
+
 describe("Broadsheet's carousel", () => {
   const source = readFileSync('themes/broadsheet/components/media.carousel/MediaCarousel.svelte', 'utf8');
   it('one at a time, sets every picture whole at one height, the next one showing (REVIEW.md D52)', () => {

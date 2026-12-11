@@ -6,8 +6,8 @@
 	 * the title shows, which stays after the video plays. Inside the frame, Play names the video only for screen readers.
 	 * Below desktop the heading group stands over the figure; with no heading group the figure takes the whole width.
 	 *
-	 * The player shows a YouTube or Vimeo video's Play button, naming the video and its host over the poster, and loads
-	 * the host's player only when a visitor presses it; a video file plays in the browser's own player, with controls or
+	 * The player shows a YouTube or Vimeo video's poster whole, undimmed, with a small square Play mark on it and the
+	 * host's name small in its corner (REVIEW.md D53), and loads the host's player only when a visitor presses it; a video file plays in the browser's own player, with controls or
 	 * as a muted loop (`playback`), which waits to be played for a visitor who asks for reduced motion. Published, or in
 	 * Preview, with no video the figure goes and the heading group keeps one column; Edit keeps the player's note.
 	 */
@@ -153,6 +153,76 @@
 		clip-path: inset(50%);
 		white-space: nowrap;
 	}
+	/*
+	 * The frame shows its poster as it is, with one small mark on it to play, as galleries and publications do (REVIEW.md
+	 * D53): a square of the section's text colour with the triangle in its ground, brand red on hover; no cover over the
+	 * picture and no words over it. "Play video" stays the button's name for screen readers, hidden from sight, and the
+	 * note of where the player loads from sits small in the frame's bottom corner. With no poster the frame is the mat
+	 * the gallery sets its pictures on (D51), not a black box. The runtime's player rules weigh two classes, so these
+	 * hold with !important.
+	 */
+	.video {
+		--video-mark: var(--so-color-text);
+		--video-mark-on: var(--so-color-background);
+		--video-mark-hover: var(--so-color-brand);
+		--video-mark-hover-on: var(--so-color-on-brand);
+	}
+	.video:where(.video--tone-inverse) {
+		--video-mark: var(--so-color-on-inverse);
+		--video-mark-on: var(--so-color-inverse);
+		--video-mark-hover: var(--so-color-accent);
+		--video-mark-hover-on: var(--so-color-inverse);
+	}
+	:where(.video__figure) :global(.so-video:where(:not(.so-video--poster))) {
+		background-color: color-mix(in srgb, currentColor 6%, transparent) !important;
+		color: inherit !important;
+	}
+	:where(.video__figure) :global(:where(.so-video--poster) .so-video__play) {
+		background-color: transparent !important;
+		text-shadow: none !important;
+	}
+	:where(.video__figure) :global(.so-video__icon) {
+		box-sizing: border-box;
+		width: var(--so-space-2xl) !important;
+		height: var(--so-space-2xl) !important;
+		margin: 0 !important;
+		padding: calc(var(--so-space-2xl) * 0.3) !important;
+		border-radius: 0 !important;
+		background-color: var(--video-mark) !important;
+		color: var(--video-mark-on);
+	}
+	@media (hover: hover) {
+		:where(.video__figure) :global(:where(.so-video__play:hover) .so-video__icon) {
+			background-color: var(--video-mark-hover) !important;
+			color: var(--video-mark-hover-on);
+		}
+	}
+	:where(.video__figure) :global(.so-video__label) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	:where(.video__figure) :global(.so-video__note) {
+		position: absolute;
+		inset-block-end: var(--so-space-sm);
+		inset-inline-end: var(--so-space-sm);
+		max-width: calc(100% - 2 * var(--so-space-sm));
+		padding: 0 var(--so-space-sm);
+		font-size: var(--so-text-small-size) !important;
+		line-height: var(--so-text-small-line-height);
+		opacity: 1 !important;
+		background-color: var(--video-mark);
+		color: var(--video-mark-on);
+	}
+	@media (forced-colors: active) {
+		:where(.video__figure) :global(.so-video__icon) {
+			border: 1px solid CanvasText;
+		}
+	}
+
 	/*
 	 * Play fills the frame, which clips: its ring is drawn inside the frame's edge, 2px of the paper colour over a band of
 	 * ink, so it reads over the empty frame and over any poster. The runtime's own ring weighs more than one class, so
