@@ -379,10 +379,10 @@
 		display: inline-flex;
 		align-items: center;
 		min-block-size: 2.75rem;
-		font-family: var(--so-text-button-family);
-		font-size: var(--so-text-button-size);
-		font-weight: var(--so-text-button-weight);
-		letter-spacing: var(--so-text-button-tracking);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
 		color: var(--posts-kicker);
 		text-decoration: underline;
 		text-decoration-thickness: max(1px, 0.0625em);
