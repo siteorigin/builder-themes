@@ -813,7 +813,7 @@
 		:where(.so-header__nav) :global(.so-header__cta:where(.so-btn--secondary)) {
 			--so-btn-bg: var(--so-surface-ink, var(--so-color-brand));
 			--so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-			--so-surface-ink-secondary-edge: transparent;
+			border-color: var(--so-btn-bg);
 			background: var(--so-btn-bg);
 		}
 	}
