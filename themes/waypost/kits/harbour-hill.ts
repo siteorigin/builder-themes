@@ -56,11 +56,11 @@ const PROPERTIES = [
       kicker: 'Hill, detached house',
       excerpt: 'A detached stone villa on a tree-lined hill, with a long kitchen, garden doors and four bedrooms.',
       image: 'hh-p2-1',
-      card: ['4', '3', '188 m²', 'Freehold'],
+      card: ['4', '2', '188 m²', 'Freehold'],
       price: 'Guide price £925,000',
       priceNote: NOTE,
       status: 'Available',
-      facts: [['Type', 'Detached house'], ['Bedrooms', '4'], ['Bathrooms', '3'], ['Floor area', '188 m²'], ['Tenure', 'Freehold']],
+      facts: [['Type', 'Detached house'], ['Bedrooms', '4'], ['Bathrooms', '2 and a WC'], ['Floor area', '188 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p2-1', 'hh-p2-2', 'hh-p2-3'],
       body: ['Hillside Villa stands in a mature garden at the top of the hill, with a gravel drive and space for two cars. The ground floor is built around a long kitchen and dining room that opens through garden doors.', 'The principal bedroom has a bay window over the hill gardens. The floorplan is above, with every room on both floors.'],
       extra: { action: 'Book a viewing', plans: pictures([['hh-plan-p2', 'Hillside Villa, all floors', 'Ground floor: the hall leads to the kitchen and diner, the sitting room, a study, a utility room and a WC. First floor: the main bedroom with its en-suite, three more bedrooms, the bathroom and a linen store off the landing.']]) }
@@ -155,7 +155,7 @@ const PROPERTIES = [
       facts: [['Type', 'Terraced house'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Floor area', '110 m²']],
       gallery: ['hh-p5-1', 'hh-p5-2', 'hh-p5-3'],
       extra: { action: 'Ask about similar homes', closeLead: 'This home has sold. Tell us what you are looking for and an agent will send details of homes like it as they come to market.' },
-      body: ['A sold example from our recent work: a three-bedroom terrace with a bright kitchen and a small yard.']
+      body: ['A three-bedroom terrace with a bright kitchen and a small yard. It has sold, and stays listed so buyers can see the kind of home the street offers.']
     },
     5
   )

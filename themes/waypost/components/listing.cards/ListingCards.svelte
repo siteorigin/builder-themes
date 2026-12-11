@@ -68,8 +68,8 @@
 	 * closes), and only "Available", "For sale" or "To let" on its own opens. Any other words claim nothing and show
 	 * with no mark.
 	 */
-	const CLOSED = /^(sold|let\b|fully booked|unavailable|not available|no availability|withdrawn)/i;
-	const PENDING = /^(under offer|sold subject to contract|sold stc|sstc|reserved|let agreed)/i;
+	const CLOSED = /^(?:(?:sold|withdrawn|fully booked|unavailable|not available|no availability)\b|let$)/i;
+	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|reserved$)/i;
 	const OPEN = /^(available|for sale|to let)$/i;
 	const kindOf = (item) => {
 		if (!has(item.status)) return '';

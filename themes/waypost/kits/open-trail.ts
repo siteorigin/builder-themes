@@ -235,7 +235,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         b.place('content.media', {
           eyebrow: 'Who leads the day',
           heading: 'Two local guides, ten guests at most',
-          body: ['Maren leads the coast and the water; Idris leads the hills, the marsh and the ride. Both hold first-aid and navigation qualifications, and keep the group small enough to talk to everyone.'],
+          body: ['Maren leads the coast and the water; Idris leads the hills, the marsh and the ride. Both know these routes well, and keep the group small enough to talk to everyone.'],
           points: [],
           image: sampleImage('ot-meeting'), actionLabel: '', actionLink: NONE, linkLabel: 'About the guides', link: pageLink('about')
         }, { variant: { layout: 'media-end' } }),
@@ -274,7 +274,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Not sure which?', lead: 'Write to us and we will suggest the tours that suit you.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'You tell us', value: 'What you like doing and how long you would like to be out' }, { id: 'd2', label: 'We reply', value: 'With the tours that suit, and their dates' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The guides who lead the tours at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'The people who lead the days', headingLevel: 'h1', lead: 'Two guides, both local, both with first-aid and navigation qualifications.', showBreadcrumbs: false }),
+        b.place('intro.page', { eyebrow: 'About', heading: 'The people who lead the days', headingLevel: 'h1', lead: 'Two guides, both local, who lead every tour themselves.', showBreadcrumbs: false }),
         b.place('team.grid', {
           eyebrow: '', heading: 'Your guides', headingLevel: 'h2', lead: '',
           people: [
@@ -329,7 +329,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
             { id: 'f2', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f3', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f4', label: 'Preferred date', name: 'date', type: 'date', required: false, placeholder: '', hint: '', minDate: 'today' },
-            { id: 'f5', label: 'Number of people', name: 'people', type: 'number', required: true, placeholder: '', hint: 'Including children, up to 10', minNumber: '1', maxNumber: '10', wholeNumbers: true },
+            { id: 'f5', label: 'Number of people', name: 'people', type: 'number', required: true, placeholder: '', hint: 'Including children. Each tour’s page gives its group size, up to 10', minNumber: '1', maxNumber: '10', wholeNumbers: true },
             { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Fitness, access needs or a dog' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send enquiry', successMessage: 'Thank you. We will reply with dates and the price. This is not yet a booking.', errorMessage: 'Sorry, your enquiry was not sent. Please try again.'

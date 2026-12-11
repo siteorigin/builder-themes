@@ -46,8 +46,11 @@
 	const hasContact = $derived(has(phone) || has(email));
 	const hasAside = $derived(facts.length > 0);
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note) || hasContact);
-	const tel = $derived({ type: 'tel', target: String(phone ?? '').replace(/[^\d+]/g, '') });
-	const mail = $derived({ type: 'email', target: String(email ?? '').trim() });
+	// The runtime link reads a resolved href, so the dial string and the address are written as tel: and mailto: here.
+	const dial = $derived(String(phone ?? '').replace(/[^\d+]/g, ''));
+	const address = $derived(String(email ?? '').trim());
+	const tel = $derived(dial ? { href: `tel:${dial}` } : null);
+	const mail = $derived(address ? { href: `mailto:${address}` } : null);
 </script>
 
 {#if hasCopy || hasAside}

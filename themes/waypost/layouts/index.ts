@@ -40,17 +40,17 @@ export const WAYPOST_LAYOUTS: PageLayout[] = [
 
   // Home pages.
   pageLayout({ id: 'home-place', name: 'Home: place', description: 'A panorama of the place with its facts, the rooms or homes, the story beside a picture, and a way to ask.', category: 'home', tags: ['home', 'hotel', 'rental', 'place', 'panorama'] }, (b) => [
-    b.place('hero.panorama', { primaryLink: pageLink('contact') }),
+    b.place('hero.panorama', { primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact') }),
     b.place('facts.band', {}, { variant: { layout: 'overlap' } }),
     b.place('listing.cards', {}),
     b.place('content.media', { actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } }),
-    b.place('booking.panel', { primaryLink: pageLink('contact') })
+    b.place('booking.panel', { primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact') })
   ]),
   pageLayout({ id: 'home-tours', name: 'Home: tours', description: 'A panorama, the tours with duration and meeting point, how a day runs, and an enquiry.', category: 'home', tags: ['home', 'tours', 'experiences', 'itinerary'] }, (b) => [
-    b.place('hero.panorama', { primaryLink: pageLink('contact') }),
+    b.place('hero.panorama', { primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact') }),
     b.place('listing.cards', {}),
     b.place('trip.itinerary', {}, muted),
-    b.place('booking.panel', { primaryLink: pageLink('contact') })
+    b.place('booking.panel', { primaryLabel: 'Make an enquiry', primaryLink: pageLink('contact') })
   ]),
 
   // Other kinds of page.

@@ -399,7 +399,7 @@ ${ALL_PANELS(':root:not(.so-js)')}
      important too, hence the weight of an id no element has (":not(#so-print)"). */
   :is(:is(button, input):is([type='submit'], [type='reset']), form button:not([type]),
   .so-skip-link, .so-header__menu, .so-header__toggle, .so-header__nav, .so-header__search, .so-entry-nav, .so-form__actions, .so-form__messages, .so-form__trap, .so-viewer):not(#so-print) { display: none !important; }
-  .so-action--image::after { display: none; }
+  .so-action--image::before, .so-action--image::after { display: none; }
   .so-header:not(#so-print) { position: static !important; }
   /* A component's tabs print every panel (the generated rule hiding the others applies on screen only), each under
      its tab's label, so the row of tabs is left out. A group of buttons prints, since its labels may say what the

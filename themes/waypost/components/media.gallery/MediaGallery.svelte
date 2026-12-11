@@ -30,6 +30,7 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
@@ -64,7 +65,7 @@
 	];
 </script>
 
-{#if has(shown) || hasIntro}
+{#if has(shown) || hasIntro || so_editing}
 	<section
 		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${shape}`, hasIntro && 'gallery--intro', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -98,12 +99,25 @@
 						</li>
 					{/each}
 				</ul>
+			{:else if so_editing}
+				<!-- In Edit only: a gallery with no pictures yet keeps a place to click, so pictures can be added. -->
+				<p class="gallery__empty">Add pictures to show the gallery.</p>
 			{/if}
 		</div>
 	</section>
 {/if}
 
 <style>
+	.gallery__empty {
+		margin: 0;
+		padding: var(--so-space-xl);
+		border: 1px dashed var(--so-color-border);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
 	/* Each tone paints its ground from the core tokens, and the muted words of the section follow it. */
 	.gallery {
 		--gallery-muted: var(--so-color-muted);

@@ -88,7 +88,7 @@
 	// A link to a page the current one sits under (/rooms/ on /rooms/valley-room/) marks the section the visitor is in:
 	// the same bar as the current page, announced as the current item of the set (aria-current="true") rather than as
 	// the page itself. Home sits above every page, so it is never marked this way.
-	const isWithin = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) !== '/' && !!current?.startsWith(route(link.href) + '/');
+	const isWithin = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) !== '/' && route(link.href) !== route(home()) && !!current?.startsWith(route(link.href) + '/');
 	const marked = (link) => isCurrent(link) || isWithin(link);
 	const ariaCurrent = (link) => (isCurrent(link) ? 'page' : isWithin(link) ? 'true' : undefined);
 

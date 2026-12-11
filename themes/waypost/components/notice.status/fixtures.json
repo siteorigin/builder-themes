@@ -14,7 +14,7 @@
 				"type": "url",
 				"target": "https://example.com/rates"
 			},
-			"updated": "Checked by the provider every hour"
+			"updated": "Confirm rates and dates with the provider"
 		}
 	},
 	"illustrative": {

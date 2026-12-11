@@ -365,6 +365,18 @@
 		else delete problems[i];
 	}
 
+	// A date picker reads today again as it opens, and one that must come after another date reads that date from its
+	// control: a draft the browser restored (Back to the page) fills the controls without an input event.
+	function opened(i, event) {
+		today = localDay();
+		const after = fields?.[i]?.after;
+		if (!has(after)) return;
+		const source = event.currentTarget.form?.elements.namedItem(fieldNameOf(after));
+		const answer = source && 'value' in source ? source.value : '';
+		if (isDate(answer)) afterMin[i] = dayAfter(answer);
+		else delete afterMin[i];
+	}
+
 	// An email address pasted with a space at either end would fail the browser's check, so the field drops it when
 	// the visitor moves on. Only the ends: the address's own case and characters are left as typed.
 	function trimmed(i, event) {
@@ -554,7 +566,7 @@
 			step={field.type === 'number' ? (field.wholeNumbers ? '1' : 'any') : undefined}
 			min={limits[i]?.min}
 			max={limits[i]?.max}
-			onfocus={field.type === 'date' ? () => (today = localDay()) : undefined}
+			onfocus={field.type === 'date' ? (event) => opened(i, event) : undefined}
 			spellcheck={VERBATIM.includes(field.type) ? 'false' : undefined}
 			autocapitalize={VERBATIM.includes(field.type) ? 'none' : undefined}
 			placeholder={field.placeholder || undefined}

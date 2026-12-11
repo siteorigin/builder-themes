@@ -31,6 +31,7 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
@@ -60,7 +61,7 @@
 	};
 </script>
 
-{#if has(plans)}
+{#if has(plans) || so_editing}
 	<section
 		class={['floorplan', 'so-section', `floorplan--tone-${variant_tone}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -75,6 +76,7 @@
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['floorplan__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
+			{#if has(plans)}
 			<div class="floorplan__sheet so-surface">
 				{#if plans.length > 1}
 					<div class={['floorplan__tabs', 'so-tablist', so_o?.tabs]} role="tablist" aria-label={has(heading) ? heading : 'Floorplans'}>
@@ -139,12 +141,26 @@
 					</div>
 				{/each}
 			</div>
+			{:else}
+				<!-- In Edit only: a section with no plan picture yet keeps a place to click, so its plans can be added. -->
+				<p class="floorplan__empty">Add a plan picture to show the plans.</p>
+			{/if}
 			{#if has(note)}<p data-so-text={so_text?.('note')} class={['floorplan__note', so_o?.note]}>{note}</p>{/if}
 		</div>
 	</section>
 {/if}
 
 <style>
+	.floorplan__empty {
+		margin: 0;
+		padding: var(--so-space-xl);
+		border: 1px dashed var(--so-color-border);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
 	.floorplan {
 		--floorplan-muted: var(--so-color-muted);
 		padding-block: var(--so-space-section);

@@ -234,7 +234,7 @@
 	},
 	"examples": [
 		{
-			"description": "Memberships a holiday cottage really holds, in one row",
+			"description": "Memberships a holiday cottage holds, in one row: placeholders the owner replaces with the schemes it really belongs to",
 			"variants": {
 				"layout": "row"
 			},
@@ -242,19 +242,19 @@
 				"heading": "Member of",
 				"logos": [
 					{
-						"name": "Coastal Cottages Association"
+						"name": "A tourism association"
 					},
 					{
-						"name": "Cornish Walking Network"
+						"name": "A local walking network"
 					},
 					{
-						"name": "Green Stays Scheme"
+						"name": "A sustainability scheme"
 					}
 				]
 			}
 		},
 		{
-			"description": "Stockists for a development's showroom, on a soft ground",
+			"description": "Stockists for a development’s showroom, on a soft ground (fictional sample names)",
 			"variants": {
 				"tone": "muted"
 			},

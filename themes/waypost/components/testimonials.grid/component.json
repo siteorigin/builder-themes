@@ -470,37 +470,37 @@
 	},
 	"examples": [
 		{
-			"description": "Guest-book entries with a large first quote, each with its source",
+			"description": "Guest-book entries with a large first quote, each with its source: the owner pastes real entries in place of these placeholders",
 			"props": {
 				"heading": "From the guest book",
-				"lead": "Entries copied as written, with permission.",
+				"lead": "",
 				"items": [
 					{
-						"quote": "We came for a weekend and stayed for four nights. The river is right there.",
-						"name": "A guest",
-						"role": "Valley Room",
-						"source": "Guest book, September",
+						"quote": "A guest’s words from the book, copied as written.",
+						"name": "First guest",
+						"role": "The room they stayed in",
+						"source": "Guest book, month",
 						"featured": true
 					},
 					{
-						"quote": "Breakfast was the best part of every day.",
-						"name": "A guest",
-						"role": "Stayed two nights",
-						"source": "Guest book, October",
+						"quote": "A second entry, copied as written.",
+						"name": "Second guest",
+						"role": "",
+						"source": "Guest book, month",
 						"featured": false
 					},
 					{
-						"quote": "Quiet, warm and easy to find.",
-						"name": "A guest",
+						"quote": "A third entry, copied as written.",
+						"name": "Third guest",
 						"role": "",
-						"source": "Guest book, October",
+						"source": "Guest book, month",
 						"featured": false
 					}
 				]
 			}
 		},
 		{
-			"description": "Past clients of an estate agent, on a dark ground",
+			"description": "Past clients of an estate agent, on a dark ground: placeholders for letters the agent has permission to quote",
 			"variants": {
 				"tone": "inverse"
 			},
@@ -509,17 +509,17 @@
 				"lead": "",
 				"items": [
 					{
-						"quote": "They kept us informed at every step of the sale.",
-						"name": "A seller",
-						"role": "Sold a three-bedroom house",
-						"source": "Letter, used with permission",
+						"quote": "A seller’s words, quoted with their permission.",
+						"name": "First seller",
+						"role": "What they sold",
+						"source": "Where it was written",
 						"featured": false
 					},
 					{
-						"quote": "Honest advice about the price from the first visit.",
-						"name": "A seller",
-						"role": "Sold a cottage",
-						"source": "Letter, used with permission",
+						"quote": "A second seller’s words, quoted with their permission.",
+						"name": "Second seller",
+						"role": "What they sold",
+						"source": "Where it was written",
 						"featured": false
 					}
 				]

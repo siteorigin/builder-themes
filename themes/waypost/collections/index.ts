@@ -329,4 +329,29 @@ export const UPDATE_LAYOUT = layout(
   'editorial'
 );
 
-export const WAYPOST_COLLECTION_LAYOUTS: CollectionLayout[] = [STAY_LAYOUT, RENTAL_LAYOUT, TOUR_LAYOUT, PROPERTY_LAYOUT, UNIT_LAYOUT, UPDATE_LAYOUT];
+/**
+ * The theme's default entry layout, for a new blog or a record collection: nothing kit-specific. The title and summary
+ * are one node and the date another, because the Builder makes a record's page from this layout less every node that
+ * reads a byline field (the date), and the title must survive that. Then the picture beside the text, and the
+ * previous and next entries.
+ */
+export const ARTICLE_LAYOUT = layout(
+  'article',
+  'Article',
+  'The title and summary under a breadcrumb, the date, the picture beside the text, then the previous and next entries.',
+  ['blog', 'post', 'news', 'article', 'journal'],
+  (b) => [
+    b.place('intro.page', { eyebrow: '', heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: true }),
+    b.text('date', 'p', e('publishedAt'), {
+      name: 'Date',
+      datetime: e('publishedAt'),
+      when: e('publishedAt'),
+      styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.lg'), textStyle: tok('text.eyebrow'), color: tok('color.muted') } }
+    }),
+    b.place('content.media', { eyebrow: '', heading: '', headingLevel: 'h2', body: e('body'), points: [], image: e('featuredImage'), caption: '', actionLabel: '', linkLabel: '' }),
+    entryNav(b)
+  ],
+  'editorial'
+);
+
+export const WAYPOST_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, STAY_LAYOUT, RENTAL_LAYOUT, TOUR_LAYOUT, PROPERTY_LAYOUT, UNIT_LAYOUT, UPDATE_LAYOUT];
