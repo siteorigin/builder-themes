@@ -10,7 +10,7 @@ import type { Browser } from 'playwright';
 import { auditBuiltSite, serveStaticDir } from '../scripts/audit-runner';
 
 let dir: string;
-let browser: Browser;
+let browser: Browser | undefined;
 
 beforeAll(async () => {
   dir = mkdtempSync(join(tmpdir(), 'so-audit-test-'));
@@ -63,7 +63,12 @@ beforeAll(async () => {
   writeFileSync(join(dir, '404.html'), '<!doctype html><html><body>Not found</body></html>');
 
   const { chromium } = await import('playwright');
-  browser = await chromium.launch();
+  try {
+    browser = await chromium.launch();
+  } catch (err) {
+    // CI/Check runs without `npx playwright install chromium`; skip only the browser test when Chromium is absent.
+    if (!String(err).includes("Executable doesn't exist")) throw err;
+  }
 });
 
 afterAll(async () => {
@@ -90,7 +95,11 @@ describe('audit-runner', () => {
     }
   });
 
-  it('clicks through navigation, accordions, tabs, and toggles cleanly with zero errors', async () => {
+  it('clicks through navigation, accordions, tabs, and toggles cleanly with zero errors', async (ctx) => {
+    if (!browser) {
+      ctx.skip();
+      return;
+    }
     const report = await auditBuiltSite({
       buildDir: dir,
       pages: [
