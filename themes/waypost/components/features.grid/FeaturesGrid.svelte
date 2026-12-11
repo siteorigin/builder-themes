@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Services grid, plain: an eyebrow, a heading and supporting copy, then a list of cards, each with its own picture
-	 * or an icon, a title, a description and an optional link. Its layout options (two, three or four columns, or the
-	 * heading beside the cards) are modifier classes for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Amenities and specifications: groups of ruled lists. Each group hangs from a heavy rule under its title (the
+	 * optional `group` of its items; items with none form one untitled list), and each item is a hairline-ruled row with
+	 * an optional icon or small picture, a label, a line of detail and an optional link. The layout options set how many
+	 * groups sit across (two, three or four), or put the heading in a pinned rail beside groups laid out as a sheet.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -11,10 +11,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'The house',
+		heading = 'What is here, and what is not',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'A plain list of what you can expect, kept by the owners and changed when the house changes.',
 		items,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -27,9 +27,17 @@
 		class: className = ''
 	} = $props();
 
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/** A group's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const groupHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const uid = $props.id();
+	// The groups in the order their names first appear; items with no group are one untitled list where the first of them is.
+	const groupOf = (item) => String(item?.group ?? '').trim();
+	const groups = $derived.by(() => {
+		const names = [];
+		for (const item of items ?? []) if (!names.includes(groupOf(item))) names.push(groupOf(item));
+		return names;
+	});
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -52,64 +60,259 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['features__grid', so_o?.grid]}>
-				{#each items as item (item.id)}
-					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{:else}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+			<div class={['features__grid', groups.length === 1 && 'features__grid--one', so_o?.grid]}>
+				{#each groups as name, g (name)}
+					<div class="features__group" role={name ? 'group' : undefined} aria-labelledby={name ? `${uid}-group-${g}` : undefined}>
+						{#if name}
+							<svelte:element this={groupHeading} class="features__group-title" id={`${uid}-group-${g}`}>{name}</svelte:element>
 						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
-						{/if}
-					</li>
+						<ul class="features__list">
+							{#each items as item (item.id)}
+								{#if groupOf(item) === name}
+									<li class={['features__card', has(item.image) || has(item.icon) ? 'features__card--marked' : '', so_o?.card, so_oi?.[item.id]?.card]}>
+										{#if has(item.image)}
+											<SoImage image={item.image} sizes="96px" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+										{:else if has(item.icon)}
+											<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+										{/if}
+										<div class="features__body">
+											<p data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</p>
+											{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+											{#if has(item.linkLabel)}
+												<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+											{/if}
+										</div>
+									</li>
+								{/if}
+							{/each}
+						</ul>
+					</div>
 				{/each}
-			</ul>
+			</div>
 		{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.features--tone-default) {
+	.features {
+		--features-rule: var(--so-color-border);
+		--features-strong: var(--so-color-text);
+		--features-cols: 3;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.features--tone-muted) {
+	.features:where(.features--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+		--features-rule: color-mix(in srgb, var(--so-color-text) 22%, transparent);
 	}
-	:where(.features--tone-inverse) {
+	.features:where(.features--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--features-rule: color-mix(in srgb, var(--so-color-on-inverse) 26%, transparent);
+		--features-strong: var(--so-color-on-inverse);
 	}
+	.features:where(.features--layout-two-columns) {
+		--features-cols: 2;
+	}
+	.features:where(.features--layout-four-columns) {
+		--features-cols: 4;
+	}
+
 	/*
 	 * The Container's split, in the sticky-split layout: how many of twelve columns the heading takes beside the
-	 * cards. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
+	 * groups. Side by side from tablet up on twelve tracks, each across its share; stacked below.
 	 */
-	:where(.features__inner) {
+	.features__inner {
 		--features-split: 5;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
+
+	.features__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 44rem;
+	}
+	.features__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.features--tone-inverse) .features__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.features__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.features__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.features--tone-inverse) .features__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+
+	/* The groups: one across on a phone, two on a tablet, the layout's count from desktop. */
+	.features__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl) var(--so-space-xl);
+		min-width: 0;
+	}
+	.features__group {
+		min-width: 0;
+		border-block-start: 1px solid var(--features-strong);
+	}
+	/* A group's title is ruled off like a row, so rows and title read as one list. */
+	.features__group-title {
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--features-rule);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.features__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.features__card {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--features-rule);
+	}
+	.features__card:where(.features__card--marked) {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+	:where(.features__card) :global(.features__icon) {
+		color: var(--so-color-brand);
+		margin-block-start: calc((1lh - 1em) / 2);
+	}
+	:where(.features--tone-inverse .features__card) :global(.features__icon) {
+		color: var(--so-color-accent);
+	}
+	:where(.features__card) :global(.features__image) {
+		width: 5rem;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	.features__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		align-items: flex-start;
+		min-width: 0;
+	}
+	.features__title {
+		font-weight: var(--so-text-button-weight);
+	}
+	.features__text {
+		max-width: 34em;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.features--tone-inverse) .features__text {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+	}
+	:where(.features__body) :global(.features__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+
+	/* One list alone (no group names, or a single one) is wide: its rows run in the layout's columns. */
 	@media (min-width: 768px) {
-		:where(.features--layout-sticky-split .features__inner) {
+		.features__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.features__list:where(.features__grid--one *) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		.features__grid:where(.features__grid--one) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@media (min-width: 1024px) {
+		.features__grid {
+			grid-template-columns: repeat(var(--features-cols), minmax(0, 1fr));
+		}
+		.features__list:where(.features__grid--one *) {
+			grid-template-columns: repeat(var(--features-cols), minmax(0, 1fr));
+		}
+		.features__grid:where(.features__grid--one) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* The sheet: the heading pinned at the start, the groups at the end each with its title in a rail beside its rows. */
+	@media (min-width: 768px) {
+		:where(.features--layout-sticky-split) .features__inner {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+			align-items: start;
 		}
-		:where(.features--layout-sticky-split .features__inner > .features__intro) {
+		:where(.features--layout-sticky-split) .features__intro {
 			grid-column: span var(--features-split);
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			min-width: 0;
 		}
-		:where(.features--layout-sticky-split .features__inner > .features__grid) {
+		:where(.features--layout-sticky-split) .features__grid {
 			grid-column: span calc(12 - var(--features-split));
-			min-width: 0;
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-xl);
+		}
+		/* Beside the heading a lone list is still one column of rows. */
+		.features__list:where(.features--layout-sticky-split *) {
+			display: block;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.features--layout-sticky-split) .features__group {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			column-gap: var(--so-space-xl);
+		}
+		:where(.features--layout-sticky-split) .features__group-title {
+			grid-column: 1;
+			border-block-end: 0;
+		}
+		:where(.features--layout-sticky-split) .features__list {
+			grid-column: 2;
+			grid-row: 1 / span 2;
 		}
 	}
 </style>

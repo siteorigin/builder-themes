@@ -92,21 +92,173 @@
 
 <style>
 	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
+	 * Waypost's bento: a ruled mosaic. The featured item leads as a wide split (copy beside a 3:2 picture), the others
+	 * follow as hairline-topped cells, each picture above its text at the same ratio. No boxes, no shadow.
 	 */
 	:where(.bento--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--bento-rule: var(--so-color-border);
+		--bento-muted: var(--so-color-muted);
+		--bento-accent: var(--so-color-brand);
 	}
 	:where(.bento--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--bento-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
+		--bento-muted: var(--so-color-muted);
+		--bento-accent: var(--so-color-brand);
 	}
 	:where(.bento--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--bento-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--bento-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--bento-accent: var(--so-color-accent);
+	}
+
+	.bento {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
+	.bento__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.bento__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.bento__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--bento-accent);
+	}
+	.bento__heading {
+		max-width: 18ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.bento__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--bento-muted);
+	}
+
+	.bento__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg) var(--so-grid-gutter);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.bento__featured {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--bento-rule);
+	}
+	.bento__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--bento-rule);
+	}
+	.bento__body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	.bento__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.bento__text {
+		max-width: 34em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--bento-muted);
+	}
+	:where(.bento__body) :global(.bento__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+	/* A picture sits above its text whichever order the markup has them in. */
+	:where(.bento__featured, .bento__card) :global(.bento__featured-image),
+	:where(.bento__featured, .bento__card) :global(.bento__card-image) {
+		order: -1;
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+
+	@media (min-width: 768px) {
+		.bento__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.bento__featured {
+			grid-column: 1 / -1;
+		}
+		/* The leading item: copy in a rail beside a wide picture, the picture on the side the layout picks. */
+		.bento__featured {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.bento__featured) :global(.bento__featured-image) {
+			order: 0;
+			grid-column: 2;
+			grid-row: 1;
+		}
+		:where(.bento__featured) .bento__body {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		:where(.bento--layout-featured-end) .bento__body {
+			grid-column: 2;
+		}
+		:where(.bento--layout-featured-end) :global(.bento__featured-image) {
+			grid-column: 1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.bento__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 </style>

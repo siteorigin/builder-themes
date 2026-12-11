@@ -59,22 +59,101 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.audio-block--tone-default) {
-		background-color: var(--so-color-background);
+	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
+
+	.audio-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+	--audio-rule: var(--so-color-border);
+	--audio-muted: var(--so-color-muted);
+	--audio-accent: var(--so-color-brand);
 		color: var(--so-color-text);
 	}
-	:where(.audio-block--tone-card) {
-		background-color: var(--so-color-surface);
+	.audio-block:where(.audio-block--tone-default) {
+		background: none;
+	}
+	.audio-block:where(.audio-block--tone-card) {
+		padding: var(--so-space-lg);
+		border: 1px solid var(--audio-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.audio-block--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.audio-block:where(.audio-block--tone-inverse) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--audio-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--audio-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--audio-accent: var(--so-color-accent);
+	}
+
+	.audio-block__caption {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+	}
+	.audio-block__title {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		font-weight: var(--so-text-button-weight);
+	}
+	.audio-block__artist {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--audio-muted);
+	}
+	.audio-block__player {
+		display: block;
+		width: 100%;
+		min-height: 44px;
+		accent-color: var(--so-color-brand);
+		color-scheme: light;
+	}
+	:where(.audio-block--tone-inverse) .audio-block__player {
+		color-scheme: dark;
+	}
+	.audio-block__transcript {
+		border-block-start: 1px solid var(--audio-rule);
+	}
+	.audio-block__summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-button-weight);
+		cursor: pointer;
+	}
+	.audio-block__transcript-text {
+		max-width: var(--so-container-reading);
+		padding-block-end: var(--so-space-md);
+		color: var(--audio-muted);
+	}
+	.audio-block__download {
+		display: inline-flex;
+		align-items: center;
+		align-self: flex-start;
+		min-height: 44px;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-button-weight);
 	}
 </style>

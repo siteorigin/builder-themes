@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"description": "A numbered journey beside one 3:2 picture: each step is a ruled row with its numeral, its title is the button that opens it, and the open step shows its description and its picture in the stage beside the list. Without a picture the stage shows quiet contour lines and the step's numeral. Use for how a stay, a viewing, a tour or a purchase works, in the order it happens.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -13,7 +13,13 @@
 		"tour",
 		"media",
 		"split",
-		"showcase"
+		"showcase",
+		"journey",
+		"booking steps",
+		"buying process",
+		"what happens next",
+		"enquiry",
+		"viewing"
 	],
 	"icon": "list-ordered",
 	"properties": {
@@ -26,7 +32,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From first look to the front door",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +72,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Four short steps, in the order they happen. Nothing is booked until the owner confirms.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -101,8 +107,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "Look at the rooms",
+					"description": "Read the room details and look at every picture before you choose.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -110,8 +116,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "Send your dates",
+					"description": "Tell us when you would like to stay. A request is not a confirmed booking.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -119,8 +125,17 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "The owner replies",
+					"description": "You hear from a person at the house, usually within a day, with what is free.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Arrive",
+					"description": "Check-in is from mid-afternoon. A fire is lit in the lounge when the evenings turn cool.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -380,13 +395,49 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Steps first"
+					"label": "Picture after the steps"
 				},
 				"media-first": {
-					"label": "Picture first"
+					"label": "Picture before the steps"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "How a viewing works, one picture per step",
+			"props": {
+				"eyebrow": "Harbour & Hill Property",
+				"heading": "Arranging a viewing",
+				"lead": "",
+				"steps": [
+					{
+						"title": "Choose a property",
+						"description": "Read the details and the floorplan.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"title": "Ask for a viewing",
+						"description": "Send two or three times that suit you.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"title": "Come and see it",
+						"description": "An agent meets you at the door and answers questions.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

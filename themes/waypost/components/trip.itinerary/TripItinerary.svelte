@@ -1,28 +1,74 @@
 <script>
 	/**
-	 * Describe the section here: what it shows, and how its layout changes from phone to desktop.
+	 * An ordered itinerary on a time rail: a time or day at the start of each step, a continuous hairline with a square
+	 * node, then the step's title, place, text and an optional inclusion such as "Lunch included". On a wide screen the
+	 * heading sits in a rail beside the steps; on a phone each step's time sits above its title. A step needs a title;
+	 * everything else is left out when empty.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		heading = 'Itinerary',
+		eyebrow = '',
+		heading = 'A day in the valley',
 		headingLevel = 'h2',
-		body = [],
+		lead = 'A guided day built from the walks, the market and the workshops around Alder House. Times are a guide.',
+		items,
+		note = 'Times are indicative and can change with the weather.',
+		variant_layout = 'rail',
 		variant_tone = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const steps = $derived((items ?? []).filter((item) => has(item.title)));
+	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const stepHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** A bare time or range ("09:30", "٠٩:٣٠–١٠:٣٠") reads left to right in any script, so right-to-left prose cannot reorder it. */
+	const CLOCK = /^[\p{N}:.,\s\u00a0\u202f–—-]+$/u;
 </script>
 
-<section class={['trip', 'so-section', `trip--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
+<section
+	class={['trip', 'so-section', `trip--tone-${variant_tone}`, `trip--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
 	<div class="trip__inner">
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['trip__heading', so_o?.heading]}>{heading}</svelte:element>
+		{#if hasIntro}
+			<div class={['trip__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['trip__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['trip__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['trip__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['trip__body', so_o?.body]} />{/if}
+		{#if steps.length > 0 || has(note)}
+			<div class="trip__main">
+				{#if steps.length > 0}
+					<ol class={['trip__list', so_o?.list]} role="list">
+						{#each steps as step (step.id)}
+							<li class={['trip__step', so_o?.step, so_oi?.[step.id]?.step]}>
+								{#if has(step.time)}<p data-so-text={so_text?.('items.time', step.id)} class={['trip__time', so_o?.time, so_oi?.[step.id]?.time]}>{#if CLOCK.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}</p>{/if}
+								<span class={['trip__node', so_o?.node]} aria-hidden="true"></span>
+								<div class="trip__content">
+									<svelte:element this={stepHeading} data-so-text={so_text?.('items.title', step.id)} class={['trip__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
+									{#if has(step.place)}<p data-so-text={so_text?.('items.place', step.id)} class={['trip__place', so_o?.place]}>{step.place}</p>{/if}
+									{#if has(step.text)}<SoRichText data-so-text={so_text?.('items.text', step.id)} value={step.text} class={['trip__text', so_o?.text]} />{/if}
+									{#if has(step.included)}<p data-so-text={so_text?.('items.included', step.id)} class={['trip__included', so_o?.included]}>{step.included}</p>{/if}
+								</div>
+							</li>
+						{/each}
+					</ol>
+				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['trip__note', so_o?.note]}>{note}</p>{/if}
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -30,36 +76,213 @@
 	.trip {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		--trip-rule: var(--so-color-border);
+		--trip-muted: var(--so-color-muted);
+		--trip-accent: var(--so-color-brand);
+		--trip-time: 5.5rem;
+		--trip-node: 1.5rem;
 	}
 	.trip:where(.trip--tone-muted) {
 		background: var(--so-color-surface-alt);
+		--trip-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	.trip:where(.trip--tone-inverse) {
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--trip-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--trip-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--trip-accent: var(--so-color-accent);
+	}
+	.trip:where(.trip--layout-compact) {
+		--trip-time: 4.5rem;
 	}
 
 	.trip__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-md);
+		gap: var(--so-space-2xl);
+		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-
+	.trip__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.trip__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--trip-accent);
+	}
 	.trip__heading {
+		max-width: 16ch;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.trip__lead {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--trip-muted);
 	}
 
-	/* The text is SoRichText's element, so it is reached through :global() from the section's own scoped element. */
-	:where(.trip__inner) :global(.trip__body) {
-		max-width: var(--so-container-reading);
+	.trip__main {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		min-width: 0;
+	}
+	.trip__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* A step: the time, the rail's node, then the content. On a phone the time sits above the title, beside the rail. */
+	.trip__step {
+		display: grid;
+		grid-template-columns: var(--trip-node) minmax(0, 1fr);
+		grid-template-areas: 'node time' 'node content';
+		column-gap: var(--so-space-md);
+	}
+	.trip__time {
+		grid-area: time;
+		padding-block-end: var(--so-space-xs);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--trip-accent);
+	}
+	.trip__node {
+		position: relative;
+		grid-area: node;
+	}
+	.trip__node::before {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: calc(50% - 0.5px);
+		width: 1px;
+		background: var(--trip-rule);
+	}
+	.trip__node::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 0.75rem;
+		inset-inline-start: calc(50% - 0.3rem);
+		width: 0.6rem;
+		height: 0.6rem;
+		background: var(--trip-accent);
+	}
+	/* The rail starts at the first node and ends at the last, and a lone step draws no line. */
+	:where(.trip__step:first-child) .trip__node::before {
+		inset-block-start: 1.05rem;
+	}
+	:where(.trip__step:last-child) .trip__node::before {
+		inset-block-end: auto;
+		height: 1.05rem;
+	}
+	:where(.trip__step:first-child:last-child) .trip__node::before {
+		display: none;
+	}
+
+	.trip__content {
+		grid-area: content;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-block-end: var(--so-space-xl);
+	}
+	:where(.trip__step:last-child) .trip__content {
+		padding-block-end: 0;
+	}
+	.trip__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.trip__place,
+	.trip__included,
+	.trip__note {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.trip__place {
+		color: var(--trip-muted);
+	}
+	:where(.trip__content) :global(.trip__text) {
+		max-width: 60ch;
+		color: var(--trip-muted);
+	}
+	:where(.trip--tone-default, .trip--tone-muted) :where(.trip__content) :global(.trip__text) {
+		color: var(--so-color-text);
+	}
+	.trip__included {
+		padding: var(--so-space-xs);
+		border: 1px solid var(--trip-rule);
+	}
+	.trip__note {
+		max-width: 60ch;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--trip-rule);
+		color: var(--trip-muted);
+	}
+
+	:where(.trip--layout-compact) .trip__content {
+		gap: var(--so-space-xs);
+		padding-block-end: var(--so-space-lg);
+	}
+	:where(.trip--layout-compact) .trip__title {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-family: var(--so-text-body-family);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+
+	@media (min-width: 768px) {
+		.trip__step {
+			grid-template-columns: var(--trip-time) var(--trip-node) minmax(0, 1fr);
+			grid-template-areas: 'time node content';
+		}
+		.trip__time {
+			padding-block-end: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.trip--layout-rail) .trip__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
 	}
 </style>

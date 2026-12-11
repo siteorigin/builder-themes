@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text with a large picture, each row saying which side its picture takes.",
+	"description": "Rooms, spaces or services shown as a spread: a large picture and, anchored to its lower edge, a ruled block of copy with a numeral, an eyebrow, a title, text and an optional link. Each row says which side its picture takes; on a phone the picture always comes first. A row without a picture becomes a ruled text row. Use it for the rooms of a hotel, the parts of a property or the stages of a tour.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -14,7 +14,13 @@
 		"photo",
 		"rows",
 		"how it works",
-		"split"
+		"split",
+		"rooms",
+		"spaces",
+		"property",
+		"amenities",
+		"spread",
+		"places"
 	],
 	"icon": "arrow-left-right",
 	"properties": {
@@ -27,7 +33,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Rooms and spaces worth a closer look",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,7 +73,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A few of the places guests spend most of their time at Alder House.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -118,7 +124,7 @@
 							"label": "Before the text"
 						}
 					],
-					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always comes first."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -137,9 +143,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "First row",
-					"text": "A sentence or two about the first row.",
+					"eyebrow": "The rooms",
+					"title": "The Valley Room",
+					"text": "A wide bed, linen curtains and a window seat looking over the river valley.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -153,9 +159,9 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Short label",
-					"title": "Second row",
-					"text": "A sentence or two about the second row.",
+					"eyebrow": "The garden",
+					"title": "The walled garden",
+					"text": "Clipped hedges, a gravel path and a bench that catches the afternoon sun.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -169,9 +175,9 @@
 				},
 				{
 					"id": "item-3",
-					"eyebrow": "Short label",
-					"title": "Third row",
-					"text": "A sentence or two about the third row.",
+					"eyebrow": "Breakfast",
+					"title": "The breakfast room",
+					"text": "One long oak table, window seats over the garden and breakfast until late morning.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -448,15 +454,57 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Landscape"
+					"label": "Landscape (3:2)"
 				},
 				"square": {
-					"label": "Square"
+					"label": "Square (1:1)"
 				},
 				"wide": {
-					"label": "Wide"
+					"label": "Panorama (2:1)"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The parts of a holiday cottage, picture side alternating",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Inside the cottage",
+				"lead": "",
+				"items": [
+					{
+						"eyebrow": "Downstairs",
+						"title": "A kitchen for slow breakfasts",
+						"text": "A long table, an enamel range and a window onto the lane.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						},
+						"side": "end",
+						"linkLabel": "",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"eyebrow": "Upstairs",
+						"title": "Two bedrooms under the slates",
+						"text": "A double with a sea view and a twin with a reading nook.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						},
+						"side": "start",
+						"linkLabel": "",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

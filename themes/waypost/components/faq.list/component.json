@@ -2,31 +2,35 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"description": "Questions in a wide ruled list beside a heading rail. Each row opens to its answer, with a plus that turns to a minus at the end. For arrival, rooms, meals, policies, tour logistics or viewing questions, or any list that opens row by row.",
 	"category": "conversion",
 	"tags": [
-		"faq",
-		"questions",
-		"answers",
 		"accordion",
-		"help",
-		"support",
-		"syllabus",
+		"answers",
+		"arrival",
 		"curriculum",
+		"faq",
+		"help",
 		"itinerary",
-		"specifications"
+		"policies",
+		"questions",
+		"rooms",
+		"specifications",
+		"support",
+		"syllabus"
 	],
 	"icon": "circle-question-mark",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Before you arrive",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Practical questions, answered plainly",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -64,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Arrival, rooms, meals and the small things guests ask us before a stay.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -76,7 +80,7 @@
 				"question": {
 					"type": "string",
 					"label": "Heading",
-					"default": "Question?",
+					"default": "A question guests ask?",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -88,7 +92,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Answer."
+									"text": "Answer it in a sentence or two."
 								}
 							]
 						}
@@ -101,13 +105,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "When can we check in?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Check-in is from 3pm and check-out is by 11am. If you arrive earlier, we will keep your bags and show you the garden."
 								}
 							]
 						}
@@ -115,13 +119,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second question?",
+					"question": "Can we arrive without a car?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
+									"text": "Yes. The nearest station has a regular service, and we can arrange a taxi for you if you tell us your train in advance."
 								}
 							]
 						}
@@ -129,13 +133,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third question?",
+					"question": "Are the rooms suitable for children?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the third question."
+									"text": "Most rooms sleep two. The gatehouse sleeps four and has a second bedroom with its own door."
 								}
 							]
 						}
@@ -143,13 +147,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth question?",
+					"question": "Do you serve dinner?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fourth question."
+									"text": "Dinner is served in the dining room on most evenings and needs to be reserved in advance. Breakfast is included."
 								}
 							]
 						}
@@ -157,13 +161,13 @@
 				},
 				{
 					"id": "item-5",
-					"question": "Fifth question?",
+					"question": "Is a request the same as a booking?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fifth question."
+									"text": "No. A request tells us your dates. We reply to say what is available, and nothing is held until we have agreed the details with you."
 								}
 							]
 						}
@@ -416,5 +420,42 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage's questions before booking",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Before you book",
+				"items": [
+					{
+						"question": "Are dogs welcome?",
+						"answer": "Two well-behaved dogs are welcome. The garden is fenced, and there is a drying room by the back door."
+					},
+					{
+						"question": "Is there a minimum stay?",
+						"answer": "Stays are from three nights in summer and two nights the rest of the year."
+					}
+				]
+			}
+		},
+		{
+			"description": "A walking tour operator's logistics",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "On the trail",
+				"structuredData": false,
+				"items": [
+					{
+						"question": "How far do we walk each day?",
+						"answer": "Between 10 and 16 km, with lunch at a place chosen for the route."
+					},
+					{
+						"question": "Is luggage carried?",
+						"answer": "Yes. One bag each moves between the overnight stops."
+					}
+				]
+			}
+		}
+	]
 }

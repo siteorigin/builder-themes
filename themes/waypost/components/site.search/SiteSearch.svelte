@@ -244,22 +244,187 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.site-search--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--site-search-muted: var(--so-color-muted);
+		--site-search-accent: var(--so-color-brand);
+		--site-search-rule: var(--so-color-border);
 	}
 	:where(.site-search--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--site-search-muted: var(--so-color-muted);
+		--site-search-accent: var(--so-color-brand);
+		--site-search-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	:where(.site-search--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--site-search-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--site-search-accent: var(--so-color-accent);
+		--site-search-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+	}
+
+	.site-search {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
+	.site-search__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		width: 100%;
+		max-width: var(--so-container-reading);
+		margin-inline: auto;
+	}
+	.site-search__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--site-search-accent);
+	}
+	.site-search__heading {
+		max-width: 20ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.site-search__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--site-search-muted);
+	}
+
+	/* Searching needs the page's scripts: where none run a form that finds nothing is left out and the section says so. */
+	/* design-lint-allow selector-weight: the id's weight outweighs a placement's own important styles */
+	:where(:global(:root:not(.so-js))) .site-search__form:not(#so-no-js),
+	:where(:global(:root:not(.so-js))) .site-search__status:not(#so-no-js) {
+		display: none !important;
+	}
+	.site-search__unavailable {
+		margin-block-start: var(--so-space-md);
+		padding-block: var(--so-space-sm);
+		border-block: 1px solid var(--site-search-rule);
+		color: var(--site-search-muted);
+	}
+	.site-search__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		margin-block-start: var(--so-space-lg);
+	}
+	.site-search__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--site-search-muted);
+	}
+	.site-search__field {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: var(--so-space-xs);
+	}
+	.site-search__input {
+		flex: 1 1 14rem;
+		min-width: 0;
+		min-height: 48px;
+		margin: 0;
+		padding-block: 0;
+		padding-inline: var(--so-space-md);
+		border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		font: inherit;
+		/* design-lint-allow literal-font-size: at least 16px, so phones do not zoom in when the box is tapped */
+		font-size: max(var(--so-text-body-size), 16px);
+	}
+	.site-search__input::placeholder {
+		color: var(--so-color-muted);
+		opacity: 1;
+	}
+	.site-search__clear {
+		min-height: 44px;
+		padding-inline: var(--so-space-sm);
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		font-size: var(--so-text-small-size);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+		cursor: pointer;
+	}
+	.site-search__button {
+		min-height: 48px;
+	}
+	.site-search__status:where(:not(:empty)) {
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		color: var(--site-search-muted);
+	}
+	.site-search__results {
+		display: flex;
+		flex-direction: column;
+		margin: var(--so-space-md) 0 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--site-search-rule);
+	}
+	.site-search__result {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--site-search-rule);
+	}
+	.site-search__link {
+		align-self: flex-start;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.18em;
+		text-decoration-color: transparent;
+	}
+	@media (hover: hover) {
+		.site-search__link:where(:hover) {
+			text-decoration-color: currentColor;
+		}
+	}
+	.site-search__excerpt {
+		max-width: 34em;
+		color: var(--site-search-muted);
+		overflow-wrap: anywhere;
+	}
+	.site-search__result mark {
+		background: color-mix(in srgb, var(--so-color-accent) 28%, transparent);
+		color: inherit;
+		border-radius: var(--so-radius-sm);
 	}
 </style>

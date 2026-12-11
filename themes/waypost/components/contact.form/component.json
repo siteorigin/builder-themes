@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. Worded as an enquiry: it never says a booking has been made.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -21,13 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Alder House",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Send us a message",
+			"default": "Send us an enquiry",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what to include in a message and how soon you reply.",
+			"default": "Tell us when you would like to stay and who is travelling. This sends an enquiry, not a booking: we reply to say what is available and agree the details with you.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -242,7 +243,7 @@
 					"name": "message",
 					"type": "textarea",
 					"required": true,
-					"placeholder": ""
+					"placeholder": "Your dates, who is travelling and anything we should know."
 				}
 			],
 			"max": 12,
@@ -300,25 +301,27 @@
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": "",
+			"default": "Send enquiry",
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
 		},
 		"successMessage": {
 			"type": "string",
 			"label": "Sent message",
-			"default": "",
+			"default": "Your enquiry has been sent. It is not a booking: we will reply to say what is available and agree the details with you.",
 			"multiline": true,
 			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Error message",
-			"default": "",
+			"default": "Your enquiry was not sent, so nothing has been requested. Please try again, or telephone reception.",
 			"multiline": true,
 			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"privacyNotice": {
 			"type": "richtext",
@@ -449,5 +452,25 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage asking for dates",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Ask about your dates",
+				"lead": "Tell us the nights you would like. We reply to confirm they are free. Nothing is held until we have agreed the details.",
+				"successMessage": "Thank you. Your dates have been sent to the owners, who will reply to confirm or suggest others."
+			}
+		},
+		{
+			"description": "An estate agent asking for a viewing",
+			"props": {
+				"eyebrow": "Harbour & Hill Property",
+				"heading": "Ask to view Quay Cottage",
+				"lead": "Give us a time that suits you and a way to reach you. We will confirm the viewing by phone.",
+				"submitLabel": "Request a viewing"
+			}
+		}
+	]
 }

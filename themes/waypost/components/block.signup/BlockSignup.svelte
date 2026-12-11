@@ -526,22 +526,229 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.so-form--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
+
+	.so-form {
+		--so-form-ink: var(--so-color-text);
+		--so-form-muted: var(--so-color-muted);
+		--so-form-field: var(--so-color-surface);
+		/* A control's edge, not a hairline: 3:1 against the field and the ground (WCAG 1.4.11). */
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--so-form-rule: var(--so-color-border);
+		--so-form-error: var(--so-color-error);
+		min-width: 0;
+		margin: 0;
+		color: var(--so-form-ink);
 	}
-	:where(.so-form--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.so-form:where(.so-form--tone-default) {
+		background: none;
 	}
-	:where(.so-form--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.so-form:where(.so-form--tone-muted) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface-alt);
+		--so-form-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
+	}
+	.so-form:where(.so-form--tone-inverse) {
+		--so-form-ink: var(--so-color-on-inverse);
+		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
+		--so-form-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--so-form-error: var(--so-color-error-on-inverse);
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		color-scheme: dark;
+	}
+
+	.so-form__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		max-width: var(--so-container-reading);
+	}
+	.so-form__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--so-form-ink);
+	}
+	.so-form__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-form-muted);
+	}
+	.so-form__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.so-form__lead {
+		max-width: 30em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--so-form-muted);
+	}
+
+	.so-form__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+	}
+	.so-form__field {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.so-form__label {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-form-ink);
+		font-weight: var(--so-text-button-weight);
+	}
+	.so-form__required {
+		margin-inline-start: 0.2em;
+		font-weight: var(--so-text-body-weight);
+		color: var(--so-form-muted);
+	}
+	.so-form__control {
+		display: block;
+		width: 100%;
+		min-width: 0;
+		min-height: 46px;
+		margin: 0;
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-space-md);
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-field);
+		color: var(--so-form-ink);
+		font: inherit;
+	}
+	.so-form__control::placeholder {
+		color: var(--so-form-muted);
+	}
+	.so-form__control:where(textarea) {
+		min-height: calc(5lh + 2 * var(--so-space-xs) + 2px);
+		resize: vertical;
+	}
+	.so-form__control:where(:focus-visible) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	.so-form__control:where([aria-invalid='true']) {
+		border-color: var(--so-form-error);
+	}
+	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
+		direction: ltr;
+	}
+	.so-form__hint {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-form-muted);
+	}
+	.so-form__error {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-form-error);
+		font-weight: var(--so-text-button-weight);
+	}
+
+	/* Choices: a group with its legend, each option a row at least 44px tall, the browser's own box in the brand colour. */
+	.so-form__choices {
+		min-inline-size: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	:where(.so-form__choices) > .so-form__label {
+		padding: 0;
+	}
+	.so-form__option {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		min-height: 44px;
+		padding-block: var(--so-space-xs);
+		cursor: pointer;
+	}
+	.so-form__toggle {
+		flex: none;
+		width: 1.125rem;
+		height: 1.125rem;
+		margin: 0;
+		margin-block-start: calc((1lh - 1.125rem) / 2);
+		accent-color: var(--so-color-brand);
+		cursor: inherit;
+	}
+	:where(.so-form--tone-inverse) .so-form__toggle {
+		accent-color: var(--so-color-accent);
+	}
+	.so-form__option-text {
+		min-width: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	:where(.so-form__form) > :global(.so-form__privacy) {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-form-muted);
+	}
+	:where(.so-form__form) > :global(.so-form__privacy) :global(p) {
+		margin: 0;
+	}
+	.so-form__actions {
+		display: flex;
+	}
+	.so-form__messages {
+		display: flex;
+		flex-direction: column;
+	}
+	.so-form__status {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.so-form__status:where(:empty) {
+		display: none;
+	}
+	.so-form__status:where(.so-form__status--error) {
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-form-error);
 	}
 </style>

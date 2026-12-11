@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "A full-width closing band, start-aligned: a short label, a heading and a line on what happens next, with one button and an optional text link. For requesting availability, arranging a viewing, asking about a tour or enquiring about a plot.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -19,14 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Stay with us",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A closing line that asks for the next step",
+			"default": "Plan a stay at Alder House",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what happens when someone gets in touch.",
+			"default": "Tell us your dates and we will check the rooms. A request is not a booking: we reply to confirm what is available.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -202,13 +202,12 @@
 		},
 		"panel": {
 			"nodeId": "panel",
-			"label": "Panel",
+			"label": "Band",
 			"styleControls": [
 				"background",
 				"backgroundImage",
 				"parallax",
 				"color",
-				"radius",
 				"paddingBlock",
 				"paddingInline",
 				"minHeight",
@@ -287,13 +286,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Brand panel"
+					"label": "Brand band"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Soft band"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark band"
 				}
 			}
 		},
@@ -303,12 +302,33 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Copy beside actions"
 				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "Copy above actions"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "An estate agent inviting a viewing request",
+			"props": {
+				"eyebrow": "Harbour & Hill Property",
+				"heading": "Arrange a viewing of Quay Cottage",
+				"lead": "Choose a time that suits you and we will confirm it by phone. Viewings are free and carry no obligation.",
+				"primaryLabel": "Arrange a viewing",
+				"secondaryLabel": "Call the office"
+			}
+		},
+		{
+			"description": "A tour operator asking about a route",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "Ask about the headland route",
+				"lead": "Tell us your group size and dates. We will check guide availability and reply with the details.",
+				"primaryLabel": "Ask about this tour"
+			}
+		}
+	]
 }

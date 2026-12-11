@@ -1,18 +1,18 @@
 <script>
 	/**
-	 * Call to action, plain: a closing panel with an eyebrow, a heading, a line of copy, one button and an optional text
-	 * link. Its tone colours the panel rather than the band; tone and layout (centred or start-aligned) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Call to action: a full-width band, start-aligned. The copy (a short label, a heading and a line of what happens
+	 * next) sits at the start and the one button, with an optional text link, at the end, level with the copy's last
+	 * line; stacked, the actions follow the copy. The tone colours the band: brand, soft or dark. It never claims more
+	 * than its words say, so a button that asks for availability is worded as a request.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A closing line that asks for the next step',
+		eyebrow = 'Stay with us',
+		heading = 'Plan a stay at Alder House',
 		headingLevel = 'h2',
-		lead = 'A sentence on what happens when someone gets in touch.',
+		lead = 'Tell us your dates and we will check the rooms. A request is not a booking: we reply to confirm what is available.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
@@ -63,22 +63,129 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.cta--tone-default) {
+	/* The band is the panel: it runs the section's full width and keeps its content on the page's content edge. The
+	   section itself carries no padding, so the band's own is the only room above and below. */
+	.cta {
+		padding: 0;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.cta--tone-muted) {
+	.cta__inner {
+		width: 100%;
+	}
+	.cta__panel {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		padding-block: var(--so-space-3xl);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
+		/* Brand, by default: the ground the panel paints and the colours drawn on it. */
+		background-color: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+		--cta-muted: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+		--cta-eyebrow: var(--so-color-on-brand);
+		--so-surface-ink: var(--so-color-on-brand);
+		--so-surface-ink-text: var(--so-color-brand-strong);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
+	}
+	.cta__panel:where(.cta--tone-muted *) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--cta-muted: var(--so-color-muted);
+		--cta-eyebrow: var(--so-color-brand);
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 	}
-	:where(.cta--tone-inverse) {
+	.cta__panel:where(.cta--tone-inverse *) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--cta-muted: color-mix(in srgb, var(--so-color-on-inverse) 86%, var(--so-color-inverse));
+		--cta-eyebrow: var(--so-color-accent);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
+	}
+
+	.cta__copy {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 44rem;
+		min-width: 0;
+	}
+	.cta__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--cta-eyebrow);
+	}
+	.cta__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.cta__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--cta-muted);
+	}
+
+	.cta__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-md);
+	}
+	/* A phone's button spans the band, under the thumb. */
+	:where(.cta__actions) :global(.cta__action) {
+		justify-content: center;
+	}
+:where(.cta__actions) :global(.cta__link) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+	}
+
+	@media (min-width: 768px) {
+		.cta__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		:where(.cta__actions) :global(.cta__link) {
+			justify-content: flex-start;
+		}
+	}
+	/* Copy at the start and the actions at the end, level with its last line; the start layout stacks them. */
+	@media (min-width: 1024px) {
+		:where(.cta--layout-default) .cta__panel {
+			flex-direction: row;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: var(--so-space-3xl);
+		}
+		:where(.cta--layout-default) .cta__actions {
+			flex: none;
+			justify-content: flex-end;
+		}
 	}
 </style>

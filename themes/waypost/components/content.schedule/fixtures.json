@@ -1,4 +1,116 @@
 {
+	"alder-weekend": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "A weekend at Alder House",
+			"lead": "The shape of a typical Saturday and Sunday: guided, optional and unhurried. Times are illustrative.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door"
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
+					"details": "",
+					"place": "Lounge"
+				},
+				{
+					"id": "item-4",
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor"
+				},
+				{
+					"id": "item-5",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
+					"place": ""
+				}
+			],
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"tour-day-no-days": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "A day on the headland",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "09:30",
+					"title": "Meet at the car park",
+					"details": "Boots and a waterproof, please.",
+					"place": "Harbour car park"
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "10:00–12:30",
+					"title": "Coast path to the cove",
+					"details": "",
+					"place": "Headland"
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "13:00",
+					"title": "Lunch included",
+					"details": "Soup and bread at the boathouse.",
+					"place": "Boathouse"
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"time": "15:30",
+					"title": "Back at the car park",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Check-in",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "From 15:00",
+					"title": "Check-in at the front door",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -7,361 +119,213 @@
 			"items": [
 				{
 					"id": "item-1",
-					"day": "",
-					"time": "10:00 am – 12:30 pm",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"details": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"place": "A much longer place name"
+					"day": "A day with a much longer heading that wraps in its rail",
+					"time": "10:30–11:15",
+					"title": "A much longer item title that runs over two or three lines in a narrow column to show how a row holds it",
+					"details": "A longer passage that runs to three or four sentences, to show how a row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"place": "A long place name that wraps, in the east wing"
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
-					"time": "9:00",
+					"day": "A day with a much longer heading that wraps in its rail",
+					"time": "12:00",
 					"title": "Second item",
-					"details": "A sentence or two about the second item.",
-					"place": ""
-				}
-			]
-		}
-	},
-	"one-item": {
-		"props": {
-			"items": [
-				{
-					"id": "item-1",
-					"day": "",
-					"time": "9:00",
-					"title": "Only item",
 					"details": "",
 					"place": ""
 				}
 			]
 		}
 	},
-	"full-list": {
+	"max-items": {
 		"props": {
+			"eyebrow": "",
+			"heading": "Three days",
+			"lead": "",
 			"items": [
 				{
 					"id": "item-1",
-					"day": "First day",
-					"time": "8:00",
+					"day": "Day 1",
+					"time": "08:00",
 					"title": "Item 1",
-					"details": "",
-					"place": ""
+					"details": "A sentence about item 1.",
+					"place": "Room"
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
-					"time": "8:30",
+					"day": "Day 1",
+					"time": "10:00",
 					"title": "Item 2",
-					"details": "",
+					"details": "A sentence about item 2.",
 					"place": ""
 				},
 				{
 					"id": "item-3",
-					"day": "First day",
-					"time": "9:00",
+					"day": "Day 1",
+					"time": "12:00",
 					"title": "Item 3",
-					"details": "",
-					"place": ""
+					"details": "A sentence about item 3.",
+					"place": "Room"
 				},
 				{
 					"id": "item-4",
-					"day": "First day",
-					"time": "9:30",
+					"day": "Day 1",
+					"time": "14:00",
 					"title": "Item 4",
-					"details": "",
+					"details": "A sentence about item 4.",
 					"place": ""
 				},
 				{
 					"id": "item-5",
-					"day": "First day",
-					"time": "10:00",
+					"day": "Day 1",
+					"time": "16:00",
 					"title": "Item 5",
-					"details": "",
-					"place": ""
+					"details": "A sentence about item 5.",
+					"place": "Room"
 				},
 				{
 					"id": "item-6",
-					"day": "First day",
-					"time": "10:30",
+					"day": "Day 1",
+					"time": "18:00",
 					"title": "Item 6",
-					"details": "",
+					"details": "A sentence about item 6.",
 					"place": ""
 				},
 				{
 					"id": "item-7",
-					"day": "First day",
-					"time": "11:00",
+					"day": "Day 2",
+					"time": "08:00",
 					"title": "Item 7",
-					"details": "",
-					"place": ""
+					"details": "A sentence about item 7.",
+					"place": "Room"
 				},
 				{
 					"id": "item-8",
-					"day": "First day",
-					"time": "11:30",
+					"day": "Day 2",
+					"time": "10:00",
 					"title": "Item 8",
-					"details": "",
+					"details": "A sentence about item 8.",
 					"place": ""
 				},
 				{
 					"id": "item-9",
-					"day": "First day",
+					"day": "Day 2",
 					"time": "12:00",
 					"title": "Item 9",
-					"details": "",
-					"place": ""
+					"details": "A sentence about item 9.",
+					"place": "Room"
 				},
 				{
 					"id": "item-10",
-					"day": "First day",
-					"time": "12:30",
+					"day": "Day 2",
+					"time": "14:00",
 					"title": "Item 10",
-					"details": "",
+					"details": "A sentence about item 10.",
 					"place": ""
 				},
 				{
 					"id": "item-11",
-					"day": "First day",
-					"time": "13:00",
+					"day": "Day 2",
+					"time": "16:00",
 					"title": "Item 11",
-					"details": "",
-					"place": ""
+					"details": "A sentence about item 11.",
+					"place": "Room"
 				},
 				{
 					"id": "item-12",
-					"day": "First day",
-					"time": "13:30",
+					"day": "Day 2",
+					"time": "18:00",
 					"title": "Item 12",
-					"details": "",
+					"details": "A sentence about item 12.",
 					"place": ""
 				},
 				{
 					"id": "item-13",
-					"day": "First day",
-					"time": "14:00",
+					"day": "Day 3",
+					"time": "08:00",
 					"title": "Item 13",
-					"details": "",
-					"place": ""
+					"details": "A sentence about item 13.",
+					"place": "Room"
 				},
 				{
 					"id": "item-14",
-					"day": "First day",
-					"time": "14:30",
+					"day": "Day 3",
+					"time": "10:00",
 					"title": "Item 14",
-					"details": "",
+					"details": "A sentence about item 14.",
 					"place": ""
 				},
 				{
 					"id": "item-15",
-					"day": "First day",
-					"time": "15:00",
+					"day": "Day 3",
+					"time": "12:00",
 					"title": "Item 15",
-					"details": "",
-					"place": ""
+					"details": "A sentence about item 15.",
+					"place": "Room"
 				},
 				{
 					"id": "item-16",
-					"day": "First day",
-					"time": "15:30",
+					"day": "Day 3",
+					"time": "14:00",
 					"title": "Item 16",
-					"details": "",
+					"details": "A sentence about item 16.",
 					"place": ""
 				},
 				{
 					"id": "item-17",
-					"day": "First day",
+					"day": "Day 3",
 					"time": "16:00",
 					"title": "Item 17",
-					"details": "",
-					"place": ""
+					"details": "A sentence about item 17.",
+					"place": "Room"
 				},
 				{
 					"id": "item-18",
-					"day": "First day",
-					"time": "16:30",
+					"day": "Day 3",
+					"time": "18:00",
 					"title": "Item 18",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-19",
-					"day": "First day",
-					"time": "17:00",
-					"title": "Item 19",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-20",
-					"day": "First day",
-					"time": "17:30",
-					"title": "Item 20",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-21",
-					"day": "Second day",
-					"time": "8:00",
-					"title": "Item 21",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-22",
-					"day": "Second day",
-					"time": "8:30",
-					"title": "Item 22",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-23",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Item 23",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-24",
-					"day": "Second day",
-					"time": "9:30",
-					"title": "Item 24",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-25",
-					"day": "Second day",
-					"time": "10:00",
-					"title": "Item 25",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-26",
-					"day": "Second day",
-					"time": "10:30",
-					"title": "Item 26",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-27",
-					"day": "Second day",
-					"time": "11:00",
-					"title": "Item 27",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-28",
-					"day": "Second day",
-					"time": "11:30",
-					"title": "Item 28",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-29",
-					"day": "Second day",
-					"time": "12:00",
-					"title": "Item 29",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-30",
-					"day": "Second day",
-					"time": "12:30",
-					"title": "Item 30",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-31",
-					"day": "Second day",
-					"time": "13:00",
-					"title": "Item 31",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-32",
-					"day": "Second day",
-					"time": "13:30",
-					"title": "Item 32",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-33",
-					"day": "Second day",
-					"time": "14:00",
-					"title": "Item 33",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-34",
-					"day": "Second day",
-					"time": "14:30",
-					"title": "Item 34",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-35",
-					"day": "Second day",
-					"time": "15:00",
-					"title": "Item 35",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-36",
-					"day": "Second day",
-					"time": "15:30",
-					"title": "Item 36",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-37",
-					"day": "Second day",
-					"time": "16:00",
-					"title": "Item 37",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-38",
-					"day": "Second day",
-					"time": "16:30",
-					"title": "Item 38",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-39",
-					"day": "Second day",
-					"time": "17:00",
-					"title": "Item 39",
-					"details": "",
-					"place": ""
-				},
-				{
-					"id": "item-40",
-					"day": "Second day",
-					"time": "17:30",
-					"title": "Item 40",
-					"details": "",
+					"details": "A sentence about item 18.",
 					"place": ""
 				}
 			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "بيت الدردار",
+			"heading": "عطلة نهاية أسبوع في بيت الدردار",
+			"lead": "شكل يوم السبت والأحد المعتاد. الأوقات تقريبية.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "السبت",
+					"time": "٠٨:٠٠–١٠:٣٠",
+					"title": "الإفطار",
+					"details": "يقدَّم على الطاولة الطويلة.",
+					"place": "غرفة الإفطار"
+				},
+				{
+					"id": "item-2",
+					"day": "السبت",
+					"time": "١١:٠٠",
+					"title": "نزهة بجانب النهر",
+					"details": "مسار مستوٍ حتى الجسر الحجري.",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "الأحد",
+					"time": "٠٩:٠٠",
+					"title": "ورشة الفخار",
+					"details": "",
+					"place": "القرية"
+				}
+			],
+			"actionLabel": "اطلب التوفر",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/r"
+			}
 		}
 	},
 	"empty": {

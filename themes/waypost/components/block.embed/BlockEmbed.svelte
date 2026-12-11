@@ -38,26 +38,54 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.embed-block--tone-default) {
-		background-color: var(--so-color-background);
+	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
+
+	.embed-block {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+		margin: 0;
+	--embed-rule: var(--so-color-border);
+	--embed-muted: var(--so-color-muted);
+	--embed-accent: var(--so-color-brand);
 		color: var(--so-color-text);
 	}
-	:where(.embed-block--tone-card) {
-		background-color: var(--so-color-surface);
+	.embed-block:where(.embed-block--tone-default) {
+		background: none;
+	}
+	.embed-block:where(.embed-block--tone-card) {
+		padding: var(--so-space-lg);
+		border: 1px solid var(--embed-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.embed-block--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.embed-block:where(.embed-block--tone-inverse) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--embed-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--embed-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--embed-accent: var(--so-color-accent);
 	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
+
+	/* The caption hangs under the frame, start-aligned and small, with a hairline above it. */
+	.embed-block__caption {
+		max-width: var(--so-container-reading);
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid var(--embed-rule);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--embed-muted);
+	}
+	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. */
 	:global(:where(html:not([data-so-editing]))) .embed-block--empty {
 		display: none !important;
 	}

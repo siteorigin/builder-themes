@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "A heading in a rail at the start beside rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For the story of a place, house rules, policies and any longer copy.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -19,13 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "The house",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A quiet base beside the river",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "Alder House has been a family home, a school and a farm office before it was a hotel. The rooms still follow the shape of the house: low doors, deep windows and floors that creak where they should."
 						}
 					]
 				},
@@ -76,8 +76,36 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "We keep it small on purpose. Fourteen rooms means we know who is staying, how they take their tea, and which table by the window they asked for."
 						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Getting the most from a stay"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Ask for the walking route cards at reception."
+							}
+						],
+						[
+							{
+								"text": "Dinner is served on most evenings and should be reserved in advance."
+							}
+						],
+						[
+							{
+								"text": "Dogs are welcome in the garden rooms."
+							}
+						]
 					]
 				}
 			],
@@ -249,5 +277,23 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "House rules for a holiday cottage",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "House rules",
+				"body": "Please keep the terrace tidy and the woodburner doors closed.\n\n- No smoking indoors\n- Quiet after 10pm\n- Check-out by 10am"
+			}
+		},
+		{
+			"description": "The story behind a development",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Where the mill stood",
+				"body": "The site was a working corn mill until the 1960s. The new buildings keep its footprint and its brick."
+			}
+		}
+	]
 }

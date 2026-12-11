@@ -1,35 +1,36 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "An opening for a page that shows the product: a heading, supporting copy and up to two actions with a large framed picture, such as a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"name": "Plate hero",
+	"description": "A page opening that leads into one wide picture: a ruled introduction (heading at the start, lead and actions beside or under it), then the picture set as a plate wider than the text, with a title strip, a hairline frame and a caption. Use it for a floor plan, a masterplan, a map, a property's front or any picture that needs to be seen large. With no picture it shows quiet contour lines.",
 	"category": "hero",
 	"tags": [
 		"hero",
-		"banner",
+		"opening",
+		"picture",
+		"plate",
+		"floor plan",
+		"masterplan",
+		"wide image",
 		"screenshot",
-		"product",
-		"app",
-		"software",
-		"dashboard",
-		"preview",
-		"demo",
+		"caption",
 		"intro",
-		"landing"
+		"property",
+		"header"
 	],
 	"icon": "app-window",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Alder House",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"default": "See the house before you arrive",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +87,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "The rooms, the walled garden and the dining room, with the practical details beside each.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -128,21 +129,21 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A wide picture, about 2:1 (16:10 on a phone): a photograph, a floor plan or a masterplan. A taller part of it shows on a phone, around its Image focus.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
-			"label": "Window title",
-			"default": "Window title",
-			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
+			"label": "Plate title",
+			"default": "Alder House, south front",
+			"description": "A short title across the top of the plate when the frame is the Window: the place, the plan or the view the picture shows. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
+			"default": "The house from the river meadow.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -410,10 +411,7 @@
 			"nodeId": "figure",
 			"label": "Screenshot",
 			"styleControls": [
-				"width",
-				"maxWidth",
-				"aspectRatio",
-				"columnSpan"
+				"marginBlockStart"
 			]
 		},
 		"frame": {
@@ -480,10 +478,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Split introduction"
+					"label": "Heading and copy side by side"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Stacked, all at the start"
 				}
 			}
 		},
@@ -493,12 +491,71 @@
 			"default": "window",
 			"options": {
 				"window": {
-					"label": "Window"
+					"label": "Plate with a title strip"
 				},
 				"plain": {
-					"label": "Plain"
+					"label": "Plain picture"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage's front, as a plain picture",
+			"variants": {
+				"frame": "plain"
+			},
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "A whitewashed cottage above the bay",
+				"lead": "Sleeps six, with a wood stove and a sheltered terrace.",
+				"primaryLabel": "Check dates",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/dates"
+				},
+				"caption": "The cottage from the headland path.",
+				"image": {
+					"assetId": "@media:sw-hero",
+					"alt": "Seaward Cottage on its headland"
+				}
+			}
+		},
+		{
+			"description": "A development's masterplan",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "The masterplan",
+				"lead": "Four buildings around a shared courtyard, with the quay along one side.",
+				"frameTitle": "Illustrative masterplan",
+				"caption": "Illustrative rendering. Layouts and landscaping may change.",
+				"image": {
+					"assetId": "@media:sr-masterplan",
+					"alt": "An illustrative masterplan of the development"
+				}
+			}
+		},
+		{
+			"description": "A walk's route, stacked",
+			"variants": {
+				"layout": "centered"
+			},
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "The Headland Path",
+				"lead": "A day on the coast path with a small group.",
+				"primaryLabel": "See the itinerary",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/itinerary"
+				},
+				"frameTitle": "The route",
+				"caption": "A path across open headland.",
+				"image": {
+					"assetId": "@media:ot-headland-1",
+					"alt": "A path across open headland"
+				}
+			}
+		}
+	]
 }

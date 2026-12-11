@@ -1,4 +1,160 @@
 {
+	"photo": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		}
+	},
+	"plain": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"variants": {
+			"frame": "plain"
+		}
+	},
+	"stacked": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"muted": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"inverse-plain": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"frame": "plain"
+		}
+	},
+	"no-image": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"no-image-plain-inverse": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"frame": "plain"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -14,6 +170,104 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:sw-living",
+				"alt": "The living room"
+			}
+		}
+	},
+	"heading-wide": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"heading-narrow": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"plan": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "The masterplan",
+			"lead": "Four buildings around a shared courtyard.",
+			"frameTitle": "Illustrative masterplan",
+			"caption": "Illustrative rendering. Layouts may change.",
+			"image": {
+				"assetId": "@media:sr-masterplan",
+				"alt": "An illustrative masterplan"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"frameTitle": "",
+			"caption": "",
+			"image": {
+				"assetId": "@media:alder-valley-3",
+				"alt": "A stone bathroom"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "بيت الدردار",
+			"heading": "شاهد البيت قبل وصولك",
+			"lead": "الغرف والحديقة المسوّرة وغرفة الطعام، مع التفاصيل العملية بجانب كل منها.",
+			"frameTitle": "بيت الدردار، الواجهة الجنوبية",
+			"caption": "البيت من مرج النهر.",
+			"primaryLabel": "استكشف الغرف",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "بيت الدردار عند الغسق"
 			}
 		}
 	},
@@ -21,7 +275,8 @@
 		"props": {
 			"eyebrow": "",
 			"lead": "",
-			"caption": ""
+			"caption": "",
+			"frameTitle": ""
 		}
 	}
 }

@@ -2,15 +2,163 @@
 	"componentId": "trip.itinerary",
 	"contractVersion": 1,
 	"name": "Itinerary",
-	"description": "Itinerary: describe what this section is for, in a sentence an author choosing it would read.",
+	"description": "A tour, walk or visit set out as an ordered list on a time rail: a time or day at the start of each step, a continuous hairline with square nodes, then a title, place, details and an optional inclusion such as lunch. Use for a day trip, a multi-day holiday, a viewing schedule or a workshop programme. Steps keep a comfortable reading width however long the list.",
 	"category": "content",
-	"tags": [],
-	"icon": "type",
+	"tags": [
+		"itinerary",
+		"schedule",
+		"timeline",
+		"tour",
+		"day by day",
+		"programme",
+		"agenda",
+		"steps",
+		"trip",
+		"route",
+		"walk",
+		"experience",
+		"what happens"
+	],
+	"icon": "route",
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.time",
+		"items.title",
+		"items.place",
+		"items.text",
+		"items.included"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "step",
+									"tag": "li",
+									"when": {
+										"$item": "title"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "time",
+											"tag": "p",
+											"text": {
+												"$item": "time"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "title",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "place",
+											"tag": "p",
+											"text": {
+												"$item": "place"
+											}
+										},
+										{
+											"kind": "rich",
+											"id": "text",
+											"text": {
+												"$item": "text"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "included",
+											"tag": "p",
+											"text": {
+												"$item": "included"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
 	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Itinerary"
+			"default": "A day in the valley",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -44,11 +192,140 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
-		"body": {
-			"type": "richtext",
-			"label": "Text",
-			"default": [],
-			"codeForm": "blocks"
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A guided day built from the walks, the market and the workshops around Alder House. Times are a guide.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"time": {
+					"type": "string",
+					"label": "Time or day",
+					"default": "",
+					"description": "A time such as “09:30” or a day such as “Day 2”. Shown at the start of the step, exactly as written."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Step title",
+					"required": true,
+					"sampleDefault": true
+				},
+				"place": {
+					"type": "string",
+					"label": "Place",
+					"default": "",
+					"description": "Where the step happens, as a short line under the title."
+				},
+				"text": {
+					"type": "richtext",
+					"label": "Details",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "What happens at this step, in a sentence or two."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"included": {
+					"type": "string",
+					"label": "Included",
+					"default": "",
+					"description": "A short inclusion shown as a small label, such as “Lunch included” or “Kit provided”."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"time": "09:30",
+					"title": "Meet at the gatehouse",
+					"place": "Alder House, River Lane",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Coffee and a short briefing on the day, with time to ask about the route."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-2",
+					"time": "10:00",
+					"title": "Riverside walk",
+					"place": "The river path",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An easy walk of about two hours along the water, with a guide who knows the valley."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-3",
+					"time": "12:30",
+					"title": "Lunch at the village market",
+					"place": "Aldermoor market",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bread, cheese and whatever is in season, eaten at the long tables beside the stalls."
+								}
+							]
+						}
+					],
+					"included": "Lunch included"
+				},
+				{
+					"id": "item-4",
+					"time": "15:00",
+					"title": "Pottery workshop",
+					"place": "The old schoolhouse",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Throw a bowl on the wheel with a local potter. Pieces are fired and can be collected or posted."
+								}
+							]
+						}
+					],
+					"included": "Materials included"
+				}
+			],
+			"max": 16,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Times are indicative and can change with the weather.",
+			"sampleDefault": true,
+			"description": "A small line after the steps, such as what can change or what to bring."
 		}
 	},
 	"parts": {
@@ -57,7 +334,24 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -65,12 +359,91 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"node": {
+			"nodeId": "node",
+			"label": "Rail node",
+			"styleControls": [
+				"background",
+				"width"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Place",
+			"styleControls": [
+				"textStyle",
 				"color"
 			]
 		},
-		"body": {
-			"nodeId": "body",
-			"label": "Text",
+		"text": {
+			"nodeId": "text",
+			"label": "Details",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"included": {
+			"nodeId": "included",
+			"label": "Inclusion",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -79,6 +452,19 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Heading beside the rail"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -96,5 +482,117 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "A three-day guided walking holiday, day by day",
+			"props": {
+				"eyebrow": "Three days on the coast path",
+				"heading": "What each day involves",
+				"lead": "Luggage moves between guesthouses, so you carry only a day pack.",
+				"items": [
+					{
+						"time": "Day 1",
+						"title": "Harbour to the headland",
+						"place": "Start at the harbour car park",
+						"text": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Nine miles of open cliff path, with a lunch stop above the bay."
+									}
+								]
+							}
+						],
+						"included": "Packed lunch"
+					},
+					{
+						"time": "Day 2",
+						"title": "The estuary and the marsh",
+						"place": "Marsh Lane trailhead",
+						"text": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "A flatter day beside the reed beds, finishing at the old ferry stage."
+									}
+								]
+							}
+						],
+						"included": "Packed lunch"
+					},
+					{
+						"time": "Day 3",
+						"title": "Ridge and ruins",
+						"place": "Ferry stage",
+						"text": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "The climb of the trip, rewarded with the long view back along the coast."
+									}
+								]
+							}
+						]
+					}
+				],
+				"note": "Distances are approximate and the route may change with the weather."
+			}
+		},
+		{
+			"description": "A viewing schedule for a new development's show home",
+			"props": {
+				"heading": "Your visit to the show home",
+				"lead": "",
+				"items": [
+					{
+						"time": "10:00",
+						"title": "Meet at the sales suite",
+						"place": "Stonewater Residences, Quay Road",
+						"text": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "A short introduction to the scheme and the homes still available."
+									}
+								]
+							}
+						]
+					},
+					{
+						"time": "10:30",
+						"title": "Walk the show apartment",
+						"text": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "See the finished kitchen, living room and balcony at your own pace."
+									}
+								]
+							}
+						]
+					},
+					{
+						"time": "11:15",
+						"title": "Talk through the plans",
+						"text": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Floorplans, specification and the next steps, with no obligation."
+									}
+								]
+							}
+						]
+					}
+				],
+				"note": ""
+			}
+		}
+	]
 }

@@ -2,15 +2,16 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"description": "The people behind a place: hosts, guides, agents or staff. Portraits share one 4:5 shape with the name below a hairline, then the role and a short line. From desktop the intro takes a start rail beside them; on a phone each person is a row. A person without a portrait keeps their place as quiet contour artwork.",
 	"category": "social-proof",
 	"tags": [
 		"team",
 		"people",
+		"hosts",
+		"guides",
 		"staff",
-		"about",
-		"founders",
-		"employees"
+		"agents",
+		"portraits"
 	],
 	"icon": "users",
 	"properties": {
@@ -22,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "The people who look after the house",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,7 +61,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A few words about the people you will meet when you arrive.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -112,9 +113,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Elin Marsh",
+					"role": "Owner and host",
+					"bio": "Elin welcomes guests most afternoons and knows the valley walks well.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +127,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Tomas Reed",
+					"role": "Head chef",
+					"bio": "Tomas cooks from the garden and the village market, and changes the menu with the week.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +141,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Priya Nair",
+					"role": "Front of house",
+					"bio": "Priya looks after arrivals, bookings and any question about the area.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -389,5 +390,78 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The hosts of a country-house hotel",
+			"props": {
+				"eyebrow": "Alder House",
+				"heading": "The people who look after the house",
+				"people": [
+					{
+						"id": "item-1",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"name": "Elin Marsh",
+						"role": "Owner and host",
+						"bio": "Elin welcomes guests most afternoons and knows the valley walks well.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-2",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"name": "Tomas Reed",
+						"role": "Head chef",
+						"bio": "Tomas cooks from the garden and the village market, and changes the menu with the week.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "item-3",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"name": "Priya Nair",
+						"role": "Front of house",
+						"bio": "Priya looks after arrivals, bookings and any question about the area.",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "The guides of a walking and paddling tour operator",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "Your guides",
+				"lead": "Every walk and paddle is led by someone who works these paths all year.",
+				"people": [
+					{
+						"name": "Maren Holt",
+						"role": "Lead guide, coast and headland",
+						"bio": "Maren has walked the coast path in every season and leads the headland days."
+					},
+					{
+						"name": "Idris Vane",
+						"role": "Estuary paddle guide",
+						"bio": "Idris runs the estuary paddles and knows the tides."
+					}
+				]
+			}
+		}
+	]
 }

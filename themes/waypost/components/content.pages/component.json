@@ -1,21 +1,28 @@
 {
 	"componentId": "content.pages",
 	"contractVersion": 1,
-	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"name": "Page index",
+	"description": "An index of this site's pages as 3:2 pictures over a ruled caption, or as ruled numbered rows: each entry's title is the link and the whole entry is the target. Pages without a picture show quiet contour lines, and an index with no pictures at all becomes ruled text. Use it for an area guide, a list of rooms or tours, a directory of services or a set of guides.",
 	"category": "content",
 	"tags": [
-		"portfolio",
-		"projects",
-		"case study",
+		"area guide",
 		"case studies",
+		"case study",
+		"destinations",
 		"directory",
+		"guides",
 		"index",
+		"index of pages",
+		"listing",
 		"page list",
 		"pages",
-		"work",
+		"places",
+		"portfolio",
+		"projects",
+		"rooms",
 		"teasers",
-		"listing"
+		"tours",
+		"work"
 	],
 	"icon": "layout-list",
 	"properties": {
@@ -341,12 +348,52 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "Pictures, three across"
 				},
 				"two-columns": {
-					"label": "Two columns"
+					"label": "Pictures, two across"
+				},
+				"rows": {
+					"label": "Ruled rows"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The places an area guide sends visitors to, as pictures with captions",
+			"props": {
+				"eyebrow": "Around Alder House",
+				"heading": "Places to go from the front door",
+				"items": [
+					{
+						"pageLink": {
+							"type": "url",
+							"target": "https://example.com/river-path"
+						},
+						"title": "The river path",
+						"description": "A flat walk beside the water to the old stone bridge.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						},
+						"group": ""
+					},
+					{
+						"pageLink": {
+							"type": "url",
+							"target": "https://example.com/market"
+						},
+						"title": "Aldermoor market",
+						"description": "Bread, cheese and coffee in the square on Saturday mornings.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						},
+						"group": ""
+					}
+				]
+			}
+		}
+	]
 }

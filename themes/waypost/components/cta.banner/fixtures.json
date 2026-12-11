@@ -20,5 +20,87 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"default-with-action": {
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"both-actions": {
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			}
+		}
+	},
+	"dark-both": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			}
+		}
+	},
+	"soft-stacked": {
+		"variants": {
+			"tone": "muted",
+			"layout": "start"
+		},
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أقم معنا",
+			"heading": "خطط لإقامتك في ألدر هاوس",
+			"lead": "أخبرنا بتواريخك وسنتحقق من الغرف. الطلب ليس حجزا.",
+			"primaryLabel": "اطلب التوفر",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
 	}
 }

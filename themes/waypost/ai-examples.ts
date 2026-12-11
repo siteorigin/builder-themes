@@ -1,9 +1,258 @@
 /**
  * Waypost's examples for the site assistant: one of its components filled in for one kind of request, found by the
  * words in it. Each names a component of this theme, its props as the inspector would hold them, and the variant
- * options it suits. Write them as the components are designed, for kinds of site other than the theme's own house
- * business (docs/DESIGN.md, "Other kinds of site"), and with no invented proof.
+ * option it suits. They cover the five kinds of site the theme is for (a hotel, a holiday rental, a tour operator, an
+ * estate agent, a development), and invent no proof: no ratings, reviews, scarcity or availability, and every price is
+ * labelled as the owner's own.
  */
 import type { AiExample } from '@catalogue/pack';
 
-export const WAYPOST_EXAMPLES: AiExample[] = [];
+const NO_IMAGE = { assetId: null, alt: '' };
+const NO_LINK = { type: 'none', target: '' };
+
+export const WAYPOST_EXAMPLES: AiExample[] = [
+  {
+    id: 'panorama-hotel',
+    componentId: 'hero.panorama',
+    keywords: ['hotel', 'inn', 'guest house', 'bed and breakfast', 'home', 'homepage', 'hero', 'rooms', 'stay'],
+    description: 'Home page opening for a small country hotel: the setting, a plain lead, and a request for dates',
+    props: {
+      eyebrow: 'A country hotel in the river valley',
+      heading: 'A quiet house beside the river',
+      headingLevel: 'h1',
+      lead: 'Fourteen rooms in an old stone house, a walled garden and breakfast at a long oak table.',
+      primaryLabel: 'Request availability',
+      primaryLink: '/book/',
+      secondaryLabel: 'See the rooms',
+      secondaryLink: '/rooms/',
+      note: 'A request is not a confirmed booking.',
+      image: NO_IMAGE,
+      caption: ''
+    }
+  },
+  {
+    id: 'panorama-development',
+    componentId: 'hero.panorama',
+    keywords: ['development', 'new homes', 'apartments', 'off-plan', 'residences', 'rendering', 'hero', 'property'],
+    description: 'Opening for a development that is not yet built: the picture is labelled as an illustrative rendering',
+    props: {
+      eyebrow: 'New homes beside the water',
+      heading: 'Four types of home on the old quay',
+      headingLevel: 'h1',
+      lead: 'Apartments, a townhouse and a penthouse in one terraced building.',
+      primaryLabel: 'See the homes',
+      primaryLink: '/homes/',
+      secondaryLabel: 'Enquire',
+      secondaryLink: '/enquire/',
+      note: 'Pictures of the building are illustrative renderings.',
+      image: NO_IMAGE,
+      caption: 'Illustrative rendering'
+    }
+  },
+  {
+    id: 'facts-rental',
+    componentId: 'facts.band',
+    keywords: ['facts', 'at a glance', 'holiday rental', 'cottage', 'sleeps', 'bedrooms', 'guests', 'summary'],
+    description: 'A band of the facts that decide a stay, taken from what the owner supplied',
+    variant: 'sand',
+    props: {
+      label: 'The cottage',
+      items: [
+        { id: 'fact-1', label: 'Sleeps', value: '5', icon: 'users' },
+        { id: 'fact-2', label: 'Bedrooms', value: '3', icon: 'bed' },
+        { id: 'fact-3', label: 'Bathrooms', value: '1', icon: 'bath' },
+        { id: 'fact-4', label: 'Dogs', value: 'Up to two', icon: '' }
+      ],
+      note: ''
+    }
+  },
+  {
+    id: 'listing-rooms',
+    componentId: 'listing.cards',
+    keywords: ['rooms', 'suites', 'accommodation', 'hotel', 'rates', 'listing', 'index', 'stay'],
+    description: 'Room types with capacity, bed and size on every card; a rate is shown only with its basis',
+    props: {
+      eyebrow: 'Rooms',
+      heading: 'Four kinds of room',
+      headingLevel: 'h2',
+      lead: 'Each room has its own page with its facts and pictures.',
+      columns: '2',
+      cardCue: 'View the room',
+      items: [
+        { id: 'room-1', image: NO_IMAGE, title: 'Valley Room', kicker: 'First floor', summary: 'A calm double with a window seat over the river.', fact1: 'Sleeps 2', fact2: 'King bed', fact3: '28 m²', price: 'From £165 a night', priceNote: 'Rate supplied by the hotel', status: '', link: '/rooms/valley-room/' },
+        { id: 'room-2', image: NO_IMAGE, title: 'Garden Room', kicker: 'Ground floor', summary: 'A step-free room with its own door to the garden.', fact1: 'Sleeps 2', fact2: 'Twin or super-king', fact3: '24 m²', price: '', priceNote: '', status: '', link: '/rooms/garden-room/' }
+      ]
+    }
+  },
+  {
+    id: 'listing-properties',
+    componentId: 'listing.cards',
+    keywords: ['properties', 'for sale', 'estate agent', 'homes', 'listings', 'houses', 'status', 'sold'],
+    description: 'Properties for sale with type, bedrooms and size, a guide price with its qualifier, and a text status',
+    props: {
+      eyebrow: 'Properties',
+      heading: 'Homes we are selling',
+      headingLevel: 'h2',
+      lead: 'Guide prices are set by the owner and the agent.',
+      columns: '3',
+      cardCue: 'View the property',
+      items: [
+        { id: 'property-1', image: NO_IMAGE, title: 'Quay Cottage', kicker: 'Harbour, terraced cottage', summary: 'A stone cottage on the quay.', fact1: '2 bedrooms', fact2: '1 bathroom', fact3: '82 m²', price: 'Guide price £395,000', priceNote: 'Guide price', status: 'Available', link: '/properties/quay-cottage/' },
+        { id: 'property-2', image: NO_IMAGE, title: 'Chapel Row', kicker: 'Village, terraced house', summary: 'A bright three-bedroom terrace.', fact1: '3 bedrooms', fact2: '1 bathroom', fact3: '110 m²', price: '', priceNote: '', status: 'Sold', link: '/properties/chapel-row/' }
+      ]
+    }
+  },
+  {
+    id: 'itinerary-walk',
+    componentId: 'trip.itinerary',
+    keywords: ['itinerary', 'tour', 'walk', 'schedule', 'day', 'timetable', 'guided', 'experience'],
+    description: 'The steps of a guided day, each with its time, its place and what happens',
+    props: {
+      eyebrow: '',
+      heading: 'The day, step by step',
+      headingLevel: 'h2',
+      lead: '',
+      items: [
+        { id: 'step-1', time: '09:30', title: 'Meet at the harbour car park', place: 'Harbour car park', text: ['A short welcome and a check of boots and weather.'], included: '' },
+        { id: 'step-2', time: '12:30', title: 'Lunch in the sheltered bay', place: 'Pebble bay', text: ['A long stop out of the wind.'], included: 'Hot drink included' }
+      ],
+      note: ''
+    }
+  },
+  {
+    id: 'arrival-hotel',
+    componentId: 'place.arrival',
+    keywords: ['arrival', 'location', 'directions', 'how to get here', 'address', 'map', 'parking', 'station'],
+    description: 'How to arrive, written out so no map is needed to read it',
+    props: {
+      eyebrow: 'Arrival',
+      heading: 'How to get here',
+      headingLevel: 'h2',
+      lead: '',
+      address: 'Alder House\nRiver Lane\nThe Valley',
+      items: [
+        { id: 'way-1', label: 'By road', text: 'Follow the lane beside the church to the end. Parking is beside the house.' },
+        { id: 'way-2', label: 'By train', text: 'The nearest station is in the market town. Ask us to arrange a taxi.' }
+      ],
+      directionsLabel: '',
+      directionsLink: NO_LINK,
+      mapNote: '',
+      image: NO_IMAGE,
+      caption: ''
+    }
+  },
+  {
+    id: 'area-guide-rental',
+    componentId: 'area.guide',
+    keywords: ['area guide', 'nearby', 'around', 'things to do', 'beach', 'walks', 'local', 'distances'],
+    description: 'Nearby places with the owner’s distances exactly as supplied',
+    props: {
+      eyebrow: '',
+      heading: 'Around the cottage',
+      headingLevel: 'h2',
+      lead: '',
+      items: [
+        { id: 'near-1', name: 'The pebble bay', kind: 'Beach', distance: '3 min walk', text: 'A sheltered bay beside the cottage.', link: NO_LINK },
+        { id: 'near-2', name: 'The harbour village', kind: 'Food', distance: '15 min walk', text: 'A pub and a bakery near the quay.', link: NO_LINK }
+      ],
+      note: 'Distances are owner-supplied.'
+    }
+  },
+  {
+    id: 'floorplan-home',
+    componentId: 'floorplan.sheet',
+    keywords: ['floorplan', 'floor plan', 'plans', 'masterplan', 'layout', 'dimensions', 'property', 'unit'],
+    description: 'Floorplans at their natural ratio, one tab per level, with an honest note about what they are',
+    props: {
+      eyebrow: '',
+      heading: 'Floorplans',
+      headingLevel: 'h2',
+      lead: '',
+      items: [{ id: 'plan-1', label: 'Ground floor', image: NO_IMAGE, caption: 'Ground floor, 52 m²', downloadLabel: '', downloadLink: NO_LINK }],
+      note: 'Plans are for guidance only and are not to scale.'
+    }
+  },
+  {
+    id: 'status-illustrative',
+    componentId: 'notice.status',
+    keywords: ['status', 'availability', 'illustrative', 'under offer', 'rendering', 'note', 'notice', 'rates'],
+    description: 'A slim, honest note that says where a piece of information comes from',
+    variant: 'sand',
+    props: {
+      kind: 'illustrative',
+      label: 'Renderings',
+      text: 'Pictures of the building are illustrative renderings and may differ from the finished homes.',
+      updated: '',
+      linkLabel: '',
+      link: NO_LINK
+    }
+  },
+  {
+    id: 'booking-request',
+    componentId: 'booking.panel',
+    keywords: ['book', 'booking', 'request', 'enquire', 'enquiry', 'viewing', 'availability', 'contact', 'reserve'],
+    description: 'The end of the journey: one action named for what it does, practical details and a plain note that a request is not a reservation',
+    props: {
+      eyebrow: 'Stay with us',
+      heading: 'Tell us when you would like to come',
+      lead: 'We reply with what is available and the rate for your dates.',
+      primaryLabel: 'Request availability',
+      primaryLink: '/book/',
+      secondaryLabel: '',
+      secondaryLink: NO_LINK,
+      details: [
+        { id: 'detail-1', label: 'Check-in', value: 'From 3pm' },
+        { id: 'detail-2', label: 'Check-out', value: 'By 11am' }
+      ],
+      phone: '',
+      email: '',
+      note: 'A request is not a confirmed booking.'
+    }
+  },
+  {
+    id: 'intro-location',
+    componentId: 'intro.page',
+    keywords: ['intro', 'page', 'title', 'inner', 'location', 'rooms', 'tours', 'about'],
+    description: 'Opening for an inner page: a short title, with the place as its label',
+    props: { eyebrow: 'Location', heading: 'Finding the house', headingLevel: 'h1', lead: 'In a river valley, at the end of a lane.', showBreadcrumbs: false }
+  },
+  {
+    id: 'faq-stay',
+    componentId: 'faq.list',
+    keywords: ['faq', 'questions', 'practical', 'policies', 'check-in', 'dogs', 'parking', 'accessibility'],
+    description: 'Practical answers a guest needs before asking: times, dogs, parking and access',
+    props: {
+      eyebrow: 'Practical',
+      heading: 'Before you ask',
+      headingLevel: 'h2',
+      lead: '',
+      items: [
+        { id: 'faq-1', question: 'When can we arrive and leave?', answer: ['Check-in is from 3pm and check-out is by 11am.'] },
+        { id: 'faq-2', question: 'Are dogs welcome?', answer: ['In two of the rooms, by arrangement. Please tell us when you ask.'] }
+      ],
+      structuredData: false
+    }
+  },
+  {
+    id: 'contact-enquiry',
+    componentId: 'contact.form',
+    keywords: ['contact', 'form', 'enquiry', 'request', 'dates', 'viewing', 'tour', 'message'],
+    description: 'A request form that says what happens next and never implies a booking is made',
+    props: {
+      eyebrow: '',
+      heading: 'Request availability',
+      lead: 'This is a request, not a booking. We reply within a day.',
+      fields: [
+        { id: 'field-1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
+        { id: 'field-2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
+        { id: 'field-3', label: 'Arrival', name: 'arrival', type: 'date', required: true, placeholder: '', hint: '' },
+        { id: 'field-4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '' }
+      ],
+      endpoint: '',
+      accessKey: '',
+      submitLabel: 'Send request',
+      successMessage: 'Thank you. We will reply within a day. This is not yet a booking.',
+      errorMessage: 'Sorry, your request was not sent. Please try again.'
+    }
+  }
+];

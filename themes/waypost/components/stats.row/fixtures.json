@@ -113,5 +113,118 @@
 			"items": [],
 			"note": ""
 		}
+	},
+	"long-values": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"value": "£1,250,000",
+					"unit": "guide",
+					"label": "A long label that wraps onto a second line to see the rule",
+					"context": "A longer line on when or how the figure was measured, to show wrapping"
+				},
+				{
+					"id": "b",
+					"value": "4.5",
+					"unit": "hectares",
+					"label": "Land",
+					"context": ""
+				},
+				{
+					"id": "c",
+					"value": "12 to 14",
+					"unit": "",
+					"label": "Range",
+					"context": ""
+				}
+			]
+		}
+	},
+	"eight": {
+		"props": {
+			"items": [
+				{
+					"id": "e0",
+					"value": "2",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "A short line"
+				},
+				{
+					"id": "e1",
+					"value": "5",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "A short line"
+				},
+				{
+					"id": "e2",
+					"value": "8",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "A short line"
+				},
+				{
+					"id": "e3",
+					"value": "11",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "A short line"
+				},
+				{
+					"id": "e4",
+					"value": "14",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "A short line"
+				},
+				{
+					"id": "e5",
+					"value": "17",
+					"unit": "",
+					"label": "Figure 6",
+					"context": "A short line"
+				},
+				{
+					"id": "e6",
+					"value": "20",
+					"unit": "",
+					"label": "Figure 7",
+					"context": "A short line"
+				},
+				{
+					"id": "e7",
+					"value": "23",
+					"unit": "",
+					"label": "Figure 8",
+					"context": "A short line"
+				}
+			]
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "نظرة سريعة",
+			"heading": "البيت بالأرقام",
+			"items": [
+				{
+					"id": "a",
+					"value": "14",
+					"unit": "",
+					"label": "غرفة للضيوف",
+					"context": "في البيت الرئيسي"
+				},
+				{
+					"id": "b",
+					"value": "3",
+					"unit": "م",
+					"label": "تسجيل الوصول من",
+					"context": "المغادرة قبل 11"
+				}
+			],
+			"note": "الأرقام يوفرها المالكون."
+		}
 	}
 }

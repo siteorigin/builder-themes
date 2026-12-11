@@ -1,19 +1,19 @@
 <script>
 	/**
-	 * Process steps, plain: an eyebrow, a heading and supporting copy, then a numbered list of steps, each a marker with
-	 * its icon, a title and a description, and an optional button after them. Its layout (the steps in a row, or the
-	 * heading beside them) is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Process steps: numbered steps hung from a rule, each with its numeral in the display face, a title and a short
+	 * description, and an optional button after them. In the row layout the steps share one ruled line with a square
+	 * node at each; beside the heading they are ruled rows. On a phone both are rows. Each step may carry a small icon
+	 * next to its numeral.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Planning a stay',
+		heading = 'From your request to your room',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Four steps, in the order they happen. Nothing is booked until we have agreed the details together.',
 		steps,
 		actionLabel = '',
 		actionLink = null,
@@ -54,40 +54,212 @@
 		{/if}
 		{#if has(steps)}
 			<ol class="steps__list">
-				{#each steps as step (step.id)}
+				{#each steps as step, i (step.id)}
 					<li class="steps__step">
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
+						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
+							<span class="steps__number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+							{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
+						</span>
+						<div class="steps__body">
+							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+							{#if has(step.description)}
+								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+							{/if}
+						</div>
 					</li>
 				{/each}
 			</ol>
 		{/if}
 		{#if has(actionLabel)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			<div class="steps__foot">
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			</div>
 		{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.steps--tone-default) {
+	.steps {
+		--steps-rule: var(--so-color-border);
+		--steps-strong: var(--so-color-text);
+		--steps-mark: var(--so-color-brand);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.steps--tone-muted) {
+	.steps:where(.steps--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+		--steps-rule: color-mix(in srgb, var(--so-color-text) 22%, transparent);
 	}
-	:where(.steps--tone-inverse) {
+	.steps:where(.steps--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--steps-rule: color-mix(in srgb, var(--so-color-on-inverse) 26%, transparent);
+		--steps-strong: var(--so-color-on-inverse);
+		--steps-mark: var(--so-color-accent);
+	}
+
+	.steps__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.steps__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 44rem;
+	}
+	.steps__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.steps--tone-inverse) .steps__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.steps__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.steps__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+	}
+	:where(.steps--tone-inverse) .steps__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+
+	/* On a phone, and beside the heading, steps are ruled rows: the numeral in a column of its own, the words beside it. */
+	.steps__list {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--steps-strong);
+	}
+	.steps__step {
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		padding-block: var(--so-space-lg);
+		border-block-end: 1px solid var(--steps-rule);
+	}
+	.steps__marker {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		color: var(--steps-mark);
+	}
+	.steps__number {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.steps__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-block-start: var(--so-space-xs);
+	}
+	.steps__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.steps__text {
+		max-width: 34em;
+		color: var(--so-color-muted);
+	}
+	:where(.steps--tone-inverse) .steps__text {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+	}
+
+	/* A square on the rule above each step, from tablet in the row layout, marks where it starts. */
+	@media (min-width: 768px) {
+		.steps__list {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+			row-gap: var(--so-space-2xl);
+			border-block-start: 0;
+		}
+		:where(.steps--layout-default) .steps__step {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			gap: var(--so-space-md);
+			padding-block: var(--so-space-lg) 0;
+			padding-inline-end: var(--so-space-lg);
+			border-block-end: 0;
+			border-block-start: 1px solid var(--steps-strong);
+		}
+		:where(.steps--layout-default) .steps__step::before {
+			content: '';
+			position: absolute;
+			inset-block-start: -5px;
+			inset-inline-start: 0;
+			width: 9px;
+			height: 9px;
+			background: var(--steps-mark);
+		}
+		:where(.steps--layout-default) .steps__body {
+			padding-block-start: 0;
+		}
+		/* Steps that cannot sit in a row of their own (the split layout) stay rows in one column. */
+		:where(.steps--layout-split) .steps__list {
+			display: flex;
+			row-gap: 0;
+			border-block-start: 1px solid var(--steps-strong);
+		}
+	}
+
+	.steps__foot {
+		display: flex;
+	}
+
+	@media (min-width: 1024px) {
+		:where(.steps--layout-split) .steps__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--so-space-3xl);
+			align-items: start;
+		}
+		:where(.steps--layout-split) .steps__intro {
+			grid-row: 1 / span 2;
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+		:where(.steps--layout-split) .steps__list,
+		:where(.steps--layout-split) .steps__foot {
+			grid-column: 2;
+		}
 	}
 </style>

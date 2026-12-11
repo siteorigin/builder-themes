@@ -58,22 +58,142 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.testimonial--tone-default) {
-		background-color: var(--so-color-background);
+	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
+
+	.testimonial {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+	--testimonial-rule: var(--so-color-border);
+	--testimonial-muted: var(--so-color-muted);
+	--testimonial-accent: var(--so-color-brand);
+	}
+	.testimonial:where(.testimonial--tone-default) {
+		padding: var(--so-space-lg);
+		border: 1px solid var(--testimonial-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.testimonial--tone-muted) {
-		background-color: var(--so-color-surface-alt);
+	.testimonial:where(.testimonial--tone-muted) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--testimonial-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
-	:where(.testimonial--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.testimonial:where(.testimonial--tone-inverse) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--testimonial-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--testimonial-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--testimonial-accent: var(--so-color-accent);
+	}
+
+	.testimonial__body {
+		margin: 0;
+	}
+	/* A quote in the display face, a start-edge rule rather than quotation-mark art. */
+	.testimonial__quote {
+		padding-inline-start: var(--so-space-md);
+		border-inline-start: 2px solid var(--testimonial-accent);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	:where(.testimonial--size-featured) .testimonial__quote {
+		max-width: 32ch;
+		padding-inline-start: var(--so-space-lg);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.testimonial__attribution {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: center;
+		align-content: start;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--testimonial-rule);
+	}
+	:global(.testimonial__portrait) {
+		grid-row: span 3;
+		width: 3.5rem;
+		height: 4.375rem;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	/* Initials sit in a square mark, in the display face; never a circle. */
+	.testimonial__initials {
+		grid-row: span 3;
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		border: 1px solid var(--testimonial-rule);
+		border-radius: var(--so-radius-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-button-weight);
+	}
+	.testimonial__attribution > :where(:not(.testimonial__portrait, .testimonial__initials)) {
+		grid-column: 2;
+	}
+	.testimonial__attribution > :where(:first-child:not(.testimonial__portrait, .testimonial__initials)) {
+		grid-column: 1 / -1;
+	}
+	.testimonial__name {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-button-weight);
+	}
+	.testimonial__role {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--testimonial-muted);
+	}
+	.testimonial__source {
+		display: inline-flex;
+		align-items: center;
+		align-self: start;
+		justify-self: start;
+		min-height: 44px;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-button-weight);
+	}
+	.testimonial__disclosure {
+		grid-column: 1 / -1;
+		max-width: 40em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--testimonial-muted);
 	}
 </style>

@@ -153,5 +153,647 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"no-groups": {
+		"props": {
+			"items": [
+				{
+					"id": "n0",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"title": "Parking",
+					"description": "On site",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"title": "Wi-Fi",
+					"description": "Throughout",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"title": "Garden",
+					"description": "Open to guests",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"title": "Breakfast",
+					"description": "Included",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"title": "Dogs",
+					"description": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n5",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"title": "Step-free entrance",
+					"description": "Via the garden door",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n6",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"title": "Bicycle store",
+					"description": "Locked, beside the stables",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-group-linked": {
+		"props": {
+			"items": [
+				{
+					"id": "l1",
+					"icon": "accessibility",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Access",
+					"title": "Step-free entrance",
+					"description": "Via the garden door, with a ramp and a wide hall.",
+					"linkLabel": "Read the access notes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/access"
+					}
+				},
+				{
+					"id": "l2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Access",
+					"title": "Ground-floor room",
+					"description": "One room on the ground floor, with a walk-in shower.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"pictured": {
+		"props": {
+			"items": [
+				{
+					"id": "p1",
+					"icon": "",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The dining room"
+					},
+					"group": "Spaces",
+					"title": "Dining room",
+					"description": "Seats up to 28.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"icon": "",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The library lounge"
+					},
+					"group": "Spaces",
+					"title": "Library lounge",
+					"description": "Fire from October to April.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p3",
+					"icon": "wifi",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Spaces",
+					"title": "Garden terrace",
+					"description": "Mixed with an icon row.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"twenty-four": {
+		"props": {
+			"items": [
+				{
+					"id": "t0",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Grounds",
+					"title": "Amenity number 1",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Rooms",
+					"title": "Amenity number 2",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Meals",
+					"title": "Amenity number 3",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Access",
+					"title": "Amenity number 4",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Grounds",
+					"title": "Amenity number 5",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t5",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Rooms",
+					"title": "Amenity number 6",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t6",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Meals",
+					"title": "Amenity number 7",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t7",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Access",
+					"title": "Amenity number 8",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t8",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Grounds",
+					"title": "Amenity number 9",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t9",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Rooms",
+					"title": "Amenity number 10",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t10",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Meals",
+					"title": "Amenity number 11",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t11",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Access",
+					"title": "Amenity number 12",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t12",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Grounds",
+					"title": "Amenity number 13",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t13",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Rooms",
+					"title": "Amenity number 14",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t14",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Meals",
+					"title": "Amenity number 15",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t15",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Access",
+					"title": "Amenity number 16",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t16",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Grounds",
+					"title": "Amenity number 17",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t17",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Rooms",
+					"title": "Amenity number 18",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t18",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Meals",
+					"title": "Amenity number 19",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t19",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Access",
+					"title": "Amenity number 20",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t20",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Grounds",
+					"title": "Amenity number 21",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t21",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Rooms",
+					"title": "Amenity number 22",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t22",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Meals",
+					"title": "Amenity number 23",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t23",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Access",
+					"title": "Amenity number 24",
+					"description": "A line of detail.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "البيت",
+			"heading": "ما يتوفر هنا",
+			"lead": "قائمة واضحة بما يمكنك توقعه.",
+			"items": [
+				{
+					"id": "a",
+					"icon": "wifi",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "في الغرفة",
+					"title": "الإنترنت",
+					"description": "متاح في أرجاء البيت.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"icon": "car",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "التنقل",
+					"title": "موقف السيارات",
+					"description": "في الموقع بجانب البيت.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

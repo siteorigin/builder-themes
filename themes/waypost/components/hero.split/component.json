@@ -2,30 +2,36 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "An opening for a page with a large image: an eyebrow, a heading, supporting copy and up to two actions, the image placed first or last.",
+	"description": "An opening with a large picture: the title, supporting copy and up to two actions hang from a rule at the start, and the picture runs out to the page's edge, square and unframed. Image first moves the copy to the end. With no picture it shows quiet contour lines. Use it for a room, a tour, a property or a place's own page.",
 	"category": "hero",
 	"tags": [
 		"hero",
-		"banner",
+		"opening",
 		"image",
-		"media",
+		"picture",
 		"split",
+		"photo",
+		"room",
+		"property",
+		"tour",
+		"place",
 		"intro",
-		"photo"
+		"header"
 	],
 	"icon": "panel-right",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "The rooms",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A short label such as the place or the kind of stay. Keep it to a few words."
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "Rooms that look out on the valley",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -82,7 +88,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "Fourteen rooms, each with its own view of the river or the walled garden. Choose one, and tell us when you would like to arrive.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -124,7 +130,8 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Media",
+			"description": "A photograph at about 5:4. It runs out to the page's end edge beside the copy and across the full width on a phone, so keep the subject away from the very edge."
 		}
 	},
 	"copyFields": [
@@ -416,5 +423,69 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage, picture first",
+			"variants": {
+				"layout": "media-start"
+			},
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "A cottage above a pebble bay",
+				"lead": "Sleeps six. A wood stove, a sheltered terrace and the coast path from the gate.",
+				"primaryLabel": "Check dates",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/dates"
+				},
+				"secondaryLabel": "See the rooms",
+				"secondaryLink": {
+					"type": "url",
+					"target": "https://example.com/rooms"
+				},
+				"image": {
+					"assetId": "@media:sw-hero",
+					"alt": "Seaward Cottage on its headland"
+				}
+			}
+		},
+		{
+			"description": "A guided walk",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "Headland Path Day Walk",
+				"lead": "A guided day on the coast path with a small group. Boots, a packed lunch and a love of weather.",
+				"primaryLabel": "See the itinerary",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/itinerary"
+				},
+				"image": {
+					"assetId": "@media:ot-headland-1",
+					"alt": "A path across open headland"
+				}
+			}
+		},
+		{
+			"description": "A development, dark tone",
+			"variants": {
+				"tone": "inverse"
+			},
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Homes on the quay",
+				"lead": "Images are illustrative renderings and the layouts may change.",
+				"primaryLabel": "Register interest",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/register"
+				},
+				"image": {
+					"assetId": "@media:sr-hero",
+					"alt": "Illustrative rendering of the development"
+				}
+			}
+		}
+	]
 }

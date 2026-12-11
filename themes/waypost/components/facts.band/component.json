@@ -1,76 +1,239 @@
 {
 	"componentId": "facts.band",
 	"contractVersion": 1,
-	"name": "Band",
-	"description": "Band: describe what this section is for, in a sentence an author choosing it would read.",
+	"name": "Facts band",
+	"description": "A ruled band of three to five labelled facts about a place or an offer, such as rooms, check-in, setting and arrival, label over value with hairlines between. It can rise onto the lower edge of the section above it. For hotels, rentals, tours and property.",
 	"category": "content",
-	"tags": [],
-	"icon": "type",
+	"tags": [
+		"facts",
+		"at a glance",
+		"details",
+		"summary",
+		"hotel",
+		"rental",
+		"tour",
+		"property",
+		"specification"
+	],
+	"icon": "list",
 	"properties": {
-		"heading": {
+		"label": {
 			"type": "string",
-			"label": "Heading",
-			"default": "Band"
+			"label": "Accessible name",
+			"default": "At a glance",
+			"description": "What screen readers call this band. It is not shown."
 		},
-		"headingLevel": {
-			"type": "enum",
-			"label": "Heading level",
-			"default": "h2",
-			"options": [
+		"items": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"required": true,
+					"sampleDefault": true,
+					"description": "Plain words, as supplied by the owner. A fact with no label or no value is left out."
+				},
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "",
+					"description": "Optional. A small icon above the label, decorative only."
+				}
+			},
+			"default": [
 				{
-					"value": "h1",
-					"label": "Heading 1 (page title)"
+					"id": "item-1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": ""
 				},
 				{
-					"value": "h2",
-					"label": "Heading 2"
+					"id": "item-2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": ""
 				},
 				{
-					"value": "h3",
-					"label": "Heading 3"
+					"id": "item-3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": ""
 				},
 				{
-					"value": "h4",
-					"label": "Heading 4"
-				},
-				{
-					"value": "h5",
-					"label": "Heading 5"
-				},
-				{
-					"value": "h6",
-					"label": "Heading 6"
+					"id": "item-4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": ""
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"min": 0,
+			"max": 6,
+			"titleField": "label",
+			"sampleDefault": true,
+			"description": "Three to five facts read best. With none, the band is not drawn."
 		},
-		"body": {
-			"type": "richtext",
-			"label": "Text",
-			"default": [],
-			"codeForm": "blocks"
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"description": "One small line under the facts, such as: Details are supplied by the owner."
+		}
+	},
+	"copyFields": [
+		"items.label",
+		"items.value",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "inner",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "label",
+													"tag": "dt",
+													"text": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "value",
+													"tag": "dd",
+													"text": {
+														"$item": "value"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
 		}
 	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Section",
+			"label": "Band",
 			"styleControls": [
 				"paddingBlock",
-				"background"
-			]
-		},
-		"heading": {
-			"nodeId": "heading",
-			"label": "Heading",
-			"styleControls": [
-				"textStyle",
+				"background",
 				"color"
 			]
 		},
-		"body": {
-			"nodeId": "body",
-			"label": "Text",
+		"inner": {
+			"nodeId": "inner",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"shadow"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Facts",
+			"styleControls": [
+				"border"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Fact",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"border",
+				"gap",
+				"background"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"color"
+			],
+			"list": "items"
+		},
+		"icon": {
+			"nodeId": "icon",
+			"label": "Icon",
+			"styleControls": [
+				"color",
+				"width"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -85,16 +248,89 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Stone"
 				},
-				"muted": {
-					"label": "Soft background"
+				"sand": {
+					"label": "Sand"
 				},
 				"inverse": {
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "ruled",
+			"options": {
+				"ruled": {
+					"label": "Ruled band"
+				},
+				"overlap": {
+					"label": "Rising onto the section above"
+				}
+			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "A holiday cottage's key facts",
+			"props": {
+				"label": "The cottage at a glance",
+				"items": [
+					{
+						"id": "e1",
+						"label": "Sleeps",
+						"value": "6",
+						"icon": ""
+					},
+					{
+						"id": "e2",
+						"label": "Bedrooms",
+						"value": "3",
+						"icon": ""
+					},
+					{
+						"id": "e3",
+						"label": "Dogs",
+						"value": "Welcome, by arrangement",
+						"icon": ""
+					},
+					{
+						"id": "e4",
+						"label": "Coast path",
+						"value": "At the gate",
+						"icon": ""
+					}
+				],
+				"note": "Details are supplied by the owner."
+			}
+		},
+		{
+			"description": "A day tour's practical facts",
+			"props": {
+				"label": "The walk at a glance",
+				"items": [
+					{
+						"id": "e1",
+						"label": "Duration",
+						"value": "5 hours",
+						"icon": ""
+					},
+					{
+						"id": "e2",
+						"label": "Distance",
+						"value": "9 miles",
+						"icon": ""
+					},
+					{
+						"id": "e3",
+						"label": "Group size",
+						"value": "Up to 8",
+						"icon": ""
+					}
+				]
+			}
+		}
+	]
 }

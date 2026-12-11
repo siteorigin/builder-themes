@@ -1,4 +1,102 @@
 {
+	"photo": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The Valley Room with a wide bed and a window onto the river"
+			}
+		}
+	},
+	"image-first": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-lounge",
+				"alt": "A quiet lounge with a wood stove and tall windows"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"muted": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden at Alder House"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-image": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"no-image-inverse": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-start"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -12,6 +110,82 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:sw-living",
+				"alt": "The living room with a wood stove"
+			}
+		}
+	},
+	"copy-narrow": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-dining",
+				"alt": "The breakfast room"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"copy-wide": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-dining",
+				"alt": "The breakfast room"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:alder-exp-river",
+				"alt": "A riverside path lined with alder trees"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الغرف",
+			"heading": "غرف تطل على الوادي",
+			"lead": "أربع عشرة غرفة، لكل منها إطلالتها الخاصة على النهر أو الحديقة المسوّرة. اختر غرفة وأخبرنا متى تودّ الوصول.",
+			"primaryLabel": "استكشف الغرف",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "اطلب التوفر",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-valley-2",
+				"alt": "نافذة غرفة تطل على النهر"
 			}
 		}
 	},

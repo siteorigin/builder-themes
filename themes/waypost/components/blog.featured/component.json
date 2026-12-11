@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "The newest entry of a collection (the blog unless you choose another), shown large: a wide picture beside its words or above them, with the date in tabular numerals, category, title as one link, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry. Drafts are left out; on a post's own page that post is left out, so it works as related posts.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -313,17 +313,9 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius",
-				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"rowGap",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"rowGap"
 			],
 			"variables": {
 				"pictureShare": {
@@ -357,11 +349,7 @@
 			"label": "Featured image",
 			"styleControls": [
 				"aspectRatio",
-				"radius",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"radius"
 			]
 		},
 		"cardBody": {
@@ -443,12 +431,29 @@
 			"default": "image-left",
 			"options": {
 				"image-left": {
-					"label": "Image left"
+					"label": "Picture beside the words"
 				},
 				"standard": {
-					"label": "Standard"
+					"label": "Picture above the words"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The latest progress report on a development",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "The latest from site",
+				"collection": "progress"
+			}
+		},
+		{
+			"description": "The newest note from a country house",
+			"props": {
+				"eyebrow": "Alder House",
+				"heading": "This month at the house"
+			}
+		}
+	]
 }

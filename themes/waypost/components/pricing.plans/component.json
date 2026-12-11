@@ -1,18 +1,23 @@
 {
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
-	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"name": "Rate sheet",
+	"description": "Rates as a ruled sheet: each plan (a room, a tour option, a package) is one row, with its name and description at the start, what it includes in the middle, and its price and action at the end. A price can carry a word before it (From), a period (a night) and a note (Illustrative rate). Mark one plan with a badge to give it the heavier rule and the primary button. Nothing is taken: an action is a link to your booking page or an enquiry.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
-		"plans",
-		"packages",
 		"rates",
+		"prices",
+		"packages",
+		"plans",
+		"rooms",
+		"tours",
 		"fees",
-		"cost"
+		"tariff",
+		"cost",
+		"rate card"
 	],
-	"icon": "tag",
+	"icon": "receipt",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
@@ -22,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Rates at a glance",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,14 +65,14 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Illustrative rates for a stay at Alder House. Replace them with your own rooms, tours or packages.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"plans": {
 			"type": "list",
-			"label": "Plans",
-			"itemLabel": "Plan",
+			"label": "Rates",
+			"itemLabel": "Rate",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -84,20 +89,20 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$0",
+					"default": "£120",
 					"sampleDefault": true
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "",
-					"description": "What the price covers, such as per month or one visit."
+					"description": "What the price covers, such as a night, a person or a week."
 				},
 				"priceNote": {
 					"type": "string",
 					"label": "Price note",
 					"default": "",
-					"description": "A short qualifier after the period, such as plus GST or billed yearly."
+					"description": "A short qualifier under the price, such as Illustrative rate or Taxes extra."
 				},
 				"description": {
 					"type": "string",
@@ -109,7 +114,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label such as Recommended. The plan with one is marked and gets the primary button: give it to one plan, and only where it is true."
 				},
 				"features": {
 					"type": "richtext",
@@ -133,7 +138,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"description": "A button for this rate, such as Request availability. Shown only with its label; choose where it goes in the link."
 				},
 				"actionLink": {
 					"type": "link",
@@ -147,10 +153,12 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "Garden room",
+					"pricePrefix": "From",
+					"price": "£165",
+					"period": "a night",
+					"priceNote": "Illustrative rate",
+					"description": "A quiet room on the ground floor, opening onto the walled garden.",
 					"badge": "",
 					"features": [
 						{
@@ -158,74 +166,36 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Sleeps 2"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "King bed"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Breakfast included"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-3",
-					"name": "Third plan",
-					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"name": "River suite",
+					"pricePrefix": "From",
+					"price": "£240",
+					"period": "a night",
+					"priceNote": "Illustrative rate",
+					"description": "A first-floor suite with a sitting room and a view along the valley.",
 					"badge": "",
 					"features": [
 						{
@@ -233,26 +203,63 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Sleeps 3"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "King bed and a day bed"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Breakfast included"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The gatehouse",
+					"pricePrefix": "From",
+					"price": "£390",
+					"period": "a night",
+					"priceNote": "Illustrative rate",
+					"description": "The whole of the gatehouse, with its own kitchen and a private terrace.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 4"
+									}
+								],
+								[
+									{
+										"text": "Two bedrooms"
+									}
+								],
+								[
+									{
+										"text": "Self-catering or with breakfast"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -389,13 +396,6 @@
 											]
 										},
 										{
-											"kind": "rich",
-											"id": "md-features",
-											"text": {
-												"$item": "features"
-											}
-										},
-										{
 											"kind": "link",
 											"id": "md-action",
 											"link": {
@@ -407,6 +407,13 @@
 											"appearance": "secondary",
 											"when": {
 												"$item": "actionLabel"
+											}
+										},
+										{
+											"kind": "rich",
+											"id": "md-features",
+											"text": {
+												"$item": "features"
 											}
 										}
 									]
@@ -433,7 +440,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -464,33 +471,18 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "Rate list",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
-				"columnGap"
+				"maxWidth"
 			]
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Rate row",
 			"styleControls": [
 				"background",
-				"border",
-				"radius",
-				"shadow",
 				"paddingBlock",
-				"paddingInline",
-				"gap",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"paddingInline"
 			],
 			"list": "plans"
 		},
@@ -531,5 +523,171 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage's seasonal rates, with one marked as the main offer",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Rates by season",
+				"lead": "Illustrative weekly rates for the whole cottage, which sleeps six.",
+				"plans": [
+					{
+						"name": "Spring and autumn",
+						"pricePrefix": "From",
+						"price": "£780",
+						"period": "a week",
+						"priceNote": "Illustrative rate",
+						"description": "Quieter weeks on the coast path.",
+						"badge": "",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Sleeps 6"
+										}
+									],
+									[
+										{
+											"text": "Linen and towels included"
+										}
+									],
+									[
+										{
+											"text": "Dogs welcome"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"name": "Summer",
+						"pricePrefix": "From",
+						"price": "£1,150",
+						"period": "a week",
+						"priceNote": "Illustrative rate",
+						"description": "Saturday to Saturday in the school holidays.",
+						"badge": "",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Sleeps 6"
+										}
+									],
+									[
+										{
+											"text": "Linen and towels included"
+										}
+									],
+									[
+										{
+											"text": "Dogs welcome"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "A tour operator's day options",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "Choose your day",
+				"lead": "Illustrative prices per person. Group sizes are small.",
+				"plans": [
+					{
+						"name": "Headland walk",
+						"pricePrefix": "",
+						"price": "£38",
+						"period": "a person",
+						"priceNote": "Illustrative price",
+						"description": "Half a day on the cliff path with a local guide.",
+						"badge": "",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "4 hours"
+										}
+									],
+									[
+										{
+											"text": "Small group"
+										}
+									],
+									[
+										{
+											"text": "Packed lunch on request"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"name": "Paddle and picnic",
+						"pricePrefix": "",
+						"price": "£56",
+						"period": "a person",
+						"priceNote": "Illustrative price",
+						"description": "A calm estuary paddle with a picnic on the sand.",
+						"badge": "",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "5 hours"
+										}
+									],
+									[
+										{
+											"text": "Boats and kit provided"
+										}
+									],
+									[
+										{
+											"text": "Picnic included"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

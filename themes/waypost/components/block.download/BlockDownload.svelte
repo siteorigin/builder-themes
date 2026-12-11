@@ -49,22 +49,115 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.download--tone-default) {
-		background-color: var(--so-color-background);
+	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
+
+	.download {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+	--download-rule: var(--so-color-border);
+	--download-muted: var(--so-color-muted);
+	--download-accent: var(--so-color-brand);
+	}
+	.download:where(.download--tone-default) {
+		padding: var(--so-space-lg);
+		border: 1px solid var(--download-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.download--tone-muted) {
-		background-color: var(--so-color-surface-alt);
+	.download:where(.download--tone-muted) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--download-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
-	:where(.download--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.download:where(.download--tone-inverse) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--download-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--download-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--download-accent: var(--so-color-accent);
+	}
+
+	.download__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.download__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--download-rule);
+	}
+	.download__item {
+		border-block-end: 1px solid var(--download-rule);
+	}
+	/* A file is one ruled row: its name at the start, its format and size at the end edge, its description beneath. */
+	:where(.download__item) :global(.download__row) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		grid-template-areas: 'title tile size' 'description description description';
+		align-items: baseline;
+		column-gap: var(--so-space-md);
+		row-gap: var(--so-space-2xs);
+		min-height: 44px;
+		padding-block: var(--so-space-sm);
+	}
+	.download__title {
+		grid-area: title;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		font-weight: var(--so-text-button-weight);
+	}
+	.download__tile {
+		grid-area: tile;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--download-accent);
+	}
+	.download__size {
+		grid-area: size;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--download-muted);
+		font-variant-numeric: tabular-nums;
+	}
+	.download__description {
+		grid-area: description;
+		max-width: 40em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--download-muted);
+	}
+	@media (hover: hover) {
+		:where(.download__item:hover) .download__title {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+			text-decoration-thickness: 1px;
+		}
 	}
 </style>

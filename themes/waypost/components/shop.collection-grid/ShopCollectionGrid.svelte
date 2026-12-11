@@ -60,22 +60,129 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.collection-grid--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--collection-grid-muted: var(--so-color-muted);
+		--collection-grid-accent: var(--so-color-brand);
+		--collection-grid-rule: var(--so-color-border);
 	}
 	:where(.collection-grid--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--collection-grid-muted: var(--so-color-muted);
+		--collection-grid-accent: var(--so-color-brand);
+		--collection-grid-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	:where(.collection-grid--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--collection-grid-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--collection-grid-accent: var(--so-color-accent);
+		--collection-grid-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+	}
+
+	.collection-grid {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
+	.collection-grid__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.collection-grid__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--collection-grid-accent);
+	}
+	.collection-grid__heading {
+		max-width: 20ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.collection-grid__lead {
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--collection-grid-muted);
+	}
+
+	/* A ruled-top grid of cards: two across on a phone, three on a tablet, as the layout says from there. */
+	.collection-grid__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-md);
+		margin: var(--so-space-md) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 768px) {
+		.collection-grid__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		:where(.collection-grid--layout-two-columns) .collection-grid__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.collection-grid--layout-four-columns) .collection-grid__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* A collection: a 3:2 picture over a hairline and its name in the display face, the whole card one link. */
+	.collection-grid__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+	}
+	.collection-grid__image {
+		display: block;
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, var(--so-color-text) 8%, transparent);
+	}
+	.collection-grid__title {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--collection-grid-rule);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: inherit;
+		text-decoration: none;
+	}
+	.collection-grid__title::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	@media (hover: hover) {
+		.collection-grid__title:where(:hover) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.2em;
+		}
 	}
 </style>

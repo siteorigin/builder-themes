@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"description": "Large figures, each hanging from its own rule with a small label above, an optional unit and an optional line on when or how, under an optional heading and with a note on where the figures come from. For a house, a route, a development or a service in numbers the owner can stand behind.",
 	"category": "social-proof",
 	"tags": [
 		"stats",
@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "At a glance",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
+			"default": "The house in figures",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,7 +72,7 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "100",
+					"default": "0",
 					"sampleDefault": true
 				},
 				"unit": {
@@ -83,7 +83,7 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "What this figure counts",
+					"default": "What the figure counts",
 					"sampleDefault": true
 				},
 				"context": {
@@ -95,31 +95,31 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
+					"value": "14",
 					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"label": "Guest rooms",
+					"context": "In the main house and the gatehouse"
 				},
 				{
 					"id": "item-2",
-					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"value": "3",
+					"unit": "pm",
+					"label": "Check-in from",
+					"context": "Check-out by 11am"
 				},
 				{
 					"id": "item-3",
-					"value": "3",
+					"value": "2",
 					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
+					"label": "Dining rooms",
+					"context": "Breakfast and dinner are served in both"
 				},
 				{
 					"id": "item-4",
-					"value": "4",
+					"value": "1",
 					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"label": "Walled garden",
+					"context": "Open to guests all day"
 				}
 			],
 			"max": 8,
@@ -129,7 +129,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "Figures are supplied by the owners and are illustrative.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -428,5 +428,57 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A guided walking route in numbers",
+			"props": {
+				"eyebrow": "The route",
+				"heading": "Headland loop",
+				"items": [
+					{
+						"value": "14",
+						"unit": "km",
+						"label": "Distance",
+						"context": "Full circuit, with a shorter option"
+					},
+					{
+						"value": "5",
+						"unit": "h",
+						"label": "Walking time",
+						"context": "With lunch stop"
+					},
+					{
+						"value": "420",
+						"unit": "m",
+						"label": "Total climb",
+						"context": ""
+					}
+				],
+				"note": "Distances and times are the guide's estimates."
+			}
+		},
+		{
+			"description": "A development's homes in numbers",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "The scheme",
+				"items": [
+					{
+						"value": "24",
+						"unit": "",
+						"label": "Apartments",
+						"context": "In two buildings"
+					},
+					{
+						"value": "2",
+						"unit": "",
+						"label": "Lifts",
+						"context": ""
+					}
+				],
+				"note": "Details may change as the scheme is built."
+			}
+		}
+	]
 }

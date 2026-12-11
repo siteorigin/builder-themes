@@ -1,27 +1,28 @@
 <script>
 	/**
-	 * Screenshot hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in a
-	 * frame with a caption under it. The window frame shows the frame's title above the picture; the plain frame leaves
-	 * it out. Its layout and frame options are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * A ruled introduction over one wide plate. The heading sits at the start and the lead and actions beside it (or
+	 * under it, in the stacked layout), all hung from a rule. Below, the picture is set as a plate: a hairline frame with a
+	 * title strip across its top (the Window frame; Plain leaves the strip and the frame out and lets the picture run
+	 * full width on a phone), wider than the text column where the screen allows, with its caption beneath. It suits a
+	 * floor plan, a masterplan, a map or a wide photograph. With no picture the plate shows quiet contour lines.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what the product does',
+		eyebrow = 'Alder House',
+		heading = 'See the house before you arrive',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what they can do with it.',
+		lead = 'The rooms, the walled garden and the dining room, with the practical details beside each.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		frameTitle = 'Window title',
-		caption = 'A caption that says what the picture shows.',
+		frameTitle = 'Alder House, south front',
+		caption = 'The house from the river meadow.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -33,6 +34,26 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasTitle = $derived(has(eyebrow) || has(heading));
+	const hasCopy = $derived(has(lead) || hasActions);
+	const strip = $derived(variant_frame === 'window' && has(frameTitle));
+
+	// The empty plate's contour lines: closed rings round two low hills, drawn once from a few sines.
+	const ring = (cx, cy, rx, ry, phase) => {
+		const points = [];
+		for (let i = 0; i < 72; i++) {
+			const a = (i / 72) * Math.PI * 2;
+			const wobble = 1 + 0.1 * Math.sin(3 * a + phase) + 0.05 * Math.sin(5 * a + phase * 1.7);
+			points.push(`${(cx + Math.cos(a) * rx * wobble).toFixed(1)} ${(cy + Math.sin(a) * ry * wobble).toFixed(1)}`);
+		}
+		return `M${points.join('L')}Z`;
+	};
+	const contours = [
+		...Array.from({ length: 9 }, (_, k) => ring(330, 360, 60 + k * 52, 30 + k * 26, k * 0.55)),
+		...Array.from({ length: 7 }, (_, k) => ring(900, 230, 40 + k * 40, 22 + k * 21, 1.3 + k * 0.6))
+	];
 </script>
 
 <section
@@ -48,9 +69,9 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if hasTitle || hasCopy}
 			<div class={['hero__intro', so_o?.content]}>
-				{#if has(eyebrow) || has(heading)}
+				{#if hasTitle}
 					<div class={['hero__title', so_o?.title]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 						{#if has(heading)}
@@ -63,10 +84,10 @@
 						{/if}
 					</div>
 				{/if}
-				{#if has(lead) || has(primaryLabel) || has(secondaryLabel)}
+				{#if hasCopy}
 					<div class={['hero__copy', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if has(primaryLabel) || has(secondaryLabel)}
+						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
 								{#if has(primaryLabel)}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
@@ -82,10 +103,16 @@
 		{/if}
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
-				{#if variant_frame === 'window' && has(frameTitle)}
+				{#if strip}
 					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
 				{/if}
-				<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
+				{#if has(image)}
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1520px) 1520px, 100vw" class={['hero__media', so_o?.media]} />
+				{:else}
+					<svg class={['hero__art', so_o?.media]} viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+						{#each contours as d}<path class="hero__contour" {d} />{/each}
+					</svg>
+				{/if}
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
@@ -93,43 +120,205 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	.hero {
+		/* The plate may be wider than the text: the container query units measure the section's own width. */
+		container-type: inline-size;
+		padding-block: var(--so-space-2xl);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
 	:where(.hero--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--hero-rule: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--hero-hair: var(--so-color-border);
+		--hero-accent: var(--so-color-brand);
+		--hero-muted: var(--so-color-muted);
+		--hero-plate: var(--so-color-surface);
+		--hero-ground: var(--so-color-surface-alt);
 	}
 	:where(.hero--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--hero-rule: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--hero-hair: color-mix(in srgb, var(--so-color-text) 24%, transparent);
+		--hero-accent: var(--so-color-brand);
+		--hero-muted: var(--so-color-muted);
+		--hero-plate: var(--so-color-surface);
+		--hero-ground: var(--so-color-background);
 	}
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--hero-rule: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent);
+		--hero-hair: color-mix(in srgb, var(--so-color-on-inverse) 26%, transparent);
+		--hero-accent: var(--so-color-accent);
+		--hero-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--hero-plate: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+		--hero-ground: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
 	}
+
+	.hero__container {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
 	/*
-	 * The Introduction's split, outside the centred layout: how many of twelve columns the heading takes beside the
-	 * copy. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
+	 * The Introduction's split: how many of twelve columns the heading takes beside the copy, on the site grid from
+	 * desktop up. On a phone and a tablet, and in the stacked layout, the copy sits under the heading.
 	 */
-	:where(.hero__intro) {
+	.hero__intro {
 		--hero-split: 7;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--hero-rule);
+	}
+	.hero__title {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	.hero__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-lg);
+		min-width: 0;
+	}
+	.hero__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--hero-accent);
+	}
+	.hero__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	.hero__lead {
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--hero-muted);
+	}
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm) var(--so-space-md);
+	}
+
+	/* The plate: a hairline frame with a title strip, on its own ground. Plain drops the frame and the strip. */
+	.hero__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		margin: 0;
+		/* Wider than the text column where the screen has room, never wider than the section. */
+		margin-inline: calc((100% - min(100cqw, var(--so-container-content) + 240px)) / 2);
+	}
+	.hero__frame {
+		display: flex;
+		flex-direction: column;
+		background: var(--hero-plate);
+		border: 1px solid var(--hero-hair);
+		border-radius: var(--so-radius-sm);
+		overflow: clip;
+	}
+	:where(.hero--frame-plain) .hero__frame {
+		background: none;
+		border: 0;
+		border-radius: 0;
+	}
+	.hero__frame-title {
+		padding: var(--so-space-sm) var(--so-space-md);
+		border-block-end: 1px solid var(--hero-hair);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--hero-muted);
+	}
+	:where(.hero__frame) :global(.hero__media),
+	.hero__art {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+	.hero__art {
+		background: var(--hero-ground);
+	}
+	.hero__contour {
+		fill: none;
+		stroke: color-mix(in srgb, currentColor 20%, transparent);
+		stroke-width: 1px;
+		vector-effect: non-scaling-stroke;
+	}
+	.hero__caption {
+		max-width: 44em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--hero-muted);
+	}
+
+	/* A plain plate on a phone runs full width, edge to edge. */
+	@media (max-width: 767px) {
+		:where(.hero--frame-plain) .hero__figure {
+			margin-inline: calc(var(--so-container-gutter) * -1);
+		}
+		:where(.hero--frame-plain) .hero__caption {
+			padding-inline: var(--so-container-gutter);
+		}
 	}
 	@media (min-width: 768px) {
-		:where(.hero:not(.hero--layout-centered) .hero__intro) {
+		.hero {
+			padding-block: var(--so-space-3xl);
+		}
+		:where(.hero__frame) :global(.hero__media),
+		.hero__art {
+			aspect-ratio: 2 / 1;
+		}
+		:where(.hero--layout-centered) .hero__copy {
+			max-width: 44em;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.hero--layout-default) .hero__intro {
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			--hero-line: calc(var(--hero-span) + 1);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
 		}
-		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__title) {
-			grid-column: span var(--hero-split);
-			min-width: 0;
-		}
-		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__copy) {
-			grid-column: span calc(12 - var(--hero-split));
-			min-width: 0;
-		}
+		:where(.hero--layout-default) .hero__title { grid-row: 1; grid-column: 1 / var(--hero-line); }
+		:where(.hero--layout-default) .hero__copy { grid-row: 1; grid-column: var(--hero-line) / -1; }
 	}
 </style>

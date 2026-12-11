@@ -2,28 +2,33 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "A compact title for the top of an inner page: the location as a small eyebrow, the title at the start and a one-line summary in a rail beside it, ruled off below. An optional breadcrumb leads back up to Home.",
 	"category": "hero",
 	"tags": [
-		"intro",
-		"title",
-		"page header",
-		"heading",
-		"inner page",
 		"breadcrumb",
-		"breadcrumbs"
+		"breadcrumbs",
+		"heading",
+		"hotel",
+		"inner page",
+		"intro",
+		"page header",
+		"page title",
+		"property",
+		"title"
 	],
 	"icon": "heading-1",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "Alder House, River Valley",
+			"sampleDefault": true,
+			"description": "The place or section the page belongs to. Keep it to a few words."
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A title for this page",
+			"default": "Rooms at Alder House",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence that says what this page covers.",
+			"default": "Fourteen rooms in a country house above the river, each with a view of the garden or the valley.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -184,5 +189,23 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage's page opening",
+			"props": {
+				"eyebrow": "Seaward Cottage, Northumberland",
+				"heading": "The cottage and its grounds",
+				"lead": "A two-bedroom stone cottage a short walk from the beach, with a terrace and a wood-burning stove."
+			}
+		},
+		{
+			"description": "A tour operator's route page",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "Coastal walking, planned for you",
+				"lead": "Small-group routes on marked paths, with luggage carried and a guide on each day."
+			}
+		}
+	]
 }

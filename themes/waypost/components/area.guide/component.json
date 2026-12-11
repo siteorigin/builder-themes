@@ -1,16 +1,173 @@
 {
 	"componentId": "area.guide",
 	"contractVersion": 1,
-	"name": "Guide",
-	"description": "Guide: describe what this section is for, in a sentence an author choosing it would read.",
+	"name": "Area guide",
+	"description": "Nearby places as a ruled list: a kind label (Walk, Food, Beach), the place's name, a line or two of text and the distance at the end of the row, exactly as the owner supplied it. Choose Rows (heading in a rail beside one wide list) or Columns. A place can link to its own page. Use for the area around a hotel, a cottage, a development or a tour's meeting point.",
 	"category": "content",
-	"tags": [],
-	"icon": "type",
+	"tags": [
+		"area",
+		"nearby",
+		"local guide",
+		"things to do",
+		"around",
+		"neighbourhood",
+		"distances",
+		"places",
+		"attractions",
+		"walks",
+		"restaurants",
+		"getting around",
+		"what's nearby"
+	],
+	"icon": "compass",
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.name",
+		"items.kind",
+		"items.text"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "item",
+									"tag": "li",
+									"when": {
+										"$item": "name"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "kind",
+											"tag": "p",
+											"text": {
+												"$item": "kind"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-name",
+											"tag": "h3",
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$item": "link"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "link",
+											"id": "md-name-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "name"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "distance",
+											"tag": "p",
+											"text": {
+												"$item": "distance"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "text",
+											"tag": "p",
+											"text": {
+												"$item": "text"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
 	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Guide"
+			"default": "Around Alder House",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -44,11 +201,121 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
-		"body": {
-			"type": "richtext",
-			"label": "Text",
-			"default": [],
-			"codeForm": "blocks"
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A few places we send guests to, from a riverside walk to the village market.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Places",
+			"itemLabel": "Place",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Place name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"kind": {
+					"type": "string",
+					"label": "Kind",
+					"default": "",
+					"description": "A short label such as “Beach”, “Food” or “Walk”."
+				},
+				"distance": {
+					"type": "string",
+					"label": "Distance",
+					"default": "",
+					"description": "Shown exactly as written, for example “10 min walk” or “2 miles”. Leave it empty for no distance."
+				},
+				"text": {
+					"type": "string",
+					"label": "Text",
+					"default": "",
+					"multiline": true,
+					"description": "One or two lines about the place."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Makes the whole row a link to the place's own page or website."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "10 min walk",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings, in the square beside the church.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The old schoolhouse pottery",
+					"kind": "Workshop",
+					"distance": "5 min drive",
+					"text": "Short wheel-throwing sessions for beginners, and a small shop.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Heron Hill viewpoint",
+					"kind": "Walk",
+					"distance": "30 min walk",
+					"text": "A steady climb with a wide view back over the valley and the river.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The market town and station",
+					"kind": "Travel",
+					"distance": "12 min drive",
+					"text": "Shops, a pharmacy and trains to the city.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Distances are supplied by the owner and are approximate.",
+			"sampleDefault": true,
+			"description": "A small line under the list. Say where the distances come from."
 		}
 	},
 	"parts": {
@@ -57,7 +324,24 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -65,12 +349,72 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Places",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Place",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"kind": {
+			"nodeId": "kind",
+			"label": "Kind",
+			"styleControls": [
+				"textStyle",
 				"color"
 			]
 		},
-		"body": {
-			"nodeId": "body",
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"distance": {
+			"nodeId": "distance",
+			"label": "Distance",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"text": {
+			"nodeId": "text",
 			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -79,6 +423,19 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "Heading beside rows"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -96,5 +453,74 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "A holiday cottage's nearby beaches and pubs, with links",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "On the doorstep",
+				"lead": "",
+				"note": "Distances are supplied by the owner and measured on foot.",
+				"items": [
+					{
+						"name": "Portreath Beach",
+						"kind": "Beach",
+						"distance": "8 min walk",
+						"text": "A pebble bay with a small cafe at the top of the slipway.",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/beach"
+						}
+					},
+					{
+						"name": "The Harbour Inn",
+						"kind": "Food",
+						"distance": "12 min walk",
+						"text": "Fish and chips, local ale and a fire on cold evenings."
+					},
+					{
+						"name": "Headland coast path",
+						"kind": "Walk",
+						"distance": "Starts at the gate",
+						"text": "The path west along the cliffs begins at the end of the lane."
+					}
+				]
+			}
+		},
+		{
+			"description": "The neighbourhood of a new development, listed in columns",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "The neighbourhood",
+				"lead": "",
+				"note": "Distances are supplied by the developer and are approximate.",
+				"items": [
+					{
+						"name": "Quay Road promenade",
+						"kind": "Outdoors",
+						"distance": "1 min walk",
+						"text": "A paved waterfront walk along the front of the development."
+					},
+					{
+						"name": "Harbourside station",
+						"kind": "Travel",
+						"distance": "6 min walk",
+						"text": "Trains to the city and the airport."
+					},
+					{
+						"name": "Fish Quay market",
+						"kind": "Food",
+						"distance": "9 min walk",
+						"text": "Weekend stalls and a daily bakery."
+					},
+					{
+						"name": "Stonewater Primary",
+						"kind": "School",
+						"distance": "11 min walk",
+						"text": "A local primary school with its own playing field."
+					}
+				]
+			}
+		}
+	]
 }

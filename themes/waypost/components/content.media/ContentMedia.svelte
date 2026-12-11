@@ -1,8 +1,10 @@
 <script>
 	/**
-	 * Content with image, plain: a large picture, then an eyebrow, a heading, rich text, a list of check-marked points
-	 * and up to two actions (the picture after them with Image last). It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Content with image, drawn as a place story: a 4:3 picture with a small caption set in from its inner edge,
+	 * beside copy that stands on the picture's lower edge under a hairline, rather than centred against it. The copy
+	 * is a heading, reading-width text, a ruled list of points and up to two actions; the picture sits first or last.
+	 * With no picture the copy stands alone at reading width. From desktop the picture and copy share the site's grid;
+	 * below it they stack, the picture first (or last with Image last).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -12,11 +14,12 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'A quiet base beside the river',
 		headingLevel = 'h2',
 		body = [],
 		points,
 		image = { src: null, alt: '' },
+		caption = '',
 		actionLabel = '',
 		actionLink = null,
 		linkLabel = '',
@@ -32,20 +35,23 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const pictured = $derived(has(image));
 </script>
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" class={['media__image', so_o?.media]} />
+		{#if has(caption)}<figcaption class="media__caption">{caption}</figcaption>{/if}
 	</figure>
 {/snippet}
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !pictured && 'media--plain', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
+		{#if pictured && variant_layout !== 'media-end'}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
@@ -73,48 +79,199 @@
 				</div>
 			{/if}
 		</div>
-		{#if variant_layout === 'media-end'}{@render picture()}{/if}
+		{#if pictured && variant_layout === 'media-end'}{@render picture()}{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.media--tone-default) {
+	.media {
+		--media-muted: var(--so-color-muted);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		align-content: center;
 	}
-	:where(.media--tone-muted) {
+	.media:where(.media--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.media--tone-inverse) {
+	.media:where(.media--tone-inverse) {
+		--media-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Container's split: how many of twelve columns the picture takes beside the copy. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
-	 */
-	:where(.media__inner) {
+
+	/* The Container's split: how many of twelve columns the picture takes beside the copy, from desktop up. */
+	.media__inner {
 		--media-split: 7;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	@media (min-width: 768px) {
-		:where(.media__inner) {
+
+	.media__frame {
+		margin: 0;
+		min-width: 0;
+	}
+	/* 4:3, and never taller than it is wide: the picture is the place, shown whole. */
+	:where(.media__frame) :global(.media__image) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	/* The caption sits in from the picture's inner edge, under a hairline of its own. */
+	.media__caption {
+		width: min(100%, 24rem);
+		margin-block-start: var(--so-space-xs);
+		margin-inline-start: auto;
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--media-muted);
+	}
+	:where(.media--layout-media-end) .media__caption {
+		margin-inline: 0 auto;
+	}
+
+	.media__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	/* With no picture the copy stands alone at reading width. */
+	:where(.media--plain) .media__content {
+		max-width: var(--so-container-reading);
+	}
+	.media__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.media--tone-inverse) .media__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.media__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	/* The text is SoRichText's element, so it is reached through :global() from the copy column. */
+	:where(.media__content) :global(.media__body) {
+		max-width: 36rem;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+
+	/* The points: a ruled list, a check hung from the first line of each. */
+	.media__points {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		max-width: 36rem;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.media__point {
+		display: flex;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-xs);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	}
+	.media__point:where(:last-child) {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	}
+	/* One line tall, so the check stays level with the first line of a point that wraps. */
+	.media__mark {
+		display: grid;
+		place-items: center;
+		flex: none;
+		height: 1lh;
+		color: var(--so-color-brand);
+	}
+	:where(.media--tone-inverse) .media__mark {
+		color: var(--so-color-accent);
+	}
+	:where(.media__mark) :global(.so-icon) {
+		width: 1.1em;
+		height: 1.1em;
+	}
+
+	.media__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-sm) var(--so-space-lg);
+		margin-block-start: var(--so-space-xs);
+	}
+
+	/* A text link is as tall as a fingertip, as the button beside it is. */
+	:where(.media__actions) :global(.media__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
+	@media (min-width: 1024px) {
+		.media__inner {
+			--media-columns: max(2, var(--so-grid-columns));
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
+			--media-line: calc(var(--media-span) + 1);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			column-gap: var(--so-space-2xl);
+			align-items: end;
 		}
-		:where(.media__inner > .media__frame) {
-			grid-column: span var(--media-split);
-			min-width: 0;
+		.media__frame {
+			grid-row: 1;
+			grid-column: 1 / var(--media-line);
+			align-self: start;
 		}
-		:where(.media__inner > .media__content) {
-			grid-column: span calc(12 - var(--media-split));
-			min-width: 0;
+		.media__content {
+			grid-row: 1;
+			grid-column: var(--media-line) / -1;
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		}
+		/* The picture last: the copy keeps its columns, at the start. */
+		:where(.media--layout-media-end) .media__inner {
+			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
+		}
+		:where(.media--layout-media-end) .media__content {
+			grid-column: 1 / var(--media-line);
+		}
+		:where(.media--layout-media-end) .media__frame {
+			grid-column: var(--media-line) / -1;
+		}
+		/* With no picture the copy takes the start columns at reading width. */
+		:where(.media--plain) .media__content {
+			grid-column: 1 / -1;
+			padding-block-start: 0;
+			border-block-start: 0;
 		}
 	}
 </style>

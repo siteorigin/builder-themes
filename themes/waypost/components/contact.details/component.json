@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "A ruled list of ways to reach a place: telephone, email, address and reception hours, each with its label over or beside its value and a real link where it has one, with a heading rail and an optional action. There is no form.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -18,8 +18,9 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Alder House",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
@@ -63,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on the best way to reach you and how soon you reply.",
+			"default": "Reception answers the telephone from 7am to 10pm. Emails are read every day and answered within two working days.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -76,7 +77,8 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "mail"
+					"default": "mail",
+					"description": "Optional. A small icon at the start of the row."
 				},
 				"label": {
 					"type": "string",
@@ -102,27 +104,27 @@
 					"id": "item-1",
 					"icon": "mail",
 					"label": "Email",
-					"value": "hello@example.com",
+					"value": "reservations@alderhouse.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "reservations@alderhouse.example"
 					}
 				},
 				{
 					"id": "item-2",
 					"icon": "phone",
-					"label": "Phone",
-					"value": "+1 555 0134",
+					"label": "Telephone",
+					"value": "+44 1632 960018",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "+441632960018"
 					}
 				},
 				{
 					"id": "item-3",
 					"icon": "map-pin",
 					"label": "Address",
-					"value": "Street address, Town",
+					"value": "Alder House, Mill Lane, Ashby Vale",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -131,8 +133,8 @@
 				{
 					"id": "item-4",
 					"icon": "clock",
-					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
+					"label": "Reception",
+					"value": "Daily, 7am to 10pm",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -336,26 +338,20 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "Contact list",
+			"label": "Contact rows",
 			"styleControls": [
-				"gap",
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns"
+				"rowGap"
 			]
 		},
 		"method": {
 			"nodeId": "method",
-			"label": "Contact method",
+			"label": "Contact row",
 			"styleControls": [
 				"background",
 				"border",
-				"radius",
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"columnGap"
 			],
 			"list": "items"
 		},
@@ -388,5 +384,61 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage's owner contact",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Ask the owners",
+				"items": [
+					{
+						"icon": "phone",
+						"label": "Mobile",
+						"value": "+44 7700 900123",
+						"link": {
+							"type": "tel",
+							"target": "+447700900123"
+						}
+					},
+					{
+						"icon": "mail",
+						"label": "Email",
+						"value": "stay@seaward.example",
+						"link": {
+							"type": "email",
+							"target": "stay@seaward.example"
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "An estate agent's office",
+			"props": {
+				"eyebrow": "Harbour & Hill Property",
+				"heading": "Visit the office",
+				"items": [
+					{
+						"icon": "map-pin",
+						"label": "Office",
+						"value": "4 Quay Street, Harbour Town",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"icon": "clock",
+						"label": "Open",
+						"value": "Monday to Saturday, 9am to 5.30pm",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

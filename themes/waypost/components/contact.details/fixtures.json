@@ -171,5 +171,100 @@
 			},
 			"items": []
 		}
+	},
+	"action": {
+		"props": {
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ألدر هاوس",
+			"heading": "بيانات التواصل",
+			"lead": "يرد الاستقبال على الهاتف من السابعة صباحا حتى العاشرة مساء.",
+			"items": [
+				{
+					"id": "a",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+44 1632 960018",
+					"link": {
+						"type": "tel",
+						"target": "+441632960018"
+					}
+				},
+				{
+					"id": "b",
+					"icon": "mail",
+					"label": "البريد الإلكتروني",
+					"value": "reservations@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "reservations@alderhouse.example"
+					}
+				},
+				{
+					"id": "c",
+					"icon": "map-pin",
+					"label": "العنوان",
+					"value": "ألدر هاوس، ميل لين",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "n0",
+					"icon": "",
+					"label": "Email",
+					"value": "reservations@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "reservations@alderhouse.example"
+					}
+				},
+				{
+					"id": "n1",
+					"icon": "",
+					"label": "Telephone",
+					"value": "+44 1632 960018",
+					"link": {
+						"type": "tel",
+						"target": "+441632960018"
+					}
+				},
+				{
+					"id": "n2",
+					"icon": "",
+					"label": "Address",
+					"value": "Alder House, Mill Lane, Ashby Vale",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n3",
+					"icon": "",
+					"label": "Reception",
+					"value": "Daily, 7am to 10pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

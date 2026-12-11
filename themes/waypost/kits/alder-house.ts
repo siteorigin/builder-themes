@@ -1,0 +1,296 @@
+/**
+ * The Alder House kit: a boutique country-house hotel (fictional). Home leads with the house in its valley and its
+ * facts; Rooms lists the room types, each with a page of its own; Experiences, Gallery and Location give the
+ * rest of the picture; Book is an honest request for availability, with the practical answers beside it.
+ *
+ * Route plan: / Home · /rooms/ Rooms (a page listing the `rooms` collection) · /rooms/<room>/ each room ·
+ * /experiences/ · /gallery/ · /location/ · /book/ Book (the page every room's request button goes to).
+ * No booking engine is connected: the Book page offers a provider link only once the owner supplies one, and until
+ * then a request form that says it does not confirm a stay.
+ */
+import type { SiteKit } from '@catalogue/content';
+import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { listFrom, listing, listingFields } from './shared';
+
+const RATE = 'Illustrative rate';
+
+const ROOMS = [
+  listing(
+    {
+      title: 'Valley Room',
+      slug: 'valley-room',
+      kicker: 'First floor, valley side',
+      excerpt: 'A calm double on the valley side, with a window seat over the alders and the river beyond.',
+      image: 'alder-valley-1',
+      card: ['Sleeps 2', 'King bed', '28 m²'],
+      price: 'From £165 a night',
+      priceNote: RATE,
+      facts: [['Sleeps', '2 adults'], ['Bed', 'King, 180 cm'], ['Size', '28 m²'], ['Outlook', 'River valley']],
+      gallery: ['alder-valley-1', 'alder-valley-2', 'alder-valley-3'],
+      body: [
+        'The Valley Room is the quietest on the first floor. The bed faces the window, and the window seat is deep enough to read in with a cup of tea.',
+        'The bathroom has a walk-in shower and a deep bath. Breakfast is served in the dining room downstairs from half past seven.'
+      ],
+      extra: { details: ['- King bed with linen from a local mill', '- Window seat over the valley', '- Bath and walk-in shower', '- Tea tray and a small kettle', '- Wi-Fi throughout the house'].join('\n') }
+    },
+    0
+  ),
+  listing(
+    {
+      title: 'Loft Suite',
+      slug: 'loft-suite',
+      kicker: 'Top floor, two rooms',
+      excerpt: 'Two rooms under the old roof beams: a bedroom, a sitting area and a view down the whole valley.',
+      image: 'alder-loft-1',
+      card: ['Sleeps 3', 'King and single', '42 m²'],
+      price: 'From £245 a night',
+      priceNote: RATE,
+      facts: [['Sleeps', '2 adults and 1 child'], ['Beds', 'King and a single'], ['Size', '42 m²'], ['Outlook', 'Valley and hills']],
+      gallery: ['alder-loft-1', 'alder-loft-2', 'alder-loft-3'],
+      body: [
+        'The Loft Suite is the largest room in the house. The bedroom and the sitting area sit under original timber beams, with a roof window above the bed.',
+        'The stairs to the top floor are steep, so the suite is not suitable for guests who cannot manage a flight of stairs. Please ask if you need a different room.'
+      ],
+      extra: { details: ['- King bed and a single day bed', '- Separate sitting area', '- Roof window above the bed', '- Bath with a shower over', '- Stairs only: no lift to the top floor'].join('\n') }
+    },
+    1
+  ),
+  listing(
+    {
+      title: 'Garden Room',
+      slug: 'garden-room',
+      kicker: 'Ground floor, garden side',
+      excerpt: 'A ground-floor room with its own door to the walled garden and a bed that can be made up as two singles.',
+      image: 'alder-garden-room-1',
+      card: ['Sleeps 2', 'Twin or super-king', '24 m²'],
+      price: 'From £145 a night',
+      priceNote: RATE,
+      facts: [['Sleeps', '2 adults'], ['Bed', 'Twin or super-king'], ['Size', '24 m²'], ['Access', 'Ground floor, step-free']],
+      gallery: ['alder-garden-room-1', 'alder-garden-room-2', 'alder-garden-room-3'],
+      body: [
+        'The Garden Room is on the ground floor and opens straight onto the walled garden. The bed is made up as a super-king or as two singles: please say which when you ask.',
+        'There is one shallow step at the garden door and none inside the house.'
+      ],
+      extra: { details: ['- Twin or super-king bed, as you ask', '- Own door to the garden', '- Walk-in shower', '- Tea tray', '- Step-free from the car park to the room'].join('\n') }
+    },
+    2
+  ),
+  listing(
+    {
+      title: 'Gatehouse Room',
+      slug: 'gatehouse-room',
+      kicker: 'Separate building',
+      excerpt: 'A small double in the old gatehouse, across the courtyard from the main house.',
+      image: 'alder-gatehouse-1',
+      card: ['Sleeps 2', 'Double bed', '22 m²'],
+      price: 'From £135 a night',
+      priceNote: RATE,
+      facts: [['Sleeps', '2 adults'], ['Bed', 'Double'], ['Size', '22 m²'], ['Where', 'Gatehouse, across the courtyard']],
+      gallery: ['alder-gatehouse-1', 'alder-gatehouse-2'],
+      body: ['The Gatehouse Room is our smallest, and the only room outside the main house. Breakfast and the lounge are a short walk across the courtyard.'],
+      extra: { details: ['- Double bed', '- Shower room', '- Tea tray', '- Breakfast in the main house'].join('\n') }
+    },
+    3
+  )
+];
+
+export const ALDER_HOUSE_KIT: SiteKit = siteKit(
+  {
+    id: 'alder-house',
+    name: 'Alder House',
+    description: 'A boutique hotel: the house and its valley first, rooms with their facts, experiences, a gallery, the location and an honest request for availability.',
+    siteTypes: ['hospitality'],
+    tags: ['hotel', 'boutique hotel', 'country house', 'rooms', 'guest house', 'bed and breakfast'],
+    siteDescription: '{siteName} is a small country-house hotel in a river valley. See the rooms, the house and how to ask about a stay.',
+    variation: 'countryside',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        b.place('hero.panorama', {
+          eyebrow: 'A country-house hotel in the river valley',
+          heading: 'A quiet house beside the river',
+          headingLevel: 'h1',
+          lead: 'Fourteen rooms in an old stone house, a walled garden and breakfast at a long oak table. Stay a night, or stay the week.',
+          image: sampleImage('alder-hero'),
+          primaryLabel: 'Request availability',
+          primaryLink: pageLink('book'),
+          secondaryLabel: 'See the rooms',
+          secondaryLink: pageLink('rooms'),
+          note: 'A request is not a confirmed booking. We reply within a day.'
+        }),
+        b.place('facts.band', {
+          label: 'At a glance',
+          items: [
+            { id: 'a1', label: 'Rooms', value: '14', icon: 'bed' },
+            { id: 'a2', label: 'Check-in', value: 'From 3pm', icon: 'key' },
+            { id: 'a3', label: 'Check-out', value: 'By 11am', icon: 'clock' },
+            { id: 'a4', label: 'Setting', value: 'River valley', icon: 'mountain' }
+          ],
+          note: ''
+        }, { variant: { layout: 'overlap' } }),
+        b.place('content.media', {
+          eyebrow: 'The house',
+          heading: 'Slow mornings, long evenings, and a garden to walk in',
+          body: ['Alder House was a river-keeper’s home before it was a hotel. The walls are two feet thick, the floors slope a little, and every room looks out at something green.', 'There is a wood stove in the lounge, a long table in the breakfast room and a walled garden that is open all day.'],
+          points: [{ text: 'Breakfast cooked to order, from half past seven' }, { text: 'A wood stove and books in the lounge' }, { text: 'Dogs welcome in the Garden Room and the Gatehouse' }],
+          image: sampleImage('alder-garden'),
+          actionLabel: 'About the location',
+          actionLink: pageLink('location'),
+          linkLabel: '',
+          link: { type: 'none', target: '' }
+        }, { variant: { layout: 'media-end' } }),
+        listFrom(
+          b,
+          b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'Every room has its own page with its facts and pictures. Rates shown are illustrative.', columns: '2', cardCue: 'View the room' }, { variant: { tone: 'muted' } }),
+          'rooms'
+        ),
+        b.place('content.media', {
+          eyebrow: 'Experiences',
+          heading: 'Things to do from the front door',
+          body: ['We can arrange a morning on the river, an evening stargazing, a market breakfast or an afternoon at the pottery. Ask when you request your dates.'],
+          points: [],
+          image: sampleImage('alder-exp-river'),
+          actionLabel: 'See the experiences',
+          actionLink: pageLink('experiences'),
+          linkLabel: '',
+          link: { type: 'none', target: '' }
+        }),
+        b.place('booking.panel', {
+          eyebrow: 'Stay with us',
+          heading: 'Tell us when you would like to come',
+          lead: 'We will reply with what is available and the rate for your dates.',
+          primaryLabel: 'Request availability',
+          primaryLink: pageLink('book'),
+          secondaryLabel: '',
+          details: [{ id: 'd1', label: 'Check-in', value: 'From 3pm' }, { id: 'd2', label: 'Check-out', value: 'By 11am' }, { id: 'd3', label: 'Breakfast', value: 'Included in the rate' }],
+          phone: '',
+          email: '',
+          note: 'A request is not a confirmed booking.'
+        })
+      ]),
+      kitPage({ key: 'rooms', title: 'Rooms', route: '/rooms/', description: 'The rooms at {siteName}: what each one has, how many it sleeps and what it looks onto.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h1', lead: 'The rate shown is illustrative and includes breakfast. The page for each room has its pictures and what it has.', showBreadcrumbs: false }),
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', columns: '2', cardCue: 'View the room' }, { variant: { layout: 'rows' } }), 'rooms'),
+        b.place('notice.status', { kind: 'illustrative', label: 'Rates', text: 'Rates are illustrative. We confirm the rate for your dates when you ask.', updated: '', linkLabel: 'Request availability', link: pageLink('book') }),
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
+      ]),
+      kitPage({ key: 'experiences', title: 'Experiences', route: '/experiences/', description: 'What guests of {siteName} can arrange: the river, the market, the night sky and the pottery.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Experiences', heading: 'Four ways to spend a day', headingLevel: 'h1', lead: 'Each is arranged for the guests of the house. Ask when you request your dates and we will tell you what runs when.', showBreadcrumbs: false }),
+        b.place('content.media', { eyebrow: 'On the water', heading: 'A morning on the river', body: ['A guide takes up to six guests along the quiet stretch below the house in a canoe. You do not need experience, and we supply buoyancy aids.'], points: [{ text: 'About three hours' }, { text: 'Up to six guests' }, { text: 'Not suitable for non-swimmers' }], image: sampleImage('alder-exp-river'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }),
+        b.place('content.media', { eyebrow: 'In the village', heading: 'Breakfast at the market', body: ['On market mornings we walk guests into the village for coffee and pastries from the stalls, then carry the shopping back.'], points: [{ text: 'Market mornings only' }, { text: 'A ten-minute walk each way' }], image: sampleImage('alder-exp-market'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } }),
+        b.place('content.media', { eyebrow: 'After dark', heading: 'An evening under the stars', body: ['The valley is far from street lights. On clear nights we lay out rugs on the lawn, hand round blankets and point out what is overhead.'], points: [{ text: 'Clear nights only' }, { text: 'Blankets and hot drinks provided' }], image: sampleImage('alder-exp-stars'), actionLabel: '', link: { type: 'none', target: '' }, linkLabel: '' }),
+        b.place('content.media', { eyebrow: 'Making', heading: 'An afternoon at the pottery', body: ['A potter in the next village runs a small afternoon class for guests: you throw one bowl, and she fires and posts it to you.'], points: [{ text: 'About two hours' }, { text: 'Small groups, booked in advance' }], image: sampleImage('alder-exp-pottery'), actionLabel: 'Ask about experiences', actionLink: pageLink('book'), link: { type: 'none', target: '' }, linkLabel: '' }, { variant: { layout: 'media-end', tone: 'muted' } })
+      ]),
+      kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of the house, the garden and the rooms at {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Gallery', heading: 'The house and its garden', headingLevel: 'h1', lead: 'Pictures are illustrative samples. A hotel would show its own.', showBreadcrumbs: false }),
+        b.place('media.gallery', {
+          eyebrow: '', heading: '', lead: '',
+          images: [
+            { id: 'g1', image: sampleImage('alder-hero'), caption: 'The house from the valley', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g2', image: sampleImage('alder-garden'), caption: 'The walled garden', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g3', image: sampleImage('alder-lounge'), caption: 'The lounge', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g4', image: sampleImage('alder-dining'), caption: 'The breakfast room', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g5', image: sampleImage('alder-valley-1'), caption: 'Valley Room', action: 'image', link: { type: 'none', target: '' } },
+            { id: 'g6', image: sampleImage('alder-loft-2'), caption: 'Loft Suite', action: 'image', link: { type: 'none', target: '' } }
+          ]
+        })
+      ]),
+      kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'How to reach {siteName} and what is nearby.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Location', heading: 'Finding the house', headingLevel: 'h1', lead: 'In a river valley, at the end of a lane. Arrival details are written down here so you never need to call to find us.', showBreadcrumbs: false }),
+        b.place('place.arrival', {
+          eyebrow: 'Arrival',
+          heading: 'How to get here',
+          headingLevel: 'h2',
+          lead: '',
+          address: 'Alder House\nRiver Lane\nThe Valley',
+          items: [
+            { id: 'p1', label: 'By road', text: 'Follow the signs for the village, then the lane beside the church to the end. Parking is free and beside the house.' },
+            { id: 'p2', label: 'By train', text: 'The nearest station is in the market town. We can arrange a taxi from there: ask when you request your dates.' },
+            { id: 'p3', label: 'On foot', text: 'A footpath leads from the village along the river to the garden gate.' }
+          ],
+          directionsLabel: '', directionsLink: { type: 'none', target: '' }, mapNote: 'The address and directions are written out above: no map is needed to read them.', caption: ''
+        }),
+        b.place('area.guide', {
+          eyebrow: 'Nearby', heading: 'Within reach of the house', headingLevel: 'h2', lead: 'Distances are as the house gives them, from the front door.',
+          items: [
+            { id: 'n1', name: 'The village market', kind: 'Market', distance: '10 min walk', text: 'Stalls on Thursday and Saturday mornings.', link: { type: 'none', target: '' } },
+            { id: 'n2', name: 'The river path', kind: 'Walk', distance: 'From the garden gate', text: 'A flat path along the water, good for an hour before breakfast.', link: { type: 'none', target: '' } },
+            { id: 'n3', name: 'The market town', kind: 'Town', distance: '20 min by car', text: 'Shops, the station and a cinema.', link: { type: 'none', target: '' } }
+          ],
+          note: 'Distances are owner-supplied.'
+        }, { variant: { tone: 'muted' } })
+      ]),
+      kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask {siteName} about your dates.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Book', heading: 'Ask about your dates', headingLevel: 'h1', lead: 'This is a request, not a booking. We reply within a day with what is available and the rate, and confirm once we have agreed the details.', showBreadcrumbs: false }),
+        b.place('contact.form', {
+          eyebrow: '', heading: 'Request availability', lead: 'The more you tell us, the better we can answer.',
+          fields: [
+            { id: 'f1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
+            { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
+            { id: 'f3', label: 'Arrival', name: 'arrival', type: 'date', required: true, placeholder: '', hint: '' },
+            { id: 'f4', label: 'Departure', name: 'departure', type: 'date', required: true, placeholder: '', hint: '' },
+            { id: 'f5', label: 'Guests', name: 'guests', type: 'number', required: true, placeholder: '', hint: 'Adults and children together', minNumber: '1', maxNumber: '6' },
+            { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'A room you prefer, access needs or dogs' }
+          ],
+          endpoint: '', accessKey: '', submitLabel: 'Send request', successMessage: 'Thank you. We will reply within a day. Your request is not yet a booking.', errorMessage: 'Sorry, your request was not sent. Please try again.'
+        }),
+        b.place('faq.list', {
+          eyebrow: 'Practical', heading: 'Before you ask', headingLevel: 'h2', lead: '',
+          items: [
+            { id: 'q1', question: 'When can we arrive and leave?', answer: ['Check-in is from 3pm and check-out is by 11am. If you will arrive later, tell us and we will leave the door open.'] },
+            { id: 'q2', question: 'Is breakfast included?', answer: ['Yes. It is cooked to order in the breakfast room from half past seven until half past nine.'] },
+            { id: 'q3', question: 'Do you take dogs?', answer: ['Dogs are welcome in the Garden Room and the Gatehouse Room, by arrangement. Please tell us when you ask.'] },
+            { id: 'q4', question: 'Is there parking?', answer: ['Yes, free and beside the house.'] },
+            { id: 'q5', question: 'Can you cater for dietary needs?', answer: ['We can for most. Tell us when you ask, so the kitchen can plan.'] },
+            { id: 'q6', question: 'Is the house accessible?', answer: ['The Garden Room is on the ground floor with step-free access from the car park. The Loft Suite is up a steep stair. Tell us what you need and we will say which room suits.'] },
+            { id: 'q7', question: 'What if we need to change our dates?', answer: ['Write to us as early as you can. We confirm the terms for your stay when we agree the booking.'] }
+          ],
+          structuredData: false
+        }, { variant: { tone: 'muted' } })
+      ])
+    ],
+    collections: [
+      {
+        key: 'rooms',
+        settings: {
+          name: 'Rooms',
+          singularName: 'Room',
+          route: '/rooms/',
+          kind: 'structured',
+          pages: { detail: true, archive: false },
+          fields: listingFields({ details: { type: 'richtext', label: 'What is in the room', default: [] } })
+        },
+        entryLayout: 'stay',
+        entries: ROOMS
+      }
+    ]
+  },
+  {
+    header: (b) => [
+      b.place('shell.header', {
+        siteName: '{siteName}',
+        links: [
+          { id: 'h1', label: 'Rooms', link: pageLink('rooms'), sub: false },
+          { id: 'h2', label: 'Experiences', link: pageLink('experiences'), sub: false },
+          { id: 'h3', label: 'Gallery', link: pageLink('gallery'), sub: false },
+          { id: 'h4', label: 'Location', link: pageLink('location'), sub: false }
+        ],
+        ctaLabel: 'Request availability',
+        ctaLink: pageLink('book')
+      })
+    ],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: 'A country-house hotel in a river valley.',
+        links: [
+          { id: 'f1', label: 'Rooms', link: pageLink('rooms'), column: '1' },
+          { id: 'f2', label: 'Experiences', link: pageLink('experiences'), column: '1' },
+          { id: 'f3', label: 'Gallery', link: pageLink('gallery'), column: '1' },
+          { id: 'f4', label: 'Location', link: pageLink('location'), column: '1' },
+          { id: 'f5', label: 'Book', link: pageLink('book'), column: '1' }
+        ],
+        copyright: '© {year} {siteName}.'
+      })
+    ]
+  }
+);

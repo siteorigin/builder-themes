@@ -129,22 +129,138 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.shop-search--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--shop-search-muted: var(--so-color-muted);
+		--shop-search-accent: var(--so-color-brand);
+		--shop-search-rule: var(--so-color-border);
 	}
 	:where(.shop-search--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--shop-search-muted: var(--so-color-muted);
+		--shop-search-accent: var(--so-color-brand);
+		--shop-search-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	:where(.shop-search--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--shop-search-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--shop-search-accent: var(--so-color-accent);
+		--shop-search-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+	}
+
+	.shop-search {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
+	.shop-search__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.shop-search__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--shop-search-accent);
+	}
+	.shop-search__heading {
+		max-width: 20ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.shop-search__lead {
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--shop-search-muted);
+	}
+
+	/* A ruled-top grid of cards: two across on a phone, three on a tablet, as the layout says from there. */
+	.shop-search__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-md);
+		margin: var(--so-space-md) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 768px) {
+		.shop-search__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		:where(.shop-search--layout-two-columns) .shop-search__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.shop-search--layout-four-columns) .shop-search__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.shop-search__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: var(--so-container-reading);
+		margin-block-start: var(--so-space-sm);
+	}
+	.shop-search__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--shop-search-muted);
+	}
+	.shop-search__field {
+		min-height: 48px;
+		margin: 0;
+		padding-block: 0;
+		padding-inline: var(--so-space-md);
+		border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		font: inherit;
+		/* design-lint-allow literal-font-size: at least 16px, so phones do not zoom in when the box is tapped */
+		font-size: max(var(--so-text-body-size), 16px);
+	}
+	.shop-search__suggestions {
+		display: flex;
+		flex-direction: column;
+		max-width: var(--so-container-reading);
+		margin: var(--so-space-sm) 0 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--shop-search-rule);
+	}
+	.shop-search__suggestions li {
+		border-block-end: 1px solid var(--shop-search-rule);
+	}
+	:where(.shop-search__suggestions) a {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
 	}
 </style>

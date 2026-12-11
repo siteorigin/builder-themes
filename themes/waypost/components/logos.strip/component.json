@@ -2,26 +2,28 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Logo strip",
-	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. Logos without an image show the name as a wordmark.",
+	"description": "A ruled strip of logos for an owner who really has them: local partners, memberships, stockists or the places guests are sent to. A short label hangs from a rule at the start and the logos sit in hairline-divided cells in one grey at one height; a name without a logo shows as a wordmark. Choose a wrapping row or one row that scrolls. It never moves. Leave it out if there is nothing true to show.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
-		"clients",
 		"partners",
-		"brands",
-		"trusted by",
-		"press",
+		"memberships",
 		"stockists",
-		"ticker",
-		"marquee"
+		"affiliations",
+		"local partners",
+		"brands",
+		"wordmarks",
+		"supporters",
+		"accreditations"
 	],
 	"icon": "gallery-horizontal",
 	"properties": {
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Names we work with",
-			"sampleDefault": true
+			"default": "Local partners we send guests to",
+			"sampleDefault": true,
+			"description": "A short label for who these are and why they are here. State only what is true."
 		},
 		"logos": {
 			"type": "list",
@@ -31,7 +33,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Company",
+					"default": "Partner name",
 					"sampleDefault": true
 				},
 				"logo": {
@@ -46,7 +48,7 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Valley Walks",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -54,7 +56,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Heron Cycles",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -62,7 +64,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
+					"name": "Millstream Bakery",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -70,7 +72,7 @@
 				},
 				{
 					"id": "item-4",
-					"name": "Fourth logo",
+					"name": "Aldermoor Taxis",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -78,7 +80,7 @@
 				},
 				{
 					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Stonebridge Kitchen",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -88,36 +90,6 @@
 			"max": 12,
 			"titleField": "name",
 			"sampleDefault": true
-		},
-		"speed": {
-			"type": "enum",
-			"label": "Ticker speed",
-			"default": "standard",
-			"options": [
-				{
-					"value": "slow",
-					"label": "Slow"
-				},
-				{
-					"value": "standard",
-					"label": "Standard"
-				}
-			]
-		},
-		"direction": {
-			"type": "enum",
-			"label": "Ticker direction",
-			"default": "start",
-			"options": [
-				{
-					"value": "start",
-					"label": "Toward the start"
-				},
-				{
-					"value": "end",
-					"label": "Toward the end"
-				}
-			]
 		}
 	},
 	"copyFields": [
@@ -252,12 +224,57 @@
 			"default": "wrap",
 			"options": {
 				"wrap": {
-					"label": "Wrapping row"
+					"label": "Wrapping rows of cells"
 				},
-				"ticker": {
-					"label": "Ticker"
+				"row": {
+					"label": "One row, scrolls on narrow screens"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Memberships a holiday cottage really holds, in one row",
+			"variants": {
+				"layout": "row"
+			},
+			"props": {
+				"heading": "Member of",
+				"logos": [
+					{
+						"name": "Coastal Cottages Association"
+					},
+					{
+						"name": "Cornish Walking Network"
+					},
+					{
+						"name": "Green Stays Scheme"
+					}
+				]
+			}
+		},
+		{
+			"description": "Stockists for a development's showroom, on a soft ground",
+			"variants": {
+				"tone": "muted"
+			},
+			"props": {
+				"heading": "Our showroom partners",
+				"logos": [
+					{
+						"name": "Quay Kitchens"
+					},
+					{
+						"name": "Harbour Flooring"
+					},
+					{
+						"name": "Stonewater Lighting"
+					},
+					{
+						"name": "Tideline Bathrooms"
+					}
+				]
+			}
+		}
+	]
 }

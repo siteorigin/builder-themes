@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "The site’s header on every page: an opaque bar with the site name in the display face (and an optional line of place), the navigation links with a bar marking the current page (a link can hold a submenu), one action that stays beside the menu button on a phone, an optional search link, and an optional notice for a closure, holiday hours or an announcement.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -21,6 +21,13 @@
 			"label": "Site name",
 			"default": "Site name",
 			"sampleDefault": true
+		},
+		"descriptor": {
+			"type": "string",
+			"label": "Place line",
+			"default": "",
+			"maxLength": 48,
+			"description": "An optional short line under the site name, such as the town, the valley or the kind of stay."
 		},
 		"logo": {
 			"type": "image",
@@ -216,6 +223,18 @@
 				"fontFamily",
 				"fontSize",
 				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"descriptor": {
+			"nodeId": "descriptor",
+			"label": "Place line",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
 				"textTransform",
 				"letterSpacing",
 				"color"

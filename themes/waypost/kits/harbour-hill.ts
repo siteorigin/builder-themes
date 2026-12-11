@@ -1,0 +1,314 @@
+/**
+ * The Harbour & Hill Property kit: a small independent estate agent (fictional) in a harbour town and the hills above it.
+ * Home leads with the places it covers and its properties; Properties lists all six with price, area, type, size and
+ * status on every card (a sold property stays, plainly marked); each property has a page with its facts, floorplan and
+ * pictures and a request to view; Sell with us explains four steps; Team introduces the two agents; Contact is the
+ * request to view or to talk about selling.
+ *
+ * Route plan: / · /properties/ Properties (a page listing the `properties` collection) · /properties/<property>/ each
+ * property · /sell/ Sell with us · /team/ · /contact/ Contact (key `book`: every property's viewing button goes there).
+ * It is not a feed: no "new" or "just listed" claim is made, and every price is illustrative.
+ */
+import type { SiteKit } from '@catalogue/content';
+import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { listFrom, listing, listingFields, pictureList, pictures } from './shared';
+
+const NONE = { type: 'none', target: '' };
+const NOTE = 'Illustrative guide price';
+
+const PROPERTIES = [
+  listing(
+    {
+      title: 'Quay Cottage',
+      slug: 'quay-cottage',
+      kicker: 'Harbour, terraced cottage',
+      excerpt: 'A stone cottage on the quay with a blue front door, beams in the sitting room and a view of the boats.',
+      image: 'hh-p1-1',
+      card: ['2 bedrooms', '1 bathroom', '82 m²'],
+      price: 'Guide price £395,000',
+      priceNote: NOTE,
+      status: 'Available',
+      facts: [['Type', 'Terraced cottage'], ['Bedrooms', '2'], ['Bathrooms', '1'], ['Floor area', '82 m²'], ['Tenure', 'Freehold']],
+      gallery: ['hh-p1-1', 'hh-p1-2', 'hh-p1-3'],
+      body: ['Quay Cottage is one of a short terrace of fishermen’s houses facing the harbour. The ground floor has a sitting room with a fireplace and a small kitchen. Two bedrooms and a bathroom are upstairs.', 'There is no parking at the house; there is a public car park a two-minute walk away.']
+    },
+    0
+  ),
+  listing(
+    {
+      title: 'Hillside Villa',
+      slug: 'hillside-villa',
+      kicker: 'Hill, detached house',
+      excerpt: 'A detached stone villa on a tree-lined hill, with a long kitchen, garden doors and four bedrooms.',
+      image: 'hh-p2-1',
+      card: ['4 bedrooms', '3 bathrooms', '188 m²'],
+      price: 'Guide price £925,000',
+      priceNote: NOTE,
+      status: 'Available',
+      facts: [['Type', 'Detached house'], ['Bedrooms', '4'], ['Bathrooms', '3'], ['Floor area', '188 m²'], ['Tenure', 'Freehold']],
+      gallery: ['hh-p2-1', 'hh-p2-2', 'hh-p2-3'],
+      body: ['Hillside Villa stands in a mature garden at the top of the hill, with a gravel drive and space for two cars. The ground floor is built around a long kitchen and dining room that opens through garden doors.', 'The principal bedroom has a bay window over the hill gardens. The floorplan is below.'],
+      extra: { plans: pictures([['hh-plan-p2', 'Hillside Villa, all floors']]) }
+    },
+    1
+  ),
+  listing(
+    {
+      title: 'Harbour Apartment',
+      slug: 'harbour-apartment',
+      kicker: 'Harbour, apartment',
+      excerpt: 'A modern two-bedroom apartment with a balcony over the harbour roofs.',
+      image: 'hh-p3-1',
+      card: ['2 bedrooms', '1 bathroom', '74 m²'],
+      price: 'Guide price £340,000',
+      priceNote: NOTE,
+      status: 'Under offer',
+      facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Bathrooms', '1'], ['Floor area', '74 m²'], ['Tenure', 'Leasehold']],
+      gallery: ['hh-p3-1', 'hh-p3-2', 'hh-p3-3'],
+      body: ['An open-plan living room opens to a balcony that looks over the harbour. The building has a lift and secure entry.']
+    },
+    2
+  ),
+  listing(
+    {
+      title: 'Mill House',
+      slug: 'mill-house',
+      kicker: 'Village, converted mill',
+      excerpt: 'A converted stone mill beside a stream, with a double-height living space and a stone fireplace.',
+      image: 'hh-p4-1',
+      card: ['5 bedrooms', '3 bathrooms', '240 m²'],
+      price: 'Guide price £1,150,000',
+      priceNote: NOTE,
+      status: 'Available',
+      facts: [['Type', 'Converted mill'], ['Bedrooms', '5'], ['Bathrooms', '3'], ['Floor area', '240 m²'], ['Tenure', 'Freehold']],
+      gallery: ['hh-p4-1', 'hh-p4-2', 'hh-p4-3'],
+      body: ['The mill keeps its arched windows and its beams. The living space rises through two floors, and the bedrooms look onto the stream.']
+    },
+    3
+  ),
+  listing(
+    {
+      title: 'Orchard House',
+      slug: 'orchard-house',
+      kicker: 'Hill, contemporary house',
+      excerpt: 'A single-storey house with a green roof, an open-plan kitchen and sliding doors to the orchard.',
+      image: 'hh-p6-1',
+      card: ['3 bedrooms', '2 bathrooms', '165 m²'],
+      price: 'Guide price £780,000',
+      priceNote: NOTE,
+      status: 'Available',
+      facts: [['Type', 'Detached bungalow'], ['Bedrooms', '3'], ['Bathrooms', '2'], ['Floor area', '165 m²'], ['Tenure', 'Freehold']],
+      gallery: ['hh-p6-1', 'hh-p6-2', 'hh-p6-3'],
+      body: ['Orchard House is on one level, with an open-plan kitchen and living space that looks to the orchard.']
+    },
+    4
+  ),
+  listing(
+    {
+      title: 'Chapel Row',
+      slug: 'chapel-row',
+      kicker: 'Village, terraced house',
+      excerpt: 'A bright three-bedroom terrace on a sloping street, with a small yard behind.',
+      image: 'hh-p5-1',
+      card: ['3 bedrooms', '1 bathroom', '110 m²'],
+      price: '',
+      priceNote: '',
+      status: 'Sold',
+      facts: [['Type', 'Terraced house'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Floor area', '110 m²']],
+      gallery: ['hh-p5-1', 'hh-p5-2', 'hh-p5-3'],
+      body: ['A sold example from our recent work: a three-bedroom terrace with a bright kitchen and a small yard.']
+    },
+    5
+  )
+];
+
+export const HARBOUR_HILL_KIT: SiteKit = siteKit(
+  {
+    id: 'harbour-hill',
+    name: 'Harbour & Hill Property',
+    description: 'An estate agent: properties with price, area, type and status on every card, floorplans beside the pictures, a request to view, and a calm editorial feel instead of a feed.',
+    siteTypes: ['business'],
+    tags: ['estate agent', 'real estate', 'property', 'homes for sale', 'listings', 'letting', 'agent'],
+    siteDescription: '{siteName} is an independent estate agent for the harbour, the hill and the village. See the properties and book a viewing.',
+    variation: 'city',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        b.place('hero.panorama', {
+          eyebrow: 'Independent estate agents',
+          heading: 'Homes in the harbour town and the hills above it',
+          headingLevel: 'h1',
+          lead: 'We sell a small number of properties at a time, and know each of them well.',
+          image: sampleImage('hh-hero'),
+          primaryLabel: 'See the properties',
+          primaryLink: pageLink('properties'),
+          secondaryLabel: 'Book a viewing',
+          secondaryLink: pageLink('book'),
+          note: ''
+        }),
+        b.place(
+          'facts.band',
+          {
+            label: 'Where we work',
+            items: [
+              { id: 'a1', label: 'Areas', value: 'Harbour, Hill, Village', icon: 'map-pin' },
+              { id: 'a2', label: 'Agents', value: '2', icon: 'users' },
+              { id: 'a3', label: 'Viewings', value: 'By appointment', icon: 'calendar' }
+            ],
+            note: ''
+          },
+          { variant: { layout: 'overlap', tone: 'sand' } }
+        ),
+        listFrom(
+          b,
+          b.place('listing.cards', { eyebrow: 'Properties', heading: 'Six properties', headingLevel: 'h2', lead: 'Guide prices are illustrative. Each page has the full facts and the floorplan where we have one.', columns: '3', cardCue: 'View the property' }),
+          'properties',
+          { limit: 6 }
+        ),
+        b.place(
+          'content.pages',
+          {
+            eyebrow: 'The areas',
+            heading: 'Know the street before you view it',
+            headingLevel: 'h2',
+            lead: '',
+            items: [
+              { id: 'ar1', pageLink: pageLink('properties'), title: 'Harbour', description: 'Quayside cottages and modern apartments within a short walk of the boats.', image: sampleImage('hh-area-harbour'), group: '' },
+              { id: 'ar2', pageLink: pageLink('properties'), title: 'Hill', description: 'Tree-lined streets, larger gardens and views over the town.', image: sampleImage('hh-area-hill'), group: '' },
+              { id: 'ar3', pageLink: pageLink('properties'), title: 'Village', description: 'A green, a church and a stream, ten minutes inland.', image: sampleImage('hh-area-village'), group: '' }
+            ]
+          },
+          { variant: { tone: 'muted' } }
+        ),
+        b.place('booking.panel', {
+          eyebrow: 'Viewings',
+          heading: 'Book a viewing',
+          lead: 'Tell us the property and when suits. An agent confirms a time with you.',
+          primaryLabel: 'Book a viewing',
+          primaryLink: pageLink('book'),
+          secondaryLabel: 'Sell with us',
+          secondaryLink: pageLink('sell'),
+          details: [],
+          phone: '',
+          email: '',
+          note: 'A viewing request is not an offer.'
+        })
+      ]),
+      kitPage({ key: 'properties', title: 'Properties', route: '/properties/', description: 'The properties of {siteName}, with price, area, type, size and status.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Properties', heading: 'Our properties', headingLevel: 'h1', lead: 'Guide prices are illustrative. A sold property stays on the page so you can see what we have handled.', showBreadcrumbs: false }),
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', columns: '3', cardCue: 'View the property' }), 'properties')
+      ]),
+      kitPage({ key: 'sell', title: 'Sell with us', route: '/sell/', description: 'How {siteName} sells a home, in four steps.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Sell with us', heading: 'Selling, in four steps', headingLevel: 'h1', lead: 'What happens, in order, from the first conversation to the keys.', showBreadcrumbs: false }),
+        b.place('content.steps', {
+          eyebrow: '',
+          heading: '',
+          headingLevel: 'h2',
+          lead: '',
+          steps: [
+            { id: 's1', icon: 'phone', title: 'A conversation', description: 'We talk about your home and what you hope to do. There is no cost to ask.' },
+            { id: 's2', icon: 'ruler', title: 'A valuation', description: 'An agent visits, measures and gives you a written guide price with the reasons.' },
+            { id: 's3', icon: 'camera', title: 'Marketing', description: 'We photograph the home, draw the floorplan and agree the wording with you.' },
+            { id: 's4', icon: 'key', title: 'Viewings to completion', description: 'We show the home, pass on offers and stay with the sale until it completes.' }
+          ],
+          actionLabel: 'Talk to an agent',
+          actionLink: pageLink('book')
+        }),
+        b.place(
+          'faq.list',
+          {
+            eyebrow: 'Common questions',
+            heading: 'Before you sell',
+            headingLevel: 'h2',
+            lead: '',
+            items: [
+              { id: 'q1', question: 'How do you set the guide price?', answer: ['We compare recent sales of similar homes nearby and explain the reasoning in writing.'] },
+              { id: 'q2', question: 'What do you charge?', answer: ['We agree our fee in writing before we start, and explain what it covers.'] },
+              { id: 'q3', question: 'How long does a sale take?', answer: ['It varies with the buyer’s position and the chain. We give you a realistic idea once we know more.'] },
+              { id: 'q4', question: 'Do you show a floorplan?', answer: ['Yes, for every property where we can measure one.'] },
+              { id: 'q5', question: 'Can I see a property first?', answer: ['You are welcome to ask about any of our properties and visit it with an agent.'] },
+              { id: 'q6', question: 'What if my home is under offer?', answer: ['We mark it plainly as under offer and keep it listed until the sale completes.'] }
+            ],
+            structuredData: true
+          },
+          { variant: { tone: 'muted' } }
+        )
+      ]),
+      kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'The agents at {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Team', heading: 'Two agents, one office', headingLevel: 'h1', lead: 'You deal with the same person from the first viewing to completion.', showBreadcrumbs: false }),
+        b.place('team.grid', {
+          eyebrow: '',
+          heading: '',
+          headingLevel: 'h2',
+          lead: '',
+          people: [
+            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen has sold homes on the quay and the hill since the office opened.', link: NONE },
+            { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and lettings', bio: 'Callum looks after the village and handles valuations for new sellers.', link: NONE }
+          ]
+        })
+      ]),
+      kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Book a viewing or talk to {siteName} about selling.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Book a viewing, or talk about selling', headingLevel: 'h1', lead: 'Send us a note. An agent replies and confirms a time. A viewing request is not an offer.', showBreadcrumbs: false }),
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Your request',
+          lead: '',
+          fields: [
+            { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: '', hint: '', options: [{ id: 'o1', label: 'Book a viewing' }, { id: 'o2', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
+            { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you want to see, if any' },
+            { id: 'f3', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
+            { id: 'f4', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
+            { id: 'f5', label: 'Telephone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: '' },
+            { id: 'f6', label: 'Message', name: 'message', type: 'textarea', required: false, placeholder: '', hint: '' }
+          ],
+          endpoint: '',
+          accessKey: '',
+          submitLabel: 'Send request',
+          successMessage: 'Thank you. An agent will reply to confirm a time.',
+          errorMessage: 'Sorry, your request was not sent. Please try again.'
+        })
+      ])
+    ],
+    collections: [
+      {
+        key: 'properties',
+        settings: {
+          name: 'Properties',
+          singularName: 'Property',
+          route: '/properties/',
+          kind: 'structured',
+          pages: { detail: true, archive: false },
+          fields: listingFields({ plans: pictureList('Floorplans') })
+        },
+        entryLayout: 'property',
+        entries: PROPERTIES
+      }
+    ]
+  },
+  {
+    header: (b) => [
+      b.place('shell.header', {
+        siteName: '{siteName}',
+        links: [
+          { id: 'h1', label: 'Properties', link: pageLink('properties'), sub: false },
+          { id: 'h2', label: 'Sell with us', link: pageLink('sell'), sub: false },
+          { id: 'h3', label: 'Team', link: pageLink('team'), sub: false }
+        ],
+        ctaLabel: 'Book a viewing',
+        ctaLink: pageLink('book')
+      })
+    ],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: 'Independent estate agents for the harbour, the hill and the village.',
+        links: [
+          { id: 'f1', label: 'Properties', link: pageLink('properties'), column: '1' },
+          { id: 'f2', label: 'Sell with us', link: pageLink('sell'), column: '1' },
+          { id: 'f3', label: 'Team', link: pageLink('team'), column: '1' },
+          { id: 'f4', label: 'Contact', link: pageLink('book'), column: '1' }
+        ],
+        copyright: '© {year} {siteName}.'
+      })
+    ]
+  }
+);

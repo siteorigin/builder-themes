@@ -86,24 +86,102 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
 	:where(.product-details--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--product-details-muted: var(--so-color-muted);
+		--product-details-accent: var(--so-color-brand);
+		--product-details-rule: var(--so-color-border);
 	}
 	:where(.product-details--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--product-details-muted: var(--so-color-muted);
+		--product-details-accent: var(--so-color-brand);
+		--product-details-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	:where(.product-details--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--product-details-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--product-details-accent: var(--so-color-accent);
+		--product-details-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
 	}
+
+	.product-details {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
+	.product-details__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.product-details__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--product-details-accent);
+	}
+	.product-details__heading {
+		max-width: 20ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.product-details__lead {
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--product-details-muted);
+	}
+
+	.product-details__columns {
+		gap: var(--so-space-xl);
+		align-items: start;
+	}
+	@media (max-width: 767.98px) {
+		.product-details__columns {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	.product-details__details {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	.product-details__vendor {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--product-details-accent);
+	}
+	.product-details__title {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+
 	/*
 	 * The Columns' split, in the split layout: how many of twelve columns the gallery takes beside the details.
 	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.

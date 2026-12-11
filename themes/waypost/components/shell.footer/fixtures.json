@@ -1,110 +1,122 @@
 {
 	"full": {
 		"props": {
-			"linksHeading": "Pages",
-			"links2Heading": "More pages",
-			"links3Heading": "Help",
-			"links4Heading": "Policies",
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links3Heading": "More",
 			"links": [
 				{
 					"id": "l1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l2",
-					"label": "Services",
+					"label": "Eat and drink",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/dining"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l3",
-					"label": "Work",
+					"label": "The garden",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/garden"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l4",
-					"label": "News",
+					"label": "The valley",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/news"
+						"target": "https://example.com/valley"
 					},
 					"column": "2"
 				},
 				{
 					"id": "l5",
-					"label": "Events",
+					"label": "Things to do",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/events"
+						"target": "https://example.com/do"
 					},
 					"column": "2"
 				},
 				{
 					"id": "l6",
-					"label": "Questions",
+					"label": "Arrival",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/questions"
+						"target": "https://example.com/arrival"
 					},
-					"column": "3"
+					"column": "2"
 				},
 				{
 					"id": "l7",
-					"label": "Contact",
+					"label": "Gift vouchers",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/gifts"
 					},
 					"column": "3"
 				},
 				{
 					"id": "l8",
-					"label": "Accessibility",
+					"label": "Journal",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/accessibility"
+						"target": "https://example.com/journal"
 					},
-					"column": "4"
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Weddings and events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "3"
 				}
 			],
+			"contactHeading": "Contact",
 			"contact": [
 				{
 					"id": "c1",
-					"label": "hello@example.com",
+					"label": "stay@alderhouse.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "stay@alderhouse.example"
 					}
 				},
 				{
 					"id": "c2",
-					"label": "+1 555 0134",
+					"label": "+44 1632 960 014",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "+441632960014"
 					}
 				},
 				{
 					"id": "c3",
-					"label": "Street address, Town",
+					"label": "Alder House, Mill Lane, Ashby Vale",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
 			],
+			"copyright": "© 2026 Alder House. All rights reserved.",
 			"legal": [
 				{
 					"id": "p1",
@@ -116,7 +128,7 @@
 				},
 				{
 					"id": "p2",
-					"label": "Terms",
+					"label": "Terms of stay",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/terms"
@@ -129,127 +141,156 @@
 						"type": "url",
 						"target": "https://example.com/cookies"
 					}
+				},
+				{
+					"id": "p4",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
 				}
 			],
 			"social": [
 				{
 					"id": "s1",
 					"icon": "instagram",
-					"label": "Site name on Instagram",
+					"label": "Alder House on Instagram",
 					"link": {
 						"type": "url",
-						"target": "https://www.instagram.com/"
+						"target": "https://example.com/instagram"
 					}
 				},
 				{
 					"id": "s2",
 					"icon": "facebook",
-					"label": "Site name on Facebook",
+					"label": "Alder House on Facebook",
 					"link": {
 						"type": "url",
-						"target": "https://www.facebook.com/"
-					}
-				},
-				{
-					"id": "s3",
-					"icon": "linkedin",
-					"label": "Site name on LinkedIn",
-					"link": {
-						"type": "url",
-						"target": "https://www.linkedin.com/"
+						"target": "https://example.com/facebook"
 					}
 				}
 			]
 		}
 	},
 	"light": {
-		"variants": {
-			"tone": "light"
-		},
 		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links3Heading": "More",
 			"links": [
 				{
 					"id": "l1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
-					}
-				},
-				{
-					"id": "l2",
-					"label": "Services",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services"
-					}
-				},
-				{
-					"id": "l3",
-					"label": "Contact",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/contact"
-					}
-				}
-			],
-			"legal": [
-				{
-					"id": "p1",
-					"label": "Privacy",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/privacy"
-					}
-				}
-			]
-		}
-	},
-	"one-row": {
-		"variants": {
-			"layout": "minimal"
-		},
-		"props": {
-			"linksHeading": "Pages",
-			"links2Heading": "More pages",
-			"links": [
-				{
-					"id": "l1",
-					"label": "About",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l2",
-					"label": "Services",
+					"label": "Eat and drink",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/dining"
 					},
-					"column": "2"
+					"column": "1"
 				},
 				{
 					"id": "l3",
-					"label": "Work",
+					"label": "The garden",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/garden"
 					},
 					"column": "1"
 				},
 				{
 					"id": "l4",
-					"label": "Contact",
+					"label": "The valley",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/valley"
 					},
 					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Gift vouchers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Weddings and events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "3"
 				}
 			],
+			"contactHeading": "Contact",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+44 1632 960 014",
+					"link": {
+						"type": "tel",
+						"target": "+441632960014"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Alder House, Mill Lane, Ashby Vale",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© 2026 Alder House. All rights reserved.",
 			"legal": [
 				{
 					"id": "p1",
@@ -261,32 +302,529 @@
 				},
 				{
 					"id": "p2",
-					"label": "Terms",
+					"label": "Terms of stay",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "light"
+		}
+	},
+	"one-row": {
+		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links3Heading": "More",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Gift vouchers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Weddings and events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "3"
+				}
+			],
+			"contactHeading": "Contact",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+44 1632 960 014",
+					"link": {
+						"type": "tel",
+						"target": "+441632960014"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Alder House, Mill Lane, Ashby Vale",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© 2026 Alder House. All rights reserved.",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms of stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "minimal"
+		}
+	},
+	"current-page": {
+		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links3Heading": "",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "This page",
+					"link": {
+						"type": "page",
+						"target": "pg_capture6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "2"
+				}
+			],
+			"contactHeading": "Contact",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+44 1632 960 014",
+					"link": {
+						"type": "tel",
+						"target": "+441632960014"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Alder House, Mill Lane, Ashby Vale",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© 2026 Alder House. All rights reserved.",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms of stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
 					}
 				}
 			]
 		}
 	},
-	"current-page": {
+	"newsletter": {
 		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links3Heading": "More",
 			"links": [
 				{
 					"id": "l1",
-					"label": "This page",
+					"label": "Rooms",
 					"link": {
-						"type": "page",
-						"target": "pg_capture6"
-					}
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
 				},
 				{
 					"id": "l2",
-					"label": "Another page",
+					"label": "Eat and drink",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/another"
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Gift vouchers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Weddings and events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "3"
+				}
+			],
+			"contactHeading": "Contact",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+44 1632 960 014",
+					"link": {
+						"type": "tel",
+						"target": "+441632960014"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Alder House, Mill Lane, Ashby Vale",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© 2026 Alder House. All rights reserved.",
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms of stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"slots": {
+			"newsletter": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "Notes from the valley",
+						"text": "Two emails a year: the seasons at the house and the first look at new dates."
 					}
 				}
 			]
@@ -294,85 +832,324 @@
 	},
 	"long-copy": {
 		"props": {
-			"siteName": "A much longer site name that runs over two lines on a phone",
-			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"linksHeading": "A longer column heading that wraps",
-			"contactHeading": "A longer heading for the contact details",
+			"siteName": "The Old Customs House and Harbour Rooms at Saltmarsh Quay",
+			"tagline": "A boutique hotel in a converted harbour building, with views over the estuary, a small restaurant and a boat that takes guests to the headland on request.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links3Heading": "More",
 			"links": [
 				{
 					"id": "l1",
-					"label": "A longer link label that runs past the width of a narrow column",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/one"
-					}
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
 				},
 				{
 					"id": "l2",
-					"label": "Another long link label, to show how two of them stack",
+					"label": "Eat and drink",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/two"
-					}
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Gift vouchers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Weddings and events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l10",
+					"label": "A footer link label long enough to wrap onto a second line in its column",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/long"
+					},
+					"column": "1"
 				}
 			],
+			"contactHeading": "Contact",
 			"contact": [
 				{
 					"id": "c1",
-					"label": "a-much-longer-address@an-example-domain.example.com",
+					"label": "stay@alderhouse.example",
 					"link": {
 						"type": "email",
-						"target": "a-much-longer-address@an-example-domain.example.com"
+						"target": "stay@alderhouse.example"
 					}
 				},
 				{
 					"id": "c2",
-					"label": "Building name, a longer street address, District, Town, Postcode",
+					"label": "+44 1632 960 014",
+					"link": {
+						"type": "tel",
+						"target": "+441632960014"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Alder House, Mill Lane, Ashby Vale",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"label": "Arrivals after 10pm by arrangement with reception, please telephone ahead",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
 			],
-			"copyright": "© {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"copyright": "© 2026 The Old Customs House Hotel Limited. Registered in England and Wales. All rights reserved.",
 			"legal": [
 				{
 					"id": "p1",
-					"label": "A longer policy link label",
+					"label": "Privacy",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/policy"
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms of stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				},
+				{
+					"id": "p4",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
 					}
 				}
 			]
 		}
 	},
-	"one-of-each": {
+	"one-column-no-contact": {
 		"props": {
+			"siteName": "Seaward Cottage",
+			"tagline": "Sleeps six, a minute from the coast path.",
+			"linksHeading": "The cottage",
 			"links": [
 				{
 					"id": "l1",
-					"label": "About",
+					"label": "The house",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
-					}
+						"target": "https://example.com/house"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Availability",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/availability"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Getting here",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "1"
 				}
 			],
+			"contact": [],
+			"copyright": "© 2026 Seaward Cottage.",
+			"legal": []
+		}
+	},
+	"empty": {
+		"props": {
+			"siteName": "Alder House",
+			"tagline": "",
+			"links": [],
+			"contact": [],
+			"copyright": "",
+			"legal": [],
+			"social": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"siteName": "بيت الألدر",
+			"tagline": "فندق ريفي في وادي النهر.",
+			"linksHeading": "الإقامة",
+			"links2Heading": "الوادي",
+			"links3Heading": "المزيد",
+			"links": [
+				{
+					"id": "l1",
+					"label": "الغرف",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "الطعام",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "الحديقة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "الوادي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "الوصول",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					},
+					"column": "2"
+				}
+			],
+			"contactHeading": "التواصل",
 			"contact": [
 				{
 					"id": "c1",
-					"label": "hello@example.com",
+					"label": "stay@alderhouse.example",
 					"link": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+44 1632 960 014",
+					"link": {
+						"type": "tel",
+						"target": "+441632960014"
 					}
 				}
 			],
+			"copyright": "© 2026 بيت الألدر.",
 			"legal": [
 				{
 					"id": "p1",
-					"label": "Privacy",
+					"label": "الخصوصية",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/privacy"
@@ -383,24 +1160,22 @@
 				{
 					"id": "s1",
 					"icon": "instagram",
-					"label": "Site name on Instagram",
+					"label": "Alder House on Instagram",
 					"link": {
 						"type": "url",
-						"target": "https://www.instagram.com/"
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
 					}
 				}
 			]
-		}
-	},
-	"empty": {
-		"props": {
-			"tagline": "",
-			"linksHeading": "",
-			"contactHeading": "",
-			"links": [],
-			"contact": [],
-			"legal": [],
-			"social": []
 		}
 	}
 }

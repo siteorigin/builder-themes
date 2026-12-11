@@ -62,22 +62,71 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.product-feature--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--product-feature-muted: var(--so-color-muted);
+		--product-feature-accent: var(--so-color-brand);
+		--product-feature-rule: var(--so-color-border);
 	}
 	:where(.product-feature--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--product-feature-muted: var(--so-color-muted);
+		--product-feature-accent: var(--so-color-brand);
+		--product-feature-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	:where(.product-feature--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--product-feature-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--product-feature-accent: var(--so-color-accent);
+		--product-feature-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+	}
+
+	.product-feature {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
+	.product-feature__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.product-feature__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--product-feature-accent);
+	}
+	.product-feature__heading {
+		max-width: 20ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.product-feature__lead {
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--product-feature-muted);
+	}
+
+	:where(.product-feature--layout-card) .product-feature__inner {
+		max-width: 28rem;
+		margin-inline: 0;
 	}
 </style>

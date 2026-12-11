@@ -1,24 +1,22 @@
 {
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
-	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"name": "Price list",
+	"description": "A ruled price list for extras, experiences, treatments or dining: items grouped under their category, each category with its own heading and rule, each row a name and short description at the start, the price at the end and small labels such as '2 hours' or 'Vegetarian'. Choose categories beside the rows or two columns of rows. Write prices exactly as visitors should read them and label sample figures as illustrative.",
 	"category": "conversion",
 	"tags": [
-		"menu",
 		"price list",
-		"dishes",
+		"prices",
+		"menu",
+		"extras",
+		"experiences",
+		"add-ons",
 		"services",
-		"food",
-		"drinks",
-		"restaurant",
-		"cafe",
-		"bakery",
-		"salon",
-		"spa",
-		"clinic",
 		"treatments",
-		"rates"
+		"rates",
+		"dining",
+		"tariff",
+		"what it costs"
 	],
 	"icon": "list",
 	"properties": {
@@ -30,7 +28,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Prices"
+			"default": "Extras and experiences",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,14 +66,14 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on how prices are set and what they include.",
+			"default": "Illustrative prices for things guests add to a stay at Alder House.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
-			"label": "Items",
-			"itemLabel": "Item",
+			"label": "Prices",
+			"itemLabel": "Price",
 			"fields": {
 				"category": {
 					"type": "string",
@@ -93,7 +92,7 @@
 					"type": "string",
 					"label": "Price",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "As visitors should read it, such as £12, From £85 or By arrangement. Leave it empty to show none."
 				},
 				"description": {
 					"type": "string",
@@ -103,58 +102,58 @@
 				},
 				"tags": {
 					"type": "string",
-					"label": "Badges",
+					"label": "Labels",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Short labels such as 2 hours, Vegetarian or Booking needed, separated by commas."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"category": "Experiences",
+					"name": "A guided walk along the river",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group"
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"category": "Experiences",
+					"name": "A pottery morning",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed"
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$30",
-					"description": "A sentence or two about the third item.",
-					"tags": ""
+					"category": "Dining",
+					"name": "A picnic hamper",
+					"price": "£32 for two",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option"
 				},
 				{
 					"id": "item-4",
-					"category": "Second group",
-					"name": "Fourth item",
-					"price": "$40",
-					"description": "A sentence or two about the fourth item.",
-					"tags": ""
+					"category": "Dining",
+					"name": "Dinner in the garden room",
+					"price": "£45 a person",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed"
 				},
 				{
 					"id": "item-5",
-					"category": "Second group",
-					"name": "Fifth item",
-					"price": "$50",
-					"description": "A sentence or two about the fifth item.",
+					"category": "Extras",
+					"name": "Bike hire",
+					"price": "£15 a day",
+					"description": "A town bike with a basket and a lock.",
 					"tags": ""
 				},
 				{
 					"id": "item-6",
-					"category": "Second group",
-					"name": "Sixth item",
-					"price": "By quote",
-					"description": "A sentence or two about the sixth item.",
+					"category": "Extras",
+					"name": "Early check-in",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
 					"tags": ""
 				}
 			],
@@ -165,9 +164,10 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "",
+			"default": "Prices are illustrative and may change. Replace them with your own.",
 			"multiline": true,
-			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [
@@ -225,7 +225,7 @@
 		},
 		"category": {
 			"nodeId": "category",
-			"label": "Category headings",
+			"label": "Category heading",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -295,12 +295,60 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "One column, categories beside"
+					"label": "Categories beside the rows"
 				},
 				"columns": {
 					"label": "Two columns"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A spa's treatments in two columns",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Residents' spa",
+				"lead": "Illustrative prices for the residents' spa.",
+				"note": "Prices are illustrative.",
+				"items": [
+					{
+						"id": "item-1",
+						"category": "Treatments",
+						"name": "Massage, 30 minutes",
+						"price": "£45",
+						"description": "A back, neck and shoulder massage.",
+						"tags": "30 min"
+					},
+					{
+						"id": "item-2",
+						"category": "Treatments",
+						"name": "Massage, 60 minutes",
+						"price": "£80",
+						"description": "A full-body massage.",
+						"tags": "60 min"
+					},
+					{
+						"id": "item-3",
+						"category": "Facilities",
+						"name": "Sauna and steam room",
+						"price": "£12",
+						"description": "Open daily, booked in one-hour slots.",
+						"tags": "1 hour"
+					},
+					{
+						"id": "item-4",
+						"category": "Facilities",
+						"name": "Plunge pool",
+						"price": "£12",
+						"description": "Cold and calm, beside the sauna.",
+						"tags": ""
+					}
+				]
+			},
+			"variants": {
+				"layout": "columns"
+			}
+		}
+	]
 }

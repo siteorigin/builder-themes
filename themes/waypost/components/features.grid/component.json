@@ -1,16 +1,23 @@
 {
 	"componentId": "features.grid",
 	"contractVersion": 1,
-	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"name": "Amenities and specifications",
+	"description": "Groups of ruled amenity or specification lists: each group has a title and rows of an optional icon or small picture, a label, a line of detail and an optional link. For what a house, room, cottage, tour or development includes. Not a set of cards.",
 	"category": "content",
 	"tags": [
-		"services",
-		"features",
-		"cards",
-		"grid",
+		"amenities",
 		"benefits",
+		"cards",
+		"facilities",
+		"features",
+		"grid",
+		"groups",
+		"list",
 		"offerings",
+		"property",
+		"rooms",
+		"services",
+		"specifications",
 		"what we do"
 	],
 	"icon": "layout-grid",
@@ -18,12 +25,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "The house",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "What is here, and what is not",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,19 +69,20 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A plain list of what you can expect, kept by the owners and changed when the house changes.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Amenities",
+			"itemLabel": "Amenity",
 			"fields": {
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "sparkles"
+					"default": "",
+					"description": "Optional. A small icon at the start of the row."
 				},
 				"image": {
 					"type": "image",
@@ -82,18 +91,24 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "Optional. A small picture at the start of the row, shown in place of the icon."
+				},
+				"group": {
+					"type": "string",
+					"label": "Group",
+					"default": "",
+					"description": "Rows with the same group name are listed together under it, in the order the names first appear. Leave empty for one list."
 				},
 				"title": {
 					"type": "string",
-					"label": "Title",
-					"default": "Service",
+					"label": "Label",
+					"default": "Amenity",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
-					"label": "Description",
-					"default": "Describe what this service includes and who it is for.",
+					"label": "Detail",
+					"default": "A line of detail, such as where it is or when it is available.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -114,13 +129,14 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "utensils",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"group": "The house",
+					"title": "Dining room",
+					"description": "Breakfast and dinner, with a menu that follows the season.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -129,13 +145,14 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "coffee",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"group": "The house",
+					"title": "Library lounge",
+					"description": "Open fires from autumn, with tea and coffee through the day.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -144,13 +161,14 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "mountain",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"group": "The house",
+					"title": "Garden terrace",
+					"description": "Drinks and light lunches when the weather allows.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -159,13 +177,14 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "wifi",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
+					"group": "In your room",
+					"title": "Wi-Fi",
+					"description": "Available throughout the house and the garden.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -174,13 +193,14 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "sparkles",
+					"icon": "coffee",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"group": "In your room",
+					"title": "Tea and coffee tray",
+					"description": "Restocked daily, with fresh milk on request.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -189,13 +209,62 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "sparkles",
+					"icon": "key",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
+					"group": "In your room",
+					"title": "Own key",
+					"description": "Every room has its own key and its own entrance from the hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "car",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Getting about",
+					"title": "Parking",
+					"description": "On site beside the house, for guests staying with us.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "footprints",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Getting about",
+					"title": "Walking routes",
+					"description": "Marked paths start at the garden gate. Ask for the route cards.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"icon": "train-front",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Getting about",
+					"title": "Station transfers",
+					"description": "By arrangement. Tell us your train when you ask for a room.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -203,7 +272,7 @@
 					}
 				}
 			],
-			"max": 12,
+			"max": 24,
 			"titleField": "title",
 			"sampleDefault": true
 		}
@@ -255,48 +324,54 @@
 				{
 					"kind": "element",
 					"id": "grid",
-					"tag": "ul",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "md-list",
+							"tag": "ul",
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "p",
+													"text": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -378,37 +453,26 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Groups",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns"
+				"rowGap"
 			]
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Row",
 			"styleControls": [
 				"background",
 				"border",
-				"radius",
-				"shadow",
 				"paddingBlock",
-				"paddingInline",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"paddingInline"
 			],
 			"list": "items"
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Row label",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -417,7 +481,7 @@
 		},
 		"cardText": {
 			"nodeId": "cardText",
-			"label": "Card text",
+			"label": "Row detail",
 			"styleControls": [
 				"color",
 				"maxWidth"
@@ -426,7 +490,7 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Row picture",
 			"styleControls": [
 				"height"
 			],
@@ -434,19 +498,16 @@
 		},
 		"cardIcon": {
 			"nodeId": "cardIcon",
-			"label": "Card icon",
+			"label": "Row icon",
 			"styleControls": [
-				"color",
-				"background",
-				"width",
-				"height"
+				"color"
 			]
 		}
 	},
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Heading and cards",
+			"label": "Heading and groups",
 			"part": "container",
 			"variable": "headingShare",
 			"between": [
@@ -480,19 +541,64 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "Three groups across"
 				},
 				"two-columns": {
-					"label": "Two columns"
+					"label": "Two groups across"
 				},
 				"four-columns": {
-					"label": "Four columns"
+					"label": "Four groups across"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside cards",
+					"label": "Heading pinned beside the sheet",
 					"fullListingOnly": true
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Facilities of a holiday cottage",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "What the cottage has",
+				"items": [
+					{
+						"group": "Kitchen",
+						"title": "Gas hob and oven",
+						"description": "With pans, a kettle and a toaster."
+					},
+					{
+						"group": "Kitchen",
+						"title": "Dishwasher",
+						"description": "Tablets provided for your first wash."
+					},
+					{
+						"group": "Outside",
+						"title": "Terrace",
+						"description": "Table and four chairs, facing the garden."
+					}
+				]
+			}
+		},
+		{
+			"description": "Specifications of a development's apartments",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Specification",
+				"items": [
+					{
+						"group": "Kitchen",
+						"title": "Integrated appliances",
+						"description": "Oven, hob, extractor and fridge-freezer."
+					},
+					{
+						"group": "Bathroom",
+						"title": "Underfloor heating",
+						"description": "In every bathroom."
+					}
+				]
+			}
+		}
+	]
 }

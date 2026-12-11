@@ -52,22 +52,98 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.feature--tone-default) {
-		background-color: var(--so-color-background);
+	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
+
+	.feature {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+	--feature-rule: var(--so-color-border);
+	--feature-muted: var(--so-color-muted);
+	--feature-accent: var(--so-color-brand);
+	}
+	.feature:where(.feature--tone-default) {
+		padding: var(--so-space-lg);
+		border: 1px solid var(--feature-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.feature--tone-muted) {
-		background-color: var(--so-color-surface-alt);
+	.feature:where(.feature--tone-muted) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--feature-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
-	:where(.feature--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.feature:where(.feature--tone-inverse) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--feature-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--feature-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--feature-accent: var(--so-color-accent);
+	}
+
+	/* A picture is 3:2 and square; an icon is a plain mark in the brand colour, never a disc. */
+	:global(.feature__image) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	:global(.feature__icon) {
+		width: 1.75rem;
+		height: 1.75rem;
+		color: var(--feature-accent);
+	}
+	.feature__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	/* The badge is a small label with a hairline edge, not a pill. */
+	.feature__badge {
+		padding-block: var(--so-space-2xs);
+		padding-inline: var(--so-space-xs);
+		border: 1px solid var(--feature-rule);
+		border-radius: var(--so-radius-sm);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--feature-muted);
+	}
+	.feature__description {
+		max-width: 36em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--feature-muted);
+	}
+	.feature__link {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block-start: var(--so-space-2xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-weight: var(--so-text-button-weight);
 	}
 </style>

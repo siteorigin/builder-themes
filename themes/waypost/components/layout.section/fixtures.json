@@ -1,3 +1,28 @@
 {
-	"default": {}
+	"text-in-band": {
+		"slots": {
+			"content": [
+				{ "kind": "text", "tag": "h2", "text": "A heading for the band" },
+				{ "kind": "text", "tag": "p", "text": "A paragraph of the author's own words goes here, set in the theme's reading text on the band's ground." }
+			]
+		}
+	},
+	"muted-reading": {
+		"variants": { "tone": "muted", "width": "reading", "spacing": "compact" },
+		"slots": {
+			"content": [
+				{ "kind": "text", "tag": "h2", "text": "A much longer heading that runs over two or three lines on a phone, to show how the band holds it" },
+				{ "kind": "text", "tag": "p", "text": "A longer passage that runs to three or four sentences, to show how the band holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should." }
+			]
+		}
+	},
+	"inverse-tall": {
+		"variants": { "tone": "inverse", "height": "tall", "position": "center" },
+		"slots": {
+			"content": [
+				{ "kind": "text", "tag": "h2", "text": "Centred in a tall band" }
+			]
+		}
+	},
+	"empty": {}
 }

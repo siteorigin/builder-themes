@@ -1,8 +1,8 @@
 <script>
 	/**
-	 * Tabbed showcase, plain: an eyebrow, a heading and supporting copy, then a list of tabs over their panels, each
-	 * panel a heading, rich text, an optional action and a picture. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * A tabbed showcase as an index of places: a ruled row of text tabs (square, a bar under the one open) over one
+	 * panel, which is a picture and a sand plate of copy that meet edge to edge: the heading and text at the start of
+	 * the plate and the action at its foot. A panel with no picture is the plate alone, heading and text side by side.
 	 *
 	 * The tabs follow the WAI-ARIA tabs pattern: the first is open until the visitor chooses another, the arrow keys,
 	 * Home and End move between them, and a closed panel takes so-state-off rather than leaving the page, so it still
@@ -16,9 +16,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'One house, three ways to spend a day',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Choose a tab to see the rooms, the table or the grounds.',
 		tabIcons = true,
 		tabs,
 		variant_tone = 'default',
@@ -79,14 +79,14 @@
 				{#each tabs as tab, i (tab.id)}
 					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
 					<div
-						class={['tabs__panel', open !== tab.id && 'so-state-off']}
+						class={['tabs__panel', !has(tab.image) && 'tabs__panel--bare', open !== tab.id && 'so-state-off']}
 						id={panelId(tab)}
 						role="tabpanel"
 						aria-labelledby={tabId(tab)}
 						tabindex="0"
 						data-tab-label={label(tab, i)}
 					>
-						<div class="tabs__content">
+						<div class={['tabs__content', so_o?.content]}>
 							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
 							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
 							{#if has(tab.actionLabel)}
@@ -106,42 +106,190 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.tabs--tone-default) {
-		background-color: var(--so-color-background);
+	.tabs {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		--tabs-rule: var(--so-color-border);
+		--tabs-muted: var(--so-color-muted);
+		--tabs-accent: var(--so-color-brand);
+		--tabs-plate: var(--so-color-sand, var(--so-color-surface-alt));
+		--tabs-plate-ink: var(--so-color-text);
 	}
-	:where(.tabs--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.tabs:where(.tabs--tone-muted) {
+		background: var(--so-color-surface-alt);
+		--tabs-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
-	:where(.tabs--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.tabs:where(.tabs--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--tabs-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--tabs-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--tabs-accent: var(--so-color-accent);
+		--tabs-plate: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
+		--tabs-plate-ink: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Panels' split: how many of twelve columns each panel's copy takes beside its picture. Plainly: side by side
-	 * from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.tabs__panels) {
-		--tabs-split: 5;
+
+	.tabs__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.tabs__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.tabs__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--tabs-accent);
+	}
+	.tabs__heading {
+		max-width: 16ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.tabs__lead {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--tabs-muted);
+	}
+
+	/* The tab row: text tabs on a hairline, scrolling sideways rather than wrapping when there are many. The base
+	   stylesheet draws the bar under the open tab. */
+	.tabs__list {
+		display: flex;
+		gap: var(--so-space-sm);
+		overflow-x: auto;
+		margin-block-end: calc(var(--so-space-lg) - var(--so-space-2xl));
+		border-block-end: 1px solid var(--tabs-rule);
+		color: inherit;
+	}
+	:where(.tabs__list) :global(.tabs__tab) {
+		flex: none;
+		min-height: 48px;
+		align-items: center;
+		display: inline-flex;
+		white-space: nowrap;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--tabs-muted);
 	}
 	@media (min-width: 768px) {
-		:where(.tabs__panel) {
-			display: flex;
+		.tabs__list {
+			gap: var(--so-space-lg);
 		}
-		:where(.tabs__panel > .tabs__content) {
+	}
+
+	.tabs__panels {
+		min-width: 0;
+	}
+	/* The panels' split: how many of twelve columns the copy plate takes beside its picture, from tablet up. */
+	.tabs__panels {
+		--tabs-split: 5;
+	}
+	/* A panel on a phone: the picture, then the plate meeting it. */
+	.tabs__panel {
+		display: flex;
+		flex-direction: column;
+	}
+	.tabs__frame {
+		order: -1;
+		margin: 0;
+		min-width: 0;
+	}
+	:where(.tabs__frame) :global(.tabs__image) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+	.tabs__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-md);
+		min-width: 0;
+		padding: var(--so-space-lg);
+		background: var(--tabs-plate);
+		color: var(--tabs-plate-ink);
+	}
+	.tabs__title {
+		max-width: 14em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.tabs__copy {
+		max-width: 32em;
+	}
+	:where(.tabs__content) :global(.tabs__action) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block-start: auto;
+	}
+
+	@media (min-width: 768px) {
+		.tabs__panel {
+			flex-direction: row;
+			align-items: stretch;
+		}
+		.tabs__content {
 			flex: var(--tabs-split) 1 0;
-			min-width: 0;
+			padding: var(--so-space-xl);
+			gap: var(--so-space-md);
 		}
-		:where(.tabs__panel > .tabs__frame) {
+		.tabs__frame {
+			order: 1;
 			flex: calc(12 - var(--tabs-split)) 1 0;
-			min-width: 0;
+		}
+		:where(.tabs__panel .tabs__frame) :global(.tabs__image) {
+			height: 100%;
+			aspect-ratio: 3 / 2;
+		}
+		/* No picture: the plate alone, the heading at its start and the text beside it. */
+		:where(.tabs__panel--bare) .tabs__content {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+			flex: 1 1 100%;
+		}
+		:where(.tabs__panel--bare) .tabs__title {
+			grid-column: 1;
+		}
+		:where(.tabs__panel--bare) .tabs__copy {
+			grid-column: 2;
+		}
+		:where(.tabs__panel--bare) :global(.tabs__action) {
+			grid-column: 2;
 		}
 	}
 </style>

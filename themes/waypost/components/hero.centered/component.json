@@ -1,30 +1,35 @@
 {
 	"componentId": "hero.centered",
 	"contractVersion": 1,
-	"name": "Centered hero",
-	"description": "A type-only opening for a page: an eyebrow, a large heading, supporting copy, up to two actions and an optional note under them.",
+	"name": "Type-led hero",
+	"description": "A page opening that is all type, no picture: a rule across the top, a label and a display-size title, then a second ruled row with the lead at the start and the actions and a short practical note at the end. Everything is start-aligned, on a stone, soft, dark or brand ground. Use it for a page whose words do the work: an about page, a policy, a development's introduction or a short announcement.",
 	"category": "hero",
 	"tags": [
 		"hero",
-		"banner",
-		"intro",
+		"opening",
+		"type",
 		"headline",
-		"landing",
-		"top"
+		"statement",
+		"text",
+		"title",
+		"intro",
+		"no image",
+		"start-aligned",
+		"header"
 	],
 	"icon": "text-align-center",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Alder House",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what you offer",
+			"default": "A quiet base beside the river",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -81,7 +86,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what happens next.",
+			"default": "A country house hotel with fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -119,7 +124,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "A short note under the buttons, such as when you open or what the first step costs.",
+			"default": "A request is not a confirmed booking.",
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
@@ -359,12 +364,65 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Title across, lead and actions in a ruled row"
 				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "One column"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage opening, on a soft ground",
+			"variants": {
+				"tone": "muted"
+			},
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "A cottage with the sea at the end of the lane",
+				"lead": "Sleeps six, with a wood stove, a sheltered terrace and the coast path from the gate.",
+				"primaryLabel": "Check dates",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/dates"
+				},
+				"note": "Changeover is on Saturdays. Dates are confirmed by the owner."
+			}
+		},
+		{
+			"description": "A tour operator's opening in one column",
+			"variants": {
+				"layout": "start"
+			},
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "Small-group walks on the coast path",
+				"lead": "Guided days for up to eight people, led by people who live here.",
+				"primaryLabel": "See the walks",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/walks"
+				},
+				"note": ""
+			}
+		},
+		{
+			"description": "A development, dark",
+			"variants": {
+				"tone": "inverse"
+			},
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Homes on the quay, due for completion in phases",
+				"lead": "Images and layouts on this site are illustrative and may change.",
+				"primaryLabel": "Register interest",
+				"primaryLink": {
+					"type": "url",
+					"target": "https://example.com/register"
+				},
+				"note": ""
+			}
+		}
+	]
 }

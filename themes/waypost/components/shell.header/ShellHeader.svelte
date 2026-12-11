@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Header, plain: an optional notice with its link, then the brand (the logo, the site name or both) leading home,
-	 * an optional link to the site's search page, the button that opens the phone menu, and the navigation: the site's
-	 * links, each link marked to show under the one above in the submenu of the nearest top-level link, and one
-	 * action. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Waypost's header: an optional notice with its link, then the brand (the logo, the site name in the display face, an
+	 * optional line of place under it) leading home, an optional link to the site's search page, the button that opens
+	 * the menu, and the navigation: the site's links, each link marked to show under the one above in the submenu of
+	 * the nearest top-level link, and one action, which stays beside the menu button on a phone.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -22,12 +22,14 @@
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
 		siteName = 'Site name',
 		logo = { src: null, alt: '' },
+		descriptor = '',
 		showSiteName = true,
 		logoSize = 'medium',
 		links = [],
@@ -96,6 +98,15 @@
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
 	// Only a header with links or an action has a menu: a button that opens nothing is left out.
 	const hasMenu = $derived(groups.length > 0 || ctaShown);
+	// The bar from 1100px needs room for the brand, every link and the action on one line. The words are measured by their
+	// length (Inter at its label size, Playfair for the name), so a long name or many links fold into the menu at every
+	// width instead of overflowing: nothing is measured in the browser, so the first paint is the one that stays.
+	const barFits = $derived.by(() => {
+		const links = groups.reduce((n, g) => n + String(g.item.label ?? '').length * 7.6 + (g.children.length ? 28 : 0), 0) + 24 * Math.max(0, groups.length - 1);
+		const action = ctaShown ? String(ctaLabel).length * 7.2 + 72 + 24 : 0;
+		const brand = (logo?.src ? 160 : 0) + (nameShown ? Math.max(name.length * 13.5, String(descriptor ?? '').length * 9.4) : 0) + 33 + 64;
+		return brand + links + action + (showSearch === true ? 76 : 0) <= 1010;
+	});
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
@@ -345,7 +356,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', !barFits && 'so-header--menu', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class="so-header__notice">
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -363,17 +374,23 @@
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
-			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
+			{#if nameShown}
+				<span class="so-header__words">
+					<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>
+					{#if has(descriptor)}<span data-so-text={so_text?.('descriptor')} class={['so-header__descriptor', so_o?.descriptor]}>{descriptor}</span>{/if}
+				</span>
+			{/if}
 		</a>
 		{#if searchRoute}
 			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
-				<span lang={textLang('searchLink')}>{text().searchLink}</span>
+				<SoIcon name="search" class="so-header__search-icon" />
+				<span class="so-visually-hidden" lang={textLang('searchLink')}>{text().searchLink}</span>
 			</a>
 		{/if}
 		{#if hasMenu}
 			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
 			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
-				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span></summary>
+				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span class="so-visually-hidden" lang={textLang('menu')}>{text().menu}</span></summary>
 			</details>
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
@@ -397,8 +414,9 @@
 										onclick={() => (openSub = openSub === item.id ? null : item.id)}
 										onkeydown={(e) => onSubToggleKeydown(e, item.id)}
 									>
+										<SoIcon name="chevron-down" class="so-header__sub-icon" />
 										<!-- The link's own name keeps the page's language; the words around it may be English. -->
-										{#each fillParts(text().submenu, { link: item.label }) as part}{#if part.name || !textLang('submenu')}{part.text}{:else}<span lang={textLang('submenu')}>{part.text}</span>{/if}{/each}
+										<span class="so-visually-hidden">{#each fillParts(text().submenu, { link: item.label }) as part}{#if part.name || !textLang('submenu')}{part.text}{:else}<span lang={textLang('submenu')}>{part.text}</span>{/if}{/each}</span>
 									</button>
 									<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
 										{#each children as child (child.id)}
@@ -442,3 +460,545 @@
 		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink
 	>
 {/snippet}
+
+<style>
+	/*
+	 * An opaque location header. From 1100px the bar is the brand at the start, then the links as small labels, and the
+	 * one action at the end, set off by a full-height hairline; the current page's link carries a 2px bar that sits on
+	 * the header's own hairline. Below that, and on every phone, the links fold into the menu button, but the action
+	 * stays beside it. Square throughout, with no shadow except on an open submenu.
+	 */
+	.so-header {
+		--so-header-ground: var(--so-color-background);
+		--so-header-panel: var(--so-color-surface);
+		--so-header-mark: var(--so-color-brand);
+		--so-header-edge: max(var(--so-container-gutter), calc((100cqw - var(--so-container-content)) / 2));
+		--so-header-line: color-mix(in srgb, currentColor 16%, transparent);
+		/* Its own light ground: the theme's colours for what is drawn straight on it. */
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		position: relative;
+		z-index: 50;
+		container-type: inline-size;
+		border-block-end: 1px solid var(--so-color-border);
+		background: var(--so-header-ground);
+		color: var(--so-color-text);
+	}
+	.so-header:where(.so-header--sticky) {
+		position: sticky;
+		/* Pinned by the brand row: a notice above it scrolls away with the page (publishOffset measures it). */
+		inset-block-start: calc(-1 * var(--so-header-notice, 0px));
+	}
+	.so-header:where(.so-header--surface-surface) {
+		--so-header-ground: var(--so-color-surface);
+		--so-header-panel: var(--so-color-background);
+	}
+	.so-header:where(.so-header--surface-subtle) {
+		--so-header-ground: var(--so-color-surface-alt);
+	}
+	.so-header:where(.so-header--surface-inverse) {
+		--so-header-ground: var(--so-color-inverse);
+		--so-header-panel: color-mix(in srgb, var(--so-color-inverse) 92%, var(--so-color-on-inverse));
+		--so-header-mark: var(--so-color-accent);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		border-color: transparent;
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The notice: a sand strip above the bar, its words and link on the content edge. It scrolls away with the page. */
+	.so-header__notice {
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-header-edge);
+		background: var(--so-color-sand, var(--so-color-surface-alt));
+		color: var(--so-color-text);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+	}
+	:where(.so-header__notice) :global(.so-header__notice-link) {
+		margin-inline-start: var(--so-space-xs);
+		color: inherit;
+		font-weight: var(--so-text-button-weight);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	.so-header__inner {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-height: 4rem;
+		padding-block: var(--so-space-xs);
+		padding-inline: var(--so-header-edge);
+	}
+
+	/* The brand: the name in the display face, with the logo before it and an optional line of place under it. */
+	.so-header__brand {
+		display: inline-flex;
+		flex: 1 1 6rem;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-width: 6rem;
+		min-height: 44px;
+		color: inherit;
+		text-decoration: none;
+	}
+	.so-header__words {
+		display: grid;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	.so-header__name {
+		font-family: var(--so-text-h3-family);
+		font-size: calc(var(--so-text-h3-size) * 0.9);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.so-header__descriptor {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+	:where(.so-header__brand) :global(.so-header__logo) {
+		width: auto;
+		min-width: 0;
+		max-width: 10rem;
+		height: 2.25rem;
+		object-fit: contain;
+	}
+	:where(.so-header__brand--small) :global(.so-header__logo) {
+		max-width: 8rem;
+		height: 1.75rem;
+	}
+	:where(.so-header__brand--large) :global(.so-header__logo) {
+		max-width: 13rem;
+		height: 3rem;
+	}
+
+	.so-header__search {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		color: inherit;
+	}
+	.so-header__search:where([aria-current='page']) {
+		box-shadow: inset 0 -2px 0 var(--so-header-mark);
+	}
+	:where(.so-header__search) :global(.so-header__search-icon) {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	/* The menu button: a square outline with two bars, which cross when it is open. */
+	.so-header__menu {
+		display: none;
+		flex: none;
+		order: 3;
+	}
+	.so-header__toggle {
+		position: relative;
+		display: block;
+		width: 44px;
+		height: 44px;
+		border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+		border-radius: var(--so-radius-sm);
+		color: inherit;
+		list-style: none;
+		cursor: pointer;
+	}
+	.so-header__toggle::-webkit-details-marker {
+		display: none;
+	}
+	.so-header__toggle::before,
+	.so-header__toggle::after {
+		content: '';
+		position: absolute;
+		inset-inline-start: calc(50% - 9px);
+		inset-block-start: calc(50% - 5px);
+		width: 18px;
+		height: 2px;
+		background: currentColor;
+	}
+	.so-header__toggle::after {
+		inset-block-start: calc(50% + 3px);
+	}
+	:where(.so-header__menu[open]) .so-header__toggle::before {
+		transform: translateY(4px) rotate(45deg);
+	}
+	:where(.so-header__menu[open]) .so-header__toggle::after {
+		transform: translateY(-4px) rotate(-45deg);
+	}
+
+	.so-header__nav {
+		order: 2;
+		display: flex;
+		flex: 0 1 auto;
+		align-items: center;
+		min-width: 0;
+	}
+
+	/* Links: Inter labels; the mark is a bar on the header's hairline, faint under the pointer and solid on the current page. */
+	:where(.so-header__item) > :global(.so-header__link) {
+		position: relative;
+		display: flex;
+		align-items: center;
+		color: inherit;
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-button-tracking);
+		text-decoration: none;
+	}
+	.so-header__item {
+		position: relative;
+	}
+	.so-header__group {
+		display: flex;
+		align-items: center;
+	}
+	.so-header__sub-toggle {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 0;
+		border-radius: var(--so-radius-sm);
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+	}
+	.so-header__sub-toggle:where([hidden]) {
+		display: none;
+	}
+	:where(.so-header__sub-toggle) :global(.so-header__sub-icon) {
+		width: 1rem;
+		height: 1rem;
+	}
+	:where(.so-header__sub-toggle[aria-expanded='true']) :global(.so-header__sub-icon) {
+		transform: rotate(180deg);
+	}
+	.so-header__sub {
+		display: flex;
+		flex-direction: column;
+	}
+	.so-header__sub:where([hidden]) {
+		display: none;
+	}
+	:where(.so-header__sub) :global(.so-header__link) {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		text-decoration: none;
+	}
+	:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) {
+		font-weight: var(--so-text-button-weight);
+	}
+
+	/* The action: one filled button, beside the menu button on a phone. */
+	:where(.so-header__nav) :global(.so-header__cta) {
+		min-width: 0;
+		min-height: 44px;
+		padding-inline: 0.9em;
+		font-size: calc(var(--so-text-button-size) * 0.88);
+	}
+
+	/* On a phone the place line gives its room to the action. */
+	@media (max-width: 599.98px) {
+		.so-header__descriptor {
+			display: none;
+		}
+	}
+
+	/* Phone and tablet: the links hang in a panel under the bar when the menu is open. */
+	@media (max-width: 1099.98px) {
+		.so-header__menu {
+			display: block;
+		}
+		.so-header__list {
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline: 0;
+			display: none;
+			flex-direction: column;
+			max-height: calc(100vh - 100%);
+			max-height: calc(100dvh - 100%);
+			overflow-y: auto;
+			padding-block: var(--so-space-xs) var(--so-space-lg);
+			padding-inline: var(--so-header-edge);
+			border-block-end: 1px solid var(--so-color-border);
+			background: var(--so-header-ground);
+		}
+		.so-header__list:where(.so-header__menu[open] ~ .so-header__nav *) {
+			display: flex;
+		}
+		.so-header__item:where(.so-header__list > *) {
+			border-block-start: 1px solid var(--so-header-line);
+		}
+		.so-header__item:where(.so-header__list > :first-child) {
+			border-block-start: 0;
+		}
+		:where(.so-header__list > .so-header__item) > :global(.so-header__link) {
+			flex: 1;
+			min-height: 3.5rem;
+			font-family: var(--so-text-h3-family);
+			font-size: calc(var(--so-text-h3-size) * 0.9);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+		}
+		:where(.so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current='page'])) {
+			box-shadow: inset 3px 0 0 var(--so-header-mark);
+			padding-inline-start: var(--so-space-md);
+		}
+		.so-header__sub-toggle {
+			width: 3.5rem;
+			height: 3.5rem;
+		}
+		.so-header__sub {
+			flex-basis: 100%;
+			padding-block-end: var(--so-space-sm);
+			padding-inline-start: var(--so-space-md);
+		}
+		.so-header__group {
+			flex-wrap: wrap;
+		}
+		:where(.so-header__sub) :global(.so-header__link) {
+			min-height: 48px;
+		}
+		:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) {
+			box-shadow: inset 2px 0 0 var(--so-header-mark);
+			padding-inline-start: var(--so-space-sm);
+		}
+	}
+
+	/* The same rules where the links cannot fit on one line, whatever the width. */
+	:where(.so-header--menu) .so-header__menu {
+			display: block;
+	}
+	:where(.so-header--menu) .so-header__list {
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline: 0;
+			display: none;
+			flex-direction: column;
+			max-height: calc(100vh - 100%);
+			max-height: calc(100dvh - 100%);
+			overflow-y: auto;
+			padding-block: var(--so-space-xs) var(--so-space-lg);
+			padding-inline: var(--so-header-edge);
+			border-block-end: 1px solid var(--so-color-border);
+			background: var(--so-header-ground);
+	}
+	:where(.so-header--menu) .so-header__list:where(.so-header__menu[open] ~ .so-header__nav *) {
+			display: flex;
+	}
+	:where(.so-header--menu) .so-header__item:where(.so-header__list > *) {
+			border-block-start: 1px solid var(--so-header-line);
+	}
+	:where(.so-header--menu) .so-header__item:where(.so-header__list > :first-child) {
+			border-block-start: 0;
+	}
+	:where(.so-header--menu) :where(.so-header__list > .so-header__item) > :global(.so-header__link) {
+			flex: 1;
+			min-height: 3.5rem;
+			font-family: var(--so-text-h3-family);
+			font-size: calc(var(--so-text-h3-size) * 0.9);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.so-header--menu) :where(.so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current='page'])) {
+			box-shadow: inset 3px 0 0 var(--so-header-mark);
+			padding-inline-start: var(--so-space-md);
+	}
+	:where(.so-header--menu) .so-header__sub-toggle {
+			width: 3.5rem;
+			height: 3.5rem;
+	}
+	:where(.so-header--menu) .so-header__sub {
+			flex-basis: 100%;
+			padding-block-end: var(--so-space-sm);
+			padding-inline-start: var(--so-space-md);
+	}
+	:where(.so-header--menu) .so-header__group {
+			flex-wrap: wrap;
+	}
+	:where(.so-header--menu) :where(.so-header__sub) :global(.so-header__link) {
+			min-height: 48px;
+	}
+	:where(.so-header--menu) :where(.so-header__sub .so-header__item--current) > :global(.so-header__link) {
+			box-shadow: inset 2px 0 0 var(--so-header-mark);
+			padding-inline-start: var(--so-space-sm);
+	}
+
+	/* From 1100px: the full bar, unless the links would not fit on one line. */
+	@media (min-width: 1100px) {
+		.so-header__inner:where(.so-header:not(.so-header--menu) *) {
+			align-items: stretch;
+			gap: var(--so-space-xl);
+			min-height: 5rem;
+			padding-block: 0;
+		}
+		/* The brand is the first cell of the bar, closed off from the links by a full-height hairline. */
+		.so-header__brand:where(.so-header:not(.so-header--menu) *) {
+			flex: none;
+			align-self: stretch;
+			padding-inline-end: var(--so-space-xl);
+			border-inline-end: 1px solid var(--so-header-line);
+		}
+		.so-header__name:where(.so-header:not(.so-header--menu) *) {
+			font-size: var(--so-text-h3-size);
+		}
+		.so-header__search:where(.so-header:not(.so-header--menu) *) {
+			align-self: center;
+			order: 1;
+			margin-inline-start: auto;
+		}
+		.so-header__nav:where(.so-header:not(.so-header--menu) *) {
+			order: 2;
+			align-items: stretch;
+			gap: var(--so-space-lg);
+			margin-inline-start: auto;
+		}
+		.so-header__nav:where(.so-header__search ~ *):where(.so-header:not(.so-header--menu) *) {
+			margin-inline-start: 0;
+		}
+		.so-header__list:where(.so-header:not(.so-header--menu) *) {
+			display: flex;
+			align-items: stretch;
+			gap: var(--so-space-lg);
+		}
+		.so-header__item:where(.so-header:not(.so-header--menu) *) {
+			display: flex;
+			align-items: stretch;
+		}
+		.so-header__item:where(.so-header:not(.so-header--menu) *)::after {
+			content: '';
+			position: absolute;
+			inset-inline: 0;
+			inset-block-end: -1px;
+			height: 2px;
+			background: transparent;
+			pointer-events: none;
+		}
+		.so-header__item:where(.so-header__sub *):where(.so-header:not(.so-header--menu) *)::after {
+			display: none;
+		}
+		.so-header__item:where(.so-header__item--current):where(.so-header:not(.so-header--menu) *)::after {
+			background: var(--so-header-mark);
+		}
+		.so-header__sub-toggle:where(.so-header:not(.so-header--menu) *) {
+			align-self: center;
+			width: 28px;
+		}
+		:where(.so-header__list > .so-header__item) > :global(.so-header__link:where(.so-header:not(.so-header--menu) *)) {
+			min-width: 44px;
+			min-height: 4rem;
+			justify-content: center;
+		}
+		/* The submenu: a square panel hanging from the bar's hairline. */
+		.so-header__sub:where(.so-header:not(.so-header--menu) *) {
+			position: absolute;
+			inset-block-start: calc(100% + 1px);
+			inset-inline-start: calc(-1 * var(--so-space-md));
+			z-index: 1;
+			min-width: 15rem;
+			max-width: 20rem;
+			padding-block: var(--so-space-xs);
+			border: 1px solid var(--so-color-border);
+			background: var(--so-header-panel);
+			box-shadow: var(--so-shadow-md);
+		}
+		.so-header__sub:where(.so-header__group:last-child > *):where(.so-header:not(.so-header--menu) *) {
+			inset-inline-start: auto;
+			inset-inline-end: 0;
+		}
+		:where(.so-header__sub) :global(.so-header__link:where(.so-header:not(.so-header--menu) *)) {
+			padding-block: var(--so-space-xs);
+			padding-inline: var(--so-space-md);
+		}
+		:where(.so-header__sub .so-header__item--current) > :global(.so-header__link:where(.so-header:not(.so-header--menu) *)) {
+			box-shadow: inset 2px 0 0 var(--so-header-mark);
+		}
+		:where(.so-header__nav) :global(.so-header__cta:where(.so-header:not(.so-header--menu) *)) {
+			align-self: center;
+			font-size: var(--so-text-button-size);
+		}
+		/* A filled action is the bar's last cell: full height, and its ground runs on to the window's edge. */
+		:where(.so-header__nav) :global(.so-header__cta:where(:not(.so-btn--secondary)):where(.so-header:not(.so-header--menu) *)) {
+			align-self: stretch;
+			align-items: center;
+			min-height: 0;
+			margin-inline-end: calc(-1 * var(--so-header-edge));
+			padding-inline: var(--so-space-xl) var(--so-header-edge);
+			margin-block-end: -1px;
+			border-radius: 0;
+		}
+	}
+
+
+	@media (prefers-reduced-motion: no-preference) {
+		.so-header__item::after {
+			transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-header__toggle::before,
+		.so-header__toggle::after {
+			transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		:where(.so-header__sub-toggle) :global(.so-header__sub-icon) {
+			transition: transform 180ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-header__sub:where(:not([hidden])) {
+			transition:
+				opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
+				translate 180ms cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		@starting-style {
+			.so-header__sub:where(:not([hidden])) {
+				opacity: 0;
+				translate: 0 -4px;
+			}
+		}
+	}
+
+	@media (hover: hover) {
+		@media (min-width: 1100px) {
+			.so-header__item:where(:hover:not(.so-header__item--current, .so-header__sub *)):where(.so-header:not(.so-header--menu) *)::after {
+				background: color-mix(in srgb, var(--so-header-mark) 40%, transparent);
+			}
+		}
+		:where(.so-header__sub) :global(.so-header__link:where([href]:hover)),
+		.so-header__sub-toggle:where(:hover),
+		.so-header__search:where(:hover) {
+			background: color-mix(in srgb, currentColor 7%, transparent);
+		}
+		.so-header__toggle:where(:hover) {
+			border-color: currentColor;
+		}
+	}
+</style>

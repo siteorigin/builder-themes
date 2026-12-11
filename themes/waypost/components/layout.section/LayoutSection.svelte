@@ -42,26 +42,106 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.section--tone-default) {
-		background-color: var(--so-color-background);
+	.section {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.section--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.section:where(.section--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.section--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.section:where(.section--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	:where(.section--tone-brand) {
-		background-color: var(--so-color-brand);
+	.section:where(.section--tone-brand) {
+		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+
+	.section:where(.section--spacing-compact) {
+		padding-block: max(var(--so-space-2xl), calc(var(--so-space-section) * 0.66));
+	}
+	.section:where(.section--spacing-spacious) {
+		padding-block: calc(var(--so-space-section) * 1.33);
+	}
+	.section:where(.section--spacing-none) {
+		padding-block: 0;
+	}
+
+	/* Full width runs edge to edge: no gutter, no measure. */
+	.section:where(.section--width-full) {
+		padding-inline: 0;
+	}
+
+	/*
+	 * A band that may stand taller than its content is a column, so its content can sit at the foot or in the middle:
+	 * a named height, or a content position chosen for the room a Min height in its styles makes. A band with neither,
+	 * its content at the top, stays a plain block.
+	 */
+	.section:where(
+			.section--height-medium,
+			.section--height-tall,
+			.section--height-screen,
+			.section--position-center,
+			.section--position-end
+		) {
+		display: flex;
+		flex-direction: column;
+	}
+	.section:where(.section--height-medium) {
+		min-height: 28rem;
+	}
+	.section:where(.section--height-tall) {
+		min-height: 32rem;
+	}
+	.section:where(.section--height-screen) {
+		min-height: calc(100svh - var(--so-header-offset, 4.5rem));
+	}
+	.section:where(.section--position-end) {
+		justify-content: end;
+	}
+	.section:where(.section--position-center) {
+		justify-content: center;
+	}
+
+	.section__container {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	:where(.section--width-reading) > .section__container {
+		max-width: var(--so-container-reading);
+	}
+	:where(.section--width-full) > .section__container {
+		max-width: 100%;
+	}
+
+	/* What an author places in the band reads in the theme's own type: titles in the display face, and a quiet measure. */
+	:where(.section__container) :global(h1) {
+		font: var(--so-text-h1-weight) var(--so-text-h1-size) / var(--so-text-h1-line-height) var(--so-text-h1-family);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	:where(.section__container) :global(h2) {
+		font: var(--so-text-h2-weight) var(--so-text-h2-size) / var(--so-text-h2-line-height) var(--so-text-h2-family);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.section__container) :global(h3) {
+		font: var(--so-text-h3-weight) var(--so-text-h3-size) / var(--so-text-h3-line-height) var(--so-text-h3-family);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.section--width-default .section__container) :global(h1),
+	:where(.section--width-default .section__container) :global(h2) {
+		max-width: 22ch;
+	}
+
+	@media (min-width: 1024px) {
+		.section:where(.section--height-tall) {
+			min-height: 40rem;
+		}
 	}
 </style>

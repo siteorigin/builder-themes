@@ -1,65 +1,210 @@
 <script>
 	/**
-	 * Describe the section here: what it shows, and how its layout changes from phone to desktop.
+	 * Facts band: a ruled row of labelled facts about a place, label over value, such as the number of rooms, the check-in
+	 * time, the setting and how people arrive. The facts are separated by hairlines, in one row from desktop up and in
+	 * two columns on a tablet and a phone. A fact with no label or no value is left out, and with none left the band
+	 * is not drawn. The overlap layout lifts the band onto the lower edge of the section above it, as a white panel.
+	 * The icon is optional and decorative; the label and the value carry the meaning.
 	 */
 	import { has } from '../runtime/util.js';
-	import SoRichText from '../runtime/RichText.svelte';
+	import SoIcon from '../runtime/Icon.svelte';
 
 	let {
-		heading = 'Band',
-		headingLevel = 'h2',
-		body = [],
+		label = 'At a glance',
+		items = [
+			{ id: 'item-1', label: 'Rooms', value: '14', icon: '' },
+			{ id: 'item-2', label: 'Check-in', value: 'From 3pm', icon: '' },
+			{ id: 'item-3', label: 'Setting', value: 'River valley', icon: '' },
+			{ id: 'item-4', label: 'Arrival', value: 'By road or rail', icon: '' }
+		],
+		note = '',
 		variant_tone = 'default',
+		variant_layout = 'ruled',
 		so_text,
 		so_o = undefined,
+		so_oi = undefined,
 		so_id = undefined,
 		class: className = ''
 	} = $props();
+
+	const shown = $derived((Array.isArray(items) ? items : []).filter((item) => has(item?.label) && has(item?.value)));
 </script>
 
-<section class={['facts', 'so-section', `facts--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
-	<div class="facts__inner">
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['facts__body', so_o?.body]} />{/if}
-	</div>
-</section>
+{#if shown.length}
+	<section
+		class={['facts', 'so-section', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id}
+		aria-label={has(label) ? label : undefined}
+	>
+		<div class={['facts__inner', so_o?.inner]}>
+			<dl class={['facts__list', so_o?.list]}>
+				{#each shown as item (item.id)}
+					<div class={['facts__item', so_o?.item, so_oi?.[item.id]?.item]}>
+						{#if has(item.icon)}<SoIcon name={item.icon} class={['facts__icon', so_o?.icon, so_oi?.[item.id]?.icon]} />{/if}
+						<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+						<dd data-so-text={so_text?.('items.value', item.id)} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</dd>
+					</div>
+				{/each}
+			</dl>
+			{#if has(note)}<p data-so-text={so_text?.('note')} class={['facts__note', so_o?.note]}>{note}</p>{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
+	/* The tone paints the band's ground; the hairlines are the text colour at a low strength, so they suit every ground. */
 	.facts {
-		padding-block: var(--so-space-section);
+		--facts-ground: var(--so-color-background);
+		--facts-ink: var(--so-color-text);
+		--facts-muted: var(--so-color-muted);
+		--facts-line: var(--so-color-border);
+		padding-block: var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-background);
-		color: var(--so-color-text);
+		background: var(--facts-ground);
+		color: var(--facts-ink);
 	}
-	.facts:where(.facts--tone-muted) {
-		background: var(--so-color-surface-alt);
+	.facts:where(.facts--tone-sand) {
+		--facts-ground: var(--so-color-sand, var(--so-color-surface-alt));
+		--facts-muted: var(--so-color-text);
+		--facts-line: color-mix(in srgb, var(--so-color-text) 22%, transparent);
 	}
 	.facts:where(.facts--tone-inverse) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--facts-ground: var(--so-color-inverse);
+		--facts-ink: var(--so-color-on-inverse);
+		--facts-muted: var(--so-color-on-inverse);
+		--facts-line: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
 	}
 
 	.facts__inner {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-md);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+		display: grid;
+		gap: var(--so-space-md);
 	}
 
-	.facts__heading {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform);
+	/* Two columns on a phone and a tablet. Each fact is ruled from the one above, and every second one from the one beside it. */
+	.facts__list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		border-block-end: 1px solid var(--facts-line);
+	}
+	.facts__item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+		padding: var(--so-space-md);
+		padding-inline-start: 0;
+		border-block-start: 1px solid var(--facts-line);
+	}
+	.facts__item:where(:nth-child(even)) {
+		padding-inline-start: var(--so-space-md);
+		border-inline-start: 1px solid var(--facts-line);
+	}
+	/* The last fact of an odd count has the row to itself, so it is ruled on all its width. */
+	.facts__item:where(:last-child:nth-child(odd)) {
+		grid-column: 1 / -1;
+	}
+	:where(.facts__item) :global(.facts__icon) {
+		width: 1.5rem;
+		height: 1.5rem;
+		margin-block-end: var(--so-space-xs);
+		color: var(--so-color-brand);
+	}
+	:where(.facts--tone-inverse) :global(.facts__icon) {
+		color: var(--so-color-accent);
 	}
 
-	/* The text is SoRichText's element, so it is reached through :global() from the section's own scoped element. */
-	:where(.facts__inner) :global(.facts__body) {
-		max-width: var(--so-container-reading);
+	.facts__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--facts-muted);
+	}
+	.facts__value {
+		font-family: var(--so-text-h3-family);
+		font-size: calc(var(--so-text-h3-size) * 0.85);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		font-variant-numeric: lining-nums tabular-nums;
+		overflow-wrap: break-word;
+		hyphens: auto;
+		text-wrap: balance;
+	}
+
+	.facts__note {
+		max-width: 40em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		color: var(--facts-muted);
+	}
+
+	/* Overlap: the band is a white panel that rises onto the lower edge of the section above, ruled the same way inside. */
+	.facts:where(.facts--layout-overlap) {
+		position: relative;
+		z-index: 1;
+		margin-block-start: calc(-1 * var(--so-space-section));
+		padding-block: 0;
+		background: transparent;
+	}
+	:where(.facts--layout-overlap) .facts__inner {
+		padding: var(--so-space-lg) var(--so-space-xl) var(--so-space-md);
+		background: var(--facts-ground);
+		border-block-start: 1px solid var(--facts-line);
+		box-shadow: var(--so-shadow-md);
+	}
+	:where(.facts--layout-overlap.facts--tone-default) .facts__inner {
+		--facts-ground: var(--so-color-surface);
+	}
+	:where(.facts--layout-overlap) .facts__list {
+		border-block-end: 0;
+	}
+	:where(.facts--layout-overlap) .facts__item:where(:nth-child(-n + 2)) {
+		border-block-start: 0;
+	}
+
+	@media (min-width: 768px) {
+		.facts__value {
+			font-size: var(--so-text-h3-size);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.facts {
+			padding-block: var(--so-space-2xl);
+		}
+		.facts__list {
+			grid-template-columns: none;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			border-block-start: 1px solid var(--facts-line);
+		}
+		.facts__item,
+		.facts__item:where(:nth-child(even)) {
+			padding-block: var(--so-space-lg);
+			padding-inline: var(--so-space-lg);
+			border-block-start: 0;
+			border-inline-start: 1px solid var(--facts-line);
+		}
+		.facts__item:where(:first-child) {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
+		.facts__item:where(:last-child:nth-child(odd)) {
+			grid-column: auto;
+		}
+		:where(.facts--layout-overlap) .facts__list {
+			border-block-start: 0;
+		}
+		:where(.facts--layout-overlap) .facts__item:where(:nth-child(-n + 2)) {
+			border-block-start: 0;
+		}
 	}
 </style>

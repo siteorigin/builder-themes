@@ -81,22 +81,131 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.audio--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--audio-muted: var(--so-color-muted);
+		--audio-accent: var(--so-color-brand);
+		--audio-rule: var(--so-color-border);
 	}
 	:where(.audio--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--audio-muted: var(--so-color-muted);
+		--audio-accent: var(--so-color-brand);
+		--audio-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	:where(.audio--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--audio-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--audio-accent: var(--so-color-accent);
+		--audio-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+	}
+
+	.audio {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
+	.audio__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.audio__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.audio__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--audio-accent);
+	}
+	.audio__heading {
+		max-width: 20ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.audio__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--audio-muted);
+	}
+
+	/* One recording: a ruled block, the title in the display face, the player full width, transcript and download beneath. */
+	.audio__recording {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		max-width: var(--so-container-reading);
+		margin: 0;
+		padding-block: var(--so-space-lg);
+		border-block: 1px solid var(--audio-rule);
+	}
+	.audio__caption {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.audio__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.audio__artist {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--audio-muted);
+	}
+	.audio__player {
+		width: 100%;
+		min-height: 44px;
+	}
+	.audio__transcript {
+		width: 100%;
+	}
+	.audio__summary {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		cursor: pointer;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-button-weight);
+		color: var(--audio-accent);
+	}
+	:where(.audio__transcript) :global(.audio__transcript-text) {
+		padding-block: var(--so-space-sm);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		color: var(--audio-muted);
+	}
+	:where(.audio__recording) :global(.audio__download) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
 	}
 </style>

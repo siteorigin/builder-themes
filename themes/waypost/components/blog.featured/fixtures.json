@@ -20,5 +20,177 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"entry": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter. Work moves indoors next, starting with the first-fix on the ground floor.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "The site with the groundworks complete"
+					},
+					"category": "Progress"
+				}
+			]
+		}
+	},
+	"entry-standard": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter. Work moves indoors next, starting with the first-fix on the ground floor.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "The site with the groundworks complete"
+					},
+					"category": "Progress"
+				}
+			],
+			"eyebrow": "Stonewater Residences",
+			"heading": "The latest from site"
+		}
+	},
+	"entry-no-image": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter. Work moves indoors next, starting with the first-fix on the ground floor.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Progress"
+				}
+			]
+		}
+	},
+	"entry-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Roof structure complete on Block A",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter. Work moves indoors next, starting with the first-fix on the ground floor.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "The site with the groundworks complete"
+					},
+					"category": "Progress"
+				}
+			],
+			"eyebrow": "Stonewater Residences",
+			"heading": "The latest from site"
+		}
+	},
+	"entry-long": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "A much longer entry title that runs over two or three lines to show how the words hold beside the picture",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "A contributor with a rather long name",
+					"excerpt": "A longer excerpt that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones all wrap as they should.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "The site with the groundworks complete"
+					},
+					"category": "Progress"
+				}
+			]
+		}
+	},
+	"entry-minimal": {
+		"props": {
+			"items": [
+				{
+					"id": "m",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "Only a title",
+					"date": "",
+					"dateLabel": "",
+					"byline": "",
+					"excerpt": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": ""
+				}
+			]
+		}
+	},
+	"entry-rtl": {
+		"lang": "ar",
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update"
+					},
+					"title": "اكتمل هيكل السقف في المبنى أ",
+					"date": "2026-11-24",
+					"dateLabel": "24 نوفمبر 2026",
+					"byline": "فريق الموقع",
+					"excerpt": "وضعت آخر عوارض السقف هذا الشهر.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "The site with the groundworks complete"
+					},
+					"category": "التقدم"
+				}
+			]
+		}
 	}
 }

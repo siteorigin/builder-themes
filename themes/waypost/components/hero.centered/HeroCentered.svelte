@@ -1,23 +1,24 @@
 <script>
 	/**
-	 * Centered hero, plain: an eyebrow, a heading, supporting copy, up to two actions and a short note under them, with
-	 * no picture. Its layout (centred or start-aligned) is a modifier class for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * A type-led opening with no picture: a rule across the top, the label and a display-size title beneath it, then a
+	 * second ruled row with the lead at the start and the actions and their note at the end. Everything starts at the
+	 * start edge, on any tone. Single column stacks the lead, the actions and the note under the title instead, for a
+	 * narrower, quieter page opening.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Alder House',
+		heading = 'A quiet base beside the river',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'A country house hotel with fourteen rooms, a walled garden and a kitchen that cooks from the valley.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'A short note under the buttons, such as when you open or what the first step costs.',
+		note = 'A request is not a confirmed booking.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -68,26 +69,142 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	.hero {
+		padding-block: var(--so-space-2xl);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
 	:where(.hero--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--hero-rule: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--hero-hair: var(--so-color-border);
+		--hero-accent: var(--so-color-brand);
+		--hero-muted: var(--so-color-muted);
 	}
 	:where(.hero--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--hero-rule: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--hero-hair: color-mix(in srgb, var(--so-color-text) 22%, transparent);
+		--hero-accent: var(--so-color-brand);
+		--hero-muted: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--hero-rule: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent);
+		--hero-hair: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
+		--hero-accent: var(--so-color-accent);
+		--hero-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 	:where(.hero--tone-brand) {
 		background-color: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+		--hero-rule: color-mix(in srgb, var(--so-color-on-brand) 60%, transparent);
+		--hero-hair: color-mix(in srgb, var(--so-color-on-brand) 30%, transparent);
+		--hero-accent: var(--so-color-on-brand);
+		--hero-muted: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+	}
+
+	.hero__container {
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	/* A phone: one column, the rule above the label, the lead and the actions under the title. */
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-md);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--hero-rule);
+	}
+	.hero__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--hero-accent);
+	}
+	.hero__heading {
+		max-width: 13em;
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	.hero__lead {
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--hero-muted);
+	}
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm) var(--so-space-md);
+		margin-block-start: var(--so-space-sm);
+	}
+	.hero__note {
+		max-width: 34em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--hero-muted);
+	}
+
+	@media (min-width: 768px) {
+		.hero {
+			padding-block: var(--so-space-3xl);
+		}
+	}
+	/*
+	 * Desktop, the default layout: the title across the row, then a hairline, then the lead at the start and the
+	 * actions with their note at the end, on the site's grid.
+	 */
+	@media (min-width: 1024px) {
+		:where(.hero--layout-default) .hero__content {
+			--hero-columns: max(2, var(--so-grid-columns));
+			display: grid;
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-md);
+			align-items: start;
+		}
+		:where(.hero--layout-default) .hero__eyebrow { grid-column: 1 / -1; }
+		:where(.hero--layout-default) .hero__heading { grid-column: 1 / -1; margin-block-end: var(--so-space-xl); }
+		:where(.hero--layout-default) .hero__lead {
+			grid-column: 1 / span round(down, var(--hero-columns) * 6 / 12, 1);
+			grid-row: 3 / span 2;
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid var(--hero-hair);
+			max-width: none;
+		}
+		:where(.hero--layout-default) .hero__actions {
+			grid-column: calc(var(--hero-columns) - round(down, var(--hero-columns) * 5 / 12, 1) + 1) / -1;
+			grid-row: 3;
+			margin-block-start: 0;
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid var(--hero-hair);
+			align-self: stretch;
+		}
+		:where(.hero--layout-default) .hero__note {
+			grid-column: calc(var(--hero-columns) - round(down, var(--hero-columns) * 5 / 12, 1) + 1) / -1;
+			grid-row: 4;
+		}
 	}
 </style>

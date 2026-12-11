@@ -65,5 +65,92 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"four": {
+		"props": {}
+	},
+	"six": {
+		"props": {
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "key",
+					"title": "Step number 1",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s1",
+					"icon": "calendar",
+					"title": "Step number 2",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s2",
+					"icon": "door-open",
+					"title": "Step number 3",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s3",
+					"icon": "coffee",
+					"title": "Step number 4",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s4",
+					"icon": "utensils",
+					"title": "Step number 5",
+					"description": "What happens at this step, in a sentence or two."
+				},
+				{
+					"id": "s5",
+					"icon": "footprints",
+					"title": "Step number 6",
+					"description": "What happens at this step, in a sentence or two."
+				}
+			]
+		}
+	},
+	"with-action": {
+		"props": {
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "التخطيط للإقامة",
+			"heading": "من طلبك إلى غرفتك",
+			"lead": "أربع خطوات بالترتيب الذي تحدث به.",
+			"steps": [
+				{
+					"id": "a",
+					"icon": "",
+					"title": "أرسل طلبا",
+					"description": "أخبرنا بتواريخك وعدد المسافرين. الطلب ليس حجزا."
+				},
+				{
+					"id": "b",
+					"icon": "",
+					"title": "نرد عليك",
+					"description": "نتحقق من الغرف ونجيب خلال يومي عمل."
+				},
+				{
+					"id": "c",
+					"icon": "",
+					"title": "نتفق على التفاصيل",
+					"description": "عندما تناسبنا التواريخ نرسل التفاصيل."
+				}
+			]
+		}
 	}
 }

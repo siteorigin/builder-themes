@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "Dated updates from a collection (the blog unless you choose another): news, building progress, notes from the owners. Rows with the date in tabular numerals, the category, the title as one link, the author, an excerpt and an optional small picture, or a grid, masonry or lead entry. Filled in automatically; choose a category or tag and how many to show. Drafts are left out, and on a post's own page that post is left out, so it works as related posts.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -42,7 +42,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Latest articles"
+			"default": "Latest updates"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -163,7 +163,7 @@
 					"label": "Portrait (3:4)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
+			"description": "The shape every featured image is cropped to. Layout default: landscape (3:2). Masonry keeps each picture's own shape, and Text only shows none.",
 			"group": "Layout options"
 		},
 		"showExcerpt": {
@@ -450,17 +450,9 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius",
-				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"gap"
 			]
 		},
 		"cardImage": {
@@ -468,11 +460,7 @@
 			"label": "Card image",
 			"styleControls": [
 				"aspectRatio",
-				"radius",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"radius"
 			]
 		},
 		"cardBody": {
@@ -545,19 +533,19 @@
 		"layout": {
 			"label": "Layout",
 			"prop": "variant_layout",
-			"default": "grid",
+			"default": "standard",
 			"options": {
 				"standard": {
-					"label": "Standard"
+					"label": "Rows, small picture at the end"
 				},
 				"image-left": {
-					"label": "Image left"
+					"label": "Rows, picture at the start"
 				},
 				"image-right": {
-					"label": "Image right"
+					"label": "Rows, picture at the end"
 				},
 				"alternating": {
-					"label": "Alternating"
+					"label": "Rows, picture alternating"
 				},
 				"grid": {
 					"label": "Grid"
@@ -573,5 +561,27 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Building progress for a development",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Progress on site",
+				"collection": "progress",
+				"count": 4,
+				"showAuthor": false,
+				"showReadMore": true,
+				"readMoreLabel": "Read the update"
+			}
+		},
+		{
+			"description": "Notes from the owners of a country house",
+			"props": {
+				"eyebrow": "Alder House",
+				"heading": "News from the house",
+				"count": 3
+			}
+		}
+	]
 }

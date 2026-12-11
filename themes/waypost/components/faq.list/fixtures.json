@@ -304,5 +304,224 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"twelve": {
+		"props": {
+			"items": [
+				{
+					"id": "q0",
+					"question": "Question number 1 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q1",
+					"question": "Question number 2 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q2",
+					"question": "Question number 3 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q3",
+					"question": "Question number 4 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q4",
+					"question": "Question number 5 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q5",
+					"question": "Question number 6 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q6",
+					"question": "Question number 7 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q7",
+					"question": "Question number 8 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q8",
+					"question": "Question number 9 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q9",
+					"question": "Question number 10 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q10",
+					"question": "Question number 11 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "q11",
+					"question": "Question number 12 about the stay?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer that fits on a line or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "قبل الوصول",
+			"heading": "أسئلة عملية بإجابات واضحة",
+			"lead": "الوصول والغرف والوجبات والتفاصيل الصغيرة التي يسأل عنها الضيوف.",
+			"items": [
+				{
+					"id": "a",
+					"question": "متى يمكننا تسجيل الوصول؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يبدأ تسجيل الوصول من الثالثة بعد الظهر ويكون المغادرة قبل الحادية عشرة."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "هل تقدمون العشاء؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يقدم العشاء في غرفة الطعام في معظم الأمسيات ويحتاج إلى حجز مسبق."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
 	}
 }

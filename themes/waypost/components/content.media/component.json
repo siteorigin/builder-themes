@@ -2,17 +2,17 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Content with image",
-	"description": "A large image with a heading, text, an optional list of check-marked points and up to two actions, the image placed first or last.",
+	"description": "A place story: a 4:3 picture with a small caption beside copy that stands on its lower edge under a hairline. The copy is a heading, text at a reading width, a ruled list of points and up to two actions, and the picture goes first or last. Without a picture the copy stands alone. For the house, the setting, the cottage, the tour or the development.",
 	"category": "content",
 	"tags": [
+		"story",
+		"about",
+		"place",
 		"image",
 		"text",
-		"about",
-		"story",
-		"media",
-		"split",
-		"feature",
-		"spotlight",
+		"setting",
+		"property",
+		"hotel",
 		"checklist"
 	],
 	"icon": "panel-left",
@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A quiet base beside the river",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,7 +71,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
 						}
 					]
 				},
@@ -79,7 +79,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
 						}
 					]
 				}
@@ -96,22 +96,22 @@
 				"text": {
 					"type": "string",
 					"label": "Point",
-					"default": "A short detail worth checking off",
+					"default": "A short detail worth listing",
 					"sampleDefault": true
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Breakfast at the long oak table, with local bread and eggs"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "River and hill walks from the front door"
 				}
 			],
 			"max": 6,
@@ -127,6 +127,13 @@
 				"alt": ""
 			},
 			"group": "Media"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"group": "Media",
+			"description": "A small line under the picture. Label an architect's rendering here (\"Illustrative rendering\")."
 		},
 		"actionLabel": {
 			"type": "string",
@@ -461,5 +468,66 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The story of a country-house hotel",
+			"props": {
+				"eyebrow": "The house",
+				"heading": "A quiet base beside the river",
+				"points": [
+					{
+						"id": "item-1",
+						"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+					},
+					{
+						"id": "item-2",
+						"text": "Breakfast at the long oak table, with local bread and eggs"
+					},
+					{
+						"id": "item-3",
+						"text": "River and hill walks from the front door"
+					}
+				]
+			}
+		},
+		{
+			"description": "A holiday cottage, with its facts as points",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Sleeps six, a short walk from the bay",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "A whitewashed stone cottage on the headland, with a wood stove, a terrace facing the sea and a path down to the pebble beach."
+							}
+						]
+					}
+				],
+				"points": [
+					{
+						"text": "Three bedrooms: a double, a twin and an attic single"
+					},
+					{
+						"text": "A terrace and a small cottage garden"
+					},
+					{
+						"text": "Dogs welcome by arrangement"
+					}
+				],
+				"actionLabel": "",
+				"linkLabel": ""
+			}
+		},
+		{
+			"description": "A development, with a rendering labelled as one",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Homes beside the water",
+				"caption": "Illustrative rendering"
+			}
+		}
+	]
 }

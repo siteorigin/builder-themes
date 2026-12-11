@@ -1,16 +1,31 @@
 {
 	"componentId": "floorplan.sheet",
 	"contractVersion": 1,
-	"name": "Sheet",
-	"description": "Sheet: describe what this section is for, in a sentence an author choosing it would read.",
-	"category": "content",
-	"tags": [],
-	"icon": "type",
+	"name": "Floorplan sheet",
+	"description": "Floorplans drawn as a sheet: each plan on white at its natural shape, one tab per plan when there is more than one, and a title block beneath with the plan's name, caption and a download link. Suits flats, cottages, new developments and rooms.",
+	"category": "media",
+	"tags": [
+		"floorplan",
+		"plan",
+		"layout",
+		"property",
+		"rooms",
+		"apartment",
+		"development",
+		"download"
+	],
+	"icon": "ruler",
 	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Sheet"
+			"default": "Floorplans",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -44,11 +59,193 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
-		"body": {
-			"type": "richtext",
-			"label": "Text",
-			"default": [],
-			"codeForm": "blocks"
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Plans",
+			"itemLabel": "Plan",
+			"titleField": "label",
+			"max": 8,
+			"description": "One tab for each plan that has an image. Plans without an image are left out.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "Ground floor",
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Plan image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "The plan itself, at its own shape: it is never cropped. A plan without an image is left out."
+				},
+				"caption": {
+					"type": "string",
+					"label": "Caption",
+					"default": "",
+					"multiline": true
+				},
+				"downloadLink": {
+					"type": "link",
+					"label": "Download link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "A PDF or image of the plan. The link shows when it has both a destination and a label."
+				},
+				"downloadLabel": {
+					"type": "string",
+					"label": "Download label",
+					"default": ""
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Ground floor",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Entrance hall, living room, kitchen and dining room.",
+					"downloadLink": {
+						"type": "none",
+						"target": ""
+					},
+					"downloadLabel": ""
+				},
+				{
+					"id": "item-2",
+					"label": "First floor",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Bedrooms and bathrooms.",
+					"downloadLink": {
+						"type": "none",
+						"target": ""
+					},
+					"downloadLabel": ""
+				}
+			],
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Plans are illustrative, not to scale, and may change.",
+			"sampleDefault": true,
+			"description": "A small honest line under the sheet."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.label",
+		"items.caption",
+		"items.downloadLabel",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "repeat",
+					"id": "md-items",
+					"list": "items",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-plan",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-label",
+									"tag": "span",
+									"text": {
+										"$item": "label"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "p",
+									"text": {
+										"$item": "caption"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "download",
+									"link": {
+										"$item": "downloadLink"
+									},
+									"label": {
+										"$item": "downloadLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$item": "downloadLabel"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					}
+				}
+			]
 		}
 	},
 	"parts": {
@@ -57,7 +254,16 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"heading": {
@@ -65,12 +271,76 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"tabs": {
+			"nodeId": "tabs",
+			"label": "Tabs",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Tab",
+			"styleControls": [
+				"textStyle",
 				"color"
 			]
 		},
-		"body": {
-			"nodeId": "body",
-			"label": "Text",
+		"panel": {
+			"nodeId": "panel",
+			"label": "Plan panel",
+			"styleControls": []
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Plan figure",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			],
+			"list": "items"
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Plan image",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"download": {
+			"nodeId": "download",
+			"label": "Download link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -96,5 +366,44 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "A new development: one plan for each home type",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Choose a plan",
+				"lead": "Each home type, drawn to the same scale.",
+				"items": [
+					{
+						"label": "Quay One",
+						"caption": "One bedroom, 54 m²",
+						"downloadLabel": "Download the plan (PDF)"
+					},
+					{
+						"label": "Quay Two",
+						"caption": "Two bedrooms, 71 m²",
+						"downloadLabel": "Download the plan (PDF)"
+					}
+				]
+			}
+		},
+		{
+			"description": "A holiday cottage on two floors",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "How the cottage is arranged",
+				"items": [
+					{
+						"label": "Ground floor",
+						"caption": "Kitchen, dining room and living room, with the terrace beyond."
+					},
+					{
+						"label": "First floor",
+						"caption": "Main bedroom, twin room and bathroom."
+					}
+				],
+				"note": "Plans are a guide to the layout and not to scale."
+			}
+		}
+	]
 }

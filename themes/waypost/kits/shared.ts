@@ -1,0 +1,143 @@
+/**
+ * What Waypost's five site kits share: the fields every listing collection (rooms, tours, properties, homes) records,
+ * the way a card list on a page is connected to one of them, and the entry shapes the sample content is written in.
+ *
+ * A listing's cards read these fields, so a kit's own words live in the entries, and every card, entry page and
+ * collection layout below reads the same names:
+ *   kicker, fact1..fact3, price, priceNote, status  one line each, shown on the card
+ *   facts                                           the entry page's fact band (label and value rows)
+ *   gallery                                         the entry's pictures
+ */
+import type { KitCollection } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import { sampleRef } from '@catalogue/content-dsl';
+
+type Fields = KitCollection['settings']['fields'];
+type Entry = KitCollection['entries'][number];
+
+const text = (label: string, extra: Record<string, unknown> = {}) => ({ type: 'string', label, default: '', ...extra });
+
+/**
+ * A list of pictures with captions. It is a list field rather than a gallery field because a gallery photo must have a
+ * picture, so an entry made without the sample pictures would be refused; a list row may hold none and is simply left out.
+ */
+export const pictureList = (label: string) => ({
+  type: 'list',
+  label,
+  itemLabel: 'Picture',
+  titleField: 'caption',
+  fields: { image: { type: 'image', label: 'Picture', default: { assetId: null, alt: '' } }, caption: text('Caption') },
+  default: [],
+  max: 24
+});
+
+/** The fields every listing collection has, then the kit's own. */
+export function listingFields(extra: Fields = {}): NonNullable<Fields> {
+  return {
+    kicker: text('Kind', { description: 'A short label over the title on cards, such as the type of room or the area.' }),
+    fact1: text('Card fact 1'),
+    fact2: text('Card fact 2'),
+    fact3: text('Card fact 3'),
+    price: text('Price line', { description: 'As the owner states it, for example "From £150 a night". Leave empty to show none.' }),
+    priceNote: text('Price note', { description: 'What the price is, such as "Illustrative rate"; shown with the price.' }),
+    status: text('Status', { description: 'For example Available or Under offer. Leave empty when the entry has none.' }),
+    facts: {
+      type: 'list',
+      label: 'Facts',
+      itemLabel: 'Fact',
+      titleField: 'label',
+      fields: { label: text('Label', { required: true }), value: text('Value', { required: true }) },
+      default: [],
+      max: 6
+    },
+    gallery: pictureList('Pictures'),
+    ...extra
+  };
+}
+
+/** How a card list's fields read an entry of a listing collection. */
+export const CARD_FIELDS = {
+  image: 'cardImage',
+  title: 'title',
+  kicker: 'field.kicker',
+  summary: 'excerpt',
+  fact1: 'field.fact1',
+  fact2: 'field.fact2',
+  fact3: 'field.fact3',
+  price: 'field.price',
+  priceNote: 'field.priceNote',
+  status: 'field.status',
+  link: 'entryLink'
+};
+
+/** Connect a placed listing's `items` to a collection, in the collection's own order. */
+export function listFrom(b: ContentBuilder, nodeId: string, collection: string, opts: { limit?: number; prop?: string; fields?: Record<string, string> } = {}): string {
+  const node = b.nodes[nodeId] as unknown as { listSources?: Record<string, unknown> };
+  node.listSources = {
+    ...(node.listSources ?? {}),
+    [opts.prop ?? 'items']: { query: { collectionId: collection, ...(opts.limit ? { limit: opts.limit } : {}) }, fields: opts.fields ?? CARD_FIELDS }
+  };
+  return nodeId;
+}
+
+type Row = Record<string, string>;
+let rowCounter = 0;
+export const rows = (items: Row[]): Array<Row & { id: string }> => items.map((r) => ({ id: `r${++rowCounter}`, ...r }));
+
+/** A picture list's value: pictures by sample ID, with their captions. */
+export const pictures = (items: Array<string | [string, string]>) =>
+  items.map((it, i) => {
+    const [id, caption] = Array.isArray(it) ? it : [it, ''];
+    return { id: `p${i + 1}`, image: { assetId: sampleRef(id), alt: '' }, ...(caption ? { caption } : {}) };
+  });
+
+export interface ListingEntry {
+  title: string;
+  excerpt: string;
+  image: string;
+  kicker?: string;
+  facts?: Array<[string, string]>;
+  card?: [string, string, string];
+  price?: string;
+  priceNote?: string;
+  status?: string;
+  gallery?: Array<string | [string, string]>;
+  body: string[];
+  extra?: Record<string, unknown>;
+  slug?: string;
+}
+
+/** One sample entry of a listing collection; earlier entries carry later dates, so the newest-first order is the order written. */
+export function listing(entry: ListingEntry, n: number): Entry {
+  const { title, excerpt, image, kicker = '', facts = [], card = ['', '', ''], price = '', priceNote = '', status = '', gallery = [], body, extra = {}, slug } = entry;
+  return {
+    title,
+    ...(slug ? { slug } : {}),
+    publishedAt: `2026-09-${String(30 - n).padStart(2, '0')}`,
+    draft: false,
+    excerpt,
+    featuredImage: sampleRef(image),
+    body: body.join('\n\n'),
+    values: {
+      kicker,
+      fact1: card[0],
+      fact2: card[1],
+      fact3: card[2],
+      price,
+      priceNote,
+      status,
+      facts: rows(facts.map(([label, value]) => ({ label, value }))),
+      gallery: pictures(gallery),
+      ...extra
+    }
+  };
+}
+
+/** A data table's value: column labels (`>` before one right-aligns it) and rows of plain text cells. */
+export function table(columns: string[], body: string[][]) {
+  const cols = columns.map((label, i) => ({ id: `col_${i + 1}`, label: label.replace(/^>/, ''), ...(label.startsWith('>') ? { align: 'end' } : {}) }));
+  return {
+    columns: cols,
+    rows: body.map((row, r) => ({ id: `row_${r + 1}`, cells: Object.fromEntries(cols.map((c, i) => [c.id, row[i] ? [{ text: row[i] }] : []])) }))
+  };
+}

@@ -1,60 +1,43 @@
 {
 	"menu": {
 		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Eat and drink",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/dining"
 					}
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "The valley",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/first"
-					},
-					"sub": true
-				},
-				{
-					"id": "n4",
-					"label": "Second service",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services/second"
-					},
-					"sub": true
-				},
-				{
-					"id": "n5",
-					"label": "Third service",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services/third"
-					},
-					"sub": true
-				},
-				{
-					"id": "n6",
-					"label": "Work",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/work"
+						"target": "https://example.com/valley"
 					}
 				},
 				{
-					"id": "n7",
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
 					"label": "Contact",
 					"link": {
 						"type": "url",
@@ -62,70 +45,101 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Request availability",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/request"
 			}
-		}
+		},
+		"after": [
+			{
+				"component": "hero.panorama",
+				"props": {
+					"eyebrow": "A country house hotel in the river valley",
+					"heading": "A quiet base beside the river",
+					"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House beside the river at dusk"
+					}
+				}
+			}
+		]
 	},
 	"submenu-without-a-page": {
 		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
 			"links": [
 				{
 					"id": "n1",
-					"label": "A link with no page yet",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Stay",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				},
 				{
-					"id": "n2",
-					"label": "First page under it",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/first"
-					},
-					"sub": true
-				},
-				{
 					"id": "n3",
-					"label": "Second page under it",
+					"label": "Garden Room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/second"
+						"target": "https://example.com/rooms/garden"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
-					"label": "Contact",
+					"label": "Valley Room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/rooms/valley"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
 					}
 				}
-			]
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
 		}
 	},
 	"current-page": {
 		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Eat and drink",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/dining"
 					}
 				},
 				{
@@ -134,17 +148,15 @@
 					"link": {
 						"type": "page",
 						"target": "pg_capture3"
-					},
-					"sub": true
+					}
 				},
 				{
 					"id": "n4",
-					"label": "Another service",
+					"label": "Arrival",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/another"
-					},
-					"sub": true
+						"target": "https://example.com/arrival"
+					}
 				},
 				{
 					"id": "n5",
@@ -154,28 +166,149 @@
 						"target": "https://example.com/contact"
 					}
 				}
-			]
-		}
-	},
-	"notice": {
-		"props": {
-			"notice": "A short notice shown on every page, such as a closure or new opening hours.",
-			"noticeLabel": "More details",
-			"noticeLink": {
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/notice"
-			},
+				"target": "https://example.com/request"
+			}
+		},
+		"after": [
+			{
+				"component": "hero.panorama",
+				"props": {
+					"eyebrow": "A country house hotel in the river valley",
+					"heading": "A quiet base beside the river",
+					"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House beside the river at dusk"
+					}
+				}
+			}
+		]
+	},
+	"current-page-in-submenu": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
 					}
 				},
 				{
 					"id": "n2",
+					"label": "Stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stay"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "This page",
+					"link": {
+						"type": "page",
+						"target": "pg_capture4"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Another room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/other"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"submenus": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Garden Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/garden"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Valley Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Loft Suite",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/loft"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n8",
 					"label": "Contact",
 					"link": {
 						"type": "url",
@@ -183,140 +316,475 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Request availability",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/request"
 			}
-		}
+		},
+		"after": [
+			{
+				"component": "hero.panorama",
+				"props": {
+					"eyebrow": "A country house hotel in the river valley",
+					"heading": "A quiet base beside the river",
+					"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House beside the river at dusk"
+					}
+				}
+			}
+		]
 	},
-	"notice-long": {
+	"notice": {
 		"props": {
-			"notice": "A longer notice that runs to the most the field allows, to show how the header holds two or three lines of it on a phone with its link after.",
-			"noticeLabel": "A longer link label for it",
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"notice": "The garden terrace is closed for resurfacing until 20 December.",
+			"noticeLabel": "Read the details",
 			"noticeLink": {
 				"type": "url",
-				"target": "https://example.com/notice"
+				"target": "https://example.com/terrace"
 			},
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
 					}
 				},
 				{
 					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
 					"label": "Contact",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/contact"
 					}
 				}
-			]
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"after": [
+			{
+				"component": "hero.panorama",
+				"props": {
+					"eyebrow": "A country house hotel in the river valley",
+					"heading": "A quiet base beside the river",
+					"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House beside the river at dusk"
+					}
+				}
+			}
+		]
+	},
+	"notice-long": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"notice": "The lane to the house is closed to cars on weekdays until the bridge is repaired. Park at the village hall and we will collect your luggage; arrivals by train are not affected, and the station taxi knows the way round.",
+			"noticeLabel": "See arrival options",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
 		}
 	},
 	"notice-without-a-link": {
 		"props": {
-			"notice": "A notice with no link of its own.",
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"notice": "Reception is closed on Christmas Day.",
 			"links": [
 				{
 					"id": "n1",
-					"label": "Contact",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
-					}
-				}
-			]
-		}
-	},
-	"search": {
-		"props": {
-			"showSearch": true,
-			"links": [
-				{
-					"id": "n1",
-					"label": "About",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
 					}
 				},
 				{
 					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
 					"label": "Contact",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/contact"
 					}
 				}
-			]
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
 		}
 	},
-	"secondary-action": {
+	"search": {
 		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"showSearch": true,
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Request availability",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/request"
+			}
+		},
+		"after": [
+			{
+				"component": "hero.panorama",
+				"props": {
+					"eyebrow": "A country house hotel in the river valley",
+					"heading": "A quiet base beside the river",
+					"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House beside the river at dusk"
+					}
+				}
+			}
+		]
+	},
+	"secondary-action": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Check dates",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
 			},
 			"ctaStyle": "secondary"
 		}
 	},
 	"action-only": {
 		"props": {
-			"ctaLabel": "Main action",
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [],
+			"ctaLabel": "Request availability",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/request"
 			}
 		}
 	},
 	"one-link": {
 		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
 			"links": [
 				{
 					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				}
+			]
+		}
+	},
+	"ten-links": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The garden",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Weddings and events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Gift vouchers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/gifts"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "Journal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal"
+					}
+				},
+				{
+					"id": "n9",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n10",
 					"label": "Contact",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/contact"
 					}
 				}
-			]
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
 		}
 	},
 	"long-copy": {
 		"props": {
-			"siteName": "A much longer site name that runs over two lines on a phone",
+			"siteName": "The Old Customs House and Harbour Rooms at Saltmarsh Quay",
+			"descriptor": "A boutique hotel in a converted harbour",
 			"links": [
 				{
 					"id": "n1",
-					"label": "A longer link label",
+					"label": "Rooms and suites",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/one"
+						"target": "https://example.com/rooms"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Another longer link label",
+					"label": "Eat and drink",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/two"
+						"target": "https://example.com/dining"
 					}
 				},
 				{
@@ -324,96 +792,73 @@
 					"label": "A link label long enough to wrap inside its submenu on a phone",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/two/sub"
+						"target": "https://example.com/dining/long"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
-					"label": "Third link",
+					"label": "Arrival",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/three"
+						"target": "https://example.com/arrival"
 					}
 				},
 				{
 					"id": "n5",
-					"label": "Fourth link",
+					"label": "Contact",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/four"
-					}
-				},
-				{
-					"id": "n6",
-					"label": "Fifth link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/five"
-					}
-				},
-				{
-					"id": "n7",
-					"label": "Sixth link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/six"
-					}
-				},
-				{
-					"id": "n8",
-					"label": "Seventh link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/seven"
-					}
-				},
-				{
-					"id": "n9",
-					"label": "Eighth link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/eight"
-					}
-				},
-				{
-					"id": "n10",
-					"label": "Ninth link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/nine"
-					}
-				},
-				{
-					"id": "n11",
-					"label": "Tenth link",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/ten"
+						"target": "https://example.com/contact"
 					}
 				}
 			],
-			"ctaLabel": "A longer action label",
+			"ctaLabel": "Request availability for your dates",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/request"
 			}
 		}
 	},
 	"subtle": {
 		"props": {
-			"surface": "subtle",
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
 					}
 				},
 				{
 					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
 					"label": "Contact",
 					"link": {
 						"type": "url",
@@ -421,45 +866,216 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Request availability",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/request"
+			},
+			"surface": "subtle"
+		},
+		"after": [
+			{
+				"component": "hero.panorama",
+				"props": {
+					"eyebrow": "A country house hotel in the river valley",
+					"heading": "A quiet base beside the river",
+					"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House beside the river at dusk"
+					}
+				}
 			}
-		}
+		]
 	},
-	"inverse": {
+	"white": {
 		"props": {
-			"surface": "inverse",
-			"notice": "A short notice on a dark header.",
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
 					}
 				},
 				{
 					"id": "n2",
-					"label": "Services",
+					"label": "Eat and drink",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services"
+						"target": "https://example.com/dining"
 					}
 				},
 				{
 					"id": "n3",
-					"label": "First service",
+					"label": "The valley",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/services/first"
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"surface": "surface"
+		}
+	},
+	"inverse": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"surface": "inverse"
+		},
+		"after": [
+			{
+				"component": "hero.panorama",
+				"props": {
+					"eyebrow": "A country house hotel in the river valley",
+					"heading": "A quiet base beside the river",
+					"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House beside the river at dusk"
+					}
+				}
+			}
+		]
+	},
+	"inverse-submenus-notice": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Garden Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/garden"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Valley Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley"
 					},
 					"sub": true
 				},
 				{
 					"id": "n4",
+					"label": "Loft Suite",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/loft"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n8",
 					"label": "Contact",
 					"link": {
 						"type": "url",
@@ -467,31 +1083,124 @@
 					}
 				}
 			],
-			"ctaLabel": "Main action",
+			"ctaLabel": "Request availability",
 			"ctaLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/request"
+			},
+			"surface": "inverse",
+			"notice": "Open all week.",
+			"noticeLabel": "Hours",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/hours"
 			}
 		}
 	},
 	"not-sticky": {
 		"props": {
-			"sticky": false,
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
 			"links": [
 				{
 					"id": "n1",
-					"label": "About",
+					"label": "Rooms",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Arrival",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
 					}
 				}
-			]
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"sticky": false
 		}
 	},
 	"brand-only": {
 		"props": {
+			"siteName": "Alder House",
 			"links": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"siteName": "بيت الألدر",
+			"descriptor": "فندق ريفي",
+			"links": [
+				{
+					"id": "n1",
+					"label": "الغرف",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "الطعام",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "الوادي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "الوصول",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				}
+			],
+			"ctaLabel": "اطلب التوفر",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
 		}
 	}
 }

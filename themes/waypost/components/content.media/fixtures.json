@@ -1,6 +1,269 @@
 {
+	"story": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				},
+				{
+					"id": "item-3",
+					"text": "River and hill walks from the front door"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden at Alder House"
+			},
+			"caption": "The walled garden, early in the morning",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"linkLabel": "Find us",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/find-us"
+			}
+		}
+	},
+	"image-last": {
+		"variants": {
+			"layout": "media-end"
+		},
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				},
+				{
+					"id": "item-3",
+					"text": "River and hill walks from the front door"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-lounge",
+				"alt": "The lounge with a wood stove"
+			},
+			"caption": "The lounge, with the wood stove lit from October",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				},
+				{
+					"id": "item-3",
+					"text": "River and hill walks from the front door"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-dining",
+				"alt": "The breakfast room"
+			},
+			"caption": "Breakfast at the long oak table",
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"muted-no-caption": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Seaward Cottage",
+			"heading": "Sleeps six, a short walk from the bay",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "Seaward Cottage on its headland"
+			},
+			"linkLabel": "See the cottage",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/cottage"
+			}
+		}
+	},
+	"no-image": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				},
+				{
+					"id": "item-3",
+					"text": "River and hill walks from the front door"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"rendering": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Homes beside the water",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				}
+			],
+			"points": [],
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Illustrative rendering of Stonewater Residences"
+			},
+			"caption": "Illustrative rendering"
+		}
+	},
 	"long-copy": {
 		"props": {
+			"eyebrow": "A short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"body": [
 				{
@@ -10,94 +273,222 @@
 							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 						}
 					]
-				},
-				{
-					"type": "h3",
-					"spans": [
-						{
-							"text": "A subheading inside the text"
-						}
-					]
-				},
-				{
-					"type": "ul",
-					"items": [
-						[
-							{
-								"text": "A first point in a list"
-							}
-						],
-						[
-							{
-								"text": "A second point, a little longer than the first"
-							}
-						],
-						[
-							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
-							}
-						]
-					]
 				}
 			],
-			"actionLabel": "An action",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A longer point that runs to three or four lines on a phone, to show how the check stays level with its first line and the rows stay ruled"
+				},
+				{
+					"id": "item-2",
+					"text": "A second point"
+				},
+				{
+					"id": "item-3",
+					"text": "A third point"
+				},
+				{
+					"id": "item-4",
+					"text": "A fourth point"
+				},
+				{
+					"id": "item-5",
+					"text": "A fifth point"
+				},
+				{
+					"id": "item-6",
+					"text": "A sixth point"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"caption": "A longer caption that runs to two or three lines under the picture, to show how it holds.",
+			"actionLabel": "A longer action label",
 			"actionLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/a"
 			},
 			"linkLabel": "A text link",
 			"link": {
 				"type": "url",
-				"target": "https://example.com/link"
-			},
+				"target": "https://example.com/b"
+			}
+		}
+	},
+	"one-point": {
+		"props": {
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				}
+			],
 			"points": [
 				{
 					"id": "item-1",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			}
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Breakfast at the long oak table, with local bread and eggs"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
-				},
-				{
-					"id": "item-4",
-					"text": "Fourth point worth checking off"
-				},
-				{
-					"id": "item-5",
-					"text": "Fifth point worth checking off"
-				},
-				{
-					"id": "item-6",
-					"text": "Sixth point worth checking off"
+					"text": "River and hill walks from the front door"
 				}
-			]
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"caption": "The walled garden"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
 		}
 	},
-	"one-item": {
+	"wide-copy": {
 		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
 			"points": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				},
+				{
+					"id": "item-3",
+					"text": "River and hill walks from the front door"
 				}
-			]
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"caption": "The walled garden"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
 		}
 	},
 	"empty": {
 		"props": {
-			"points": []
+			"heading": "",
+			"body": [],
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "البيت",
+			"heading": "ملاذ هادئ بجانب النهر",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ألدر هاوس بيت ريفي من أربع عشرة غرفة في وادي نهر، مع حديقة مسورة."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "أربع عشرة غرفة"
+				},
+				{
+					"id": "item-2",
+					"text": "الإفطار على المائدة الطويلة"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "الحديقة المسورة"
+			},
+			"caption": "الحديقة المسورة",
+			"actionLabel": "استكشف الغرف",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
 		}
 	}
 }

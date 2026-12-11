@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time, a title, optional details and place, grouped under day headings, in the order the author sets.",
+	"description": "A schedule on a time rail: each day is a heading in a start rail beside its rows, and each row has its time in tabular numerals, a title, optional details and the place at the end of the row. Use it for a weekend at a hotel, a tour day, an open viewing day, an event programme or opening hours.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -18,7 +18,13 @@
 		"wedding",
 		"festival",
 		"workshop",
-		"times"
+		"times",
+		"open day",
+		"viewing day",
+		"tour day",
+		"a day at",
+		"hotel",
+		"hours"
 	],
 	"icon": "calendar-clock",
 	"properties": {
@@ -31,8 +37,9 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Schedule",
-			"group": "Text"
+			"default": "A weekend at Alder House",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -70,7 +77,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what the schedule covers and where it happens.",
+			"default": "The shape of a typical Saturday and Sunday: guided, optional and unhurried. Times are illustrative.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -117,42 +124,42 @@
 			"default": [
 				{
 					"id": "item-1",
-					"day": "First day",
-					"time": "9:00",
-					"title": "First item",
-					"details": "A sentence or two about the first item.",
-					"place": "First place"
+					"day": "Saturday",
+					"time": "08:00–10:30",
+					"title": "Breakfast",
+					"details": "Served at the long oak table. Come down when you are ready.",
+					"place": "Breakfast room"
 				},
 				{
 					"id": "item-2",
-					"day": "First day",
-					"time": "10:00–11:00",
-					"title": "Second item",
-					"details": "A sentence or two about the second item.",
-					"place": ""
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "A walk beside the river",
+					"details": "A flat route to the old stone bridge and back, about an hour.",
+					"place": "Front door"
 				},
 				{
 					"id": "item-3",
-					"day": "First day",
-					"time": "11:30",
-					"title": "Third item",
+					"day": "Saturday",
+					"time": "16:00",
+					"title": "Tea and cake",
 					"details": "",
-					"place": ""
+					"place": "Lounge"
 				},
 				{
 					"id": "item-4",
-					"day": "Second day",
-					"time": "9:00",
-					"title": "Fourth item",
-					"details": "A sentence or two about the fourth item.",
-					"place": "Second place"
+					"day": "Sunday",
+					"time": "09:00–11:00",
+					"title": "Pottery for beginners",
+					"details": "A short wheel-throwing session at the old schoolhouse.",
+					"place": "Aldermoor"
 				},
 				{
 					"id": "item-5",
-					"day": "Second day",
-					"time": "10:00–11:00",
-					"title": "Fifth item",
-					"details": "",
+					"day": "Sunday",
+					"time": "12:00",
+					"title": "Check-out",
+					"details": "Luggage can wait for you in the hall.",
 					"place": ""
 				}
 			],
@@ -336,5 +343,49 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A guided tour day with times and meeting places",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "A day on the headland",
+				"lead": "",
+				"items": [
+					{
+						"id": "item-1",
+						"day": "",
+						"time": "09:30",
+						"title": "Meet at the car park",
+						"details": "Boots and a waterproof, please.",
+						"place": "Harbour car park"
+					},
+					{
+						"id": "item-2",
+						"day": "",
+						"time": "10:00–12:30",
+						"title": "Coast path to the cove",
+						"details": "",
+						"place": "Headland"
+					},
+					{
+						"id": "item-3",
+						"day": "",
+						"time": "13:00",
+						"title": "Lunch included",
+						"details": "Soup and bread at the boathouse.",
+						"place": "Boathouse"
+					},
+					{
+						"id": "item-4",
+						"day": "",
+						"time": "15:30",
+						"title": "Back at the car park",
+						"details": "",
+						"place": ""
+					}
+				]
+			}
+		}
+	]
 }

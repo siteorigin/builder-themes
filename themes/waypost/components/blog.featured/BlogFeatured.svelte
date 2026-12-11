@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Featured post, plain: an eyebrow, a heading and supporting copy, then one entry of a collection shown on its own:
-	 * its featured image, category, title as the link, date, author and excerpt. Its options (tone, and the image beside
-	 * the text or above it) are modifier classes for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Featured update: the newest entry of a collection (or the one pinned) shown on its own, large: a wide picture
+	 * beside its words, or above them, and the words hung from a rule: date and author first in tabular numerals, the
+	 * category, the title as one link stretched over the whole entry, and the excerpt. Without a picture the words take
+	 * the whole width.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
 	 * `entry` pins; the component only draws it, and nothing when there is none.
@@ -40,13 +40,17 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['featured-post__inner', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class="featured-post__intro">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
 		{#each entries as item (item.id)}
-			<article class={['featured-post__card', so_o?.card]}>
+			<article class={['featured-post__card', has(item.image) && 'featured-post__card--pictured', so_o?.card]}>
 				{#if has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['featured-post__image', so_o?.cardImage]} />{/if}
 				<div class={['featured-post__body', so_o?.cardBody]}>
 					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
@@ -54,9 +58,9 @@
 					{#if has(item.dateLabel) || has(item.byline)}
 						<p class={['featured-post__meta', so_o?.cardMeta]}>
 							{#if has(item.dateLabel)}
-								{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+								{#if isDate(item.date)}<time class="featured-post__date" datetime={item.date}>{item.dateLabel}</time>{:else}<span class="featured-post__date">{item.dateLabel}</span>{/if}
 							{/if}
-							{#if has(item.byline)}<span>{item.byline}</span>{/if}
+							{#if has(item.byline)}<span class="featured-post__byline">{item.byline}</span>{/if}
 						</p>
 					{/if}
 					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
@@ -67,42 +71,195 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.featured-post--tone-default) {
+	.featured-post {
+		--featured-rule: var(--so-color-border);
+		--featured-strong: var(--so-color-text);
+		--featured-muted: var(--so-color-muted);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.featured-post--tone-muted) {
+	.featured-post:where(.featured-post--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+		--featured-rule: color-mix(in srgb, var(--so-color-text) 22%, transparent);
 	}
-	:where(.featured-post--tone-inverse) {
+	.featured-post:where(.featured-post--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--featured-rule: color-mix(in srgb, var(--so-color-on-inverse) 26%, transparent);
+		--featured-strong: var(--so-color-on-inverse);
+		--featured-muted: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
+
+	.featured-post__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.featured-post__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 44rem;
+	}
+	.featured-post__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.featured-post--tone-inverse) .featured-post__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.featured-post__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.featured-post__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--featured-muted);
+	}
+
 	/*
-	 * The Card's split, in the image-left layout: how many of twelve columns the picture takes beside the text.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 * The card's split, in the image-left layout: how many of twelve columns the picture takes beside the words, from
+	 * tablet up. The picture has a fixed basis of its share of what the gap leaves; the words take the rest.
 	 */
-	:where(.featured-post__card) {
+	.featured-post__card {
 		--featured-split: 6;
+		--featured-gap: var(--so-space-xl);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
 	}
+	:where(.featured-post__card) :global(.featured-post__image) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	/* The words hang from a strong rule, date and author first. */
+	.featured-post__body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--featured-strong);
+	}
+	.featured-post__meta {
+		order: -2;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--featured-muted);
+	}
+	.featured-post__date {
+		font-weight: var(--so-text-button-weight);
+		font-variant-numeric: lining-nums tabular-nums;
+		color: var(--so-color-text);
+	}
+	:where(.featured-post--tone-inverse) .featured-post__date {
+		color: var(--so-color-on-inverse);
+	}
+	:where(.featured-post__date + .featured-post__byline)::before {
+		content: '';
+		display: inline-block;
+		width: 1px;
+		height: 0.9em;
+		margin-inline-end: var(--so-space-xs);
+		vertical-align: -0.1em;
+		background: var(--featured-rule);
+	}
+	.featured-post__category {
+		order: -1;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.featured-post--tone-inverse) .featured-post__category {
+		color: var(--so-color-accent);
+	}
+	/* The title is the entry's one link, stretched over the whole entry. */
+	:where(.featured-post__body) :global(.featured-post__title) {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-decoration: none;
+		color: inherit;
+	}
+	:where(.featured-post__body) :global(.featured-post__title)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	@media (hover: hover) {
+		:where(.featured-post__card:hover) :global(.featured-post__title) {
+			text-decoration: underline;
+			text-decoration-thickness: max(1px, 0.0625em);
+			text-underline-offset: 0.18em;
+		}
+	}
+	.featured-post__text {
+		max-width: 36em;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--featured-muted);
+	}
+
 	@media (min-width: 768px) {
-		:where(.featured-post--layout-image-left .featured-post__card) {
-			display: flex;
+		:where(.featured-post--layout-image-left) .featured-post__card:where(.featured-post__card--pictured) {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--featured-gap);
 		}
-		:where(.featured-post--layout-image-left .featured-post__card) :global(:where(.featured-post__image)) {
-			flex: 0 0 calc(100% * var(--featured-split) / 12);
+		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image) {
+			flex: 0 0 calc((100% - var(--featured-gap)) * var(--featured-split) / 12);
+			width: auto;
 			min-width: 0;
 		}
-		:where(.featured-post--layout-image-left .featured-post__card > .featured-post__body) {
+		:where(.featured-post--layout-image-left .featured-post__card--pictured) > .featured-post__body {
 			flex: 1 1 0;
-			min-width: 0;
+		}
+		/* Stacked, the picture is a wide band over the words. */
+		:where(.featured-post--layout-standard .featured-post__card) :global(.featured-post__image) {
+			aspect-ratio: 2 / 1;
 		}
 	}
 </style>

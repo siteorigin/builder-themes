@@ -1,81 +1,818 @@
 {
+	"rooms": {
+		"props": {
+			"eyebrow": "Rooms and rates",
+			"heading": "Compare the rooms",
+			"lead": "Rates are illustrative, per room per night, and shown so the rooms can be compared. Ask for availability for your dates.",
+			"caption": "Rooms at Alder House. Rates are illustrative.",
+			"table": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_bed",
+						"label": "Bed"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_rate",
+						"label": "From, per night",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Valley Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King"
+								}
+							],
+							"col_size": [
+								{
+									"text": "38 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "165"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Loft Suite"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "3"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King and a sofa bed"
+								}
+							],
+							"col_size": [
+								{
+									"text": "52 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "210"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Garden Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "30 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Gatehouse Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "26 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "125"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rooms-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Rooms and rates",
+			"heading": "Compare the rooms",
+			"lead": "Rates are illustrative, per room per night, and shown so the rooms can be compared. Ask for availability for your dates.",
+			"caption": "Rooms at Alder House. Rates are illustrative.",
+			"table": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_bed",
+						"label": "Bed"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_rate",
+						"label": "From, per night",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Valley Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King"
+								}
+							],
+							"col_size": [
+								{
+									"text": "38 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "165"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Loft Suite"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "3"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King and a sofa bed"
+								}
+							],
+							"col_size": [
+								{
+									"text": "52 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "210"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Garden Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "30 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Gatehouse Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "26 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "125"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rooms-muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Rooms and rates",
+			"heading": "Compare the rooms",
+			"lead": "Rates are illustrative, per room per night, and shown so the rooms can be compared. Ask for availability for your dates.",
+			"caption": "Rooms at Alder House. Rates are illustrative.",
+			"table": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_bed",
+						"label": "Bed"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_rate",
+						"label": "From, per night",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Valley Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King"
+								}
+							],
+							"col_size": [
+								{
+									"text": "38 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "165"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Loft Suite"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "3"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King and a sofa bed"
+								}
+							],
+							"col_size": [
+								{
+									"text": "52 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "210"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Garden Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "30 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Gatehouse Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "26 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "125"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"wide-table": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "The homes at a glance",
+			"lead": "Sizes come from the architect's drawings and may change.",
+			"caption": "Homes at Stonewater Residences",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Home"
+					},
+					{
+						"id": "c1",
+						"label": "Bedrooms",
+						"align": "end"
+					},
+					{
+						"id": "c2",
+						"label": "Bathrooms",
+						"align": "end"
+					},
+					{
+						"id": "c3",
+						"label": "Floor"
+					},
+					{
+						"id": "c4",
+						"label": "Internal",
+						"align": "end"
+					},
+					{
+						"id": "c5",
+						"label": "Outside space"
+					},
+					{
+						"id": "c6",
+						"label": "Aspect"
+					},
+					{
+						"id": "c7",
+						"label": "Parking"
+					},
+					{
+						"id": "c8",
+						"label": "Status"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Quay One"
+								}
+							],
+							"c1": [
+								{
+									"text": "1"
+								}
+							],
+							"c2": [
+								{
+									"text": "1"
+								}
+							],
+							"c3": [
+								{
+									"text": "First"
+								}
+							],
+							"c4": [
+								{
+									"text": "54 m²"
+								}
+							],
+							"c5": [
+								{
+									"text": "Balcony, 3.0 × 1.5 m"
+								}
+							],
+							"c6": [
+								{
+									"text": "South"
+								}
+							],
+							"c7": [
+								{
+									"text": "Not included"
+								}
+							],
+							"c8": [
+								{
+									"text": "Illustrative"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Quay Two"
+								}
+							],
+							"c1": [
+								{
+									"text": "2"
+								}
+							],
+							"c2": [
+								{
+									"text": "2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Second"
+								}
+							],
+							"c4": [
+								{
+									"text": "71 m²"
+								}
+							],
+							"c5": [
+								{
+									"text": "Balcony, 4.2 × 1.6 m"
+								}
+							],
+							"c6": [
+								{
+									"text": "South and west"
+								}
+							],
+							"c7": [
+								{
+									"text": "One space"
+								}
+							],
+							"c8": [
+								{
+									"text": "Illustrative"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Roof Four"
+								}
+							],
+							"c1": [
+								{
+									"text": "3"
+								}
+							],
+							"c2": [
+								{
+									"text": "2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Roof"
+								}
+							],
+							"c4": [
+								{
+									"text": "104 m²"
+								}
+							],
+							"c5": [
+								{
+									"text": "Terrace, 28 m²"
+								}
+							],
+							"c6": [
+								{
+									"text": "Four sides"
+								}
+							],
+							"c7": [
+								{
+									"text": "Two spaces"
+								}
+							],
+							"c8": [
+								{
+									"text": "Illustrative"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"linked-cells": {
+		"props": {
+			"eyebrow": "Rooms and rates",
+			"heading": "Compare the rooms",
+			"lead": "Rates are illustrative, per room per night, and shown so the rooms can be compared. Ask for availability for your dates.",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Walk"
+					},
+					{
+						"id": "b",
+						"label": "Distance",
+						"align": "end"
+					},
+					{
+						"id": "c",
+						"label": "Details"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Headland Path"
+								}
+							],
+							"b": [
+								{
+									"text": "12 km"
+								}
+							],
+							"c": [
+								{
+									"text": "See the itinerary",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/headland"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Marsh Dawn Walk",
+									"strong": true
+								}
+							],
+							"b": [
+								{
+									"text": "6 km"
+								}
+							],
+							"c": [
+								{
+									"text": "See the itinerary",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/marsh"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
+			"eyebrow": "A short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"caption": "A caption that runs a little longer than most, to show how it wraps above the table",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+			"caption": "A longer caption that names the table and runs to a second line on a phone",
 			"table": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_room",
+						"label": "Room"
 					},
 					{
-						"id": "col_1",
-						"label": "Second column",
+						"id": "col_sleeps",
+						"label": "Sleeps",
 						"align": "end"
 					},
 					{
-						"id": "col_2",
-						"label": "Third column"
+						"id": "col_bed",
+						"label": "Bed"
 					},
 					{
-						"id": "col_3",
-						"label": "Fourth column",
+						"id": "col_size",
+						"label": "Size",
 						"align": "end"
 					},
 					{
-						"id": "col_4",
-						"label": "Fifth column"
-					},
-					{
-						"id": "col_5",
-						"label": "Sixth column",
+						"id": "col_rate",
+						"label": "From, per night",
 						"align": "end"
-					},
-					{
-						"id": "col_6",
-						"label": "Seventh column"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_room": [
 								{
-									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+									"text": "A much longer room name that wraps onto a second and third line"
 								}
 							],
-							"col_1": [
+							"col_sleeps": [
 								{
-									"text": "$125"
+									"text": "2"
 								}
 							],
-							"col_2": [
+							"col_bed": [
 								{
-									"text": "A short entry"
+									"text": "King bed with a sofa bed and a cot available on request"
 								}
 							],
-							"col_3": [
+							"col_size": [
 								{
-									"text": "$375"
+									"text": "38 m²"
 								}
 							],
-							"col_4": [
+							"col_rate": [
 								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$625"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "165"
 								}
 							]
 						}
@@ -83,57 +820,29 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_room": [
 								{
-									"text": "Second row"
+									"text": "Valley Room"
 								}
 							],
-							"col_1": [
+							"col_sleeps": [
 								{
-									"text": "$250"
+									"text": "2"
 								}
 							],
-							"col_2": [
+							"col_bed": [
 								{
-									"text": "Bold",
-									"strong": true
-								},
-								{
-									"text": ", "
-								},
-								{
-									"text": "italic",
-									"em": true
-								},
-								{
-									"text": " and "
-								},
-								{
-									"text": "a link",
-									"link": {
-										"type": "url",
-										"target": "https://example.com/"
-									}
+									"text": "King"
 								}
 							],
-							"col_3": [
+							"col_size": [
 								{
-									"text": "$750"
+									"text": "38 m²"
 								}
 							],
-							"col_4": [
+							"col_rate": [
 								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$1,250"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "165"
 								}
 							]
 						}
@@ -141,39 +850,29 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_room": [
 								{
-									"text": "Third row"
+									"text": "Loft Suite"
 								}
 							],
-							"col_1": [
+							"col_sleeps": [
 								{
-									"text": "$375"
+									"text": "3"
 								}
 							],
-							"col_2": [
+							"col_bed": [
 								{
-									"text": "A short entry"
+									"text": "King and a sofa bed"
 								}
 							],
-							"col_3": [
+							"col_size": [
 								{
-									"text": "$1,125"
+									"text": "52 m²"
 								}
 							],
-							"col_4": [
+							"col_rate": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-								}
-							],
-							"col_5": [
-								{
-									"text": "$1,875"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "210"
 								}
 							]
 						}
@@ -181,39 +880,29 @@
 					{
 						"id": "row_4",
 						"cells": {
-							"col_item": [
+							"col_room": [
 								{
-									"text": "Fourth row"
+									"text": "Garden Room"
 								}
 							],
-							"col_1": [
+							"col_sleeps": [
 								{
-									"text": "$500"
+									"text": "2"
 								}
 							],
-							"col_2": [
+							"col_bed": [
 								{
-									"text": "A short entry"
+									"text": "Double"
 								}
 							],
-							"col_3": [
+							"col_size": [
 								{
-									"text": "$1,500"
+									"text": "30 m²"
 								}
 							],
-							"col_4": [
+							"col_rate": [
 								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$2,500"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "140"
 								}
 							]
 						}
@@ -221,39 +910,29 @@
 					{
 						"id": "row_5",
 						"cells": {
-							"col_item": [
+							"col_room": [
 								{
-									"text": "Fifth row"
+									"text": "Gatehouse Room"
 								}
 							],
-							"col_1": [
+							"col_sleeps": [
 								{
-									"text": "$625"
+									"text": "2"
 								}
 							],
-							"col_2": [
+							"col_bed": [
 								{
-									"text": "A short entry"
+									"text": "Double"
 								}
 							],
-							"col_3": [
+							"col_size": [
 								{
-									"text": "$1,875"
+									"text": "26 m²"
 								}
 							],
-							"col_4": [
+							"col_rate": [
 								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$3,125"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "125"
 								}
 							]
 						}
@@ -262,80 +941,65 @@
 			}
 		}
 	},
-	"row-headings": {
+	"without-row-headings": {
 		"props": {
-			"rowHeaders": true,
+			"eyebrow": "Rooms and rates",
+			"heading": "Compare the rooms",
+			"lead": "Rates are illustrative, per room per night, and shown so the rooms can be compared. Ask for availability for your dates.",
+			"rowHeaders": false,
 			"table": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_room",
+						"label": "Room"
 					},
 					{
-						"id": "col_1",
-						"label": "Second column",
+						"id": "col_sleeps",
+						"label": "Sleeps",
 						"align": "end"
 					},
 					{
-						"id": "col_2",
-						"label": "Third column"
+						"id": "col_bed",
+						"label": "Bed"
 					},
 					{
-						"id": "col_3",
-						"label": "Fourth column",
+						"id": "col_size",
+						"label": "Size",
 						"align": "end"
 					},
 					{
-						"id": "col_4",
-						"label": "Fifth column"
-					},
-					{
-						"id": "col_5",
-						"label": "Sixth column",
+						"id": "col_rate",
+						"label": "From, per night",
 						"align": "end"
-					},
-					{
-						"id": "col_6",
-						"label": "Seventh column"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_room": [
 								{
-									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+									"text": "Valley Room"
 								}
 							],
-							"col_1": [
+							"col_sleeps": [
 								{
-									"text": "$125"
+									"text": "2"
 								}
 							],
-							"col_2": [
+							"col_bed": [
 								{
-									"text": "A short entry"
+									"text": "King"
 								}
 							],
-							"col_3": [
+							"col_size": [
 								{
-									"text": "$375"
+									"text": "38 m²"
 								}
 							],
-							"col_4": [
+							"col_rate": [
 								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$625"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "165"
 								}
 							]
 						}
@@ -343,57 +1007,29 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_room": [
 								{
-									"text": "Second row"
+									"text": "Loft Suite"
 								}
 							],
-							"col_1": [
+							"col_sleeps": [
 								{
-									"text": "$250"
+									"text": "3"
 								}
 							],
-							"col_2": [
+							"col_bed": [
 								{
-									"text": "Bold",
-									"strong": true
-								},
-								{
-									"text": ", "
-								},
-								{
-									"text": "italic",
-									"em": true
-								},
-								{
-									"text": " and "
-								},
-								{
-									"text": "a link",
-									"link": {
-										"type": "url",
-										"target": "https://example.com/"
-									}
+									"text": "King and a sofa bed"
 								}
 							],
-							"col_3": [
+							"col_size": [
 								{
-									"text": "$750"
+									"text": "52 m²"
 								}
 							],
-							"col_4": [
+							"col_rate": [
 								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$1,250"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "210"
 								}
 							]
 						}
@@ -401,39 +1037,29 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_room": [
 								{
-									"text": "Third row"
+									"text": "Garden Room"
 								}
 							],
-							"col_1": [
+							"col_sleeps": [
 								{
-									"text": "$375"
+									"text": "2"
 								}
 							],
-							"col_2": [
+							"col_bed": [
 								{
-									"text": "A short entry"
+									"text": "Double"
 								}
 							],
-							"col_3": [
+							"col_size": [
 								{
-									"text": "$1,125"
+									"text": "30 m²"
 								}
 							],
-							"col_4": [
+							"col_rate": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-								}
-							],
-							"col_5": [
-								{
-									"text": "$1,875"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
+									"text": "140"
 								}
 							]
 						}
@@ -441,122 +1067,29 @@
 					{
 						"id": "row_4",
 						"cells": {
-							"col_item": [
+							"col_room": [
 								{
-									"text": "Fourth row"
+									"text": "Gatehouse Room"
 								}
 							],
-							"col_1": [
+							"col_sleeps": [
 								{
-									"text": "$500"
+									"text": "2"
 								}
 							],
-							"col_2": [
+							"col_bed": [
 								{
-									"text": "A short entry"
+									"text": "Double"
 								}
 							],
-							"col_3": [
+							"col_size": [
 								{
-									"text": "$1,500"
+									"text": "26 m²"
 								}
 							],
-							"col_4": [
+							"col_rate": [
 								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$2,500"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
-								}
-							]
-						}
-					},
-					{
-						"id": "row_5",
-						"cells": {
-							"col_item": [
-								{
-									"text": "Fifth row"
-								}
-							],
-							"col_1": [
-								{
-									"text": "$625"
-								}
-							],
-							"col_2": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_3": [
-								{
-									"text": "$1,875"
-								}
-							],
-							"col_4": [
-								{
-									"text": "A short entry"
-								}
-							],
-							"col_5": [
-								{
-									"text": "$3,125"
-								}
-							],
-							"col_6": [
-								{
-									"text": "A short entry"
-								}
-							]
-						}
-					}
-				]
-			}
-		}
-	},
-	"one-row": {
-		"props": {
-			"table": {
-				"columns": [
-					{
-						"id": "col_item",
-						"label": "Item"
-					},
-					{
-						"id": "col_when",
-						"label": "When"
-					},
-					{
-						"id": "col_price",
-						"label": "Price",
-						"align": "end"
-					}
-				],
-				"rows": [
-					{
-						"id": "row_1",
-						"cells": {
-							"col_item": [
-								{
-									"text": "First item"
-								}
-							],
-							"col_when": [
-								{
-									"text": "Mondays"
-								}
-							],
-							"col_price": [
-								{
-									"text": "$10"
+									"text": "125"
 								}
 							]
 						}
@@ -570,28 +1103,350 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": "",
-			"caption": ""
+			"caption": "Rooms at Alder House",
+			"table": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_bed",
+						"label": "Bed"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_rate",
+						"label": "From, per night",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Valley Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King"
+								}
+							],
+							"col_size": [
+								{
+									"text": "38 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "165"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Loft Suite"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "3"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King and a sofa bed"
+								}
+							],
+							"col_size": [
+								{
+									"text": "52 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "210"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Garden Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "30 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "140"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Gatehouse Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "26 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "125"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"one-row": {
+		"props": {
+			"eyebrow": "Rooms and rates",
+			"heading": "Compare the rooms",
+			"lead": "Rates are illustrative, per room per night, and shown so the rooms can be compared. Ask for availability for your dates.",
+			"table": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_bed",
+						"label": "Bed"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_rate",
+						"label": "From, per night",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Valley Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King"
+								}
+							],
+							"col_size": [
+								{
+									"text": "38 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "165"
+								}
+							]
+						}
+					}
+				]
+			}
 		}
 	},
 	"no-rows": {
 		"props": {
+			"eyebrow": "Rooms and rates",
+			"heading": "Compare the rooms",
+			"lead": "Rates are illustrative, per room per night, and shown so the rooms can be compared. Ask for availability for your dates.",
 			"table": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_room",
+						"label": "Room"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
 					},
 					{
-						"id": "col_price",
-						"label": "Price",
+						"id": "col_bed",
+						"label": "Bed"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_rate",
+						"label": "From, per night",
 						"align": "end"
 					}
 				],
 				"rows": []
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "Rooms and rates",
+			"heading": "Compare the rooms",
+			"lead": "Rates are illustrative, per room per night, and shown so the rooms can be compared. Ask for availability for your dates.",
+			"table": {
+				"columns": [],
+				"rows": []
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الغرف والأسعار",
+			"heading": "قارن بين الغرف",
+			"lead": "الأسعار توضيحية.",
+			"caption": "غرف ألدر هاوس",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "الغرفة"
+					},
+					{
+						"id": "b",
+						"label": "تتسع لـ",
+						"align": "end"
+					},
+					{
+						"id": "c",
+						"label": "السرير"
+					},
+					{
+						"id": "d",
+						"label": "المساحة",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"a": [
+								{
+									"text": "غرفة الوادي"
+								}
+							],
+							"b": [
+								{
+									"text": "2"
+								}
+							],
+							"c": [
+								{
+									"text": "كبير"
+								}
+							],
+							"d": [
+								{
+									"text": "38 م²"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"a": [
+								{
+									"text": "جناح العلّية"
+								}
+							],
+							"b": [
+								{
+									"text": "3"
+								}
+							],
+							"c": [
+								{
+									"text": "كبير وأريكة سرير"
+								}
+							],
+							"d": [
+								{
+									"text": "52 م²"
+								}
+							]
+						}
+					}
+				]
 			}
 		}
 	}

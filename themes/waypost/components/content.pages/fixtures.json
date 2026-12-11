@@ -1,21 +1,21 @@
 {
-	"long-copy": {
+	"area-guide": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Around Alder House",
+			"heading": "Places to go from the front door",
+			"lead": "Short guides to the walks, markets and workshops our guests ask about most.",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.com/area/1"
 					},
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"title": "The river path",
+					"description": "A flat walk beside the water to the old stone bridge.",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-exp-river",
+						"alt": "The river path"
 					},
 					"group": ""
 				},
@@ -23,10 +23,239 @@
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.com/area/2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Aldermoor market",
+					"description": "Bread, cheese and coffee in the square on Saturday mornings.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Aldermoor market"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "The old schoolhouse pottery",
+					"description": "Short wheel-throwing sessions for beginners.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "The old schoolhouse pottery"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Under the dark sky",
+					"description": "A field above the house for watching the stars.",
+					"image": {
+						"assetId": "@media:alder-exp-stars",
+						"alt": "Under the dark sky"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/5"
+					},
+					"title": "The walled garden",
+					"description": "Clipped hedges, a stone path and a bench in the sun.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/6"
+					},
+					"title": "The breakfast room",
+					"description": "A long oak table and window seats over the garden.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"two-across": {
+		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Places to go from the front door",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "The river path",
+					"description": "A flat walk beside the water to the old stone bridge.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "The river path"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Aldermoor market",
+					"description": "Bread, cheese and coffee in the square on Saturday mornings.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Aldermoor market"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "The old schoolhouse pottery",
+					"description": "Short wheel-throwing sessions for beginners.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "The old schoolhouse pottery"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Under the dark sky",
+					"description": "A field above the house for watching the stars.",
+					"image": {
+						"assetId": "@media:alder-exp-stars",
+						"alt": "Under the dark sky"
+					},
+					"group": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"rows": {
+		"props": {
+			"eyebrow": "Seaward Cottage",
+			"heading": "The cottage guides",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "Coast path to the headland",
+					"description": "A two-hour round trip with a cafe at the turn.",
+					"image": {
+						"assetId": "@media:sw-view",
+						"alt": "The headland path"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "The harbour at low tide",
+					"description": "Best seen early, when the boats sit on the sand.",
+					"image": {
+						"assetId": "@media:sw-hero",
+						"alt": "The harbour"
+					},
+					"group": "Places"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Rainy-day plans",
+					"description": "Pottery, a small museum and the covered market.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Days out"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Where to eat",
+					"description": "A short list of places we book ourselves.",
+					"image": {
+						"assetId": "@media:sw-dining",
+						"alt": ""
+					},
+					"group": "Food"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"some-without-pictures": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Choose a trail",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "Headland and cove",
+					"description": "Half a day on the coast path.",
+					"image": {
+						"assetId": "@media:ot-headland-1",
+						"alt": "A headland path"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Marsh and hide",
+					"description": "A quiet morning with a guide for birdwatching.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -37,10 +266,61 @@
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.com/area/3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Paddle the estuary",
+					"description": "Two hours on calm water, all kit provided.",
+					"image": {
+						"assetId": "@media:ot-paddle-1",
+						"alt": "Paddlers"
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Neighbourhood guides",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "The harbour",
+					"description": "Cafes, a fish market and the ferry slip.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "The hill",
+					"description": "Quiet streets, a park and the old reservoir.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "The village",
+					"description": "A green, a school and a Saturday market.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -51,38 +331,10 @@
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.com/area/4"
 					},
-					"title": "Fourth page",
-					"description": "",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": ""
-				},
-				{
-					"id": "item-5",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/fifth-page"
-					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": ""
-				},
-				{
-					"id": "item-6",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/sixth-page"
-					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
+					"title": "The station",
+					"description": "Direct trains to the city in under an hour.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -94,107 +346,363 @@
 	},
 	"categories": {
 		"props": {
-			"heading": "A heading for this section",
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.com/area/1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "The river path",
+					"description": "A flat walk beside the water.",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
 					},
-					"group": "First category"
+					"group": "Walks"
 				},
 				{
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.com/area/2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Aldermoor market",
+					"description": "Saturday mornings in the square.",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
 					},
-					"group": "Second category"
+					"group": "Food"
 				},
 				{
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.com/area/3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Pottery workshop",
+					"description": "Beginners welcome.",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
 					},
-					"group": "A third, longer category"
+					"group": "Making"
 				},
 				{
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.com/area/4"
 					},
-					"title": "Fourth page",
-					"description": "A sentence or two about the fourth page.",
+					"title": "Valley ridge",
+					"description": "A steady climb for the view.",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
 					},
-					"group": "First category"
-				},
-				{
-					"id": "item-5",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/fifth-page"
-					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": "Second category"
-				},
-				{
-					"id": "item-6",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/sixth-page"
-					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": "A third, longer category"
+					"group": "Walks"
 				}
 			]
 		}
 	},
 	"one-item": {
 		"props": {
-			"heading": "A heading for this section",
+			"eyebrow": "",
+			"heading": "One guide",
+			"lead": "",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.com/area/1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "The river path",
+					"description": "A flat walk beside the water to the old stone bridge.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "A much longer page title that runs over two or three lines in a narrow column to show how the caption holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how an entry holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Garden"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Lounge"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Third page",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Twelve guides",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "Guide 1",
+					"description": "A sentence about guide 1.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Guide 1"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Guide 2",
+					"description": "A sentence about guide 2.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Guide 2"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Guide 3",
+					"description": "A sentence about guide 3.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Guide 3"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Guide 4",
+					"description": "A sentence about guide 4.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "Guide 4"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/5"
+					},
+					"title": "Guide 5",
+					"description": "A sentence about guide 5.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Guide 5"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/6"
+					},
+					"title": "Guide 6",
+					"description": "A sentence about guide 6.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Guide 6"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/7"
+					},
+					"title": "Guide 7",
+					"description": "A sentence about guide 7.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Guide 7"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/8"
+					},
+					"title": "Guide 8",
+					"description": "A sentence about guide 8.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "Guide 8"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/9"
+					},
+					"title": "Guide 9",
+					"description": "A sentence about guide 9.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Guide 9"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/10"
+					},
+					"title": "Guide 10",
+					"description": "A sentence about guide 10.",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "Guide 10"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/11"
+					},
+					"title": "Guide 11",
+					"description": "A sentence about guide 11.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "Guide 11"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/12"
+					},
+					"title": "Guide 12",
+					"description": "A sentence about guide 12.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "Guide 12"
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "حول بيت الدردار",
+			"heading": "أماكن تقصدها من الباب الأمامي",
+			"lead": "أدلة قصيرة للمسارات والأسواق وورش العمل.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "مسار النهر",
+					"description": "نزهة مستوية على ضفة الماء حتى الجسر الحجري.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "النهر"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "سوق القرية",
+					"description": "خبز وجبن وقهوة صباح السبت.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "السوق"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "ورشة الفخار",
+					"description": "جلسات قصيرة للمبتدئين.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -206,7 +714,9 @@
 	},
 	"empty": {
 		"props": {
-			"heading": "A heading for this section",
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
 			"items": []
 		}
 	}

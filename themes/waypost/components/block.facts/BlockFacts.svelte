@@ -51,22 +51,100 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.facts--tone-default) {
-		background-color: var(--so-color-background);
+	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
+
+	.facts {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+	--facts-rule: var(--so-color-border);
+	--facts-muted: var(--so-color-muted);
+	--facts-accent: var(--so-color-brand);
+	}
+	.facts:where(.facts--tone-default) {
+		padding: var(--so-space-lg);
+		border: 1px solid var(--facts-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.facts--tone-muted) {
-		background-color: var(--so-color-surface-alt);
+	.facts:where(.facts--tone-muted) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--facts-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
-	:where(.facts--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.facts:where(.facts--tone-inverse) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--facts-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--facts-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--facts-accent: var(--so-color-accent);
+	}
+
+	.facts__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.facts__list {
+		margin: 0;
+		border-block-start: 1px solid var(--facts-rule);
+	}
+	.facts__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xs);
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid var(--facts-rule);
+	}
+	/* Label over value: the label small caps, the value larger, with tabular figures. */
+	.facts__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--facts-muted);
+	}
+	.facts__value {
+		margin: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: anywhere;
+	}
+	@media (min-width: 480px) {
+		/* Labels beside values: the label in a start column, the value after it. */
+		:where(.facts--layout-default) .facts__row {
+			grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr);
+			column-gap: var(--so-space-lg);
+			align-items: baseline;
+		}
+		/* A grid of pairs: label over value, as many columns as fit, each hung from the list's rule. */
+		:where(.facts--layout-grid) .facts__list {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+			column-gap: var(--so-space-lg);
+			border-block-start: 0;
+		}
+		:where(.facts--layout-grid) .facts__row {
+			align-content: start;
+			border-block-start: 1px solid var(--facts-rule);
+			border-block-end: 0;
+		}
 	}
 </style>

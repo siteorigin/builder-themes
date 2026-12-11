@@ -21,5 +21,5 @@ export const WAYPOST_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMediaSo
   media: WAYPOST_MEDIA,
   // What a new project or collection starts with when nobody chooses: the site kit New project selects first and the
   // entry layout a new blog starts with, once the theme has them.
-  defaults: {}
+  defaults: { siteKit: 'alder-house', entryLayout: 'update', motion: { entrance: 'fade', speed: 'standard' } }
 };

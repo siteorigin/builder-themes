@@ -1,21 +1,42 @@
 {
 	"componentId": "hero.panorama",
 	"contractVersion": 1,
-	"name": "Panorama",
-	"description": "Panorama: describe what this section is for, in a sentence an author choosing it would read.",
-	"category": "content",
-	"tags": [],
-	"icon": "type",
+	"name": "Panorama hero",
+	"description": "A location-led opening: one wide panoramic picture of the place with a solid title panel that overlaps its lower corner, so the title never sits on the photograph. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"panorama",
+		"place",
+		"location",
+		"hotel",
+		"rental",
+		"property",
+		"tour",
+		"landscape",
+		"image"
+	],
+	"icon": "image",
 	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "A country house hotel in the river valley",
+			"description": "A short place or kind line above the heading, such as a town, a valley or the kind of stay.",
+			"group": "Text",
+			"sampleDefault": true
+		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Panorama"
+			"default": "A quiet base beside the river",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
 			"label": "Heading level",
-			"default": "h2",
+			"default": "h1",
 			"options": [
 				{
 					"value": "h1",
@@ -44,11 +65,224 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
-		"body": {
-			"type": "richtext",
-			"label": "Text",
-			"default": [],
-			"codeForm": "blocks"
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the actions",
+			"default": "",
+			"description": "One honest line about what the button does, such as: A request is not a confirmed booking.",
+			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Panorama picture",
+			"default": {
+				"assetId": null,
+				"alt": "Alder House, a long stone house beside the river at dusk"
+			},
+			"group": "Media",
+			"description": "A wide picture of the place. It shows at 2:1 on tablet and desktop and at 16:10 on a phone. With none, quiet contour lines show instead."
+		},
+		"image2": {
+			"type": "image",
+			"label": "Second picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A smaller picture beside the first, shown by the Sequence layout only."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture label",
+			"default": "",
+			"description": "A small label fixed to the picture's corner, such as: Illustrative rendering.",
+			"group": "Media"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"note",
+		"caption",
+		"image",
+		"image2"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "media",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "caption"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "panel",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "title",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "details",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$prop": "note"
+											},
+											"when": {
+												"$prop": "note"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
 		}
 	},
 	"parts": {
@@ -60,17 +294,131 @@
 				"background"
 			]
 		},
-		"heading": {
-			"nodeId": "heading",
-			"label": "Heading",
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture container",
+			"styleControls": []
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectFit",
+				"objectPosition"
+			]
+		},
+		"image2": {
+			"nodeId": "image2",
+			"label": "Second picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Title panel",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"gap",
+				"shadow"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
 			"styleControls": [
 				"textStyle",
 				"color"
 			]
 		},
-		"body": {
-			"nodeId": "body",
-			"label": "Text",
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -80,21 +428,264 @@
 	},
 	"variantAxes": {
 		"tone": {
-			"label": "Tone",
+			"label": "Panel",
 			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "White"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Soft"
 				},
 				"inverse": {
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "panel-overlap",
+			"options": {
+				"panel-overlap": {
+					"label": "Panel over the picture's corner"
+				},
+				"panel-below": {
+					"label": "Panel joined under the picture"
+				},
+				"sequence": {
+					"label": "Two pictures beside the title"
+				}
+			}
 		}
 	},
-	"examples": []
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "figure",
+						"classes": [
+							"hero__media"
+						],
+						"part": "media",
+						"children": [
+							{
+								"tag": "figcaption",
+								"classes": [
+									"hero__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.text"
+										},
+										"background": {
+											"token": "color.surface"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"hero__panel"
+						],
+						"part": "panel",
+						"rules": {
+							"base": {
+								"background": {
+									"token": "color.surface"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-muted": {
+								"background": {
+									"token": "color.surface-alt"
+								}
+							},
+							"tone-inverse": {
+								"background": {
+									"token": "color.inverse"
+								},
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__title"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.display"
+											},
+											"layout-sequence": {
+												"textStyle": "text.h1"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__details"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"hero__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "note"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "A holiday cottage on a headland, with a request-only booking",
+			"props": {
+				"eyebrow": "Seaward Cottage, North Cornwall",
+				"heading": "A whitewashed cottage above a pebble bay",
+				"lead": "Sleeps six, with a wood stove, a sea-facing terrace and the coast path at the gate.",
+				"primaryLabel": "Request availability",
+				"note": "A request is not a confirmed booking.",
+				"caption": ""
+			}
+		},
+		{
+			"description": "A day-tour operator's opening panorama",
+			"props": {
+				"eyebrow": "Open Trail Experiences",
+				"heading": "Guided walks, paddles and rides along the estuary",
+				"lead": "Small groups, local guides and routes we have walked ourselves.",
+				"primaryLabel": "See the itineraries",
+				"secondaryLabel": "Plan a group day"
+			}
+		},
+		{
+			"description": "A development's opening, with an honest rendering label",
+			"props": {
+				"eyebrow": "Stonewater Residences",
+				"heading": "Twenty-four homes at the water's edge",
+				"lead": "Registrations of interest are open for the first phase.",
+				"primaryLabel": "Register your interest",
+				"caption": "Illustrative rendering"
+			}
+		}
+	]
 }

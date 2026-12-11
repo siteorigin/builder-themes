@@ -43,22 +43,91 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.stat--tone-default) {
-		background-color: var(--so-color-background);
+	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
+
+	.stat {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		width: 100%;
+		min-width: 0;
+		margin: 0;
+	--stat-rule: var(--so-color-border);
+	--stat-muted: var(--so-color-muted);
+	--stat-accent: var(--so-color-brand);
+	}
+	.stat:where(.stat--tone-default) {
+		padding: var(--so-space-lg);
+		border: 1px solid var(--stat-rule);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.stat--tone-muted) {
-		background-color: var(--so-color-surface-alt);
+	.stat:where(.stat--tone-muted) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--stat-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
-	:where(.stat--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.stat:where(.stat--tone-inverse) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--stat-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--stat-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--stat-accent: var(--so-color-accent);
+	}
+
+	/* The label above the figure, as every Waypost fact reads; the figure in the display face. */
+	.stat__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		margin: 0;
+	}
+	.stat__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--stat-muted);
+	}
+	.stat__reading {
+		margin: 0;
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-xs);
+	}
+	.stat__value {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.stat__unit {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--stat-muted);
+	}
+	.stat__footnote {
+		max-width: 32em;
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid var(--stat-rule);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--stat-muted);
 	}
 </style>

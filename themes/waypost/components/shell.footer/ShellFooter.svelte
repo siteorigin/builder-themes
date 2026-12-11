@@ -1,20 +1,19 @@
 <script>
 	/**
-	 * Footer, plain: the site's name, its tagline and social links, then up to four columns of page links, each under
-	 * its heading (a link shows in the column its Column names), and the contact details under theirs, then the
-	 * copyright and the policy links. With One row, every page link is in one list, in list order, with no column
-	 * headings or contact details. A Signup form in the Newsletter sign-up slot comes before the small print. A link to
-	 * the page being shown is marked as the current page. It keeps the contract
-	 * and carries no design: redesign it in the theme's own language.
+	 * Waypost's footer, on a dark teal ground: the site's name in the display face with its tagline at the start and the
+	 * social links at the end, then one hairline rule from which the columns hang (up to four columns of page links, each
+	 * under its heading, and the contact details, address text included, as the last), then the copyright and the policy
+	 * links in a row of their own. With One row, every page link is in one list, in list order, with no column headings
+	 * or contact details. A Signup form in the Newsletter sign-up slot comes before the small print. A link to the page
+	 * being shown is marked as the current page.
 	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
-	 * Its Dark tone (the default) sits on the page's ground until the theme paints it: the base stylesheet gives the
-	 * default tone the light ground's link and button colours, so a footer that paints it dark also sets the dark
-	 * ground's (the --so-surface-ink properties), as Foundation's does.
+	 * Its Dark tone (the default) is painted here, and sets the dark ground's link and button colours (the
+	 * --so-surface-ink properties) the base stylesheet leaves to the footer.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -77,9 +76,11 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
-			{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-			<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-			{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+			<div class="footer__brand">
+				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
+				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+			</div>
 			{#if has(social)}
 				<ul class="footer__social">
 					{#each social as item (item.id)}
@@ -93,55 +94,225 @@
 					{/each}
 				</ul>
 			{/if}
-			{#each columns as column (column.key)}
-				<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
-					{#if has(column.heading) && !oneRow}
-						{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-						{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+			{#if columns.length || (has(contact) && !oneRow)}
+				<div class="footer__links">
+					{#each columns as column (column.key)}
+						<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
+							{#if has(column.heading) && !oneRow}
+								{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+								{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+								{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+								{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+							{/if}
+							<ul class="footer__list">
+								{#each column.items as item (item.id)}
+									<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+								{/each}
+							</ul>
+						</nav>
+					{/each}
+					{#if has(contact) && !oneRow}
+						<div class="footer__column">
+							{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+							<ul class="footer__list footer__contact">
+								{#each contact as item (item.id)}
+									<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+								{/each}
+							</ul>
+						</div>
 					{/if}
-					<ul class="footer__list">
-						{#each column.items as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
-				</nav>
-			{/each}
-			{#if has(contact) && !oneRow}
-				{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-				<ul class="footer__contact">
-					{#each contact as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+				</div>
+			{/if}
+		</div>
+		{@render slot_newsletter?.()}
+		<div class="footer__small">
+			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
+			{#if has(legal)}
+				<ul class="footer__legal">
+					{#each legal as item (item.id)}
+						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
 				</ul>
 			{/if}
 		</div>
-		{@render slot_newsletter?.()}
-		<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-		{#if has(legal)}
-			<ul class="footer__legal">
-				{#each legal as item (item.id)}
-					<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-				{/each}
-			</ul>
-		{/if}
 	</div>
 </footer>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.footer--tone-default) {
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+	/* The ground is dark teal. What is drawn straight on it (links, focus, buttons in the sign-up form) takes the dark
+	   ground's ink, and the hairlines are the text colour at a low strength. */
+	.footer {
+		--footer-line: color-mix(in srgb, currentColor 22%, transparent);
+		padding-block: var(--so-space-3xl) var(--so-space-xl);
+		padding-inline: var(--so-container-gutter);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
 	}
-	:where(.footer--tone-light) {
+	.footer:where(.footer--tone-default) {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.footer:where(.footer--tone-light) {
+		--footer-line: var(--so-color-border);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+	}
+
+	.footer__inner {
+		display: grid;
+		gap: var(--so-space-2xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The head of the footer: the name and tagline at the start, the social marks at the end; the columns hang from a rule under it. */
+	.footer__columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+	}
+	.footer__brand {
+		display: grid;
+		justify-items: start;
+		gap: var(--so-space-sm);
+	}
+	:where(.footer__brand) :global(.footer__logo) {
+		width: auto;
+		max-width: 12rem;
+		height: 3rem;
+		object-fit: contain;
+	}
+	.footer__name {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.footer__tagline {
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.footer__social {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+	}
+	:where(.footer__social) :global(.footer__social-link) {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		color: inherit;
+		text-decoration: none;
+	}
+	:where(.footer__social-link) :global(.so-icon) {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+
+	/* One rule runs across the footer, and every column hangs from it. */
+	.footer__links {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: var(--so-space-xl) var(--so-space-lg);
+		padding-block-start: var(--so-space-xl);
+		border-block-start: 1px solid var(--footer-line);
+	}
+	.footer__column {
+		min-width: 0;
+	}
+	.footer__heading {
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-accent);
+	}
+	:where(.footer--tone-light) .footer__heading {
+		color: var(--so-color-brand);
+	}
+	.footer__list {
+		display: grid;
+		gap: var(--so-space-xs);
+	}
+	:where(.footer__list, .footer__legal) :global(.footer__link) {
+		display: inline-block;
+		min-height: 24px;
+		color: inherit;
+		text-decoration: none;
+		overflow-wrap: anywhere;
+	}
+	:where(.footer__list, .footer__legal) :global(.footer__link:where([aria-current='page'])) {
+		font-weight: var(--so-text-button-weight);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	@media (hover: hover) {
+		:where(.footer__list, .footer__legal) :global(.footer__link:where([href]:hover)) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
+	}
+
+	/* The small print: the copyright at the start and the policy links at the end, under a rule of their own. */
+	.footer__small {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-xs) var(--so-space-lg);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--footer-line);
+	}
+	.footer__copyright {
+		font-size: var(--so-text-small-size);
+	}
+	.footer__legal {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-2xs) var(--so-space-lg);
+	}
+
+	@media (pointer: coarse) {
+		:where(.footer__list, .footer__legal) :global(.footer__link) {
+			display: flex;
+			align-items: center;
+			min-height: 44px;
+		}
+		.footer__list {
+			gap: 0;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.footer__columns {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: end;
+		}
+		.footer__links {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.footer__links {
+			column-gap: var(--so-space-2xl);
+		}
 	}
 </style>

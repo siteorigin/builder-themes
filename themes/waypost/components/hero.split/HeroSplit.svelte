@@ -1,19 +1,21 @@
 <script>
 	/**
-	 * Split hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large image (before them
-	 * with Image first). The copy takes the share of twelve columns its split sets beside the picture. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Split hero: the copy hangs from a rule at the start of the row, the picture runs out to the page's end edge, square
+	 * and uncropped by any frame. From desktop up the copy is as tall as the picture, the heading at its top and the lead
+	 * and actions at its foot; below that the copy comes first and the picture bleeds across the full width. The copy takes
+	 * the share of twelve columns its split sets, and Image first moves it to the end of the row. With no picture the
+	 * frame shows quiet contour lines, so the opening still reads as designed.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'The rooms',
+		heading = 'Rooms that look out on the valley',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'Fourteen rooms, each with its own view of the river or the walled garden. Choose one, and tell us when you would like to arrive.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
@@ -30,28 +32,32 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
+
+	// The empty frame's contour lines: closed rings round two low hills, drawn once from a few sines.
+	const ring = (cx, cy, rx, ry, phase) => {
+		const points = [];
+		for (let i = 0; i < 72; i++) {
+			const a = (i / 72) * Math.PI * 2;
+			const wobble = 1 + 0.1 * Math.sin(3 * a + phase) + 0.05 * Math.sin(5 * a + phase * 1.7);
+			points.push(`${(cx + Math.cos(a) * rx * wobble).toFixed(1)} ${(cy + Math.sin(a) * ry * wobble).toFixed(1)}`);
+		}
+		return `M${points.join('L')}Z`;
+	};
+	const contours = [
+		...Array.from({ length: 9 }, (_, k) => ring(240, 300, 40 + k * 34, 34 + k * 29, k * 0.55)),
+		...Array.from({ length: 6 }, (_, k) => ring(540, 130, 26 + k * 26, 20 + k * 19, 1.3 + k * 0.6))
+	];
 </script>
 
-{#snippet picture()}
-	<figure class={['hero__figure', so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-	</figure>
-{/snippet}
-
 <section
-	class={[
-		'hero',
-		'so-section',
-		`hero--tone-${variant_tone}`,
-		`hero--layout-${variant_layout}`,
-		so_o?.root,
-		className
-	]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if hasContent}
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -63,7 +69,7 @@
 					>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
+				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
 						{#if has(primaryLabel)}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
@@ -75,48 +81,183 @@
 				{/if}
 			</div>
 		{/if}
-		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
+		<figure class={['hero__figure', !has(image) && 'hero__figure--empty', so_o?.figure]}>
+			{#if has(image)}
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			{:else}
+				<svg class="hero__art" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+					{#each contours as d}<path class="hero__contour" {d} />{/each}
+				</svg>
+			{/if}
+		</figure>
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	.hero {
+		/* The picture's end edge is the page's: the container query units below measure the section's own width. */
+		container-type: inline-size;
+		padding-block: var(--so-space-2xl);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
 	:where(.hero--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--hero-rule: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--hero-accent: var(--so-color-brand);
+		--hero-muted: var(--so-color-muted);
+		--hero-ground: var(--so-color-surface-alt);
 	}
 	:where(.hero--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--hero-rule: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--hero-accent: var(--so-color-brand);
+		--hero-muted: var(--so-color-muted);
+		--hero-ground: var(--so-color-surface);
 	}
 	:where(.hero--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--hero-rule: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent);
+		--hero-accent: var(--so-color-accent);
+		--hero-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		--hero-ground: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
 	}
+
 	/*
-	 * The Container's split: how many of twelve columns the copy takes beside the picture. Plainly: side by side from
-	 * tablet up on twelve tracks, each across its share; stacked below.
+	 * The Container's split: how many of twelve columns the copy takes beside the picture. On the site grid from
+	 * desktop up; a phone and a tablet stack the copy over the picture.
 	 */
-	:where(.hero__container) {
+	.hero__container {
 		--hero-split: 5;
+		/* From the container's end edge to the page's: the picture runs out to it. */
+		--hero-edge: calc(var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2));
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	@media (min-width: 768px) {
-		:where(.hero__container) {
+
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		min-width: 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--hero-rule);
+	}
+	.hero__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--hero-accent);
+	}
+	.hero__heading {
+		max-width: 14em;
+		margin-block-end: var(--so-space-sm);
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	.hero__lead {
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--hero-muted);
+	}
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm) var(--so-space-md);
+		margin-block-start: var(--so-space-sm);
+	}
+
+	/* The picture bleeds to the page's edges on a phone and a tablet, and to its end edge beside the copy. */
+	.hero__figure {
+		position: relative;
+		margin: 0;
+		margin-inline: calc(var(--so-container-gutter) * -1);
+		aspect-ratio: 4 / 3;
+		overflow: clip;
+		min-width: 0;
+	}
+	:where(.hero__figure) :global(.hero__media) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		aspect-ratio: inherit;
+		object-fit: cover;
+	}
+	.hero__figure--empty {
+		background: var(--hero-ground);
+	}
+	.hero__art {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.hero__contour {
+		fill: none;
+		stroke: color-mix(in srgb, currentColor 20%, transparent);
+		stroke-width: 1px;
+		vector-effect: non-scaling-stroke;
+	}
+
+	@media (min-width: 1024px) {
+		.hero {
+			padding-block: var(--so-space-3xl);
+		}
+		.hero__container {
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			--hero-line: calc(var(--hero-span) + 1);
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: stretch;
 		}
-		:where(.hero__container > .hero__content) {
-			grid-column: span var(--hero-split);
-			min-width: 0;
+		.hero__content {
+			grid-row: 1;
+			grid-column: 1 / var(--hero-line);
+			padding-block-end: var(--so-space-sm);
 		}
-		:where(.hero__container > .hero__figure) {
-			grid-column: span calc(12 - var(--hero-split));
-			min-width: 0;
+		.hero__figure {
+			grid-row: 1;
+			grid-column: var(--hero-line) / -1;
+			margin-inline: 0 calc(var(--hero-edge) * -1);
+			aspect-ratio: 5 / 4;
+			max-height: 46rem;
+			align-self: start;
+		}
+		/* The lead, or the actions without one, drop to the foot of the copy: the copy is as tall as the picture. */
+		.hero__heading + :where(.hero__lead, .hero__actions) {
+			margin-block-start: auto;
+		}
+		/* The picture first: the copy keeps its columns, at the end, and the picture runs out to the start edge. */
+		:where(.hero--layout-media-start) .hero__container {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+		}
+		:where(.hero--layout-media-start) .hero__content {
+			grid-column: var(--hero-line) / -1;
+		}
+		:where(.hero--layout-media-start) .hero__figure {
+			grid-column: 1 / var(--hero-line);
+			margin-inline: calc(var(--hero-edge) * -1) 0;
 		}
 	}
 </style>

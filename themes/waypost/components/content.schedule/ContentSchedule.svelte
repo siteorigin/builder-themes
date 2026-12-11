@@ -1,21 +1,18 @@
 <script>
 	/**
-	 * Schedule, plain: an eyebrow, a heading and supporting copy, then the items in the author's order, each with its
-	 * time, title, details and place, grouped under their day, and a button after them. Its tone options are
-	 * modifier classes for the theme to design. It keeps the contract and
-	 * carries no design: redesign it in the theme's own language.
-	 *
-	 * Each run of items that name the same day is listed under it, in the author's order; items that name none run under
-	 * no heading. Each item's time comes first in it, so it is read before its title.
+	 * A schedule on a time rail: each day is a heading in a start rail beside its rows, and each row hangs from a
+	 * hairline with its time in tabular numerals, the title and details, and the place at the end edge. Rows of the
+	 * same day run under one heading in the author's order; a row with no day runs under none. Below desktop the day
+	 * stands above its rows and a row's time stands above its title.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'Schedule',
+		heading = 'A weekend at Alder House',
 		headingLevel = 'h2',
-		lead = 'A sentence on what the schedule covers and where it happens.',
+		lead = 'The shape of a typical Saturday and Sunday: guided, optional and unhurried. Times are illustrative.',
 		items,
 		actionLabel = '',
 		actionLink = null,
@@ -69,7 +66,7 @@
 		{#if has(days) || has(actionLabel)}
 			<div class="schedule__body">
 				{#each days as day (day.id)}
-					<div class="schedule__day">
+					<div class={['schedule__day', !has(day.label) && 'schedule__day--bare']}>
 						{#if has(day.label)}
 							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 						{/if}
@@ -95,22 +92,173 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.schedule--tone-default) {
-		background-color: var(--so-color-background);
+	.schedule {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		--schedule-rule: var(--so-color-border);
+		--schedule-muted: var(--so-color-muted);
+		--schedule-accent: var(--so-color-brand);
 	}
-	:where(.schedule--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.schedule:where(.schedule--tone-muted) {
+		background: var(--so-color-surface-alt);
+		--schedule-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
-	:where(.schedule--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.schedule:where(.schedule--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--schedule-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+		--schedule-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--schedule-accent: var(--so-color-accent);
+	}
+
+	.schedule__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.schedule__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.schedule__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--schedule-accent);
+	}
+	.schedule__heading {
+		max-width: 16ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.schedule__lead {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--schedule-muted);
+	}
+
+	.schedule__body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-2xl);
+		min-width: 0;
+	}
+	/* A day: its heading above its rows on a phone, in a start rail beside them from desktop. */
+	.schedule__day {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		gap: var(--so-space-md);
+		align-self: stretch;
+	}
+	.schedule__day-heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.schedule__items {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--schedule-rule);
+	}
+	/* A row on a phone: the time above, then the title, the details and the place. */
+	.schedule__item {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-space-lg);
+		row-gap: var(--so-space-2xs);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--schedule-rule);
+	}
+	.schedule__time {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-button-weight);
+		font-variant-numeric: tabular-nums;
+		color: var(--schedule-accent);
+	}
+	.schedule__title {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.schedule__details {
+		max-width: 36em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--schedule-muted);
+	}
+	.schedule__place {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--schedule-muted);
+	}
+
+	@media (min-width: 768px) {
+		.schedule__item {
+			grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 11rem);
+			grid-template-areas: 'time title place' '. details place';
+			align-items: baseline;
+		}
+		.schedule__time {
+			grid-area: time;
+		}
+		.schedule__title {
+			grid-area: title;
+		}
+		.schedule__details {
+			grid-area: details;
+		}
+		.schedule__place {
+			grid-area: place;
+			text-align: end;
+		}
+	}
+	@media (min-width: 1024px) {
+		.schedule__day {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			column-gap: var(--so-space-2xl);
+		}
+		.schedule__day--bare {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		/* The day heading sits at the top of its rail, level with the first rule. */
+		.schedule__day-heading {
+			padding-block-start: var(--so-space-md);
+		}
 	}
 </style>

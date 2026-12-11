@@ -1,15 +1,15 @@
 <script>
 	/**
-	 * Text section, plain: an eyebrow and a heading, then rich text. Its layout (the heading beside the text or above
-	 * it) is a modifier class for the theme to design. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Text: a heading in a rail at the start, hung from a rule, beside rich text at a reading width (paragraphs,
+	 * subheadings, lists, quotes, links). Stacked, the heading sits above the text and both start at the same edge.
+	 * Nothing is centred and nothing is boxed: for longer copy, policies, a story or house rules.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A heading for this section',
+		eyebrow = 'The house',
+		heading = 'A quiet base beside the river',
 		headingLevel = 'h2',
 		body = [],
 		variant_tone = 'default',
@@ -45,42 +45,97 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.text--tone-default) {
+	.text {
+		--text-rule: var(--so-color-text);
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.text--tone-muted) {
+	.text:where(.text--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
 	}
-	:where(.text--tone-inverse) {
+	.text:where(.text--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--text-rule: var(--so-color-on-inverse);
 	}
+
 	/*
-	 * The Container's split, outside the stacked layout: how many of twelve columns the heading takes beside the text.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
+	 * The Container's split: how many of twelve columns the heading takes beside the text, from desktop up; each side
+	 * its share of what the gap leaves. Stacked below, and always in the stacked layout.
 	 */
-	:where(.text__inner) {
+	.text__inner {
 		--text-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
 	}
-	@media (min-width: 768px) {
-		:where(.text:not(.text--layout-stacked) .text__inner) {
-			display: flex;
+
+	/* The heading hangs from a rule; beside it the text hangs from one too, so they read as two columns of one page. */
+	.text__intro {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--text-rule);
+	}
+	.text__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+	}
+	.text__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.text--tone-inverse) .text__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.text__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	/* The text keeps a reading measure whichever way the section is laid out. */
+	.text__body {
+		max-width: var(--so-container-reading);
+	}
+	/* A second-level heading written in the text is set as the display face's card heading. */
+	.text__body :global(h2) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+
+	@media (min-width: 1024px) {
+		:where(.text--layout-default) .text__inner {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--so-space-3xl);
 		}
-		:where(.text:not(.text--layout-stacked) .text__inner > .text__intro) {
+		:where(.text--layout-default) .text__intro {
 			flex: var(--text-split) 1 0;
 			min-width: 0;
 		}
-		:where(.text:not(.text--layout-stacked) .text__inner > .text__content) {
+		:where(.text--layout-default) .text__content {
 			flex: calc(12 - var(--text-split)) 1 0;
 			min-width: 0;
+			padding-block-start: var(--so-space-lg);
+			border-block-start: 1px solid var(--text-rule);
 		}
 	}
 </style>

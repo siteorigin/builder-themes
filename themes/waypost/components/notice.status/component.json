@@ -1,80 +1,218 @@
 {
 	"componentId": "notice.status",
 	"contractVersion": 1,
-	"name": "Status",
-	"description": "Status: describe what this section is for, in a sentence an author choosing it would read.",
+	"name": "Status note",
+	"description": "A slim, honest note between hairlines about availability, prices or a change, with where the information comes from said in words: maintained by the owner, from the booking provider, or illustrative. Never an alert box. The updated line and the link show only when supplied.",
 	"category": "content",
-	"tags": [],
-	"icon": "type",
+	"tags": [
+		"notice",
+		"status",
+		"availability",
+		"note",
+		"disclaimer",
+		"illustrative",
+		"update",
+		"booking"
+	],
+	"icon": "info",
 	"properties": {
-		"heading": {
-			"type": "string",
-			"label": "Heading",
-			"default": "Status"
-		},
-		"headingLevel": {
+		"kind": {
 			"type": "enum",
-			"label": "Heading level",
-			"default": "h2",
+			"label": "Source",
+			"default": "owner",
 			"options": [
 				{
-					"value": "h1",
-					"label": "Heading 1 (page title)"
+					"value": "owner",
+					"label": "Maintained by the owner"
 				},
 				{
-					"value": "h2",
-					"label": "Heading 2"
+					"value": "provider",
+					"label": "From the booking provider"
 				},
 				{
-					"value": "h3",
-					"label": "Heading 3"
-				},
-				{
-					"value": "h4",
-					"label": "Heading 4"
-				},
-				{
-					"value": "h5",
-					"label": "Heading 5"
-				},
-				{
-					"value": "h6",
-					"label": "Heading 6"
+					"value": "illustrative",
+					"label": "Illustrative"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Says in words where the information comes from. The mark beside it is solid, hollow or dashed to match."
 		},
-		"body": {
-			"type": "richtext",
-			"label": "Text",
-			"default": [],
-			"codeForm": "blocks"
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "Availability",
+			"description": "What the note is about, such as Availability, Prices or Opening times.",
+			"sampleDefault": true
+		},
+		"text": {
+			"type": "string",
+			"label": "Note",
+			"default": "Rooms for the autumn are open for requests. We reply within one working day.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"updated": {
+			"type": "string",
+			"label": "Updated line",
+			"default": "",
+			"description": "Shown only when you write one, such as: Updated 4 December. Leave it empty rather than guess."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"description": "Shown only when it has a label."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"copyFields": [
+		"label",
+		"text",
+		"updated",
+		"linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "inner",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "label",
+							"tag": "p",
+							"text": {
+								"$prop": "label"
+							},
+							"when": {
+								"$prop": "label"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "text",
+							"tag": "p",
+							"text": {
+								"$prop": "text"
+							},
+							"when": {
+								"$prop": "text"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "meta",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "updated",
+									"tag": "p",
+									"text": {
+										"$prop": "updated"
+									},
+									"when": {
+										"$prop": "updated"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "link",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "plain",
+									"when": {
+										"$prop": "linkLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
 		}
 	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Section",
+			"label": "Band",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"color"
 			]
 		},
-		"heading": {
-			"nodeId": "heading",
-			"label": "Heading",
+		"inner": {
+			"nodeId": "inner",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"paddingBlock",
+				"border",
+				"gap"
+			]
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Mark",
+			"styleControls": [
+				"background",
+				"border",
+				"width",
+				"height"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"updated": {
+			"nodeId": "updated",
+			"label": "Updated line",
 			"styleControls": [
 				"textStyle",
 				"color"
 			]
 		},
-		"body": {
-			"nodeId": "body",
-			"label": "Text",
+		"link": {
+			"nodeId": "link",
+			"label": "Link",
 			"styleControls": [
 				"textStyle",
-				"color",
-				"maxWidth"
+				"fontWeight",
+				"color"
 			]
 		}
 	},
@@ -85,16 +223,43 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Stone"
+				},
+				"sand": {
+					"label": "Sand"
 				},
 				"muted": {
-					"label": "Soft background"
-				},
-				"inverse": {
-					"label": "Dark"
+					"label": "Soft"
 				}
 			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "Availability kept by a small hotel",
+			"props": {
+				"kind": "owner",
+				"label": "Availability",
+				"text": "The Garden Room is open for requests from March. Weekends fill first.",
+				"updated": "Updated 4 December"
+			}
+		},
+		{
+			"description": "Prices that come from a booking provider",
+			"props": {
+				"kind": "provider",
+				"label": "Prices",
+				"text": "Rates and dates are shown live on the provider's own site and may differ from what you see here.",
+				"linkLabel": "See live rates"
+			}
+		},
+		{
+			"description": "A development's images, marked as illustration",
+			"props": {
+				"kind": "illustrative",
+				"label": "Images",
+				"text": "The pictures of the homes are artists' impressions and may differ from the finished buildings."
+			}
+		}
+	]
 }

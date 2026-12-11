@@ -1,1 +1,366 @@
-{}
+{
+	"overlap-inverse": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": ""
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "overlap",
+			"tone": "inverse"
+		}
+	},
+	"with-note": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": ""
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": ""
+				}
+			],
+			"note": "Details are supplied by the owner and may change."
+		}
+	},
+	"with-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": "calendar"
+				}
+			]
+		}
+	},
+	"one-fact": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"two-facts": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "Check-out",
+					"value": "By 11am",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"three-facts": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Sleeps",
+					"value": "6",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "Bedrooms",
+					"value": "3",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "Coast path",
+					"value": "At the gate",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"five-facts": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": ""
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": ""
+				},
+				{
+					"id": "i5",
+					"label": "Dogs",
+					"value": "Welcome, by arrangement",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": ""
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": ""
+				},
+				{
+					"id": "i5",
+					"label": "Dogs",
+					"value": "Welcome",
+					"icon": ""
+				},
+				{
+					"id": "i6",
+					"label": "Parking",
+					"value": "On site, free",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Distance from the nearest railway station",
+					"value": "A twenty-five minute drive, or a taxi we can book for you",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm, earlier by arrangement when the room is ready",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "A river valley with no mobile signal in the lower garden",
+					"icon": ""
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": ""
+				}
+			],
+			"note": "These details are supplied by the owner and are checked each season; ask us about anything that matters to your stay."
+		}
+	},
+	"unbroken-value": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Telephone",
+					"value": "+441632960014",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "Email",
+					"value": "reservations.alderhouse@example.com",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "Rooms",
+					"value": "14",
+					"icon": ""
+				},
+				{
+					"id": "i4",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"dropped-items": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": ""
+				},
+				{
+					"id": "x",
+					"label": "Label only",
+					"value": "",
+					"icon": ""
+				},
+				{
+					"id": "y",
+					"label": "",
+					"value": "Value only",
+					"icon": ""
+				},
+				{
+					"id": "i4",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"label": "لمحة سريعة",
+			"items": [
+				{
+					"id": "i1",
+					"label": "الغرف",
+					"value": "14",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "تسجيل الوصول",
+					"value": "من الساعة 3 مساءً",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "الموقع",
+					"value": "وادي النهر",
+					"icon": ""
+				},
+				{
+					"id": "i4",
+					"label": "الوصول",
+					"value": "بالسيارة أو القطار",
+					"icon": ""
+				}
+			],
+			"note": "التفاصيل مقدمة من المالك."
+		}
+	},
+	"inverse-with-note": {
+		"props": {
+			"note": "Details are supplied by the owner."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

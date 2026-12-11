@@ -12,5 +12,15 @@
 			"title": "A short title for the map",
 			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 		}
+	},
+	"with-address": {
+		"props": {
+			"provider": "openstreetmap",
+			"latitude": 51.5,
+			"longitude": -2.6,
+			"address": "Alder House, River Lane",
+			"title": "Where Alder House is",
+			"caption": "Alder House sits at the end of River Lane, a short walk from the village."
+		}
 	}
 }

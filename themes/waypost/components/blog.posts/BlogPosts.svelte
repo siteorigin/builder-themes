@@ -1,10 +1,10 @@
 <script>
 	/**
-	 * Posts, plain: an eyebrow, a heading and supporting copy, then a list of a collection's newest entries, each with
-	 * its featured image, category, title as the link, date, author, excerpt and a Read more cue, each of those but the
-	 * title shown as the placement chooses. Its options (tone, the layout, the columns and the image shape) are modifier
-	 * classes for the theme to design; Text only shows no pictures. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Dated updates: a collection's newest entries (news, progress, notes from the owners) as ruled rows, each with its
+	 * date in tabular numerals, category, title as the link, author, excerpt and an optional small picture. The layouts
+	 * set where the picture sits (end, start, either side in turn) or turn the rows into a grid of pictures over ruled
+	 * text, a masonry of pictures in their own shapes, or a lead entry above the rest; Text only shows no pictures.
+	 * The whole entry is one link, through its title.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
 	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
@@ -33,7 +33,7 @@
 		readMoreLabel = 'Read more',
 		items = [],
 		variant_tone = 'default',
-		variant_layout = 'grid',
+		variant_layout = 'standard',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -62,16 +62,20 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['posts__inner', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class="posts__intro">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
 		{#if entries.length > 0}
 			<ul class={['posts__list', so_o?.list]}>
 				{#each entries as item (item.id)}
 					<li class="posts__item">
-						<article class={['posts__card', so_o?.card]}>
+						<article class={['posts__card', pictured && has(item.image) && 'posts__card--pictured', so_o?.card]}>
 							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
@@ -79,9 +83,9 @@
 								{#if dated(item) || authored(item)}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if dated(item)}
-											{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+											{#if isDate(item.date)}<time class="posts__date" datetime={item.date}>{item.dateLabel}</time>{:else}<span class="posts__date">{item.dateLabel}</span>{/if}
 										{/if}
-										{#if authored(item)}<span>{item.byline}</span>{/if}
+										{#if authored(item)}<span class="posts__byline">{item.byline}</span>{/if}
 									</p>
 								{/if}
 								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
@@ -98,22 +102,300 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.posts--tone-default) {
+	.posts {
+		--posts-rule: var(--so-color-border);
+		--posts-strong: var(--so-color-text);
+		--posts-muted: var(--so-color-muted);
+		--posts-shape: 3 / 2;
+		--posts-cols: 3;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
-	:where(.posts--tone-muted) {
+	.posts:where(.posts--tone-muted) {
 		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+		--posts-rule: color-mix(in srgb, var(--so-color-text) 22%, transparent);
 	}
-	:where(.posts--tone-inverse) {
+	.posts:where(.posts--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--posts-rule: color-mix(in srgb, var(--so-color-on-inverse) 26%, transparent);
+		--posts-strong: var(--so-color-on-inverse);
+		--posts-muted: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+	/* The picture's shape: every picture takes it, and a masonry keeps each picture's own. */
+	.posts:where(.posts--shape-16-9) {
+		--posts-shape: 16 / 9;
+	}
+	.posts:where(.posts--shape-4-3) {
+		--posts-shape: 4 / 3;
+	}
+	.posts:where(.posts--shape-1-1) {
+		--posts-shape: 1 / 1;
+	}
+	.posts:where(.posts--shape-3-4) {
+		--posts-shape: 3 / 4;
+	}
+	.posts:where(.posts--columns-2) {
+		--posts-cols: 2;
+	}
+	.posts:where(.posts--columns-4) {
+		--posts-cols: 4;
+	}
+
+	.posts__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.posts__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 44rem;
+	}
+	.posts__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.posts--tone-inverse) .posts__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.posts__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.posts__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--posts-muted);
+	}
+
+	/* The list is ruled rows by default: one strong rule on top, a hairline under each entry. */
+	.posts__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--posts-strong);
+	}
+	.posts__item {
+		min-width: 0;
+		border-block-end: 1px solid var(--posts-rule);
+	}
+	.posts__card {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md);
+		padding-block: var(--so-space-lg);
+	}
+	/* A phone shows the picture above the words. */
+	:where(.posts__card) :global(.posts__image) {
+		order: -1;
+		width: 100%;
+		height: auto;
+		aspect-ratio: var(--posts-shape);
+		object-fit: cover;
+		border-radius: var(--so-radius-sm);
+	}
+	.posts__body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	/* The date and author lead the entry on a line of their own, above the category and the title. */
+	.posts__meta {
+		order: -2;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--posts-muted);
+	}
+	.posts__date {
+		font-weight: var(--so-text-button-weight);
+		font-variant-numeric: lining-nums tabular-nums;
+		color: var(--so-color-text);
+	}
+	:where(.posts--tone-inverse) .posts__date {
+		color: var(--so-color-on-inverse);
+	}
+	:where(.posts__date + .posts__byline)::before {
+		content: '';
+		display: inline-block;
+		width: 1px;
+		height: 0.9em;
+		margin-inline-end: var(--so-space-xs);
+		vertical-align: -0.1em;
+		background: var(--posts-rule);
+	}
+	.posts__category {
+		order: -1;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.posts--tone-inverse) .posts__category {
+		color: var(--so-color-accent);
+	}
+	/* The title is the entry's one link, stretched over the whole entry, which is how the entry is one target. */
+	:where(.posts__body) :global(.posts__title) {
+		display: flex;
+		align-items: center;
+		min-height: 44px;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration: none;
+		color: inherit;
+	}
+	:where(.posts__body) :global(.posts__title)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	@media (hover: hover) {
+		:where(.posts__card:hover) :global(.posts__title) {
+			text-decoration: underline;
+			text-decoration-thickness: max(1px, 0.0625em);
+			text-underline-offset: 0.18em;
+		}
+	}
+	.posts__text {
+		max-width: 38em;
+		color: var(--posts-muted);
+	}
+	:where(.posts__body) :global(.posts__more) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		pointer-events: none;
+	}
+
+	/* Rows: from tablet the picture sits beside the words. */
+	@media (min-width: 768px) {
+		.posts__card {
+			gap: var(--so-space-xl);
+			padding-block: var(--so-space-xl);
+		}
+		:where(.posts--layout-standard, .posts--layout-image-right) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+		}
+		:where(.posts--layout-image-right) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+		:where(.posts--layout-image-left) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		}
+		:where(.posts--layout-alternating) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		}
+		/* At the end of the row the picture comes after the words, from tablet up. */
+		:where(.posts--layout-standard .posts__card, .posts--layout-image-right .posts__card) :global(.posts__image) {
+			order: 1;
+		}
+		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+		:where(.posts--layout-alternating .posts__item:nth-child(even) .posts__card) :global(.posts__image) {
+			order: 1;
+		}
+		:where(.posts__card--pictured) .posts__body {
+			align-self: start;
+		}
+	}
+
+	/* Grid, masonry and the featured layout: pictures over ruled words, in columns. */
+	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list {
+		gap: var(--so-space-2xl) var(--so-space-xl);
+		border-block-start: 0;
+	}
+	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__item {
+		border-block-end: 0;
+	}
+	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card {
+		gap: var(--so-space-md);
+		padding-block: 0;
+	}
+	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__body {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--posts-strong);
+	}
+	:where(.posts--layout-masonry .posts__card) :global(.posts__image) {
+		aspect-ratio: auto;
+	}
+	@media (min-width: 768px) {
+		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.posts--layout-masonry) .posts__list {
+			display: block;
+			column-count: 2;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.posts--layout-masonry) .posts__item {
+			break-inside: avoid;
+			margin-block-end: var(--so-space-2xl);
+		}
+		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.posts--layout-grid .posts__card, .posts--layout-masonry .posts__card, .posts--layout-featured .posts__card) :global(.posts__image) {
+			order: -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.posts--layout-grid) .posts__list {
+			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
+		}
+		:where(.posts--layout-masonry) .posts__list {
+			column-count: var(--posts-cols);
+		}
+		/* The first entry leads: it takes the width of two columns, its picture beside its words. */
+		:where(.posts--layout-featured) .posts__list {
+			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
+		}
+		:where(.posts--layout-featured .posts__item:first-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-featured .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-xl);
+		}
+		:where(.posts--layout-featured .posts__item:first-child) .posts__card {
+			align-items: start;
+		}
 	}
 </style>

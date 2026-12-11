@@ -1,65 +1,347 @@
 <script>
 	/**
-	 * Describe the section here: what it shows, and how its layout changes from phone to desktop.
+	 * Floorplans drawn as a sheet: each plan on white at its own shape (never cropped), a quiet tab row above when
+	 * there are two or more, and a title block below it holding the plan's name, its caption and a visible download
+	 * link. Plans without an image are left out, and with none the section draws nothing.
+	 *
+	 * The tabs follow the WAI-ARIA tabs pattern (as the Tabbed showcase does): the first plan is open until the
+	 * visitor chooses another, the arrow keys, Home and End move between them, and a closed plan takes so-state-off
+	 * rather than leaving the page, so without scripts (and in print) every plan shows. Selecting a plan opens it full
+	 * size in the page's image viewer, so nothing needs a pinch or a drag.
 	 */
-	import { has } from '../runtime/util.js';
-	import SoRichText from '../runtime/RichText.svelte';
+	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
+	import SoAction from '../runtime/Action.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Sheet',
+		eyebrow = '',
+		heading = 'Floorplans',
 		headingLevel = 'h2',
-		body = [],
+		lead = '',
+		items = [],
+		note = 'Plans are illustrative, not to scale, and may change.',
 		variant_tone = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const uid = $props.id();
+
+	/** Only plans that have an image: an empty tab or an empty frame is never drawn. */
+	const plans = $derived((items ?? []).filter((item) => has(item.image)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+
+	/** The plan the visitor chose; until then (or once it is removed) the first is open. */
+	let chosen = $state(null);
+	const open = $derived(activeItem(plans, chosen, 0));
+
+	const tabId = (plan) => `${uid}-tab-${itemKey(plan.id)}`;
+	const panelId = (plan) => `${uid}-panel-${itemKey(plan.id)}`;
+	const label = (plan, i) => (has(plan.label) ? plan.label : `Plan ${i + 1}`);
 </script>
 
-<section class={['floorplan', 'so-section', `floorplan--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
-	<div class="floorplan__inner">
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['floorplan__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['floorplan__body', so_o?.body]} />{/if}
-	</div>
-</section>
+{#if has(plans)}
+	<section
+		class={['floorplan', 'so-section', `floorplan--tone-${variant_tone}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class="floorplan__inner">
+			{#if hasIntro}
+				<div class={['floorplan__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="floorplan__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['floorplan__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['floorplan__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			<div class="floorplan__sheet so-surface">
+				{#if plans.length > 1}
+					<div class={['floorplan__tabs', 'so-tablist', so_o?.tabs]} role="tablist" aria-label={has(heading) ? heading : 'Floorplans'}>
+						{#each plans as plan, i (plan.id)}
+							<SoLink
+								appearance="plain"
+								so_control
+								class={['floorplan__tab', so_o?.tab]}
+								role="tab"
+								id={tabId(plan)}
+								aria-selected={open === plan.id}
+								aria-controls={panelId(plan)}
+								tabindex={open === plan.id ? 0 : -1}
+								onclick={() => (chosen = plan.id)}
+								onkeydown={tabKey}
+							>
+								<span data-so-text={so_text?.('items.label', plan.id)}>{label(plan, i)}</span>
+							</SoLink>
+						{/each}
+					</div>
+				{/if}
+				{#each plans as plan, i (plan.id)}
+					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
+					<div
+						class={['floorplan__panel', plans.length > 1 && open !== plan.id && 'so-state-off', so_o?.panel]}
+						id={panelId(plan)}
+						role={plans.length > 1 ? 'tabpanel' : undefined}
+						aria-labelledby={plans.length > 1 ? tabId(plan) : undefined}
+						data-tab-label={plans.length > 1 ? label(plan, i) : undefined}
+					>
+						<figure class={['floorplan__figure', so_o?.figure]}>
+							<SoAction mode="image" image={plan.image} group={[uid, 'plans']}>
+								<div class="floorplan__plate">
+									<SoImage
+										image={plan.image}
+										fallbackAlt={`Floorplan: ${label(plan, i)}`}
+										sizes="(min-width: 1344px) 1280px, 100vw"
+										class={['floorplan__image', so_o?.image, so_oi?.[plan.id]?.image]}
+									/>
+								</div>
+							</SoAction>
+							<figcaption class="floorplan__plaque">
+								<div class="floorplan__cell floorplan__cell--name">
+									{#if plans.length > 1}<span class="floorplan__count" aria-hidden="true">{i + 1} / {plans.length}</span>{/if}
+									<span class="floorplan__name">{label(plan, i)}</span>
+								</div>
+								{#if has(plan.caption)}
+									<p data-so-text={so_text?.('items.caption', plan.id)} class={['floorplan__cell', 'floorplan__caption', so_o?.caption]}>{plan.caption}</p>
+								{/if}
+								{#if has(plan.downloadLink) && has(plan.downloadLabel)}
+									<div class="floorplan__cell floorplan__cell--download">
+										<SoLink data-so-text={so_text?.('items.downloadLabel', plan.id)} link={plan.downloadLink} appearance="text" class={['floorplan__download', so_o?.download]}>{plan.downloadLabel}</SoLink>
+									</div>
+								{/if}
+							</figcaption>
+						</figure>
+					</div>
+				{/each}
+			</div>
+			{#if has(note)}<p data-so-text={so_text?.('note')} class={['floorplan__note', so_o?.note]}>{note}</p>{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.floorplan {
+		--floorplan-muted: var(--so-color-muted);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-background);
+		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		align-content: center;
 	}
 	.floorplan:where(.floorplan--tone-muted) {
-		background: var(--so-color-surface-alt);
+		background-color: var(--so-color-surface-alt);
 	}
 	.floorplan:where(.floorplan--tone-inverse) {
-		background: var(--so-color-inverse);
+		--floorplan-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 
 	.floorplan__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-md);
+		gap: var(--so-space-xl);
+		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
+	.floorplan__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		max-width: 44rem;
+	}
+	.floorplan__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.floorplan--tone-inverse) .floorplan__eyebrow {
+		color: var(--so-color-accent);
+	}
 	.floorplan__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform);
+		text-transform: var(--so-text-h2-transform, none);
+		text-wrap: balance;
+	}
+	.floorplan__lead {
+		max-width: 36rem;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--floorplan-muted);
 	}
 
-	/* The text is SoRichText's element, so it is reached through :global() from the section's own scoped element. */
-	:where(.floorplan__inner) :global(.floorplan__body) {
-		max-width: var(--so-container-reading);
+	/* The sheet: a hairline frame on white, whatever the section's ground, with the plans' own ink on it. */
+	.floorplan__sheet {
+		min-width: 0;
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-sm);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+
+	/* The tab row hangs from the sheet's top edge and scrolls sideways rather than wrapping. */
+	.floorplan__tabs {
+		display: flex;
+		gap: var(--so-space-xs);
+		padding-inline: var(--so-space-sm);
+		border-block-end: 1px solid var(--so-color-border);
+		overflow-x: auto;
+	}
+	:where(.floorplan__tabs) :global(.floorplan__tab) {
+		display: inline-flex;
+		align-items: center;
+		flex: none;
+		min-height: 3rem;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		white-space: nowrap;
+	}
+
+	.floorplan__figure {
+		margin: 0;
+	}
+	/* White under the plan: the drawing is the plan's own ink on paper, at whatever shape it was drawn. */
+	.floorplan__plate {
+		display: flex;
+		justify-content: center;
+		padding: var(--so-space-md);
+		background-color: var(--so-color-surface);
+	}
+	/* Never cropped: the plan keeps its own ratio, as wide as the sheet allows but never taller than the screen, so a
+	   tall plan scrolls with the page rather than trapping it. */
+	:where(.floorplan__plate) :global(.floorplan__image) {
+		display: block;
+		width: auto;
+		max-width: 100%;
+		height: auto;
+		max-height: min(85vh, 60rem);
+		object-fit: contain;
+	}
+
+	/* The title block: name, caption and download in ruled cells under the drawing, as on an architect's sheet. */
+	.floorplan__plaque {
+		display: flex;
+		flex-direction: column;
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	.floorplan__cell {
+		padding: var(--so-space-md);
+	}
+	:where(.floorplan__cell) + .floorplan__cell {
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	.floorplan__cell--name {
+		display: flex;
+		align-items: baseline;
+		gap: var(--so-space-sm);
+	}
+	.floorplan__count {
+		flex: none;
+		white-space: nowrap;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-color-muted);
+	}
+	.floorplan__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.floorplan__caption {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+	}
+	.floorplan__cell--download {
+		display: flex;
+		align-items: center;
+	}
+	:where(.floorplan__cell) :global(.floorplan__download) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-weight: var(--so-text-button-weight);
+	}
+
+	.floorplan__note {
+		max-width: 60ch;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--floorplan-muted);
+	}
+
+	/* From tablet the title block is a grid: the name and the download share the first row, the caption runs under
+	   them; from desktop all three stand in one row, ruled apart. */
+	@media (min-width: 768px) {
+		.floorplan__plate {
+			padding: var(--so-space-xl);
+		}
+		.floorplan__plaque {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+		.floorplan__cell {
+			display: flex;
+			align-items: center;
+			padding-inline: var(--so-space-lg);
+			border-block-start: 0;
+		}
+		.floorplan__cell--name {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		.floorplan__cell--download {
+			grid-column: 2;
+			grid-row: 1;
+			border-inline-start: 1px solid var(--so-color-border);
+		}
+		.floorplan__caption {
+			grid-column: 1 / -1;
+			grid-row: 2;
+			border-block-start: 1px solid var(--so-color-border);
+		}
+	}
+	@media (min-width: 1024px) {
+		.floorplan__plaque {
+			grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr) auto;
+		}
+		.floorplan__cell--download {
+			grid-column: 3;
+		}
+		.floorplan__caption {
+			grid-column: 2;
+			grid-row: 1;
+			border-block-start: 0;
+			border-inline-start: 1px solid var(--so-color-border);
+		}
 	}
 </style>

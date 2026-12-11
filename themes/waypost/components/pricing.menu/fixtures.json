@@ -1,74 +1,24 @@
 {
 	"long-copy": {
 		"props": {
-			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
 			"items": [
 				{
 					"id": "item-1",
-					"category": "",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"price": "$1,250",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"tags": "First badge, Second badge, A longer third badge, 45 min"
+					"category": "A category with a much longer name that wraps",
+					"name": "A much longer item name that runs over two lines on a phone, to show how the row holds it",
+					"price": "From £1,250 for the whole week",
+					"description": "A longer passage that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, and a second clause, all wrap as they should.",
+					"tags": "A first label, A much longer second label that wraps, Third"
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "From $85",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
-				},
-				{
-					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$12–$15",
-					"description": "A sentence or two about the third item.",
-					"tags": ""
-				},
-				{
-					"id": "item-4",
-					"category": "A category with a much longer name than the others",
-					"name": "Fourth item",
-					"price": "By quote",
-					"description": "A sentence or two about the fourth item.",
-					"tags": "45 min"
-				},
-				{
-					"id": "item-5",
-					"category": "A category with a much longer name than the others",
-					"name": "Fifth item",
-					"price": "",
-					"description": "A sentence or two about the fifth item.",
-					"tags": ""
-				},
-				{
-					"id": "item-6",
-					"category": "first group ",
-					"name": "Sixth item",
-					"price": "$60",
+					"category": "A category with a much longer name that wraps",
+					"name": "Short",
+					"price": "£8",
 					"description": "",
 					"tags": ""
-				},
-				{
-					"id": "item-7",
-					"category": "Third group",
-					"name": "Seventh item",
-					"price": "$70",
-					"description": "A sentence or two about the seventh item.",
-					"tags": ""
-				},
-				{
-					"id": "item-8",
-					"category": "Third group",
-					"name": "Eighth item",
-					"price": "$80",
-					"description": "A sentence or two about the eighth item.",
-					"tags": "Online, 45 min"
 				}
 			]
 		}
@@ -79,25 +29,25 @@
 				{
 					"id": "item-1",
 					"category": "",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"name": "Early check-in",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": ""
 				},
 				{
 					"id": "item-2",
 					"category": "",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
+					"name": "Late check-out",
+					"price": "£20",
+					"description": "Until two in the afternoon, if the room is free.",
 					"tags": ""
 				},
 				{
 					"id": "item-3",
 					"category": "",
-					"name": "Third item",
-					"price": "By quote",
-					"description": "A sentence or two about the third item.",
+					"name": "Bike hire",
+					"price": "£15 a day",
+					"description": "A town bike with a basket and a lock.",
 					"tags": ""
 				}
 			]
@@ -108,10 +58,143 @@
 			"items": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
+					"category": "Extras",
+					"name": "Bike hire",
+					"price": "£15 a day",
+					"description": "A town bike with a basket and a lock.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"columns": {
+		"props": {},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"twelve-columns": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Experiences",
+					"name": "Item number 1",
+					"price": "£11",
+					"description": "A short line about this item.",
+					"tags": "1 hour"
+				},
+				{
+					"id": "item-2",
+					"category": "Experiences",
+					"name": "Item number 2",
+					"price": "£12",
+					"description": "A short line about this item.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Experiences",
+					"name": "Item number 3",
+					"price": "£13",
+					"description": "A short line about this item.",
+					"tags": "1 hour"
+				},
+				{
+					"id": "item-4",
+					"category": "Experiences",
+					"name": "Item number 4",
+					"price": "£14",
+					"description": "A short line about this item.",
+					"tags": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Experiences",
+					"name": "Item number 5",
+					"price": "£15",
+					"description": "A short line about this item.",
+					"tags": "1 hour"
+				},
+				{
+					"id": "item-6",
+					"category": "Experiences",
+					"name": "Item number 6",
+					"price": "£16",
+					"description": "A short line about this item.",
+					"tags": ""
+				},
+				{
+					"id": "item-7",
+					"category": "Dining",
+					"name": "Item number 7",
+					"price": "£17",
+					"description": "A short line about this item.",
+					"tags": "1 hour"
+				},
+				{
+					"id": "item-8",
+					"category": "Dining",
+					"name": "Item number 8",
+					"price": "£18",
+					"description": "A short line about this item.",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "Dining",
+					"name": "Item number 9",
+					"price": "£19",
+					"description": "A short line about this item.",
+					"tags": "1 hour"
+				},
+				{
+					"id": "item-10",
+					"category": "Dining",
+					"name": "Item number 10",
+					"price": "£20",
+					"description": "A short line about this item.",
+					"tags": ""
+				},
+				{
+					"id": "item-11",
+					"category": "Dining",
+					"name": "Item number 11",
+					"price": "£21",
+					"description": "A short line about this item.",
+					"tags": "1 hour"
+				},
+				{
+					"id": "item-12",
+					"category": "Dining",
+					"name": "Item number 12",
+					"price": "£22",
+					"description": "A short line about this item.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"no-prices": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Included with your stay",
+					"name": "Garden access",
+					"price": "",
+					"description": "Open from breakfast until dusk.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "Included with your stay",
+					"name": "Bike storage",
+					"price": "",
+					"description": "A locked shed beside the stables.",
 					"tags": ""
 				}
 			]
@@ -119,10 +202,78 @@
 	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
-			"lead": "",
 			"items": [],
+			"lead": "",
 			"note": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "إضافات وتجارب",
+			"lead": "أسعار توضيحية لما يضيفه الضيوف إلى إقامتهم.",
+			"note": "الأسعار توضيحية.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "تجارب",
+					"name": "جولة مع مرشد على النهر",
+					"price": "ابتداءً من ٢٤ £",
+					"description": "ساعتان مع مرشد محلي.",
+					"tags": "ساعتان, مجموعة صغيرة"
+				},
+				{
+					"id": "item-2",
+					"category": "تجارب",
+					"name": "صباح الفخار",
+					"price": "ابتداءً من ٥٥ £",
+					"description": "جرّب العجلة في استوديو حقيقي.",
+					"tags": "نصف يوم"
+				},
+				{
+					"id": "item-3",
+					"category": "طعام",
+					"name": "سلة نزهة",
+					"price": "٣٢ £ لشخصين",
+					"description": "خبز وجبن وفاكهة.",
+					"tags": "نباتي"
+				}
+			]
+		}
+	},
+	"rtl-columns": {
+		"lang": "ar",
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"heading": "إضافات وتجارب",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "تجارب",
+					"name": "جولة مع مرشد",
+					"price": "٢٤ £",
+					"description": "ساعتان مع مرشد محلي.",
+					"tags": "ساعتان"
+				},
+				{
+					"id": "item-2",
+					"category": "تجارب",
+					"name": "صباح الفخار",
+					"price": "٥٥ £",
+					"description": "جرّب العجلة.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "طعام",
+					"name": "سلة نزهة",
+					"price": "٣٢ £",
+					"description": "خبز وجبن.",
+					"tags": ""
+				}
+			]
 		}
 	}
 }

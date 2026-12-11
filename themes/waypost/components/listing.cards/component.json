@@ -1,16 +1,245 @@
 {
 	"componentId": "listing.cards",
 	"contractVersion": 1,
-	"name": "Cards",
-	"description": "Cards: describe what this section is for, in a sentence an author choosing it would read.",
+	"name": "Listing cards",
+	"description": "An index of rooms, tours, homes or units. Each card is a 3:2 picture over a ruled ledger: kind and status, title, summary, up to three facts on one line, then the price and a visible cue, and the whole card links to its page. Choose Grid (three columns on a desktop) or Rows (a ruled list with the facts in a column). The entries can come from a collection. Use for a rooms page, a tour list, properties for sale or the units of a development.",
 	"category": "content",
-	"tags": [],
-	"icon": "type",
+	"tags": [
+		"rooms",
+		"listings",
+		"properties",
+		"tours",
+		"units",
+		"accommodation",
+		"homes for sale",
+		"index",
+		"cards",
+		"cottages",
+		"availability",
+		"price",
+		"status",
+		"development",
+		"experiences"
+	],
+	"icon": "layout-grid",
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.kicker",
+		"items.summary",
+		"items.image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "item",
+									"tag": "li",
+									"when": {
+										"$item": "title"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "kicker",
+											"tag": "p",
+											"text": {
+												"$item": "kicker"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "status",
+											"tag": "p",
+											"text": {
+												"$item": "status"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-title",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"unless": {
+												"$item": "link"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "link",
+											"id": "md-title-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "title"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "summary",
+											"tag": "p",
+											"text": {
+												"$item": "summary"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "facts",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "element",
+													"id": "fact",
+													"tag": "li",
+													"when": {
+														"$item": "fact1"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-fact1",
+															"tag": "span",
+															"text": {
+																"$item": "fact1"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-fact-2",
+													"tag": "li",
+													"when": {
+														"$item": "fact2"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-fact2",
+															"tag": "span",
+															"text": {
+																"$item": "fact2"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-fact-3",
+													"tag": "li",
+													"when": {
+														"$item": "fact3"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-fact3",
+															"tag": "span",
+															"text": {
+																"$item": "fact3"
+															}
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "price",
+											"tag": "p",
+											"text": {
+												"$item": "price"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "priceNote",
+											"tag": "p",
+											"text": {
+												"$item": "priceNote"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
 	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Rooms",
+			"sampleDefault": true
+		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Cards"
+			"default": "Explore the rooms",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -44,11 +273,176 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
-		"body": {
-			"type": "richtext",
-			"label": "Text",
-			"default": [],
-			"codeForm": "blocks"
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Fourteen rooms across the main house, the loft and the gatehouse. Rates shown are illustrative.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"columns": {
+			"type": "enum",
+			"label": "Columns",
+			"default": "3",
+			"options": [
+				{
+					"value": "2",
+					"label": "Two"
+				},
+				{
+					"value": "3",
+					"label": "Three"
+				}
+			],
+			"description": "How many cards sit side by side on a wide screen in the Grid layout. Two on a tablet, one on a phone."
+		},
+		"cardCue": {
+			"type": "string",
+			"label": "Card cue",
+			"default": "View details",
+			"description": "The visible words at the foot of each card that has a link. Empty hides them."
+		},
+		"items": {
+			"type": "list",
+			"label": "Entries",
+			"itemLabel": "Entry",
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Room name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"kicker": {
+					"type": "string",
+					"label": "Kind",
+					"default": "",
+					"description": "A short label above the title: the type of room, the area, the length of the tour."
+				},
+				"summary": {
+					"type": "string",
+					"label": "Summary",
+					"default": "",
+					"multiline": true
+				},
+				"fact1": {
+					"type": "string",
+					"label": "Fact 1",
+					"default": "",
+					"description": "A short fact such as “Sleeps 2” or “3 bedrooms”. Empty facts are left out."
+				},
+				"fact2": {
+					"type": "string",
+					"label": "Fact 2",
+					"default": ""
+				},
+				"fact3": {
+					"type": "string",
+					"label": "Fact 3",
+					"default": ""
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "Shown at the foot of the card exactly as written, for example “From £165 a night”. Leave it empty to show no price row."
+				},
+				"priceNote": {
+					"type": "string",
+					"label": "Price note",
+					"default": "",
+					"description": "A small line under the price, such as “Illustrative rate” or “Per person”."
+				},
+				"status": {
+					"type": "string",
+					"label": "Status",
+					"default": "",
+					"description": "A word for where the entry stands: “Available”, “Under offer”, “Sold”. Sold, Let, Unavailable and Fully booked mute the card."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the whole card goes. Without one the card is not a link and shows no cue."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Valley Room",
+					"kicker": "Double room",
+					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
+					"fact1": "Sleeps 2",
+					"fact2": "King bed",
+					"fact3": "34 m²",
+					"price": "From £165 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Loft Suite",
+					"kicker": "Suite",
+					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
+					"fact1": "Sleeps 3",
+					"fact2": "Super-king bed",
+					"fact3": "52 m²",
+					"price": "From £240 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Garden Room",
+					"kicker": "Double room",
+					"summary": "Doors to a small terrace and the walled garden, on the ground floor.",
+					"fact1": "Sleeps 2",
+					"fact2": "Double bed",
+					"fact3": "28 m²",
+					"price": "From £140 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 24,
+			"titleField": "title",
+			"sampleDefault": true
 		}
 	},
 	"parts": {
@@ -57,7 +451,24 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -65,20 +476,150 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
-		"body": {
-			"nodeId": "body",
-			"label": "Text",
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
 			"styleControls": [
 				"textStyle",
 				"color",
 				"maxWidth"
 			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Entries",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Entry",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
+			],
+			"list": "items"
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"radius"
+			],
+			"list": "items"
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text block",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
+		"kicker": {
+			"nodeId": "kicker",
+			"label": "Kind",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Summary",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Status",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cue": {
+			"nodeId": "cue",
+			"label": "Cue",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"grid": {
+					"label": "Grid"
+				},
+				"rows": {
+					"label": "Ruled rows"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -96,5 +637,69 @@
 			}
 		}
 	},
-	"examples": []
+	"examples": [
+		{
+			"description": "A tour operator's day walks, with the length and group size as facts",
+			"props": {
+				"eyebrow": "Guided walks",
+				"heading": "Choose a day on the coast path",
+				"lead": "Small groups, a local guide and a packed lunch. Prices are per person.",
+				"columns": "3",
+				"items": [
+					{
+						"title": "Headland Path Day Walk",
+						"kicker": "Easy, 9 miles",
+						"summary": "Open headland, a lunch stop above the bay and a bus back to the start.",
+						"fact1": "6 hours",
+						"fact2": "Groups of up to 8",
+						"fact3": "Lunch included",
+						"price": "£58 a person",
+						"priceNote": "",
+						"status": "Dates on request"
+					},
+					{
+						"title": "Estuary Paddle",
+						"kicker": "Gentle, 3 hours",
+						"summary": "Sea kayaks on the flat water between the reed beds, with a guide in each pair.",
+						"fact1": "3 hours",
+						"fact2": "Ages 12 and over",
+						"price": "£46 a person"
+					}
+				]
+			}
+		},
+		{
+			"description": "An estate agent's index, with a Sold property muted but still listed",
+			"props": {
+				"eyebrow": "Harbour & Hill Property",
+				"heading": "Homes on the hill and by the quay",
+				"lead": "",
+				"columns": "3",
+				"cardCue": "See the details",
+				"items": [
+					{
+						"title": "Hillside Villa",
+						"kicker": "Detached house, Upper Hill",
+						"summary": "A detached stone villa with a gravel drive and a mature garden.",
+						"fact1": "4 bedrooms",
+						"fact2": "2 bathrooms",
+						"fact3": "EPC rating C",
+						"price": "£725,000",
+						"priceNote": "Guide price",
+						"status": "Available"
+					},
+					{
+						"title": "Quay Cottage",
+						"kicker": "Terraced cottage, Harbour",
+						"summary": "A stone harbour cottage with a blue front door and low beams.",
+						"fact1": "2 bedrooms",
+						"fact2": "1 bathroom",
+						"price": "£385,000",
+						"priceNote": "Guide price",
+						"status": "Sold"
+					}
+				]
+			}
+		}
+	]
 }

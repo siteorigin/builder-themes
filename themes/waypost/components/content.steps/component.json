@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "A process in order: numbered steps hung from a rule, each with its numeral, a title and a short description, and an optional closing button. For how a stay, a viewing, a purchase or a tour works. Every step is always in view.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -19,13 +19,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": "Planning a stay",
+			"group": "Text",
+			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "From your request to your room",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -65,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Four steps, in the order they happen. Nothing is booked until we have agreed the details together.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -78,18 +79,19 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "circle-check"
+					"default": "",
+					"description": "Optional. A small icon beside the step's number."
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
+					"default": "A step",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the client gets from it.",
+					"default": "Say what happens at this step.",
 					"multiline": true,
 					"sampleDefault": true
 				}
@@ -97,27 +99,27 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"icon": "",
+					"title": "Send a request",
+					"description": "Tell us your dates and how many are travelling. A request is not a booking."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"icon": "",
+					"title": "We reply in person",
+					"description": "We check the rooms and answer within two working days, usually sooner."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"icon": "",
+					"title": "Agree the details",
+					"description": "Once the dates suit you both, we send the details and ask for a deposit to confirm."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"icon": "",
+					"title": "Arrive and settle in",
+					"description": "Check-in is from 3pm. We send directions and parking notes the week before."
 				}
 			],
 			"max": 6,
@@ -353,12 +355,52 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Steps in a row"
+					"label": "Steps along one rule"
 				},
 				"split": {
 					"label": "Heading beside steps"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "How an estate agent's sale works",
+			"props": {
+				"eyebrow": "Selling with us",
+				"heading": "From valuation to completion",
+				"steps": [
+					{
+						"title": "Valuation",
+						"description": "We visit, walk the property and give you a written valuation."
+					},
+					{
+						"title": "Marketing",
+						"description": "Photographs, floorplans and a listing you approve before it goes live."
+					},
+					{
+						"title": "Viewings",
+						"description": "We arrange and attend every viewing and report back the same day."
+					}
+				]
+			}
+		},
+		{
+			"description": "The stages of a guided tour",
+			"props": {
+				"eyebrow": "Your tour",
+				"heading": "How a guided week runs",
+				"steps": [
+					{
+						"title": "Choose a route",
+						"description": "Pick the length and the pace that suits your group."
+					},
+					{
+						"title": "Meet your guide",
+						"description": "Your guide calls you the week before to go through the plan."
+					}
+				]
+			}
+		}
+	]
 }

@@ -1,1 +1,454 @@
-{}
+{
+	"photo": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		}
+	},
+	"photo-below-inverse": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		},
+		"variants": {
+			"layout": "panel-below",
+			"tone": "inverse"
+		}
+	},
+	"photo-muted": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Guided walks and paddles along the estuary",
+			"lead": "Small groups, local guides and routes we have walked ourselves.",
+			"primaryLabel": "See the itineraries",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"image": {
+				"assetId": "@media:ot-hero",
+				"alt": "Walkers on a headland path above a wide estuary in early light"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"sequence": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "Fourteen rooms in the river valley",
+			"lead": "A long stone house, a walled garden and the river at the bottom of the lane.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			},
+			"image2": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden at Alder House with clipped hedges and a stone path"
+			}
+		},
+		"variants": {
+			"layout": "sequence"
+		}
+	},
+	"sequence-one-image": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "Fourteen rooms in the river valley",
+			"lead": "A long stone house, a walled garden and the river at the bottom of the lane.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		},
+		"variants": {
+			"layout": "sequence"
+		}
+	},
+	"three-line-heading": {
+		"props": {
+			"eyebrow": "Alder House, a country house hotel in the river valley",
+			"heading": "A quiet country house with fourteen rooms, a walled garden and the river below",
+			"lead": "Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		}
+	},
+	"three-line-heading-below": {
+		"props": {
+			"eyebrow": "Alder House, a country house hotel in the river valley",
+			"heading": "A quiet country house with fourteen rooms, a walled garden and the river below",
+			"lead": "Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		},
+		"variants": {
+			"layout": "panel-below"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property, independent estate agents serving the harbour, the village and the hills above it",
+			"heading": "Homes with a view of the water, the hill or the high street, found by people who live here",
+			"lead": "We list a small number of houses, cottages and flats at a time and visit every one ourselves, so the details you read are the details we checked. Arrange a viewing at a time that suits you, including evenings and weekends, and bring whoever you like.",
+			"primaryLabel": "Arrange a viewing this week",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/viewing"
+			},
+			"secondaryLabel": "Read our guide to buying near the harbour",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			},
+			"note": "We reply to every request within one working day. A request does not commit you to anything.",
+			"image": {
+				"assetId": "@media:hh-hero",
+				"alt": "A harbour town of stone houses climbing a hill above moored boats"
+			},
+			"caption": "Photographed from the harbour wall"
+		}
+	},
+	"no-image": {
+		"props": {
+			"eyebrow": "Seaward Cottage",
+			"heading": "A whitewashed cottage above a pebble bay",
+			"lead": "Sleeps six, with a wood stove, a sea-facing terrace and the coast path at the gate.",
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"note": "A request is not a confirmed booking.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"no-image-below": {
+		"props": {
+			"eyebrow": "Seaward Cottage",
+			"heading": "A whitewashed cottage above a pebble bay",
+			"lead": "Sleeps six, with a wood stove, a sea-facing terrace and the coast path at the gate.",
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "panel-below"
+		}
+	},
+	"no-image-sequence": {
+		"props": {
+			"eyebrow": "Seaward Cottage",
+			"heading": "A whitewashed cottage above a pebble bay",
+			"lead": "Sleeps six.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "sequence"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Stonewater Residences",
+			"lead": "",
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "A rendering of a new waterside apartment building with a stepped roofline"
+			},
+			"caption": "Illustrative rendering"
+		}
+	},
+	"rendering-caption": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Twenty-four homes at the water's edge",
+			"lead": "Registrations of interest are open for the first phase.",
+			"primaryLabel": "Register your interest",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/register"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "A rendering of a new waterside apartment building with a stepped roofline"
+			},
+			"caption": "Illustrative rendering"
+		}
+	},
+	"single-secondary": {
+		"props": {
+			"heading": "Evenings on the hill",
+			"lead": "A short walk to the top, then supper.",
+			"secondaryLabel": "See the evening programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/evenings"
+			},
+			"image": {
+				"assetId": "@media:alder-exp-stars",
+				"alt": "A hillside field under a deep blue evening sky with the first stars"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "فندق ريفي في وادي النهر",
+			"heading": "مكان هادئ للإقامة على ضفة النهر",
+			"lead": "أربع عشرة غرفة وحديقة مسوّرة ومطبخ يطبخ من خيرات الوادي. تصل بالسيارة أو بالقطار وتبقى كما تشاء.",
+			"primaryLabel": "استكشف الغرف",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "الطلب ليس حجزًا مؤكدًا.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		}
+	},
+	"with-facts-overlap": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		},
+		"variants": {
+			"layout": "panel-below"
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"items": [
+						{
+							"id": "i1",
+							"label": "Rooms",
+							"value": "14",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Check-in",
+							"value": "From 3pm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Setting",
+							"value": "River valley",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Arrival",
+							"value": "By road or rail",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "overlap",
+					"tone": "default"
+				}
+			}
+		]
+	},
+	"with-facts-overlap-inverse": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		},
+		"variants": {
+			"layout": "panel-below",
+			"tone": "inverse"
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"items": [
+						{
+							"id": "i1",
+							"label": "Rooms",
+							"value": "14",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Check-in",
+							"value": "From 3pm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Setting",
+							"value": "River valley",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Arrival",
+							"value": "By road or rail",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "overlap",
+					"tone": "inverse"
+				}
+			}
+		]
+	},
+	"with-facts-ruled": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"items": [
+						{
+							"id": "i1",
+							"label": "Rooms",
+							"value": "14",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Check-in",
+							"value": "From 3pm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Setting",
+							"value": "River valley",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Arrival",
+							"value": "By road or rail",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "ruled",
+					"tone": "sand"
+				}
+			}
+		]
+	}
+}

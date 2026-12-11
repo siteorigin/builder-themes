@@ -97,22 +97,99 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
 	:where(.product-grid--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--product-grid-muted: var(--so-color-muted);
+		--product-grid-accent: var(--so-color-brand);
+		--product-grid-rule: var(--so-color-border);
 	}
 	:where(.product-grid--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+		--product-grid-muted: var(--so-color-muted);
+		--product-grid-accent: var(--so-color-brand);
+		--product-grid-rule: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 	}
 	:where(.product-grid--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--product-grid-muted: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--product-grid-accent: var(--so-color-accent);
+		--product-grid-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
+	}
+
+	.product-grid {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		align-content: center;
+	}
+	.product-grid__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.product-grid__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--product-grid-accent);
+	}
+	.product-grid__heading {
+		max-width: 20ch;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.product-grid__lead {
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--product-grid-muted);
+	}
+
+	/* A ruled-top grid of cards: two across on a phone, three on a tablet, as the layout says from there. */
+	.product-grid__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-md);
+		margin: var(--so-space-md) 0 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 768px) {
+		.product-grid__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		:where(.product-grid--layout-two-columns) .product-grid__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.product-grid--layout-four-columns) .product-grid__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	.product-grid__more {
+		align-self: flex-start;
+	}
+	.product-grid__status:where(:not(:empty)) {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		color: var(--product-grid-muted);
 	}
 </style>

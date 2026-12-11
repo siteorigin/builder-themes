@@ -49,22 +49,73 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.callout--tone-default) {
-		background-color: var(--so-color-background);
+	/* Waypost: square, ruled and token-only. A block sits inside a column or slot, so it carries no section padding. */
+
+	.callout {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+		padding: var(--so-space-lg);
+		border-inline-start: 3px solid var(--so-color-brand);
+		border-radius: var(--so-radius-sm);
 		color: var(--so-color-text);
 	}
-	:where(.callout--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	/* Tinted: the sand of Waypost's fact surfaces, with ink on it and nothing quieter. */
+	.callout:where(.callout--tone-default) {
+		background: var(--so-color-sand, var(--so-color-surface-alt));
 	}
-	:where(.callout--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.callout:where(.callout--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.callout:where(.callout--tone-inverse) {
+		border-inline-start-color: var(--so-color-accent);
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	:global(.callout__icon) {
+		width: 1.5rem;
+		height: 1.5rem;
+		color: var(--so-color-brand);
+	}
+	:where(.callout--tone-inverse) :global(.callout__icon) {
+		color: var(--so-color-accent);
+	}
+	.callout__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	.callout__content {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	.callout__heading {
+		max-width: 24ch;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.callout__text {
+		max-width: 40em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	.callout__action {
+		margin-block-start: var(--so-space-2xs);
 	}
 </style>
