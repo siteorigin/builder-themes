@@ -208,7 +208,8 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: 600;
+		/* The small style's size with the eyebrow's weight: a mark, set firmer than the words it numbers. */
+		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		font-variant-numeric: tabular-nums;
 		color: var(--steps-quiet);
@@ -266,6 +267,7 @@
 		font-weight: var(--so-text-small-weight);
 	}
 	.steps__meta-value {
+		/* design-lint-allow literal-font-weight: the outcome is the step's answer, a shade firmer than its quiet label and lighter than a title */
 		font-weight: 500;
 		text-wrap: pretty;
 	}
