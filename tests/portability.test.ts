@@ -45,7 +45,7 @@ describe('a secondary button, on any ground', () => {
     expect(rule).toContain('--so-btn-edge-give: calc(var(--so-space-button-secondary-edge, 1px) - 1px);');
     expect(rule).toContain('padding: max(0px, calc(0.7em - var(--so-btn-edge-give))) max(0px, calc(1.35em - var(--so-btn-edge-give)));');
     // A step stronger on the brand ground, whose lighter colour (Terracotta's, Night's) leaves less room for 3:1.
-    for (const [tone, edge] of [['inverse', 52], ['brand', 56]])
+    for (const [tone, edge] of [['inverse', 52], ['brand', 56]] as const)
       expect(FOUNDATION_BASE_CSS, tone).toMatch(new RegExp(`--tone-${tone} '\\]\\)\\) \\{[^}]*--so-surface-ink-secondary: currentColor;[^}]*--so-surface-ink-secondary-edge: color-mix\\(in srgb, currentColor ${edge}%, transparent\\);`));
     // Any other section or light card starts afresh, with the site's colours.
     expect(FOUNDATION_BASE_CSS).toMatch(/\.so-surface,[^{]*\{[^}]*--so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;/);
