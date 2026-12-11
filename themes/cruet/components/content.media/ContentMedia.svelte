@@ -7,7 +7,7 @@
 	 *
 	 * With no picture there is no mat. From desktop up the copy is set as a spread instead: the eyebrow, heading and
 	 * text in a reading column at the start, and the italic note, the points and the actions beside it, across a dotted
-	 * vertical rule; with nothing to go beside the text, the copy keeps one reading column. Below desktop it is one column.
+	 * vertical rule; with no note or points to go beside the text (actions alone included), the copy keeps one reading column. Below desktop it is one column.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -41,6 +41,8 @@
 
 	const pictured = $derived(has(image));
 	const detailed = $derived(has(note) || has(points) || has(actionLabel) || has(linkLabel));
+	/** What goes beside the text in a spread: a note or points. Actions alone follow the text in its column. */
+	const beside = $derived(has(note) || has(points));
 	const headed = $derived(has(eyebrow) || has(heading) || has(body));
 </script>
 
@@ -58,7 +60,7 @@
 		'so-section',
 		`media--tone-${variant_tone}`,
 		`media--layout-${variant_layout}`,
-		!pictured && (detailed && headed ? 'media--spread' : 'media--column'),
+		!pictured && (beside && headed ? 'media--spread' : 'media--column'),
 		so_o?.root,
 		className
 	]}

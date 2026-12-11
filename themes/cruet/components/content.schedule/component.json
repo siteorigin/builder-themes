@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "A text schedule of dated rows, such as a food truck's stops or dated opening hours: each with its time, a title, optional details, the place and a directions link, grouped under their day. On a phone the rows become small cards.",
+	"description": "A text schedule of dated rows, such as a food truck's stops or dated opening hours: each with its time, a title, optional details, the place and a directions link, grouped under their day. On a phone the rows become small cards. The page-opening layout sets the week as a page's masthead: a display heading over one line of the timetable per day.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -91,9 +91,9 @@
 					"type": "string",
 					"label": "Time or time range",
 					"default": "09:00",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
+					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening. Leave it empty for a day with no times, such as a closed day.",
 					"sampleDefault": true,
-					"required": true
+					"required": false
 				},
 				"title": {
 					"type": "string",
@@ -195,6 +195,22 @@
 			"group": "Text",
 			"description": "Shown in place of the list while it has no items, so an empty week says so instead of showing nothing."
 		},
+		"emptyActionLabel": {
+			"type": "string",
+			"label": "Link label when there are no stops",
+			"default": "",
+			"group": "Text",
+			"description": "Words for a way to ask while the week has no stops to show, such as Ask us where we will be. It shows only once it has a link."
+		},
+		"emptyActionLink": {
+			"type": "link",
+			"label": "Link when there are no stops",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Text"
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
@@ -220,7 +236,8 @@
 		"items.details",
 		"items.place",
 		"actionLabel",
-		"emptyText"
+		"emptyText",
+		"emptyActionLabel"
 	],
 	"outline": {
 		"buttonsOnly": true,
@@ -259,6 +276,20 @@
 											}
 										}
 									]
+								},
+								{
+									"kind": "link",
+									"id": "empty-action",
+									"link": {
+										"$prop": "emptyActionLink"
+									},
+									"label": {
+										"$prop": "emptyActionLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "emptyActionLabel"
+									}
 								},
 								{
 									"kind": "link",
@@ -390,6 +421,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Section"
+				},
+				"masthead": {
+					"label": "Page opening (the week as the masthead)"
 				}
 			}
 		}

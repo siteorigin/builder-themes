@@ -54,7 +54,7 @@ costume of a rustic restaurant. No chalkboards, wood, script faces, gold-on-blac
 | Warm neutral paper, terracotta and olive read contemporary when tonal and restrained; avoid gold-on-black and rustic textures. | Palette above; no textures; Evening Service is a warm brown, not black and gold. |
 | Café and bakery: menu-board homepage, today's hours first, "baked today" realism, date-first advance-order enquiry with notice periods. | Café home leads with name, hours and a day's offer note; the enquiry form asks the pickup date first and states the notice period. |
 | Caterers: dedicated event pages, live HTML sample menus with ranges not rigid price columns, a 3 to 4 step process, a single-column quote form of 6 to 8 grouped fields, defer contact fields. | Event types are a collection with their own pages; sample menus are text; process uses `content.steps`; the brief form is grouped, date and guests before contact. |
-| Food trucks: where-today hero, plain-text list schedule beats a map, say so when closed, state weather and cancellation, hire enquiry asks event, date, location, guests up front. | The home page opens on the next stop; stops are a text schedule that becomes date and place cards on a phone; an empty schedule has a deliberate fallback. |
+| Food trucks: where-today hero, plain-text list schedule beats a map, say so when closed, state weather and cancellation, hire enquiry asks event, date, location, guests up front. | The home page opens on the week itself (every usual stop, its time and its street, in the first screen); stops are a text schedule that becomes date and place cards on a phone; an empty schedule has a deliberate fallback with a way to ask. |
 
 Rejected: video or carousel heroes, "open now" widgets, embedded Instagram walls, review stars and any proof the
 owner has not supplied.
@@ -94,6 +94,10 @@ owner has not supplied.
 - **pricing**: `pricing.menu` is the menu: anchored category chips, category headings with a rule, item name, badges and
   price on one reading line, description beneath, two columns on wide screens; plans become set menus and packages.
 - **content.schedule**: dated rows (day, time, place) that turn into date and place cards on a phone; hours as a list.
+  Its `masthead` layout is a truck's opening: a display heading with its supporting text beside it, the masthead
+  rule, then one line of the timetable per day (day, time, stop, street), tight enough that a usual week reads in one
+  screen at 390 and 1280; on a phone each day keeps its stop and time on one line, the street under them. Both layouts
+  follow the component's own width.
 - **faq**: question list on dotted hairlines in a heading rail.
 - **contact**: a plain list of ways to reach us (address, phone, hours) and a one-column grouped form.
 - **cta**: a rust or paper panel with one action, left aligned.
@@ -115,8 +119,9 @@ very long name, one at a market price, one signature dish with no picture, 7 ope
 4 menu categories of 14 items, one location, 2 seasonal notes (a collection at `/notes/` with its own pages) and 5
 questions; Gather Catering, 4 event types (a structured collection listed at `/events/`), 3 sample menus, 3 service
 formats, 3 gallery sets, 4 process steps and 6 questions; Rolling Ember, 10 menu items in 3 categories, 5 stops, 3 event
-services, 5 pictures and 5 questions. `visit.strip` gives a food truck its next stop (`stop` layout), and
-`content.schedule` says "Schedule to be announced" when it has no stops.
+services, 5 pictures and 5 questions. Rolling Ember's home opens on its week (`content.schedule`, `masthead` layout),
+and `content.schedule` says "Schedule to be announced", with a way to ask, when it has no stops; `visit.strip`'s
+`stop` layout stays for a single next stop.
 
 Every route is either a static kit page or a collection route, never both. No kit simulates a booking, order or
 confirmation: reservations and orders go to a real destination the owner connects; the forms are enquiries.
@@ -141,7 +146,7 @@ one-way overlap contract still win where they conflict.
 | A mobile practical action bar | Experiment, in-flow chosen | The visit strip and the header action stay in flow; a fixed bar was not adopted (it would need safe-area, focus-obscured and form-visibility handling, and no provider flow exists). |
 | A culture-specific editorial voice, no invented provenance | Adopt | Kit copy is specific to the food; the assistant guidance asks for the owner's own details and forbids invented awards, histories and sourcing. |
 | Sites organised around occasions and service modes | Adopt | Dining in, private events, advance orders, catering and truck hire are separate routes with plain labels; no mega-menu, no instant-quote slider, no shop hierarchy. |
-| A dated, plain-text schedule as the main content for the truck | Adopt, adapted | The next stop opens the home page and the week is plain text with place and directions. The demo shows a usual week by weekday, since a fixed date would read as stale; an owner types dates in the day field. Empty weeks say "Schedule to be announced". No "today", "open now" or live location. |
+| A dated, plain-text schedule as the main content for the truck | Adopt, adapted | The week opens the home page, as plain text with place and directions, every stop in the first screen. The demo shows a usual week by weekday, since a fixed date would read as stale; an owner types dates in the day field. Empty weeks say "Schedule to be announced". No "today", "open now" or live location. |
 | Editable hours and closures | Adopt | Hours are a list the owner edits; closed days are written out; the visit strip has a holiday and timezone note. |
 | A static page cannot be live | Reject-for-this-theme as a claim, adopt as a limit | The `archiveDates` filter runs at build time; the owner's routine is to edit the stops, then rebuild and publish (also in `.tmp/handoff/builder-gaps.md`). |
 | A typographic masthead with one small animated accent | Defer | Behind menu, schedule and form quality; motion stays at 140 to 200 ms colour and fade changes. |
@@ -157,7 +162,8 @@ one-way overlap contract still win where they conflict.
   qualifies an event with it (guests, service, notice), its rows and the event entries made from one list.
 - `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`; an optional closing
   `linkLabel` and `link` (a set menu on a home page leading to every menu).
-- `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText`.
+- `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText` with its own `emptyActionLabel` and
+  `emptyActionLink`; layouts `default` and `masthead` (the week as a page's opening).
 - `contact.form`: a per-field `group` heading.
 - `content.media`: a `note` property. `content.steps`: no icon. `logos.strip`: no ticker.
 - `hero.screenshot`: layouts `centered` and `split`. `layout.section`: a `menu` width.
@@ -174,3 +180,5 @@ one-way overlap contract still win where they conflict.
   (`media/NOTICE.md`).
 - Gather Catering's home rebuilt around qualifying an event, 2026-12-11: the event types as a comparison
   (`services.compare`, the 64th component) and a sample set menu in full in place of a blurb.
+- Rolling Ember's home rebuilt schedule-first, 2026-12-11: the week as the masthead (`content.schedule`'s `masthead`
+  layout) in place of a single next stop, a short proposition beside a dish, the week typed once on Home.

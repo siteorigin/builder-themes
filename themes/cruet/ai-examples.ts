@@ -113,6 +113,27 @@ export const CRUET_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'schedule-truck-masthead',
+    componentId: 'content.schedule',
+    keywords: ['food truck', 'home', 'opening', 'masthead', 'hero', 'where to find us', 'week', 'stops'],
+    description: 'A food truck’s home page opening: the usual week as the headline, one line per day, with a way to ask when no stops are set',
+    variant: 'masthead',
+    props: {
+      eyebrow: 'Flatbreads from the hatch',
+      heading: 'Find the truck',
+      headingLevel: 'h1',
+      lead: 'Our usual week. If a stop changes, it goes on the Find us page first.',
+      items: [
+        { day: 'Tuesday', time: '11:30 am to 2 pm', title: 'Dockside lunch', details: '', place: 'Harbour Street, east gate' },
+        { day: 'Saturday', time: '11 am to 3 pm', title: 'Saturday market', details: 'Last orders at 2:30 pm.', place: 'Old Market, north end' }
+      ],
+      emptyActionLabel: 'Ask us where we will be',
+      emptyActionLink: '/contact/',
+      actionLabel: 'Weather and changes',
+      actionLink: '/find-us/'
+    }
+  },
+  {
     id: 'features-grid-dishes',
     componentId: 'features.grid',
     keywords: ['dishes', 'signature', 'specials', 'products', 'features', 'food', 'event types', 'grid'],

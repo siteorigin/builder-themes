@@ -1,6 +1,7 @@
 /**
- * The Rolling Ember kit: a food truck. Home opens on the next stop, then the proposition, the short menu, the week's
- * schedule, pictures of the truck and the private-event offer. The stops are a plain-text schedule the owner edits;
+ * The Rolling Ember kit: a food truck. Home opens on the week itself (the schedule's masthead layout: every usual
+ * stop, its time and its street in the first screen), then a short proposition, the menu, pictures of the truck and
+ * the private-event offer. The stops are a plain-text schedule the owner edits;
  * with none, the schedule says so (the schedule section's own empty state) instead of showing a stale list. The
  * Builder's date filters run when the site is built, so a stop's passing is reflected at the next publish: the
  * owner's routine is to edit the stops, then rebuild. Nothing on the site claims the truck is open now or where it is
@@ -11,14 +12,19 @@ import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { choices, dark, faqs, field, inSection, intro, muted } from './shared';
 
+/** Saturday's last orders, earlier than the usual 15 minutes before closing: said on Home, on Find us and in its facts. */
+const SATURDAY_LAST_ORDERS = '2:30 pm';
+
 /** The five stops of a usual week: days, not dates, so the schedule never shows a day that has passed. */
 const STOPS = [
   { day: 'Tuesday', time: '11:30 am to 2 pm', title: 'Dockside lunch', details: 'By the east gate. Lunch for the offices around the harbour.', place: 'Harbour Street, east gate' },
   { day: 'Wednesday', time: '11:30 am to 2 pm', title: 'Hall Square', details: 'On the square beside the market stalls.', place: 'Hall Square' },
   { day: 'Thursday', time: '5 pm to 9 pm', title: 'Pier Market, evening', details: 'The weekly evening market, beside the fountain.', place: 'Pier Market, Quay Street car park' },
   { day: 'Friday', time: '5 pm to 9:30 pm', title: 'Brewery yard', details: 'In the yard behind the brewery taproom.', place: 'Brewery yard, Mill Lane' },
-  { day: 'Saturday', time: '11 am to 3 pm', title: 'Saturday market', details: 'At the top of the market. Last orders at 2:30 pm.', place: 'Old Market, north end' }
+  { day: 'Saturday', time: '11 am to 3 pm', title: 'Saturday market', details: `At the top of the market. Last orders at ${SATURDAY_LAST_ORDERS}.`, place: 'Old Market, north end' }
 ];
+/** The week on Home: the same stops, with only the detail that changes a plan (Saturday's earlier last orders). */
+const HOME_STOPS = STOPS.map((stop) => ({ ...stop, details: stop.day === 'Saturday' ? `Last orders at ${SATURDAY_LAST_ORDERS}.` : '' }));
 
 const MENU = [
   { category: 'Wraps', name: 'Charred chicken flatbread', price: '$12', description: 'Pickled onion, herbs and garlic yoghurt.', tags: '' },
@@ -44,67 +50,54 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
   {
     id: 'rolling-ember',
     name: 'Rolling Ember',
-    description: 'A food truck: where it is next, a short menu, the week as plain text and an enquiry for hiring it, with a fallback for weeks with no stops yet.',
+    description: 'A food truck: its usual week of stops as the opening, a short menu, pictures of the truck and an enquiry for hiring it, with a fallback for weeks with no stops yet.',
     siteTypes: ['hospitality', 'business'],
     tags: ['food truck', 'street food', 'mobile', 'catering', 'market', 'schedule'],
-    siteDescription: '{siteName} is a food truck. See where we are next, the menu and how to book us for an event.',
+    siteDescription: '{siteName} is a food truck. See where we stop each week, the menu and how to book us for an event.',
     variation: 'terracotta-kitchen',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: where the truck is next, what is on the menu and how to book it.' }, (b) => [
-        // 1. The next stop, first: the page's one headline. A stop of the usual week, named as one.
-        b.place('visit.strip', {
-          eyebrow: 'Flatbreads from the hatch · our usual Tuesday',
-          heading: 'Tuesday, Dockside lunch, from 11:30 am',
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: the truck’s usual weekly stops, what is on the menu and how to book it.' }, (b) => [
+        // 1. The week first: the page's one headline is where to find the truck, every usual stop in one screen. It
+        //    is the spec's "next stop" and "upcoming schedule" in one place, so the week is never typed twice on Home.
+        b.place('content.schedule', {
+          eyebrow: 'Flatbreads from the hatch',
+          heading: 'Find the truck',
           headingLevel: 'h1',
-          addressHeading: 'Where',
-          address: 'Harbour Street, east gate',
-          addressNote: 'By the gate, facing the office blocks.',
-          addressLabel: '',
-          addressLink: { type: 'none', target: '' },
-          hoursHeading: 'Serving',
-          hours: [{ days: 'Tuesday', time: '11:30 am to 2 pm' }, { days: 'Last orders', time: '1:45 pm' }],
-          hoursNote: 'Times are local. Any change is posted on the find-us page first.',
-          contactHeading: 'The rest of the week',
-          contactText: 'Five stops, Tuesday to Saturday, with times and the street to look for.',
-          primaryLabel: 'See all five stops',
-          primaryLink: pageLink('find-us')
-        }, { variant: { layout: 'stop' } }),
-        // 2. The proposition, under the stop: what the hatch serves, beside the truck.
+          lead: 'Our usual week. If a stop changes, it goes on the Find us page first.',
+          items: HOME_STOPS,
+          emptyText: 'Schedule to be announced. The next stops are not set yet.',
+          emptyActionLabel: 'Ask us where we will be',
+          emptyActionLink: pageLink('contact'),
+          actionLabel: 'Weather and changes',
+          actionLink: { ...pageLink('find-us'), anchor: 'this-week' }
+        }, { variant: { layout: 'masthead' } }),
+        // 2. The proposition, short: what the hatch serves, beside a plate of it.
         b.place('content.media', {
           eyebrow: 'Street food, made to order',
           heading: 'Charred flatbreads from a truck with a hatch',
           note: '',
-          body: ['A short menu cooked on a hot plate: chicken, pork, halloumi and falafel in flatbread, with crisp potatoes on the side. The menu is the same at every stop.'],
-          points: [{ text: 'Four flatbreads, two of them vegetarian' }, { text: 'Crisp potatoes and charred corn on the side' }, { text: 'Cooked to order at the hatch' }],
-          image: sampleImage('truck-street', 'A rust-red food truck with a cream awning beside two picnic tables at dusk'),
+          body: ['Chicken, pork, halloumi or falafel in a flatbread from the hot plate, with crisp potatoes and charred corn on the side. The menu is the same at every stop.'],
+          points: [],
+          image: sampleImage('street-dish', 'A charred flatbread wrap with pickled onions and crisp potatoes in a paper tray'),
           actionLabel: '',
           actionLink: { type: 'none', target: '' },
-          linkLabel: '',
-          link: { type: 'none', target: '' }
+          linkLabel: 'See the menu',
+          link: { ...pageLink('home'), anchor: 'menu' }
         }, { variant: { layout: 'media-end', tone: 'muted' } }),
-        // 3. The menu, in brief.
-        b.place('pricing.menu', { eyebrow: 'The menu', heading: 'Ten things, all cooked to order', lead: 'The same menu at every stop.', items: MENU, note: MENU_NOTE }),
-        // 4. The schedule.
-        b.place('content.schedule', {
-          eyebrow: 'The week',
-          heading: 'Where we stop each week',
-          lead: 'The usual week. We post any change here before we post it anywhere else.',
-          items: STOPS,
-          actionLabel: 'Weather and changes',
-          actionLink: pageLink('find-us')
-        }, muted),
-        // 5. Story imagery.
+        // 3. The menu, in full: ten things.
+        b.place('pricing.menu', { eyebrow: 'The menu', heading: 'Ten things, all cooked to order', lead: 'The same menu at every stop.', items: MENU, note: MENU_NOTE }, { anchor: 'menu' }),
+        // 4. The truck, in pictures: the truck itself, the flat-top and the hand-off. Each caption reads on its own.
         b.place('media.gallery', {
           eyebrow: 'The truck',
           heading: 'A look at the hatch',
           lead: 'From the grill to the picnic table.',
           images: [
+            { image: sampleImage('truck-street', 'A rust-red food truck with a cream awning beside two picnic tables at dusk'), caption: 'The truck, with picnic tables set out beside it', action: 'image' },
             { image: sampleImage('truck-grill', 'Charred vegetables and flatbreads cooking on a flat-top grill'), caption: 'Charred on the flat-top, to order', action: 'image' },
-            { image: sampleImage('street-dish', 'A flatbread wrap with pickled onions and crisp potatoes in a paper tray'), caption: 'Flatbread and crisp potatoes', action: 'image' },
             { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Wrapped hot and handed through the hatch', action: 'image' }
           ]
         }),
-        // 6. The private-event offer.
+        // 5. The private-event offer.
         b.place('content.media', {
           eyebrow: 'Hire the truck',
           heading: 'Bring the truck to your party',
@@ -117,8 +110,8 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           linkLabel: 'Ask about an event',
           link: pageLink('event-catering')
         }, { variant: { layout: 'default', tone: 'muted' } }),
-        // 7. Contact and social.
-        b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, dark)
+        // 6. Contact, as a text link: the header keeps the page's one filled action.
+        b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: '', secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, dark)
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu from the {siteName} truck, with prices.' }, (b) => [
         intro(b, { eyebrow: 'The menu', lead: 'Ten things, the same at every stop, each cooked to order.' }),
@@ -127,16 +120,19 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'find-us', title: 'Find us', route: '/find-us/', description: 'Where the {siteName} truck stops each week.' }, (b) => [
         intro(b, { eyebrow: 'Find us', lead: 'The usual week, in plain text. Changes are posted here first.' }),
-        b.place('content.schedule', { eyebrow: '', heading: 'Our week at the hatch', lead: 'Stops, times and the street to look for.', items: STOPS }),
-        inSection(b, b.place('block.facts', {
+        // The week, where changes are made first: a stop that moves or is cancelled is changed here, in its own row.
+        // Home's "Weather and changes" lands here, with the weather and cancellation facts directly under it.
+        b.place('content.schedule', { eyebrow: '', heading: 'Our week at the hatch', lead: 'Stops, times and the street to look for. We serve in light rain; in strong wind or a storm we may cancel a stop. If a stop moves or is cancelled, we change it here first, in its own row.', items: STOPS }, { anchor: 'this-week' }),
+        // Weather, cancellations and last orders, under the week.
+        b.place('layout.section', {}, { variant: { tone: 'muted' }, anchor: 'before-you-set-out', slots: { content: [b.place('block.facts', {
           heading: 'Before you set out',
           items: [
             { label: 'Weather', value: 'We serve in light rain. In strong wind or storms we may cancel a stop, and say so here before we leave the kitchen.' },
             { label: 'Cancellations', value: 'If we cannot make a stop, we post it on this page as early as we can.' },
-            { label: 'Last orders', value: 'The last order is taken 15 minutes before the end time.' },
-            { label: 'No stops listed?', value: 'If the schedule reads "Schedule to be announced", the next stops are not set yet. Ask us on the contact page.' }
+            { label: 'Last orders', value: `15 minutes before closing, unless a stop says otherwise: on Saturdays, ${SATURDAY_LAST_ORDERS}.` },
+            { label: 'No stops listed?', value: 'If the schedule reads “Schedule to be announced”, the next stops are not set yet. Ask us on the contact page.' }
           ]
-        }), 'muted'),
+        })] } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions',
