@@ -816,7 +816,7 @@
 			gap: var(--so-space-sm);
 			min-height: 2.75rem;
 			padding-inline: var(--so-space-md);
-			border: 1px solid var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge));
+			border: 1px solid var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge, currentColor));
 			border-radius: var(--so-radius-sm);
 			color: var(--hdr-ink);
 			font-size: var(--so-text-small-size);
