@@ -6,7 +6,7 @@
  * generate. Foundation's own expectations (its layouts by name, its kits' words and pictures) follow.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { ImageValue, InstanceNode, LinkValue, ProjectState } from '@shared/types';
@@ -270,5 +270,698 @@ describe('the Journal kit', () => {
       for (const grouping of ['categories', 'tags'])
         for (const id of entry.terms?.[grouping] ?? []) expect(Object.keys(groupings[grouping].terms)).toContain(id);
     }
+  });
+});
+
+describe("Broadsheet's content", () => {
+  const THEME = 'broadsheet';
+  const BROADSHEET_PACK = THEMES.find((t) => t.id === THEME)!;
+  const header = (s: ProjectState) => Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
+  const KITS = {
+    review: { routes: ['/', '/issues/', '/about/', '/subscribe/', '/letters/', '/search/'], collection: 'essays', route: '/essays/', entries: 6, menu: ['Essays', 'Issues', 'About', 'Letters'] },
+    newsletter: { routes: ['/', '/about/', '/sponsor/', '/questions/', '/search/'], collection: 'issues', route: '/archive/', entries: 5, menu: ['Archive', 'About', 'Questions'] },
+    institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'People', 'Contact'] }
+  } as const;
+
+  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its shop and its current issue', () => {
+    expect(BROADSHEET_PACK.defaults).toEqual({ siteKit: 'review', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } });
+    expect(pack(THEME).switchFamily).toBe('broadsheet');
+    expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
+    // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59), the current issue's cover on
+    // the Review kit's Home (D60), and nothing else names them but the components' review cases
+    const review = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!;
+    const shop = (review.shopSamples!.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
+    const home = JSON.stringify(review.pages.find((p) => p.key === 'home')).match(/@media:[\w-]+/g) ?? [];
+    expect(home).toEqual(['@media:issue-14-cover']);
+    // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
+    const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));
+    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...fixtures])].sort());
+    const { shopSamples: _shop, pages, ...rest } = review;
+    const elsewhere = JSON.stringify([rest, pages.filter((p) => p.key !== 'home'), BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
+    expect(elsewhere).not.toContain('@media:');
+    expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
+    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['index', 'archive']]);
+  });
+
+  it('has the page layouts the Builder asks for by name, and one of every kind', () => {
+    const ids = BROADSHEET_PACK.pageLayouts!.map((l) => l.id);
+    expect(ids.slice(0, 6)).toEqual(['intro', 'services', 'about', 'contact', 'pricing', 'faq']);
+    expect(new Set(BROADSHEET_PACK.pageLayouts!.map((l) => l.category))).toEqual(new Set(PAGE_LAYOUT_CATEGORIES));
+    const intro = BROADSHEET_PACK.pageLayouts!.find((l) => l.id === 'intro')!;
+    expect(intro.tree.rootIds).toHaveLength(1);
+    expect(intro.tree.nodes[intro.tree.rootIds[0]]).toMatchObject({ componentId: 'intro.page', props: { heading: '{pageTitle}' } });
+    const categories = new Set(BROADSHEET_PACK.components.map((c) => c.category));
+    for (const p of BROADSHEET_PACK.patterns!) expect(categories, p.id).toContain(p.category);
+  });
+
+  it('sends the issue front’s buttons to Issues and Subscribe, or shows none without them', () => {
+    const heroOf = (st: ProjectState, pageId: string) => instances(st, pageId).find((n) => n.definitionId.endsWith('hero.centered'))!;
+    const withPages = applyOperations(siteWithPages(THEME, ['issues', 'subscribe']), [{ type: 'page.create', title: 'Front', route: '/front/', layoutId: 'home-issue' }]);
+    expect(heroOf(withPages.state, withPages.results[0].pageId as string).props).toMatchObject({
+      primaryLink: { type: 'page', target: pageAt(withPages.state, '/issues/').id },
+      secondaryLink: { type: 'page', target: pageAt(withPages.state, '/subscribe/').id }
+    });
+    const without = applyOperations(createStarterState('blank', 'Harbor Review', false, THEME), [{ type: 'page.create', title: 'Front', route: '/front/', layoutId: 'home-issue' }]);
+    expect(heroOf(without.state, without.results[0].pageId as string).props).toMatchObject({ primaryLabel: '', primaryLink: { type: 'none' }, secondaryLabel: '', secondaryLink: { type: 'none' } });
+    expect(leftovers(without.state)).toEqual([]);
+  });
+
+  it.each(Object.entries(KITS))('makes the %s kit with every page it promises, its collection published and in the menu first', (kit, want) => {
+    const s = createStarterState(kit, 'Harbor Review', false, THEME);
+    expect(s.site.themeId).toBe(THEME);
+    expect(s.site.pageOrder.map((id) => s.pages[id].route)).toEqual(want.routes);
+    const collection = s.collections[want.collection];
+    expect(collection.settings).toMatchObject({ route: want.route, kind: 'editorial' });
+    expect(collection.settings.template).toBeTruthy();
+    expect(collection.settings.archiveTemplate).toBeTruthy();
+    const entries = Object.values(collection.entries);
+    expect(entries).toHaveLength(want.entries);
+    expect(entries.every((e) => !e.draft && e.publishedAt && e.authors?.length && e.excerpt)).toBe(true);
+    for (const entry of entries) for (const [grouping, ids] of Object.entries(entry.terms ?? {})) for (const id of ids) expect(Object.keys(collection.settings.taxonomies![grouping].terms), `${entry.title} ${grouping}`).toContain(id);
+    const links = header(s).props.links as Array<{ label: string; link: LinkValue }>;
+    expect(links.map((l) => l.label)).toEqual(want.menu);
+    expect(links[0].link).toEqual({ type: 'collection', target: want.collection });
+    expect(leftovers(s)).toEqual([]);
+  });
+
+  it('puts the Review’s essays on the essay layout, its pull quote from each essay’s own field, and leads Home with the issue’s lead essay', () => {
+    const s = createStarterState('review', 'Harbor Review', false, THEME);
+    const essays = s.collections.essays;
+    const used = Object.values(essays.settings.template!.nodes).map((n) => (n as { definitionId?: string }).definitionId).filter(Boolean);
+    expect(used).toEqual(expect.arrayContaining(['broadsheet.content.pullquote', 'broadsheet.content.text']));
+    expect(Object.keys(essays.settings.fields ?? {})).toContain('pullQuote');
+    expect(Object.values(essays.entries).filter((e) => e.values?.pullQuote).length).toBeGreaterThan(0);
+    const home = pageAt(s, '/');
+    const placed = instances(s, home.id);
+    expect(placed.some((n) => n.definitionId.endsWith('hero.centered'))).toBe(false);
+    expect(placed[0].definitionId).toBe('broadsheet.blog.featured');
+    expect(header(s).props.startLink).toEqual({ type: 'collection', target: 'essays', term: { taxonomy: 'tags', id: 'issue-14' } });
+    expect(header(s).props.ctaLink).toEqual({ type: 'page', target: pageAt(s, '/subscribe/').id });
+  });
+
+  it.each(Object.keys(KITS))('gives the %s kit’s masthead no utility link or action that goes where the section row goes (REVIEW.md D13)', (kit) => {
+    const s = createStarterState(kit, 'Harbor Review', false, THEME);
+    const props = header(s).props;
+    // A destination is the page, collection or term a link opens; an anchor on it is still the same door.
+    const destination = (link: LinkValue) => JSON.stringify([link.type, link.target, (link as { term?: unknown }).term ?? null]);
+    const row = new Set((props.links as Array<{ link: LinkValue }>).map((l) => destination(l.link)));
+    for (const [label, link] of [['startLabel', 'startLink'], ['endLabel', 'endLink'], ['ctaLabel', 'ctaLink']] as const) {
+      if (!props[label]) continue;
+      expect(row.has(destination(props[link] as LinkValue)), `${kit} ${props[label]}`).toBe(false);
+    }
+  });
+
+  it('keeps each kit’s masthead to the utility links D13 allows, with the action outlined by default', () => {
+    const props = (kit: string) => header(createStarterState(kit, 'Harbor Review', false, THEME)).props;
+    expect(props('review')).toMatchObject({ showSearch: true, startLabel: 'Issue 14', ctaLabel: 'Subscribe' });
+    expect(props('review').endLabel ?? '').toBe('');
+    for (const kit of ['newsletter', 'institute']) {
+      expect(props(kit), kit).toMatchObject({ showSearch: true, startLabel: kit === 'newsletter' ? 'Sponsor a letter' : 'Data and sources' });
+      expect(props(kit).endLabel ?? '', kit).toBe('');
+    }
+    for (const kit of Object.keys(KITS)) expect(props(kit).ctaStyle ?? 'secondary', kit).toBe('secondary');
+  });
+
+  it('sends the Institute’s action to the email sign-up on Home', () => {
+    const s = createStarterState('institute', 'Harbor Review', false, THEME);
+    const home = pageAt(s, '/');
+    expect(header(s).props).toMatchObject({ ctaLabel: 'Get reports by email', ctaLink: { type: 'page', target: home.id, anchor: 'signup' } });
+    expect(Object.values(home.nodes).some((n) => (n as { anchor?: string }).anchor === 'signup')).toBe(true);
+  });
+
+  it('opens every front page without a kicker: each kit’s Home, each home layout and the heroes’ own defaults (REVIEW.md D12)', () => {
+    const heroes = BROADSHEET_PACK.components.filter((c) => c.componentId.startsWith('hero.'));
+    const kickerByDefault = new Map(heroes.map((c) => [c.componentId, (c.properties.eyebrow?.default as string | undefined) ?? '']));
+    expect([...kickerByDefault].filter(([, eyebrow]) => eyebrow)).toEqual([]);
+    for (const kit of Object.keys(KITS)) {
+      const s = createStarterState(kit, 'Harbor Review', false, THEME);
+      const first = instances(s, pageAt(s, '/').id)[0];
+      if (first.definitionId.includes('.hero.')) expect(first.props.eyebrow ?? '', kit).toBe('');
+    }
+    const homes = BROADSHEET_PACK.pageLayouts!.filter((l) => l.category === 'home');
+    expect(homes.length).toBeGreaterThan(0);
+    for (const layout of homes) {
+      const first = layout.tree.nodes[layout.tree.rootIds[0]] as { componentId?: string; props?: Record<string, unknown> };
+      if (first.componentId?.startsWith('hero.')) expect(first.props?.eyebrow ?? '', layout.id).toBe('');
+    }
+  });
+
+  it('labels each inner page’s front with the page’s own name as the menu gives it (REVIEW.md D12)', () => {
+    for (const kit of Object.keys(KITS)) {
+      const s = createStarterState(kit, 'Harbor Review', false, THEME);
+      const menu = new Map((header(s).props.links as Array<{ label: string; link: LinkValue }>).filter((l) => l.link.type === 'page').map((l) => [l.link.target, l.label]));
+      for (const page of Object.values(s.pages)) {
+        const intro = instances(s, page.id).find((n) => n.definitionId.endsWith('intro.page'));
+        if (!intro || !menu.has(page.id)) continue;
+        expect(intro.props.eyebrow ?? '', `${kit} ${page.route}`).toBe(menu.get(page.id));
+      }
+    }
+  });
+
+  it('sends the newsletter’s Subscribe button to the sign-up on Home, and leaves every form unconnected', () => {
+    const s = createStarterState('newsletter', 'Harbor Review', false, THEME);
+    const home = pageAt(s, '/');
+    expect(header(s).props.ctaLink).toMatchObject({ type: 'page', target: home.id, anchor: 'signup' });
+    expect(Object.values(home.nodes).some((n) => (n as { anchor?: string }).anchor === 'signup')).toBe(true);
+    for (const kit of Object.keys(KITS)) {
+      const st = createStarterState(kit, 'Harbor Review', false, THEME);
+      for (const page of Object.values(st.pages)) for (const n of instances(st, page.id)) if (/contact\.form|block\.signup/.test(n.definitionId)) expect(n.props.endpoint ?? '', `${kit} ${page.route}`).toBe('');
+    }
+  });
+});
+
+describe("Broadsheet's form labels", () => {
+  // REVIEW.md D20: a field's label is `text.label`, 16 px in the label face, whose x-height matches the 20 px reading
+  // face typed in the field; never the body size, which in the label face reads a quarter larger than the answer.
+  const LABELS = {
+    'contact.form/ContactForm.svelte': '.so-form__label',
+    'block.signup/BlockSignup.svelte': '.so-form__label',
+    'site.search/SiteSearch.svelte': '.site-search__label',
+    'shop.search/ShopSearch.svelte': '.shop-search__label',
+    'shop.collection-filters/ShopCollectionFilters.svelte': '.collection-filters__kicker'
+  };
+  const token = THEMES.find((t) => t.id === 'broadsheet')!.tokens.find((t) => t.id === 'text.label');
+
+  it('has a form-label size between small print and body (REVIEW.md D20)', () => {
+    expect(token?.value).toMatchObject({ size: '1rem', weight: 600 });
+  });
+
+  it.each(Object.entries(LABELS))('sets %s’s field label at text.label (REVIEW.md D20)', (file, selector) => {
+    const source = readFileSync(join('themes/broadsheet/components', file), 'utf8');
+    const rule = source.slice(source.indexOf(`\t${selector} {`)).split('}')[0];
+    expect(rule, `${file} ${selector}`).toContain('font-size: var(--so-text-label-size');
+  });
+});
+
+describe("Broadsheet's masthead", () => {
+  it('keeps space.2xl around the nameplate and space.xl under the section row, space.lg while pinned (REVIEW.md D2)', () => {
+    const source = readFileSync('themes/broadsheet/components/shell.header/ShellHeader.svelte', 'utf8');
+    const desktop = source.slice(source.indexOf("/* The name's glyphs"));
+    const rule = (selector: string) => desktop.slice(desktop.indexOf(`\t\t${selector} {`)).split('}')[0];
+    expect(rule('.so-header__brand')).toContain('padding-block: var(--so-space-2xl);');
+    expect(rule('.so-header__list')).toContain('calc(var(--so-space-lg) + (1cap - 44px) / 2);');
+    expect(rule('.so-header__nav')).toContain('padding-block-end: calc(var(--so-space-xl) - var(--so-space-lg));');
+    expect(rule('.so-header__nav:where(.so-header--pinned *)')).toContain('padding-block-end: 0;');
+    expect(rule('.so-header:where(.so-header--pinned:has(.so-header__list))')).toContain('margin-block-end: calc(var(--so-space-xl) - var(--so-space-lg));');
+  });
+});
+
+describe("Broadsheet's logo strip", () => {
+  it('keeps a section’s whole padding above and below its one line (REVIEW.md D1)', () => {
+    const source = readFileSync('themes/broadsheet/components/logos.strip/LogosStrip.svelte', 'utf8');
+    expect(source.slice(source.indexOf('\t.logos {')).split('}')[0]).toContain('padding-block: var(--so-space-section);');
+  });
+});
+
+describe("Broadsheet's arrow links", () => {
+  // REVIEW.md D21: an underline marks a link's words. An arrow out of the flow takes no underline from its link and,
+  // unlike an inline block, can't wrap to a line of its own.
+  const arrow: Array<[string, string, string]> = [
+    ['the text button', 'themes/broadsheet/base.css.ts', '.so-btn--text::after {'],
+    ['block.embed', 'themes/broadsheet/components/block.embed/BlockEmbed.svelte', ':where(.embed-block) :global(.so-embed__open)::after {'],
+    ['block.facts', 'themes/broadsheet/components/block.facts/BlockFacts.svelte', ':where(.facts__value) :global(.so-plain-link)::after {'],
+    ['block.map', 'themes/broadsheet/components/block.map/BlockMap.svelte', ':where(.map-block) :global(.so-map__directions)::after {'],
+    ['blog.posts', 'themes/broadsheet/components/blog.posts/BlogPosts.svelte', '.posts__more::after {'],
+    ['media.embed', 'themes/broadsheet/components/media.embed/MediaEmbed.svelte', ':where(.embed-section__figure) :global(.so-embed__open::after) {'],
+    ['media.map', 'themes/broadsheet/components/media.map/MediaMap.svelte', ':where(.map-section__figure) :global(.so-map__directions::after) {']
+  ];
+  it.each(arrow)('keeps the arrow of %s out of the underline (REVIEW.md D21)', (_, file, selector) => {
+    const source = readFileSync(file, 'utf8');
+    expect(source).toContain(selector);
+    expect(source.slice(source.indexOf(selector)).split('}')[0]).toContain('position: absolute;');
+  });
+});
+
+describe("Broadsheet's contents list", () => {
+  it('keeps its section names on the heading’s start edge, and starts space.2xl under the filter (REVIEW.md D23)', () => {
+    const source = readFileSync('themes/broadsheet/components/content.pages/ContentPages.svelte', 'utf8');
+    expect(source).toContain('grid-template-columns: 11rem minmax(0, var(--so-container-reading)) minmax(0, 1fr);');
+    expect(source).not.toContain('text-align: end');
+    expect(source.slice(source.indexOf('\t.page-list__cards:where(.page-list__filter + *) {')).split('}')[0]).toContain('margin-block-start: var(--so-space-2xl);');
+  });
+
+  it('sets filter buttons in the label face (REVIEW.md D23)', () => {
+    const base = readFileSync('themes/broadsheet/base.css.ts', 'utf8');
+    const pill = base.slice(base.indexOf('\n.so-filter__pill {')).split('\n}')[0];
+    expect(pill).toContain('font-family: var(--so-text-small-family);');
+    expect(pill).not.toContain('font: inherit');
+  });
+});
+
+describe("Broadsheet's pull quote", () => {
+  it('sets its source as a plain sentence in the ground’s ink (REVIEW.md D24)', () => {
+    const source = readFileSync('themes/broadsheet/components/content.pullquote/ContentPullquote.svelte', 'utf8');
+    const rule = source.slice(source.indexOf('\t.pullquote__source {')).split('}')[0];
+    expect(rule).toContain('font-size: var(--so-text-label-size, var(--so-text-small-size));');
+    expect(rule).toContain('font-weight: var(--so-text-small-weight);');
+    expect(rule).not.toMatch(/eyebrow|color:/);
+  });
+});
+
+describe("Broadsheet's kickers", () => {
+  const read = (file: string) => readFileSync(`themes/broadsheet/components/${file}.svelte`, 'utf8');
+
+  it('are at most half of the smallest heading they stand over, and more than half of Heading 3 (REVIEW.md D25)', () => {
+    const tokens = readFileSync('themes/broadsheet/tokens.ts', 'utf8');
+    const smallest = (id: string) => Number(tokens.match(new RegExp(`id: '${id}'.*?size: '(?:clamp\\()?([\\d.]+)rem`))![1]);
+    expect(smallest('text.h2') / smallest('text.eyebrow')).toBeGreaterThanOrEqual(2);
+    expect(smallest('text.h3') / smallest('text.eyebrow')).toBeLessThan(2);
+  });
+
+  it.each(['block.audio/BlockAudio', 'block.callout/BlockCallout', 'block.download/BlockDownload', 'block.feature/BlockFeature', 'block.signup/BlockSignup'])('%s has none (REVIEW.md D25)', (file) => {
+    expect(read(file)).not.toMatch(/__(eyebrow|kicker|badge)\b/);
+    const manifest = JSON.parse(readFileSync(`themes/broadsheet/components/${file.split('/')[0]}/component.json`, 'utf8'));
+    expect(Object.keys(manifest.properties)).not.toEqual(expect.arrayContaining(['eyebrow']));
+    expect(Object.keys(manifest.properties)).not.toEqual(expect.arrayContaining(['badge']));
+  });
+
+  it.each([
+    ['pricing.compare/PricingCompare', 'compare__plan-name', 'compare__flag', 'eyebrow'],
+    ['pricing.plans/PricingPlans', 'pricing__name', 'pricing__badge', 'eyebrow'],
+    ['pricing.toggle/PricingToggle', 'billing__name', 'billing__badge', 'eyebrow'],
+    ['team.grid/TeamGrid', 'team__name', 'team__role', 'small'],
+  ])('%s sets .%s before .%s, in %s type (REVIEW.md D25, D46)', (file, name, label, style) => {
+    const [markup, styles] = read(file).split('<style>');
+    expect(markup.indexOf(name)).toBeGreaterThan(-1);
+    expect(markup.indexOf(label)).toBeGreaterThan(markup.indexOf(name));
+    const rule = styles.slice(styles.indexOf(`\n\t.${label} {`)).split('}')[0];
+    expect([...rule.matchAll(/--so-text-(\w+)-/g)].map(([, used]) => used)).toEqual(Array(6).fill(style));
+    expect(rule).not.toMatch(/grid-row|grid-area|order: (-|0)/);
+  });
+});
+
+describe("Broadsheet's repeated labels", () => {
+  it('a category on each dispatch is grey on every ground, never the red (REVIEW.md D32)', () => {
+    const styles = readFileSync('themes/broadsheet/components/features.alternating/FeaturesAlternating.svelte', 'utf8').split('<style>')[1]!;
+    const rules = [...styles.matchAll(/([^{}]*)\{([^{}]*)\}/g)].filter(([, selector]) => selector!.includes('.alternating__row-eyebrow'));
+    const colours = rules.flatMap(([, selector, body]) => [...body!.matchAll(/(?<![\w-])color: ([^;]+);/g)].map(([, value]) => [selector!.split('*/').pop()!.trim(), value]));
+    expect(colours.filter(([selector]) => !selector!.includes('.alternating__eyebrow,'))).toEqual([
+      ['.alternating__row-eyebrow', 'var(--so-color-muted)'],
+      [':where(.alternating--tone-inverse) .alternating__row-eyebrow', 'color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse))'],
+    ]);
+  });
+});
+
+describe("Broadsheet's section tabs", () => {
+  it('mark the chosen tab with its bar alone, and repeat its name under no picture (REVIEW.md D33)', () => {
+    const [markup, styles] = readFileSync('themes/broadsheet/components/tabs.showcase/TabsShowcase.svelte', 'utf8').split('<style>');
+    expect(markup).not.toContain('<figcaption');
+    const chosen = [...styles!.matchAll(/([^{}]*)\{([^{}]*)\}/g)].filter(([, selector]) => selector!.includes("[aria-selected='true']"));
+    expect(chosen.length).toBeGreaterThan(0);
+    for (const [, , body] of chosen) expect(body).not.toMatch(/background|border|box-shadow/);
+  });
+});
+
+describe("Broadsheet's lists that open", () => {
+  const read = (file: string) => readFileSync(`themes/broadsheet/components/${file}`, 'utf8').split('<style>') as [string, string];
+  it('number no step, and repeat its title under no picture (REVIEW.md D34)', () => {
+    const [markup, styles] = read('content.steps-media/ContentStepsMedia.svelte');
+    expect(markup).not.toContain('<figcaption');
+    expect(styles).not.toContain('counter(');
+  });
+  it.each([
+    ['content.steps-media', 'content.steps-media/ContentStepsMedia.svelte', /tour__(chevron|trigger|title)/],
+    ['faq.list', 'faq.list/FaqList.svelte', /faq__(mark|toggle-icon|question)/]
+  ])("keep %s's icon in its title's colour (REVIEW.md D34)", (_, file, part) => {
+    const rules = [...read(file)[1].matchAll(/([^{}]*)\{([^{}]*)\}/g)].filter(([, selector]) => part.test(selector!) && !selector!.includes(':hover'));
+    expect(rules.length).toBeGreaterThan(0);
+    for (const [, , body] of rules) expect(body).not.toMatch(/(^|\s)color: (?!inherit)/);
+  });
+});
+
+describe("Broadsheet's steps in order", () => {
+  it('open with their place as a small grey label, its word the author’s (REVIEW.md D35)', () => {
+    const [markup, styles] = readFileSync('themes/broadsheet/components/content.steps/ContentSteps.svelte', 'utf8').split('<style>');
+    expect(markup).toContain("stepLabel = 'Step'");
+    expect(markup).toContain('{has(stepLabel) ? `${stepLabel} ${index + 1}` : index + 1}');
+    expect(styles).not.toContain('--so-text-stat-');
+    const rule = styles!.slice(styles!.indexOf('\t.steps__label {')).split('}')[0];
+    expect(rule).toContain('font-size: var(--so-text-eyebrow-size);');
+    expect(rule).toContain('color: var(--so-color-muted);');
+  });
+});
+
+describe("Broadsheet's picture beside its words", () => {
+  it('sets its points as part of the text, never as a caption (REVIEW.md D36)', () => {
+    const [markup, styles] = readFileSync('themes/broadsheet/components/content.media/ContentMedia.svelte', 'utf8').split('<style>');
+    expect(markup).not.toContain('aria-describedby');
+    const copy = markup!.slice(markup!.indexOf('<div class="media__copy">'));
+    expect(copy.indexOf('media__body')).toBeLessThan(copy.indexOf('media__points'));
+    const rule = styles!.slice(styles!.indexOf('\t.media__points {')).split('}')[0];
+    expect(rule).toContain('font-size: var(--so-text-body-size);');
+    expect(rule).not.toContain('color:');
+    expect(styles).not.toContain('--so-color-muted');
+  });
+});
+
+describe("Broadsheet's article", () => {
+  it('opens with its heading over the text, and gives it all the room beside it otherwise (REVIEW.md D37)', () => {
+    const folder = 'themes/broadsheet/components/content.text';
+    const manifest = JSON.parse(readFileSync(`${folder}/component.json`, 'utf8'));
+    expect(manifest.variantAxes.layout.default).toBe('stacked');
+    const source = readFileSync(`${folder}/ContentText.svelte`, 'utf8');
+    expect(source).toContain("variant_layout = 'stacked'");
+    expect(source).toContain('grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--text-measure));');
+    expect(manifest.properties.body.default.map((block: { type: string }) => block.type)).not.toContain('blockquote');
+  });
+  it.each(['kits/review.ts', 'kits/institute.ts', 'kits/newsletter.ts', 'patterns/index.ts', 'layouts/index.ts'])('indents no aside as a quote in %s (REVIEW.md D37)', (file) => {
+    expect(readFileSync(`themes/broadsheet/${file}`, 'utf8')).not.toMatch(/^\s*['"`]> /m);
+  });
+});
+
+describe("Broadsheet's table", () => {
+  const styles = readFileSync('themes/broadsheet/components/data.table/DataTable.svelte', 'utf8').split('<style>')[1]!;
+  it('parts its rows with hairlines and its total with a full-ink line (REVIEW.md D38)', () => {
+    expect(styles).toContain('border-block-start: var(--data-table-line, 1px solid color-mix(in srgb, currentColor 20%, transparent));');
+    const total = styles.slice(styles.indexOf('tr:last-child:has(> :first-child strong):has(> :last-child strong)')).split('}')[0];
+    expect(total).toContain('--data-table-line: 1px solid currentColor;');
+  });
+  it('sets a row’s name as plain as its figures (REVIEW.md D38)', () => {
+    expect(styles).toContain('font-weight: var(--data-table-cell-weight, var(--so-text-small-weight));');
+  });
+});
+
+describe("Broadsheet's stockists", () => {
+  const source = readFileSync('themes/broadsheet/components/logos.strip/LogosStrip.svelte', 'utf8');
+  it('centres the label over the names from tablet (REVIEW.md D39)', () => {
+    const tablet = source.slice(source.indexOf('/* From tablet the label and what it heads')).split('@media (min-width: 1024px)')[0]!;
+    expect(tablet).toMatch(/\.logos__inner,\s*\.logos__line \{\s*align-items: center;/);
+    expect(tablet).toMatch(/\.logos__row:where\(\.logos--names \*\) \{\s*text-align: center;/);
+  });
+  it('runs more than six names in columns that start on their own edges (REVIEW.md D39)', () => {
+    expect(source).toContain('const columns = $derived(named && logos.length > 6);');
+    expect(source.slice(source.indexOf('.logos__row:where(.logos--columns *)')).split('}')[0]).toContain('text-align: start;');
+  });
+});
+
+describe("Broadsheet's figures", () => {
+  const source = readFileSync('themes/broadsheet/components/stats.row/StatsRow.svelte', 'utf8');
+  it('stand side by side, as many across as the layout says (REVIEW.md D40)', () => {
+    expect(source).toContain("Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : 4)");
+    for (const columns of [3, 4]) expect(source).toMatch(new RegExp(`stats--across-${columns} \\*\\) \\{\\s*grid-template-columns: repeat\\(${columns}, `));
+  });
+  it('are a step larger than the heading over them (REVIEW.md D40)', () => {
+    expect(source.slice(source.indexOf('\t.stats__value,')).split('}')[0]).toContain('font-size: var(--so-text-h1-size);');
+    expect(source.slice(source.indexOf('\t.stats__heading {')).split('}')[0]).toContain('font-size: var(--so-text-h2-size);');
+  });
+});
+
+describe("Broadsheet's letters", () => {
+  const folder = 'themes/broadsheet/components/testimonials.grid';
+  const source = readFileSync(`${folder}/TestimonialsGrid.svelte`, 'utf8');
+  it('stand in equal columns at one size in the sample (REVIEW.md D41)', () => {
+    const manifest = JSON.parse(readFileSync(`${folder}/component.json`, 'utf8'));
+    expect(manifest.properties.items.default.map((item: { featured: boolean }) => item.featured)).toEqual([false, false, false]);
+    expect(source).toMatch(/:where\(\.testimonials__grid--across-3\) \{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
+  });
+  it('can stand in one column on the reading measure (REVIEW.md D42)', () => {
+    const { layout } = JSON.parse(readFileSync(`${folder}/component.json`, 'utf8')).variantAxes;
+    expect([layout.default, Object.keys(layout.options)]).toEqual(['columns', ['columns', 'single']]);
+    expect(source).toContain("variant_layout === 'single' ? 1 :");
+    expect(source).toMatch(/:where\(\.testimonials__grid--across-1\) \{\s*grid-template-columns: minmax\(0, var\(--so-container-reading\)\);/);
+  });
+  it('are signed in two styles, the name and the small print (REVIEW.md D41)', () => {
+    expect(source).toMatch(/\.testimonials__role,\s*\.testimonials__source \{[^}]*font-size: var\(--so-text-small-size\);/);
+  });
+});
+
+describe("Broadsheet's staff box", () => {
+  const source = readFileSync('themes/broadsheet/components/team.grid/TeamGrid.svelte', 'utf8');
+  it('stands two across with portraits and three without, in equal columns (REVIEW.md D43)', () => {
+    expect(source).toMatch(/:where\(:not\(\.team__grid--portraits\)\) \{\s*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
+    expect(source).not.toContain('padding-inline-end');
+  });
+  it('shows a portrait at 160 px on a wide screen and 96 below (REVIEW.md D43)', () => {
+    expect(source.match(/grid-template-columns: \d+rem/g)).toEqual(['grid-template-columns: 6rem', 'grid-template-columns: 10rem']);
+  });
+});
+
+describe("Broadsheet's column rules", () => {
+  // REVIEW.md D44: where text ends at a column rule, the rule stands a seventh of the gutter before its middle.
+  const read = (id: string) => {
+    const folder = `themes/broadsheet/components/${id}`;
+    return readFileSync(`${folder}/${readdirSync(folder).find((file) => file.endsWith('.svelte'))}`, 'utf8');
+  };
+  it.each(['stats.row', 'team.grid', 'testimonials.grid', 'content.steps'])('stand nearer the text before them in %s (REVIEW.md D44)', (id) => {
+    expect(read(id)).toContain('inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);');
+  });
+  it.each(['blog.issues', 'pricing.menu'])('move without moving the text in %s (REVIEW.md D44)', (id) => {
+    expect(read(id)).toMatch(/margin-inline-start: calc\(var\(--so-grid-gutter\) \/ -7\);\s*padding-inline(-start)?: calc\(var\(--so-grid-gutter\) \/ 2 \+ var\(--so-grid-gutter\) \/ 7\)/);
+  });
+  it.each(['features.grid', 'features.bento', 'blog.posts', 'content.pages', 'blog.featured', 'pricing.plans', 'pricing.toggle'])('stand in the middle beside a picture or a full-width button in %s (REVIEW.md D44)', (id) => {
+    expect(read(id)).toMatch(/--[a-z-]+-lean: calc\(var\(--so-grid-gutter\) \/ 7\);/);
+    expect(read(id)).toMatch(/--[a-z-]+-lean: 0px;/);
+  });
+});
+
+describe("Broadsheet's plans", () => {
+  it.each([['pricing.plans/PricingPlans', 'pricing'], ['pricing.toggle/PricingToggle', 'billing']])('stand in equal columns with their sentences level in %s (REVIEW.md D45)', (file, block) => {
+    const source = readFileSync(`themes/broadsheet/components/${file}.svelte`, 'utf8');
+    for (const [, tracks] of source.slice(source.indexOf(`.${block}__plans {`)).matchAll(/grid-template-columns: ([^;]+);/g)) {
+      expect(tracks).toMatch(/^(minmax\(0, (1fr|var\(--so-container-reading\))\)|repeat\([234], minmax\(0, 1fr\)\))$/);
+    }
+    expect(source).toMatch(new RegExp(`\\.${block}__body \\{\\s*grid-row: 2 / span 2;\\s*grid-template-rows: subgrid;`));
+    expect(source).toMatch(new RegExp(`\\.${block}__intro \\{\\s*display: grid;\\s*justify-items: center;\\s*text-align: center;`));
+  });
+  it.each([['pricing.plans', 'PricingPlans'], ['pricing.toggle', 'PricingToggle']])('can stand in thin frames with no tint or shadow in %s (REVIEW.md D47)', (id, name) => {
+    const { layout } = JSON.parse(readFileSync(`themes/broadsheet/components/${id}/component.json`, 'utf8')).variantAxes;
+    expect([layout.default, Object.keys(layout.options)]).toEqual(['columns', ['columns', 'boxes']]);
+    const source = readFileSync(`themes/broadsheet/components/${id}/${name}.svelte`, 'utf8');
+    const boxes = source.slice(source.indexOf('* Boxes (REVIEW.md D47)'));
+    expect(boxes).toContain('border: 1px solid color-mix(in srgb, currentColor 20%, transparent);');
+    expect(boxes).toMatch(/__plan--featured\) \{\s*border-color: currentColor;/);
+    expect([...boxes.matchAll(/background(?:-color)?: ([^;]+);/g)].every(([, value]) => value === 'inherit')).toBe(true);
+    expect(boxes).not.toContain('box-shadow');
+  });
+});
+
+describe("Broadsheet's comparison", () => {
+  const source = readFileSync('themes/broadsheet/components/pricing.compare/PricingCompare.svelte', 'utf8');
+  const [phone, tablet] = [source.split('@media (min-width: 768px) {')[0]!, source.split('@media (min-width: 768px) {')[1]!];
+  const rule = (css: string, selector: string) => css.slice(css.indexOf(`\t${selector} {`)).split('}')[0];
+  it('parts its rows with hairlines under a full-ink line (REVIEW.md D48)', () => {
+    expect(rule(phone, '.compare__row')).toContain('border-block-end: var(--compare-rule);');
+    expect(rule(phone, '.compare__head')).toContain('border-block-end: 1px solid currentColor;');
+    expect(tablet).toMatch(/\.compare__plan \{\s*border-block-end: 1px solid currentColor;/);
+    expect(tablet).toMatch(/\.compare__feature,\s*\.compare__cell \{\s*border-block-end: var\(--compare-rule\);/);
+  });
+  it('centres its opening from tablet (REVIEW.md D48)', () => {
+    expect(rule(tablet, '.compare__intro')).toMatch(/justify-items: center;\s*text-align: center;/);
+  });
+  it('sets its small print under the last line, beside the buttons (REVIEW.md D48)', () => {
+    expect(source.slice(source.indexOf('<tr class="compare__actions"')).split('</td>')[0]).toContain('class="compare__note"');
+    expect(source).toContain('{#if has(note) && !actions}');
+  });
+});
+
+describe("Broadsheet's rates", () => {
+  const source = readFileSync('themes/broadsheet/components/pricing.menu/PricingMenu.svelte', 'utf8');
+  it('sets the prices in a column of their own from tablet (REVIEW.md D49)', () => {
+    const room = source.split('@container menu-items (min-width: 30rem) {')[1]!;
+    expect(room).toMatch(/\.menu__item \{\s*display: grid;\s*grid-template-columns: minmax\(0, 1fr\) var\(--menu-price\);/);
+    expect(room).toMatch(/\.menu__price \{\s*grid-row: 1;\s*grid-column: 2;/);
+    expect(source).toContain('--menu-price: 10rem;');
+  });
+});
+
+describe("Broadsheet's FAQ", () => {
+  const source = readFileSync('themes/broadsheet/components/faq.list/FaqList.svelte', 'utf8');
+  it('parts its questions with hairlines and marks none of them (REVIEW.md D50)', () => {
+    expect(source).toMatch(/\.faq__item \{\s*border-block-end: 1px solid color-mix\(in srgb, currentColor 20%, transparent\);/);
+    expect(source).not.toContain('::before');
+  });
+});
+
+describe("Broadsheet's gallery", () => {
+  const source = readFileSync('themes/broadsheet/components/media.gallery/MediaGallery.svelte', 'utf8');
+  it('shows every picture whole on a mat of one shape, unnumbered (REVIEW.md D51)', () => {
+    expect(source).toMatch(/\.gallery__mat \{[^}]*aspect-ratio: 4 \/ 3;/);
+    expect(source).toMatch(/:global\(\.gallery__image\) \{[^}]*object-fit: contain;/);
+    expect(source).not.toContain('object-fit: cover');
+    expect(source).not.toMatch(/counter\(|Plate /);
+  });
+});
+
+describe("Broadsheet's video", () => {
+  const source = readFileSync('themes/broadsheet/components/media.video/MediaVideo.svelte', 'utf8');
+  it('shows the poster undimmed with a small square mark to play and no words over it (REVIEW.md D53)', () => {
+    expect(source).toMatch(/:global\(:where\(\.so-video--poster\) \.so-video__play\) \{\s*background-color: transparent !important;/);
+    expect(source).toMatch(/:global\(\.so-video__icon\) \{[^}]*width: var\(--so-space-2xl\) !important;[^}]*border-radius: 0 !important;[^}]*background-color: var\(--video-mark\) !important;/);
+    expect(source).toMatch(/:global\(\.so-video__label\) \{[^}]*clip-path: inset\(50%\);/);
+    expect(source).toMatch(/:global\(\.so-video__note\) \{[^}]*position: absolute;[^}]*inset-block-end: var\(--so-space-sm\);/);
+  });
+});
+
+describe("Broadsheet's video block", () => {
+  const source = readFileSync('themes/broadsheet/components/block.video/BlockVideo.svelte', 'utf8');
+  it("plays from the same small square mark as the video section, with no words over the poster (REVIEW.md D53)", () => {
+    expect(source).toMatch(/:global\(:where\(\.so-video--poster\) \.so-video__play\) \{\s*background-color: transparent !important;/);
+    expect(source).toMatch(/:global\(\.so-video__icon\) \{[^}]*width: var\(--so-space-2xl\) !important;[^}]*border-radius: 0 !important;/);
+    expect(source).toMatch(/:global\(:where\(\.so-video__label, \.so-video__title\)\) \{[^}]*clip-path: inset\(50%\);/);
+    expect(source).not.toContain('--so-text-h2-size');
+  });
+});
+
+describe("Broadsheet's audio", () => {
+  const source = readFileSync('themes/broadsheet/components/media.audio/MediaAudio.svelte', 'utf8');
+  it("plays from the theme's own 44 px square, with the times and the hairline on its centre line (REVIEW.md D54)", () => {
+    expect(source).toContain('controls={!ready}');
+    expect(source).toMatch(/<button type="button" class="audio__play" aria-label=\{playerName\} aria-pressed=\{!paused\}/);
+    expect(source).toMatch(/<input class="audio__seek" type="range"/);
+    expect(source).toMatch(/\.audio__controls \{[^}]*grid-template-columns: auto auto minmax\(0, 1fr\) auto;\s*align-items: center;/);
+    expect(source).toMatch(/\.audio__play \{[^}]*width: 44px;\s*height: 44px;/);
+  });
+});
+
+describe("Broadsheet's audio block", () => {
+  const source = readFileSync('themes/broadsheet/components/block.audio/BlockAudio.svelte', 'utf8');
+  it("plays from the same 44 px square as the audio section, on one centre line (REVIEW.md D54)", () => {
+    expect(source).toContain('controls={!ready}');
+    expect(source).toMatch(/<button type="button" class="audio-block__play" aria-label=\{name\} aria-pressed=\{!paused\}/);
+    expect(source).toMatch(/\.audio-block__controls \{[^}]*grid-template-columns: auto auto minmax\(0, 1fr\) auto;\s*align-items: center;/);
+    expect(source).toMatch(/\.audio-block__play \{[^}]*width: 44px;\s*height: 44px;/);
+  });
+});
+
+describe("Broadsheet's post cards", () => {
+  const [markup, style] = readFileSync('themes/broadsheet/components/blog.posts/BlogPosts.svelte', 'utf8').split('<style>') as [string, string];
+  it('set the department and date over the headline and the byline under the standfirst (REVIEW.md D58)', () => {
+    const at = (needle: string) => markup.indexOf(needle);
+    expect(at("'posts__kicker'")).toBeGreaterThan(-1);
+    expect(at("'posts__kicker'")).toBeLessThan(at("'posts__title'"));
+    expect(at("'posts__text'")).toBeLessThan(at("'posts__byline'"));
+  });
+  it('keep the repeated department in the muted ink, never the red (REVIEW.md D32, D58)', () => {
+    expect(style).toMatch(/\.posts__kicker \{[^}]*color: var\(--so-color-muted\);/);
+    expect(style).not.toMatch(/\.posts__category[^{]*\{[^}]*--so-color-brand\)/);
+  });
+});
+
+describe("Broadsheet's front page", () => {
+  const review = THEMES.find((t) => t.id === 'broadsheet')!.siteKits!.find((k) => k.id === 'review')!;
+  it('reads lead, essays, the issue with its cover, the newsletter, dispatches, reviews, subscribe (REVIEW.md D60)', () => {
+    const json = JSON.stringify(review.pages.find((p) => p.key === 'home'));
+    const at = (needle: string) => json.indexOf(needle);
+    const order = ['"blog.featured"', '"Essays"', '"blog.issues"', '"The newsletter"', '"Dispatches"', '"Reviews"', '"cta.banner"'].map(at);
+    expect(order.every((i) => i > -1), order.join()).toBe(true);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
+  it("shows an issue's cover whole, with no plate behind it (REVIEW.md D60)", () => {
+    const [markup, style] = readFileSync('themes/broadsheet/components/blog.issues/BlogIssues.svelte', 'utf8').split('<style>') as [string, string];
+    expect(markup).toMatch(/has\(item\.cover\)/);
+    expect(style).toMatch(/:global\(\.issues__cover\) \{[^}]*aspect-ratio: 4 \/ 5;/);
+    expect(style).not.toMatch(/issues__cover[^{]*\{[^}]*background/);
+  });
+});
+
+describe("Broadsheet's lead story", () => {
+  it('fits a story set in type to its words, so its column rule stands between the words and the note (REVIEW.md D44, D61)', () => {
+    const style = readFileSync('themes/broadsheet/components/blog.featured/BlogFeatured.svelte', 'utf8').split('<style>')[1];
+    expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(calc\(var\(--so-container-reading\) \* 1\.2\)\) minmax\(16rem, 1fr\);/);
+    expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(/);
+  });
+});
+
+describe("Broadsheet's shop lists", () => {
+  const read = (id: string, file: string) => readFileSync(`themes/broadsheet/components/${id}/${file}`, 'utf8').split('<style>') as [string, string];
+  it('set their heading above the entries at every width, never in a column beside them (REVIEW.md D59)', () => {
+    for (const [id, file, block] of [['shop.product-grid', 'ShopProductGrid.svelte', 'product-grid'], ['shop.collection-grid', 'ShopCollectionGrid.svelte', 'collection-grid']] as const) {
+      const [markup, style] = read(id, file);
+      expect(markup, id).not.toMatch(/railed|fitRail|data-stacked/);
+      expect(style, id).not.toMatch(new RegExp(`\\.${block}__(rail|intro)[^{]*\\{[^}]*flex: 1 1`));
+    }
+  });
+  it('group the shelves with the products they sort: further from the standfirst than from the covers (REVIEW.md D59)', () => {
+    const [markup, style] = read('shop.product-grid', 'ShopProductGrid.svelte');
+    const at = (needle: string) => markup.indexOf(needle);
+    // The shelves open the products' own block, after the heading's.
+    expect(at('"product-grid__intro"')).toBeGreaterThan(-1);
+    expect(at('"product-grid__intro"')).toBeLessThan(at("'product-grid__main'"));
+    expect(at("'product-grid__main'")).toBeLessThan(at("'product-grid__shelves'"));
+    expect(at("'product-grid__shelves'")).toBeLessThan(at("'product-grid__grid'"));
+    expect(style).toMatch(/\.product-grid__body \{[^}]*gap: var\(--so-space-2xl\);/);
+    expect(style).toMatch(/\.product-grid__main:where\(\.product-grid__main--controlled\) \{[^}]*gap: var\(--so-space-lg\);/);
+  });
+});
+
+describe("Broadsheet's held-back map and embed", () => {
+  const read = (id: string, file: string) => readFileSync(`themes/broadsheet/components/${id}/${file}`, 'utf8');
+  const parts = [
+    ['media.map', 'MediaMap.svelte', 'map'],
+    ['block.map', 'BlockMap.svelte', 'map'],
+    ['media.embed', 'MediaEmbed.svelte', 'embed'],
+    ['block.embed', 'BlockEmbed.svelte', 'embed']
+  ] as const;
+  for (const [id, file, kind] of parts) {
+    it(`${id} shows Show as the theme's button, with no pin or icon on it (REVIEW.md D55)`, () => {
+      const source = read(id, file);
+      expect(source).toMatch(new RegExp(`so-${kind}__icon[^{]*\\{\\s*display: none`));
+      expect(source).toMatch(new RegExp(`so-${kind}__label[^{]*\\{[^}]*min-height: 44px;[^}]*border-radius: var\\(--so-radius-button\\);`));
+    });
+  }
+  for (const [id, file] of [['media.embed', 'MediaEmbed.svelte'], ['block.embed', 'BlockEmbed.svelte']] as const) {
+    it(`${id}'s held-back panel grows to its words, not held at the runtime's 100 px (REVIEW.md D55)`, () => {
+      expect(read(id, file)).toContain('container-type: inline-size !important;');
+    });
+  }
+  for (const [id, file] of [['block.map', 'BlockMap.svelte'], ['media.embed', 'MediaEmbed.svelte'], ['block.embed', 'BlockEmbed.svelte']] as const) {
+    it(`${id} keeps the provider's line nearer Show than the content's name is (REVIEW.md D55)`, () => {
+      expect(read(id, file)).toMatch(/__title[^{]*\{[^}]*order: -1;[^}]*margin-block-end: var\(--so-space-xs\);/);
+    });
+  }
+});
+
+describe("Broadsheet's carousel", () => {
+  const source = readFileSync('themes/broadsheet/components/media.carousel/MediaCarousel.svelte', 'utf8');
+  it('one at a time, sets every picture whole at one height, the next one showing (REVIEW.md D52)', () => {
+    expect(source).toMatch(/style=\{own \? `--carousel-ratio: \$\{ratio\(item\.image\)\}`/);
+    expect(source).toMatch(/\.carousel__figure:where\(\.carousel--own \*\) \{[^}]*width: min\(85cqi, calc\(var\(--carousel-height\) \* var\(--carousel-ratio, 1\.5\)\)\);/);
+    expect(source).toMatch(/aspect-ratio: var\(--carousel-ratio, 3 \/ 2\);/);
+    expect(source).not.toContain('carousel--spread');
+  });
+});
+
+describe("Broadsheet's red links", () => {
+  // REVIEW.md D22: a link already in the red turns the deeper red under the pointer, wherever it stands.
+  const deeper = 'color: var(--so-surface-ink, var(--so-color-brand-strong));';
+  const red: Array<[string, string, string, string]> = [
+    ['a text link', 'base.css.ts', '.so-link:where(a:hover, button:hover) {', deeper],
+    ['a link in rich text', 'base.css.ts', '.so-rich a:where(:hover) {', deeper],
+    ['a text button', 'base.css.ts', ':is(a, button).so-btn--text:hover {', deeper],
+    ['a tag page’s collection link', 'base.css.ts', '.so-archive .so-archive__eyebrow a:hover {', deeper],
+    ['block.embed', 'components/block.embed/BlockEmbed.svelte', '.so-embed__open:hover) {', deeper],
+    ['block.map', 'components/block.map/BlockMap.svelte', '.so-map__directions:hover) {', deeper],
+    ['blog.posts', 'components/blog.posts/BlogPosts.svelte', ':where(.posts:not(.posts--tone-inverse) .posts__card--more:hover) .posts__more {', 'color: var(--so-color-brand-strong);'],
+    ['block.facts', 'components/block.facts/BlockFacts.svelte', '.facts {', '--facts-link-hover: var(--so-surface-link-hover, var(--so-color-brand-strong));']
+  ];
+  it.each(red)('turns %s the deeper red on hover (REVIEW.md D22)', (_, file, selector, want) => {
+    const source = readFileSync(`themes/broadsheet/${file}`, 'utf8');
+    expect(source).toContain(selector);
+    expect(source.slice(source.indexOf(selector)).split('}')[0]).toContain(want);
+  });
+});
+
+describe("Broadsheet's footer", () => {
+  // REVIEW.md D3: the footer opens at one section padding and ends on the small print's own even strip; its group
+  // headings lead quieter links by a step of size, ink and weight.
+  const source = readFileSync('themes/broadsheet/components/shell.footer/ShellFooter.svelte', 'utf8');
+  const rule = (selector: string) => source.slice(source.indexOf(`\t${selector} {`)).split('}')[0];
+
+  it('opens at space.section, keeps three quarters of it over the hairline and space.xl around the copyright (REVIEW.md D3)', () => {
+    expect(rule('.footer')).toContain('padding-block: var(--so-space-section) var(--so-space-xl);');
+    expect(rule('.footer__imprint')).toContain('margin-block: calc(var(--so-space-section) * 0.75) ');
+    expect(rule('.footer__imprint')).toContain('padding-block-start: calc(var(--so-space-xl) +');
+  });
+
+  it('keeps its links 44 px apart at every width, space.xl under a heading (REVIEW.md D3)', () => {
+    expect(source.match(/--footer-row:[^;]*;/g)).toEqual(['--footer-row: 44px;']);
+    expect(rule('.footer__list:where(.footer__heading + *)')).toContain('margin-block-start: calc(var(--so-space-xl) +');
+  });
+
+  it('sets the tagline and the headings at text.label over quieter links, without capitals (REVIEW.md D3)', () => {
+    expect(rule('.footer__tagline')).toContain('font-size: var(--so-text-label-size');
+    expect(rule('.footer__heading')).toContain('font-size: var(--so-text-label-size');
+    expect(rule(':where(.footer__list) :global(.footer__link)')).toContain('color: var(--footer-quiet)');
+    expect(rule('.footer__heading')).not.toMatch(/text-transform|eyebrow-(size|tracking)/);
   });
 });

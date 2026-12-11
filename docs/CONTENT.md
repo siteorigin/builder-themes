@@ -25,6 +25,26 @@ search. A page layout also has a `category` from `PAGE_LAYOUT_CATEGORIES` (home,
 faq, portfolio, team, landing, legal, blog, other); a pattern's `category` is one of the theme's component categories
 (hero, content, conversion, social-proof, media, layout, ...), so it sits beside those components in Insert.
 
+### Descriptions and tags for the theme finder
+
+The Welcome screen's AI design finder searches themes and site kits by substring across **theme name, theme
+description, theme tags, kit name, kit description, kit tags, `siteTypes`, page titles, font names, and style variation
+names and descriptions**. Write these fields as factual, discriminating copy—not generic marketing:
+
+- **Theme `description` (`pack.ts`)**: 1–2 sentences naming the visual character, typography/surface feel, and the
+  kinds of sites it fits best. Avoid empty filler like *"modern, clean, responsive, versatile, great for any website"*.
+- **Theme `tags` (`pack.ts`, once Builder's `tags` field lands)**: 4–8 lowercase aesthetic and structural tags that
+  describe the whole theme (e.g. `editorial`, `serif`, `minimal`, `warm`, `storefront`, `dark`, `high-contrast`,
+  `directory`, `magazine`).
+- **Site kit `description` (`kits/*.ts`)**: 1–2 sentences stating who the kit is for, what pages/sections it leads
+  with, and any built-in capabilities (blog/journal, menu, pricing, booking, shop/storefront, portfolio grid).
+- **Site kit `tags` (`kits/*.ts`)**: 5–10 specific, lowercase niche and use-case tags people actually ask for (e.g.
+  `bakery`, `cafe`, `restaurant`, `menu`, `wedding`, `photographer`, `architect`, `plumber`, `trades`, `saas`,
+  `newsletter`, `podcast`, `nonprofit`, `shopify`, `storefront`). Keep tags concrete—no keyword stuffing.
+- **Style variation `description` (`variations/*.ts`)**: Always write a concrete 1-sentence description naming the
+  background polarity (`light` or `dark`), palette mood (e.g. warm cream, cool slate, monochrome, burnt-orange), and
+  any font change (e.g. serif vs. sans-serif headings). The design finder reads and searches this directly.
+
 The theme's `defaults` name the kit New project selects first (`siteKit`) and the layout a new blog's entries start
 on (`entryLayout`). `switchFamily` names the family of themes a project can switch between in place; themes outside
 it are a Redesign.

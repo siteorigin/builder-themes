@@ -1,0 +1,34 @@
+{
+	"address": {
+		"props": {
+			"provider": "google",
+			"address": "14 Wren Street, Harbor City",
+			"title": "The Review’s office on Wren Street",
+			"caption": "Two rooms above a hardware store, up the stairs beside its door. Letters and visitors are welcome on Thursday afternoons, and on the evening each issue is published, when the editors read from it and the hardware store stays open late to sell the wine."
+		}
+	},
+	"openstreetmap": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122"
+		}
+	},
+	"other-business": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "220 Market Street, Harbor City",
+			"latitude": "39.2889",
+			"longitude": "-76.6064",
+			"title": "The clinic on Market Street",
+			"caption": "Step-free entrance on the side street. Parking for patients behind the building."
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "The Review’s office on Wren Street",
+			"caption": "Two rooms above a hardware store. Letters and visitors are welcome on Thursday afternoons."
+		}
+	}
+}

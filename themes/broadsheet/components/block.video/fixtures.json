@@ -1,0 +1,35 @@
+{
+	"long-caption": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "Big Buck Bunny, the short animated film the Blender Institute made in 2008 and released for anyone to share",
+			"caption": "A large rabbit takes his revenge on three rodents who torment the creatures of his forest. Ten minutes, made with free software by a small team in Amsterdam and released under a Creative Commons license; we showed it at the launch of Issue 14, to open an evening on films anyone may copy."
+		}
+	},
+	"youtube": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "Big Buck Bunny",
+			"caption": "The Blender Institute’s short animated film from 2008, free to share under a Creative Commons license."
+		}
+	},
+	"other-business": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/76979871"
+			},
+			"title": "A tour of the video player on our help pages",
+			"caption": "Vimeo’s own short walkthrough of its player: how to pause, change the picture quality and watch full screen, for anyone following our boiler guides."
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "Night crossing on the Eastside ferry",
+			"caption": "Filmed on the last night crossing of the Eastside ferry, for the lead essay of Issue 13."
+		}
+	}
+}

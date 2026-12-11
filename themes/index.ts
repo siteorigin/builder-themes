@@ -10,6 +10,7 @@
  */
 import type { AuthoredPack } from '@catalogue/pack';
 import { BUNDLED_THEMES } from './bundled';
+import { BROADSHEET_PACK } from './broadsheet';
 import { FOUNDATION_PACK } from './foundation';
 import { TENURE_PACK } from './tenure';
 
@@ -23,6 +24,7 @@ export { FOUNDATION_ALT_PACK } from './foundation-alt';
  */
 export const PUBLISHED_THEMES: AuthoredPack[] = [
   FOUNDATION_PACK,
+  BROADSHEET_PACK,
 ];
 
 /** The themes in progress, never published. `npm run new-theme` adds each new one on a line of its own. */

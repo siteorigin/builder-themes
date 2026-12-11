@@ -1,0 +1,545 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Everything each subscription includes, from the first issue in the archive to the last evening with the writers",
+			"lead": "Every rate includes the whole archive online, searchable by writer, theme and season. Print adds four sewn paperbacks a year, posted in the first week of each season; a gift sends them to someone else for a year, with a card carrying your note in the first parcel.",
+			"note": "Prices are in US dollars and include postage inside the United States. Postage abroad is charged at cost, currently $24 a year. An online subscription can be cancelled any month; print subscriptions are refunded for any issue not yet posted, and can be paused for up to two issues while you travel.",
+			"planOne": {
+				"name": "Online, paid monthly",
+				"price": "$6",
+				"period": "a month, cancel any month",
+				"actionLabel": "Subscribe online for $6 a month",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planTwo": {
+				"name": "Print and online",
+				"price": "$80",
+				"period": "a year, postage in the US included",
+				"actionLabel": "Subscribe in print",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planThree": {
+				"name": "A gift for someone else",
+				"price": "$80",
+				"period": "for one year, with no renewal",
+				"actionLabel": "Give a year",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Reading",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "The new issue online on publication day",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "All fourteen issues in the archive",
+					"detail": "Searchable by writer, theme and season",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "Save essays to read later",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-5",
+					"feature": "In print",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-6",
+					"feature": "Four sewn paperbacks a year",
+					"detail": "Posted in the first week of each season",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-7",
+					"feature": "Postage abroad",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "$24 a year",
+					"three": "text",
+					"threeNote": "$24 a year",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-8",
+					"feature": "Extras",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-9",
+					"feature": "Four evenings with the writers",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Streamed only",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-10",
+					"feature": "A card with your note in the first parcel",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-11",
+					"feature": "An index of every essay, map and plate published since the first issue, with notes on where each one has been corrected or updated since",
+					"detail": "Updated with every issue, and downloadable as a spreadsheet for libraries and researchers who want to cite us",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"two-plans": {
+		"props": {
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "All fourteen issues in the archive",
+					"detail": "Searchable by writer, theme and season",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"features": [],
+			"note": ""
+		}
+	},
+	"four-plans": {
+		"props": {
+			"planOne": {
+				"name": "Online",
+				"price": "$6",
+				"period": "a month",
+				"actionLabel": "Subscribe online",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planTwo": {
+				"name": "Print and online",
+				"price": "$80",
+				"period": "a year",
+				"actionLabel": "Subscribe in print",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planThree": {
+				"name": "Gift",
+				"price": "$80",
+				"period": "for one year",
+				"actionLabel": "Give a year",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planFour": {
+				"name": "Libraries",
+				"price": "$300",
+				"period": "a year",
+				"actionLabel": "Ask about libraries",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Reading",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "The archive online",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Access across a network",
+					"detail": "By network address",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "In print",
+					"detail": "",
+					"one": "text",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-5",
+					"feature": "Printed copies of each issue",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "One",
+					"three": "text",
+					"threeNote": "One",
+					"four": "text",
+					"fourNote": "Two"
+				},
+				{
+					"id": "item-6",
+					"feature": "Postage abroad",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "$24 a year",
+					"three": "text",
+					"threeNote": "$24 a year",
+					"four": "included",
+					"fourNote": ""
+				}
+			]
+		},
+		"variants": {
+			"highlight": "four"
+		}
+	},
+	"ungrouped": {
+		"props": {
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "The new issue online on publication day",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "All fourteen issues in the archive",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Four sewn paperbacks a year",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "A card with your note",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"other-business": {
+		"props": {
+			"heading": "What each membership includes",
+			"lead": "Every membership includes the outdoor pool from May to September.",
+			"planOne": {
+				"name": "Off-peak",
+				"price": "$35",
+				"period": "a month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Anytime",
+				"price": "$55",
+				"period": "a month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Family",
+				"price": "$120",
+				"period": "a month",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"highlightLabel": "Most flexible",
+			"features": [
+				{
+					"id": "item-1",
+					"feature": "Lane swimming",
+					"detail": "",
+					"one": "text",
+					"oneNote": "6am to 4pm",
+					"two": "text",
+					"twoNote": "6am to 10pm",
+					"three": "text",
+					"threeNote": "6am to 10pm",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Classes",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Two a week",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Guest passes",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "One a month",
+					"three": "text",
+					"threeNote": "Two a month",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "Children’s lessons at half price",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"note": "Prices include the outdoor pool in season."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse",
+			"highlight": "three"
+		}
+	},
+	"unnamed-plans": {
+		"props": {
+			"planOne": {
+				"name": "",
+				"price": "$6",
+				"period": "a month",
+				"actionLabel": "Subscribe online",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planTwo": {
+				"name": "",
+				"price": "$80",
+				"period": "a year",
+				"actionLabel": "Subscribe in print",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			}
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Compare subscriptions",
+			"heading": ""
+		}
+	}
+}

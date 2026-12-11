@@ -1,0 +1,35 @@
+{
+	"long-copy": {
+		"props": {
+			"quote": "We were told the old bridge had ten years left in it when I started here. That was twenty-two years ago, and every spring since then somebody from the city has come down to ask how much longer we can keep it going.",
+			"source": "Tomas Ferreira, foreman of the night crew on the Orchard Street bridge, in Eleven nights on the bridge by Daniel Reyes"
+		}
+	},
+	"short": {
+		"props": {
+			"quote": "Nobody thanks you for a bridge that stays up.",
+			"source": "Daniel Reyes"
+		}
+	},
+	"no-source": {
+		"props": {
+			"source": ""
+		}
+	},
+	"clinic": {
+		"props": {
+			"quote": "Most of what we do on a Tuesday morning is listen. The medicine comes after.",
+			"source": "Dr. Anita Shah, Riverside Family Practice"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"quote": "川は誰が堤防の費用を払ったかを気にしない。最後の洪水のあとに誰かが戻ってきたかどうかだけを知っている。",
+			"source": "ルース・エインズリー「川が守るもの」"
+		}
+	}
+}
