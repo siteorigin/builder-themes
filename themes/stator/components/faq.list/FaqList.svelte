@@ -31,7 +31,7 @@
 </script>
 
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, !hasIntro && 'faq--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
@@ -137,6 +137,11 @@
 	.faq__list {
 		min-width: 0;
 		border-block-start: 1px solid var(--faq-rule);
+	}
+	/* With no heading beside it, the list keeps the width it has beside one, on the start edge, so a short question and
+	   its glyph stay close. */
+	:where(.faq--bare) .faq__list {
+		max-width: 52rem;
 	}
 	.faq__item { border-block-end: 1px solid var(--faq-line); }
 	.faq__summary {

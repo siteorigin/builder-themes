@@ -9,10 +9,13 @@
  * listing the Guides collection, whose entries are pages at `/guide/<slug>/`), Changelog `/changelog/` (a page listing
  * the Releases collection, whose entries are pages at `/release/<slug>/`), Community `/community/` and Contact
  * `/contact/`.
+ *
+ * The community links (discussions, issues, the contributing guide and the code of conduct) are placeholders on a
+ * reserved example domain: point them at the project's own.
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
-import { inSection } from './shared';
+import { contactForm, inSection } from './shared';
 import { CONFIG, DRY_RUN, GRAPH, STATUS, TIDY, configText, dryRunText, graphText, keepColumns, session, statusText, tidyText } from './branchkit-samples';
 import { tok } from '@catalogue/dsl';
 import { paragraphs } from '../rich';
@@ -50,9 +53,9 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
   {
     id: 'developer-tool',
     name: 'Developer tool',
-    description: 'A command line or library site: an install command beside what the tool prints, every command’s output as real text, documentation, a changelog and a community page.',
-    siteTypes: ['product', 'other'],
-    tags: ['developer', 'cli', 'open source', 'documentation', 'changelog', 'api', 'tool', 'product'],
+    description: 'For a command line tool, library or open-source project: leads with a copyable install command beside its terminal output, then features with real output, a getting started guide, documentation guides, a changelog, a community page and contact.',
+    siteTypes: ['product', 'community', 'other'],
+    tags: ['developer tool', 'cli', 'open source', 'library', 'documentation', 'changelog', 'terminal', 'npm', 'github'],
     siteDescription: DESCRIPTION,
     variation: 'neutral',
     pages: [
@@ -146,7 +149,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
       kitPage({ key: 'getting-started', title: 'Getting started', route: '/getting-started/', description: 'Install {siteName} and run your first command.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Getting started', heading: 'From install to your first tidy', lead: 'Three steps. You need git and a repository. The commands and output on this page are examples.' }),
         b.place('layout.section', {}, { variant: { tone: 'default', width: 'reading', spacing: 'compact' }, slots: { content: [
-          b.place('block.facts', { heading: 'Before you start', items: [
+          b.place('block.facts', { heading: 'Before you start', headingLevel: 'h2', items: [
             { label: 'git', value: REQUIRES.git, link: NO_LINK },
             { label: 'Systems', value: REQUIRES.systems, link: NO_LINK },
             { label: 'Installed size', value: 'One file, no dependencies', link: NO_LINK }
@@ -179,21 +182,27 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         b.place('content.pages', {
           eyebrow: '',
           heading: '',
+          lead: '',
           items: [
-            { pageLink: { type: 'url', target: 'https://example.com/branchkit/discussions' }, title: 'Ask a question', description: 'Discussions are for how-to questions and ideas. Replace this link with your own forum or chat.', image: { assetId: null, alt: '' }, group: '' },
-            { pageLink: { type: 'url', target: 'https://example.com/branchkit/issues' }, title: 'Report a bug', description: 'Say what you ran, what you expected and what happened. Replace this link with your issue tracker.', image: { assetId: null, alt: '' }, group: '' },
-            { pageLink: { type: 'url', target: 'https://example.com/branchkit/contributing' }, title: 'Contribute', description: 'How to set up the project, run its tests and send a change. Replace this link with your own guide.', image: { assetId: null, alt: '' }, group: '' }
+            { pageLink: { type: 'url', target: 'https://example.com/branchkit/discussions' }, title: 'Ask a question', description: 'How-to questions and ideas go in Discussions, answered in public so the next person finds them too.', image: { assetId: null, alt: '' }, group: '' },
+            { pageLink: { type: 'url', target: 'https://example.com/branchkit/issues' }, title: 'Report a bug', description: 'Say what you ran, what you expected and what happened, with the output of branchkit --version and git --version.', image: { assetId: null, alt: '' }, group: '' },
+            { pageLink: { type: 'url', target: 'https://example.com/branchkit/contributing' }, title: 'Contribute', description: 'How to set up the project, run its tests and send a change. Small fixes are welcome without asking first.', image: { assetId: null, alt: '' }, group: '' }
           ]
         }),
-        inSection(b, [b.place('block.callout', { icon: 'users', heading: 'Be kind', text: 'Add your code of conduct here and link to it from every place people talk.', actionLabel: '', actionLink: NO_LINK }, muted)], 'default')
+        inSection(b, [b.place('block.callout', { icon: 'users', heading: 'Be kind', headingLevel: 'h2', text: 'Assume good intent, stay on the subject and be patient with people who are new to git. The code of conduct applies everywhere the project talks.', actionLabel: 'Read the code of conduct', actionLink: { type: 'url', target: 'https://example.com/branchkit/code-of-conduct' } }, muted)], 'default')
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to the maintainers', lead: 'For anything that does not belong in public.' }),
         b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', items: [
           { icon: 'mail', label: 'Maintainers', value: 'maintainers@branchkit.example', link: { type: 'email', target: 'maintainers@branchkit.example' } },
           { icon: 'shield-check', label: 'Security reports', value: 'security@branchkit.example', link: { type: 'email', target: 'security@branchkit.example' } }
-        ], actionLabel: '', actionLink: NO_LINK }),
-        b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+        ], lead: 'Report a security problem to its own address, never in a public issue. Everything else private goes to the maintainers.', actionLabel: '', actionLink: NO_LINK }),
+        contactForm(b, {
+          heading: 'Send the maintainers a message',
+          lead: 'Questions and bugs belong in Discussions and the issue tracker, where others can find the answer. Use this for anything that should stay private.',
+          topics: [['Using it at work', 'work'], ['Talks, articles or interviews', 'press']],
+          message: 'What would you like to ask?'
+        })
       ])
     ],
     collections: [
@@ -201,10 +210,11 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         key: 'guides',
         settings: { name: 'Guides', singularName: 'Guide', route: '/guide/', kind: 'editorial', pages: { detail: true, archive: false }, fields: { requires: { type: 'string', label: 'Needs', default: '' } }, taxonomies: { categories: { label: 'Topics', terms: { basics: { label: 'Basics' }, automation: { label: 'Automation' } } } } },
         entryLayout: 'detail',
+        // Lists show the newest first, so the dates set the reading order: the two basics, then automation.
         entries: [
-          { title: 'Protect branches from tidy', terms: { categories: ['basics'] }, publishedAt: '2026-03-11', draft: false, excerpt: 'Name the branches that must never be deleted, with patterns.', values: { requires: 'Version 0.3.0 or newer' }, body: ['Some branches should outlive every tidy: main, release branches, long-running work.', '## Name them', 'List them under `protect` in `.branchkit.toml`. Patterns with `*` match any ending.', '```toml\nprotect = ["main", "release/*"]\n```', '## Check it', 'Run `branchkit tidy --dry-run` (version 0.3.0 or newer). A protected branch is listed as kept, never as deleted:', '```text\n' + dryRunText().join('\n') + '\n```'].join('\n\n') },
+          { title: 'Protect branches from tidy', terms: { categories: ['basics'] }, publishedAt: '2026-03-13', draft: false, excerpt: 'Name the branches that must never be deleted, with patterns.', values: { requires: 'Version 0.3.0 or newer' }, body: ['Some branches should outlive every tidy: main, release branches, long-running work.', '## Name them', 'List them under `protect` in `.branchkit.toml`. Patterns with `*` match any ending.', '```toml\nprotect = ["main", "release/*"]\n```', '## Check it', 'Run `branchkit tidy --dry-run` (version 0.3.0 or newer). A protected branch is listed as kept, never as deleted:', '```text\n' + dryRunText().join('\n') + '\n```'].join('\n\n') },
           { title: 'Read the status table', terms: { categories: ['basics'] }, publishedAt: '2026-03-12', draft: false, excerpt: 'What ahead, behind and checks mean, and what to do with each.', values: { requires: 'Version 0.3.0 or newer' }, body: ['`branchkit status` prints a one-line verdict, then one row for each branch other than main, newest first.', '```text\n' + statusText(false).join('\n') + '\n```', '## Ahead and behind', 'Ahead is how many commits the branch has that the main branch does not. Behind is the reverse.', 'A branch that is 0 ahead has nothing the main branch lacks: `fix/login-typo` and `chore/bump-deps` above are merged, and `tidy` will delete them. `release/2.4` is merged too, but `protect` names it, so `tidy` keeps it.', '## Checks', 'Passing, pending or failing, as reported for the branch’s latest commit.', 'A branch that is ahead with failing checks, like `feat/csv-export`, needs work before it is merged. Tidy leaves it alone.'].join('\n\n') },
-          { title: 'Run it in continuous integration', terms: { categories: ['automation'] }, publishedAt: '2026-03-13', draft: false, excerpt: 'Fail a build when branches go stale, using the exit code.', values: { requires: 'Version 0.3.0 or newer' }, body: ['In a pipeline, use the exit code rather than the table.', '## The command', '```bash\nbranchkit status --stale 30 --exit-code\n```', '## What it does', 'Exits with a non-zero code when a branch has had no commit for more than 30 days, so the build fails and names it. These flags are examples: use the options your own tool has.'].join('\n\n') }
+          { title: 'Run it in continuous integration', terms: { categories: ['automation'] }, publishedAt: '2026-03-11', draft: false, excerpt: 'Fail a build when branches go stale, using the exit code.', values: { requires: 'Version 0.3.0 or newer' }, body: ['In a pipeline, use the exit code rather than the table.', '## The command', '```bash\nbranchkit status --stale 30 --exit-code\n```', '## What it does', 'Exits with a non-zero code when a branch has had no commit for more than 30 days, so the build fails and names it. These flags are examples: use the options your own tool has.'].join('\n\n') }
         ]
       },
       {

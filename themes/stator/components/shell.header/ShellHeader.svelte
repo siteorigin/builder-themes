@@ -828,7 +828,10 @@
 			padding: var(--so-space-sm) var(--so-container-gutter) var(--so-space-lg);
 			background: var(--header-ground);
 			border-block-end: 1px solid var(--header-line);
-			box-shadow: var(--so-shadow-md);
+			/* A dim over the page below the open panel, so nothing under it reads as part of the menu; clipped at the
+			   panel's top, so the bar stays clear. */
+			box-shadow: var(--so-shadow-md), 0 0 0 100vmax color-mix(in srgb, var(--so-color-inverse) 32%, transparent);
+			clip-path: inset(0 -100vmax -100vmax);
 		}
 		:where(.so-header__menu[open]) ~ .so-header__nav {
 			display: block;

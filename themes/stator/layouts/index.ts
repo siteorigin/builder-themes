@@ -89,7 +89,7 @@ export const STATOR_LAYOUTS: PageLayout[] = [
     b.place('blog.featured', { heading: 'Latest release' }),
     b.place('blog.posts', { heading: 'All releases', count: 12 }, { variant: { layout: 'text' } })
   ]),
-  pageLayout({ id: 'documentation', name: 'Documentation overview', description: 'An introduction, a command to start with, and the guides and references to choose from as a list of pages.', category: 'other', tags: ['documentation', 'docs', 'guides', 'reference', 'developer'] }, (b) => [
+  pageLayout({ id: 'documentation', name: 'Documentation overview', description: 'An introduction, a command to start with, and the guides and references to choose from as a list of pages.', category: 'other', tags: ['documentation', 'docs', 'guides', 'api reference', 'developer'] }, (b) => [
     intro(b, { eyebrow: 'Documentation' }),
     b.place('code.block'),
     b.place('content.pages', {}, muted)

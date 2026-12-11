@@ -7,7 +7,7 @@
  *   where it is available and what it needs (the entry's `availability` and `requires` fields, when it has them), the
  *   picture in an interface frame and the text in one reading column;
  * - `release`: a release note, with the kind of change in mono over a title that names the version, then the date and version;
- * - `example`: a hand-written example, labelled as static and with where it comes from before its text.
+ * - `example`: a hand-written example, labelled as static and with where it comes from before its text, undated.
  *
  * Every entry shares one header band (muted, its facts in mono), one picture treatment (the interface frame, at one
  * figure width, never taller than the screen can take, so a phone screenshot stands at phone size instead of filling
@@ -131,7 +131,8 @@ export const EXAMPLE_LAYOUT = collectionLayout(
   { id: 'example', name: 'Static example', description: 'A hand-written example: a muted header band, a visible note that it is a static example and where it comes from, then the example text in one reading column.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
   (b) => [
     b.el('example', 'article', { name: 'Static example' }, [
-      band(b, { $entry: 'categories' }, [dateFact(b)]),
+      // No date: an example shows a format, and is not news.
+      band(b, { $entry: 'categories' }, []),
       content(b, [
         b.el('provenance', 'aside', { name: 'Provenance', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.md'), paddingInline: tok('space.lg'), radius: tok('radius.md'), background: tok('color.surface'), border: tok('border.default') } } }, [
           b.text('provenance-label', 'p', 'Static example', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.text') } }),

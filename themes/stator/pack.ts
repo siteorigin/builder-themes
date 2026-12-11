@@ -12,7 +12,7 @@ export const STATOR = createPack({
   name: 'Stator',
   version: '0.1.0',
   license: 'MIT-0',
-  description: 'Precise and interface-led, for software products: SaaS, AI, mobile apps and developer tools.',
+  description: 'Precise and interface-led: Inter headings with JetBrains Mono labels, product screenshots in white interface frames on a cool light canvas, and one blue for actions. For software product sites (SaaS apps, AI tools, mobile apps and developer tools) with pricing comparisons, changelogs and docs.',
   tokens: STATOR_TOKENS,
   contrastPairs: STATOR_CONTRAST_PAIRS,
   baseCss: STATOR_BASE_CSS,

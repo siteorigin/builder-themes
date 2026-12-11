@@ -14,14 +14,14 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'clear',
     name: 'Clear',
-    description: 'The default: a cool light canvas, white interface frames and one saturated blue for actions.',
+    description: 'Light: a cool blue-grey canvas, white interface frames and one saturated blue for actions, with Inter sans-serif headings.',
     tags: ['light', 'blue', 'default', 'saas'],
     tokens: {}
   }),
   styleVariation({
     id: 'midnight',
     name: 'Midnight',
-    description: 'A full dark treatment: deep navy grounds, raised navy frames and a soft blue for actions, with every state mapped.',
+    description: 'Dark: deep navy grounds, raised navy frames and a soft blue for actions, with the same Inter sans-serif headings.',
     tags: ['dark', 'night', 'blue', 'developer'],
     tokens: {
       // Three grounds a step apart that the eye can see: page, banded section, raised frame. The inverse band sits
@@ -49,7 +49,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'neutral',
     name: 'Neutral',
-    description: 'Monochrome grey surfaces and near-black ink, with a single deep teal for actions: for technical tools that let the product lead.',
+    description: 'Light and monochrome: grey surfaces and near-black ink with a single deep teal for actions, and the same Inter sans-serif headings.',
     tags: ['monochrome', 'grey', 'minimal', 'developer', 'technical'],
     tokens: {
       'color.background': '#f7f7f8',

@@ -13,8 +13,8 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { inSection } from './shared';
-import { paragraphs } from '../rich';
+import { contactForm, inSection } from './shared';
+import { linked, paragraphs } from '../rich';
 
 const RELEASES = '@collection:releases';
 const NO_LINK = { type: 'none', target: '' };
@@ -43,9 +43,9 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
     id: 'mobile-app',
     name: 'Mobile app',
-    description: 'A phone app site: a hero with the app on a phone and store buttons, a walkthrough of what it does, screenshots, support, questions and release notes.',
+    description: 'For an iPhone and Android app: leads with the app on a phone beside download buttons for each store, then features beside phone screens, a screenshot gallery, support answers, FAQs, release notes and a contact form.',
     siteTypes: ['product', 'other'],
-    tags: ['mobile', 'app', 'ios', 'android', 'phone', 'product', 'download'],
+    tags: ['mobile app', 'app landing page', 'ios', 'android', 'iphone', 'app store', 'google play', 'screenshots', 'release notes'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: DESCRIPTION }, (b) => [
@@ -73,7 +73,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           eyebrow: 'Offline maps',
           heading: 'Save the area, then leave the signal behind',
           body: ['Choose an area before you set out and {siteName} saves its map to your phone.'],
-          points: [{ text: 'Saves over Wi-Fi only, if you choose' }, { text: 'Notes and photos work without a signal' }, { text: 'They sync the next time you are online' }],
+          points: [{ text: 'Saves over Wi-Fi only, if you choose' }, { text: 'Notes and photos work without a signal' }, { text: 'Shared walks update the next time you are online' }],
           image: sampleImage('trailnote-offline'),
           actionLabel: '',
           actionLink: NO_LINK,
@@ -143,13 +143,13 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           items: [
             { question: 'My saved map will not open offline.', answer: paragraphs('Open Offline maps and check the area shows as saved. If it does not, save it again over Wi-Fi.') },
             { question: 'A photo is missing from a note.', answer: paragraphs('Check the app has permission to read your photos in your phone’s settings, then open the note again.') },
-            { question: 'How do I move my notes to a new phone?', answer: paragraphs('Say here how notes are backed up and restored. This is a placeholder: write your own answer.') },
+            { question: 'How do I move my notes to a new phone?', answer: paragraphs('Your walks and notes are kept on your phone and go into its own backup (iCloud or Google). Restore that backup on the new phone, then open the app. To keep a single walk, export it as a PDF or a route file first.') },
             { question: 'How do I delete a walk?', answer: paragraphs('Open the walk, then choose Delete. Its notes are deleted with it.') },
             { question: 'The share link does not open.', answer: paragraphs('Links work only while sharing is on for that walk. Turn it on again from the walk’s share screen.') },
-            { question: 'How do I report a bug?', answer: paragraphs('Use the contact page. Tell us your phone, its software version and what you did.') }
+            { question: 'How do I report a bug?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, ' or to the support address below. Tell us your phone, its software version and what you did.') }
           ]
         }),
-        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, muted)
+        b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, muted)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Questions about {siteName}: platforms, privacy and what is included.' }, (b) => [
         b.place('intro.page', { eyebrow: 'FAQs', heading: 'Questions, answered plainly', lead: 'About what it runs on, what it keeps and what it costs.' }),
@@ -159,16 +159,18 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           items: [
             { question: 'Which phones does it run on?', answer: paragraphs('iPhones with iOS 16 or newer and Android phones with Android 10 or newer.') },
             { question: 'Is there a version for my computer?', answer: paragraphs('No. It is a phone app. You can export a walk as a PDF to read on a computer.') },
-            { question: 'What does it cost?', answer: paragraphs('Say here what the app costs and whether there are purchases inside it. This is a placeholder: write your own answer.') },
-            { question: 'What does it do with my location?', answer: paragraphs('Say here when the app reads your location and where it is kept. This is a placeholder: write your own answer.') },
+            { question: 'What does it cost?', answer: paragraphs('It is free to download and use, with no purchases inside the app and no adverts. These are sample terms: replace them with your own.') },
+            { question: 'What does it do with my location?', answer: paragraphs('Only while the map is open or a walk is recording, and only if you allow it. Your locations stay on your phone unless you share a walk. These are sample terms: replace them with your own.') },
             { question: 'Can I export my notes?', answer: paragraphs('Yes. Export a walk with its notes as a PDF or a route file.') }
           ],
           structuredData: true
-        })
+        }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Still have a question?', lead: 'Write to us and a person will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
       ]),
       kitPage({ key: 'whats-new', title: 'What’s new', route: '/whats-new/', description: 'Release notes for {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'What’s new', heading: 'Release notes', lead: 'What changed in each version of the app.' }),
-        b.place('blog.featured', { collection: RELEASES, heading: 'Latest release' }),
+        // A release's picture is a phone screen: shown whole at its own proportions, beside the text, not cropped to 3:2.
+        b.place('blog.featured', { collection: RELEASES, heading: 'Latest release' }, { overrides: { card: { base: { 'var:pictureShare': 4 } }, cardImage: { base: { aspectRatio: '9/16' } } } }),
         b.place('blog.posts', { collection: RELEASES, heading: 'All releases', count: 12, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
@@ -176,8 +178,13 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', items: [
           { icon: 'mail', label: 'General', value: 'hello@trailnote.example', link: { type: 'email', target: 'hello@trailnote.example' } },
           { icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }
-        ], actionLabel: '', actionLink: NO_LINK }),
-        b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+        ], lead: 'Support helps with the app; anything else goes to the general address.', actionLabel: '', actionLink: NO_LINK }),
+        contactForm(b, {
+          heading: 'Send us a note',
+          lead: 'For a bug, tell us your phone, its software version and what you did. We reply by email.',
+          topics: [['Something is not working', 'bug'], ['An idea for the app', 'idea']],
+          message: 'What happened, or what would you like it to do?'
+        })
       ])
     ],
     collections: [
@@ -212,7 +219,9 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           { label: 'What’s new', link: pageLink('whats-new'), sub: false }
         ],
         ctaLabel: 'Get the app',
-        ctaLink: { ...pageLink('home'), anchor: 'download' }
+        ctaLink: { ...pageLink('home'), anchor: 'download' },
+        // The hero's store buttons and the closing band carry the filled actions; the header's stays quiet beside them.
+        ctaStyle: 'secondary'
       })
     ],
     footer: (b) => [

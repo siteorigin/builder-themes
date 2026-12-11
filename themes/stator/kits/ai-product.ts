@@ -10,8 +10,8 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { inSection } from './shared';
-import { checks, paragraphs } from '../rich';
+import { contactForm, inSection } from './shared';
+import { checks, linked, paragraphs } from '../rich';
 import { DRAFTWISE_DOCS as DOCS, briefText, type DraftDoc } from './draftwise-samples';
 
 const USE_CASES = '@collection:use-cases';
@@ -65,9 +65,9 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
   {
     id: 'ai-product',
     name: 'AI product',
-    description: 'A site for an AI writing or drafting tool: a product hero, a labelled static example, use cases, how it works, pricing with a free trial and an honest note on review.',
+    description: 'For an AI tool or assistant: leads with a product screenshot and a free trial, then use cases, how it works step by step, hand-written examples labelled as static, its limits, two-plan pricing, FAQs and a contact form.',
     siteTypes: ['product', 'business'],
-    tags: ['ai', 'assistant', 'drafting', 'writing', 'software', 'product', 'trial'],
+    tags: ['ai', 'ai tool', 'assistant', 'writing', 'drafting', 'saas', 'free trial', 'startup', 'pricing'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: DESCRIPTION }, (b) => [
@@ -195,20 +195,26 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'What is a draft?', answer: paragraphs('A first version of a document, written from your brief. It is meant to be reviewed and edited by you.') },
             { question: 'Can a draft contain mistakes?', answer: paragraphs('Yes. Check every fact, name and date before you use a draft. The review checklist reminds you what to confirm.') },
             { question: 'What happens to my brief?', answer: paragraphs('Briefs are kept for 30 days, then deleted. Drafts stay in your account until you delete them, and only people you share them with can see them. These are sample terms: replace them with your own.') },
-            { question: 'How does the free trial work?', answer: paragraphs('You get every feature for 7 days. At the end you choose a plan. Change this to match your own trial.') },
+            { question: 'How does the free trial work?', answer: paragraphs('You get every feature for 7 days, and we ask for no payment details to start. At the end you choose a plan; your documents stay available to export either way.') },
             { question: 'Can I use my own templates?', answer: paragraphs('Yes. Add a template with the headings and tone you use, and drafts will follow it.') },
-            { question: 'How do I reach a person?', answer: paragraphs('Use the contact page and tell us what you are trying to write.') }
+            { question: 'How do I reach a person?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, ' and tell us what you are trying to write.') }
           ],
           structuredData: true
-        })
+        }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Still have a question?', lead: 'Write to us and a person will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Talk to a person', lead: 'Questions about plans, privacy or whether it suits what you write.' }),
         b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', items: [
           { icon: 'mail', label: 'General questions', value: 'hello@draftwise.example', link: { type: 'email', target: 'hello@draftwise.example' } },
           { icon: 'life-buoy', label: 'Support', value: 'support@draftwise.example', link: { type: 'email', target: 'support@draftwise.example' } }
-        ], actionLabel: '', actionLink: NO_LINK }),
-        b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+        ], lead: 'Questions about plans and privacy go to the general address; support helps with drafts and your account.', actionLabel: '', actionLink: NO_LINK }),
+        contactForm(b, {
+          heading: 'Ask us about {siteName}',
+          lead: 'Tell us what you write and who reads it, and a person will reply by email.',
+          topics: [['Plans and the trial', 'pricing'], ['Privacy and your briefs', 'privacy'], ['Whether it suits what you write', 'fit']],
+          message: 'What are you trying to write?'
+        })
       ])
     ],
     collections: [

@@ -3,6 +3,8 @@
 	 * Screenshot hero: the heading and its copy, then the product in Stator's interface frame, docked to the bottom of
 	 * a quiet stage, with a numbered caption under it. The window frame carries a slim mono title bar (no dots); the
 	 * plain frame is the picture alone, ruled and lifted. The frame is where the page proves what the product is.
+	 *
+	 * With no picture, a published hero is the copy alone; the empty frame stays in the editor's Edit, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -25,6 +27,7 @@
 		variant_layout = 'default',
 		variant_frame = 'window',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -79,6 +82,7 @@
 				{/if}
 			</div>
 		{/if}
+		{#if has(image) || so_editing}
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class="hero__stage">
 				<div class={['hero__frame', so_o?.frame]}>
@@ -90,6 +94,7 @@
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
+		{/if}
 	</div>
 </section>
 

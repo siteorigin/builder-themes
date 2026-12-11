@@ -19,6 +19,7 @@
 		variant_tone = 'default',
 		variant_shape = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -70,6 +71,8 @@
 							<div class={['alternating__code', so_o?.rowCode, so_oi?.[item.id]?.rowCode]} dir="ltr" role="region" aria-label={has(item.title) ? item.title : 'Code'} tabindex="0">
 								<pre class="alternating__pre"><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{item.code}</code></pre>
 							</div>
+						{:else if !has(item.image) && !so_editing}
+							<!-- No picture: a published row is its copy alone; the empty frame stays in Edit, to be filled. -->
 						{:else if variant_shape === 'phone'}
 							<div class="alternating__stage">
 								<SoImage image={item.image} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />

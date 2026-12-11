@@ -26,9 +26,9 @@
 
 	let {
 		eyebrow = 'Contact',
-		heading = 'Talk to the Taskline team',
+		heading = 'Send us a message',
 		headingLevel = 'h2',
-		lead = 'Questions about plans, moving a project over or rolling Taskline out to a team? Tell us what you are trying to do and we will reply by email.',
+		lead = 'Tell us what you need and we will reply by email.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',

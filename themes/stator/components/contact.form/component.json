@@ -27,7 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Talk to the Taskline team",
+			"default": "Send us a message",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Questions about plans, moving a project over or rolling Taskline out to a team? Tell us what you are trying to do and we will reply by email.",
+			"default": "Tell us what you need and we will reply by email.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -222,22 +222,14 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Work email",
+					"label": "Email",
 					"name": "email",
 					"type": "email",
 					"required": true,
-					"placeholder": "you@company.com"
-				},
-				{
-					"id": "item-3",
-					"label": "Team or company",
-					"name": "company",
-					"type": "text",
-					"required": false,
 					"placeholder": ""
 				},
 				{
-					"id": "item-4",
+					"id": "item-3",
 					"label": "Topic",
 					"name": "topic",
 					"type": "select",
@@ -246,33 +238,28 @@
 					"options": [
 						{
 							"id": "choice-1",
-							"label": "Plans and pricing",
-							"value": "pricing"
+							"label": "A question before you start",
+							"value": "question"
 						},
 						{
 							"id": "choice-2",
-							"label": "Moving a project over",
-							"value": "migration"
-						},
-						{
-							"id": "choice-3",
-							"label": "Using Taskline",
+							"label": "Help with the product",
 							"value": "support"
 						},
 						{
-							"id": "choice-4",
+							"id": "choice-3",
 							"label": "Something else",
 							"value": "other"
 						}
 					]
 				},
 				{
-					"id": "item-5",
+					"id": "item-4",
 					"label": "Message",
 					"name": "message",
 					"type": "textarea",
 					"required": true,
-					"placeholder": "What are you trying to get done?"
+					"placeholder": "What can we help with?"
 				}
 			],
 			"max": 12,

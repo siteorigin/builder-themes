@@ -10,7 +10,8 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { paragraphs } from '../rich';
+import { linked, paragraphs } from '../rich';
+import { contactForm } from './shared';
 
 const FEATURES = '@collection:features';
 const WORKFLOWS = '@collection:workflows';
@@ -54,9 +55,9 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
   {
     id: 'saas-product',
     name: 'SaaS product',
-    description: 'A software product site: a hero over the product, features with their own pages, pricing with a comparison, written example workflows, questions and contact.',
+    description: 'For a SaaS or web app sold by subscription: leads with a product screenshot hero and a feature walkthrough, then plans with a monthly and yearly switch and a feature comparison, feature pages, written example workflows, FAQs and a contact form.',
     siteTypes: ['product', 'business'],
-    tags: ['saas', 'software', 'product', 'app', 'subscription', 'startup', 'pricing'],
+    tags: ['saas', 'web app', 'software', 'startup', 'subscription', 'pricing', 'project management', 'b2b', 'free trial'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: DESCRIPTION }, (b) => [
@@ -64,10 +65,10 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           eyebrow: 'Project coordination for small teams',
           heading: 'Plan the work. See where it stands.',
           lead: '{siteName} keeps tasks, owners and dates on one board, so a team of five knows what is next without another meeting.',
-          primaryLabel: 'See pricing',
-          primaryLink: pageLink('pricing'),
-          secondaryLabel: 'Tour the features',
-          secondaryLink: pageLink('features'),
+          primaryLabel: 'Start free',
+          primaryLink: SIGNUP,
+          secondaryLabel: 'See pricing',
+          secondaryLink: pageLink('pricing'),
           image: sampleImage('taskline-hero'),
           frameTitle: '',
           caption: 'A board with invented sample tasks.'
@@ -200,8 +201,8 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'How does the 14-day trial work?', answer: paragraphs('You start on the Team plan with everything it includes. At the end you choose a plan or drop back to Starter. We ask for no payment details to start.') },
             { question: 'Can I import from a spreadsheet?', answer: paragraphs('Yes. Import a CSV file with a title, an owner, a due date and a status for each task.') },
             { question: 'Can people outside the team see a project?', answer: paragraphs('On the Team and Business plans, you can invite guests to a project. They see only what you share with them.') },
-            { question: 'Where is my data kept?', answer: paragraphs('Say here where the product stores data and how people can export or delete theirs. This is a placeholder: write your own answer.') },
-            { question: 'How do I reach support?', answer: paragraphs('Use the contact page. Business plan members get a priority queue.') }
+            { question: 'Where is my data kept?', answer: paragraphs('In data centres in the EU. Export any project as a CSV file at any time; deleting your workspace deletes its data within 30 days. These are sample terms: replace them with your own.') },
+            { question: 'How do I reach support?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, '. Business plan members get a priority queue.') }
           ],
           structuredData: true
         }),
@@ -216,10 +217,18 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { icon: 'mail', label: 'Sales and plans', value: 'sales@taskline.example', link: { type: 'email', target: 'sales@taskline.example' } },
             { icon: 'life-buoy', label: 'Support', value: 'support@taskline.example', link: { type: 'email', target: 'support@taskline.example' } }
           ],
+          lead: 'Sales answers questions about plans and moving over; support helps with anything in the product.',
           actionLabel: '',
           actionLink: NO_LINK
         }),
-        b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+        contactForm(b, {
+          heading: 'Send the {siteName} team a message',
+          lead: 'Questions about plans, moving a project over or rolling {siteName} out to a team? Tell us what you are trying to do and we will reply by email.',
+          emailLabel: 'Work email',
+          extra: [{ label: 'Team or company', name: 'company' }],
+          topics: [['Plans and pricing', 'pricing'], ['Moving a project over', 'migration'], ['Using {siteName}', 'support']],
+          message: 'What are you trying to get done?'
+        })
       ])
     ],
     collections: [
@@ -305,7 +314,8 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             publishedAt: '2026-01-13',
             draft: false,
             excerpt: 'A written example: planning on Monday, reviewing on Friday and carrying over what slipped.',
-            featuredImage: sampleRef('taskline-board-focus'),
+            // The Friday summary, with its carried-over tasks: every board picture shows the relaunch project.
+            featuredImage: sampleRef('taskline-weekly-focus'),
             body: ['This is a written example of one way to set up the product, not a report on a real team.', '## Monday', 'Pull the sprint’s tasks onto the board with an owner and a date each.', '## Each day', 'Move cards as they change. When a task is blocked, name who it waits on, and it lands on their list.', '## Friday', 'Read the weekly summary together and move unfinished tasks to next week.'].join('\n\n')
           }
         ]

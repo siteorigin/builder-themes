@@ -2,7 +2,9 @@
 	/**
 	 * Gallery: an eyebrow, a heading and supporting copy, then a grid of pictures, each in an interface frame with a mono
 	 * caption bar when it has a caption. Its shape is landscape (each picture cropped to 3:2) or phone screens (each shown
-	 * whole at a phone's proportions and a readable size, three to a row on a wide screen, the last row centred).
+	 * whole at a phone's proportions and a readable size, three to a row on a wide screen, on the page's start edge from
+	 * tablet up and centred on a phone). A published gallery leaves out a picture that is not set; in the editor's Edit
+	 * it stays, an empty frame to fill.
 	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
@@ -23,6 +25,7 @@
 		variant_tone = 'default',
 		variant_shape = 'landscape',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,6 +37,7 @@
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const shown = $derived(so_editing ? (images ?? []) : (images ?? []).filter((item) => has(item.image)));
 </script>
 
 <section
@@ -50,9 +54,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(images)}
+		{#if has(shown)}
 			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each images as item (item.id)}
+				{#each shown as item (item.id)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
@@ -237,6 +241,10 @@
 		flex: 0 1 18rem;
 	}
 	@media (min-width: 640px) {
+		/* Screens line up with the page's start edge, as the intro and any store buttons above them do. */
+		.gallery__grid:where(.gallery--shape-screen *) {
+			justify-content: start;
+		}
 		.gallery__item:where(.gallery--shape-screen *) {
 			flex-basis: min(18rem, calc((100% - var(--so-space-lg)) / 2));
 		}

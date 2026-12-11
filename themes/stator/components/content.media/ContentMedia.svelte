@@ -4,6 +4,9 @@
 	 * and up to two actions (the picture after them with Image last). The Phone screen shape shows the picture whole at
 	 * a phone's proportions, in a phone frame on its stage. It keeps the contract and carries no design:
 	 * redesign it in the theme's own language.
+	 *
+	 * With no picture, a published section is the copy alone on the start edge; the empty frame stays in the editor's
+	 * Edit, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -26,6 +29,7 @@
 		variant_layout = 'default',
 		variant_shape = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,6 +38,8 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const framed = $derived(has(image) || !!so_editing);
 </script>
 
 {#snippet picture()}
@@ -43,11 +49,11 @@
 {/snippet}
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, `media--shape-${variant_shape}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, `media--shape-${variant_shape}`, !framed && 'media--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
+		{#if framed && variant_layout !== 'media-end'}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
@@ -75,7 +81,7 @@
 				</div>
 			{/if}
 		</div>
-		{#if variant_layout === 'media-end'}{@render picture()}{/if}
+		{#if framed && variant_layout === 'media-end'}{@render picture()}{/if}
 	</div>
 </section>
 
@@ -282,6 +288,10 @@
 		}
 		:where(.media--layout-media-end) .media__content {
 			grid-column: 1 / var(--media-line-at);
+		}
+		/* No picture: the copy keeps the start edge and its own measures, across the row. */
+		:where(.media--bare) .media__content {
+			grid-column: 1 / -1;
 		}
 	}
 	/* Phone screen: the picture shown whole at the theme's phone shape (9:16) in the device hero's frame, centred on the

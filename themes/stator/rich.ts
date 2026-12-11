@@ -11,3 +11,8 @@ export const checks = (...items: string[]) => [{ type: 'check', items: items.map
 
 /** A plain bulleted list. */
 export const bullets = (...items: string[]) => [{ type: 'ul', items: items.map((text) => [{ text }]) }];
+
+/** One paragraph of plain text and linked words: `linked('Use the ', { text: 'contact page', link }, '.')`. */
+export const linked = (...parts: Array<string | { text: string; link: { type: string; target: string; anchor?: string } }>) => [
+  { type: 'p', spans: parts.map((part) => (typeof part === 'string' ? { text: part } : part)) }
+];
