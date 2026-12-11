@@ -9,7 +9,7 @@ import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import type { Condition } from '@shared/types';
+import type { Condition, StyleProps } from '@shared/types';
 import { OPENING_RULE, ROW_LINK, WIDTH, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
 const entry = (field: string) => ({ $entry: field });
@@ -187,7 +187,7 @@ const resultDropAfterBaseline = (b: ContentBuilder) =>
  */
 const caseStep = (b: ContentBuilder, id: string, index: string, label: string, drops: string[], children: string[], opts: { when?: Condition; focal?: boolean; last?: boolean; headings?: string[] } = {}) => {
   const { focal, last, headings, ...conditions } = opts;
-  const narrow = last ? {} : { paddingBlockEnd: tok('space.lg'), borderBlockEnd: tok('border.default'), customCss: 'border-color: currentcolor' };
+  const narrow: StyleProps = last ? {} : { paddingBlockEnd: tok('space.lg'), borderBlockEnd: tok('border.default'), customCss: 'border-color: currentcolor' };
   return b.el(
     id,
     'div',
