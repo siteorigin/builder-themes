@@ -258,6 +258,9 @@
 							"kind": "element",
 							"id": "figure",
 							"tag": "figure",
+							"when": {
+								"$prop": "image"
+							},
 							"children": [
 								{
 									"kind": "text",

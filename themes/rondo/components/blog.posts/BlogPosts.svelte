@@ -7,7 +7,8 @@
 	 * (Full post aside: a placed list carries each entry's excerpt, not its text); the component only draws them. Every
 	 * tile and row is one link, its title stretched over it: one tab stop, the keyboard's ring round the whole tile, and
 	 * the title underlined while a pointer is anywhere over it. A pictured tile with no Read more ends its title with a
-	 * quiet arrow, so a finger knows it is a link before touching it; the index rows have their own.
+	 * quiet arrow, so a finger knows it is a link before touching it; the index rows have their own. Entries with no
+	 * covers at all are drawn as the index whatever the layout, so a site without pictures lists its work deliberately.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -62,26 +63,45 @@
 	// The entries' titles sit a level under the section's heading, or are the h2s themselves when it has none.
 	const titleLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : 'h2');
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
-	const pictured = $derived(variant_layout !== 'text');
-	const beside = $derived(BESIDE.includes(variant_layout));
+	/**
+	 * The layout drawn: the one chosen, except that a pictured layout whose entries have no covers at all (a site made
+	 * without pictures, or a collection that has none yet) is drawn as the Text only index, whose ruled, numbered rows
+	 * are made to stand without pictures. A pictured grid with its pictures taken out would keep offsets and gaps that
+	 * only the pictures explained.
+	 */
+	const layout = $derived(variant_layout !== 'text' && entries.length > 0 && !entries.some((item) => has(item.image)) ? 'text' : variant_layout);
+	const pictured = $derived(layout !== 'text');
+	const beside = $derived(BESIDE.includes(layout));
 	const chosen = $derived(['2', '3', '4'].includes(String(columns)) ? Number(columns) : 3);
 	/**
 	 * Fewer tiles than columns leave no empty column: Grid and Featured first (whose large entry takes a row of its own)
 	 * lay out as many columns as they have tiles, two at least. Masonry keeps its columns, which fill down.
 	 */
-	const tiles = $derived(variant_layout === 'featured' ? entries.length - 1 : entries.length);
+	const tiles = $derived(layout === 'featured' ? entries.length - 1 : entries.length);
 	const across = $derived(
-		!IN_COLUMNS.includes(variant_layout) ? '3' : variant_layout === 'masonry' || tiles >= chosen ? String(chosen) : String(Math.max(2, tiles))
+		!IN_COLUMNS.includes(layout) ? '3' : layout === 'masonry' || tiles >= chosen ? String(chosen) : String(Math.max(2, tiles))
 	);
-	const shape = $derived(Object.hasOwn(SHAPES, variant_layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[variant_layout]) : '');
+	const shape = $derived(Object.hasOwn(SHAPES, layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
 	/** A pictured tile says it is a link with an arrow after its title, unless Read more already says so. */
 	const arrow = $derived(pictured && !more);
-	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : variant_layout === 'standard' ? SIZES.column : SIZES[across]);
+	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
 </script>
 
+{#snippet labels(item)}
+	{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+	{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
+		<p class={['posts__meta', so_o?.cardMeta]}>
+			{#if showDate && has(item.dateLabel)}
+				<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
+			{/if}
+			{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
+		</p>
+	{/if}
+{/snippet}
+
 <section
-	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--opening-${variant_opening}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
+	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--opening-${variant_opening}`, `posts--layout-${layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -97,9 +117,9 @@
 			</div>
 		{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]}>
+			<ul class={['posts__list', `posts__list--columns-${across}`, so_o?.list]} role="list">
 				{#each entries as item, index (item.id)}
-					{@const first = variant_layout === 'featured' && index === 0}
+					{@const first = layout === 'featured' && index === 0}
 					{@const image = pictured && has(item.image)}
 					{@const meta = (showCategories && has(item.category)) || (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
 					<li class={['posts__item', first && 'posts__item--lead']}>
@@ -109,7 +129,7 @@
 								first && 'posts__card--lead',
 								image && first && 'posts__card--split',
 								image && beside && 'posts__card--side',
-								image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
+								image && layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
 								meta && 'posts__card--meta',
 								so_o?.card
 							]}
@@ -120,19 +140,14 @@
 								</div>
 							{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
-								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+								<!-- A tile reads its labels over its title; an index row reads title, text, then labels, in that order here too. -->
+								{#if pictured}{@render labels(item)}{/if}
 								<svelte:element this={titleLevel} class="posts__title-heading"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}{#if arrow}{'\u2060'}<span class="posts__arrow" aria-hidden="true"></span>{/if}</SoLink></svelte:element>
-								{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
-									<p class={['posts__meta', so_o?.cardMeta]}>
-										{#if showDate && has(item.dateLabel)}
-											<span>{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}{item.dateLabel}{/if}</span>
-										{/if}
-										{#if showAuthor && has(item.byline)}<span>{item.byline}</span>{/if}
-									</p>
-								{/if}
 								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+								{#if !pictured}{@render labels(item)}{/if}
 								{#if more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
 							</div>
+							{#if !pictured}<span class="posts__cue" aria-hidden="true"></span>{/if}
 						</article>
 					</li>
 				{/each}
@@ -452,8 +467,8 @@
 	:where(.posts--layout-text.posts--tone-inverse) .posts__card::before {
 		color: var(--so-color-accent);
 	}
-	:where(.posts--layout-text) .posts__card::after {
-		content: '→';
+	/* The row's arrow is a cue the title's link already covers, drawn in a hidden span so it is never read. */
+	.posts__cue {
 		grid-column: 2;
 		grid-row: 1;
 		justify-self: end;
@@ -462,10 +477,13 @@
 		line-height: 1;
 		color: var(--so-color-brand);
 	}
-	:where(.posts--layout-text) .posts__card:where(:dir(rtl))::after {
+	.posts__cue::before {
+		content: '→';
+	}
+	.posts__cue:where(:dir(rtl))::before {
 		content: '←';
 	}
-	:where(.posts--layout-text.posts--tone-inverse) .posts__card::after {
+	:where(.posts--tone-inverse) .posts__cue {
 		color: var(--so-color-accent);
 	}
 	:where(.posts--layout-text) .posts__body {
@@ -501,7 +519,7 @@
 		}
 	}
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		:where(.posts--layout-text) .posts__card::after,
+		.posts__cue,
 		.posts__arrow {
 			transition: translate 200ms ease;
 		}
@@ -511,10 +529,10 @@
 		:where(.posts__card:hover) .posts__arrow:where(:dir(rtl)) {
 			translate: calc(var(--so-space-2xs) * -1) 0;
 		}
-		.posts__card:where(.posts--layout-text .posts__card:hover)::after {
+		:where(.posts__card:hover) .posts__cue {
 			translate: var(--so-space-xs) 0;
 		}
-		.posts__card:where(.posts--layout-text .posts__card:dir(rtl):hover)::after {
+		:where(.posts__card:hover) .posts__cue:where(:dir(rtl)) {
 			translate: calc(var(--so-space-xs) * -1) 0;
 		}
 	}
@@ -526,10 +544,10 @@
 		:where(.posts__card:has(a:focus-visible)) .posts__arrow:where(:dir(rtl)) {
 			translate: calc(var(--so-space-2xs) * -1) 0;
 		}
-		.posts__card:where(.posts--layout-text .posts__card:has(a:focus-visible))::after {
+		:where(.posts__card:has(a:focus-visible)) .posts__cue {
 			translate: var(--so-space-xs) 0;
 		}
-		.posts__card:where(.posts--layout-text .posts__card:dir(rtl):has(a:focus-visible))::after {
+		:where(.posts__card:has(a:focus-visible)) .posts__cue:where(:dir(rtl)) {
 			translate: calc(var(--so-space-xs) * -1) 0;
 		}
 	}
@@ -584,8 +602,8 @@
 			gap: var(--so-grid-gutter);
 		}
 		/*
-		 * Text only: number, body and arrow side by side on one row. The title and the excerpt share the body's first
-		 * column; the meta, when the row has any, takes a narrow column at its end, beside the title.
+		 * Text only: number, body and arrow side by side on one row, the title, the excerpt and then the labels down the
+		 * body's one column; from the widest step the labels move to a rail of their own beside the title (below).
 		 */
 		:where(.posts--layout-text) .posts__card {
 			grid-template-columns: 4rem minmax(0, 1fr) 2.5rem;
@@ -596,7 +614,7 @@
 			grid-column: 1;
 			padding-block-start: var(--so-space-xs);
 		}
-		:where(.posts--layout-text) .posts__card::after {
+		.posts__cue {
 			grid-column: 3;
 			padding-block-start: var(--so-space-xs);
 		}
@@ -607,6 +625,10 @@
 			grid-template-columns: minmax(0, 1fr);
 			align-items: start;
 		}
+	}
+	@container posts (min-width: 944px) {
+		/* Text only: the labels, when the row has any, take a narrow rail at the body's end, beside the title, once the
+		   title and excerpt keep a full measure beside it. */
 		:where(.posts--layout-text .posts__card--meta) .posts__body {
 			grid-template-columns: minmax(0, 1fr) minmax(8rem, 14rem);
 			column-gap: var(--so-grid-gutter);
@@ -631,8 +653,6 @@
 		:where(.posts--layout-text .posts__card--meta) .posts__more {
 			grid-column: 1;
 		}
-	}
-	@container posts (min-width: 944px) {
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list:where(:not(.posts__list--columns-2)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}

@@ -99,7 +99,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           b.place('blog.posts', {
             eyebrow: 'Selected projects',
             heading: 'Four films, four kinds of brief',
-            lead: 'Every project page holds the synopsis, our role, the credits and the stills, whether or not the film can be played where you are reading.',
+            lead: 'Every project page holds the synopsis, our role and the credits, whether or not the film can be played where you are reading.',
             collection: PROJECTS,
             count: 4,
             columns: '2',
@@ -202,21 +202,20 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         ]
       ),
       kitPage(
-        { key: 'reel', title: 'Reel', route: '/reel/', description: 'The {siteName} demonstration reel: its poster, the films it draws on, and how captions and transcripts work.' },
+        { key: 'reel', title: 'Reel', route: '/reel/', description: 'The {siteName} reel: where it will play, the four films it draws on, and how captions and transcripts work.' },
         (b) => [
           b.place('intro.page', {
             eyebrow: 'Reel',
             heading: 'The reel',
-            lead: 'A reel is the quickest way to judge a crew, so it sits one click from every page. It is also the first thing a blocked network or a slow phone loses, so everything it shows is written down below.',
+            lead: 'A reel is the quickest way to judge a crew. This demo has none published yet, so the four films it would draw on are written up below: what each was for, our role and the credits.',
             showBreadcrumbs: false
           }, { variant: { tone: 'default' } }),
           b.place('content.media', {
             eyebrow: 'Demonstration reel',
-            heading: 'Not published in this demo',
-            points: [],
+            heading: 'Judge the crew from the films',
+            points: [{ text: 'The synopsis: what each film was for' }, { text: 'Our role, stage by stage' }, { text: 'The credits, and a Watch action wherever the film can play' }],
             body: [
-              'The reel is not published in this demo. Its poster is shown here: a crew setting up a camera on a shingle beach at blue hour, shot as a still, not cut from a film.',
-              'The four films on the Projects page carry the same work. Each has its synopsis, our role, the credits and stills, and a Watch action wherever a film has somewhere to play.'
+              'Each of the four films has a write-up on Projects that you can read even when the video is unavailable.'
             ],
             image: sampleImage('fc-reel', 'Film crew silhouettes setting up a camera on a shingle beach at blue hour'),
             actionLabel: 'See the projects',
@@ -225,7 +224,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             link: pageLink('contact')
           }, { variant: { layout: 'default' } }),
           b.place('blog.posts', {
-            eyebrow: 'Films the reel draws from',
+            eyebrow: 'Selected films',
             heading: 'Four projects, in order',
             collection: PROJECTS,
             count: 4,
@@ -238,8 +237,8 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             eyebrow: 'Captions and transcripts',
             heading: 'Every film is readable without sound or picture',
             body: [
-              'Every film we deliver ships with captions, and films with speech come with a transcript. On a project page the transcript is a link beside the poster, shown when the film has one.',
-              'A film that cannot play, because of a blocked player, a slow connection or a locked-down office network, still has a page: the poster, the synopsis, the credits and the stills. That page is the film’s fallback, not an afterthought.',
+              'Every film we deliver ships with captions, and films with speech come with a transcript. On a project page the transcript is a link beside the film, shown when the film has one.',
+              'A film that cannot play, because of a blocked player, a slow connection or a locked-down office network, still has a page: the synopsis and the credits, with the poster and stills where there are any. That page is the film’s fallback, not an afterthought.',
               'If you need a film in another form, say so in your brief: an audio description, a shorter cut, a version without music.'
             ]
           }),
@@ -490,7 +489,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/projects/',
           kind: 'structured',
-          description: 'Four demonstration films by {siteName}: what each was for, our role, the credits and the stills.',
+          description: 'Four demonstration films by {siteName}: what each was for, our role and the credits.',
           taxonomies: {
             categories: {
               label: 'Format',

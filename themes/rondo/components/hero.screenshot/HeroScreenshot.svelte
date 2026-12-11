@@ -6,6 +6,9 @@
 	 * foot like a print slid into a board. The window frame adds a hairline bar with the project's title in the marker
 	 * face; the plain frame leaves it out. A caption strip under a heavy rule, a sentence in the small text style,
 	 * closes the picture. The stacked layout runs the copy flush under the heading instead of stepping it in.
+	 * With no picture published, the field, its bar and its caption go with it (the editor still shows the empty slot in
+	 * Edit), and a low solid bar under the copy, on the copy's columns and running out to the page's edge, keeps the
+	 * field's colour as the statement's counterweight.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -33,12 +36,16 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing,
 		class: className = ''
 	} = $props();
 
 	const hasTitle = $derived(has(eyebrow) || has(heading));
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasCopy = $derived(has(lead) || hasActions);
+	// The picture, its field and its caption: drawn when there is a picture, and in the editor's Edit view so an empty one
+	// can be chosen. A published hero with no picture shows no empty frame and no caption about a picture that is not there.
+	const showFigure = $derived(has(image) || so_editing === true);
 </script>
 
 <section
@@ -48,6 +55,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		!showFigure && 'hero--bare',
 		so_o?.root,
 		className
 	]}
@@ -84,8 +92,13 @@
 						{/if}
 					</div>
 				{/if}
+				{#if !showFigure}
+					<!-- The bare field: decoration only, after the words in reading order. -->
+					<div class="hero__board" aria-hidden="true"></div>
+				{/if}
 			</div>
 		{/if}
+		{#if showFigure}
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
@@ -97,6 +110,7 @@
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
+		{/if}
 	</div>
 </section>
 
@@ -311,6 +325,36 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 	}
 
+	/* The bare field, with no picture published: a low solid bar under the copy in the field's colour, running out to the
+	   page's end edge (the start edge where the copy runs flush), with one small square in the accent stepped down off
+	   its inner end. Its reach past the column is drawn by the border image, so it never widens the page. */
+	.hero__board {
+		--hero-field: var(--so-color-field, var(--so-color-brand));
+		position: relative;
+		block-size: var(--so-space-xl);
+		margin-block-start: var(--so-space-sm);
+		border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / 0 100vw 0 0;
+	}
+	.hero__board::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline-start: 0;
+		inline-size: var(--so-space-lg);
+		block-size: var(--so-space-lg);
+		background: var(--so-color-accent);
+	}
+	:where(.hero--tone-inverse) .hero__board {
+		--hero-field: var(--so-color-accent);
+	}
+	:where(.hero--tone-inverse) .hero__board::after {
+		background: var(--so-color-on-inverse);
+	}
+	/* The outset is physical: right to left, the bar reaches the other way. */
+	.hero__board:where(:dir(rtl)) {
+		border-image-outset: 0 0 0 100vw;
+	}
+
 	/* From tablet up the introduction and the picture sit on the site's grid, each across all of it and on a row of
 	   its own until desktop, so a span chosen for either lands on the same columns as the sections around it and they
 	   still stack. The copy steps in under the title to the far eight columns; the stacked layout runs it flush. */
@@ -355,8 +399,15 @@
 			grid-column: 5 / -1;
 		}
 		.hero__title,
-		.hero__copy:where(:only-child),
+		.hero__copy:where(:first-child),
 		:where(.hero--layout-centered) .hero__copy {
+			grid-column: 1 / -1;
+		}
+		.hero__board {
+			grid-column: 5 / -1;
+			block-size: var(--so-space-2xl);
+		}
+		:where(.hero--layout-centered) .hero__board {
 			grid-column: 1 / -1;
 		}
 	}
@@ -392,10 +443,24 @@
 		.hero__copy {
 			grid-column: var(--hero-line) / -1;
 		}
+		.hero__board {
+			grid-column: var(--hero-line) / -1;
+		}
 		/* Flush at the start, as wide as it would be stepped in. */
-		.hero__copy:where(:only-child),
-		:where(.hero--layout-centered) .hero__copy {
+		.hero__copy:where(:first-child),
+		:where(.hero--layout-centered) .hero__copy,
+		:where(.hero--layout-centered) .hero__board {
 			grid-column: 1 / calc(var(--hero-columns) - var(--hero-span) + 1);
+		}
+		/* Under copy that runs flush, the bar runs out at the start edge and its square steps off its end. */
+		:where(.hero--layout-centered) .hero__board {
+			border-image-outset: 0 0 0 100vw;
+		}
+		:where(.hero--layout-centered) .hero__board::after {
+			inset-inline: auto 0;
+		}
+		.hero__board:where(.hero--layout-centered *:dir(rtl)) {
+			border-image-outset: 0 100vw 0 0;
 		}
 	}
 </style>

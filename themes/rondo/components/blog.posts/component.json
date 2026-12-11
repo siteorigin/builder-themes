@@ -338,17 +338,6 @@
 															"tag": "div",
 															"children": [
 																{
-																	"kind": "text",
-																	"id": "cardCategory",
-																	"tag": "p",
-																	"text": {
-																		"$item": "category"
-																	},
-																	"when": {
-																		"$prop": "showCategories"
-																	}
-																},
-																{
 																	"kind": "link",
 																	"id": "cardTitle",
 																	"link": {
@@ -358,6 +347,28 @@
 																		"$item": "title"
 																	},
 																	"appearance": "plain"
+																},
+																{
+																	"kind": "text",
+																	"id": "cardText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "excerpt"
+																	},
+																	"when": {
+																		"$prop": "showExcerpt"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "cardCategory",
+																	"tag": "p",
+																	"text": {
+																		"$item": "category"
+																	},
+																	"when": {
+																		"$prop": "showCategories"
+																	}
 																},
 																{
 																	"kind": "element",
@@ -387,17 +398,6 @@
 																			}
 																		}
 																	]
-																},
-																{
-																	"kind": "text",
-																	"id": "cardText",
-																	"tag": "p",
-																	"text": {
-																		"$item": "excerpt"
-																	},
-																	"when": {
-																		"$prop": "showExcerpt"
-																	}
 																}
 															]
 														}

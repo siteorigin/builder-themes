@@ -4,8 +4,9 @@
 	 * steps off) and the copy sit side by side beneath it, across whole columns of the site's grid (the copy five of
 	 * twelve by default, or the split the owner drags), with the copy one step lower than the picture's top edge.
 	 * Stacked on smaller screens with the picture last. The media-start layout puts the picture at the start.
-	 * With no picture the statement stands alone and the copy steps in under the heading; the editor still shows the
-	 * empty picture slot in Edit so it can be chosen.
+	 * With no picture the published hero keeps the board the picture would have stepped off, bare: a low solid bar on
+	 * the picture's side, running out to the page's edge, with one small mark stepped off its inner end, and the copy
+	 * where it sits beside a picture. The editor still shows the empty picture slot in Edit so it can be chosen.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -50,6 +51,7 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
+		!showFigure && 'hero--bare',
 		so_o?.root,
 		className
 	]}
@@ -94,6 +96,9 @@
 			     another split and a picture with no copy beside it show within a column or two of it. -->
 			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 690px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
+		{:else if hasContent}
+			<!-- The bare board: decoration only, after the words in reading order. -->
+			<div class="hero__board" aria-hidden="true"></div>
 		{/if}
 	</div>
 </section>
@@ -264,6 +269,36 @@
 		display: none;
 	}
 
+	/* The bare board, with no picture published: the solid field the picture would have stepped off, as a low bar that
+	   runs out to the page's edge, with one small square in the accent stepped down off its inner end. Stacked, it
+	   follows the copy from the copy's own start line and runs out at the end; from desktop it takes the picture's side.
+	   Its reach past the column is drawn by the border image, so it never widens the page. Decoration only. */
+	.hero__board {
+		--hero-field: var(--so-color-field, var(--so-color-brand));
+		position: relative;
+		block-size: var(--so-space-xl);
+		border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / 0 100vw 0 0;
+	}
+	.hero__board::after {
+		content: '';
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline-start: 0;
+		inline-size: var(--so-space-lg);
+		block-size: var(--so-space-lg);
+		background: var(--so-color-accent);
+	}
+	:where(.hero--tone-inverse) .hero__board {
+		--hero-field: var(--so-color-accent);
+	}
+	:where(.hero--tone-inverse) .hero__board::after {
+		background: var(--so-color-on-inverse);
+	}
+	/* The outset is physical: right to left, the bar reaches the other way. */
+	.hero__board:where(:dir(rtl)) {
+		border-image-outset: 0 0 0 100vw;
+	}
+
 	@media (min-width: 768px) {
 		.hero__inner {
 			display: grid;
@@ -280,6 +315,11 @@
 			align-items: start;
 			row-gap: var(--so-space-sm);
 		}
+		/* With no picture on a tablet, the content takes the container's own gutter, so the copy starts on exactly the
+		   line the bare board does. */
+		.hero__content:where(.hero--bare *) {
+			column-gap: normal;
+		}
 		.hero__eyebrow,
 		.hero__heading {
 			grid-column: 1 / -1;
@@ -294,6 +334,12 @@
 		}
 		.hero__figure:where(:only-child) {
 			grid-row: 1;
+		}
+		/* Under the copy, from its line. */
+		.hero__board {
+			grid-row: 2;
+			grid-column: 6 / -1;
+			align-self: start;
 		}
 		.hero__actions {
 			flex-direction: row;
@@ -324,9 +370,11 @@
 		.hero {
 			padding-block-start: var(--so-space-3xl);
 		}
+		/* From desktop it keeps its own narrower gap, which gives the copy beside the picture or the board its measure. */
 		.hero__content {
 			grid-row: 1 / -1;
 			grid-template-rows: subgrid;
+			column-gap: var(--so-space-sm);
 			row-gap: 0;
 		}
 		.hero__eyebrow {
@@ -360,11 +408,25 @@
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
 		}
-		/* No picture: the copy steps in under the heading from the far edge, as on a tablet. */
-		:where(.hero__content:only-child) .hero__copy {
-			grid-column: var(--hero-line) / -1;
-			padding-inline: 0;
+		/* The bare board takes the picture's columns and its top edge, a step above the copy, which keeps the place it has
+		   beside a picture: the page still descends heading, board, copy. */
+		.hero__board {
+			grid-row: 3;
+			grid-column: calc(var(--hero-span) + 1) / -1;
+			align-self: start;
+			block-size: var(--so-space-2xl);
 			margin-block-start: var(--so-space-xl);
+		}
+		/* Where the picture comes first, the bar runs out at the start edge and its square steps off its end. */
+		:where(.hero--layout-media-start) .hero__board {
+			grid-column: 1 / var(--hero-line);
+			border-image-outset: 0 0 0 100vw;
+		}
+		:where(.hero--layout-media-start) .hero__board::after {
+			inset-inline: auto 0;
+		}
+		.hero__board:where(.hero--layout-media-start *:dir(rtl)) {
+			border-image-outset: 0 100vw 0 0;
 		}
 		.hero__figure:where(:only-child) {
 			grid-row: 1 / -1;

@@ -79,7 +79,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         b.place('features.grid', {
           eyebrow: 'What I do',
           heading: 'Three kinds of work, one designer throughout',
-          lead: 'Pick the closest, or describe the project and we will work out which fits.',
+          lead: 'Pick the closest, or describe the project and I will tell you which fits.',
           items: [
             {
               icon: 'pen-tool',
@@ -162,7 +162,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Services',
           heading: 'Three kinds of work, each with a clear shape',
-          lead: 'Pick the one closest to what you need, or tell me about the project and we will work out which fits. I quote a fixed fee in writing before any work starts.'
+          lead: 'Pick the one closest to what you need, or tell me about the project and I will tell you which fits. I quote a fixed fee in writing before any work starts.'
         }),
         b.place('features.grid', {
           eyebrow: '',
