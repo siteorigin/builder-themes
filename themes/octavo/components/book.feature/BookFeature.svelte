@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * Book feature, Octavo's own. The move: a book at trade proportion beside its catalogue entry. The cover keeps its
-	 * own 2:3 shape, never cropped (a quiet frame stands in until there is one), on a third of the site grid; beside it
+	 * own 2:3 shape, never cropped, in the site grid's start rail (a quarter of its columns), so the catalogue entry beside
+	 * it starts on the column seam every headed band below starts its text on; beside it
 	 * run the title and deck, the description, the book's facts as a compact ruled list of figures, a primary action,
 	 * and a uniform group of outline buttons, one for each retailer that has a link. The cover comes first and stacks
 	 * above the text on a phone; a layout option sets it at the end on a wide screen instead.
@@ -44,16 +45,20 @@
 	const factList = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.label) && has(fact?.value)));
 	const retailerList = $derived((Array.isArray(retailers) ? retailers : []).filter((retailer) => has(retailer?.label) && has(retailer?.link)));
 	const hasHead = $derived(has(eyebrow) || has(heading) || has(subtitle));
+	/** With no cover the entry stands on type alone, from the start edge: no empty frame holds the cover's place. */
+	const covered = $derived(has(cover));
 </script>
 
 <section
-	class={['book', 'so-section', `book--layout-${variant_layout}`, `book--tone-${variant_tone}`, so_o?.root, className]}
+	class={['book', 'so-section', `book--layout-${variant_layout}`, `book--tone-${variant_tone}`, covered && 'book--covered', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['book__inner', so_o?.container]}>
-		<figure class={['book__figure', !has(cover) && 'book__figure--empty', so_o?.figure]}>
-			<SoImage image={cover} fallbackAlt={has(cover) ? heading : ''} sizes="(min-width: 768px) 33vw, 240px" class={['book__cover', so_o?.cover]} />
-		</figure>
+		{#if covered}
+			<figure class={['book__figure', so_o?.figure]}>
+				<SoImage image={cover} fallbackAlt={heading} sizes="(min-width: 768px) 25vw, 240px" class={['book__cover', so_o?.cover]} />
+			</figure>
+		{/if}
 		<div class={['book__content', so_o?.content]}>
 			{#if hasHead}
 				<div class="book__head">
@@ -116,7 +121,7 @@
 
 	/* The cover comes first and stacks above the text; the cover's share of the site grid is the part's own variable. */
 	.book__inner {
-		--book-split: 4;
+		--book-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -137,13 +142,6 @@
 	:where(.book__figure) :global(.book__cover:where(.so-img)) {
 		outline: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		outline-offset: -1px;
-	}
-	:where(.book__figure--empty) :global(.book__cover) {
-		height: 100%;
-		align-content: center;
-	}
-	.book__figure--empty {
-		aspect-ratio: 2 / 3;
 	}
 
 	.book__content {
@@ -167,7 +165,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-muted);
+		color: var(--so-color-brand);
 	}
 	:where(.book--tone-inverse) .book__eyebrow {
 		color: var(--so-color-accent);
@@ -196,7 +194,7 @@
 	}
 	/* The description is SoRichText's element: reached through :global() from the content column that holds it. */
 	:where(.book__content) :global(.book__body) {
-		max-width: 36em;
+		max-width: 32em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -211,6 +209,8 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
 		font-variant-numeric: tabular-nums;
 		color: var(--so-color-muted);
 	}
@@ -231,7 +231,10 @@
 		overflow-wrap: anywhere;
 	}
 	.book__fact-value {
-		font-weight: var(--so-text-h3-weight);
+		color: var(--so-color-text);
+	}
+	:where(.book--tone-inverse) .book__fact-value {
+		color: var(--so-color-on-inverse);
 	}
 
 	/* The primary action, then the retailer group under it: one outline button each, all the same width. */
@@ -281,40 +284,37 @@
 
 	/*
 	 * On a phone the cover sits beside the kicker and title, a third of the width, so the book is named in the first
-	 * screen; the subtitle, description, facts and buying links run the full width under them. Each is placed by name:
+	 * screen, the two centred on the cover's height so the title stays close to the subtitle under it; the subtitle, description, facts and buying links run the full width under them. Each is placed by name:
 	 * the description is the rich-text runtime's element, reached through :global().
 	 */
 	@media (max-width: 767.98px) {
-		.book__inner {
+		:where(.book--covered) .book__inner {
 			display: grid;
 			grid-template-columns: minmax(6.5rem, 36%) minmax(0, 1fr);
-			grid-template-rows: auto 1fr;
+			grid-template-rows: 1fr auto auto 1fr;
 			column-gap: var(--so-space-md);
 			row-gap: var(--so-space-sm);
 			align-items: start;
 		}
 		.book__figure {
 			grid-column: 1;
-			grid-row: 1 / span 2;
+			grid-row: 1 / span 4;
 			max-width: none;
 		}
-		.book__content,
-		.book__head {
+		:where(.book--covered) :is(.book__content, .book__head) {
 			display: contents;
 		}
-		.book__eyebrow {
-			grid-column: 2;
-			grid-row: 1;
-			margin: 0;
-		}
-		.book__heading {
+		:where(.book--covered) .book__eyebrow {
 			grid-column: 2;
 			grid-row: 2;
+			margin: 0;
 		}
-		.book__subtitle,
-		.book__facts,
-		.book__buy,
-		:where(.book__content) > :global(.book__body) {
+		:where(.book--covered) .book__heading {
+			grid-column: 2;
+			grid-row: 3;
+		}
+		:where(.book--covered) :is(.book__subtitle, .book__facts, .book__buy),
+		:where(.book--covered .book__content) > :global(.book__body) {
 			grid-column: 1 / -1;
 			margin-block-start: var(--so-space-md);
 		}
@@ -322,15 +322,15 @@
 			width: 100%;
 			max-width: none;
 		}
-		/* With no kicker, the title takes the first row beside the cover. */
-		.book__heading:where(:first-child) {
-			grid-row: 1 / span 2;
+		/* With no kicker, the title takes both middle rows beside the cover. */
+		:where(.book--covered) .book__heading:where(:first-child) {
+			grid-row: 2 / span 2;
 		}
 	}
 
 	/* From a tablet up the cover and the text sit side by side on the site's grid, the cover on its share of it. */
 	@media (min-width: 768px) {
-		.book__inner {
+		:where(.book--covered) .book__inner {
 			--book-columns: max(2, var(--so-grid-columns));
 			--book-span: round(max(1, min(var(--book-columns) - 1, var(--book-columns) * var(--book-split) / 12)), 1);
 			--book-line: calc(var(--book-span) + 1);

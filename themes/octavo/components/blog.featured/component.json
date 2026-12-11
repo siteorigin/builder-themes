@@ -340,12 +340,16 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the cover takes beside the text in the Image left layout, from tablet up; the text takes the rest.",
-					"min": 4,
+					"description": "How many of twelve columns the picture takes beside the text in the Image left layout, from a tablet up; the text takes the rest. Left unset, a landscape cover takes half and square art three, which puts the story on the column seam the headed bands below start on.",
+					"min": 2,
 					"max": 8,
 					"step": 1,
 					"default": 6,
 					"presets": [
+						{
+							"value": 3,
+							"label": "Square art on the seam"
+						},
 						{
 							"value": 5,
 							"label": "Wide text"
@@ -457,6 +461,19 @@
 				},
 				"standard": {
 					"label": "Standard"
+				}
+			}
+		},
+		"picture": {
+			"label": "Picture",
+			"prop": "variant_picture",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape cover"
+				},
+				"square": {
+					"label": "Square art"
 				}
 			}
 		}

@@ -142,10 +142,11 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
+	/* The button and the text link share a baseline, so the link's words sit level with the button's label. */
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: baseline;
 		gap: var(--so-space-md) var(--so-space-lg);
 		margin-block-start: var(--so-space-lg);
 	}
@@ -167,14 +168,15 @@
 	}
 
 	/*
-	 * Deck beside: the deck, actions and note take the last third of the site grid's columns (four of twelve), the
-	 * headline everything before them but one empty column, so a site of eight or sixteen columns keeps the same
-	 * proportions. Stacked below desktop.
+	 * Deck beside: the deck, actions and note take the second half of the site grid's columns, the headline the first
+	 * half but one empty column, so the deck stays close to the words it follows and a site of eight or sixteen columns
+	 * keeps the same proportions. The headline and the deck start on the same row, under the kicker when there is one.
+	 * Stacked below desktop.
 	 */
 	@media (min-width: 1024px) {
 		:where(.hero--layout-start) .hero__content {
 			--hero-columns: max(4, var(--so-grid-columns));
-			--hero-deck: calc(var(--hero-columns) - round(var(--hero-columns) / 3, 1) + 1);
+			--hero-deck: calc(round(var(--hero-columns) / 2, 1) + 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
@@ -183,7 +185,7 @@
 		}
 		:where(.hero--layout-start) .hero__heading {
 			grid-column: 1 / calc(var(--hero-deck) - 1);
-			grid-row: 2 / span 3;
+			grid-row: span 3;
 		}
 		:where(.hero--layout-start) :is(.hero__lead, .hero__actions, .hero__note) {
 			grid-column: var(--hero-deck) / -1;

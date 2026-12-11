@@ -2,7 +2,7 @@
 	"componentId": "edition.preview",
 	"contractVersion": 1,
 	"name": "Edition preview",
-	"description": "A framed sample edition of a newsletter: a masthead line with the issue and date, the headline, a deck and an excerpt set in the reading serif, then a link to the full edition. Use it on a newsletter's home or subscribe page to show what a subscriber gets before asking for an address.",
+	"description": "A sample edition of a newsletter: its folio (kicker, issue and date), the headline, a deck and an excerpt set in the reading serif, then a link to the full edition. Open sets it as a page of the site, the folio in the start rail and the text from the column seam; Sheet frames it as a paper specimen. Use it on a newsletter's home or subscribe page to show what a subscriber gets before asking for an address.",
 	"category": "content",
 	"tags": [
 		"newsletter",
@@ -322,12 +322,11 @@
 					{
 						"tag": "article",
 						"classes": [
-							"edition__sheet",
-							"so-surface"
+							"edition__sheet"
 						],
 						"part": "sheet",
 						"rules": {
-							"base": {
+							"layout-sheet": {
 								"background": {
 									"token": "color.surface"
 								},
@@ -572,6 +571,19 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "open",
+			"options": {
+				"open": {
+					"label": "Open page"
+				},
+				"sheet": {
+					"label": "Framed sheet"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",

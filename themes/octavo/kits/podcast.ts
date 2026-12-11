@@ -38,11 +38,11 @@ export const PODCAST_KIT: SiteKit = siteKit(
         b.place('blog.featured', {
           collection: '@collection:episodes',
           eyebrow: 'A podcast',
-          heading: 'Conversations about how people keep their notes',
+          heading: 'How people keep their notes',
           headingLevel: 'h1',
-          lead: 'Each episode, one guest opens a notebook, a drawer or a folder and talks us through it. This is the newest.',
+          lead: '',
           readMoreLabel: 'Read the episode notes'
-        }, { variant: { layout: 'image-left' } }),
+        }, { variant: { layout: 'image-left', picture: 'square' } }),
         b.place('nav.topics', { label: 'Browse by topic', links: topics, allLabel: 'All episodes', allLink: collectionLink('episodes') }),
         b.place('blog.posts', { collection: '@collection:episodes', heading: 'Earlier episodes', eyebrow: '', count: 5, skip: 1, showAuthor: false }, { variant: { layout: 'rows', tone: 'muted', thumbnail: 'square' } }),
         b.place('content.media', {
@@ -112,7 +112,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
     collections: PODCAST_COLLECTIONS
   },
   {
-    header: (b) => masthead(b, { links: [navLink('n1', 'Episodes', collectionLink('episodes')), navLink('n2', 'Guests', collectionLink('guests')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Contact', pageLink('contact'))], ctaLabel: 'Episode notes', ctaLink: pageLink('listen') }),
+    header: (b) => masthead(b, { links: [navLink('n1', 'Episodes', collectionLink('episodes')), navLink('n2', 'Guests', collectionLink('guests')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Listen', pageLink('listen')), navLink('n5', 'Contact', pageLink('contact'))] }),
     footer: (b) => colophon(b, { tagline: 'Conversations about how people keep their notes. A fictional show for this sample kit.', linksHeading: 'The show', links2Heading: '', links: [
       { id: 'f1', label: 'Episodes', link: collectionLink('episodes'), column: '1' },
       { id: 'f2', label: 'Guests', link: collectionLink('guests'), column: '1' },

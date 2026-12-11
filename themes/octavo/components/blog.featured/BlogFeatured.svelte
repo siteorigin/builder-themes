@@ -26,6 +26,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'image-left',
+		variant_picture = 'landscape',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,6 +35,7 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
 	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
 	const headed = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** The story's headline sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
@@ -41,7 +43,7 @@
 </script>
 
 <section
-	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, headed && 'featured-post--headed', so_o?.root, className]}
+	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, `featured-post--picture-${variant_picture}`, headed && 'featured-post--headed', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['featured-post__inner', so_o?.container]}>
@@ -59,11 +61,11 @@
 			{@const dated = has(item.dateLabel)}
 			{@const authored = has(item.byline)}
 			<article class={['featured-post__card', picture && 'featured-post__card--pictured', so_o?.card]}>
-				{#if picture}<SoImage image={item.image} sizes="(min-width: 48rem) 50vw, 100vw" class={['featured-post__image', so_o?.cardImage]} />{/if}
+				{#if picture}<SoImage image={item.image} sizes={variant_picture === 'square' ? '(min-width: 48rem) 25vw, 20rem' : '(min-width: 48rem) 50vw, 100vw'} class={['featured-post__image', so_o?.cardImage]} />{/if}
 				<div class={['featured-post__body', so_o?.cardBody]}>
 					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 					<svelte:element this={itemHeading} class="featured-post__headline">
-						<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+						<SoLink link={item.pageLink} appearance="plain" aria-describedby={has(readMoreLabel) ? `${uid}-more-${item.id}` : undefined} class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
 					</svelte:element>
 					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
 					{#if dated || authored}
@@ -75,7 +77,7 @@
 						</p>
 					{/if}
 					{#if has(readMoreLabel)}
-						<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class="featured-post__more">{readMoreLabel}</SoLink>
+						<span id="{uid}-more-{item.id}" class="so-btn so-btn--text featured-post__more">{readMoreLabel}</span>
 					{/if}
 				</div>
 			</article>
@@ -157,11 +159,12 @@
 	}
 
 	/*
-	 * The story. The card's own variable is the share of twelve the cover takes beside the text from tablet up; a story
-	 * with no picture is a column of type under a rule (strong when nothing else above it is, a hairline when the head is).
+	 * The story. The card's own variable, --featured-split, is the share of twelve the picture takes beside the text from
+	 * tablet up, set only by the author; unset, each format's default (--featured-default) stands in. A story with no
+	 * picture is a column of type under a rule (strong when nothing else above it is, a hairline when the head is).
 	 */
 	.featured-post__card {
-		--featured-split: 6;
+		--featured-default: 6;
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -186,6 +189,15 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
+	}
+	/* Square art's own default share: three of twelve columns, the start rail. */
+	.featured-post__card:where(.featured-post--picture-square .featured-post__card) {
+		--featured-default: 3;
+	}
+	/* Square art keeps its own shape, and on a narrow screen a size that leaves the story in view. */
+	:where(.featured-post--picture-square .featured-post__card) :global(.featured-post__image) {
+		aspect-ratio: 1;
+		max-inline-size: 15rem;
 	}
 
 	.featured-post__headline {
@@ -214,13 +226,21 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
-	/* The optional cue under the byline: the card's link already covers it, so it only says where the click goes. */
-	:where(.featured-post__card) :global(.featured-post__more) {
+	/*
+	 * The optional cue under the byline: words, not a second link. The headline's link stretches over the whole card
+	 * and names the cue as its description, so the story is one stop for the keyboard and one target for the pointer;
+	 * the cue answers that link's hover and keyboard focus.
+	 */
+	.featured-post__more {
 		align-self: start;
-		position: relative;
 		display: inline-flex;
 		align-items: center;
 		min-block-size: 2.75rem;
+	}
+	.featured-post__more:where(.featured-post__card:has(:focus-visible) .featured-post__more) {
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.16em;
 	}
 	.featured-post__meta {
 		display: flex;
@@ -245,6 +265,11 @@
 	}
 
 	@media (hover: hover) {
+		.featured-post__more:where(.featured-post__card:hover .featured-post__more) {
+			text-decoration: underline;
+			text-decoration-thickness: max(1px, 0.0625em);
+			text-underline-offset: 0.16em;
+		}
 		:where(.featured-post__card:hover) :global(.featured-post__title) {
 			text-decoration: underline;
 			text-decoration-thickness: max(1px, 0.0625em);
@@ -252,30 +277,67 @@
 		}
 	}
 
-	/* Narrower than that, Image left puts the story's headline, deck and cue first and its picture after them. */
+	/*
+	 * Narrower than the side-by-side layout, Image left puts the story's headline, deck and cue first and its picture
+	 * after them: a cover below 48 rem, square art below 42 rem (a tablet already has room for the art beside it).
+	 */
 	@container featured (max-width: 47.99rem) {
-		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image) {
+		:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card) :global(.featured-post__image) {
+			order: 1;
+		}
+	}
+	@container featured (max-width: 41.99rem) {
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card) :global(.featured-post__image) {
 			order: 1;
 		}
 	}
 
-	/* From tablet up, Image left puts the cover and the text side by side; the byline stays under the deck it belongs to. */
+	/*
+	 * Square art from 42 rem: the art on the card's own share of the site's columns (the split handle's; three of twelve,
+	 * the start rail, unless set), the story from the column line beside it, by default the seam.
+	 */
+	@container featured (min-width: 42rem) {
+		.featured-post__card:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) {
+			--featured-columns: max(2, var(--so-grid-columns));
+			--featured-span: round(max(1, min(var(--featured-columns) - 1, var(--featured-columns) * var(--featured-split, var(--featured-default)) / 12)), 1);
+			display: grid;
+			grid-template-columns: repeat(var(--featured-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :global(.featured-post__image) {
+			grid-row: 1;
+			grid-column: 1 / span var(--featured-span);
+			max-inline-size: none;
+		}
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) > .featured-post__body {
+			grid-row: 1;
+			grid-column: calc(var(--featured-span) + 1) / -1;
+		}
+	}
+
+	/*
+	 * From 48 rem, Image left puts a cover and the text side by side on the site's columns and gutter, the cover on the
+	 * card's own share of them (half by default). The byline stays under the deck it belongs to.
+	 */
 	@container featured (min-width: 48rem) {
-		.featured-post__card:where(.featured-post--layout-image-left .featured-post__card--pictured) {
-			display: flex;
-			column-gap: var(--so-space-xl);
-			align-items: stretch;
+		.featured-post__card:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card--pictured) {
+			--featured-columns: max(2, var(--so-grid-columns));
+			--featured-span: round(max(1, min(var(--featured-columns) - 1, var(--featured-columns) * var(--featured-split, var(--featured-default)) / 12)), 1);
+			display: grid;
+			grid-template-columns: repeat(var(--featured-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
 		}
-		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image) {
-			flex: 0 0 calc((100% - var(--so-space-xl)) * var(--featured-split) / 12);
-			min-width: 0;
-			align-self: flex-start;
+		:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card--pictured) :global(.featured-post__image) {
+			grid-row: 1;
+			grid-column: 1 / span var(--featured-span);
 		}
-		:where(.featured-post--layout-image-left .featured-post__card > .featured-post__body) {
-			flex: 1 1 0;
-			min-width: 0;
+		:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card--pictured) > .featured-post__body {
+			grid-row: 1;
+			grid-column: calc(var(--featured-span) + 1) / -1;
 		}
-		/* A story with no picture: the headline at the start, its deck and byline at the end, under the rule. */
+		/* A story with no picture: the headline at the start, its deck, byline and cue together at the end, under the rule. */
 		.featured-post__body:where(.featured-post__card:not(.featured-post__card--pictured) > .featured-post__body) {
 			display: grid;
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -288,9 +350,9 @@
 		}
 		.featured-post__headline:where(.featured-post__card:not(.featured-post__card--pictured) .featured-post__headline) {
 			grid-column: 1;
-			grid-row: span 2;
+			grid-row: span 3;
 		}
-		:where(.featured-post__card:not(.featured-post__card--pictured)) :is(.featured-post__text, .featured-post__meta) {
+		:where(.featured-post__card:not(.featured-post__card--pictured)) :is(.featured-post__text, .featured-post__meta, .featured-post__more) {
 			grid-column: 2;
 		}
 	}

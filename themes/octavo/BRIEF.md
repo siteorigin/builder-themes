@@ -39,7 +39,7 @@ cards, clickbait density.
 | Navigation is architectural: 5 to 7 items, themes/tags above content, search that is real | Compact masthead, `nav.topics` strip that wraps (never a hidden swipe rail), search only through the Builder's `site.search` | A fake search field |
 | Warm cream grounds, flat sharp edges, serif for reading, sans or mono for metadata; rounded shadow cards, gradients and glass read as early-2020s | Paper `#fffdf7`, 1 to 2 px corners, 1 px rules, Inter metadata | Shadows, gradients, pills, blur |
 | Reading: 60 to 75 characters, 18 to 21 px, line height 1.6 to 1.8, flush left, subheads in sans, one pull quote per 400 to 600 words, related reading after the article | Lora 19 px at 1.7; an entry page's whole column on one measure of about 68 characters (31 × the body size); sans subheads; related reading after the article | Sticky article header, sidebar over the text |
-| Newsletter sites show the promise, cadence and a real sample edition before asking, one field, honest button copy, an archive that needs no email | `edition.preview` (a framed sample edition), cadence stated in the promise, `block.signup` one field, archive route | Subscriber counts, reader quotes (no fabricated proof), pop-ups |
+| Newsletter sites show the promise, cadence and a real sample edition before asking, one field, honest button copy, an archive that needs no email | `edition.preview` (a sample edition, open or framed), cadence stated in the promise, `block.signup` one field, archive route | Subscriber counts, reader quotes (no fabricated proof), pop-ups |
 | Author sites: the book in the page body at trade proportion, excerpt, several retailers, an events list with date block and status, a living journal | `book.feature` (2:3 cover, facts list, retailer group), `content.schedule` as a date-block appearance list, an essays collection | Awards and review quotes (none supplied), a single store link, 3D covers |
 | Podcast sites: latest episode first, per-episode pages with notes, chapters, guests, transcript, 3 to 6 episodes then archive; platforms prominent but not all of them | Episode pages with show notes, transcript and guests; listening links limited to RSS and two platforms | A play button without a source, a link-in-bio page |
 | Metadata set small in muted sans with tabular figures, kickers as plain tracked text (no pills), bylines on one line with a separator, image-free cards held by rules and type | `text.small` / `text.eyebrow` tokens, byline `Name, date`, ruled story rows | Avatars in lists, coloured tag pills |
@@ -126,8 +126,8 @@ changed Octavo's ownership against Foundation, Bramwell, Mullion or Cruet.
   alone); no component in the scaffold is a content-navigation strip.
 - `book.feature`: a 2:3 cover, title, deck, description, a facts list (format, pages, imprint, date) and a retailer link
   group that is hidden when there are none; `content.media` has no facts or retailer group.
-- `edition.preview`: a framed sample edition (issue number, date, title, deck, excerpt) with a link to the full edition,
-  the newsletter's "show before ask" block.
+- `edition.preview`: a sample edition (issue number, date, title, deck, excerpt) with a link to the full edition, the
+  newsletter's "show before ask" block: open on the page by default, its folio in the start rail, or framed as a sheet.
 
 ## Kits
 

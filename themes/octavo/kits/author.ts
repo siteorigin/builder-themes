@@ -29,31 +29,30 @@ export const AUTHOR_KIT: SiteKit = siteKit(
         b.place('book.feature', {
           eyebrow: 'A new novel by Mara Linden',
           heading: 'The Salt Ledger',
+          headingLevel: 'h1',
           subtitle: 'A quiet novel about a family that keeps the tide tables for a small harbour, and the winter one of them stops.',
           cover: sampleImage('cover-salt-ledger', 'Cover of The Salt Ledger: a tidal flat with a small red boat'),
           facts: [
-            { id: 'f1', label: 'Format', value: 'Novel' },
+            { id: 'f1', label: 'Format', value: 'Hardback' },
             { id: 'f2', label: 'Pages', value: '288' },
             { id: 'f3', label: 'Imprint', value: 'Fictional Press (sample)' },
             { id: 'f4', label: 'Published', value: 'March 12, 2026' }
           ],
-          body: [
-            'When the keeper of a harbour’s tide tables leaves a single column blank, her brother and daughter must decide whether to fill it in, and what the harbour will do if they do not.'
-          ],
+          body: [],
           retailers: [],
-          actionLabel: 'See all the books',
-          actionLink: collectionLink('books')
+          actionLabel: 'Read an excerpt',
+          actionLink: { type: 'anchor', target: 'excerpt' }
         }),
-        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', count: 3, skip: 1, showExcerpt: true, showDate: true }, { variant: { layout: 'ledger', tone: 'muted' } }),
         b.place('content.text', {
           eyebrow: 'An excerpt',
-          heading: 'From The Salt Ledger',
+          heading: 'From the first chapter',
           body: [
             'The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice.',
             'She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather.',
             '*This is a sample excerpt for a fictional book.*'
           ]
-        }),
+        }, { anchor: 'excerpt', variant: { tone: 'muted' } }),
+        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', count: 3, skip: 1, showExcerpt: true, showDate: true }, { variant: { layout: 'ledger' } }),
         b.place('content.media', {
           eyebrow: 'The author',
           heading: 'About Mara',

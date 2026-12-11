@@ -2,7 +2,7 @@
 	"componentId": "book.feature",
 	"contractVersion": 1,
 	"name": "Book feature",
-	"description": "A book on the page: its cover shown whole at trade proportion beside its title, deck and description, a compact list of facts (format, pages, imprint, publication date), a primary action such as “Read an excerpt” and a uniform group of outline buttons, one for each retailer that has a link. With no cover a quiet frame stands in; with no retailer the group is left out. Use for an author's book page, a featured title or a publication's latest volume.",
+	"description": "A book on the page: its cover shown whole at trade proportion beside its title, deck and description, a compact list of facts (format, pages, imprint, publication date), a primary action such as “Read an excerpt” and a uniform group of outline buttons, one for each retailer that has a link. With no cover the entry stands on type alone from the start edge; with no retailer the group is left out. Use for an author's book page, a featured title or a publication's latest volume.",
 	"category": "content",
 	"tags": [
 		"book",
@@ -81,7 +81,7 @@
 				"alt": ""
 			},
 			"group": "Cover",
-			"description": "The book’s cover, shown whole in its own proportions (a trade cover is 2:3) and never cropped. Leave it empty and a quiet frame stands in its place."
+			"description": "The book’s cover, shown whole in its own proportions (a trade cover is 2:3) and never cropped. Leave it empty and the entry is set on type alone, from the start edge."
 		},
 		"body": {
 			"type": "richtext",
@@ -422,7 +422,7 @@
 											"base": {
 												"textStyle": "text.eyebrow",
 												"color": {
-													"token": "color.muted"
+													"token": "color.brand"
 												}
 											},
 											"tone-inverse": {
@@ -608,15 +608,15 @@
 					"css": "--book-split",
 					"kind": "number",
 					"label": "Cover width",
-					"description": "How many of twelve columns the cover takes beside the text, from tablet up; the text takes the rest.",
+					"description": "How many of twelve columns the cover takes beside the text, from tablet up; the text takes the rest. Three puts the text on the column seam the headed bands below start on.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
-					"default": 4,
+					"default": 3,
 					"presets": [
 						{
-							"value": 3,
-							"label": "Narrow cover"
+							"value": 4,
+							"label": "Medium cover"
 						},
 						{
 							"value": 5,

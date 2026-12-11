@@ -50,7 +50,7 @@ export const OCTAVO_EXAMPLES: AiExample[] = [
     id: 'sample-edition',
     componentId: 'edition.preview',
     keywords: ['newsletter', 'sample', 'edition', 'preview', 'issue', 'subscribe', 'email', 'read first'],
-    description: 'A framed sample edition of a newsletter shown before asking for an email address',
+    description: 'A sample edition of a newsletter shown before asking for an email address, set open on the page with its folio in the start rail',
     variants: { tone: 'muted' },
     props: { eyebrow: 'A sample edition', issue: 'No. 12', date: '14 November 2026', heading: 'Six questions before you sign a contract', lead: 'What to ask, and in what order.', actionLabel: 'Read the full edition', actionLink: '/editions/' }
   },

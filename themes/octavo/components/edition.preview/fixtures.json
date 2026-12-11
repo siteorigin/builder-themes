@@ -18,6 +18,19 @@
 			"note": "Useful on Fridays arrives once a week and takes about five minutes to read."
 		}
 	},
+	"sheet": {
+		"props": {
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			},
+			"note": "Useful on Fridays arrives once a week and takes about five minutes to read."
+		},
+		"variants": {
+			"layout": "sheet"
+		}
+	},
 	"soft": {
 		"props": {
 			"actionLabel": "Read the full edition",

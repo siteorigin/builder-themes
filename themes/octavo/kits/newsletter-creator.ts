@@ -32,13 +32,13 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
         b.place('hero.centered', {
           eyebrow: 'Everyday tools and small money',
           heading: 'Three small, useful things, every Friday',
-          lead: 'One short email a week. The start of a recent edition, on reading a lease, is just below: read it and decide whether it is for you.',
-          primaryLabel: '',
-          primaryLink: pageLink('subscribe'),
-          secondaryLabel: 'Read the archive',
-          secondaryLink: collectionLink('editions'),
+          lead: 'A short email about what is worth buying, keeping or reading twice.',
+          primaryLabel: 'Read the sample',
+          primaryLink: { type: 'anchor', target: 'sample' },
+          secondaryLabel: '',
+          secondaryLink: null,
           note: 'Written by Iris Vane. Free, and you can leave whenever you like.'
-        }, { variant: { layout: 'start' } }),
+        }),
         b.place('edition.preview', {
           eyebrow: 'A sample edition',
           issue: 'No. 31',
@@ -63,7 +63,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Browse every edition',
           actionLink: collectionLink('editions')
-        }, { variant: { tone: 'muted' } }),
+        }, { anchor: 'sample' }),
         signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week. It contains three short items and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'inverse'),
         b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 4, skip: 1, showExcerpt: true, showAuthor: false }, { variant: { layout: 'ledger' } }),
         b.place('content.text', {
@@ -105,7 +105,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
     collections: NEWSLETTER_COLLECTIONS
   },
   {
-    header: (b) => masthead(b, { links: [navLink('n1', 'Archive', collectionLink('editions')), navLink('n2', 'About', pageLink('about'))], ctaLabel: 'Subscribe', ctaLink: pageLink('subscribe') }),
+    header: (b) => masthead(b, { links: [navLink('n1', 'Archive', collectionLink('editions')), navLink('n2', 'About', pageLink('about')), navLink('n3', 'Subscribe', pageLink('subscribe'))] }),
     footer: (b) => colophon(b, { tagline: 'A short weekly note of small, useful things.', linksHeading: 'Read', links2Heading: '', links: [
       { id: 'f1', label: 'Archive', link: collectionLink('editions'), column: '1' },
       { id: 'f2', label: 'About', link: pageLink('about'), column: '1' },
