@@ -6,8 +6,9 @@
 	 * over value, cells parted by hairlines, stacked as rows on a phone; a fact with no value is left out. The
 	 * copy always comes first in the markup, so a phone reads the statement and the action before the picture, and
 	 * Image first only swaps the columns from desktop up. With no picture the section does not leave an empty frame:
-	 * it becomes a type-first statement across the page, the same words on the same grid. The copy takes the share of
-	 * twelve columns its split sets beside the picture.
+	 * it becomes a type-first statement across the page, the same words on the same grid, and its facts come straight
+	 * after the heading (beside the statement from desktop up), so a phone reads when and where on the first screen.
+	 * The copy takes the share of twelve columns its split sets beside the picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -72,8 +73,20 @@
 						class={['hero__heading', so_o?.heading]}
 					>{heading}</svelte:element>
 				{/if}
+				<!-- Type-first, the facts are the event's card: they follow the statement straight away, so a phone reads
+				     when and where before the supporting sentence (from desktop they sit in their own rail either way). -->
+				{#if factRows.length && !pictured}
+					<dl class={['hero__facts', so_o?.facts]}>
+						{#each factRows as fact (fact.id)}
+							<div class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+								<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
+								<dd data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if factRows.length}
+				{#if factRows.length && pictured}
 					<dl class={['hero__facts', so_o?.facts]}>
 						{#each factRows as fact (fact.id)}
 							<div class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
@@ -313,6 +326,20 @@
 	}
 	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
 		background: color-mix(in srgb, currentColor 4%, transparent);
+	}
+
+	/* Type-first and stacked, the facts are the heading's own card, a step closer than the lead would sit, and the
+	   supporting sentence follows them at that step, so the actions reach the first screen of a phone. */
+	@media (max-width: 1023.98px) {
+		.hero__facts:where(.hero--type .hero__heading + *) {
+			margin-block-start: var(--so-space-md);
+		}
+		.hero__lead:where(.hero--type .hero__facts + *) {
+			margin-block-start: var(--so-space-md);
+		}
+		.hero__actions:where(.hero--type .hero__lead + *) {
+			margin-block-start: var(--so-space-md);
+		}
 	}
 
 	/* No picture: the copy is a statement across the page, the heading held to a line length that reads. */

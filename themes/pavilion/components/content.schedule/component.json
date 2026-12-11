@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time, a title, optional details and place, grouped under day headings, in the order the author sets.",
+	"description": "An event's running order: each item with its time and length, a label such as its track, a title that can link to the item's page, who leads it, its place and details, grouped under day headings in the order the author sets. Days can sit side by side, and the list can be connected to a collection of dated entries.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -18,7 +18,11 @@
 		"wedding",
 		"festival",
 		"workshop",
-		"times"
+		"times",
+		"sessions",
+		"tracks",
+		"two days",
+		"at a glance"
 	],
 	"icon": "calendar-clock",
 	"properties": {
@@ -85,15 +89,27 @@
 					"type": "string",
 					"label": "Day",
 					"default": "",
-					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading. A date and time written out, the same as the time, is shown as its date alone."
 				},
 				"time": {
 					"type": "string",
 					"label": "Time or time range",
 					"default": "9:30",
-					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
+					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening. When the day and the time are both one date and time written out (a list connected to dated entries, \"March 18, 2027 at 9:30 AM\" in each), the date is the day's heading and the row shows the time of day.",
 					"sampleDefault": true,
 					"required": true
+				},
+				"length": {
+					"type": "string",
+					"label": "Length",
+					"default": "",
+					"description": "How long it runs, such as 45 minutes. Shown under the time. Leave it empty to show none."
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "",
+					"description": "A short label above the title, such as the track or the kind of session. Words, never a colour alone."
 				},
 				"title": {
 					"type": "string",
@@ -101,6 +117,21 @@
 					"default": "Session title",
 					"required": true,
 					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "The item's own page, such as a session's. The title becomes the link."
+				},
+				"people": {
+					"type": "string",
+					"label": "People",
+					"default": "",
+					"description": "Who leads it, such as the speakers' names. Leave it empty to show none."
 				},
 				"details": {
 					"type": "string",
@@ -190,7 +221,10 @@
 		"heading",
 		"lead",
 		"items.time",
+		"items.length",
+		"items.label",
 		"items.title",
+		"items.people",
 		"items.details",
 		"items.place",
 		"actionLabel"
@@ -301,9 +335,33 @@
 				"color"
 			]
 		},
+		"length": {
+			"nodeId": "length",
+			"label": "Lengths",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"title": {
 			"nodeId": "title",
 			"label": "Item titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"people": {
+			"nodeId": "people",
+			"label": "People",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -370,6 +428,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "list",
+			"options": {
+				"list": {
+					"label": "One day under another"
+				},
+				"days": {
+					"label": "Days side by side"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -394,6 +465,61 @@
 						"title": "Improvers",
 						"details": "",
 						"place": "Studio 2"
+					}
+				]
+			}
+		},
+		{
+			"description": "A conference's sessions: each with its track, room and length, its title linking to the session's page (set Layout to Days side by side for two days at a glance)",
+			"props": {
+				"eyebrow": "Programme",
+				"heading": "Two days at a glance",
+				"lead": "All times are local time at the venue.",
+				"items": [
+					{
+						"id": "a",
+						"day": "Thursday 18 March",
+						"time": "9:30",
+						"length": "45 minutes",
+						"label": "Community practice",
+						"title": "Opening keynote",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"people": "",
+						"details": "",
+						"place": "Main hall"
+					},
+					{
+						"id": "b",
+						"day": "Thursday 18 March",
+						"time": "11:15",
+						"length": "60 minutes",
+						"label": "Shared spaces",
+						"title": "Designing a public room",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"people": "",
+						"details": "",
+						"place": "Lecture room"
+					},
+					{
+						"id": "c",
+						"day": "Friday 19 March",
+						"time": "9:45",
+						"length": "60 minutes",
+						"label": "Shared spaces",
+						"title": "Keeping a venue accessible",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"people": "",
+						"details": "",
+						"place": "Lecture room"
 					}
 				]
 			}

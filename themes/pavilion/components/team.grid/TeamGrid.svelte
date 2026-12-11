@@ -256,10 +256,17 @@
 			align-content: center;
 		}
 	}
+	/* A linked name is underlined at rest, quietly, so a touch screen shows which people have a page; the hover darkens
+	   the line over the whole card the link covers. */
+	:where(.team__name) :global(a.team__link) {
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+	}
 	@media (hover: hover) {
 		:where(.team__member--linked:hover) :global(a.team__link) {
-			text-decoration: underline;
-			text-underline-offset: 4px;
+			text-decoration-color: currentColor;
 		}
 	}
 

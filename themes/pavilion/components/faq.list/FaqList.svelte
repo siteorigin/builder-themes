@@ -195,11 +195,6 @@
 			text-underline-offset: 4px;
 		}
 	}
-	@media (prefers-reduced-motion: no-preference) {
-		.faq__summary::after {
-			transition: background-size 160ms cubic-bezier(0.2, 0, 0, 1);
-		}
-	}
 
 	.faq__answer {
 		max-width: 62ch;

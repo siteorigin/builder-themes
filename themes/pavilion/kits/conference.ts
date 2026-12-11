@@ -4,7 +4,7 @@
  * connects, so the Register page says so honestly and keeps the programme, venue and contact pages complete.
  *
  * Route plan
- *   /                          Home (kit page): hero, facts panel, programme highlights, tracks, speakers, venue, FAQs, closing band
+ *   /                          Home (kit page): hero and its facts, both days at a glance, tracks, speakers, venue, FAQs, closing band
  *   /programme/                the sessions collection's index (conference-programme), every session by start time
  *   /programme/<slug>/         a session (conference-session): facts panel, speaker links, description, Register
  *   /programme/category/<id>/  one track's sessions (the same layout; the term archive of "categories")
@@ -54,11 +54,28 @@ const SESSIONS = '@collection:sessions';
 
 const trackLink = (term: string) => ({ type: 'collection', target: SESSIONS, term: { taxonomy: 'categories', id: term } });
 
+/**
+ * How to register, with its next steps as links: the Register page (from Home; on the Register page itself the answer
+ * names it) and the organisers, true before the ticketing link is added and after.
+ */
+const registerAnswer = (fromRegister: boolean) => [
+  {
+    type: 'p',
+    spans: [
+      { text: 'Tickets are sold through an external ticketing provider, and ' },
+      fromRegister ? { text: 'this page' } : { text: 'the Register page', link: pageLink('register') },
+      { text: ' has its link once the organisers confirm it. Until then, ' },
+      { text: 'write to the organisers', link: pageLink('contact') },
+      { text: ' and we will tell you when booking opens.' }
+    ]
+  }
+];
+
 /** The forum's questions, shared by Home (all five) and Register (the ones about registering). */
 const FAQ = [
   {
     question: 'How do I register?',
-    answer: ['Registration goes through an external ticketing provider. The organisers add its link to the Register page once it is confirmed; until then, write to us and we will tell you when it opens.']
+    answer: registerAnswer(false)
   },
   {
     question: 'What do tickets cost?',
@@ -89,18 +106,33 @@ function connectSpeakers(b: ContentBuilder, id: string): string {
   (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
     people: {
       query: { collectionId: 'speakers', sort: [{ field: 'title', direction: 'asc' }] },
-      fields: { name: 'title', role: 'field.organisation', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' }
+      fields: { name: 'title', role: 'field.organisation', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' },
+      empty: 'Speakers are announced here as they are confirmed.'
     }
   };
   return id;
 }
 
-/** The programme highlights: the first sessions in time order, each row's date written from its start, with the time. */
+/**
+ * Both days at a glance: the sessions in time order, read from the sessions collection. The day and the time are both
+ * the session's start, which the schedule splits into the day's heading and the time of day, so a session moved to
+ * another day or hour moves here too. Each has its length, track, speakers and room, its title the link to its page.
+ */
 function connectSessions(b: ContentBuilder, id: string): string {
   (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
     items: {
-      query: { collectionId: 'sessions', sort: [{ field: 'field.start', direction: 'asc' }], limit: 4 },
-      fields: { pageLink: 'entryLink', title: 'title', date: 'field.start', dateLabel: 'field.start', byline: 'field.room', excerpt: 'excerpt', category: 'categories' }
+      query: { collectionId: 'sessions', sort: [{ field: 'field.start', direction: 'asc' }], limit: 24 },
+      fields: {
+        day: 'field.start',
+        time: 'field.start',
+        length: 'field.duration',
+        label: 'categories',
+        title: 'title',
+        link: 'entryLink',
+        people: 'field.speakers',
+        place: 'field.room'
+      },
+      empty: 'The programme is being put together. Sessions appear here as they are confirmed.'
     }
   };
   return id;
@@ -146,40 +178,41 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: two days of sessions on running shared places, in Alder Bridge.' }, (b) => [
-        // The forum's opening is type-first: no picture, the statement across the page and the three facts a visitor
-        // decides on (when, where, the time zone) in the ruled strip above Register. The hall's picture is the venue's.
+        // The forum's opening is type-first (the date range is joined across its dash, so it never breaks after it): no picture, the statement across the page and the three facts a visitor
+        // decides on (when, where, the time zone) as the event's card, straight after the heading on a phone. Booking is
+        // the provider's: the action leads to the registration details, and the note says where tickets are sold and
+        // where to look, true before and after the owner adds the provider's link. The hall's picture is the venue's.
         b.place('hero.split', {
           eyebrow: 'A two-day forum',
           heading: 'Two days on running places people share',
-          lead: '{siteName} is a small forum for people who run community halls, neighbourhood groups and local services: talks, workshops and time to talk.',
-          primaryLabel: 'Register',
+          lead: 'Talks and workshops for people who run halls, local groups and community services.',
+          primaryLabel: 'Registration details',
           primaryLink: pageLink('register'),
-          secondaryLabel: 'View the programme',
-          secondaryLink: collectionLink('sessions'),
+          secondaryLabel: 'See both days',
+          secondaryLink: { type: 'anchor', target: 'both-days' },
           facts: [
-            { label: 'When', value: DATE_RANGE },
+            { label: 'When', value: `Thursday and Friday, ${SHORT_RANGE.replace('–', '\u2060–\u2060')}` },
             { label: 'Where', value: 'The Quay Hall, Alder Bridge' },
-            { label: 'Sessions', value: `From 9:30 each day, ${ZONE}` }
+            { label: 'Time zone', value: ZONE }
           ],
-          note: '',
+          note: 'Tickets are sold through an external ticketing provider. The Register page has the latest on when booking opens.',
           image: { assetId: null, alt: '' }
         }),
-        // The highlights read each session's own start (date and time), room and track from the sessions collection, in
-        // time order: one source, so a moved session moves here too.
-        connectSessions(b, b.place('blog.posts', {
+        // The agenda leads the page: both days side by side, every session time first, from the sessions collection. The
+        // hero's second action jumps here (a phone reaches it a screen and more down); the full programme is below it.
+        connectSessions(b, b.place('content.schedule', {
           eyebrow: 'Programme',
-          heading: 'Programme highlights',
-          lead: `The first sessions of the forum. All times are ${ZONE}.`,
-          collection: '@collection:sessions',
-          count: 4,
-          showAuthor: true,
-          showReadMore: false
-        }, { variant: { layout: 'text' } })),
+          heading: 'Both days at a glance',
+          lead: `All times are ${ZONE}.`,
+          items: [],
+          actionLabel: 'See the full programme',
+          actionLink: collectionLink('sessions')
+        }, { anchor: 'both-days', variant: { tone: 'default', layout: 'days' } })),
         b.place(
           'routes.audience',
           {
             eyebrow: 'Two tracks',
-            heading: 'Choose the sessions that fit your work',
+            heading: 'Follow the track that fits your work',
             lead: 'Each track runs across both days, so you can follow one or move between them.',
             items: [
               {
@@ -195,19 +228,12 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
                 description: 'Designing, opening up and funding halls and rooms so more people can use them well.',
                 linkLabel: 'See the sessions',
                 link: trackLink('shared-spaces')
-              },
-              {
-                audience: 'Both tracks',
-                title: 'The people speaking',
-                description: 'Four practitioners from community venues, local groups and public services.',
-                linkLabel: 'Meet the speakers',
-                link: collectionLink('speakers')
               }
             ]
           },
           { variant: { tone: 'muted' } }
         ),
-        connectSpeakers(b, b.place('team.grid', { eyebrow: 'Speakers', heading: 'Who is speaking', lead: 'Each speaker has a page with their biography.' })),
+        connectSpeakers(b, b.place('team.grid', { eyebrow: 'Speakers', heading: 'Who is speaking', lead: 'Practitioners from community venues, local groups and public services. Each name opens their page.' })),
         b.place(
           'info.panel',
           {
@@ -232,8 +258,8 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           {
             eyebrow: DATE_RANGE,
             heading: 'Join us in Alder Bridge',
-            lead: 'Registration opens through our ticketing provider. Questions first? Write to the organisers.',
-            primaryLabel: 'Register',
+            lead: 'Tickets are sold through an external ticketing provider; the Register page has the latest. Questions first? Write to the organisers.',
+            primaryLabel: 'Registration details',
             primaryLink: pageLink('register'),
             secondaryLabel: 'Contact the organisers',
             secondaryLink: pageLink('contact')
@@ -376,7 +402,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'default', layout: 'media-end' } }
         ),
-        b.place('faq.list', { eyebrow: 'Questions', heading: 'About registering', lead: '', items: [FAQ[0], FAQ[1], FAQ[4]] }, { variant: { tone: 'muted' } })
+        b.place('faq.list', { eyebrow: 'Questions', heading: 'About registering', lead: '', items: [{ ...FAQ[0], answer: registerAnswer(true) }, FAQ[1], FAQ[4]] }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the organisers of {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to the organisers', lead: 'Questions about sessions, access, group bookings or when registration opens.' }),

@@ -149,16 +149,17 @@ export const PAVILION_EXAMPLES: AiExample[] = [
     id: 'schedule-conference-agenda',
     componentId: 'content.schedule',
     keywords: ['schedule', 'agenda', 'programme', 'program', 'timetable', 'conference', 'forum', 'sessions', 'talks', 'workshops', 'event', 'day', 'times', 'speakers'],
-    description: 'An agenda: each item a time or time range with a title, optional details and a room; give items a day to list them under day headings, in time order',
+    description: 'An agenda with the days side by side: each item a time with its length, a track label, a title, who leads it and a room; give items a day to list them under day headings, in time order',
+    variants: { layout: 'days' },
     props: {
       eyebrow: 'Programme',
       heading: 'Two days of sessions',
       lead: 'All talks are in the main hall unless a room is named.',
       items: [
         { day: 'Thursday', time: '09:00', title: 'Registration and coffee', place: 'Main entrance' },
-        { day: 'Thursday', time: '09:45–10:30', title: 'Opening session', details: 'A welcome and the plan for the two days.', place: 'Main hall' },
-        { day: 'Thursday', time: '11:00–12:30', title: 'Workshops', details: 'Choose one when you register.', place: 'Rooms 1 to 3' },
-        { day: 'Friday', time: '10:00–11:00', title: 'Panel: working across neighbourhoods', place: 'Main hall' },
+        { day: 'Thursday', time: '09:45', length: '45 minutes', title: 'Opening session', details: 'A welcome and the plan for the two days.', place: 'Main hall' },
+        { day: 'Thursday', time: '11:00', length: '90 minutes', label: 'Workshops', title: 'Small group workshops', details: 'Choose one when you register.', place: 'Rooms 1 to 3' },
+        { day: 'Friday', time: '10:00', length: '60 minutes', label: 'Panel', title: 'Working across neighbourhoods', place: 'Main hall' },
         { day: 'Friday', time: '15:30', title: 'Close' }
       ],
       actionLabel: 'Register',

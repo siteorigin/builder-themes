@@ -261,8 +261,6 @@
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.routes__arrow {
-		position: relative;
-		inset-inline-start: 0;
 		margin-inline-start: auto;
 		font-size: 1.375em;
 		line-height: 1;
@@ -281,18 +279,10 @@
 		:where(.routes__item--linked:hover) :global(.routes__route) {
 			background-color: var(--routes-cell-hover);
 		}
-		:where(.routes__item--linked:hover) .routes__arrow {
-			inset-inline-start: 3px;
-		}
 		:where(.routes__item--linked:hover) .routes__title {
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
 			text-underline-offset: 0.2em;
-		}
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.routes__arrow {
-			transition: inset-inline-start 160ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
 	/* The ring sits inside the cell, where the panel's clipping cannot cut it. */
