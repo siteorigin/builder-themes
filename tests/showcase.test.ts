@@ -10,7 +10,7 @@ import { sampleAssetId } from '@engine/theme-content';
 import { generateProject } from '@generator/index';
 import { defFile } from '@shared/component-paths';
 import { THEMES } from '@themes/index';
-import { HOME, MIXED_PAGE, firstFixture, mixedPlacements, showcasePages, showcaseState } from '../scripts/showcase-state';
+import { HOME, MIXED_PAGE, firstFixture, mixedPlacements, openingFixture, showcasePages, showcaseState } from '../scripts/showcase-state';
 import { packOf } from '../shared/release';
 
 // The packs as the showcase registers them: built in memory from this checkout, sample pictures listed.
@@ -64,20 +64,75 @@ function withPacks<T>(extra: ThemePack[], run: () => T): T {
 describe('the showcase', () => {
   it('shows one theme as before when no themes are mixed', () => {
     const state = showcaseState({ site: 'foundation', packs, fixture });
-    // Foundation's pages as the showcase has always made them (it puts nothing on More).
+    // Foundation's pages: the lead story, the issue archive and the search are on More, so Blog lists the writing alone.
     expect(showcasePages(state).map((p) => `${p.title} ${p.route}`)).toEqual([
       'Home /', 'Heroes /heroes/', 'Features /features/', 'Content /content/', 'Media /media/', 'Proof /proof/',
-      'Pricing /pricing/', 'Contact /contact/', 'Blog /blog/', 'Shop /shop/', 'Blocks /blocks/'
+      'Pricing /pricing/', 'Contact /contact/', 'Blog /blog/', 'Shop /shop/', 'Blocks /blocks/', 'More /more/'
     ]);
+    expect(sections(state, '/blog/')).toEqual(['foundation/blog.posts']);
+    // Shop: one product grid, which names the page and sorts its shelves; the departments as plates go to More.
+    expect(sections(state, '/shop/')).toEqual(['foundation/shop.product-grid']);
     expect(sections(state, '/')).toEqual(HOME.map((id) => `foundation/${id}`));
     expect(sections(state, '/heroes/')).toEqual(['hero.centered', 'hero.split', 'hero.screenshot', 'intro.page'].map((id) => `foundation/${id}`));
     // Every section the theme ships is on one of its pages.
-    const placed = new Set(state.site.pageOrder.slice(1).flatMap((id) => sections(state, state.pages[id].route)));
+    const named = (n: InstanceNode) => `${state.components[n.definitionId].provenance?.pack}/${state.components[n.definitionId].componentId}`;
+    const placed = new Set(state.site.pageOrder.slice(1).flatMap((id) => Object.values(state.pages[id].nodes).map((n) => named(n as InstanceNode))));
     for (const c of packs.find((p) => p.id === 'foundation')!.components) if (c.category !== 'shell') expect(placed).toContain(`foundation/${c.componentId}`);
+    // A block has no page margins or section padding of its own: each stands in a section, as an owner places it.
+    const blocks = pageAt(state, '/blocks/')!;
+    expect(blocks.rootIds.length).toBeGreaterThan(0);
+    for (const id of blocks.rootIds) {
+      const section = blocks.nodes[id] as InstanceNode;
+      expect(named(section)).toBe('foundation/layout.section');
+      expect(section.slots!.content.map((c) => named(blocks.nodes[c] as InstanceNode))).toEqual([expect.stringMatching(/^foundation\/block\./)]);
+    }
     // The header and footer link every page, in order.
-    for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell)).toEqual(state.site.pageOrder);
+    // The header links every page in order; the footer every page once, in its columns (REVIEW.md D61).
+    expect(menuTargets(state.site.shell.header!)).toEqual(state.site.pageOrder);
+    expect([...menuTargets(state.site.shell.footer!)].sort()).toEqual([...state.site.pageOrder].sort());
     const packsUsed = new Set(Object.values(state.components).map((d) => d.provenance?.pack));
     expect([...packsUsed]).toEqual(['foundation']);
+  });
+
+  it('ends Pricing with the call to action, opens Contact and Blog with the openings a theme wrote, and lists its default kit\'s writing', () => {
+    const opening = (pack: string, page: string) => openingFixture(process.cwd(), pack, page);
+    const plain = showcaseState({ site: 'foundation', packs, fixture, opening });
+    expect(sections(plain, '/pricing/').at(-1)).toBe('foundation/cta.banner');
+    // Foundation wrote no Contact opening: its Contact page is its contact sections alone.
+    expect(sections(plain, '/contact/').every((s) => s.startsWith('foundation/contact.'))).toBe(true);
+    const own = showcaseState({ site: 'broadsheet', packs, fixture, opening });
+    expect(sections(own, '/contact/')).toEqual(['broadsheet/intro.page', 'broadsheet/contact.details', 'broadsheet/contact.form']);
+    const head = pageAt(own, '/contact/')!.nodes[pageAt(own, '/contact/')!.rootIds[0]] as InstanceNode;
+    expect(head.props.heading).toBe(openingFixture(process.cwd(), 'broadsheet', 'contact')!.props.heading);
+    // Blog: the opening and one list of the default kit's writing, which the site now holds.
+    expect(sections(own, '/blog/')).toEqual(['broadsheet/intro.page', 'broadsheet/blog.posts']);
+    expect(Object.keys(own.collections)).toContain('essays');
+    expect(Object.keys(own.collections.essays.entries).length).toBeGreaterThan(3);
+    // Foundation's default kit has no collections: its site holds none.
+    expect(Object.keys(plain.collections)).toEqual([]);
+    // The Heroes page keeps the opening's first fixture.
+    expect(sections(own, '/heroes/')).toContain('broadsheet/intro.page');
+  });
+
+  it('opens on the default kit\'s front page for a theme whose kit has writing, its links kept to the showcase\'s pages (REVIEW.md D60)', () => {
+    const own = showcaseState({ site: 'broadsheet', packs, fixture });
+    expect(sections(own, '/')).toEqual(['blog.featured', 'blog.posts', 'blog.issues', 'layout.section', 'blog.posts', 'blog.posts', 'cta.banner'].map((id) => `broadsheet/${id}`));
+    // The kit's Subscribe page is not one of the showcase's: its button goes to Pricing, and no link points off the site.
+    const home = pageAt(own, '/')!;
+    const pages = JSON.stringify(home.nodes).match(/"type":"page","target":"[^"]+"/g) ?? [];
+    expect(pages.length).toBeGreaterThan(0);
+    for (const link of pages) expect(own.pages[JSON.parse(`{${link}}`).target], link).toBeDefined();
+    expect(JSON.stringify(home.nodes)).toContain(`"target":"${pageAt(own, '/pricing/')!.id}"`);
+    // The footer is the theme's whole footer: the kit's tagline and contact, the pages in two headed columns.
+    const footer = Object.values(own.site.shell.footer!.nodes).find((n) => n.kind === 'instance') as InstanceNode;
+    expect(footer.props).toMatchObject({ linksHeading: 'Pages', links2Heading: 'Sections' });
+    expect(footer.props.tagline).toMatch(/quarterly/);
+    expect((footer.props.contact as unknown[]).length).toBeGreaterThan(0);
+    const routeOf = (l: { link: { target: string } }) => own.pages[l.link.target].route;
+    const columns = (footer.props.links as Array<{ column: string; link: { target: string } }>).map((l) => `${l.column} ${routeOf(l)}`);
+    expect(columns.filter((c) => c.startsWith('1 ')).map((c) => c.slice(2))).toEqual(['/', '/pricing/', '/contact/', '/blog/', '/shop/']);
+    // A theme whose default kit has no writing or shop keeps the shared Home.
+    expect(sections(showcaseState({ site: 'foundation', packs, fixture }), '/')).toEqual(HOME.map((id) => `foundation/${id}`));
   });
 
   it('adds a Mixed page of both themes between the site theme’s hero and call to action, linked from the header and footer', () => {
@@ -98,7 +153,9 @@ describe('the showcase', () => {
     for (const id of state.site.pageOrder.slice(0, -1)) expect(sections(state, state.pages[id].route).every((s) => s.startsWith('foundation/'))).toBe(true);
     const mixedId = state.site.pageOrder.at(-1)!;
     expect(state.pages[mixedId].route).toBe(MIXED_PAGE.route);
-    for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell)).toEqual(state.site.pageOrder);
+    // The header links every page in order; the footer every page once, in its columns (REVIEW.md D61).
+    expect(menuTargets(state.site.shell.header!)).toEqual(state.site.pageOrder);
+    expect([...menuTargets(state.site.shell.footer!)].sort()).toEqual([...state.site.pageOrder].sort());
     // Each theme's sample pictures are recorded for its own sections.
     const media = (id: string) => packs.find((p) => p.id === id)!.media ?? [];
     for (const id of ['foundation', 'foundation-alt']) for (const m of media(id)) expect(state.assets.assets[sampleAssetId(id, m.id)]).toBeTruthy();

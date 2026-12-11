@@ -1,0 +1,1006 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"role": "Their role",
+					"bio": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Second person",
+					"role": "Their role",
+					"bio": "A sentence or two about the second person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third person",
+					"role": "Their role",
+					"bio": "A sentence or two about the third person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Fourth person",
+					"role": "Their role",
+					"bio": "A sentence or two about the fourth person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Fifth person",
+					"role": "Their role",
+					"bio": "A sentence or two about the fifth person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sixth person",
+					"role": "Their role",
+					"bio": "A sentence or two about the sixth person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Seventh person",
+					"role": "Their role",
+					"bio": "A sentence or two about the seventh person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Eighth person",
+					"role": "Their role",
+					"bio": "A sentence or two about the eighth person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "First person",
+					"role": "Their role",
+					"bio": "A sentence or two about the first person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"profile-links": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "First person",
+					"role": "Their role",
+					"bio": "A sentence or two about the first person.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first-person"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Second person",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second-person"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third person",
+					"role": "Their role",
+					"bio": "A sentence or two about the third person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"people": []
+		}
+	},
+	"portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "p-1",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "p-2",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"name": "Samuel Lane",
+					"role": "Partner, pensions and retirement income",
+					"principal": true,
+					"motto": "The best plan is the one you can still follow in twenty years.",
+					"bio": "Samuel helps business owners and employees turn pension savings into an income that lasts.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "p-3",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"name": "Mira Desai",
+					"role": "Partner, estates and family planning",
+					"principal": true,
+					"motto": "Most of my work is helping families talk to each other.",
+					"bio": "Mira plans with clients for what they will pass on, alongside their solicitors and accountants.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				},
+				{
+					"id": "p-4",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/4"
+					}
+				},
+				{
+					"id": "p-5",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"name": "Grace Adeyemi",
+					"role": "Financial planner, protection",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/5"
+					}
+				},
+				{
+					"id": "p-6",
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					},
+					"name": "Tomasz Nowak",
+					"role": "Senior paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-7",
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": ""
+					},
+					"name": "Fiona Calder",
+					"role": "Client services manager",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Hugo Ferreira",
+					"role": "Paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"portraits-sand": {
+		"props": {
+			"people": [
+				{
+					"id": "p-1",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "p-2",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"name": "Samuel Lane",
+					"role": "Partner, pensions and retirement income",
+					"principal": true,
+					"motto": "The best plan is the one you can still follow in twenty years.",
+					"bio": "Samuel helps business owners and employees turn pension savings into an income that lasts.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "p-3",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"name": "Mira Desai",
+					"role": "Partner, estates and family planning",
+					"principal": true,
+					"motto": "Most of my work is helping families talk to each other.",
+					"bio": "Mira plans with clients for what they will pass on, alongside their solicitors and accountants.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				},
+				{
+					"id": "p-4",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/4"
+					}
+				},
+				{
+					"id": "p-5",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"name": "Grace Adeyemi",
+					"role": "Financial planner, protection",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/5"
+					}
+				},
+				{
+					"id": "p-6",
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					},
+					"name": "Tomasz Nowak",
+					"role": "Senior paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-7",
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": ""
+					},
+					"name": "Fiona Calder",
+					"role": "Client services manager",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Hugo Ferreira",
+					"role": "Paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"roster": {
+		"props": {
+			"people": [
+				{
+					"id": "p-1",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "p-2",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"name": "Samuel Lane",
+					"role": "Partner, pensions and retirement income",
+					"principal": true,
+					"motto": "The best plan is the one you can still follow in twenty years.",
+					"bio": "Samuel helps business owners and employees turn pension savings into an income that lasts.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "p-3",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"name": "Mira Desai",
+					"role": "Partner, estates and family planning",
+					"principal": true,
+					"motto": "Most of my work is helping families talk to each other.",
+					"bio": "Mira plans with clients for what they will pass on, alongside their solicitors and accountants.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				},
+				{
+					"id": "p-4",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/4"
+					}
+				},
+				{
+					"id": "p-5",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"name": "Grace Adeyemi",
+					"role": "Financial planner, protection",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/5"
+					}
+				},
+				{
+					"id": "p-6",
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					},
+					"name": "Tomasz Nowak",
+					"role": "Senior paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-7",
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": ""
+					},
+					"name": "Fiona Calder",
+					"role": "Client services manager",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Hugo Ferreira",
+					"role": "Paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "roster"
+		}
+	},
+	"no-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "p-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "p-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Samuel Lane",
+					"role": "Partner, pensions and retirement income",
+					"principal": true,
+					"motto": "The best plan is the one you can still follow in twenty years.",
+					"bio": "Samuel helps business owners and employees turn pension savings into an income that lasts.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "p-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mira Desai",
+					"role": "Partner, estates and family planning",
+					"principal": true,
+					"motto": "Most of my work is helping families talk to each other.",
+					"bio": "Mira plans with clients for what they will pass on, alongside their solicitors and accountants.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				},
+				{
+					"id": "p-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/4"
+					}
+				},
+				{
+					"id": "p-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Grace Adeyemi",
+					"role": "Financial planner, protection",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/5"
+					}
+				},
+				{
+					"id": "p-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomasz Nowak",
+					"role": "Senior paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Fiona Calder",
+					"role": "Client services manager",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Hugo Ferreira",
+					"role": "Paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"mixed-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "p-1",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "p-2",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"name": "Samuel Lane",
+					"role": "Partner, pensions and retirement income",
+					"principal": true,
+					"motto": "The best plan is the one you can still follow in twenty years.",
+					"bio": "Samuel helps business owners and employees turn pension savings into an income that lasts.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "p-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mira Desai",
+					"role": "Partner, estates and family planning",
+					"principal": true,
+					"motto": "Most of my work is helping families talk to each other.",
+					"bio": "Mira plans with clients for what they will pass on, alongside their solicitors and accountants.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				},
+				{
+					"id": "p-4",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/4"
+					}
+				},
+				{
+					"id": "p-5",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"name": "Grace Adeyemi",
+					"role": "Financial planner, protection",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/5"
+					}
+				},
+				{
+					"id": "p-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomasz Nowak",
+					"role": "Senior paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-7",
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": ""
+					},
+					"name": "Fiona Calder",
+					"role": "Client services manager",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Hugo Ferreira",
+					"role": "Paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"four-principals": {
+		"props": {
+			"people": [
+				{
+					"id": "p-1",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "p-2",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"name": "Samuel Lane",
+					"role": "Partner, pensions and retirement income",
+					"principal": true,
+					"motto": "The best plan is the one you can still follow in twenty years.",
+					"bio": "Samuel helps business owners and employees turn pension savings into an income that lasts.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "p-3",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"name": "Mira Desai",
+					"role": "Partner, estates and family planning",
+					"principal": true,
+					"motto": "Most of my work is helping families talk to each other.",
+					"bio": "Mira plans with clients for what they will pass on, alongside their solicitors and accountants.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				},
+				{
+					"id": "p-4",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"principal": true,
+					"motto": "Most first meetings end with a list of questions, not products.",
+					"bio": "Owen works with clients in their forties and fifties planning the decade before they stop work.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/4"
+					}
+				},
+				{
+					"id": "p-5",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"name": "Grace Adeyemi",
+					"role": "Financial planner, protection",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/5"
+					}
+				},
+				{
+					"id": "p-6",
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					},
+					"name": "Tomasz Nowak",
+					"role": "Senior paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-7",
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": ""
+					},
+					"name": "Fiona Calder",
+					"role": "Client services manager",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Hugo Ferreira",
+					"role": "Paraplanner",
+					"principal": false,
+					"motto": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,311 @@
+{
+	"componentId": "shell.header",
+	"contractVersion": 1,
+	"name": "Header",
+	"description": "The site header: a regulatory bar on the deep ground (legal and registration wording, phone and email), then a quiet row with the serif wordmark, the navigation, an optional client-login link and one action. On phones the navigation and the bar fold into a menu.",
+	"category": "shell",
+	"tags": [
+		"header",
+		"navigation",
+		"menu",
+		"nav",
+		"logo",
+		"notice",
+		"announcement",
+		"search"
+	],
+	"icon": "panel-top",
+	"properties": {
+		"siteName": {
+			"type": "string",
+			"label": "Site name",
+			"default": "Harrow & Lane",
+			"sampleDefault": true
+		},
+		"logo": {
+			"type": "image",
+			"label": "Logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "With a logo, turn this off to show the logo alone."
+		},
+		"logoSize": {
+			"type": "enum",
+			"label": "Logo size",
+			"default": "medium",
+			"options": [
+				{
+					"value": "small",
+					"label": "Small"
+				},
+				{
+					"value": "medium",
+					"label": "Medium"
+				},
+				{
+					"value": "large",
+					"label": "Large"
+				}
+			],
+			"description": "How tall the logo shows: small for a wide wordmark, large for a compact mark."
+		},
+		"links": {
+			"type": "list",
+			"label": "Navigation",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Page",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"sub": {
+					"type": "boolean",
+					"label": "Show under the link above",
+					"default": false,
+					"description": "In the submenu of the nearest top-level link above."
+				}
+			},
+			"default": [],
+			"max": 40,
+			"maxTopLevel": 10,
+			"titleField": "label"
+		},
+		"ctaLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"ctaLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"ctaStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "secondary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"group": "Action"
+		},
+		"loginLabel": {
+			"type": "string",
+			"label": "Client login label",
+			"default": "",
+			"description": "A quiet link before the action, for clients who sign in to a portal elsewhere. Leave empty to hide it.",
+			"group": "Action"
+		},
+		"loginLink": {
+			"type": "link",
+			"label": "Client login link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"showSearch": {
+			"type": "boolean",
+			"label": "Show search",
+			"default": false,
+			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+		},
+		"regulatory": {
+			"type": "string",
+			"label": "Regulatory wording",
+			"default": "[Firm legal name] is authorised and regulated by [regulator]. Registration number [number].",
+			"multiline": true,
+			"description": "The firm's legal name, who regulates it and its registration number, as your regulator requires them. Shown in the bar above the header on wide screens and at the foot of the phone menu. Replace every bracketed part; leave empty to hide it.",
+			"group": "Regulatory bar"
+		},
+		"phone": {
+			"type": "string",
+			"label": "Phone",
+			"default": "",
+			"description": "Shown at the end of the bar and in the phone menu, and dialled when tapped.",
+			"group": "Regulatory bar"
+		},
+		"email": {
+			"type": "string",
+			"label": "Email",
+			"default": "",
+			"group": "Regulatory bar"
+		},
+		"callLabel": {
+			"type": "string",
+			"label": "Call link label",
+			"default": "Call",
+			"description": "On phones, a link beside the menu that dials the phone number. Leave empty to hide it.",
+			"group": "Regulatory bar"
+		},
+		"notice": {
+			"type": "string",
+			"label": "Notice text",
+			"default": "",
+			"maxLength": 160,
+			"description": "A sentence or two, shown in a bar above the header on every page that shows the header. Clear it to remove the notice and its link.",
+			"group": "Notice"
+		},
+		"noticeLabel": {
+			"type": "string",
+			"label": "Notice link label",
+			"default": "",
+			"maxLength": 40,
+			"group": "Notice"
+		},
+		"noticeLink": {
+			"type": "link",
+			"label": "Notice link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Notice"
+		},
+		"noticeEndDate": {
+			"type": "string",
+			"label": "End date",
+			"default": "",
+			"format": "date",
+			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
+			"group": "Notice"
+		},
+		"surface": {
+			"type": "enum",
+			"label": "Background",
+			"default": "background",
+			"options": [
+				{
+					"value": "background",
+					"label": "Page background"
+				},
+				{
+					"value": "surface",
+					"label": "Cards and panels"
+				},
+				{
+					"value": "subtle",
+					"label": "Alternate background"
+				},
+				{
+					"value": "inverse",
+					"label": "Dark"
+				}
+			]
+		},
+		"sticky": {
+			"type": "boolean",
+			"label": "Stick to top while scrolling",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Header",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"border",
+				"shadow",
+				"backdropBlur",
+				"hidden"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Header row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"brand": {
+			"nodeId": "brand",
+			"label": "Site name",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Menu links",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"linkCurrent": {
+			"nodeId": "linkCurrent",
+			"label": "Current page link",
+			"styleControls": [
+				"fontWeight",
+				"color",
+				"background"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action button",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color",
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	}
+}

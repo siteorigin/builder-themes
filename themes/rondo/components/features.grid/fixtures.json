@@ -1,0 +1,703 @@
+{
+  "links-two-columns": {
+    "props": {
+      "eyebrow": "Studio services",
+      "heading": "Brand and web, from one table",
+      "lead": "Strategy, identity and sites at 14 Mill Road, open until 7pm on Tuesdays and Thursdays.",
+      "items": [
+        {
+          "icon": "compass",
+          "title": "First workshop",
+          "description": "Half a day with a strategist, and a written brief before any design starts.",
+          "linkLabel": "Book a workshop",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/assessment"
+          }
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Identity design",
+          "description": "Weekly reviews over six to eight weeks, with sketches you can mark up between visits.",
+          "linkLabel": "How identity design works",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/rehab"
+          }
+        },
+        {
+          "icon": "clock",
+          "title": "Rush projects",
+          "description": "For a deadline that will not move. Call from 9am to ask about availability that week.",
+          "linkLabel": "Call the studio",
+          "link": {
+            "type": "tel",
+            "target": "+441234567890"
+          }
+        },
+        {
+          "icon": "app-window",
+          "title": "Website care",
+          "description": "Thirty or sixty minutes of changes each month, booked as a plan.",
+          "linkLabel": "See plans",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/prices"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "two-columns"
+    }
+  },
+  "uneven-copy": {
+    "props": {
+      "eyebrow": "",
+      "heading": "What changed this season",
+      "lead": "",
+      "items": [
+        {
+          "icon": "type",
+          "title": "Weekly reviews",
+          "description": "Now from March to November.",
+          "linkLabel": "About weekly reviews",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/weekly"
+          }
+        },
+        {
+          "icon": "layout-grid",
+          "title": "Website care that is booked once and then repeats every month at the right time",
+          "description": "Tell us which pages you want kept in shape and we will book the checks for the right week each month, before campaigns start and again after they finish, so nothing breaks while you wait for a quote.",
+          "linkLabel": "How care plans work",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/hedges"
+          }
+        },
+        {
+          "icon": "palette",
+          "title": "Print runs",
+          "description": "Proofs in autumn, runs in spring.",
+          "linkLabel": "See the print calendar",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/planting"
+          }
+        }
+      ]
+    }
+  },
+  "four-items-inverse": {
+    "props": {
+      "eyebrow": "Open studio",
+      "heading": "Made here, every morning",
+      "lead": "Everything is drawn in the room behind the front desk, starting at nine.",
+      "items": [
+        {
+          "icon": "coffee",
+          "title": "Breakfast reviews",
+          "description": "Drafts on the wall and strong coffee from 9am.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "utensils",
+          "title": "Lunch crits",
+          "description": "A short talk and two portfolio reviews that change with the season.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "gift",
+          "title": "Print runs",
+          "description": "Order three days ahead; we proof every sheet by hand.",
+          "linkLabel": "Book a run",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/cakes"
+          }
+        },
+        {
+          "icon": "truck",
+          "title": "Deliveries",
+          "description": "Printed jobs for businesses within five miles, delivered by 8am.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "eight-short": {
+    "props": {
+      "eyebrow": "Included in every project",
+      "heading": "The whole identity, looked after",
+      "lead": "",
+      "items": [
+        {
+          "icon": "type",
+          "title": "Logo",
+          "description": "Drawn, tested and delivered."
+        },
+        {
+          "icon": "palette",
+          "title": "Colour",
+          "description": "Chosen against your print stock."
+        },
+        {
+          "icon": "layout-grid",
+          "title": "Grid",
+          "description": "Set once, used everywhere."
+        },
+        {
+          "icon": "scissors",
+          "title": "Cropping",
+          "description": "Pictures cut to fit every format."
+        },
+        {
+          "icon": "sun",
+          "title": "Contrast",
+          "description": "Checked on every ground."
+        },
+        {
+          "icon": "truck",
+          "title": "Files",
+          "description": "Sent the same day."
+        },
+        {
+          "icon": "calendar",
+          "title": "Fixed day",
+          "description": "The same day each week for reviews."
+        },
+        {
+          "icon": "phone",
+          "title": "One number",
+          "description": "Call the designer directly."
+        }
+      ]
+    },
+    "variants": {
+      "layout": "four-columns"
+    }
+  },
+  "single": {
+    "props": {
+      "eyebrow": "",
+      "heading": "One service, done properly",
+      "lead": "",
+      "items": [
+        {
+          "icon": "wrench",
+          "title": "Website care",
+          "description": "A monthly check by a developer, with a written report and a reminder when the next one is due.",
+          "linkLabel": "Book a check",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/service"
+          }
+        }
+      ]
+    }
+  },
+  "long-content": {
+    "props": {
+      "eyebrow": "Exports and archives for studios that keep their files somewhere else already",
+      "heading": "Send your project files wherever your studio already keeps them, every night",
+      "lead": "Keep a scheduled export running and point it at any address your team already watches, including very long internal hostnames.",
+      "items": [
+        {
+          "icon": "layers",
+          "title": "Nightly exports to your own storage, with every file and every revision included",
+          "description": "Exports land at https://storage.example.com/studio/exports/project-1234/files/nightly.zip every night at 2am.",
+          "linkLabel": "Set up a nightly export to your own storage bucket",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/exports"
+          }
+        },
+        {
+          "icon": "mail",
+          "title": "Notifications",
+          "description": "Send changes to approvals@files.internal.the-studio.example.com as they happen.",
+          "linkLabel": "Notification reference",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/notify"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "two-columns"
+    }
+  },
+  "sticky-split-links": {
+    "props": {
+      "eyebrow": "Courses",
+      "heading": "Learn to set type",
+      "lead": "Small classes in our studio on Canal Street, with paper and proofing included.",
+      "items": [
+        {
+          "icon": "calendar",
+          "title": "Six-week beginners",
+          "description": "Two hours every Tuesday evening. Set, proof and print a small poster.",
+          "linkLabel": "Beginners’ dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/beginners"
+          }
+        },
+        {
+          "icon": "palette",
+          "title": "Colour day",
+          "description": "One Saturday on colour and finish, for anyone who has set type before.",
+          "linkLabel": "Colour day dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/glazing"
+          }
+        },
+        {
+          "icon": "users",
+          "title": "Private sessions",
+          "description": "Up to four people, at a time that suits you.",
+          "linkLabel": "Ask about a session",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/private"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "sticky-split"
+    }
+  },
+  "sticky-split-no-intro": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "items": [
+        {
+          "icon": "calendar",
+          "title": "Six-week beginners",
+          "description": "Two hours every Tuesday evening. Set, proof and print a small poster.",
+          "linkLabel": "Beginners’ dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/beginners"
+          }
+        },
+        {
+          "icon": "palette",
+          "title": "Colour day",
+          "description": "One Saturday on colour and finish, for anyone who has set type before.",
+          "linkLabel": "Colour day dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/glazing"
+          }
+        },
+        {
+          "icon": "users",
+          "title": "Private sessions",
+          "description": "Up to four people, at a time that suits you.",
+          "linkLabel": "Ask about a session",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/private"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "sticky-split"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "خدماتنا",
+      "heading": "خدمات مصممة حول مشروعك",
+      "lead": "خذ خدمة واحدة وحدها أو المشروع كله من الورشة الأولى حتى الإطلاق. لكل مرحلة رسوم ثابتة نتفق عليها قبل بدء العمل.",
+      "items": [
+        {
+          "icon": "compass",
+          "title": "استراتيجية العلامة",
+          "description": "ورشة نصف يوم وموجز من صفحة واحدة: لمن العلامة وماذا تقول وما الذي تتوقف عن قوله.",
+          "linkLabel": "احجز ورشة",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/consult"
+          }
+        },
+        {
+          "icon": "type",
+          "title": "تصميم الهوية",
+          "description": "شعار وخطوط وألوان ومجموعة صغيرة من القواعد، تُرسم على الورق أولًا وتُسلّم ملفات جاهزة.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "icon": "app-window",
+          "title": "مواقع إلكترونية",
+          "description": "صفحات تُصمَّم في المتصفح وتُبنى لتعدّل نصوصها وصورها بنفسك.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "サービス",
+      "heading": "事業に合わせた、ブランドとウェブ",
+      "lead": "一つのサービスだけでも、最初のワークショップから公開までのすべてでもご依頼いただけます。各段階の料金は、着手前に決めた定額です。",
+      "items": [
+        {
+          "icon": "compass",
+          "title": "戦略ワークショップ",
+          "description": "半日のワークショップと1ページのブリーフ。誰に向けたものか、何を語るか、何をやめるかを決めます。"
+        },
+        {
+          "icon": "type",
+          "title": "アイデンティティ設計",
+          "description": "ロゴ、書体、色、小さなルール集。まず紙に描き、すぐ使えるファイルとしてお渡しします。"
+        },
+        {
+          "icon": "app-window",
+          "title": "ウェブサイト",
+          "description": "ブラウザで設計し、文章や画像をご自身で差し替えられるように作ります。"
+        }
+      ]
+    }
+  },
+  "pictures": {
+    "props": {
+      "eyebrow": "Our work",
+      "heading": "Pictures in place of icons",
+      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and type specimens on a studio wall"
+          },
+          "title": "First workshop",
+          "description": "Half a day with a strategist, and a written brief.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          },
+          "title": "Identity",
+          "description": "Marks, type and colour drawn to the millimetre.",
+          "linkLabel": "See identities",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/kitchens"
+          }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Websites",
+          "description": "Layouts, type and a clean build, chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "marks": {
+    "props": {
+      "heading": "A portrait stands as a mark",
+      "lead": "",
+      "items": [
+        {
+          "id": "m1",
+          "icon": "users",
+          "image": {
+            "assetId": "@media:fs-person-1",
+            "alt": "Maya Lindqvist"
+          },
+          "title": "Maya Lindqvist",
+          "description": "Creative director.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "m2",
+          "icon": "users",
+          "image": {
+            "assetId": "@media:fs-person-2",
+            "alt": "Tomas Adeyemi"
+          },
+          "title": "Tomas Adeyemi",
+          "description": "Strategy lead.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "m3",
+          "icon": "layout-grid",
+          "title": "Design systems",
+          "description": "Type, colour and components set out once.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "sticky-split-least": {
+    "props": {
+      "eyebrow": "Courses",
+      "heading": "Learn to set type",
+      "lead": "Small classes in our studio on Canal Street, with paper and proofing included.",
+      "items": [
+        {
+          "icon": "calendar",
+          "title": "Six-week beginners",
+          "description": "Two hours every Tuesday evening. Set, proof and print a small poster.",
+          "linkLabel": "Beginners’ dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/beginners"
+          }
+        },
+        {
+          "icon": "palette",
+          "title": "Colour day",
+          "description": "One Saturday on colour and finish, for anyone who has set type before.",
+          "linkLabel": "Colour day dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/glazing"
+          }
+        },
+        {
+          "icon": "users",
+          "title": "Private sessions",
+          "description": "Up to four people, at a time that suits you.",
+          "linkLabel": "Ask about a session",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/private"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "sticky-split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 3
+        }
+      }
+    }
+  },
+  "sticky-split-most": {
+    "props": {
+      "eyebrow": "Courses",
+      "heading": "Learn to set type",
+      "lead": "Small classes in our studio on Canal Street, with paper and proofing included.",
+      "items": [
+        {
+          "icon": "calendar",
+          "title": "Six-week beginners",
+          "description": "Two hours every Tuesday evening. Set, proof and print a small poster.",
+          "linkLabel": "Beginners’ dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/beginners"
+          }
+        },
+        {
+          "icon": "palette",
+          "title": "Colour day",
+          "description": "One Saturday on colour and finish, for anyone who has set type before.",
+          "linkLabel": "Colour day dates",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/glazing"
+          }
+        },
+        {
+          "icon": "users",
+          "title": "Private sessions",
+          "description": "Up to four people, at a time that suits you.",
+          "linkLabel": "Ask about a session",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/private"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "sticky-split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 7
+        }
+      }
+    }
+  },
+  "pictures-two-columns": {
+    "props": {
+      "eyebrow": "Our work",
+      "heading": "Pictures in place of icons",
+      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and type specimens on a studio wall"
+          },
+          "title": "First workshop",
+          "description": "Half a day with a strategist, and a written brief.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          },
+          "title": "Identity",
+          "description": "Marks, type and colour drawn to the millimetre.",
+          "linkLabel": "See identities",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/kitchens"
+          }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Websites",
+          "description": "Layouts, type and a clean build, chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "two-columns"
+    }
+  },
+  "pictures-sticky-split": {
+    "props": {
+      "eyebrow": "Our work",
+      "heading": "Pictures in place of icons",
+      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and type specimens on a studio wall"
+          },
+          "title": "First workshop",
+          "description": "Half a day with a strategist, and a written brief.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          },
+          "title": "Identity",
+          "description": "Marks, type and colour drawn to the millimetre.",
+          "linkLabel": "See identities",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/kitchens"
+          }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Websites",
+          "description": "Layouts, type and a clean build, chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "sticky-split"
+    }
+  }
+}

@@ -1,0 +1,458 @@
+{
+	"componentId": "content.schedule",
+	"contractVersion": 1,
+	"name": "Schedule",
+	"description": "A text schedule of dated rows, such as a food truck's stops or dated opening hours: each with its time, a title, optional details, the place and a directions link, grouped under their day. On a phone the rows become small cards. The page-opening layout sets the week as a page's masthead: a display heading over one line of the timetable per day.",
+	"category": "content",
+	"tags": [
+		"schedule",
+		"agenda",
+		"itinerary",
+		"timeline",
+		"programme",
+		"program",
+		"running order",
+		"order of the day",
+		"event",
+		"conference",
+		"wedding",
+		"festival",
+		"workshop",
+		"times"
+	],
+	"icon": "calendar-clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Food truck",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Find us this week",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Stops can change with the weather. When one does, we post the change here first.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "Text",
+			"description": "A text link under the supporting text, to the page a visitor wants next (the menu, say). Shows once it has a label and a destination."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Text"
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "",
+					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+				},
+				"time": {
+					"type": "string",
+					"label": "Time or time range",
+					"default": "09:00",
+					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening. Leave it empty for a day with no times, such as a closed day.",
+					"sampleDefault": true,
+					"required": false
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Item title",
+					"required": true,
+					"sampleDefault": true
+				},
+				"details": {
+					"type": "string",
+					"label": "Details",
+					"default": "",
+					"multiline": true
+				},
+				"place": {
+					"type": "string",
+					"label": "Place",
+					"default": "",
+					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "Words for a link at the place, such as Get directions. It shows only once it has a link."
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"day": "Thursday, 12 June",
+					"time": "11:30–14:00",
+					"title": "Harbour market",
+					"details": "Lunch window: tacos, rice bowls and cold brew.",
+					"place": "Quay Street, by the fish stalls",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Thursday, 12 June",
+					"time": "17:30–21:00",
+					"title": "Brewhouse yard",
+					"details": "Dinner service. The window closes when the food runs out.",
+					"place": "14 Mill Lane",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Friday, 13 June",
+					"time": "12:00–15:00",
+					"title": "Riverside park",
+					"details": "Picnic boxes to take down to the water.",
+					"place": "Bridge entrance, near the bandstand",
+					"actionLabel": "Get directions",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Saturday, 14 June",
+					"time": "09:00–13:00",
+					"title": "Saturday farmers market",
+					"details": "Breakfast burritos and the last of the blood orange sodas.",
+					"place": "Next to the clock tower",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 80,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"emptyText": {
+			"type": "string",
+			"label": "Text when there are no stops",
+			"default": "Schedule to be announced. The next stops are not set yet.",
+			"multiline": true,
+			"group": "Text",
+			"description": "Shown in place of the list while it has no items, so an empty week says so instead of showing nothing."
+		},
+		"emptyActionLabel": {
+			"type": "string",
+			"label": "Link label when there are no stops",
+			"default": "",
+			"group": "Text",
+			"description": "Words for a way to ask while the week has no stops to show, such as Ask us where we will be. It shows only once it has a link."
+		},
+		"emptyActionLink": {
+			"type": "link",
+			"label": "Link when there are no stops",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Text"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"linkLabel",
+		"items.time",
+		"items.title",
+		"items.details",
+		"items.place",
+		"actionLabel",
+		"emptyText",
+		"emptyActionLabel"
+	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-directions",
+											"link": {
+												"$item": "actionLink"
+											},
+											"label": {
+												"$item": "actionLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "actionLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "link",
+									"id": "empty-action",
+									"link": {
+										"$prop": "emptyActionLink"
+									},
+									"label": {
+										"$prop": "emptyActionLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "emptyActionLabel"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Times",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Item titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Section"
+				},
+				"masthead": {
+					"label": "Page opening (the week as the masthead)"
+				}
+			}
+		}
+	}
+}

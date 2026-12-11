@@ -1,0 +1,473 @@
+{
+	"componentId": "features.grid",
+	"contractVersion": 1,
+	"name": "Services grid",
+	"description": "A heading followed by repeatable items set as numbered columns of type, each with a title, description, an optional picture (a full-colour logo, app icon or thumbnail) and an optional link. Use for services, features, benefits or products.",
+	"category": "content",
+	"tags": [
+		"services",
+		"features",
+		"cards",
+		"grid",
+		"benefits",
+		"offerings",
+		"what we do"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What a year of the magazine brings",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "One subscription covers all of it, in print and online.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Cards",
+			"itemLabel": "Card",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "sparkles",
+					"description": "Kept for themes that draw an icon. This theme numbers each item instead, and the number is its one mark."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A full-colour logo, app icon or thumbnail. A picture of a photo’s shape runs across the column; a logo, icon or wordmark shows beside the item’s number."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Service",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Describe what this service includes and who it is for.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Four issues a year",
+					"description": "Each issue runs to six essays, posted as a sewn paperback and published online the same week.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "library",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The whole archive",
+					"description": "Every essay since the first issue in the autumn of 2023, searchable by writer, theme and season.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "mail",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The letters page",
+					"description": "Write back to any essay. We print the best replies, and the writers answer them.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "mic",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Readings and talks",
+					"description": "Four evenings a year with the issue’s writers, in person and streamed for subscribers.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "headphones",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Audio editions",
+					"description": "The longest essays read aloud by their writers, in your podcast app.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "gift",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Gift subscriptions",
+					"description": "Send a year to someone else, starting with the issue of your choosing.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "title",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.image",
+		"items.title",
+		"items.description",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--features-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the pinned heading takes beside the cards in the Heading pinned beside cards layout, from desktop up; the cards take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest cards"
+						},
+						{
+							"value": 4,
+							"label": "Wide cards"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": []
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Card grid",
+			"styleControls": [
+				"columns",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Card title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Three columns"
+				},
+				"two-columns": {
+					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Four columns"
+				},
+				"sticky-split": {
+					"label": "Heading pinned beside cards",
+					"fullListingOnly": true
+				}
+			}
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and cards",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"grid"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
+}

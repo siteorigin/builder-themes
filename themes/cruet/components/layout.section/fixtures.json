@@ -1,0 +1,61 @@
+{
+	"with-content": {
+		"slots": {
+			"content": [
+				{ "kind": "text", "tag": "p", "text": "Portions are made for sharing, and anything you cannot finish goes home in a box. Order two or three plates each and let them arrive when they are ready." },
+				{ "component": "block.facts" },
+				{ "kind": "text", "tag": "p", "text": "Tell us about anything you cannot eat when you sit down and we will plan around it." }
+			]
+		}
+	},
+	"with-callout": {
+		"slots": {
+			"content": [
+				{ "component": "block.callout" },
+				{ "kind": "text", "tag": "p", "text": "Walk-ins are welcome at the bar all evening." }
+			]
+		},
+		"variants": { "tone": "muted", "width": "reading" }
+	},
+	"menu-width-dark": {
+		"slots": {
+			"content": [
+				{ "component": "block.facts" }
+			]
+		},
+		"variants": { "tone": "inverse", "width": "menu" }
+	},
+	"rust-tall-middle": {
+		"slots": {
+			"content": [
+				{ "kind": "text", "tag": "p", "text": "Closed for the holiday. We reopen on Tuesday at five, and the bakery counter keeps its usual hours." }
+			]
+		},
+		"variants": { "tone": "brand", "height": "tall", "position": "center" }
+	},
+	"screen-end": {
+		"slots": {
+			"content": [
+				{ "kind": "text", "tag": "p", "text": "Sunday supper is served family style at the long table." }
+			]
+		},
+		"variants": { "height": "screen", "position": "end", "spacing": "compact" }
+	},
+	"long-copy": {
+		"slots": {
+			"content": [
+				{ "kind": "text", "tag": "p", "text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business." },
+				{ "kind": "text", "tag": "p", "text": "Supercalifragilisticexpialidocious-sounding-menu-descriptions-with-unbreakable-hyphenated-compounds-must-wrap." }
+			]
+		},
+		"variants": { "width": "reading", "spacing": "spacious" }
+	},
+	"full-width-none": {
+		"slots": {
+			"content": [
+				{ "kind": "text", "tag": "p", "text": "Full width with no padding of its own: the section is only a ground for what sits inside it." }
+			]
+		},
+		"variants": { "width": "full", "spacing": "none", "tone": "muted" }
+	}
+}

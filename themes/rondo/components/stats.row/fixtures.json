@@ -1,0 +1,450 @@
+{
+  "three-columns": {
+    "props": {
+      "eyebrow": "Sample report",
+      "heading": "What the studio did last year",
+      "lead": "",
+      "items": [
+        {
+          "value": "120",
+          "unit": "projects",
+          "label": "Projects delivered",
+          "context": "January to December, sample"
+        },
+        {
+          "value": "18",
+          "unit": "",
+          "label": "People on the team",
+          "context": "At the end of December, sample"
+        },
+        {
+          "value": "3",
+          "unit": "days",
+          "label": "Longest wait for a first draft",
+          "context": "After a kickoff, all year, sample"
+        }
+      ],
+      "note": "Sample figures for a fictional studio, counted from its project register."
+    },
+    "variants": {
+      "layout": "three-columns"
+    }
+  },
+  "split": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "How quickly you will hear back",
+      "lead": "Reply times we publish every quarter, so you can plan around them.",
+      "items": [
+        {
+          "value": "2",
+          "unit": "days",
+          "label": "Average wait for a first call",
+          "context": "April to June"
+        },
+        {
+          "value": "45",
+          "unit": "min",
+          "label": "Length of a first call",
+          "context": "Every first call"
+        },
+        {
+          "value": "6",
+          "unit": "",
+          "label": "Review rounds in a typical project",
+          "context": "Identity and web, 2025"
+        },
+        {
+          "value": "4",
+          "unit": "",
+          "label": "Designers on the team",
+          "context": "From September"
+        }
+      ],
+      "note": "Sample figures for a fictional studio, from its project register."
+    },
+    "variants": {
+      "layout": "split"
+    }
+  },
+  "studio-inverse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Made here, every morning",
+      "lead": "",
+      "items": [
+        {
+          "value": "9",
+          "unit": "am",
+          "label": "When the studio opens",
+          "context": "Monday to Friday"
+        },
+        {
+          "value": "36",
+          "unit": "hours",
+          "label": "How long a proof stays on the wall",
+          "context": "Every draft"
+        },
+        {
+          "value": "12",
+          "unit": "",
+          "label": "Printers we work with",
+          "context": "Within five miles"
+        },
+        {
+          "value": "4",
+          "unit": "",
+          "label": "Days a week we answer the phone",
+          "context": "Tuesday to Friday"
+        }
+      ],
+      "note": ""
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "single": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "items": [
+        {
+          "value": "1",
+          "unit": "designer",
+          "label": "Who you deal with",
+          "context": "From first call to launch"
+        }
+      ],
+      "note": ""
+    }
+  },
+  "eight": {
+    "props": {
+      "eyebrow": "The studio in numbers",
+      "heading": "One season of weekly reviews",
+      "lead": "",
+      "items": [
+        {
+          "value": "32",
+          "unit": "reviews",
+          "label": "Weekly reviews",
+          "context": "March to October"
+        },
+        {
+          "value": "4",
+          "unit": "",
+          "label": "Print runs",
+          "context": "Two in spring, two in autumn"
+        },
+        {
+          "value": "600",
+          "unit": "",
+          "label": "Proofs pulled",
+          "context": "Last November"
+        },
+        {
+          "value": "18",
+          "unit": "sets",
+          "label": "Files handed over",
+          "context": "Across the season"
+        },
+        {
+          "value": "3",
+          "unit": "",
+          "label": "Colour rounds",
+          "context": "Spring, summer, autumn"
+        },
+        {
+          "value": "2",
+          "unit": "hours",
+          "label": "Each review",
+          "context": "On the same weekday"
+        },
+        {
+          "value": "1",
+          "unit": "",
+          "label": "Designer you deal with",
+          "context": "All season"
+        },
+        {
+          "value": "0",
+          "unit": "",
+          "label": "Reviews missed",
+          "context": "Holidays rebooked"
+        }
+      ],
+      "note": "Sample figures for a fictional studio."
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Figures we are asked about most often by people planning a rebrand",
+      "heading": "What a full identity and website project with the studio usually involves, from the first workshop to handing over the files",
+      "lead": "Every project is different, so these are sample figures rather than promises for yours.",
+      "items": [
+        {
+          "value": "1,240,000",
+          "unit": "",
+          "label": "Words of copy we have edited and set, including every headline of every project we have worked on since we opened",
+          "context": "Sample figure, counted from our project register"
+        },
+        {
+          "value": "14–22",
+          "unit": "weeks",
+          "label": "From the first workshop to the developers starting the build, for a whole site",
+          "context": "Sample figure for whole-site projects"
+        },
+        {
+          "value": "9",
+          "unit": "",
+          "label": "Specialists we coordinate on a typical project",
+          "context": "Photographers, printers, developers and more"
+        },
+        {
+          "value": "2",
+          "unit": "years",
+          "label": "Support period on every site we build",
+          "context": "Starting from the day we launch"
+        }
+      ],
+      "note": "Sample figures for a fictional studio, from its own project records, for whole-site projects only; logos and single pages are counted separately."
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "الاستوديو بالأرقام",
+      "heading": "بضعة أرقام تستحق العرض",
+      "lead": "",
+      "items": [
+        {
+          "value": "12",
+          "unit": "مشروعًا",
+          "label": "رقم نموذجي",
+          "context": "استبدله بعدد تقف خلفه"
+        },
+        {
+          "value": "4",
+          "unit": "أسابيع",
+          "label": "رقم نموذجي",
+          "context": "استبدله بالمواعيد التي تلتزم بها"
+        },
+        {
+          "value": "6–8",
+          "unit": "أسابيع",
+          "label": "رقم نموذجي",
+          "context": "استبدله بنطاق من مشاريعك"
+        },
+        {
+          "value": "24",
+          "unit": "ساعة",
+          "label": "رقم نموذجي",
+          "context": "استبدله بزمن الرد الذي تعد به"
+        }
+      ],
+      "note": "أرقام نموذجية: استبدل كل رقم برقم تقف خلفه، وقل من أين جاء."
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "数字で見るスタジオ",
+      "heading": "紹介する価値のある数字",
+      "lead": "",
+      "items": [
+        {
+          "value": "12",
+          "unit": "件",
+          "label": "サンプルの数字",
+          "context": "責任を持てる件数に置き換えてください"
+        },
+        {
+          "value": "4",
+          "unit": "週",
+          "label": "サンプルの数字",
+          "context": "実際に守れる期間に置き換えてください"
+        },
+        {
+          "value": "6〜8",
+          "unit": "週",
+          "label": "サンプルの数字",
+          "context": "ご自身の案件の範囲に置き換えてください"
+        },
+        {
+          "value": "24",
+          "unit": "時間",
+          "label": "サンプルの数字",
+          "context": "約束できる返信時間に置き換えてください"
+        }
+      ],
+      "note": "サンプルの数字です。責任を持てる数字に置き換え、出典も添えてください。"
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "How quickly you will hear back",
+      "lead": "Reply times we publish every quarter, so you can plan around them.",
+      "items": [
+        {
+          "value": "2",
+          "unit": "days",
+          "label": "Average wait for a first call",
+          "context": "April to June"
+        },
+        {
+          "value": "45",
+          "unit": "min",
+          "label": "Length of a first call",
+          "context": "Every first call"
+        },
+        {
+          "value": "6",
+          "unit": "",
+          "label": "Review rounds in a typical project",
+          "context": "Identity and web, 2025"
+        },
+        {
+          "value": "4",
+          "unit": "",
+          "label": "Designers on the team",
+          "context": "From September"
+        }
+      ],
+      "note": "Sample figures for a fictional studio, from its project register."
+    },
+    "variants": {
+      "layout": "split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 3
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "How quickly you will hear back",
+      "lead": "Reply times we publish every quarter, so you can plan around them.",
+      "items": [
+        {
+          "value": "2",
+          "unit": "days",
+          "label": "Average wait for a first call",
+          "context": "April to June"
+        },
+        {
+          "value": "45",
+          "unit": "min",
+          "label": "Length of a first call",
+          "context": "Every first call"
+        },
+        {
+          "value": "6",
+          "unit": "",
+          "label": "Review rounds in a typical project",
+          "context": "Identity and web, 2025"
+        },
+        {
+          "value": "4",
+          "unit": "",
+          "label": "Designers on the team",
+          "context": "From September"
+        }
+      ],
+      "note": "Sample figures for a fictional studio, from its project register."
+    },
+    "variants": {
+      "layout": "split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 6
+        }
+      }
+    }
+  },
+  "split-heading-note": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "How quickly you will hear back",
+      "lead": "Reply times we publish every quarter, so you can plan around them.",
+      "items": [],
+      "note": "Reply times for the coming quarter are published in the first week of July."
+    },
+    "variants": {
+      "layout": "split"
+    }
+  },
+  "words": {
+    "props": {
+      "eyebrow": "How we keep score",
+      "heading": "What you can count on every month",
+      "lead": "",
+      "items": [
+        {
+          "value": "Monthly",
+          "unit": "",
+          "label": "Reporting call and one-page note",
+          "context": "Read aloud, so it has to make sense aloud"
+        },
+        {
+          "value": "Written",
+          "unit": "",
+          "label": "Baseline before any change",
+          "context": "So “better” has something to be better than"
+        },
+        {
+          "value": "Yours",
+          "unit": "",
+          "label": "Every account in your name",
+          "context": "Analytics, ads and email: you can leave with all of it"
+        }
+      ],
+      "note": ""
+    },
+    "variants": {
+      "layout": "three-columns"
+    }
+  },
+  "words-four": {
+    "props": {
+      "eyebrow": "",
+      "heading": "How a retainer runs",
+      "lead": "",
+      "items": [
+        {
+          "value": "Weekly",
+          "unit": "",
+          "label": "Check-in",
+          "context": "Thirty minutes, same day each week"
+        },
+        {
+          "value": "Monthly",
+          "unit": "",
+          "label": "Report",
+          "context": "One page, read aloud on a call"
+        },
+        {
+          "value": "Yearly",
+          "unit": "",
+          "label": "Plan review",
+          "context": "What to keep, stop and try"
+        },
+        {
+          "value": "12",
+          "unit": "weeks",
+          "label": "Notice to leave",
+          "context": "With every account handed over"
+        }
+      ],
+      "note": ""
+    }
+  }
+}

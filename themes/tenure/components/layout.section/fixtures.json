@@ -1,0 +1,74 @@
+{
+	"with-content": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Why we are independent"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We are not tied to any provider, so we can recommend whatever suits you best, and we are paid only by the clients we advise."
+				},
+				{
+					"component": "block.callout"
+				}
+			]
+		}
+	},
+	"sand-reading": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Why we are independent"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We are not tied to any provider, so we can recommend whatever suits you best, and we are paid only by the clients we advise."
+				},
+				{
+					"component": "block.callout",
+					"variants": {
+						"tone": "muted"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"width": "reading"
+		}
+	},
+	"deep-centred-tall": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Why we are independent"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We are not tied to any provider, so we can recommend whatever suits you best, and we are paid only by the clients we advise."
+				},
+				{
+					"component": "block.callout",
+					"variants": {
+						"tone": "inverse"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"height": "medium",
+			"position": "center"
+		}
+	}
+}

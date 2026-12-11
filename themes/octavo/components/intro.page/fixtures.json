@@ -1,0 +1,67 @@
+{
+	"long-title": {
+		"props": {
+			"eyebrow": "Essay",
+			"heading": "A very long title for a page, long enough to run over three lines on a phone, with an unbroken-looking-word-such-as-Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch inside it",
+			"lead": "A deck of two sentences, to show how the header holds more text than its default gives. It stays at a reading measure and never stretches the width of the page.",
+			"showBreadcrumbs": true
+		}
+	},
+	"no-deck-no-kicker": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Contributors",
+			"lead": ""
+		}
+	},
+	"title-only-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "What the bus shelter taught the town and what the town taught the bus shelter in return, over one long wet winter",
+			"lead": ""
+		}
+	},
+	"kicker-and-deck": {
+		"props": {
+			"eyebrow": "Topic",
+			"heading": "Streets",
+			"lead": "Crossings, kerbs, benches and the slow redesign of the places we walk through."
+		}
+	},
+	"breadcrumb": {
+		"props": {
+			"eyebrow": "Topic",
+			"heading": "Interiors",
+			"lead": "Rooms, light and the furniture that holds them together.",
+			"showBreadcrumbs": true
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"eyebrow": "مقال",
+			"heading": "ما الذي علمته محطة الحافلات للمدينة وما الذي علمته المدينة لها خلال شتاء طويل ممطر",
+			"lead": "مقدمة قصيرة تشرح موضوع الصفحة وسبب استحقاقها للقراءة، وتبقى ضمن عرض مريح للقراءة."
+		}
+	},
+	"soft": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Topic",
+			"heading": "Materials",
+			"lead": "Brick, timber, glass and what they do to a street over fifty years."
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Topic",
+			"heading": "Maps",
+			"lead": "How a city is drawn, and what the drawing leaves out.",
+			"showBreadcrumbs": true
+		}
+	}
+}

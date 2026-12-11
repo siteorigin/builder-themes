@@ -1,0 +1,243 @@
+/**
+ * The parts Rondo's collection layouts share, so every kit's index and entry pages open and close the same way:
+ *
+ * - an index opens with a lead stepped to the right half (the Builder sets the collection's name as the page's h1
+ *   above it), or at the start edge under the Builder's filters when the collection shows them, then a list opened by
+ *   the 2px ink rule;
+ * - an entry closes with an enquiry row (a sentence and one primary link to the kit's enquiry page), then the previous
+ *   and next entries under the ink rule, the next one the large closing move: a mono label over its title at h2 size
+ *   with an arrow, the whole block one link, and the previous one a small text link (the large move itself on the last
+ *   entry), then a link back to the whole index. Each entry link vanishes at the ends.
+ */
+import { tok } from '@catalogue/dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { LinkValue, ResponsiveStyles } from '@shared/types';
+
+/** A link that fills a 44px tap target, its words at the start edge, however short they are. */
+export const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: flex-start; min-height: 44px; min-width: 44px';
+
+/** The page's content width, centred inside the section's gutter. */
+export const WIDTH = { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } as const;
+
+/** A mono label over a value, for a fact of an index row; the whole fact goes when its field is empty. */
+export function rowFact(b: ContentBuilder, id: string, label: string, field: string): string {
+  return b.el(id, 'div', { name: label, when: { $item: field }, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+    b.text(`${id}-label`, 'dt', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+    b.text(`${id}-value`, 'dd', { $item: field }, { name: label, styles: { textStyle: tok('text.small'), marginInline: '0', customCss: 'text-wrap: pretty' } })
+  ]);
+}
+
+/** A row's facts in a ruled strip, as many to a line as fit; gone when every fact is. */
+export function rowFacts(b: ContentBuilder, id: string, facts: string[]): string {
+  return b.el(
+    id,
+    'dl',
+    {
+      name: 'Facts',
+      collapseEmpty: true,
+      styles: { base: { layout: 'grid', gridTemplate: 'repeat(auto-fit, minmax(9rem, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.sm'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') }, phone: { gridTemplate: 'repeat(2, minmax(0, 1fr))' } }
+    },
+    facts
+  );
+}
+
+/**
+ * A rule that opens a list or the entry nav: the strong border, drawn 2px heavy on its top edge alone. Spread into an
+ * element's base styles.
+ */
+export const OPENING_RULE = { borderBlockStart: tok('border.strong'), customCss: 'border-width: 2px 0 0' } as const;
+
+/**
+ * What makes an index row one link to its entry: the whole row (picture, title, facts and cue) is the link, named by
+ * the entry's title, so a keyboard meets each entry once and a click anywhere on the row, the picture included, goes
+ * there. It is an interaction group, so the cue answers the pointer anywhere over the row. Spread into the row's options.
+ */
+export const ROW_LINK = { link: { $item: 'entryLink' }, ariaLabel: { $item: 'title' }, interactionGroup: true } as const;
+
+/** The row's title: plain heading text, since the whole row is the link (ROW_LINK). */
+export const rowTitle = (b: ContentBuilder, id: string, tag: 'h2' | 'h3', textStyle: string) =>
+  b.text(id, tag, { $item: 'title' }, { name: 'Title', styles: { textStyle: tok(textStyle), minWidth: '0', overflowWrap: 'break-word' } });
+
+/**
+ * The cue at the foot of a row: words and an arrow in the brand colour, saying where the row goes. It is not a link of
+ * its own (the row is), and it underlines while the pointer is anywhere over the row.
+ */
+export const rowCue = (b: ContentBuilder, id: string, label: string) =>
+  b.el(
+    id,
+    'div',
+    {
+      name: label,
+      styles: {
+        base: { layout: 'row', align: 'center', gap: tok('space.xs'), color: tok('color.brand'), customCss: 'text-underline-offset: 0.2em' },
+        'base:groupHover': { textDecorationLine: 'underline' }
+      }
+    },
+    [b.text(`${id}-text`, 'span', label, { name: `${label} text` }), b.icon(`${id}-arrow`, 'arrow-right', { styles: { flexShrink: 0 } })]
+  );
+
+/**
+ * The index's opening: the lead (and an optional note on its own line) stepped to the right half from tablet up, the
+ * full width on a phone. The collection's name is the Builder's h1 above it, so this adds no heading. The Builder's
+ * archive heading ends in a space.3xl padding of its own; the lead rises into it, so it sits a small step under the
+ * heading (space.md) and reads with it as one opening rather than an island, then space.xl down to the list's rule.
+ * An archive whose collection shows filters (`filters: true`) has the Builder's filter row between the heading and the
+ * lead; the lead is stepped the same way under it, so every index opens on the same two lines whether or not it
+ * filters. It rises one spacing step (space.xl) into the Builder's space.3xl padding under the filters, so it sits
+ * close to them rather than across a gap. The "Clear all" in the filter row is hidden until a filter is set
+ * (base.css), and the rise is less than that padding, so nothing it shows reaches the lead.
+ * Keep the lead to one sentence: at most two lines in the right half.
+ */
+export function archiveLead(b: ContentBuilder, lead: string, opts: { note?: string; filters?: boolean } = {}): string {
+  const rise = opts.filters
+    ? { customCss: 'margin-block-start: calc(-1 * var(--so-space-xl))' }
+    : { customCss: 'margin-block-start: calc(var(--so-space-md) - var(--so-space-3xl))' };
+  const step: ResponsiveStyles = { base: { layout: 'stack', gap: tok('space.sm'), width: '50%', marginInlineStart: 'auto' }, tablet: { width: '75%' }, phone: { width: 'fill' } };
+  return b.el('lead', 'div', { name: 'Lead', styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), ...rise } } }, [
+    b.el('lead-frame', 'div', { name: 'Lead frame', styles: { base: { ...WIDTH } } }, [
+      b.el('lead-step', 'div', { name: 'Lead step', styles: step }, [
+        b.text('lead-text', 'p', lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
+        ...(opts.note ? [b.text('lead-note', 'p', opts.note, { name: 'Note', styles: { textStyle: tok('text.small'), color: tok('color.muted') } })] : [])
+      ])
+    ])
+  ]);
+}
+
+/**
+ * The index's list: the loop over the page's entries (it renders no element of its own, so a wrapper holds the rows
+ * to the page's width), opened by the 2px ink rule. `listStyles` lays the rows out (a stack by default).
+ */
+export function archiveList(b: ContentBuilder, name: string, row: string, listStyles: Record<string, unknown> = { base: { layout: 'stack' } }): string {
+  (b.nodes as Record<string, unknown>)['rows'] = { id: 'rows', kind: 'repeat', name, list: { $archive: true }, children: [row] };
+  const base = (listStyles.base ?? {}) as Record<string, unknown>;
+  const list = b.el('rows-list', 'div', { name: `${name}: list`, styles: { ...listStyles, base: { ...base, ...WIDTH, ...OPENING_RULE } } }, ['rows']);
+  return b.el('rows-section', 'section', { name, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [list]);
+}
+
+/**
+ * The close every index ends on: the kit's enquiry as the page's one solid field, after the list. It is also what an
+ * index shows when its collection has no published entries (the Builder's archive loop has no empty message), so an
+ * owner who clears the samples still publishes a page that leads somewhere rather than a heading over the footer.
+ */
+export function archiveClose(b: ContentBuilder, text: string, label: string, link: LinkValue): string {
+  return b.el('close', 'div', { name: 'Close', styles: { base: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('close-panel', 'div', { name: 'Enquire panel', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-brand'), ...WIDTH }, phone: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
+      b.text('close-text', 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h2'), maxWidth: '16ch' } }),
+      b.link('close-link', link, label, 'light', { name: label, icon: 'arrow-right', iconPosition: 'end' })
+    ])
+  ]);
+}
+
+/** The enquiry row every entry closes on: a sentence and one primary link to the kit's enquiry page. */
+export function enquiryRow(b: ContentBuilder, text: string, label: string, link: LinkValue, solid = false): string {
+  // A page with no solid field of its own makes its enquiry the one solid field (the theme's one solid field per
+  // page); a page that already has one keeps the enquiry a plain ruled row. The solid panel owns the whole gap above
+  // it (space.3xl), so the part before it ends without padding of its own.
+  if (solid) {
+    return b.el('enquire', 'div', { name: 'Enquire', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('enquire-row', 'div', { name: 'Enquire panel', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-brand'), ...WIDTH }, phone: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
+        b.text('enquire-text', 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h2'), maxWidth: '16ch' } }),
+        b.link('enquire-link', link, label, 'light', { name: label, icon: 'arrow-right', iconPosition: 'end' })
+      ])
+    ]);
+  }
+  return b.el('enquire', 'div', { name: 'Enquire', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('enquire-row', 'div', { name: 'Enquire row', styles: { base: { layout: 'row', wrap: true, align: 'center', justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default'), ...WIDTH } } }, [
+      b.text('enquire-text', 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h3') } }),
+      b.link('enquire-link', link, label, 'primary', { name: label, icon: 'arrow-right', iconPosition: 'end' })
+    ])
+  ]);
+}
+
+/**
+ * The previous and next entries under the 2px ink rule, then a way back to the whole index. The next entry is the
+ * closing move: its mono label over its title at h2 size with an arrow, the whole block one link; the previous entry is
+ * a small text link after it. On the last entry, where there is no next one, the previous entry takes the closing move
+ * itself (its label, its title at h2 size, an arrow pointing back), so the page ends as strongly as every other. Each
+ * vanishes when there is no entry on its side. The link back to the index (`all`), a quiet text link, is there on every
+ * kit's layout, so a visitor who arrived on an entry from elsewhere has a way to the rest; a layout for any collection
+ * (the article) has no index of its own to name and leaves it out.
+ */
+export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string, all?: { label: string; link: LinkValue }): string {
+  // A display link to the entry on one side: a mono label over its title at h2 size with an arrow. An interaction group,
+  // so its title underlines while the pointer is anywhere over the block, as an index row's cue does. The title never
+  // hyphenates (a long title breaks between words, as the headings do).
+  const large = (side: 'next' | 'prev', label: string) => {
+    const id = side === 'next' ? 'next' : 'prev-large';
+    const arrow = b.icon(`${id}-arrow`, side === 'next' ? 'arrow-right' : 'arrow-left', { styles: { flexShrink: 0, textStyle: tok('text.h3'), color: tok('color.brand') } });
+    const title = b.text(`${id}-title`, 'p', { $entry: `${side}Entry.title` }, {
+      name: side === 'next' ? 'Next title' : 'Previous title',
+      styles: {
+        base: { textStyle: tok('text.h2'), minWidth: '0', overflowWrap: 'break-word', customCss: 'text-underline-offset: 0.12em; hyphens: manual' },
+        'base:groupHover': { textDecorationLine: 'underline' }
+      }
+    });
+    return b.el(
+      id,
+      'div',
+      {
+        name: label,
+        when: { $entry: `${side}Entry` },
+        // The previous entry is drawn large only where there is no next one.
+        ...(side === 'prev' ? { unless: { $entry: 'nextEntry' } } : {}),
+        link: { $entry: `${side}Entry` },
+        interactionGroup: true,
+        styles: { base: { layout: 'stack', gap: tok('space.xs'), minHeight: '44px', paddingBlock: tok('space.md') } }
+      },
+      [
+        b.text(`${id}-label`, 'p', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+        b.el(`${id}-title-row`, 'div', { name: 'Title and arrow', styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } }, side === 'next' ? [title, arrow] : [arrow, title])
+      ]
+    );
+  };
+  // Beside a next entry, the previous one is a small text link.
+  const prev = b.el('prev-small', 'div', { name: `${prevLabel} (small)`, when: { $entry: 'nextEntry' }, collapseEmpty: true }, [
+    b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: prevLabel, when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } })
+  ]);
+  const back = all ? [b.link('all', all.link, all.label, 'link', { name: all.label, styles: { customCss: TAP_TARGET } })] : [];
+  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), paddingBlockStart: tok('space.md'), ...OPENING_RULE, ...WIDTH } } }, [
+      large('next', nextLabel),
+      large('prev', prevLabel),
+      prev,
+      ...back
+    ])
+  ]);
+}
+
+/**
+ * A row of a ruled index with no pictures: the entry's title at h2 size in the first five columns, its words stepped
+ * to the right half (the excerpt, then its facts in a ruled strip, then a cue saying where the row goes), the whole row
+ * one link to the entry (ROW_LINK). On a tablet the words step in under the title; on a phone they stack under it.
+ */
+export function indexRow(b: ContentBuilder, name: string, opts: { facts?: string[]; cue: string }): string {
+  const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0', columnStart: '7', columnSpan: '6' }, tablet: { columnStart: '3', columnSpan: '10' }, phone: { columnStart: '1', columnSpan: '1' } } }, [
+    b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead'), maxWidth: tok('container.reading') } }),
+    // Its facts in a ruled strip, as many to a line as fit and one to a line on a phone, where a fact may be a sentence.
+    ...(opts.facts?.length
+      ? [
+          b.el(
+            'row-facts',
+            'dl',
+            { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'grid', gridTemplate: 'repeat(auto-fit, minmax(12rem, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.sm'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') }, phone: { gridTemplate: '1fr' } } },
+            opts.facts
+          )
+        ]
+      : []),
+    rowCue(b, 'row-link', opts.cue)
+  ]);
+  const title = b.el('row-heading', 'div', { name: 'Title', styles: { base: { minWidth: '0', columnStart: '1', columnSpan: '5' }, tablet: { columnStart: '1', columnSpan: '12' }, phone: { columnStart: '1', columnSpan: '1' } } }, [rowTitle(b, 'row-title', 'h2', 'text.h2')]);
+  return b.el(
+    'row',
+    'article',
+    {
+      name,
+      ...ROW_LINK,
+      styles: {
+        base: { layout: 'grid', columns: 12, columnGap: tok('space.lg'), rowGap: tok('space.md'), paddingBlock: tok('space.xl'), borderBlockEnd: tok('border.default') },
+        phone: { columns: 1 }
+      }
+    },
+    [title, words]
+  );
+}

@@ -1,0 +1,234 @@
+{
+	"componentId": "block.registration",
+	"contractVersion": 1,
+	"name": "Registration",
+	"description": "The firm’s or an adviser’s regulatory status as a ledger: the statement, the register and number, and links to check them. Ships with bracketed placeholders for the owner to replace.",
+	"category": "content",
+	"tags": [
+		"registration",
+		"regulatory",
+		"licence",
+		"authorised",
+		"verification",
+		"compliance",
+		"block"
+	],
+	"icon": "badge-check",
+	"properties": {
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "Regulatory information"
+		},
+		"statement": {
+			"type": "string",
+			"label": "Statement",
+			"default": "[Firm legal name] is authorised and regulated by [regulator].",
+			"multiline": true,
+			"sampleDefault": true,
+			"description": "Who regulates the firm or adviser, as the regulator requires it to be described."
+		},
+		"details": {
+			"type": "list",
+			"label": "Details",
+			"itemLabel": "Detail",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Registration number"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "[number]"
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Register",
+					"value": "[Name of the public register]"
+				},
+				{
+					"id": "item-2",
+					"label": "Registration number",
+					"value": "[number]"
+				}
+			],
+			"max": 6,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"links": {
+			"type": "list",
+			"label": "Where to check",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Check the register"
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 3,
+			"titleField": "label",
+			"description": "Up to three links to the public registers where a visitor can verify the details."
+		},
+		"placeholderNote": {
+			"type": "string",
+			"label": "Reminder in the editor",
+			"default": "Replace every bracketed detail with your own before you publish.",
+			"description": "Shown only in the editor while a bracketed placeholder remains; never on the published site."
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Block",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth",
+				"gap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"statement": {
+			"nodeId": "statement",
+			"label": "Statement",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details",
+			"styleControls": []
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Values",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Links",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Under a rule"
+				},
+				"muted": {
+					"label": "Sand"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	},
+	"examples": [],
+	"copyFields": [
+		"label",
+		"statement",
+		"details.label",
+		"details.value",
+		"links.label"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "label",
+					"tag": "p",
+					"text": {
+						"$prop": "label"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "statement",
+					"tag": "p",
+					"text": {
+						"$prop": "statement"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "details",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "detail-repeat",
+							"list": "details",
+							"children": [
+								{
+									"kind": "element",
+									"id": "detail",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "detailLabel",
+											"tag": "dt",
+											"text": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "value",
+											"tag": "dd",
+											"text": {
+												"$item": "value"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

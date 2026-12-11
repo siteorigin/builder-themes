@@ -1,0 +1,85 @@
+{
+	"componentId": "shop.product-gallery",
+	"contractVersion": 1,
+	"name": "Product gallery",
+	"description": "The pictures of the product in the Product details section around it. The main one follows the options chosen.",
+	"category": "commerce",
+	"tags": [
+		"shop",
+		"shopify",
+		"product",
+		"gallery",
+		"images"
+	],
+	"icon": "images",
+	"insertAs": "element",
+	"properties": {
+		"showThumbnails": {
+			"type": "boolean",
+			"label": "Show thumbnails",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Gallery",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"gallery": {
+			"nodeId": "gallery",
+			"label": "Picture and thumbnails",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Main image",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"background"
+			]
+		},
+		"thumbnails": {
+			"nodeId": "thumbnails",
+			"label": "Thumbnails",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"thumbnail": {
+			"nodeId": "thumbnail",
+			"label": "Thumbnail",
+			"styleControls": [
+				"border",
+				"radius",
+				"width",
+				"height"
+			]
+		}
+	},
+	"variantAxes": {
+		"thumbnails": {
+			"label": "Thumbnails",
+			"prop": "variant_thumbnails",
+			"default": "below",
+			"options": {
+				"below": {
+					"label": "Below"
+				},
+				"beside": {
+					"label": "Beside"
+				}
+			}
+		}
+	}
+}

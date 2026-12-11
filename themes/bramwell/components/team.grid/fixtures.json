@@ -1,0 +1,919 @@
+{
+	"with-pictures": {
+		"props": {
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning for owner-managed businesses",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-tom-ashby",
+						"alt": "Tom Ashby"
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"linked": {
+		"props": {
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning for owner-managed businesses",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/0"
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-tom-ashby",
+						"alt": "Tom Ashby"
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				}
+			]
+		}
+	},
+	"mixed-pictures": {
+		"props": {
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning for owner-managed businesses",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Marcus Boateng",
+					"role": "Adviser, people and hiring",
+					"specialism": "Recruitment planning",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-pictures-four": {
+		"props": {
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process and capacity",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow and reporting",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Daniel Reyes",
+					"role": "Associate",
+					"specialism": "Research and analysis",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-person": {
+		"props": {
+			"eyebrow": "Principal",
+			"heading": "One named adviser on every engagement",
+			"lead": "",
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning for owner-managed businesses",
+					"bio": "Nadia leads the introductory conversation and stays on each engagement from scoping to the final review.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-people-bios": {
+		"props": {
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning for owner-managed businesses",
+					"bio": "Leads the introductory conversation and each engagement from scoping to the final review.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-tom-ashby",
+						"alt": "Tom Ashby"
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "Reviews how work moves through the business and what limits it.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over several lines on a phone to show how the section holds it",
+			"lead": "A longer passage of three or four sentences to show how the rail holds more text than its default. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Oluwaseun Adebayo-Montgomery-Richardson"
+					},
+					"name": "Oluwaseun Adebayo-Montgomery-Richardson",
+					"role": "Senior adviser, owner-managed business and family enterprise succession",
+					"specialism": "Strategy, succession planning, governance and the long conversations about who runs what and when",
+					"bio": "A longer passage that runs to three or four sentences to show how a person’s entry holds more text than its defaults give. Nothing here describes a real person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-tom-ashby",
+						"alt": "Tom Ashby"
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"sixteen-people": {
+		"props": {
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning for owner-managed businesses",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-tom-ashby",
+						"alt": "Tom Ashby"
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t10",
+					"portrait": {
+						"assetId": "@media:p-daniel-reyes",
+						"alt": "Daniel Reyes"
+					},
+					"name": "Daniel Reyes",
+					"role": "Partner",
+					"specialism": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t11",
+					"portrait": {
+						"assetId": "@media:p-helen-marsh",
+						"alt": "Helen Marsh"
+					},
+					"name": "Helen Marsh",
+					"role": "Senior adviser",
+					"specialism": "Area of practice 2",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t12",
+					"portrait": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Oluwaseun Bello"
+					},
+					"name": "Oluwaseun Bello",
+					"role": "Adviser",
+					"specialism": "Area of practice 3",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t13",
+					"portrait": {
+						"assetId": "@media:p-ingrid-solberg",
+						"alt": "Ingrid Solberg"
+					},
+					"name": "Ingrid Solberg",
+					"role": "Associate",
+					"specialism": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t14",
+					"portrait": {
+						"assetId": "@media:p-rahul-mehta",
+						"alt": "Rahul Mehta"
+					},
+					"name": "Rahul Mehta",
+					"role": "Analyst",
+					"specialism": "Area of practice 5",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t15",
+					"portrait": {
+						"assetId": "@media:p-clara-vance",
+						"alt": "Clara Vance"
+					},
+					"name": "Clara Vance",
+					"role": "Partner",
+					"specialism": "Area of practice 6",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t16",
+					"portrait": {
+						"assetId": "@media:p-marcus-boateng",
+						"alt": "Marcus Boateng"
+					},
+					"name": "Marcus Boateng",
+					"role": "Senior adviser",
+					"specialism": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t17",
+					"portrait": {
+						"assetId": "@media:p-sofia-lindqvist",
+						"alt": "Sofia Lindqvist"
+					},
+					"name": "Sofia Lindqvist",
+					"role": "Adviser",
+					"specialism": "Area of practice 8",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t18",
+					"portrait": {
+						"assetId": "@media:p-yusuf-kaya",
+						"alt": "Yusuf Kaya"
+					},
+					"name": "Yusuf Kaya",
+					"role": "Associate",
+					"specialism": "Area of practice 9",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t19",
+					"portrait": {
+						"assetId": "@media:p-anita-sharma",
+						"alt": "Anita Sharma"
+					},
+					"name": "Anita Sharma",
+					"role": "Analyst",
+					"specialism": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t20",
+					"portrait": {
+						"assetId": "@media:p-gareth-pryce",
+						"alt": "Gareth Pryce"
+					},
+					"name": "Gareth Pryce",
+					"role": "Partner",
+					"specialism": "Area of practice 11",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t21",
+					"portrait": {
+						"assetId": "@media:p-lena-fischer",
+						"alt": "Lena Fischer"
+					},
+					"name": "Lena Fischer",
+					"role": "Senior adviser",
+					"specialism": "Area of practice 12",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t22",
+					"portrait": {
+						"assetId": "@media:p-mei-tanaka",
+						"alt": "Mei Tanaka"
+					},
+					"name": "Mei Tanaka",
+					"role": "Adviser",
+					"specialism": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning for owner-managed businesses",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-tom-ashby",
+						"alt": "Tom Ashby"
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"muted-tile": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning for owner-managed businesses",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse-linked": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-nadia-okafor",
+						"alt": "Nadia Okafor"
+					},
+					"name": "Nadia Okafor",
+					"role": "Founder and principal adviser",
+					"specialism": "Strategy and planning for owner-managed businesses",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/priya"
+					}
+				}
+			]
+		}
+	},
+	"engineering": {
+		"props": {
+			"eyebrow": "Team",
+			"heading": "Who runs the shop floor and the quotations desk",
+			"lead": "Questions about a drawing go to the person who will machine it.",
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-gareth-pryce",
+						"alt": "Gareth Pryce"
+					},
+					"name": "Gareth Pryce",
+					"role": "Works manager",
+					"specialism": "Five-axis machining and inspection",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-lena-fischer",
+						"alt": "Lena Fischer"
+					},
+					"name": "Lena Fischer",
+					"role": "Estimating lead",
+					"specialism": "Quotations, materials and lead times",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-yusuf-kaya",
+						"alt": "Yusuf Kaya"
+					},
+					"name": "Yusuf Kaya",
+					"role": "Quality engineer",
+					"specialism": "First-article and measurement reports",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "メンバー",
+			"heading": "ご相談を担当する専門家",
+			"lead": "最初の面談から最終レビューまで、担当者が一貫して対応します。",
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "田中 美咲",
+					"role": "代表・主任コンサルタント",
+					"specialism": "中小企業の経営計画と資金繰り",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-mei-tanaka",
+						"alt": "佐藤 健"
+					},
+					"name": "佐藤 健",
+					"role": "コンサルタント",
+					"specialism": "業務改善と人員計画",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "鈴木 彩",
+					"role": "経理アドバイザー",
+					"specialism": "月次決算と管理会計",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "الفريق",
+			"heading": "المستشارون الذين ستعمل معهم",
+			"lead": "يتولى كل ارتباط مستشار مسمّى، من المحادثة الأولى حتى المراجعة الأخيرة.",
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "نادية الخوري",
+					"role": "المؤسِّسة والمستشارة الرئيسية",
+					"specialism": "الاستراتيجية والتخطيط",
+					"bio": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "طارق العلي",
+					"role": "مستشار العمليات",
+					"specialism": "العمليات والطاقة الإنتاجية",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "ريم حداد",
+					"role": "مستشارة مالية",
+					"specialism": "التدفق النقدي والتقارير",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

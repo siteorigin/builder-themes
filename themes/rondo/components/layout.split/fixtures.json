@@ -1,0 +1,3187 @@
+{
+  "article-aside": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Journal",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Choosing a typeface for a small organisation",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A small organisation shows its typeface most. One family in a few sizes means fewer decisions, so every leaflet, sign and web page reads as the work of one hand.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We usually pick one family for headings and one for text, and keep everything else plain. It saves money as well as noise: one licence, one set of files, one thing to remember.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A light weight is hard to read at small sizes on a screen. A regular weight in a dark ink holds up on cheap printers and still looks deliberate.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Book an intro call",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A free half hour on a call, with a written note of what we would do first and roughly what it would cost.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "Book a call",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Fee",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Free, with no obligation to go ahead",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Where",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Online, or at the studio",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 8
+        }
+      }
+    }
+  },
+  "pinned-divider": {
+    "variants": {
+      "sticky": "pin-secondary",
+      "divider": "line"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Journal",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Choosing a typeface for a small organisation",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A small organisation shows its typeface most. One family in a few sizes means fewer decisions, so every leaflet, sign and web page reads as the work of one hand.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We usually pick one family for headings and one for text, and keep everything else plain. It saves money as well as noise: one licence, one set of files, one thing to remember.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A light weight is hard to read at small sizes on a screen. A regular weight in a dark ink holds up on cheap printers and still looks deliberate.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Licences",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Buy the licence for every use you plan, print and web, and keep the receipt with the files. A licence bought for one use rarely covers the next.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Web fonts",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Most families work well as variable web fonts. Ask for the files in a format your site can host itself, and test the site on a slow connection before launch.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Print",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "On print, an uncoated stock soaks up ink and softens thin strokes. A coated one keeps them sharp. For signs we use the same family as the website so the two read as one.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Book an intro call",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A free half hour on a call, with a written note of what we would do first and roughly what it would cost.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "Book a call",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Fee",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Free, with no obligation to go ahead",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Where",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Online, or at the studio",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 8
+        }
+      }
+    }
+  },
+  "pinned-divider-end": {
+    "variants": {
+      "sticky": "pin-secondary",
+      "divider": "line",
+      "side": "end"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Journal",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Choosing a typeface for a small organisation",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A small organisation shows its typeface most. One family in a few sizes means fewer decisions, so every leaflet, sign and web page reads as the work of one hand.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We usually pick one family for headings and one for text, and keep everything else plain. It saves money as well as noise: one licence, one set of files, one thing to remember.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A light weight is hard to read at small sizes on a screen. A regular weight in a dark ink holds up on cheap printers and still looks deliberate.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Licences",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Buy the licence for every use you plan, print and web, and keep the receipt with the files. A licence bought for one use rarely covers the next.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Web fonts",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Most families work well as variable web fonts. Ask for the files in a format your site can host itself, and test the site on a slow connection before launch.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Print",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "On print, an uncoated stock soaks up ink and softens thin strokes. A coated one keeps them sharp. For signs we use the same family as the website so the two read as one.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Book an intro call",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A free half hour on a call, with a written note of what we would do first and roughly what it would cost.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "Book a call",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Fee",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Free, with no obligation to go ahead",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Where",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Online, or at the studio",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 4
+        }
+      }
+    }
+  },
+  "clinic-hours": {
+    "variants": {
+      "tone": "muted",
+      "divider": "line"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Riverside Physiotherapy",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Appointments that fit around work",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Most first visits are forty-five minutes. We assess, explain what we found and agree a plan before any treatment starts.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "gap": {
+                "token": "space.sm"
+              },
+              "wrap": true,
+              "marginBlockStart": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/book"
+              },
+              "label": "Book an appointment",
+              "appearance": "primary"
+            },
+            {
+              "kind": "link",
+              "link": {
+                "type": "tel",
+                "target": "01628555014"
+              },
+              "label": "Call 01628 555 014",
+              "appearance": "secondary"
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Monday to Thursday",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "7:30 to 20:00",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Friday",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "7:30 to 17:00",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Saturday",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "8:00 to 13:00",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Address",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "2 Mill Lane, Marlow SL7 1PZ",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 7
+        }
+      }
+    }
+  },
+  "media-split": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Print and packaging",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Packaging drawn to the millimetre",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Boxes, bags and labels drawn to the millimetre of the printer's template, so nothing is cropped to make it fit.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "marginBlockStart": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/packaging"
+              },
+              "label": "See packaging work",
+              "appearance": "text",
+              "styles": {
+                "base": {
+                  "minHeight": "44px"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Posters, sketches and type specimens laid out on a studio table"
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/3",
+              "objectFit": "cover",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 5
+        }
+      }
+    }
+  },
+  "media-split-end": {
+    "variants": {
+      "side": "end"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Print and packaging",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Packaging drawn to the millimetre",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Boxes, bags and labels drawn to the millimetre of the printer's template, so nothing is cropped to make it fit.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "row",
+              "marginBlockStart": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "link",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/packaging"
+              },
+              "label": "See packaging work",
+              "appearance": "text",
+              "styles": {
+                "base": {
+                  "minHeight": "44px"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "image",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Posters, sketches and type specimens laid out on a studio table"
+          },
+          "styles": {
+            "base": {
+              "aspectRatio": "4/3",
+              "objectFit": "cover",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 7
+        }
+      }
+    }
+  },
+  "long-copy": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What happens between your first call and the day the site goes live, step by step and in plain words",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h2"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "After the first call we send a written summary within five working days: what you asked for, what we noticed, what we think it will cost and how long it will take. If you go ahead, we audit what you already have, collect the words and pictures and agree a brief with you before any design work starts. That brief is the document we come back to whenever a decision gets difficult.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "30em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "Design runs in two rounds. The first is about structure and voice; the second is about type, colour and the details that make a page feel finished. Each round ends with a call, where you can see the work at full size and change your mind before anything is built.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "30em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "text",
+          "tag": "h3",
+          "text": "Antidisestablishmentarianism-length words and supercalifragilisticexpialidocious labels still wrap",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h3"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A long unbroken word in a narrow column breaks rather than pushing the column wider than its share: https://example.com/a-very-long-address-that-has-no-spaces-in-it-at-all/and-keeps-going",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "30em"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "Contact us",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.h2"
+              }
+            }
+          }
+        }
+      ],
+      "secondary": []
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "variants": {
+      "divider": "line"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "المدونة",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "اختيار خط لمؤسسة صغيرة",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "المؤسسة الصغيرة هي التي يظهر فيها الخط أكثر. عائلة واحدة بعدة أحجام تعني قرارات أقل، فتبدو كل نشرة ولافتة وصفحة ويب من صنع يد واحدة.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "نختار عادة عائلة واحدة للعناوين وأخرى للنص، ونترك كل شيء آخر بسيطًا.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "احجز مكالمة تعارف",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "نصف ساعة مجانية عبر مكالمة، مع ملاحظة مكتوبة بما سنبدأ به وتكلفته التقريبية.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "احجز مكالمة",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 8
+        }
+      }
+    }
+  },
+  "rtl-end": {
+    "lang": "ar",
+    "variants": {
+      "divider": "line",
+      "side": "end"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "المدونة",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "اختيار خط لمؤسسة صغيرة",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "المؤسسة الصغيرة هي التي يظهر فيها الخط أكثر. عائلة واحدة بعدة أحجام تعني قرارات أقل، فتبدو كل نشرة ولافتة وصفحة ويب من صنع يد واحدة.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "نختار عادة عائلة واحدة للعناوين وأخرى للنص، ونترك كل شيء آخر بسيطًا.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "احجز مكالمة تعارف",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "نصف ساعة مجانية عبر مكالمة، مع ملاحظة مكتوبة بما سنبدأ به وتكلفته التقريبية.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "احجز مكالمة",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 4
+        }
+      }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "ジャーナル",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "小さな組織のための書体の選び方",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "小さな組織ほど、書体の違いがはっきり出ます。1つのファミリーを数種類のサイズで使えば、決めることが減り、チラシも看板もウェブページもひとりの手によるものに見えます。",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "見出し用と本文用に1つずつ書体を選び、あとは簡素にすることが多いです。",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "紹介の通話を予約",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "30分の無料通話。最初にやることと、おおよその費用を書面でお渡しします。",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "通話を予約",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 8
+        }
+      }
+    }
+  },
+  "split-least": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Journal",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Choosing a typeface for a small organisation",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A small organisation shows its typeface most. One family in a few sizes means fewer decisions, so every leaflet, sign and web page reads as the work of one hand.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We usually pick one family for headings and one for text, and keep everything else plain. It saves money as well as noise: one licence, one set of files, one thing to remember.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A light weight is hard to read at small sizes on a screen. A regular weight in a dark ink holds up on cheap printers and still looks deliberate.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Book an intro call",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A free half hour on a call, with a written note of what we would do first and roughly what it would cost.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "Book a call",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Fee",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Free, with no obligation to go ahead",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Where",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Online, or at the studio",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 3
+        }
+      }
+    }
+  },
+  "split-most-end": {
+    "variants": {
+      "divider": "line",
+      "side": "end"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Journal",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Choosing a typeface for a small organisation",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A small organisation shows its typeface most. One family in a few sizes means fewer decisions, so every leaflet, sign and web page reads as the work of one hand.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We usually pick one family for headings and one for text, and keep everything else plain. It saves money as well as noise: one licence, one set of files, one thing to remember.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A light weight is hard to read at small sizes on a screen. A regular weight in a dark ink holds up on cheap printers and still looks deliberate.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Book an intro call",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A free half hour on a call, with a written note of what we would do first and roughly what it would cost.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "Book a call",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Fee",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Free, with no obligation to go ahead",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Where",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Online, or at the studio",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 9
+        }
+      }
+    }
+  },
+  "split-most": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Journal",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Choosing a typeface for a small organisation",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A small organisation shows its typeface most. One family in a few sizes means fewer decisions, so every leaflet, sign and web page reads as the work of one hand.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We usually pick one family for headings and one for text, and keep everything else plain. It saves money as well as noise: one licence, one set of files, one thing to remember.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A light weight is hard to read at small sizes on a screen. A regular weight in a dark ink holds up on cheap printers and still looks deliberate.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Book an intro call",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A free half hour on a call, with a written note of what we would do first and roughly what it would cost.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "Book a call",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Fee",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Free, with no obligation to go ahead",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Where",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Online, or at the studio",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 9
+        }
+      }
+    }
+  },
+  "split-least-end": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.xs"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "Journal",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.eyebrow"
+                  },
+                  "color": {
+                    "token": "color.brand"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "h2",
+              "text": "Choosing a typeface for a small organisation",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h2"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A small organisation shows its typeface most. One family in a few sizes means fewer decisions, so every leaflet, sign and web page reads as the work of one hand.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.lead"
+              },
+              "maxWidth": "34em",
+              "color": {
+                "token": "color.muted"
+              }
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "We usually pick one family for headings and one for text, and keep everything else plain. It saves money as well as noise: one licence, one set of files, one thing to remember.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "A light weight is hard to read at small sizes on a screen. A regular weight in a dark ink holds up on cheap printers and still looks deliberate.",
+          "styles": {
+            "base": {
+              "textStyle": {
+                "token": "text.body"
+              },
+              "maxWidth": "32em"
+            }
+          }
+        }
+      ],
+      "secondary": [
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.sm"
+              },
+              "paddingBlock": {
+                "token": "space.lg"
+              },
+              "paddingInline": {
+                "token": "space.lg"
+              },
+              "background": {
+                "token": "color.surface"
+              },
+              "border": "1px solid color-mix(in srgb, currentColor 12%, transparent)",
+              "radius": {
+                "token": "radius.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "text",
+              "tag": "h3",
+              "text": "Book an intro call",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.h3"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "text",
+              "tag": "p",
+              "text": "A free half hour on a call, with a written note of what we would do first and roughly what it would cost.",
+              "styles": {
+                "base": {
+                  "textStyle": {
+                    "token": "text.body"
+                  },
+                  "maxWidth": "36em",
+                  "color": {
+                    "token": "color.muted"
+                  }
+                }
+              }
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "row",
+                  "marginBlockStart": {
+                    "token": "space.xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "link",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/consultation"
+                  },
+                  "label": "Book a call",
+                  "appearance": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "element",
+          "tag": "div",
+          "styles": {
+            "base": {
+              "layout": "stack",
+              "gap": {
+                "token": "space.md"
+              }
+            }
+          },
+          "children": [
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Fee",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Free, with no obligation to go ahead",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "kind": "element",
+              "tag": "div",
+              "styles": {
+                "base": {
+                  "layout": "stack",
+                  "gap": {
+                    "token": "space.2xs"
+                  }
+                }
+              },
+              "children": [
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Where",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.small"
+                      },
+                      "color": {
+                        "token": "color.muted"
+                      }
+                    }
+                  }
+                },
+                {
+                  "kind": "text",
+                  "tag": "p",
+                  "text": "Online, or at the studio",
+                  "styles": {
+                    "base": {
+                      "textStyle": {
+                        "token": "text.body"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 3
+        }
+      }
+    },
+    "variants": {
+      "divider": "line",
+      "side": "end"
+    }
+  }
+}

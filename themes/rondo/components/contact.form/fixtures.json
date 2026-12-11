@@ -1,0 +1,401 @@
+{
+  "connected": {
+    "props": {
+      "endpoint": "https://formspree.io/f/example"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Brand and web projects for small businesses, independents and community groups",
+      "heading": "Tell us about the project you would like to start, and when you would like it finished",
+      "lead": "Share as much or as little as you like: what you do, who it is for, the budget you have in mind, any existing files, and the dates that work. We read every message ourselves and reply within two working days with the next step, usually a short call.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        {
+          "label": "Your full name as you would like us to address you",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "The email address we should reply to",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "A phone number, if you would rather talk",
+          "name": "phone",
+          "type": "tel",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "label": "Company or organisation, if the project is for one",
+          "name": "company",
+          "type": "text",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "label": "What you do, the budget and anything else we should know before we reply",
+          "name": "message",
+          "type": "textarea",
+          "required": true,
+          "placeholder": ""
+        }
+      ],
+      "submitLabel": "Send the project details to the studio"
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        {
+          "label": "Email",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "Message",
+          "name": "message",
+          "type": "textarea",
+          "required": true,
+          "placeholder": ""
+        }
+      ],
+      "directHeading": "",
+      "details": []
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "تواصل معنا",
+      "heading": "أرسل لنا رسالة",
+      "lead": "أخبرنا قليلًا عمّا تحتاجه وسنرد عليك خلال يومي عمل.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        {
+          "label": "الاسم",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "البريد الإلكتروني",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": "name@example.com"
+        },
+        {
+          "label": "الهاتف",
+          "name": "phone",
+          "type": "tel",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "label": "كيف تفضّل أن نتواصل معك؟",
+          "name": "contact-method",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            {
+              "id": "r1",
+              "label": "بالبريد الإلكتروني",
+              "value": "email"
+            },
+            {
+              "id": "r2",
+              "label": "بمكالمة هاتفية في المساء",
+              "value": "phone"
+            }
+          ]
+        },
+        {
+          "label": "الرسالة",
+          "name": "message",
+          "type": "textarea",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "أوافق على أن يحتفظ الاستوديو ببياناتي للرد على رسالتي فقط",
+          "name": "consent",
+          "type": "checkbox",
+          "required": true,
+          "placeholder": ""
+        }
+      ],
+      "submitLabel": "إرسال الرسالة"
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "お問い合わせ",
+      "heading": "ブランドとウェブのご相談はこちらから",
+      "lead": "事業の内容やご予算、時期などをお知らせください。二営業日以内に担当者よりご連絡いたします。",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        {
+          "label": "お名前",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "メールアドレス",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "電話番号",
+          "name": "phone",
+          "type": "tel",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "label": "ご相談内容",
+          "name": "message",
+          "type": "textarea",
+          "required": true,
+          "placeholder": ""
+        }
+      ],
+      "submitLabel": "送信する"
+    }
+  },
+  "project-choices": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Tell us what you need",
+      "lead": "A few lines is plenty. A designer reads every message and replies within two working days.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        {
+          "label": "Full name",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "Email",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "Phone",
+          "name": "phone",
+          "type": "tel",
+          "required": false,
+          "placeholder": ""
+        },
+        {
+          "label": "What is the project?",
+          "name": "project",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            {
+              "id": "c1",
+              "label": "An identity: name, mark, type and colour",
+              "value": "identity"
+            },
+            {
+              "id": "c2",
+              "label": "A website, with or without a new identity",
+              "value": "website"
+            },
+            {
+              "id": "c3",
+              "label": "Not sure yet",
+              "value": "unsure"
+            }
+          ]
+        },
+        {
+          "label": "What would you like help with?",
+          "name": "message",
+          "type": "textarea",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "I am happy to be called back on the number above",
+          "name": "callback",
+          "type": "checkbox",
+          "required": false,
+          "placeholder": ""
+        }
+      ],
+      "submitLabel": "Send the brief"
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "brief-inverse": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Send us the short version",
+      "lead": "Two paragraphs and a deadline are enough to start a conversation.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        {
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "Email",
+          "name": "email",
+          "type": "email",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "Roughly when",
+          "name": "when",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "options": [
+            {
+              "id": "s1",
+              "label": "This quarter",
+              "value": "soon"
+            },
+            {
+              "id": "s2",
+              "label": "Later this year",
+              "value": "later"
+            }
+          ]
+        },
+        {
+          "label": "What you do, and what is not working",
+          "name": "message",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "We run a small cycle workshop and our website still has the old logo."
+        },
+        {
+          "label": "Send me a copy of this message",
+          "name": "copy",
+          "type": "checkbox",
+          "required": false,
+          "placeholder": ""
+        }
+      ],
+      "submitLabel": "Send the brief"
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "call-limits": {
+    "props": {
+      "eyebrow": "Book a call",
+      "heading": "Book a first call",
+      "lead": "Pick a day and tell us who will be on the call. We confirm every booking by email.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        {
+          "label": "Name",
+          "name": "name",
+          "type": "text",
+          "required": true,
+          "placeholder": ""
+        },
+        {
+          "label": "Phone",
+          "name": "phone",
+          "type": "tel",
+          "required": true,
+          "placeholder": "",
+          "hint": "We will text to confirm the time."
+        },
+        {
+          "label": "Preferred date",
+          "name": "date",
+          "type": "date",
+          "required": true,
+          "placeholder": "",
+          "minDate": "today",
+          "maxDate": "2027-12-31",
+          "hint": "Weekdays only."
+        },
+        {
+          "label": "People on the call",
+          "name": "people",
+          "type": "number",
+          "required": true,
+          "placeholder": "",
+          "minNumber": "1",
+          "maxNumber": "4",
+          "hint": "Up to four people."
+        },
+        {
+          "label": "Call length",
+          "name": "length",
+          "type": "choice",
+          "required": true,
+          "placeholder": "",
+          "hint": "Longer calls suit a full brief.",
+          "options": [
+            {
+              "id": "w1",
+              "label": "Thirty minutes",
+              "value": "30"
+            },
+            {
+              "id": "w2",
+              "label": "One hour",
+              "value": "60"
+            }
+          ]
+        },
+        {
+          "label": "Anything we should read first",
+          "name": "message",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "",
+          "hint": "A link to your current site is plenty."
+        },
+        {
+          "label": "Our team is happy to be on camera",
+          "name": "camera",
+          "type": "checkbox",
+          "required": false,
+          "placeholder": "",
+          "hint": "If not, we will keep it audio only."
+        }
+      ],
+      "submitLabel": "Book the call"
+    }
+  }
+}

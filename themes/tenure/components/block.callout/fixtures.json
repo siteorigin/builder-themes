@@ -1,0 +1,47 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
+	"no-icon": {
+		"props": {
+			"icon": "",
+			"eyebrow": "Short label"
+		}
+	},
+	"empty": {
+		"props": {
+			"text": ""
+		}
+	},
+	"sand-with-link": {
+		"props": {
+			"icon": "calendar",
+			"eyebrow": "Office hours",
+			"heading": "Evening appointments on Thursdays",
+			"text": "For clients who cannot get away during the working day, we keep Thursday evenings until 8pm.",
+			"actionLabel": "Arrange a time",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

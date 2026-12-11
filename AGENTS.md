@@ -173,6 +173,14 @@ npm test
 output and builds the fixture from the commit of this repository it was built from, and records that commit in its
 `resources/packs.lock.json`.
 
+**Run tests, the type check and the fast build through spotexec (`sx`) wherever it is available** (`spotexec supported`
+prints `true`), and locally only when it is not. They run on remote runners (`.spotexec.toml`, `.spotexec/Dockerfile`),
+which is what pull request CI checked: `sx test <files>` (the tests a change reaches, never the whole suite), `sx typecheck`, `sx build-fast`,
+`sx verify` (both of those at once), and `sx test-all` (the whole suite: the stabilization pass after merging only). The
+`builder` submodule is not synced to a runner: `scripts/sx-setup.sh`, the project's `[setup]`, fetches the pinned commit
+there on each run, and `builder/` never comes back. Select the tests a change reaches here (`npx vitest list --filesOnly
+--changed <merge base>`), where there is a base to diff against, and send only those files to `sx test`.
+
 CI (`.github/workflows/ci.yml`) runs `npm run typecheck`, `npm test` and `npm run build:fast` on every push to a pull
 request, as one check, `Check`, on Linux and Node 24. It fetches only the `builder` submodule and uses no secrets. A red
 run names the theme, and the component when one is at fault: tests carry them in their names, and the build reports

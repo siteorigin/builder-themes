@@ -1,0 +1,622 @@
+{
+	"inverse": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Four steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "45 minutes",
+					"outcome": "A decision on whether to go further"
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "1 to 2 weeks",
+					"outcome": "A short findings note"
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "1 week",
+					"outcome": "A one-page plan"
+				},
+				{
+					"id": "s4",
+					"title": "Support",
+					"description": "We stay close while the changes settle in, then step back.",
+					"duration": "As agreed",
+					"outcome": "Changes your team can run"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-outcome": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Four steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s4",
+					"title": "Support",
+					"description": "We stay close while the changes settle in, then step back.",
+					"duration": "",
+					"outcome": ""
+				}
+			]
+		}
+	},
+	"least-rail": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Four steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "45 minutes",
+					"outcome": "A decision on whether to go further"
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "1 to 2 weeks",
+					"outcome": "A short findings note"
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "1 week",
+					"outcome": "A one-page plan"
+				},
+				{
+					"id": "s4",
+					"title": "Support",
+					"description": "We stay close while the changes settle in, then step back.",
+					"duration": "As agreed",
+					"outcome": "Changes your team can run"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"most-rail": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Four steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "45 minutes",
+					"outcome": "A decision on whether to go further"
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "1 to 2 weeks",
+					"outcome": "A short findings note"
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "1 week",
+					"outcome": "A one-page plan"
+				},
+				{
+					"id": "s4",
+					"title": "Support",
+					"description": "We stay close while the changes settle in, then step back.",
+					"duration": "As agreed",
+					"outcome": "Changes your team can run"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"with-action": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Four steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "45 minutes",
+					"outcome": "A decision on whether to go further"
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "1 to 2 weeks",
+					"outcome": "A short findings note"
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "1 week",
+					"outcome": "A one-page plan"
+				},
+				{
+					"id": "s4",
+					"title": "Support",
+					"description": "We stay close while the changes settle in, then step back.",
+					"duration": "As agreed",
+					"outcome": "Changes your team can run"
+				}
+			]
+		}
+	},
+	"stacked-no-outcome": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Four steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s4",
+					"title": "Support",
+					"description": "We stay close while the changes settle in, then step back.",
+					"duration": "",
+					"outcome": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"stacked-muted": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Four steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "45 minutes",
+					"outcome": "A decision on whether to go further"
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "1 to 2 weeks",
+					"outcome": "A short findings note"
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "1 week",
+					"outcome": "A one-page plan"
+				},
+				{
+					"id": "s4",
+					"title": "Support",
+					"description": "We stay close while the changes settle in, then step back.",
+					"duration": "As agreed",
+					"outcome": "Changes your team can run"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"two-steps": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Two steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "45 minutes",
+					"outcome": "A decision on whether to go further"
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "1 to 2 weeks",
+					"outcome": "A short findings note"
+				}
+			]
+		}
+	},
+	"three-steps": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Three steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "45 minutes",
+					"outcome": "A decision on whether to go further"
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "1 to 2 weeks",
+					"outcome": "A short findings note"
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "1 week",
+					"outcome": "A one-page plan"
+				}
+			]
+		}
+	},
+	"six-steps": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Six steps, from first call to handover",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "First conversation",
+					"description": "We hear what the business needs and say whether we can help.",
+					"duration": "About an hour",
+					"outcome": "A decision on whether to go further"
+				},
+				{
+					"id": "s2",
+					"title": "Survey",
+					"description": "We list the devices, accounts and connections in use, and who relies on each.",
+					"duration": "One to two weeks",
+					"outcome": "A written inventory"
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "We set out the order of the work, what changes for staff and when.",
+					"duration": "",
+					"outcome": "A plan you approve"
+				},
+				{
+					"id": "s4",
+					"title": "Preparation",
+					"description": "Accounts, licences and equipment are set up before anyone moves.",
+					"duration": "",
+					"outcome": "Everything ready to switch"
+				},
+				{
+					"id": "s5",
+					"title": "The move",
+					"description": "People move in small groups, outside working hours where we can.",
+					"duration": "",
+					"outcome": "Staff working on the new setup"
+				},
+				{
+					"id": "s6",
+					"title": "Handover",
+					"description": "We check every account and write down how things now work.",
+					"duration": "",
+					"outcome": "Notes on the new setup"
+				}
+			]
+		}
+	},
+	"long-copy-stacked": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "A much longer step title that runs over two or three lines on a phone",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"duration": "Between one and a half and three weeks, depending on the size of the team",
+					"outcome": "A written findings note of between ten and twenty pages with a summary on the first"
+				},
+				{
+					"id": "s2",
+					"title": "Short",
+					"description": "Short.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s3",
+					"title": "Third step",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"duration": "",
+					"outcome": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "A much longer step title that runs over two or three lines on a phone",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"duration": "Between one and a half and three weeks, depending on the size of the team",
+					"outcome": "A written findings note of between ten and twenty pages"
+				},
+				{
+					"id": "s2",
+					"title": "Short",
+					"description": "Short.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s3",
+					"title": "Third step",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"duration": "",
+					"outcome": ""
+				}
+			]
+		}
+	},
+	"recruitment": {
+		"props": {
+			"eyebrow": "For candidates",
+			"heading": "What happens after you send your CV",
+			"lead": "A person reads every CV we receive, and we tell you where you stand.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We read it",
+					"description": "One of the team reads your CV and replies within a few working days, even when the answer is not yet.",
+					"duration": "3 working days",
+					"outcome": "A reply from a named person"
+				},
+				{
+					"id": "s2",
+					"title": "We talk",
+					"description": "A call about what you want next, what you would not take and where you are in other conversations.",
+					"duration": "20 minutes",
+					"outcome": "A shared picture of what you want"
+				},
+				{
+					"id": "s3",
+					"title": "We introduce",
+					"description": "With your agreement we put you forward for roles that fit, and tell you what the employer said.",
+					"duration": "Per role",
+					"outcome": "Feedback, good or bad"
+				}
+			]
+		}
+	},
+	"rtl-stacked": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "كيف يسير الارتباط",
+			"heading": "ثلاث خطوات، لكل منها ما تعرضه",
+			"lead": "يسير كل ارتباط بالترتيب نفسه، لتعرف ما سيحدث بعد ذلك وما ستحصل عليه في كل مرحلة.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "نناقش",
+					"description": "محادثة حول وضع النشاط وما يعوقه.",
+					"duration": "٤٥ دقيقة",
+					"outcome": "قرار بالمتابعة"
+				},
+				{
+					"id": "s2",
+					"title": "نشخّص",
+					"description": "نقرأ أرقامك ونتحدث مع من يديرون العمل ونكتب ما وجدناه.",
+					"duration": "أسبوع إلى أسبوعين",
+					"outcome": "مذكرة بالنتائج"
+				},
+				{
+					"id": "s3",
+					"title": "نخطط",
+					"description": "نختار معًا التغييرات القليلة التي تستحق البدء بها.",
+					"duration": "أسبوع",
+					"outcome": "خطة في صفحة"
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "كيف يسير الارتباط",
+			"heading": "ثلاث خطوات، لكل منها ما تعرضه",
+			"lead": "يسير كل ارتباط بالترتيب نفسه، لتعرف ما سيحدث بعد ذلك وما ستحصل عليه في كل مرحلة.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "نناقش",
+					"description": "محادثة حول وضع النشاط وما يعوقه.",
+					"duration": "٤٥ دقيقة",
+					"outcome": "قرار بالمتابعة"
+				},
+				{
+					"id": "s2",
+					"title": "نشخّص",
+					"description": "نقرأ أرقامك ونتحدث مع من يديرون العمل ونكتب ما وجدناه.",
+					"duration": "أسبوع إلى أسبوعين",
+					"outcome": "مذكرة بالنتائج"
+				},
+				{
+					"id": "s3",
+					"title": "نخطط",
+					"description": "نختار معًا التغييرات القليلة التي تستحق البدء بها.",
+					"duration": "أسبوع",
+					"outcome": "خطة في صفحة"
+				}
+			],
+			"durationLabel": "المدة",
+			"outcomeLabel": "الناتج"
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "進め方",
+			"heading": "三つの段階、それぞれに形になるもの",
+			"lead": "どの案件も同じ順序で進むので、次に何が起こり、各段階で何が手元に残るかが分かります。",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "相談",
+					"description": "事業の現状と、うまくいかない点についてお話しします。",
+					"duration": "45分",
+					"outcome": "進めるかどうかの判断"
+				},
+				{
+					"id": "s2",
+					"title": "診断",
+					"description": "数字を読み、現場の方々に話を聞き、分かったことを書き出します。",
+					"duration": "1〜2週間",
+					"outcome": "短い所見メモ"
+				},
+				{
+					"id": "s3",
+					"title": "計画",
+					"description": "最初に取り組む少数の変更を一緒に選びます。",
+					"duration": "1週間",
+					"outcome": "一枚の計画書"
+				}
+			],
+			"durationLabel": "期間",
+			"outcomeLabel": "成果物"
+		}
+	},
+	"outcome-only": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Three steps, each ending in something you keep",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "",
+					"outcome": "A decision on whether to go further"
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "",
+					"outcome": "A short findings note"
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "",
+					"outcome": "A one-page plan"
+				}
+			]
+		}
+	}
+}

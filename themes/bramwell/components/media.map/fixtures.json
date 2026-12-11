@@ -1,0 +1,92 @@
+{
+	"osm": {
+		"props": {
+			"lead": "By appointment, on the second floor. Step-free access from the street.",
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"latitude": "53.7955",
+			"longitude": "-1.5400",
+			"title": "Northline Advisory"
+		}
+	},
+	"google": {
+		"props": {
+			"provider": "google",
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"title": "Northline Advisory"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"latitude": "53.7955",
+			"longitude": "-1.5400",
+			"title": "Northline Advisory"
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"latitude": "53.7955",
+			"longitude": "-1.5400",
+			"title": "Northline Advisory"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"address": "Unit 14, The Old Foundry Complex, Great Western Business Park, A Much Longer Town Name, Example County, AB1 2CD",
+			"latitude": "53.7955",
+			"longitude": "-1.5400",
+			"title": "A place with a rather long name that runs to a second line in the frame"
+		}
+	},
+	"no-place": {
+		"props": {
+			"address": "",
+			"latitude": "",
+			"longitude": "",
+			"lead": "A sentence or two that sets out what the recording, film or map shows, and why it is here."
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"address": "21 Saltmarket Row, Leeds LS1 4AB",
+			"latitude": "53.7955",
+			"longitude": "-1.5400"
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "アクセス",
+			"heading": "事務所の場所",
+			"lead": "事前のご予約制です。2階にございます。",
+			"address": "東京都千代田区丸の内1-1-1",
+			"latitude": "35.6812",
+			"longitude": "139.7671",
+			"title": "ノースライン・アドバイザリー"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "زورونا",
+			"heading": "موقع المكتب",
+			"lead": "بموعد مسبق، في الطابق الثاني.",
+			"address": "شارع المثال 1، مدينة المثال",
+			"latitude": "24.7136",
+			"longitude": "46.6753",
+			"title": "مكتبنا"
+		}
+	}
+}

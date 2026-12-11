@@ -1,0 +1,974 @@
+{
+	"componentId": "pricing.compare",
+	"contractVersion": 1,
+	"name": "Pricing comparison",
+	"description": "A ruled comparison table of up to four plans: each plan’s name, price and period over a row for each feature (a check, a dash or a short note), the plans’ actions underneath and a note after it. The recommended plan’s column is set on the navy ground. On a phone the table stacks.",
+	"category": "conversion",
+	"tags": [
+		"pricing",
+		"plans",
+		"packages",
+		"compare",
+		"comparison",
+		"table",
+		"matrix",
+		"features",
+		"tiers",
+		"membership"
+	],
+	"icon": "table",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Fees",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Compare engagements",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every engagement starts with the same conversation. The fee is agreed in writing before any work begins.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"planOne": {
+			"type": "object",
+			"label": "First plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Business review",
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "$1,800",
+					"sampleDefault": true
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": "fixed fee",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"name": "Business review",
+				"price": "$1,800",
+				"period": "fixed fee",
+				"actionLabel": "Discuss a review",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@northline.example"
+				}
+			},
+			"description": "Always shown.",
+			"group": "Plans"
+		},
+		"planTwo": {
+			"type": "object",
+			"label": "Second plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Quarterly advisory",
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "$2,400",
+					"sampleDefault": true
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": "per quarter"
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"name": "Quarterly advisory",
+				"price": "$2,400",
+				"period": "per quarter",
+				"actionLabel": "Discuss advisory",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@northline.example"
+				}
+			},
+			"description": "Always shown.",
+			"group": "Plans"
+		},
+		"planThree": {
+			"type": "object",
+			"label": "Third plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Partner",
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "$4,800"
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": "per quarter",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"name": "Partner",
+				"price": "$4,800",
+				"period": "per quarter",
+				"actionLabel": "Discuss Partner",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@northline.example"
+				}
+			},
+			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"group": "Plans"
+		},
+		"planFour": {
+			"type": "object",
+			"label": "Fourth plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": ""
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": ""
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": ""
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"group": "Plans"
+		},
+		"highlightLabel": {
+			"type": "string",
+			"label": "Recommended label",
+			"default": "Recommended",
+			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
+			"group": "Plans"
+		},
+		"features": {
+			"type": "list",
+			"label": "Features",
+			"itemLabel": "Feature",
+			"fields": {
+				"feature": {
+					"type": "string",
+					"label": "Feature",
+					"default": "A feature",
+					"required": true,
+					"sampleDefault": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				},
+				"one": {
+					"type": "enum",
+					"label": "First plan",
+					"default": "included",
+					"options": [
+						{
+							"value": "included",
+							"label": "Included"
+						},
+						{
+							"value": "excluded",
+							"label": "Not included"
+						},
+						{
+							"value": "text",
+							"label": "Note only"
+						}
+					]
+				},
+				"oneNote": {
+					"type": "string",
+					"label": "First plan note",
+					"default": ""
+				},
+				"two": {
+					"type": "enum",
+					"label": "Second plan",
+					"default": "included",
+					"options": [
+						{
+							"value": "included",
+							"label": "Included"
+						},
+						{
+							"value": "excluded",
+							"label": "Not included"
+						},
+						{
+							"value": "text",
+							"label": "Note only"
+						}
+					]
+				},
+				"twoNote": {
+					"type": "string",
+					"label": "Second plan note",
+					"default": ""
+				},
+				"three": {
+					"type": "enum",
+					"label": "Third plan",
+					"default": "included",
+					"options": [
+						{
+							"value": "included",
+							"label": "Included"
+						},
+						{
+							"value": "excluded",
+							"label": "Not included"
+						},
+						{
+							"value": "text",
+							"label": "Note only"
+						}
+					]
+				},
+				"threeNote": {
+					"type": "string",
+					"label": "Third plan note",
+					"default": ""
+				},
+				"four": {
+					"type": "enum",
+					"label": "Fourth plan",
+					"default": "text",
+					"options": [
+						{
+							"value": "included",
+							"label": "Included"
+						},
+						{
+							"value": "excluded",
+							"label": "Not included"
+						},
+						{
+							"value": "text",
+							"label": "Note only"
+						}
+					]
+				},
+				"fourNote": {
+					"type": "string",
+					"label": "Fourth plan note",
+					"default": ""
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"feature": "Written findings and priorities",
+					"detail": "A plain-language report you can act on",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-2",
+					"feature": "Time with a partner",
+					"detail": "",
+					"one": "text",
+					"oneNote": "Two sessions",
+					"two": "text",
+					"twoNote": "One session each quarter",
+					"three": "text",
+					"threeNote": "A weekly call",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-3",
+					"feature": "Monthly check-in call",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-4",
+					"feature": "Review of management figures",
+					"detail": "Cash, margin and forecast",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-5",
+					"feature": "Planning session",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "item-6",
+					"feature": "Support with lenders and advisers",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			],
+			"max": 30,
+			"titleField": "feature",
+			"sampleDefault": true
+		},
+		"includedLabel": {
+			"type": "string",
+			"label": "Included, for screen readers",
+			"default": "Included",
+			"description": "What screen readers say for a check.",
+			"group": "Labels"
+		},
+		"excludedLabel": {
+			"type": "string",
+			"label": "Not included, for screen readers",
+			"default": "Not included",
+			"description": "What screen readers say for a dash.",
+			"group": "Labels"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the comparison",
+			"default": "Fees exclude taxes. Each engagement is confirmed in writing before work begins.",
+			"multiline": true,
+			"description": "A short line under the comparison, such as what the prices include.",
+			"group": "Labels",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note"
+	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "md-actions",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-planOne",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planOne-action",
+									"link": {
+										"$prop": "planOne",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planOne",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planOne",
+										"field": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-planTwo",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planTwo-action",
+									"link": {
+										"$prop": "planTwo",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planTwo",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planTwo",
+										"field": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-planThree",
+							"tag": "div",
+							"when": {
+								"$prop": "planThree",
+								"field": "name"
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planThree-action",
+									"link": {
+										"$prop": "planThree",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planThree",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planThree",
+										"field": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-planFour",
+							"tag": "div",
+							"when": {
+								"$prop": "planFour",
+								"field": "name"
+							},
+							"children": [
+								{
+									"kind": "link",
+									"id": "md-planFour-action",
+									"link": {
+										"$prop": "planFour",
+										"field": "actionLink"
+									},
+									"label": {
+										"$prop": "planFour",
+										"field": "actionLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "planFour",
+										"field": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"plans": {
+			"nodeId": "plans",
+			"label": "Plans row",
+			"styleControls": [
+				"background"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Plan heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"feature": {
+			"nodeId": "feature",
+			"label": "Feature name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "features"
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Value cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Plan button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"highlight": {
+			"label": "Recommended plan",
+			"prop": "variant_highlight",
+			"default": "two",
+			"options": {
+				"none": {
+					"label": "None"
+				},
+				"one": {
+					"label": "First plan"
+				},
+				"two": {
+					"label": "Second plan"
+				},
+				"three": {
+					"label": "Third plan"
+				},
+				"four": {
+					"label": "Fourth plan"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "An IT services firm comparing support tiers",
+			"props": {
+				"eyebrow": "Managed IT",
+				"heading": "Compare support plans",
+				"lead": "Per user, per month. Pricing starts after a free technical review of your setup.",
+				"planOne": {
+					"name": "Essential",
+					"price": "$24",
+					"period": "per user, per month",
+					"actionLabel": "Talk to an engineer",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				"planTwo": {
+					"name": "Complete",
+					"price": "$39",
+					"period": "per user, per month",
+					"actionLabel": "Talk to an engineer",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				"planThree": {
+					"name": "Complete plus",
+					"price": "$54",
+					"period": "per user, per month",
+					"actionLabel": "Talk to an engineer",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				"features": [
+					{
+						"id": "item-1",
+						"feature": "Help desk",
+						"detail": "",
+						"one": "text",
+						"oneNote": "Weekday hours",
+						"two": "text",
+						"twoNote": "Extended hours",
+						"three": "text",
+						"threeNote": "24 hours",
+						"four": "text",
+						"fourNote": ""
+					},
+					{
+						"id": "item-2",
+						"feature": "Device and patch management",
+						"detail": "",
+						"one": "included",
+						"oneNote": "",
+						"two": "included",
+						"twoNote": "",
+						"three": "included",
+						"threeNote": "",
+						"four": "text",
+						"fourNote": ""
+					},
+					{
+						"id": "item-3",
+						"feature": "Backup and recovery testing",
+						"detail": "",
+						"one": "excluded",
+						"oneNote": "",
+						"two": "included",
+						"twoNote": "",
+						"three": "included",
+						"threeNote": "",
+						"four": "text",
+						"fourNote": ""
+					},
+					{
+						"id": "item-4",
+						"feature": "Security monitoring",
+						"detail": "",
+						"one": "excluded",
+						"oneNote": "",
+						"two": "included",
+						"twoNote": "",
+						"three": "included",
+						"threeNote": "",
+						"four": "text",
+						"fourNote": ""
+					},
+					{
+						"id": "item-5",
+						"feature": "Quarterly review with an engineer",
+						"detail": "",
+						"one": "excluded",
+						"oneNote": "",
+						"two": "excluded",
+						"twoNote": "",
+						"three": "included",
+						"threeNote": "",
+						"four": "text",
+						"fourNote": ""
+					}
+				],
+				"note": "Prices exclude taxes."
+			}
+		},
+		{
+			"description": "A recruitment firm comparing ways to hire (four columns)",
+			"props": {
+				"eyebrow": "Hiring",
+				"heading": "Ways to hire",
+				"lead": "Choose how much of the search you want us to run.",
+				"highlightLabel": "Most used",
+				"variant_highlight": "two",
+				"planOne": {
+					"name": "Job posting",
+					"price": "$450",
+					"period": "per role",
+					"actionLabel": "Post a role",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				"planTwo": {
+					"name": "Shortlist",
+					"price": "$2,500",
+					"period": "per role",
+					"actionLabel": "Request a shortlist",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				"planThree": {
+					"name": "Retained search",
+					"price": "15%",
+					"period": "of first-year salary",
+					"actionLabel": "Discuss a search",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				"planFour": {
+					"name": "Interim cover",
+					"price": "Weekly rate",
+					"period": "per assignment",
+					"actionLabel": "Ask for cover",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					}
+				},
+				"features": [
+					{
+						"id": "a",
+						"feature": "Advert on our job board",
+						"detail": "",
+						"one": "included",
+						"oneNote": "",
+						"two": "included",
+						"twoNote": "",
+						"three": "included",
+						"threeNote": "",
+						"four": "excluded",
+						"fourNote": ""
+					},
+					{
+						"id": "b",
+						"feature": "Interviewed shortlist",
+						"detail": "",
+						"one": "excluded",
+						"oneNote": "",
+						"two": "included",
+						"twoNote": "",
+						"three": "included",
+						"threeNote": "",
+						"four": "excluded",
+						"fourNote": ""
+					},
+					{
+						"id": "c",
+						"feature": "Time to first candidates",
+						"detail": "",
+						"one": "text",
+						"oneNote": "Applications as they arrive",
+						"two": "text",
+						"twoNote": "Two weeks",
+						"three": "text",
+						"threeNote": "Four weeks",
+						"four": "text",
+						"fourNote": "A few days"
+					}
+				],
+				"note": ""
+			}
+		}
+	]
+}

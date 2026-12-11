@@ -1,0 +1,230 @@
+{
+  "article-and-aside": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What the bus shelter taught the town"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.facts"
+        },
+        {
+          "component": "block.callout"
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 8
+        }
+      }
+    }
+  },
+  "divider-pinned": {
+    "variants": {
+      "divider": "line",
+      "sticky": "pin-secondary"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What the bus shelter taught the town"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.facts"
+        },
+        {
+          "component": "block.callout"
+        }
+      ]
+    }
+  },
+  "aside-first": {
+    "variants": {
+      "side": "end",
+      "divider": "line"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What the bus shelter taught the town"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.facts"
+        },
+        {
+          "component": "block.callout"
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 7
+        }
+      }
+    }
+  },
+  "narrow-primary": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What the bus shelter taught the town"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.download"
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:primaryShare": 4
+        }
+      }
+    }
+  },
+  "dark": {
+    "variants": {
+      "tone": "inverse",
+      "divider": "line"
+    },
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What the bus shelter taught the town"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        }
+      ],
+      "secondary": [
+        {
+          "component": "block.callout"
+        }
+      ]
+    }
+  },
+  "empty-secondary": {
+    "slots": {
+      "primary": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What the bus shelter taught the town"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        }
+      ]
+    }
+  }
+}

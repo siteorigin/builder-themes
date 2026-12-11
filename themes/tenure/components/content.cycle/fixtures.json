@@ -1,0 +1,114 @@
+{
+	"five-stages": {
+		"props": {
+			"stages": [
+				{
+					"id": "a",
+					"title": "Review",
+					"timing": "Every year",
+					"description": "We meet to see what has changed."
+				},
+				{
+					"id": "b",
+					"title": "Update the figures",
+					"timing": "After we meet",
+					"description": "We refresh your cash flow and test it against bad years."
+				},
+				{
+					"id": "c",
+					"title": "Adjust",
+					"timing": "Where something has changed",
+					"description": "A written change to the plan, with its reasoning."
+				},
+				{
+					"id": "d",
+					"title": "Agree",
+					"timing": "When you are happy",
+					"description": "Nothing is done until you say so."
+				},
+				{
+					"id": "e",
+					"title": "Put in place",
+					"timing": "After you agree",
+					"description": "We arrange it and confirm each step."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-return": {
+		"props": {
+			"returnLabel": "",
+			"actionLabel": "Arrange a first conversation",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"stages": [
+				{
+					"id": "a",
+					"title": "A long stage title that wraps over two lines",
+					"timing": "A longer note of when it happens",
+					"description": "A longer passage that runs to three sentences, to show how a stage holds more text than its defaults give. Long words and short ones wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "b",
+					"title": "Second",
+					"timing": "",
+					"description": "Short."
+				},
+				{
+					"id": "c",
+					"title": "Third stage",
+					"timing": "Later",
+					"description": "A sentence or two about the third stage."
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"stages": []
+		}
+	},
+	"annual-review": {
+		"props": {
+			"eyebrow": "The year",
+			"heading": "How a year with us runs",
+			"lead": "The same rhythm every year, so you always know what is coming and when.",
+			"stages": [
+				{
+					"id": "a",
+					"title": "Review",
+					"timing": "Each spring",
+					"description": "A full meeting on the plan and anything that has changed."
+				},
+				{
+					"id": "b",
+					"title": "Report",
+					"timing": "Every quarter",
+					"description": "A written valuation and a letter explaining what we did and why."
+				},
+				{
+					"id": "c",
+					"title": "Check in",
+					"timing": "Each autumn",
+					"description": "A shorter meeting to look ahead to the tax year end."
+				}
+			],
+			"returnLabel": "Then the year begins again"
+		}
+	}
+}
