@@ -921,8 +921,10 @@
 			align-items: stretch;
 		}
 		:where(.so-form__form--row) .so-form__send {
-			border-start-start-radius: 0;
-			border-end-start-radius: 0;
+			border-radius: 0 var(--so-radius-sm) var(--so-radius-sm) 0;
+		}
+		.so-form__send:where(.so-form__form--row :dir(rtl)) {
+			border-radius: var(--so-radius-sm) 0 0 var(--so-radius-sm);
 		}
 		:where(.so-form__form--row) > :global(.so-form__privacy) {
 			grid-column: 1 / -1;

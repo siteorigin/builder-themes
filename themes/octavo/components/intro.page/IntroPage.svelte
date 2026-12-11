@@ -139,7 +139,6 @@
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
-		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 	}
 	@media (hover: hover) {
 		.intro__crumb-link:where(:hover) {

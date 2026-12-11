@@ -44,7 +44,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
           lead: '',
           readMoreLabel: 'Read the episode notes'
         }, { variant: { layout: 'image-left', picture: 'square' } }),
-        b.place('blog.posts', { collection: '@collection:episodes', heading: 'Earlier episodes', eyebrow: '', count: 6, skip: 1, showAuthor: false, actionLabel: 'All episodes', actionLink: collectionLink('episodes') }, { variant: { layout: 'rows', tone: 'muted', thumbnail: 'square' } }),
+        b.place('blog.posts', { collection: '@collection:episodes', heading: 'Earlier episodes', eyebrow: '', count: 6, skip: 1, hideWhenEmpty: true, showAuthor: false, actionLabel: 'All episodes', actionLink: collectionLink('episodes') }, { variant: { layout: 'rows', tone: 'muted', thumbnail: 'square' } }),
         b.place('content.media', {
           eyebrow: 'Your host',
           heading: 'Ellis Marlow',

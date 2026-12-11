@@ -80,7 +80,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           actionLink: collectionLink('editions')
         }, { anchor: 'sample' }),
         signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week: one short piece, and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'inverse', 'signup'),
-        b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 4, showExcerpt: true, showAuthor: false }, { variant: { layout: 'ledger' } }),
+        b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 4, hideWhenEmpty: true, showExcerpt: true, showAuthor: false }, { variant: { layout: 'ledger' } }),
         b.place('content.text', {
           eyebrow: 'Who writes it',
           heading: 'Iris Vane',

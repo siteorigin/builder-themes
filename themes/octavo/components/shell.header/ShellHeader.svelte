@@ -590,9 +590,11 @@
 	}
 
 	/* The notice: a quiet bar of ink above the masthead, its words and one link. */
+	/* Its words start on the masthead's own edge at every width: the gutter, or the container's margin when wider. */
 	.so-header__notice {
 		margin-inline: calc(-1 * var(--so-container-gutter));
-		padding: var(--so-space-xs) var(--so-container-gutter);
+		/* A percentage here is of the masthead's box inside its gutters, which the bar reaches past by a gutter each side. */
+		padding: var(--so-space-xs) max(var(--so-container-gutter), calc((100% + 2 * var(--so-container-gutter) - var(--so-container-content)) / 2));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		font-family: var(--so-text-small-family);
@@ -611,13 +613,12 @@
 		min-block-size: 44px;
 		min-inline-size: 44px;
 		margin-inline-start: var(--so-space-xs);
+		/* The box reaches into the bar's padding, so a one-line notice is no taller than the link, and a wrapped one keeps its padding. */
+		margin-block: calc(-1 * var(--so-space-xs));
 		vertical-align: middle;
 		color: inherit;
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
-	}
-	.so-header__notice:where(:has(:global(.so-header__notice-link))) {
-		padding-block: 0;
 	}
 	/* Focus is drawn in the notice's own ink, which keeps its contrast on the bar whatever the masthead's ground. */
 	:where(.so-header__notice) :global(.so-header__notice-link:where(:focus-visible)) {
@@ -755,14 +756,17 @@
 		text-underline-offset: 0.25em;
 	}
 
-	/* The phone menu button is hidden above phone width; the native disclosure is its whole mechanism. */
+	/*
+	 * The phone menu button is hidden above phone width; the native disclosure is its whole mechanism. It is a word and
+	 * its bars, unframed and flush with the end edge, so the kit's one action under it is the only framed button on the
+	 * phone masthead.
+	 */
 	.so-header__toggle {
 		display: inline-flex;
 		align-items: center;
 		gap: var(--so-space-xs);
 		min-block-size: 44px;
-		padding-inline: var(--so-space-sm);
-		border: 1px solid var(--header-edge);
+		padding-inline: var(--so-space-sm) 0;
 		border-radius: var(--so-radius-sm);
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);

@@ -694,8 +694,15 @@
 		.posts__card:where(.posts__card--row.posts__card--pictured) {
 			grid-template-rows: auto auto 1fr;
 		}
+		/* With no topic over it (a list filtered to one), the title and byline are the only two rows beside the picture. */
+		.posts__card:where(.posts__card--row.posts__card--pictured:not(:has(.posts__category))) {
+			grid-template-rows: auto 1fr;
+		}
 		:where(.posts__card--row.posts__card--pictured) :global(.posts__image) {
 			grid-row: 1 / span 3;
+		}
+		:where(.posts__card--row.posts__card--pictured:not(:has(.posts__category))) :global(.posts__image) {
+			grid-row: 1 / span 2;
 		}
 		:where(.posts__card--row.posts__card--pictured) .posts__meta {
 			grid-column: 1;

@@ -81,9 +81,9 @@ export function entryHeader(b: ContentBuilder, o: HeaderOptions = {}): string {
       : [])
   ];
   const factsBlock = o.sleeve
-    ? b.el('facts', 'div', { name: 'Facts and artwork', styles: { base: { layout: 'row', gap: tok('space.md'), align: 'center', paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') } } }, [
+    ? b.el('facts', 'div', { name: 'Facts and artwork', collapseEmpty: true, styles: { base: { layout: 'row', gap: tok('space.md'), align: 'center', paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') } } }, [
         b.image('art', { $entry: o.sleeve }, { name: 'Artwork', when: { $entry: o.sleeve }, styles: { base: { width: '88px', radius: tok('radius.sm'), aspectRatio: '1 / 1', customCss: 'flex: 0 0 auto' }, phone: { width: '72px' } } }),
-        b.el('facts-text', 'div', { name: 'Facts', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'flex: 1 1 0; min-width: 0' } } }, facts)
+        b.el('facts-text', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'flex: 1 1 0; min-width: 0' } } }, facts)
       ])
     : b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') } } }, facts);
   return b.el('header', 'header', { name: 'Header', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
@@ -97,14 +97,14 @@ export function entryHeader(b: ContentBuilder, o: HeaderOptions = {}): string {
 }
 
 /**
- * The cover, shown only while the entry has one: on the reading measure, flush with the headline and the text, in a
- * 16:9 frame that gives way on a short desktop window (never under 8rem), so the headline, deck, facts and the
- * first lines of the text share the first desktop screen.
+ * The cover, shown only while the entry has one: on the reading measure, flush with the headline and the text, in the
+ * theme's 3:2 story frame (the shape the archives and the front page show it in), so the owner's picture is cropped
+ * the same everywhere. Only a short desktop window trims it, and never below 18rem.
  */
 export function figure(b: ContentBuilder, field = 'featuredImage'): string {
   return b.el('figure-band', 'div', { name: 'Figure', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('figure-column', 'div', { name: 'Figure column', collapseEmpty: true, styles: { base: measure() } }, [
-      b.image('image', { $entry: field }, { name: 'Cover', when: { $entry: field }, styles: { base: { width: 'fill', radius: tok('radius.sm'), aspectRatio: '16 / 9', customCss: 'object-fit: cover' }, desktop: { customCss: 'max-height: max(8rem, min(38svh, calc(100svh - 38rem)))' } } })
+      b.image('image', { $entry: field }, { name: 'Cover', when: { $entry: field }, styles: { base: { width: 'fill', radius: tok('radius.sm'), aspectRatio: '3 / 2', customCss: 'object-fit: cover' }, desktop: { customCss: 'max-height: max(18rem, 62svh)' } } })
     ])
   ]);
 }

@@ -135,6 +135,10 @@
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
 		gap: var(--so-space-xl) var(--so-space-lg);
 	}
+	/* One picture is a figure on a reading width, not a thumbnail beside empty columns. */
+	.gallery__grid:where(:has(> .gallery__item:only-child)) {
+		grid-template-columns: minmax(0, 46rem);
+	}
 	.gallery__item {
 		min-inline-size: 0;
 	}

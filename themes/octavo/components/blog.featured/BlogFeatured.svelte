@@ -305,49 +305,61 @@
 			max-inline-size: 6rem;
 		}
 	}
+	/* The narrowest phones keep the title first too: the sleeve follows it, above the deck. */
+	@container featured (max-width: 20.99rem) {
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__body {
+			display: contents;
+		}
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :global(.featured-post__image) {
+			order: 1;
+		}
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :is(.featured-post__text, .featured-post__meta, .featured-post__more) {
+			order: 2;
+		}
+	}
 	/*
-	 * On a phone wide enough to share the row, the sleeve sits beside the topic and the episode's title it identifies
-	 * (the title a step down, to the second heading's size), and the deck, credit and cue run the full width under both.
-	 * A narrower phone keeps the sleeve above, so the title has the whole measure.
+	 * On a phone wide enough to share the row, the topic and the episode's title come first on the whole measure, at the
+	 * lead headline's size, so the story is the largest thing on the first screen whatever its length; the sleeve then
+	 * sits beside the deck, credit and cue it belongs to. A narrower phone keeps the sleeve above, so the title has the
+	 * whole measure. Over it, the section's own heading (a show's premise) steps down to the third heading's size, so it
+	 * reads as the label it is and the two never compete.
 	 */
+	@container featured (max-width: 41.99rem) {
+		:where(.featured-post--layout-image-left.featured-post--picture-square:has(.featured-post__card)) .featured-post__heading {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+		}
+	}
 	@container featured (min-width: 21rem) and (max-width: 41.99rem) {
 		:where(.featured-post--layout-image-left.featured-post--picture-square) .featured-post__card:where(.featured-post__card--pictured) {
 			grid-template-columns: 6rem minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			row-gap: var(--so-space-sm);
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :global(.featured-post__image) {
-			grid-column: 1;
-			grid-row: 1 / span 2;
-			align-self: start;
-		}
 		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__body {
 			display: contents;
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__category {
-			grid-column: 2;
-			grid-row: 1;
-			align-self: end;
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :is(.featured-post__category, .featured-post__headline) {
+			grid-column: 1 / -1;
 			margin: 0;
 		}
 		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__headline {
-			grid-column: 2;
-			grid-row: 2;
-			align-self: start;
-			font-family: var(--so-text-h2-family);
-			font-size: var(--so-text-h2-size);
-			line-height: var(--so-text-h2-line-height);
-			font-weight: var(--so-text-h2-weight);
-			letter-spacing: var(--so-text-h2-tracking);
 			text-wrap: balance;
 		}
-		/* With no topic, the title takes both rows beside the sleeve. */
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__headline:where(:first-child) {
-			grid-row: 1 / span 2;
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :global(.featured-post__image) {
+			grid-column: 1;
+			grid-row: span 3;
+			align-self: start;
+			order: 1;
 		}
 		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :is(.featured-post__text, .featured-post__meta, .featured-post__more) {
-			grid-column: 1 / -1;
+			grid-column: 2;
 			justify-self: start;
+			margin: 0;
+			order: 2;
 		}
 	}
 

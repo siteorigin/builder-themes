@@ -58,7 +58,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.accent': '#e9a27e',
       'color.inverse': '#0f0e0d',
       'color.on-inverse': '#f4efe4',
-      'color.border': '#3b3733',
+      'color.border': '#4a4540',
       'color.focus': '#8fb4ff',
       'color.error': '#ff8a80',
       'color.error-on-inverse': '#ff8a80'

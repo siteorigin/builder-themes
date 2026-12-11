@@ -372,6 +372,10 @@
 		gap: var(--so-space-xs) var(--so-space-lg);
 		min-width: 0;
 	}
+	/* With no dates at all, the status and link start on the list's edge under the title, as the title does. */
+	.schedule__aside:where(.schedule__items:not(:has(> .schedule__item > :is(.schedule__date, .schedule__time))) .schedule__aside) {
+		grid-column: 1 / 3;
+	}
 	.schedule__status {
 		margin: 0;
 		font-family: var(--so-text-eyebrow-family);

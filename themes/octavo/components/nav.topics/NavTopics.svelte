@@ -167,10 +167,13 @@
 	.topics__item {
 		min-width: 0;
 	}
-	/* The end of the row: the way to everything, set off from the topics by a hairline. */
+	/*
+	 * The end of the row: the way to everything, held at the row's end edge, so it never starts a wrapped line with a
+	 * divider before nothing, and a long list of topics wraps under the seam with nothing indented.
+	 */
 	.topics__item--all {
+		margin-inline-start: auto;
 		padding-inline-start: var(--so-space-lg);
-		border-inline-start: 1px solid var(--topics-rule);
 	}
 
 	/* The links are the runtime's elements, so they are reached through :global() from the item that holds them. */
@@ -240,7 +243,7 @@
 
 	/*
 	 * Narrower than the grid the kicker takes its own line and the topics wrap under it, as the masthead's routes do
-	 * there; on a phone the all-stories link also loses its hairline.
+	 * there; on a phone the all-stories link follows the last topic.
 	 */
 	@container (max-width: 55.99rem) {
 		.topics__label {
@@ -259,8 +262,8 @@
 			column-gap: var(--so-space-md);
 		}
 		.topics__item--all {
+			margin-inline-start: 0;
 			padding-inline-start: 0;
-			border-inline-start: 0;
 		}
 	}
 </style>

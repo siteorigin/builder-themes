@@ -256,6 +256,10 @@
 			grid-column: 1 / span 2;
 			grid-row: 1 / span 2;
 		}
+		/* With no picture the featured note is a wide cell of one row, so it never holds an empty panel under its words. */
+		.bento__featured:where(:not(:has(:global(.bento__featured-image)))) {
+			grid-row: 1;
+		}
 		/* The large cell on the end side: the other cells fill the first column beside it. */
 		:where(.bento--layout-featured-end) .bento__featured {
 			grid-column: 2 / span 2;

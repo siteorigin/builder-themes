@@ -163,8 +163,9 @@ ${SURFACES}
 .so-skip-link:focus { transform: none; }
 
 .so-rich > * + * { margin-top: 1.05em; }
-/* Inline links take the surrounding text colour, so they stay readable on every section tone. */
-.so-rich a { color: var(--so-surface-ink, var(--so-color-brand)); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+/* Inline links take the surrounding text colour, so they stay readable on every section tone, and a full-strength
+   underline marks where each begins and ends without colour (thicker under the pointer). */
+.so-rich a { color: var(--so-surface-ink, var(--so-color-brand)); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.22em; text-decoration-color: currentColor; transition: text-decoration-thickness 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h2 { font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); font-weight: var(--so-text-h2-weight); letter-spacing: var(--so-text-h2-tracking); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
@@ -174,7 +175,7 @@ ${SURFACES}
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
 
-.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: currentColor; transition: text-decoration-thickness 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
@@ -450,6 +451,8 @@ body section > .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child
 body .so-rich.so-article-body table { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-variant-numeric: tabular-nums; }
 body .so-rich.so-article-body table th { font-weight: var(--so-text-h3-weight); line-height: 1.35; vertical-align: bottom; border-block-end: 1px solid currentColor; }
 body .so-rich.so-article-body table :is(th, td):first-child { padding-inline-start: 0; }
+/* Five or more columns are held to a readable width and scroll inside their box on a phone, rather than crush. */
+body .so-rich.so-article-body table:has(tr > :nth-child(5)) { min-inline-size: 36em; }
 /* The entry's people and topics, in the header's credit and the colophon under the text, are links on their own
    rather than words in a sentence: each takes a full fingertip, its words centred in it. */
 body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
@@ -502,9 +505,9 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-archive .so-archive__inner > .so-archive__header .so-archive__heading {
     font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); overflow-wrap: anywhere;
   }
-  /* The list opens on a hairline level with the heading's strong rule. */
-  .so-archive .so-archive__inner > ul.so-archive__list { border-block-start: 1px solid var(--so-color-border); }
 }
+/* The list opens on a hairline: level with the heading's strong rule beside it, or under the heading on a narrow screen. */
+.so-archive .so-archive__inner > ul.so-archive__list { border-block-start: 1px solid var(--so-color-border); }
 
 /* Rows: one ruled run, a medium space each side of the rule between two entries, as wide as its column. */
 .so-archive .so-archive__inner > ul.so-archive__list { gap: 0; max-inline-size: none; border-block-end: 1px solid var(--so-color-border); }
@@ -590,7 +593,10 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-archive .so-archive__list--narrow .so-archive__meta > span { color: var(--so-color-muted); }
   .so-archive .so-archive__list--narrow .so-archive__meta:has(time) > span::after { content: none; }
 }
-.so-archive .so-archive__list--narrow .so-archive__facts { display: flex; flex-direction: column; gap: 0; }
+.so-archive .so-archive__list--narrow .so-archive__facts { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-md); }
+@media (min-width: 768px) {
+  .so-archive .so-archive__list--narrow .so-archive__facts { flex-direction: column; gap: 0; }
+}
 .so-archive .so-archive__list--narrow .so-archive__facts dt {
   position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
@@ -609,14 +615,15 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   padding: var(--so-space-md) 0 0; border: 0; border-block-start: 1px solid var(--so-color-border); border-radius: 0; gap: var(--so-space-sm);
 }
 .so-archive .so-archive__inner > .so-archive__grid { column-gap: var(--so-space-lg); row-gap: var(--so-space-xl); }
-/* A record's grid (books, people) keeps two columns from a large phone (480px), so each card's title and facts have
-   room for more than three words a line; below that, one column. Narrower than the page's grid the cover is held to a
-   book's size rather than the column's, so a cover is a cover and not a poster, and the titles come into view. */
+/* Narrower than the page's grid a record's grid (books) is one column of catalogue rows: the cover held to a book's
+   size, never a poster, with the title, facts and description beside it, so every row is read whole and a long list
+   stays short. */
 @container (max-width: 55.99rem) {
-  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) .so-archive__image { max-inline-size: 11rem; }
-}
-@media (min-width: 30rem) and (max-width: 767.98px) {
-  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-md); }
+  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) { grid-template-columns: minmax(0, 1fr); }
+  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) .so-archive__card:has(> .so-archive__image) {
+    display: grid; grid-template-columns: minmax(6rem, min(36%, 11rem)) minmax(0, 1fr); column-gap: var(--so-space-md); align-items: start;
+  }
+  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) .so-archive__image { max-inline-size: none; }
 }
 .so-archive .so-archive__card .so-archive__facts { gap: var(--so-space-2xs) var(--so-space-md); }
 /* Under a cover a last fact left without a partner (an imprint, a venue) takes the card's width, the pairs above it. */

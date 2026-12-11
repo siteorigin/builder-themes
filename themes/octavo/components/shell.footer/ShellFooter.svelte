@@ -215,6 +215,22 @@
 		.footer__columns {
 			grid-template-columns: repeat(var(--footer-columns, 3), minmax(0, 1fr));
 		}
+		/*
+		 * Side by side, every column's heading shares one row, set on its foot, so the rules under them run level however
+		 * many lines a heading takes, and every list starts on one line.
+		 */
+		:where(.footer:not(.footer--layout-minimal)) .footer__column {
+			display: grid;
+			grid-row: span 2;
+			grid-template-rows: subgrid;
+			row-gap: 0;
+		}
+		:where(.footer:not(.footer--layout-minimal)) .footer__heading {
+			align-self: end;
+		}
+		.footer__list:where(.footer:not(.footer--layout-minimal) .footer__column > :first-child) {
+			grid-row: 2;
+		}
 	}
 	/*
 	 * Wide enough for the page's grid: the name and tagline hang in the start rail (three of twelve columns), as every
@@ -228,10 +244,13 @@
 			--footer-rail-span: round(max(1, min(var(--footer-cols) - 1, var(--footer-cols) * 3 / 12)), 1);
 			--footer-rail: calc((100% - (var(--footer-cols) - 1) * var(--so-grid-gutter)) / var(--footer-cols) * var(--footer-rail-span) + (var(--footer-rail-span) - 1) * var(--so-grid-gutter));
 			grid-template-columns: var(--footer-rail) repeat(var(--footer-tracks, 3), minmax(0, 1fr));
+			/* The headings' row is only as tall as the tallest heading; the name and tagline's extra height goes to the lists' row. */
+			grid-template-rows: auto 1fr;
 			column-gap: var(--so-grid-gutter);
 		}
 		.footer__identity {
 			grid-column: 1;
+			grid-row: span 2;
 		}
 	}
 
@@ -311,6 +330,7 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
+		padding-block: var(--so-space-2xs);
 		color: inherit;
 		text-decoration: none;
 		text-decoration-thickness: 1px;

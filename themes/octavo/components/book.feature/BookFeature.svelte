@@ -279,53 +279,52 @@
 	}
 
 	/*
-	 * On a phone the cover sits beside the kicker and title, under a third of the width, so the book is named in the first
-	 * screen, the two centred on the cover's height so the title stays close to the subtitle under it; the subtitle, description, facts and buying links run the full width under them. Each is placed by name:
-	 * the description is the rich-text runtime's element, reached through :global().
+	 * On a phone the kicker and title come first on the whole measure, at the first heading's size, so the book is the
+	 * largest thing on the first screen whatever the length of its title; the cover then sits beside the subtitle (under a
+	 * third of the width), as the podcast's sleeve sits beside its deck, and the description, facts and buying links run
+	 * the full width under both. Each is placed by name: the description is the rich-text runtime's element, reached
+	 * through :global().
 	 */
 	@media (max-width: 767.98px) {
 		:where(.book--covered) .book__inner {
 			display: grid;
 			grid-template-columns: minmax(5.5rem, 30%) minmax(0, 1fr);
-			grid-template-rows: 1fr auto auto 1fr;
 			column-gap: var(--so-space-md);
-			row-gap: var(--so-space-sm);
+			row-gap: 0;
 			align-items: start;
-		}
-		.book__figure {
-			grid-column: 1;
-			grid-row: 1 / span 4;
-			max-width: none;
 		}
 		:where(.book--covered) :is(.book__content, .book__head) {
 			display: contents;
 		}
 		:where(.book--covered) .book__eyebrow {
-			grid-column: 2;
-			grid-row: 2;
-			margin: 0;
+			grid-column: 1 / -1;
+			grid-row: 1;
+			margin: 0 0 var(--so-space-xs);
 		}
-		/* Beside the cover the title steps down to the second heading's size, so a long one wraps in a few lines, not seven. */
 		:where(.book--covered) .book__heading {
-			grid-column: 2;
-			grid-row: 3;
-			font-size: var(--so-text-h2-size);
-			line-height: var(--so-text-h2-line-height);
-			letter-spacing: var(--so-text-h2-tracking);
+			grid-column: 1 / -1;
+			grid-row: 2;
 			text-wrap: balance;
 		}
-		:where(.book--covered) :is(.book__subtitle, .book__facts, .book__buy),
+		.book__figure:where(.book--covered .book__figure) {
+			grid-column: 1;
+			grid-row: 3;
+			max-width: none;
+			margin-block-start: var(--so-space-lg);
+		}
+		:where(.book--covered) .book__subtitle {
+			grid-column: 2;
+			grid-row: 3;
+			margin-block-start: var(--so-space-lg);
+		}
+		:where(.book--covered) :is(.book__facts, .book__buy),
 		:where(.book--covered .book__content) > :global(.book__body) {
 			grid-column: 1 / -1;
-			margin-block-start: var(--so-space-md);
+			margin-block-start: var(--so-space-lg);
 		}
 		.book__facts {
 			width: 100%;
 			max-width: none;
-		}
-		/* With no kicker, the title takes both middle rows beside the cover. */
-		:where(.book--covered) .book__heading:where(:first-child) {
-			grid-row: 2 / span 2;
 		}
 	}
 
@@ -360,6 +359,12 @@
 			grid-column: 1 / var(--book-line);
 		}
 	}
+	/* On a tablet the cover takes at least four of twelve columns, so it reads as the book and not a thumbnail of it. */
+	@media (min-width: 768px) and (max-width: 55.99rem) {
+		:where(.book--covered) .book__inner {
+			--book-span: round(max(1, min(var(--book-columns) - 1, var(--book-columns) * max(var(--book-split), 4) / 12)), 1);
+		}
+	}
 	/*
 	 * Wide, with the cover first: the facts take the last columns (one more than the cover's share), level with the
 	 * kicker, and the title, deck, description and buying links keep the columns between, so the opener uses the
@@ -367,6 +372,8 @@
 	 */
 	@media (min-width: 72rem) {
 		:where(.book--covered:not(.book--layout-cover-end)) .book__content:where(:has(> .book__facts)) {
+			/* The facts' columns: one more than the cover's share, but never so many that the title has under five. */
+			--book-facts-span: max(2, min(var(--book-span) + 1, var(--book-columns) - var(--book-span) - 5));
 			display: grid;
 			grid-template-columns: subgrid;
 			grid-auto-flow: row dense;
@@ -375,10 +382,10 @@
 		}
 		/* Every part but the facts, the description (the rich-text runtime's element) among them, keeps the middle columns. */
 		:where(.book--covered:not(.book--layout-cover-end) .book__content:has(> .book__facts)) > :global(*) {
-			grid-column: 1 / calc(-2 - var(--book-span));
+			grid-column: 1 / calc(-1 - var(--book-facts-span));
 		}
 		:where(.book--covered:not(.book--layout-cover-end) .book__content) > .book__facts {
-			grid-column: calc(-2 - var(--book-span)) / -1;
+			grid-column: calc(-1 - var(--book-facts-span)) / -1;
 			grid-row: 1 / span 3;
 			max-width: none;
 		}

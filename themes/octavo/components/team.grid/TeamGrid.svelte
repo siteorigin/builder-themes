@@ -150,6 +150,10 @@
 		column-gap: var(--so-space-xl);
 		row-gap: var(--so-space-lg);
 	}
+	/* Beside a portrait a cell needs more room, so a long name and role wrap in two or three lines, not five. */
+	.team__grid:where(.team__grid--portraits) {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	}
 	.team__member {
 		position: relative;
 		display: grid;
@@ -188,7 +192,7 @@
 		text-decoration: underline;
 		text-decoration-thickness: max(1px, 0.0625em);
 		text-underline-offset: 0.18em;
-		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+		text-decoration-color: currentColor;
 	}
 	/* The whole cell is the target, so the keyboard's ring goes round the cell. */
 	:where(.team__member) :global(.team__link:where(:focus-visible)) {
@@ -275,6 +279,10 @@
 		:where(.team__inner:has(> .team__intro)) > .team__grid {
 			grid-column: calc(var(--team-rail) + 1) / -1;
 			column-gap: var(--so-grid-gutter);
+		}
+		/* Beside the rail the gap is the gutter, so a portrait cell's 15rem keeps three people to a row on a laptop. */
+		.team__grid:where(.team__inner:has(> .team__intro) > .team__grid--portraits) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 		}
 	}
 </style>

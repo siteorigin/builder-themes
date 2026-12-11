@@ -62,7 +62,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
             '*This is a sample excerpt for a fictional book.*'
           ]
         }, { anchor: 'excerpt', variant: { tone: 'muted' } }),
-        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', count: 3, skip: 1, showExcerpt: true, showDate: true }, { variant: { layout: 'ledger' } }),
+        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', count: 3, skip: 1, hideWhenEmpty: true, showExcerpt: true, showDate: true }, { variant: { layout: 'ledger' } }),
         b.place('content.media', {
           eyebrow: 'The author',
           heading: 'About Mara',
@@ -87,7 +87,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           actionLabel: 'All appearances',
           actionLink: collectionLink('events')
         }),
-        b.place('blog.posts', { collection: '@collection:journal', heading: 'From the journal', eyebrow: '', count: 3 }, { variant: { layout: 'rows', tone: 'muted' } }),
+        b.place('blog.posts', { collection: '@collection:journal', heading: 'From the journal', eyebrow: '', count: 3, hideWhenEmpty: true }, { variant: { layout: 'rows', tone: 'muted' } }),
         signupSection(b, { eyebrow: 'News', heading: 'New books and readings', lead: 'Occasional news of a new book or a reading: a few emails a year, and no more.', ...signup }, 'inverse')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
