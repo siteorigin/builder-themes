@@ -845,10 +845,10 @@
 	 * A form that cannot send yet (no service connected) says so before it asks for anything: its notice moves above the
 	 * fields, and the fields take a dashed edge, so nothing looks ready to type into before the reader knows why.
 	 */
-	.so-form__inner:where(:has(.so-form__status--setup:not(:empty))) > .so-form__intro {
+	:where(.so-form__inner:has(.so-form__status--setup:not(:empty))) > .so-form__intro {
 		order: -2;
 	}
-	.so-form__inner:where(:has(.so-form__status--setup:not(:empty))) > .so-form__messages {
+	:where(.so-form__inner:has(.so-form__status--setup:not(:empty))) > .so-form__messages {
 		order: -1;
 	}
 	:where(.so-form__inner:has(.so-form__status--setup:not(:empty))) .so-form__control {

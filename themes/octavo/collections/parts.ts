@@ -6,6 +6,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { StyleProps } from '@shared/types';
 
 /** A link that fills a 44px tap target (WCAG 2.5.5), its words aligned in it, however short an author's link text makes it. */
 export const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px; min-width: 44px';
@@ -106,7 +107,7 @@ export function related(b: ContentBuilder, heading: string, layout: 'rows' | 'le
  */
 export function neighbours(b: ContentBuilder, measure: 'reading' | 'inline' = 'reading'): string {
   const span = measure === 'inline' ? (extra: Record<string, unknown>) => ({ layout: 'stack', width: 'fill', ...extra }) : column;
-  const band = measure === 'inline' ? { paddingBlockStart: tok('space.lg') } : { paddingBlockStart: 0, paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') };
+  const band: StyleProps = measure === 'inline' ? { paddingBlockStart: tok('space.lg') } : { paddingBlockStart: 0, paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') };
   const link = { textStyle: tok('text.small'), color: tok('color.text'), customCss: `${TAP_TARGET}; max-width: 100%` };
   // The reading above already ends on its own space, so the links sit right under it and leave room before the band.
   return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: band } }, [
