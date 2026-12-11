@@ -165,6 +165,23 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"description": "Outlined when the action only leads further into the site (the full process page), so it never competes with the page's enquiry action.",
+			"group": "Action"
 		}
 	},
 	"copyFields": [

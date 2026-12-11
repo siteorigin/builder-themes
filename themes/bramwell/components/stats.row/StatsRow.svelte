@@ -173,6 +173,10 @@
 		background: var(--stats-panel);
 		font-variant-numeric: tabular-nums;
 	}
+	/* A single figure is a callout, not a panel stretched across the page: it keeps a card's width. */
+	.stats__grid:where(:has(> :only-child)) {
+		max-width: 24rem;
+	}
 	.stats__figure {
 		position: relative;
 		display: grid;

@@ -457,19 +457,23 @@
 	@media (min-width: 1024px) {
 		/* The row layouts hang from the heading rail; the column layouts keep their heading above. */
 		:where(.posts--rows) .posts__inner {
-			flex-direction: row;
-			align-items: flex-start;
-			column-gap: var(--so-space-2xl);
+			--posts-columns: max(2, var(--so-grid-columns));
+			--posts-span: round(max(1, min(var(--posts-columns) - 1, var(--posts-columns) * var(--posts-split) / 12)), 1);
+			--posts-line: calc(var(--posts-span) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--posts-columns), minmax(0, 1fr));
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
 		}
 		:where(.posts--rows) .posts__intro {
-			flex: var(--posts-split) 1 0;
+			grid-column: 1 / var(--posts-line);
 		}
 		:where(.posts--rows) .posts__list {
-			flex: calc(12 - var(--posts-split)) 1 0;
+			grid-column: var(--posts-line) / -1;
 		}
 		:where(.posts--rows) .posts__intro:where(:only-child),
 		:where(.posts--rows) .posts__list:where(:only-child) {
-			flex-basis: 100%;
+			grid-column: 1 / -1;
 		}
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list:where(:not(.posts__list--columns-2)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));

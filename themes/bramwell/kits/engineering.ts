@@ -365,10 +365,11 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               ],
               points: [{ text: 'Machined, inspected and finished in one building' }, { text: 'A prototype batch first, then repeat orders' }, { text: 'One inspection record, the same every batch' }],
               image: sampleImage('precision-parts'),
-              actionLabel: 'See all projects',
-              actionLink: collectionLink('projects')
+              actionLabel: '',
+              linkLabel: 'See all projects',
+              link: collectionLink('projects')
             },
-            { variant: { layout: 'media-end', ratio: 'three-two' } }
+            { variant: { layout: 'media-end', ratio: 'three-two', tone: 'muted' } }
           ),
           resources,
           b.place(

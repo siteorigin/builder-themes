@@ -98,17 +98,18 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           { variant: { layout: 'index', tone: 'muted' } },
           'services'
         ),
-        b.place('content.pages', {
+        // Three kinds of client as three cells across, between the two numbered lists, so the page is not three ruled
+        // lists in a row.
+        b.place('features.grid', {
           eyebrow: 'Who we help',
           heading: 'Start with the kind of business you run',
           lead: 'The work looks different for a freelancer, a business with staff and a business in its first year. Pick the one that sounds like you.',
           items: [
-            { pageLink: clientLink('freelancers'), title: 'Freelancers and sole proprietors', description: 'Records, tax returns and a clear view of what you can take out of the business.', meta: 'Bookkeeping, tax returns' },
-            { pageLink: clientLink('owner-managed'), title: 'Owner-managed businesses with staff', description: 'Monthly books, payroll, year-end accounts and a regular look at the numbers.', meta: 'Bookkeeping, payroll, accounts, reports' },
-            { pageLink: clientLink('new-businesses'), title: 'New and first-year businesses', description: 'Setting up your records properly from the start, and knowing what the first year asks of you.', meta: 'Set-up, bookkeeping, first accounts' }
+            { icon: 'user', title: 'Freelancers and sole proprietors', tag: 'Bookkeeping, tax returns', description: 'Records, tax returns and a clear view of what you can take out of the business.', linkLabel: 'How we help', link: clientLink('freelancers') },
+            { icon: 'users', title: 'Owner-managed businesses with staff', tag: 'Bookkeeping, payroll, accounts, reports', description: 'Monthly books, payroll, year-end accounts and a regular look at the numbers.', linkLabel: 'How we help', link: clientLink('owner-managed') },
+            { icon: 'sprout', title: 'New and first-year businesses', tag: 'Set-up, bookkeeping, first accounts', description: 'Setting up your records properly from the start, and knowing what the first year asks of you.', linkLabel: 'How we help', link: clientLink('new-businesses') }
           ]
-          // Three kinds of client: ruled rows beside the heading, so no column is left with an empty cell.
-        }),
+        }, { variant: { layout: 'default' } }),
         b.place('content.steps', {
           eyebrow: 'Getting started',
           heading: 'Three stages from first call to a regular routine',
@@ -119,6 +120,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             { title: 'Setting up and settling in', description: 'We set up software and routines, take on the first month’s records, and check that everything works for you.', outcome: 'Software and a routine set up with you' }
           ],
           actionLabel: 'How getting started works',
+          actionStyle: 'secondary',
           actionLink: pageLink('getting-started')
         }, { variant: { tone: 'inverse' } }),
         b.place('team.grid', {

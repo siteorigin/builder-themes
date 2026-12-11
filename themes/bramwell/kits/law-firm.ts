@@ -116,6 +116,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               { title: 'Closing the matter', description: 'We confirm what has been done, return your papers and tell you what, if anything, remains with you.', outcome: 'Your papers back, and a note of what remains' }
             ],
             actionLabel: 'More on our approach',
+            actionStyle: 'secondary',
             actionLink: pageLink('our-approach')
           },
           { variant: { tone: 'inverse' } }

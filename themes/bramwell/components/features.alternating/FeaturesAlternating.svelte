@@ -18,6 +18,7 @@
 		variant_shape = 'default',
 		so_text,
 		so_oi,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -54,12 +55,14 @@
 			<ul class={['alternating__rows', so_o?.rows]}>
 				{#each items as item, i (item.id)}
 					{@const pictureFirst = item.side === 'start'}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
+					<!-- A row with no picture leaves it out (the editor keeps its empty frame, so there is somewhere to choose one). -->
+					{@const pictured = has(item.image) || so_editing}
+					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !pictured && 'alternating__row--text', so_o?.row, so_oi?.[item.id]?.row]}>
 						<div class="alternating__label">
 							<span class="alternating__num" aria-hidden="true">{pad(i + 1)}</span>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 						</div>
-						{#if pictureFirst}
+						{#if pictured && pictureFirst}
 							<SoImage image={item.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
@@ -69,7 +72,7 @@
 								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 							{/if}
 						</div>
-						{#if !pictureFirst}
+						{#if pictured && !pictureFirst}
 							<SoImage image={item.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 					</li>
@@ -275,6 +278,10 @@
 		.alternating__copy {
 			align-self: start;
 		}
+		/* With no picture beside it, the copy takes the whole row. */
+		:where(.alternating__row--text) .alternating__copy {
+			flex: 1 1 100%;
+		}
 	}
 	/* From desktop the number and label hang in a column of their own, ahead of the copy and picture. */
 	@media (min-width: 1024px) {
@@ -287,6 +294,46 @@
 		}
 		.alternating__row {
 			flex-wrap: nowrap;
+		}
+		/* A row with no picture reads as an index row on the site's grid, the same lines every ruled list in the theme
+		   hangs from: the title in the four-column rail with its number and label under it, the words from the rail's
+		   line to the end, so the rules never run on past an empty half. */
+		.alternating__row:where(.alternating__row--text) {
+			--alternating-columns: max(2, var(--so-grid-columns));
+			--alternating-line: calc(round(max(1, var(--alternating-columns) / 3), 1) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--alternating-columns), minmax(0, 1fr));
+			/* The words' extra height goes to the second row, so the label sits just under its title however long they run. */
+			grid-template-rows: auto 1fr;
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xs);
+		}
+		:where(.alternating__row--text) .alternating__copy {
+			display: contents;
+		}
+		:where(.alternating__row--text) .alternating__title {
+			grid-column: 1 / var(--alternating-line);
+			grid-row: 1;
+		}
+		:where(.alternating__row--text) .alternating__label {
+			grid-column: 1 / var(--alternating-line);
+			grid-row: 2;
+			flex-direction: row;
+			align-items: baseline;
+		}
+		:where(.alternating__row--text) .alternating__row-eyebrow {
+			max-width: none;
+		}
+		:where(.alternating__row--text) .alternating__text,
+		:where(.alternating__row--text .alternating__copy) > :global(.alternating__link) {
+			grid-column: var(--alternating-line) / -1;
+		}
+		:where(.alternating__row--text) .alternating__text {
+			grid-row: 1 / span 2;
+			margin-block-start: 0;
+			/* With no picture the words are the row's content, set in ink as an index row's are. */
+			color: inherit;
 		}
 	}
 </style>

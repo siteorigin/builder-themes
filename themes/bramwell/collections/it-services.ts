@@ -12,21 +12,11 @@ import type { ResponsiveStyles } from '@shared/types';
 import type { CollectionLayout } from '@catalogue/content';
 import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
-import { entryLayout } from './entry';
+import { ARCHIVE_ROW, ARCHIVE_ROWS, RAIL_SPAN, TEXT_SPAN, cell, entryLayout } from './entry';
 
 type B = ContentBuilder;
 
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
-
-/** A full-width band whose content hangs in the 1200px column. */
-function band(b: B, id: string, name: string, kids: string[], opts: { background?: string; tag?: 'section' | 'header' } = {}): string {
-  return b.el(
-    id,
-    opts.tag ?? 'section',
-    { name, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), ...(opts.background ? { background: tok(opts.background) } : {}) } } },
-    [b.el(`${id}-column`, 'div', { name: `${name} column`, styles: { base: column({ gap: tok('space.lg') }) } }, kids)]
-  );
-}
 
 /** A repeat over the archive page's entries: written straight into the tree (the builder's own helper repeats a component property). */
 function loop(b: B, id: string, list: Record<string, unknown>, children: string[]): string {
@@ -43,26 +33,21 @@ function closing(b: B, heading: string, lead: string): string {
   );
 }
 
-const ROW_STYLES: ResponsiveStyles = {
-  base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.sm'), borderBlockStart: tok('border.default'), color: tok('color.text'), textDecorationLine: 'none' },
-  desktop: { layout: 'grid', gridTemplate: '1fr 2fr', columnGap: tok('space.3xl'), align: 'start' },
-  'base:hover': { background: tok('color.surface') }
-};
+/** The theme's one index row (collections/entry.ts). */
+const ROW_STYLES: ResponsiveStyles = ARCHIVE_ROW;
 
 /** The rows of an index: one ruled, linked row for each entry, a sentence above and the enquiry route below. */
-function recordArchive(o: { id: string; name: string; description: string; tags: string[]; heading: string; lead: string; tagField?: string; detailField?: string; picture?: boolean; closing: { heading: string; lead: string } }): CollectionLayout {
+function recordArchive(o: { id: string; name: string; description: string; tags: string[]; lead: string; tagField?: string; detailField?: string; picture?: boolean; cue: string; closing: { heading: string; lead: string } }): CollectionLayout {
   return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: o.tags, target: 'archive', kind: 'structured' }, (b) => {
-    const intro = band(b, 'intro', 'Introduction', [
-      b.text('heading', 'h2', o.heading, { name: 'Heading', styles: { textStyle: tok('text.h2'), maxWidth: tok('container.reading') } }),
-      b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
-    ]);
-    const head = b.el('row-head', 'div', { name: 'Title', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+    const head = b.el('row-head', 'div', { name: 'Title', styles: cell({ layout: 'stack', gap: tok('space.2xs'), minWidth: '0' }, o.picture ? {} : RAIL_SPAN) }, [
       b.text('row-title', 'h2', item('title'), { styles: { textStyle: tok('text.h3') } }),
       ...(o.tagField ? [b.text('row-tag', 'p', item(o.tagField), { when: item(o.tagField), styles: { textStyle: tok('text.small'), color: tok('color.brand') } })] : [])
     ]);
-    const about = b.el('row-text', 'div', { name: 'About', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+    const about = b.el('row-text', 'div', { name: 'About', styles: cell({ layout: 'stack', gap: tok('space.xs'), minWidth: '0' }, o.picture ? {} : TEXT_SPAN) }, [
       b.text('row-excerpt', 'p', item('excerpt'), { when: item('excerpt'), styles: { textStyle: tok('text.body') } }),
-      ...(o.detailField ? [b.text('row-detail', 'p', item(o.detailField), { when: item(o.detailField), styles: { textStyle: tok('text.small'), color: tok('color.muted') } })] : [])
+      ...(o.detailField ? [b.text('row-detail', 'p', item(o.detailField), { when: item(o.detailField), styles: { textStyle: tok('text.small'), color: tok('color.muted') } })] : []),
+      // The whole row opens the entry; this says so at rest, where there is no hover to show it.
+      b.text('row-cue', 'span', o.cue, { name: 'Cue', styles: { textStyle: tok('text.small'), fontWeight: '600', color: tok('color.brand') } })
     ]);
     const row = o.picture
       ? b.el(
@@ -71,22 +56,25 @@ function recordArchive(o: { id: string; name: string; description: string; tags:
           {
             name: o.name,
             link: item('entryLink'),
-            styles: {
-              base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.lg'), paddingInline: tok('space.sm'), borderBlockStart: tok('border.default'), color: tok('color.text'), textDecorationLine: 'none' },
-              desktop: { layout: 'grid', gridTemplate: '2fr 3fr', columnGap: tok('space.2xl'), align: 'center' },
-              'base:hover': { background: tok('color.surface') }
-            }
+            // The shared index row, with the picture in the four-column rail and the words in the eight beside it.
+            styles: { ...ARCHIVE_ROW, base: { ...ARCHIVE_ROW.base, gap: tok('space.md') } }
           },
           [
-            b.image('row-image', item('cardImage'), { name: 'Picture', when: item('cardImage'), styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } }),
-            b.el('row-body', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [head, about])
+            b.image('row-image', item('cardImage'), { name: 'Picture', when: item('cardImage'), styles: cell({ width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') }, RAIL_SPAN) }),
+            // The words start on the rail's line whether or not the entry has a picture.
+            b.el('row-body', 'div', { name: 'Text', styles: cell({ layout: 'stack', gap: tok('space.sm'), minWidth: '0' }, TEXT_SPAN, { desktop: { columnStart: '5' } }) }, [head, about])
           ]
         )
       : b.el('row', 'div', { name: o.name, link: item('entryLink'), styles: ROW_STYLES }, [head, about]);
-    const list = band(b, 'list', o.name, [
-      b.el('rows', 'div', { name: 'Rows', styles: { base: { layout: 'stack', borderBlockEnd: tok('border.default') } } }, [loop(b, 'each', { $archive: true }, [row])])
+    // The lead reads as the page heading's own sentence (the Builder draws the heading, the collection's name), close
+    // under it, then the rows: the same opening as every other index in the theme.
+    const list = b.el('list', 'section', { name: o.name, styles: { base: { paddingBlockStart: '0', paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('list-column', 'div', { name: `${o.name} column`, styles: { base: column({ gap: tok('space.lg') }) } }, [
+        b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } }),
+        b.el('rows', 'div', { name: 'Rows', styles: ARCHIVE_ROWS }, [loop(b, 'each', { $archive: true }, [row])])
+      ])
     ]);
-    return [b.el('index', 'div', { name: o.name }, [intro, list, closing(b, o.closing.heading, o.closing.lead)])];
+    return [b.el('index', 'div', { name: o.name }, [list, closing(b, o.closing.heading, o.closing.lead)])];
   });
 }
 
@@ -116,10 +104,10 @@ export const IT_SERVICE_ENTRY = entryLayout({
 
 export const IT_SERVICE_ARCHIVE = recordArchive({
   id: 'it-services-service-archive',
+  cue: 'See the service →',
   name: 'Services',
   description: 'A sentence on how the services fit together and a ruled row for each: its name and how it is delivered beside what it covers.',
   tags: ['service', 'it', 'index'],
-  heading: 'Five services, from daily support to a written plan',
   lead: 'Some are recurring, some are projects, and most businesses use more than one. Each page says what the service covers and where it stops.',
   tagField: 'field.delivery',
   detailField: 'field.covers',
@@ -150,10 +138,10 @@ export const IT_PROJECT_ENTRY = entryLayout({
 
 export const IT_PROJECT_ARCHIVE = recordArchive({
   id: 'it-services-project-archive',
+  cue: 'Read the project →',
   name: 'Projects',
   description: 'A sentence on what the examples are and a ruled row for each project: its picture at 3:2 beside its title, sector and summary.',
   tags: ['project', 'case study', 'it', 'index'],
-  heading: 'Three examples of the work, described as it happened',
   lead: 'Each project says what the situation was, what we did and what the work produced, without numbers we cannot stand behind.',
   tagField: 'categories',
   picture: true,

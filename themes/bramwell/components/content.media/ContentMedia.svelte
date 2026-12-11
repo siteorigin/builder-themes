@@ -33,8 +33,12 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing = false,
 		class: className = ''
 	} = $props();
+	// With no picture the copy stands alone at reading width; the editor keeps the empty frame, so there is somewhere to
+	// choose one.
+	const pictured = $derived(has(image) || so_editing);
 </script>
 
 <section
@@ -69,10 +73,12 @@
 				</div>
 			{/if}
 		</div>
-		<figure class={['media__frame', has(caption) && 'media__frame--captioned', so_o?.frame]}>
-			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" class={['media__image', so_o?.media]} />
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
+		{#if pictured}
+			<figure class={['media__frame', has(caption) && 'media__frame--captioned', so_o?.frame]}>
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw" class={['media__image', so_o?.media]} />
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -298,6 +304,11 @@
 		}
 		:where(.media--layout-media-end) .media__content {
 			grid-column: 1 / var(--media-line);
+		}
+		/* Copy with no picture beside it hangs from a rule across the whole column, as a section's opening does; its
+		   lines keep their own reading measure, so the rule never stops at a line nothing else ends on. */
+		.media__content:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

@@ -1,36 +1,12 @@
 /**
  * Clearbrook Accounting's collection layouts: how a service reads on a page of its own and how the services index
- * lists them. Made of Bramwell's own components, bound to the entry (`{ $entry: field }`) or, on an index, to the
- * collection's entries (a list connected to `$current`), so a field an entry leaves empty leaves nothing behind.
+ * lists them, in the theme's shared record and index grammar (./entry), bound to the entry or, on an index, to the
+ * entries the page lists, so a field an entry leaves empty leaves nothing behind.
  */
 import type { CollectionLayout } from '@catalogue/content';
-import type { ContentBuilder } from '@catalogue/content-dsl';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
-import { entryLayout } from './entry';
-
-type Extra = { when?: unknown; listSources?: unknown };
-
-/** Places a component and adds what a placement in a collection layout can carry beyond its props. */
-function put(b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], extra: Extra = {}): string {
-  const id = b.place(componentId, props, opts);
-  Object.assign(b.nodes[id], extra);
-  return id;
-}
-
-/** This collection's own published entries, in the order they were written, each as an item that links to its page. */
-const otherServices = (excludeCurrent: boolean) => ({
-  items: {
-    query: { collectionId: '$current', sort: [{ field: 'publishedAt', direction: 'asc' }], ...(excludeCurrent ? { excludeCurrent: true } : {}) },
-    fields: { title: 'title', tag: 'field.rhythm', description: 'excerpt', link: 'entryLink' }
-  }
-});
-
-const ENQUIRY = (b: ContentBuilder, heading: string, lead: string) =>
-  b.place(
-    'cta.banner',
-    { eyebrow: '', heading, lead, primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' },
-    { variant: { tone: 'brand' } }
-  );
+import { pageLink } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+import { archiveLayout, entryLayout } from './entry';
 
 export const ACCOUNTANT_SERVICE_ENTRY = entryLayout({
   id: 'accountant-service-entry',
@@ -49,20 +25,22 @@ export const ACCOUNTANT_SERVICE_ENTRY = entryLayout({
   }
 });
 
-export const ACCOUNTANT_SERVICE_ARCHIVE = collectionLayout(
-  {
-    id: 'accountant-service-archive',
-    name: 'Services index',
-    description: 'The services as ruled index rows, each with how often it recurs and a link to its page, with a consultation request beneath.',
-    tags: ['service', 'index', 'accounting'],
-    target: 'archive',
-    kind: 'structured'
-  },
-  (b) => [
-    // No heading of its own under the page's h1 (the collection's name), so each row's title is an h2.
-    put(b, 'features.grid', { eyebrow: '', heading: '', lead: '', headingLevel: 'h1' }, { variant: { layout: 'index' }, name: 'Services' }, { listSources: otherServices(false) }),
-    ENQUIRY(b, 'Not sure which you need?', 'Many clients start with one service and add others later. Tell us where you are now and we will suggest a sensible place to begin.')
-  ]
-);
+export const ACCOUNTANT_SERVICE_ARCHIVE = archiveLayout({
+  id: 'accountant-service-archive',
+  name: 'Services index',
+  description: 'A lead, then each service as a ruled row that opens its page: its name and how often it recurs beside what it covers, then a consultation request.',
+  tags: ['service', 'index', 'accounting'],
+  lead: 'Take one service or several. Each is agreed in writing before work starts.',
+  meta: (b) => [b.text('row-rhythm', 'p', { $item: 'field.rhythm' }, { name: 'How often', when: { $item: 'field.rhythm' }, styles: { textStyle: tok('text.small'), color: tok('color.brand') } })],
+  words: (b) => [b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } })],
+  cue: 'See the service →',
+  close: {
+    heading: 'Not sure which you need?',
+    lead: 'Many clients start with one service and add others later. Tell us where you are now and we will suggest a sensible place to begin.',
+    primaryLabel: 'Request a consultation',
+    primaryLink: pageLink('contact'),
+    note: 'We reply by email.'
+  }
+});
 
 export const ACCOUNTANT_COLLECTION_LAYOUTS: CollectionLayout[] = [ACCOUNTANT_SERVICE_ENTRY, ACCOUNTANT_SERVICE_ARCHIVE];

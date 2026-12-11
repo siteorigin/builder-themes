@@ -36,8 +36,11 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const index = $derived(variant_layout === 'index');
 	const split = $derived(variant_layout === 'sticky-split');
-	/** How many columns a hairline-celled layout has on a wide screen (the compact one fits three). */
-	const columns = $derived(variant_layout === 'two-columns' ? 2 : 3);
+	/**
+	 * How many columns a hairline-celled layout has on a wide screen (the compact one fits three); the default grid takes
+	 * two for two or four cells, so none is left alone on a row of its own or beside an empty third.
+	 */
+	const columns = $derived(variant_layout === 'two-columns' || (variant_layout === 'default' && Array.isArray(items) && (items.length === 2 || items.length === 4)) ? 2 : 3);
 	/** The index reserves a column for thumbnails only when a row has a picture. */
 	const hasPictures = $derived(index && Array.isArray(items) && items.some((item) => has(item.image)));
 	const pad = (n) => String(n).padStart(2, '0');
@@ -412,6 +415,17 @@
 	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns, .features--layout-sticky-split) .features__more {
 		margin-block-start: var(--so-space-xs);
 	}
+	/* In the hairline grids the words take the cell's spare height, so the links of a row of cells end on one line
+	   however long each title and text runs. */
+	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__more {
+		display: flex;
+		flex: 1 1 auto;
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__text {
+		flex-grow: 1;
+	}
 	:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns, .features--layout-sticky-split) :global(.features__link) {
 		min-height: 44px;
 		margin-block-start: var(--so-space-xs);
@@ -426,6 +440,10 @@
 	}
 
 	/* ---- Sizes ---- */
+	/* A lone cell keeps a reading measure rather than running the full width of the column. */
+	.features__grid:where(.features__grid--columns-2, .features__grid--columns-3):where(:has(> :only-child)) {
+		max-width: 36em;
+	}
 	@media (min-width: 640px) {
 		/* Two cells across: the second of each pair takes a hairline on its start side. */
 		.features__grid:where(.features__grid--columns-2, .features__grid--columns-3) {
@@ -529,6 +547,17 @@
 		}
 		:where(.features__grid--columns-3) .features__card:where(:nth-child(3n)) {
 			padding-inline-end: 0;
+		}
+	}
+
+	/* A lone cell stands alone at every width: one track, no divider, no gutter kept for a neighbour. */
+	@media (min-width: 640px) {
+		.features__grid:where(.features__grid--columns-2, .features__grid--columns-3):where(:has(> :only-child)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.features__grid--columns-2, .features__grid--columns-3) .features__card:where(:only-child) {
+			padding-inline: 0;
+			border-inline-start: 0;
 		}
 	}
 

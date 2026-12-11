@@ -59,6 +59,10 @@ const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-defaul
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
+/** The same join under a page's opening (intro.page), which closes on a rule of its own and so needs room under it. */
+const AFTER_INTRO = ['default', 'muted', 'inverse', 'brand']
+  .map((tone) => `${SECTION_ROOT}.intro${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .join(',\n');
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
@@ -471,6 +475,8 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* Under a page's opening the joined section keeps a step of room, so its first rule never sits on the opening's own. */
+${AFTER_INTRO} { padding-block-start: var(--so-space-xl); }
 `;
 
 /**

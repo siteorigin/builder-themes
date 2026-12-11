@@ -151,11 +151,12 @@ export function articleEntryLayout(o: {
  * The index of a structured collection of services or practice areas, in the theme's one index grammar (./entry.ts):
  * the title beside its summary and facts, the whole row one link, then the closing band.
  */
-export function recordArchiveLayout(o: { id: string; name: string; description: string; facts: EntryFact[]; cue: string; close: Close }): CollectionLayout {
+export function recordArchiveLayout(o: { id: string; name: string; description: string; lead?: string; facts: EntryFact[]; cue: string; close: Close }): CollectionLayout {
   return archiveLayout({
     id: o.id,
     name: o.name,
     description: o.description,
+    lead: o.lead,
     tags: ['index', 'services', 'practice areas', 'list'],
     // Each fact is its label over its value, so a long value never moves its label onto a line of its own.
     words: (b) => [
@@ -220,11 +221,12 @@ export function peopleArchiveLayout(o: { id: string; name: string; description: 
 }
 
 /** The index of an editorial collection, in the theme's one index grammar: the title with its category and date, the lead beside it, then the closing band. */
-export function articleArchiveLayout(o: { id: string; name: string; description: string; cue: string; close: Close }): CollectionLayout {
+export function articleArchiveLayout(o: { id: string; name: string; description: string; lead?: string; cue: string; close: Close }): CollectionLayout {
   return archiveLayout({
     id: o.id,
     name: o.name,
     description: o.description,
+    lead: o.lead,
     tags: ['index', 'articles', 'insights', 'resources', 'list'],
     kind: 'editorial',
     meta: (b) => [
@@ -265,6 +267,7 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
     id: 'law-firm-practice-archive',
     name: 'Law firm: practice areas index',
     description: 'Practice areas as ruled rows that open each area: the name beside a summary and who the firm acts for, then a closing band to contact the firm.',
+    lead: 'Each practice area has its own page: what we do, who we act for and how a matter usually begins.',
     facts: [{ field: 'forWhom', label: 'Who we act for' }],
     cue: 'See the practice area →',
     close: { heading: 'Not sure which area your matter falls under?', lead: 'Describe it in general terms. The firm replies by email and says plainly whether it can act, and who would handle it.', label: 'Contact the firm' }
@@ -305,6 +308,7 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
     id: 'law-firm-insight-archive',
     name: 'Law firm: insights index',
     description: 'Articles as ruled rows that open each article: the title with its category and date beside its lead, then a closing band to contact the firm.',
+    lead: 'Plain explanations of questions people bring to us. General information, not advice on your own matter.',
     cue: 'Read the article →',
     close: { heading: 'Questions about your own situation?', lead: 'An article can only explain the general position. Tell the firm what has happened and it will say whether it can help.', label: 'Contact the firm' }
   })

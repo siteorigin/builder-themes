@@ -68,47 +68,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             { label: 'You get', value: 'A named team that has your setup written down' }
           ]
         }),
-        // The rows are the services collection's entries, each linking to its own page.
-        connect(
-          b,
-          b.place(
-            'features.grid',
-            {
-              eyebrow: 'Services',
-              heading: 'Five services, from daily support to a written plan',
-              lead: 'Some are recurring, some are projects, and most businesses use more than one.'
-            },
-            { variant: { layout: 'index', tone: 'muted' } }
-          ),
-          'items',
-          'services',
-          { title: 'title', tag: 'field.delivery', description: 'excerpt', link: 'entryLink' }
-        ),
-        b.place('logos.strip', {
-          heading: 'Sectors we support',
-          logos: [
-            { name: 'Professional services', detail: 'Accountants, solicitors and consultancies' },
-            { name: 'Healthcare practices', detail: 'Clinics, dental and physiotherapy practices' },
-            { name: 'Light manufacturing and distribution', detail: 'Offices, warehouses and the floor between them' }
-          ]
-        }),
-        b.place(
-          'content.steps',
-          {
-            eyebrow: 'How support works',
-            heading: 'From a written inventory to a regular review',
-            lead: 'Four stages, written down at the start and reviewed as we go, so nothing about how we support you is a surprise.',
-            steps: [
-              { title: 'We write down what you have', description: 'Devices, accounts, the network, who has access to what and what depends on what. That record is the base for everything after.', outcome: 'A written record of your setup' },
-              { title: 'We agree what matters first', description: 'A short plan of what to fix, what to leave and what to watch, with the reasons, so the work follows your priorities.', outcome: 'A short plan, with the reasons' },
-              { title: 'Your staff ask, we answer', description: 'People contact us by email or phone. Every request is logged and answered by someone who has your record in front of them. Urgent problems come before routine ones.', outcome: 'Every request logged and answered' },
-              { title: 'We review what came up', description: 'Regularly, we go through what was asked, what went wrong and what should change, and tell you plainly what we recommend.', outcome: 'Plain recommendations on what to change' }
-            ],
-            actionLabel: 'How we handle support',
-            actionLink: pageLink('support')
-          },
-          { variant: { tone: 'inverse' } }
-        ),
+        // The work first: the example projects, with their pictures, right under the opening, which no other kit leads with.
         b.place(
           'blog.posts',
           {
@@ -126,7 +86,49 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             showReadMore: true,
             readMoreLabel: 'Read the project'
           },
-          { variant: { layout: 'grid' } }
+          { variant: { layout: 'grid', tone: 'muted' } }
+        ),
+        // The rows are the services collection's entries, each linking to its own page.
+        connect(
+          b,
+          b.place(
+            'features.grid',
+            {
+              eyebrow: 'Services',
+              heading: 'Five services, from daily support to a written plan',
+              lead: 'Some are recurring, some are projects, and most businesses use more than one.'
+            },
+            { variant: { layout: 'index' } }
+          ),
+          'items',
+          'services',
+          { title: 'title', tag: 'field.delivery', description: 'excerpt', link: 'entryLink' }
+        ),
+        b.place('logos.strip', {
+          heading: 'Sectors we support',
+          logos: [
+            { name: 'Professional services', detail: 'Accountants, solicitors and consultancies' },
+            { name: 'Healthcare practices', detail: 'Clinics, dental and physiotherapy practices' },
+            { name: 'Light manufacturing and distribution', detail: 'Offices, warehouses and the floor between them' }
+          ]
+        }, { variant: { tone: 'muted' } }),
+        b.place(
+          'content.steps',
+          {
+            eyebrow: 'How support works',
+            heading: 'From a written inventory to a regular review',
+            lead: 'Four stages, written down at the start and reviewed as we go, so nothing about how we support you is a surprise.',
+            steps: [
+              { title: 'We write down what you have', description: 'Devices, accounts, the network, who has access to what and what depends on what. That record is the base for everything after.', outcome: 'A written record of your setup' },
+              { title: 'We agree what matters first', description: 'A short plan of what to fix, what to leave and what to watch, with the reasons, so the work follows your priorities.', outcome: 'A short plan, with the reasons' },
+              { title: 'Your staff ask, we answer', description: 'People contact us by email or phone. Every request is logged and answered by someone who has your record in front of them. Urgent problems come before routine ones.', outcome: 'Every request logged and answered' },
+              { title: 'We review what came up', description: 'Regularly, we go through what was asked, what went wrong and what should change, and tell you plainly what we recommend.', outcome: 'Plain recommendations on what to change' }
+            ],
+            actionLabel: 'How we handle support',
+            actionStyle: 'secondary',
+            actionLink: pageLink('support')
+          },
+          { variant: { tone: 'inverse' } }
         ),
         b.place(
           'team.grid',

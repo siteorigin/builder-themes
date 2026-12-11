@@ -29,6 +29,8 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** How many people sit across the wide column: a small team keeps its portraits a sensible size instead of stretching. */
 	const across = $derived(people.length <= 2 ? Math.max(people.length, 1) : people.length === 4 ? 2 : 3);
+	/** A team with no portraits at all is a directory: ruled rows with a small initials mark, not a gallery of empty tiles. */
+	const plain = $derived(Array.isArray(people) && !people.some((person) => has(person.portrait)));
 	/** The letters on a portrait's tile: the first of the first and last words of a name, or the first two of an unspaced one. */
 	const initials = (name) => {
 		const words = String(name ?? '')
@@ -53,7 +55,7 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', people.length <= 4 && 'team__grid--few', people.length <= 2 && 'team__grid--pair', so_o?.grid]} style:--team-cols={across}>
+			<ul class={['team__grid', people.length <= 4 && 'team__grid--few', people.length <= 2 && 'team__grid--pair', plain && 'team__grid--plain', so_o?.grid]} style:--team-cols={across} style:--team-cols-wide={people.length === 4 ? 4 : across}>
 				{#each people as person (person.id)}
 					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
@@ -331,9 +333,44 @@
 		}
 	}
 	@media (min-width: 1024px) {
+		/* Four people sit four across beside the rail rather than two, so the wide column is filled. */
+		.team__grid:where(.team__grid--few:not(.team__grid--pair)) {
+			grid-template-columns: repeat(var(--team-cols-wide), minmax(0, 17rem));
+		}
 		:where(.team__grid--pair) .team__member {
 			grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
+		}
+	}
+	/* A directory (no portraits anywhere): each person a ruled row, a small initials mark at its start, two rows across
+	   from desktop when there are more than two people. */
+	:where(.team__grid--plain) .team__member {
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+	}
+	:where(.team__grid--plain .team__member) .team__initials {
+		aspect-ratio: 1 / 1;
+		align-items: center;
+		justify-content: center;
+		padding: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	@media (min-width: 600px) {
+		.team__grid:where(.team__grid--plain) {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-lg);
+		}
+		:where(.team__grid--plain) .team__text {
+			max-width: 34em;
+		}
+	}
+	@media (min-width: 1024px) {
+		.team__grid:where(.team__grid--plain:not(.team__grid--pair)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 	/* On a touch screen a linked name is a fingertip tall, whatever the width (the entry's own link covers all of it). */
@@ -344,17 +381,26 @@
 		}
 	}
 
+	/* From desktop the heading is a rail on the site's grid, so the people hang from the same line as every other
+	   ruled list: the rail takes its share of twelve columns (four by default), rounded to whole columns. */
 	@media (min-width: 1024px) {
 		.team__inner {
-			flex-direction: row;
-			align-items: flex-start;
-			column-gap: var(--so-space-2xl);
+			--team-columns: max(2, var(--so-grid-columns));
+			--team-span: round(max(1, min(var(--team-columns) - 1, var(--team-columns) * var(--team-split) / 12)), 1);
+			--team-line: calc(var(--team-span) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--team-columns), minmax(0, 1fr));
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
 		}
 		.team__intro {
-			flex: var(--team-split) 1 0;
+			grid-column: 1 / var(--team-line);
 		}
 		.team__grid {
-			flex: calc(12 - var(--team-split)) 1 0;
+			grid-column: var(--team-line) / -1;
+		}
+		.team__grid:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

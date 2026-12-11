@@ -370,6 +370,9 @@
 				},
 				"two-columns": {
 					"label": "Two columns under the intro"
+				},
+				"choices": {
+					"label": "Rows without numbers"
 				}
 			}
 		}

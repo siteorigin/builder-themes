@@ -174,6 +174,9 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
+	.cta__heading:where(:first-child) {
+		margin-block-start: 0;
+	}
 	.cta__lead {
 		margin-block-start: var(--so-space-sm);
 		max-width: 34em;

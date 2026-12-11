@@ -226,17 +226,26 @@
 		outline-offset: -2px;
 	}
 
+	/* From desktop the heading is a rail on the site's grid, so the questions hang from the same line as every other
+	   ruled list: the rail takes its share of twelve columns (four by default), rounded to whole columns. */
 	@media (min-width: 1024px) {
 		.faq__inner {
-			flex-direction: row;
-			align-items: flex-start;
-			column-gap: var(--so-space-2xl);
+			--faq-columns: max(2, var(--so-grid-columns));
+			--faq-span: round(max(1, min(var(--faq-columns) - 1, var(--faq-columns) * var(--faq-split) / 12)), 1);
+			--faq-line: calc(var(--faq-span) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--faq-columns), minmax(0, 1fr));
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
 		}
 		.faq__intro {
-			flex: var(--faq-split) 1 0;
+			grid-column: 1 / var(--faq-line);
 		}
 		.faq__list {
-			flex: calc(12 - var(--faq-split)) 1 0;
+			grid-column: var(--faq-line) / -1;
+		}
+		.faq__list:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

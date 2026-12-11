@@ -597,7 +597,8 @@
 						     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 						     group is required: a required checkbox would have to be ticked itself. -->
 						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+							<!-- A required group of checkboxes says how many it takes, in its legend so it is read with the group. -->
+							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}{#if field.type === 'checkboxes' && field.required}<span class="so-form__legend-note">{text().formChooseSome}</span>{/if}</legend>
 							<div class={['so-form__options', shortChoices(field) && 'so-form__options--short']}>
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The input covers its whole row, so the row is the target; the box is drawn beside the words. -->
@@ -786,11 +787,21 @@
 		order: 5;
 	}
 	@media (min-width: 1024px) {
+		/* On the site's grid, so the form hangs from the same line as the theme's other ruled lists: the rail takes
+		   four of twelve columns and the form the rest. */
 		.so-form__inner:where(.so-form__inner--split) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			column-gap: var(--so-space-2xl);
+			--form-columns: max(2, var(--so-grid-columns));
+			--form-line: calc(round(max(1, var(--form-columns) / 3), 1) + 1);
+			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xl);
 			align-items: start;
+		}
+		:where(.so-form__inner--split) > .so-form__rail {
+			grid-column: 1 / var(--form-line);
+		}
+		:where(.so-form__inner--split) > .so-form__body {
+			grid-column: var(--form-line) / -1;
 		}
 		/* Beside the form the rail is one column of its own, in reading order: what the form is for, the ways to write or
 		   call, then what happens next. */
@@ -1013,6 +1024,14 @@
 		color: var(--so-form-ink);
 	}
 	/* The required mark: a visible asterisk in the ink, which the control's own required state backs up for a screen reader. */
+	.so-form__legend-note {
+		display: block;
+		margin-block-start: var(--so-space-2xs);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+	}
 	.so-form__required {
 		margin-inline-start: 2px;
 		font-weight: var(--so-text-small-weight);

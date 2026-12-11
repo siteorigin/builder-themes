@@ -118,9 +118,10 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             ],
             points: [{ text: 'Shadowing the estimating team on live enquiries' }, { text: 'One set of pricing assumptions, agreed by the team' }, { text: 'Clear rules for which quotes the owner reviews' }],
             image: sampleImage('workshop-table'),
-            actionLabel: 'Read the case studies',
-            actionLink: collectionLink('case-studies'),
-            linkLabel: ''
+            // A way further into the site, not the enquiry: a text link, as engineering's example project has.
+            actionLabel: '',
+            linkLabel: 'Read the case studies',
+            link: collectionLink('case-studies')
           },
           { variant: { layout: 'media-end', ratio: 'three-two' } }
         ),
@@ -135,6 +136,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             { title: 'Handover', description: 'We take your leadership team through it in a readout. Further support is agreed separately.', outcome: 'A report, a plan and the working papers' }
           ],
           actionLabel: 'How an engagement runs',
+          actionStyle: 'secondary',
           actionLink: pageLink('approach')
         }, { variant: { tone: 'inverse' } }),
         b.place(

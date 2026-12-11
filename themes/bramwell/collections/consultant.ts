@@ -7,7 +7,8 @@
 import type { CollectionLayout } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
-import { entryLayout } from './entry';
+import { tok } from '@catalogue/dsl';
+import { archiveLayout, entryLayout } from './entry';
 
 type Extra = { when?: unknown; listSources?: unknown };
 
@@ -53,35 +54,22 @@ export const CONSULTANT_SERVICE_ENTRY = entryLayout({
   }
 });
 
-export const CONSULTANT_SERVICE_ARCHIVE = collectionLayout(
-  {
-    id: 'consultant-service-archive',
-    name: 'Services index',
-    description: 'The services as ruled index rows, each linking to its page, with an enquiry invitation beneath.',
-    tags: ['service', 'index', 'consulting'],
-    target: 'archive',
-    kind: 'structured'
-  },
-  (b) => [
-    put(
-      b,
-      'features.grid',
-      // No heading of its own under the page's h1 (the collection's name), so each row's title is an h2.
-      { eyebrow: '', heading: '', lead: '', headingLevel: 'h1' },
-      { variant: { layout: 'index' }, name: 'Services' },
-      { listSources: entriesOfThisCollection(SERVICE_ROWS, 'asc') }
-    ),
-    b.place('cta.banner', {
-      eyebrow: '',
-      heading: 'Not sure which one fits?',
-      lead: 'Most engagements begin with a conversation about the problem, not a choice from a list.',
-      primaryLabel: 'Discuss your needs',
-      primaryLink: pageLink('contact'),
-      secondaryLabel: '',
-      note: 'We reply by email.'
-    }, { variant: { tone: 'brand' } })
-  ]
-);
+export const CONSULTANT_SERVICE_ARCHIVE = archiveLayout({
+  id: 'consultant-service-archive',
+  name: 'Services index',
+  description: 'A lead, then each service as a ruled row that opens its page: its name beside what it is, then an enquiry invitation.',
+  tags: ['service', 'index', 'consulting'],
+  lead: 'Each service is a defined piece of work with a written scope. Most clients start with one.',
+  words: (b) => [b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } })],
+  cue: 'See the service →',
+  close: {
+    heading: 'Not sure which one fits?',
+    lead: 'Most engagements begin with a conversation about the problem, not a choice from a list.',
+    primaryLabel: 'Discuss your needs',
+    primaryLink: pageLink('contact'),
+    note: 'We reply by email.'
+  }
+});
 
 export const CONSULTANT_CASE_ENTRY = entryLayout({
   id: 'consultant-case-entry',
@@ -115,8 +103,9 @@ export const CONSULTANT_CASE_ARCHIVE = collectionLayout(
     put(
       b,
       'features.grid',
-      { eyebrow: '', heading: '', lead: '', headingLevel: 'h1' },
-      { variant: { layout: 'index' }, name: 'Case studies' },
+      // The features.grid index, not the shared archive rows: only its list can say something when nothing is published.
+      { eyebrow: '', heading: '', lead: 'Examples of the work, each told as it happened: the situation, what we did and what it changed.', headingLevel: 'h1' },
+      { variant: { layout: 'index' }, name: 'Case studies', overrides: { root: { base: { paddingBlockStart: tok('space.md') } } } },
       {
         listSources: {
           items: {

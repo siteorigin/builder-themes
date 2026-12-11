@@ -171,16 +171,22 @@
 	/* From desktop the heading takes its share of twelve and the text the rest, in its own column. */
 	@media (min-width: 1024px) {
 		.text__inner {
+			--text-columns: max(2, var(--so-grid-columns));
+			--text-span: round(max(1, min(var(--text-columns) - 1, var(--text-columns) * var(--text-split) / 12)), 1);
+			--text-line: calc(var(--text-span) + 1);
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--text-split) / 12)) minmax(0, 1fr);
+			grid-template-columns: repeat(var(--text-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--so-grid-gutter);
+		}
+		.text__intro {
+			grid-column: 1 / var(--text-line);
 		}
 		:where(.text--layout-stacked) .text__inner {
 			display: flex;
 		}
 		.text__content {
-			grid-column: 2;
+			grid-column: var(--text-line) / -1;
 		}
 		.text__heading {
 			max-width: none;

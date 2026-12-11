@@ -197,6 +197,22 @@
 		.data-table__body :global(:is(.data-table__cell, .data-table__column-head, .data-table__row-head)) {
 			min-width: 5.5em;
 		}
+		/* design-lint-allow selector-weight: a table of four or more columns scrolls on a phone anyway, so its columns keep a readable width rather than a word a line: a short sentence in three lines, a row's name in two */
+		.data-table__body:where(:has(:global(.data-table__column-head:nth-child(4)))) :global(:is(.data-table__cell, .data-table__column-head)) {
+			min-width: min(11em, 56vw);
+		}
+		/* design-lint-allow selector-weight: the row names of such a table and their column's heading, narrower than its prose, so the pinned column leaves room for the next */
+		.data-table__body:where(:has(:global(.data-table__column-head:nth-child(4)))) :global(:is(.data-table__row-head, .data-table__column-head:first-child)) {
+			min-width: min(8em, 34vw);
+		}
+	}
+	/* design-lint-allow selector-weight: inside its scrolling region a word is never split across lines; a column too narrow for it grows and the table scrolls */
+	.data-table__body :global(:is(.data-table__cell, .data-table__column-head, .data-table__row-head)) {
+		overflow-wrap: normal;
+	}
+	/* design-lint-allow selector-weight: except in the pinned column, where a long code or name breaks rather than taking the room the values beside it need */
+	.data-table__body :global(:is(.data-table__row-head, .data-table__column-head:first-child)) {
+		overflow-wrap: anywhere;
 	}
 	/* design-lint-allow selector-weight: outweighs the runtime Table's own row-heading rule */
 	.data-table__body :global(.data-table__row-head) {
@@ -205,18 +221,22 @@
 
 	@media (min-width: 1024px) {
 		.data-table__inner {
-			flex-direction: row;
-			align-items: flex-start;
-			column-gap: var(--so-space-2xl);
+			--dt-columns: max(2, var(--so-grid-columns));
+			--dt-span: round(max(1, min(var(--dt-columns) - 1, var(--dt-columns) * var(--data-table-split) / 12)), 1);
+			--dt-line: calc(var(--dt-span) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--dt-columns), minmax(0, 1fr));
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
 		}
 		.data-table__intro {
-			flex: var(--data-table-split) 1 0;
+			grid-column: 1 / var(--dt-line);
 		}
 		.data-table__body {
-			flex: calc(12 - var(--data-table-split)) 1 0;
+			grid-column: var(--dt-line) / -1;
 		}
 		.data-table__body:where(:only-child) {
-			flex-basis: 100%;
+			grid-column: 1 / -1;
 		}
 	}
 </style>

@@ -86,6 +86,10 @@
 	const current = $derived(page.route.id);
 	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) === current;
+	// A page under a link's own (a service under Services) keeps that link marked, so a visitor deep in a section still
+	// sees where they are; the mark is visual only, and aria-current stays the exact page's.
+	const inSection = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) !== '/' && !!current?.startsWith(route(link.href) + '/');
+	const marked = (link) => isCurrent(link) || inSection(link);
 	// On the page it leads to (or a place on it), the action steps back to a secondary button: the page's own action (its
 	// form) is the one to take there. Only a link to the page itself marks it as the current page.
 	const ctaHere = $derived(!!ctaLink?.href?.startsWith('/') && route(ctaLink.href.split('#')[0]) === current);
@@ -123,6 +127,7 @@
 
 	// Opening or closing the phone menu folds any open submenu away, unless focus is already inside the navigation.
 	function onMenuToggle() {
+		menuOpen = !!menu?.open;
 		if (!menu?.open || !nav?.contains(nav.ownerDocument.activeElement)) openSub = null;
 	}
 
@@ -130,6 +135,40 @@
 	$effect(() => {
 		void current;
 		openSub = null;
+	});
+
+	// While the page shows a filled button of its own (a hero's "Discuss your needs", or "Register a vacancy"), the
+	// action steps back to a secondary button, so a screen never holds two filled buttons; it fills again once that
+	// button has scrolled out of view, and always inside the open phone menu, where the page is shaded. Without
+	// JavaScript it stays as written.
+	let echoed = $state(false);
+	let menuOpen = $state(false);
+	$effect(() => {
+		void current;
+		echoed = false;
+		if (!header || !ctaShown || typeof IntersectionObserver === 'undefined') return;
+		let observer;
+		let stopped = false;
+		const seen = new Set();
+		tick().then(() => {
+			if (stopped) return;
+			const doc = header?.ownerDocument;
+			if (!doc) return;
+			const twins = [...doc.querySelectorAll('main a.so-btn--primary')];
+			if (!twins.length) return;
+			observer = new IntersectionObserver(
+				(entries) => {
+					for (const entry of entries) entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target);
+					echoed = seen.size > 0;
+				},
+				{ rootMargin: `-${Math.round(header.getBoundingClientRect().height)}px 0px 0px 0px` }
+			);
+			for (const a of twins) observer.observe(a);
+		});
+		return () => {
+			stopped = true;
+			observer?.disconnect();
+		};
 	});
 
 	/** The element ID of the submenu under the link with this item ID: by its place in the menu, unique and safe. */
@@ -203,10 +242,33 @@
 	}
 
 	// A press outside the open submenu's link and list closes it; one outside the header closes the phone menu.
+	// The page under the open phone menu is shaded, so a press on it only dismisses the menu: the click that follows
+	// is swallowed, and a tap meant to close the menu never follows a link or presses a button beneath it.
 	function onPointerdown(event) {
 		if (openSub !== null && !subToggle(openSub)?.closest('li')?.contains(event.target)) openSub = null;
-		if (menu?.open && header && !header.contains(event.target)) closeMenu();
+		// A new press first drops what an earlier one left waiting, so only the click of this very press is swallowed.
+		unswallow?.();
+		if (menu?.open && header && !header.contains(event.target)) {
+			closeMenu();
+			const doc = header.ownerDocument;
+			const swallow = (click) => {
+				click.preventDefault();
+				click.stopPropagation();
+				unswallow?.();
+			};
+			// A press that turns into a scroll or is cancelled sends no click; nothing then waits for the next tap.
+			const timer = setTimeout(() => unswallow?.(), 700);
+			unswallow = () => {
+				clearTimeout(timer);
+				doc.removeEventListener('click', swallow, { capture: true });
+				doc.removeEventListener('pointercancel', unswallow);
+				unswallow = null;
+			};
+			doc.addEventListener('click', swallow, { capture: true });
+			doc.addEventListener('pointercancel', unswallow);
+		}
 	}
+	let unswallow = null;
 
 	// Focus that leaves the header closes the phone menu; moving between its button and its links keeps it open.
 	function onFocusin(event) {
@@ -384,6 +446,20 @@
 				<span class="so-header__search-text" lang={textLang('searchLink')}>{text().searchLink}</span>
 			</a>
 		{/if}
+		{#if hasMenu && ctaShown}
+			<!-- On a tablet the action stays in the bar beside the menu button, so the next step is one tap away on every
+			     page; the panel then leaves it out. Phones and desktops show the one in the navigation. -->
+			<span class="so-header__bar-slot">
+				<SoLink
+					link={ctaLink}
+					appearance={ctaStyle === 'secondary' || ctaHere || (echoed && !menuOpen) ? 'secondary' : 'primary'}
+					aria-current={isCurrent(ctaLink) ? 'page' : undefined}
+					data-siteorigin-event={ctaLink.event}
+					onclick={chose}
+					class={['so-header__bar-cta', so_o?.action]}>{ctaLabel}</SoLink
+				>
+			</span>
+		{/if}
 		{#if hasMenu}
 			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
 			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
@@ -404,7 +480,7 @@
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
 								<li
-									class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__item--current']}
+									class={['so-header__item', 'so-header__group', (marked(item.link) || children.some((c) => marked(c.link))) && 'so-header__item--current']}
 									onfocusout={(e) => onGroupFocusout(e, item.id)}
 								>
 									{@render menuLink(item)}
@@ -425,12 +501,12 @@
 									</button>
 									<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
 										{#each children as child (child.id)}
-											<li class={['so-header__item', isCurrent(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
+											<li class={['so-header__item', marked(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
 										{/each}
 									</ul>
 								</li>
 							{:else}
-								<li class={['so-header__item', isCurrent(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
+								<li class={['so-header__item', marked(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
 							{/if}
 						{/each}
 					</ul>
@@ -442,11 +518,11 @@
 					<SoLink
 						data-so-text={so_text?.('ctaLabel')}
 						link={ctaLink}
-						appearance={ctaStyle === 'secondary' || ctaHere ? 'secondary' : 'primary'}
+						appearance={ctaStyle === 'secondary' || ctaHere || (echoed && !menuOpen) ? 'secondary' : 'primary'}
 						aria-current={isCurrent(ctaLink) ? 'page' : undefined}
 						data-siteorigin-event={ctaLink.event}
 						onclick={chose}
-						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
+						class={['so-header__cta', hasMenu && 'so-header__cta--panel', so_o?.action]}>{ctaLabel}</SoLink
 					>
 				{/if}
 			</nav>
@@ -572,6 +648,12 @@
 		min-height: 64px;
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
+	}
+	/* On a phone the brand, search and menu button sit closer, so a long firm name keeps more of the bar's width. */
+	@media (max-width: 767.98px) {
+		.so-header__inner {
+			column-gap: var(--so-space-sm);
+		}
 	}
 
 	/* The brand takes the bar's spare room, so everything after it stands at the end. */
@@ -761,6 +843,13 @@
 	}
 	.so-header__sub-toggle:where([hidden]) {
 		display: none;
+	}
+	/* On a touch screen the submenu toggle beside a link in the bar is a fingertip wide. */
+	@media (pointer: coarse) {
+		.so-header__sub-toggle {
+			width: 44px;
+			height: 44px;
+		}
 	}
 	.so-header__sub-toggle:where([aria-expanded='true']) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
@@ -1006,6 +1095,33 @@
 			justify-content: center;
 			min-height: 48px;
 			margin-block-start: var(--so-space-md);
+		}
+	}
+	/* The bar's own copy of the action, shown on a tablet only (see the markup). */
+	.so-header__bar-slot {
+		display: none;
+	}
+	@media (min-width: 600px) and (max-width: 1099.98px) {
+		/* It gives way before the firm's name does: a long label wraps onto two balanced lines in a narrower button. */
+		.so-header__bar-slot {
+			display: flex;
+			flex: 0 1 auto;
+			align-items: center;
+			min-width: 0;
+		}
+		:where(.so-header__bar-slot) :global(.so-header__bar-cta) {
+			min-width: 0;
+			max-width: 15em;
+			min-height: 44px;
+			padding-block: max(0px, calc(0.45em - var(--so-btn-edge-give, 0px)));
+			padding-inline: max(0px, calc(1.2em - var(--so-btn-edge-give, 0px)));
+			line-height: 1.2;
+			text-align: center;
+			text-wrap: balance;
+		}
+		/* design-lint-allow selector-weight: outweighs the base stylesheet's button display, so the panel leaves out the action the bar already shows */
+		.so-header__nav :global(.so-header__cta--panel) {
+			display: none;
 		}
 	}
 

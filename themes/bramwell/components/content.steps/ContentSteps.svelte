@@ -18,6 +18,7 @@
 		outcomeLabel = 'Outcome',
 		actionLabel = '',
 		actionLink = null,
+		actionStyle = 'primary',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -91,7 +92,7 @@
 			</ol>
 		{/if}
 		{#if has(actionLabel)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'secondary' ? 'secondary' : 'primary'} class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 		{/if}
 	</div>
 </section>

@@ -85,10 +85,12 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           eyebrow: 'Specialist recruitment',
           heading: 'Recruiters who know the work in your sector',
           lead: 'Permanent, contract and interim roles in finance, technology, engineering and healthcare. Employers and candidates each have their own page, form and consultant.',
+          // One action for each side of the hire, the employer's filled and the candidate's outlined, so a candidate on a
+          // phone finds their route on the first screen; the ledger under them says what each side gets.
           primaryLabel: 'Register a vacancy',
           primaryLink: EMPLOYERS_ROUTE,
-          secondaryLabel: 'Browse open roles',
-          secondaryLink: collectionLink('opportunities'),
+          secondaryLabel: 'Looking for work',
+          secondaryLink: pageLink('candidates'),
           factsHeading: 'Which side of the hire are you on?',
           // Routes, not facts: each row is a link to that visitor's own page.
           facts: [

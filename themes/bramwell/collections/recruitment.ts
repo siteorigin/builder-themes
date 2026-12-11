@@ -15,7 +15,7 @@ import type { ResponsiveStyles } from '@shared/types';
 import type { CollectionLayout } from '@catalogue/content';
 import { eq, item, tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
-import { closingBand, entryLayout, type EntryClose } from './entry';
+import { ARCHIVE_ROW, ARCHIVE_ROWS, RAIL_SPAN, TEXT_SPAN, cell, closingBand, entryLayout, type EntryClose } from './entry';
 
 type B = ContentBuilder;
 
@@ -76,18 +76,8 @@ const closing = (b: B, candidatesFirst = false): string => closingBand(b, closeF
 const OPEN = eq({ $entry: 'field.status' }, 'open');
 const CLOSED = eq({ $entry: 'field.status' }, 'closed');
 
-const ROW_STYLES: ResponsiveStyles = {
-  base: {
-    layout: 'stack',
-    gap: tok('space.xs'),
-    paddingBlock: tok('space.lg'),
-    borderBlockStart: tok('border.default'),
-    color: tok('color.text'),
-    textDecorationLine: 'none'
-  },
-  desktop: { layout: 'grid', gridTemplate: '1fr 2fr', columnGap: tok('space.3xl'), align: 'start' },
-  'base:hover': { background: tok('color.surface') }
-};
+/** The theme's one index row (collections/entry.ts). */
+const ROW_STYLES: ResponsiveStyles = ARCHIVE_ROW;
 
 /**
  * The index's opening: the Builder already puts the collection's name above an index layout as the page's one h1, so
@@ -138,15 +128,15 @@ export const RECRUITMENT_SPECIALISM_ARCHIVE = collectionLayout(
       'div',
       { name: 'Specialism', link: item('entryLink'), styles: ROW_STYLES },
       [
-        b.text('row-title', 'h2', item('title'), { styles: { textStyle: tok('text.h3') } }),
-        b.el('row-text', 'div', { name: 'About', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+        b.el('row-head', 'div', { name: 'Title', styles: cell({ layout: 'stack', minWidth: '0' }, RAIL_SPAN) }, [b.text('row-title', 'h2', item('title'), { styles: { textStyle: tok('text.h3') } })]),
+        b.el('row-text', 'div', { name: 'About', styles: cell({ layout: 'stack', gap: tok('space.xs'), minWidth: '0' }, TEXT_SPAN) }, [
           b.text('row-excerpt', 'p', item('excerpt'), { when: item('excerpt'), styles: { textStyle: tok('text.body') } }),
           b.text('row-roles', 'p', item('field.roles'), { when: item('field.roles'), styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
         ])
       ]
     );
     const list = band(b, 'list', 'Specialisms', [
-      b.el('rows', 'div', { name: 'Rows', styles: { base: { layout: 'stack', borderBlockEnd: tok('border.default') } } }, [loop(b, 'each', { $archive: true }, [row])])
+      b.el('rows', 'div', { name: 'Rows', styles: ARCHIVE_ROWS }, [loop(b, 'each', { $archive: true }, [row])])
     ], { tight: true });
     return [
       b.el('index', 'div', { name: 'Specialisms' }, [
@@ -226,11 +216,11 @@ export const RECRUITMENT_OPPORTUNITY_ARCHIVE = collectionLayout(
       b.text('row-contract', 'span', item('field.contract'), { when: item('field.contract') })
     ]);
     const row = b.el('row', 'div', { name: 'Opportunity', link: item('entryLink'), styles: ROW_STYLES }, [
-      b.el('row-head', 'div', { name: 'Title and sector', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+      b.el('row-head', 'div', { name: 'Title and sector', styles: cell({ layout: 'stack', gap: tok('space.2xs'), minWidth: '0' }, RAIL_SPAN) }, [
         b.text('row-title', 'h2', item('title'), { styles: { textStyle: tok('text.h3') } }),
         b.text('row-sector', 'p', item('categories'), { when: item('categories'), styles: { textStyle: tok('text.small'), color: tok('color.brand') } })
       ]),
-      b.el('row-text', 'div', { name: 'About', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+      b.el('row-text', 'div', { name: 'About', styles: cell({ layout: 'stack', gap: tok('space.xs'), minWidth: '0' }, TEXT_SPAN) }, [
         meta,
         b.text('row-summary', 'p', item('field.summary'), { when: item('field.summary'), styles: { textStyle: tok('text.body') } }),
         // The whole row opens the role; this says so at rest, where there is no hover to show it.
@@ -238,7 +228,7 @@ export const RECRUITMENT_OPPORTUNITY_ARCHIVE = collectionLayout(
       ])
     ]);
     const list = band(b, 'list', 'Open roles', [
-      b.el('rows', 'div', { name: 'Rows', styles: { base: { layout: 'stack', borderBlockEnd: tok('border.default') } } }, [
+      b.el('rows', 'div', { name: 'Rows', styles: ARCHIVE_ROWS }, [
         loop(
           b,
           'each',

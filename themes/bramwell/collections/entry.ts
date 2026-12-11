@@ -56,11 +56,11 @@ const RAIL_GRID = (gap: string): ResponsiveStyles => ({
   base: column({ layout: 'stack', gap: tok(gap) }),
   desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), rowGap: tok(gap), align: 'start' }
 });
-const RAIL_SPAN: ResponsiveStyles = { desktop: { columnSpan: '4' } };
-const TEXT_SPAN: ResponsiveStyles = { desktop: { columnSpan: '8' } };
+export const RAIL_SPAN: ResponsiveStyles = { desktop: { columnSpan: '4' } };
+export const TEXT_SPAN: ResponsiveStyles = { desktop: { columnSpan: '8' } };
 
 /** Styles for a cell of the rail grid: its base styles, and its share of the twelve columns from desktop. */
-const cell = (base: Record<string, unknown>, span: ResponsiveStyles, extra: ResponsiveStyles = {}): ResponsiveStyles => ({
+export const cell = (base: Record<string, unknown>, span: ResponsiveStyles, extra: ResponsiveStyles = {}): ResponsiveStyles => ({
   ...extra,
   base: { ...base, ...(extra.base ?? {}) } as ResponsiveStyles['base'],
   desktop: { ...(span.desktop ?? {}), ...(extra.desktop ?? {}) }
@@ -339,12 +339,19 @@ export interface ArchiveOptions {
   close: EntryClose;
 }
 
-/** A row of an index: the whole row is one link to the entry, with a quiet ground on hover. */
-const ARCHIVE_ROW: ResponsiveStyles = {
-  base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.sm'), borderBlockStart: tok('border.default'), color: tok('color.text'), textDecorationLine: 'none' },
-  desktop: { layout: 'grid', gridTemplate: '1fr 2fr', columnGap: tok('space.3xl'), align: 'start' },
-  'base:hover': { background: tok('color.surface') }
+/**
+ * A row of an index: the whole row is one link to the entry, flush with the page heading and on the rail grid from
+ * desktop (the title in the four-column rail, the words in the eight beside it), each row closed by a hairline. On
+ * hover the row takes the action colour, which the title shows.
+ */
+export const ARCHIVE_ROW: ResponsiveStyles = {
+  base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), borderBlockEnd: tok('border.default'), color: tok('color.text'), textDecorationLine: 'none' },
+  desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' },
+  'base:hover': { color: tok('color.brand') }
 };
+
+/** The list the rows hang from: one ink rule above the first. */
+export const ARCHIVE_ROWS: ResponsiveStyles = { base: { layout: 'stack', borderBlockStart: tok('border.strong') } };
 
 /** A repeat over the entries the archive page lists, written straight into the tree. */
 function archiveRepeat(b: B, id: string, children: string[]): string {
@@ -359,20 +366,22 @@ function archiveRepeat(b: B, id: string, children: string[]): string {
  */
 export function archiveLayout(o: ArchiveOptions): CollectionLayout {
   return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: o.tags, target: 'archive', kind: o.kind ?? 'structured' }, (b) => {
-    const head = b.el('row-head', 'div', { name: 'Title', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0' } } }, [
+    const head = b.el('row-head', 'div', { name: 'Title', styles: cell({ layout: 'stack', gap: tok('space.2xs'), minWidth: '0' }, RAIL_SPAN) }, [
       b.text('row-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h3') } }),
       ...(o.meta ? o.meta(b) : [])
     ]);
-    const words = b.el('row-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0' } } }, [
+    const words = b.el('row-words', 'div', { name: 'Words', styles: cell({ layout: 'stack', gap: tok('space.xs'), minWidth: '0' }, TEXT_SPAN) }, [
       ...o.words(b),
       b.text('row-cue', 'span', o.cue, { name: 'Cue', styles: { textStyle: tok('text.small'), fontWeight: '600', color: tok('color.brand') } })
     ]);
     const row = b.el('row', 'div', { name: 'Entry', link: { $item: 'entryLink' }, styles: ARCHIVE_ROW }, [head, words]);
     const kids = [
       ...(o.lead ? [b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })] : []),
-      b.el('rows', 'div', { name: 'Rows', styles: { base: { layout: 'stack', borderBlockEnd: tok('border.default') } } }, [archiveRepeat(b, 'each', [row])])
+      // One ink rule anchors the list, as it does every ruled list in the theme; each row closes on its own hairline.
+      b.el('rows', 'div', { name: 'Rows', styles: ARCHIVE_ROWS }, [archiveRepeat(b, 'each', [row])])
     ];
-    const list = b.el('index', 'section', { name: o.name, styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    // The lead reads as the page heading's own sentence, close under it; with no lead the rows keep a step of room.
+    const list = b.el('index', 'section', { name: o.name, styles: { base: { paddingBlockStart: o.lead ? '0' : tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('index-column', 'div', { name: `${o.name} column`, styles: { base: column({ gap: tok('space.lg') }) } }, kids)
     ]);
     return [list, closingBand(b, o.close)];

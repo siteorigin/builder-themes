@@ -105,6 +105,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               { title: 'Review at intervals you choose', description: 'Life changes. We look at the plan again at agreed intervals and whenever something important changes.', outcome: 'A plan that changes when your life does' }
             ],
             actionLabel: 'More on our process',
+            actionStyle: 'secondary',
             actionLink: pageLink('our-process')
           },
           { variant: { tone: 'inverse' } }

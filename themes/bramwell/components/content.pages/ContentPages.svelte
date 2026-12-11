@@ -270,6 +270,17 @@
 	:where(.page-list--layout-two-columns) .page-list__card::before {
 		content: none;
 	}
+	/* Rows without numbers: the default rows for choices rather than a sequence, the title at the row's start edge. */
+	:where(.page-list--layout-choices) .page-list__card {
+		grid-template-columns: minmax(0, 1fr) 1.5rem;
+		grid-template-areas:
+			'body arrow'
+			'meta arrow'
+			'thumb .';
+	}
+	:where(.page-list--layout-choices) .page-list__card::before {
+		content: none;
+	}
 	.page-list__body {
 		grid-area: body;
 		display: flex;
@@ -397,6 +408,22 @@
 			grid-template-columns: 3rem minmax(0, 1fr) 10rem 8rem 1.5rem;
 			grid-template-areas: 'num body meta thumb arrow';
 		}
+		:where(.page-list--layout-choices) .page-list__card {
+			grid-template-columns: minmax(0, 1fr) 1.5rem;
+			grid-template-areas: 'body arrow';
+		}
+		:where(.page-list--layout-choices .page-list__grid--meta) .page-list__card {
+			grid-template-columns: minmax(0, 1fr) 10rem 1.5rem;
+			grid-template-areas: 'body meta arrow';
+		}
+		:where(.page-list--layout-choices .page-list__grid--image) .page-list__card {
+			grid-template-columns: minmax(0, 1fr) 8rem 1.5rem;
+			grid-template-areas: 'body thumb arrow';
+		}
+		:where(.page-list--layout-choices .page-list__grid--meta.page-list__grid--image) .page-list__card {
+			grid-template-columns: minmax(0, 1fr) 10rem 8rem 1.5rem;
+			grid-template-areas: 'body meta thumb arrow';
+		}
 		.page-list__thumb {
 			align-self: start;
 			margin-block-start: 0;
@@ -424,24 +451,31 @@
 		}
 	}
 
-	/* From desktop the intro is a rail beside the rows. */
+	/* From desktop the intro is a rail beside the rows, on the site's grid: the split's share of its columns, the same
+	   line every other ruled section in the theme hangs its list from. */
 	@media (min-width: 1024px) {
 		.page-list__inner {
+			--pl-columns: max(2, var(--so-grid-columns));
+			--pl-span: round(max(1, min(var(--pl-columns) - 1, var(--pl-columns) * var(--page-list-split) / 12)), 1);
+			--pl-line: calc(var(--pl-span) + 1);
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--page-list-split) / 12)) minmax(0, 1fr);
+			grid-template-columns: repeat(var(--pl-columns), minmax(0, 1fr));
 			align-items: start;
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--so-grid-gutter);
 		}
 		.page-list__intro {
-			grid-column: 1;
+			grid-column: 1 / var(--pl-line);
 			grid-row: 1;
 		}
 		.page-list__heading {
 			max-width: none;
 		}
 		.page-list__main {
-			grid-column: 2;
+			grid-column: var(--pl-line) / -1;
 			grid-row: 1;
+		}
+		.page-list__main:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 		/* Two columns, and a list with no intro, take the whole width, the intro above. */
 		:where(.page-list--layout-two-columns) .page-list__inner,

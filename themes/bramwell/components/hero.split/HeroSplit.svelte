@@ -85,7 +85,7 @@
 						this={headingLevel}
 						data-so-text={so_text?.('heading')}
 						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
+						class={['hero__heading', String(heading).length > 80 && 'hero__heading--long', so_o?.heading]}
 					>{heading}</svelte:element>
 				{/if}
 			</div>
@@ -141,7 +141,7 @@
 	   section does and closes closer still, leaving the next band in view. */
 	.hero {
 		--hero-hairline: var(--so-color-border);
-		padding-block: var(--so-space-2xl);
+		padding-block: var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
@@ -223,6 +223,14 @@
 		text-transform: var(--so-text-display-transform, none);
 		/* Lines of even length, so a phrase is not left alone on the last line or broken from its noun. */
 		text-wrap: balance;
+	}
+	/* A long heading (past about eighty characters) steps down to the page heading's size on a phone, keeping the
+	   display face's tight leading, so the first screen still reaches the action. */
+	@media (max-width: 639.98px) {
+		.hero__heading:where(.hero__heading--long) {
+			font-size: var(--so-text-h1-size);
+			letter-spacing: var(--so-text-h1-tracking);
+		}
 	}
 	.hero__eyebrow:where(:only-child),
 	.hero__heading:where(:first-child) {
@@ -447,6 +455,11 @@
 	/* From tablet the actions sit in a row, the ledger sets its cells two across, and a picture with facts sits beside
 	   them in the second column. */
 	@media (min-width: 768px) {
+		.hero {
+			padding-block: var(--so-space-2xl);
+		}
+	}
+	@media (min-width: 768px) {
 		.hero__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -546,8 +559,9 @@
 		:where(.hero--no-content) .hero__aside {
 			grid-column: 1 / -1;
 		}
+		/* A single fact spans the ledger, its hairline the full width of the rule above, never stopping mid-air. */
 		:where(.hero--aside-panel) .hero__facts:where(.hero__facts--across-1) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 

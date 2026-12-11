@@ -36,6 +36,7 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
     id: 'financial-adviser-service-archive',
     name: 'Financial adviser: services index',
     description: 'Services as ruled rows that open each service: the name beside a summary and who it suits, then a closing band to arrange an introduction.',
+    lead: 'Each service has its own page: what it covers, who it suits and how it usually begins.',
     facts: [{ field: 'suitedTo', label: 'Who it suits' }],
     cue: 'See the service →',
     close: CLOSE
@@ -54,6 +55,7 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
     id: 'financial-adviser-resource-archive',
     name: 'Financial adviser: resources index',
     description: 'Resources as ruled rows that open each guide: the title with its topic and date beside its lead, then a closing band to arrange an introduction.',
+    lead: 'Guides to questions people often ask before a first conversation. General information, not advice on your own circumstances.',
     cue: 'Read the guide →',
     close: CLOSE
   })

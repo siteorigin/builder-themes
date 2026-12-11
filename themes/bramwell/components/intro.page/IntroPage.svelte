@@ -233,7 +233,8 @@
 			grid-column: 8 / -1;
 		}
 	}
-	@media (max-width: 767.98px) {
+	/* A fingertip's target on a phone, and on any touch screen whatever its width. */
+	@media (max-width: 767.98px), (pointer: coarse) {
 		.intro__crumb-link {
 			display: inline-flex;
 			align-items: center;
