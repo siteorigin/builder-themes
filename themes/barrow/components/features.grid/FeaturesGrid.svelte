@@ -347,7 +347,7 @@
 		position: absolute;
 		inset: 0;
 	}
-	:where(.features--layout-routes .features__card) :global(.features__link:focus-visible) {
+	:where(.features--layout-routes .features__card) :global(.features__link:where(:focus-visible)) {
 		outline: none;
 	}
 	.features__card:where(.features--layout-routes .features__card--linked:has(:focus-visible)) {
