@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "A work-first hero: a display heading with its copy and actions, over one wide picture of a selected project on a solid colour field, with a mono caption strip. A window frame adds a bar with the project title; the plain frame leaves it out.",
+	"description": "A work-first hero: a display heading across the page, its copy and actions stepped in on the row beneath, over one wide picture of a selected project on a solid colour field, with a caption strip under a heavy rule. A window frame adds a bar with the project title; the plain frame leaves it out.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -307,12 +307,12 @@
 				"headingShare": {
 					"css": "--hero-split",
 					"kind": "number",
-					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the copy, from desktop up; the copy takes the rest.",
+					"label": "Copy step",
+					"description": "How many of twelve columns the copy steps in under the heading, from desktop up; the copy takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 8,
+					"default": 4,
 					"presets": [
 						{
 							"value": 4,
@@ -324,15 +324,15 @@
 						},
 						{
 							"value": 6,
-							"label": "Equal"
+							"label": "Half way"
 						},
 						{
 							"value": 7,
-							"label": "Wide heading"
+							"label": "Narrow copy"
 						},
 						{
 							"value": 8,
-							"label": "Widest heading"
+							"label": "Narrowest copy"
 						}
 					]
 				}
@@ -464,7 +464,7 @@
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Heading and copy",
+			"label": "Copy step",
 			"part": "content",
 			"variable": "headingShare",
 			"between": [
@@ -498,7 +498,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Split introduction"
+					"label": "Stepped introduction"
 				},
 				"centered": {
 					"label": "Stacked introduction"

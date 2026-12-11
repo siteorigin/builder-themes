@@ -21,6 +21,12 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+
+/** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+/** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
+const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
 const PROJECTS = '@collection:projects';
 const EMAIL = { type: 'email', target: 'hello@example.com' } as const;
@@ -45,7 +51,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           'hero.split',
           {
             eyebrow: 'Alex Rowan, independent designer',
-            heading: 'Identity, editorial and product design for small teams with big ideas',
+            heading: 'Identity, editorial and product design for small teams',
             lead: 'I work with small publishers, food and drink brands and community projects, from the first sketch to the files your printer or developer needs.',
             primaryLabel: 'Discuss a project',
             primaryLink: pageLink('contact'),
@@ -53,7 +59,8 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             secondaryLink: collectionLink('projects'),
             image: sampleImage('ar-portrait')
           },
-          { variant: { layout: 'media-start' } }
+          // The portrait is cropped to its face: the picture's focus sits in its upper fifth.
+          { variant: { layout: 'media-start' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }
         ),
         b.place('blog.posts', {
           eyebrow: 'Selected work',
@@ -112,7 +119,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'Read about the services',
           actionLink: pageLink('services')
-        }),
+        }, { variant: { layout: 'split' }, overrides: SECONDARY_SECTION }),
         b.place('content.media', {
           eyebrow: 'About',
           heading: 'Hello, I am Alex',
@@ -130,12 +137,12 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         // Availability is an ordinary sentence the owner rewrites when the diary changes, not a live indicator.
         b.place('content.text', {
           eyebrow: 'Availability',
-          heading: 'Taking on new projects from March',
+          heading: 'Timing',
           body: [
-            'There is room for one or two new projects from March 2027. A short brief is enough to start a conversation, and I reply to every enquiry within three working days.',
-            'If your deadline is sooner, say so in your message. I will tell you honestly whether it can work, or point you to someone who can.'
+            'Say when you need the work and roughly how big it is, and I will tell you when I can start. A short brief is enough to begin, and I reply to every enquiry within three working days.',
+            'If I cannot meet your date, I will say so plainly, and point you to someone who can.'
           ]
-        }, { variant: { tone: 'inverse' } }),
+        }, { overrides: SECONDARY_HEAD }),
         b.place(
           'cta.banner',
           {
@@ -268,7 +275,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: '',
           link: NO_LINK
-        }, { variant: { layout: 'default' } }),
+        }, { variant: { layout: 'default' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
         // Plain profile facts, set as a ruled list beside one honest sentence about fit.
         b.place('layout.split', {}, {
           variant: { tone: 'muted' },
@@ -322,7 +329,8 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         )
       ]),
 
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Discuss a project with {siteName}: email directly or send a short enquiry.' }, (b) => [
+      // Not in the menu: the header's action is the way here.
+      kitPage({ key: 'contact', title: 'Contact', inMenu: false, route: '/contact/', description: 'Discuss a project with {siteName}: email directly or send a short enquiry.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Contact',
           heading: 'Tell me about the project',
@@ -386,10 +394,10 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             detailTwoCaption: { type: 'string', label: 'Detail picture, second: caption', default: '' }
           },
           cardFields: ['role', 'year'],
-          archivePreset: { layout: 'alternating', imageShape: '3/2', show: { excerpt: true, date: false, author: false, categories: true, readMore: true } },
           archiveSort: { field: 'publishedAt', direction: 'desc' }
         },
         entryLayout: 'freelance-designer-case',
+        archiveLayout: 'freelance-designer-work',
         inMenu: true,
         entries: [
           {
@@ -416,7 +424,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               '## The problem',
               'Saltmarsh Press publishes short books about the coast: essays, field notes and one memoir. Its first covers had been made one at a time, by whoever was free, so a shelf of four looked like four different publishers. The press wanted a series system that new titles could slot into without a fresh brief each time, and one that still looked considered at thumbnail size on a phone.',
               '## Decisions',
-              'Type does the work. Every cover is set in one typeface at one scale, with the title running off the edge so the trim size becomes part of the picture. Colour carries the series: each title gets one flat ink from a pale, tidal palette, chosen to look right beside the others on a table rather than on its own.',
+              'Type does the work. Each cover is one letterform from the series typeface in black, cropped so large that only its curves and counters are left, running off the edge so the trim size becomes part of the picture. Colour carries the series: each title gets its own ground (marsh green, bone, rust), and the same two small blocks of violet and lime mark every book as Saltmarsh’s, so the three look right together on a table rather than only on their own.',
               'Inside, I kept the margins generous and the running heads small, because most of these books are read slowly, outdoors, with one hand. I also fixed a rule that the spine reads in the same direction on every title, so they stack on a shelf. Small decisions like that are the series.',
               '## What was made',
               'Three paperback covers, an interior template with styles for essays, notes and captions, an embossing and spine specification for the printer, and a one-page guide that tells the press how to add the fourth book without me. All files were prepared for the printer, who proofed them with me.'
@@ -492,7 +500,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Identity, editorial and product design for small teams with big ideas.',
-        contact: [{ label: 'hello@example.com', link: EMAIL }],
+        contact: [{ label: 'Discuss a project', link: pageLink('contact') }, { label: 'hello@example.com', link: EMAIL }],
         copyright: '© {year} {siteName}.'
       })
     ]

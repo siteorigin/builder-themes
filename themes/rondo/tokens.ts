@@ -14,6 +14,10 @@ export const RONDO_TOKENS: TokenDef[] = [
   { id: 'color.brand', label: 'Brand', group: 'color', value: '#5b2be0' },
   { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#4417b5' },
   { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#ffffff' },
+  // The large solid field (the panel with oversize type, the board a hero picture steps off). Violet as shipped, so the
+  // one field and the one action share a colour; a variation may set it apart (Mono's field is ink). Components that
+  // read it give the brand colour as a fallback, so they keep working on another theme's site.
+  { id: 'color.field', label: 'Solid field', group: 'color', value: '#5b2be0' },
   { id: 'color.accent', label: 'Accent', group: 'color', value: '#d8f36a' },
   { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#161616' },
   { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#f6f2e9' },

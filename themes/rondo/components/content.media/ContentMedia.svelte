@@ -1,9 +1,12 @@
 <script>
 	/**
 	 * Content with picture: a stepped split. The picture takes five or seven of twelve columns (or the split the owner drags),
-	 * laid on an offset solid field and stepped down from the copy's first line; the copy beside it ends in its points as ruled
-	 * rows, each counted in mono and ended with a tick. The picture leads from desktop up unless the layout puts it last; on a
-	 * phone it always follows the copy.
+	 * laid on an offset solid field and stepped down from the copy's first line, with the copy and its actions beside it. The
+	 * points are ruled rows, each counted in mono and ended with a tick, and the actions close the section. On a phone and a
+	 * tablet everything stacks in reading order: the copy, the picture it talks about, the points, the actions. From desktop
+	 * up the picture sits beside the copy (first unless the layout puts it last), and the points run across the whole width
+	 * under both, in two columns, so a long list never leaves the picture standing over empty paper, with the actions
+	 * after them.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -40,36 +43,38 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(body)}
 		<div class={['media__content', so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
 			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
-					{#each points as point (point.id)}
-						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)} class="media__point-text">{point.text}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
-				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-					{/if}
-					{#if has(linkLabel)}
-						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
 		</div>
+		{/if}
 		<figure class={['media__frame', so_o?.frame]}>
 			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 50vw, 100vw" class={['media__image', so_o?.media]} />
 		</figure>
+		{#if has(points)}
+			<ul class={['media__points', so_o?.points]}>
+				{#each points as point (point.id)}
+					<li class="media__point">
+						<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+						<span data-so-text={so_text?.('points.text', point.id)} class="media__point-text">{point.text}</span>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+		{#if has(actionLabel) || has(linkLabel)}
+			<div class={['media__actions', so_o?.actions]}>
+				{#if has(actionLabel)}
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+				{/if}
+				{#if has(linkLabel)}
+					<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+				{/if}
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -102,6 +107,11 @@
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* With points under it, the copy beside the picture carries a longer heading over a list that runs the full width:
+	   half the columns each, unless the owner has dragged the split. */
+	.media__inner:where(:has(> .media__points)) {
+		--media-split: 6;
 	}
 
 	.media__content {
@@ -168,7 +178,6 @@
 		flex-direction: column;
 		width: 100%;
 		max-width: 34em;
-		margin-block-start: var(--so-space-xl);
 		border-block-start: 2px solid currentColor;
 		counter-reset: media-point;
 	}
@@ -227,7 +236,6 @@
 		align-items: stretch;
 		gap: var(--so-space-xs);
 		width: 100%;
-		margin-block-start: var(--so-space-xl);
 	}
 	:where(.media__actions) :global(.media__action) {
 		width: 100%;
@@ -239,7 +247,8 @@
 		text-align: start;
 	}
 
-	/* The picture on a solid field it steps off, like a print laid on a board: ink on paper, violet on a dark ground. */
+	/* The picture on a solid field it steps off, like a print laid on a board: the theme's field colour on paper (else the
+	   brand's), violet on a dark ground. */
 	.media__frame {
 		position: relative;
 		min-width: 0;
@@ -251,6 +260,7 @@
 		inset-block: var(--so-space-md) calc(var(--so-space-md) * -1);
 		inset-inline: calc(var(--so-space-md) * -1) var(--so-space-md);
 		z-index: -1;
+		/* Ink, not the field colour: the page's one solid field is its hero or its call to action. */
 		background: var(--so-color-text);
 	}
 	:where(.media--tone-inverse) .media__frame::before {
@@ -266,8 +276,9 @@
 		border-radius: 0;
 	}
 
-	/* From tablet the copy and the picture sit on the site's grid, a grid gutter between its columns, each across all of
-	   it and on a row of its own until desktop puts them side by side. */
+	/* From tablet the copy, the picture, the points and the actions sit on the site's grid, a grid gutter between its
+	   columns, each across all of it and on a row of its own, in that order, until desktop puts the copy beside the
+	   picture. */
 	@media (min-width: 768px) {
 		.media__inner {
 			--media-columns: max(2, var(--so-grid-columns));
@@ -275,6 +286,8 @@
 			column-gap: var(--so-grid-gutter);
 		}
 		.media__content,
+		.media__points,
+		.media__actions,
 		.media__frame {
 			grid-column: 1 / -1;
 		}
@@ -291,41 +304,76 @@
 			grid-template-columns: 3.5rem minmax(0, 1fr) auto;
 		}
 	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.media__content {
-			grid-row: 1;
-		}
-		.media__frame {
-			grid-row: 2;
-		}
-	}
-
 	/* From desktop the picture takes its share of twelve of the site's columns (seven by default), first unless the
 	   layout puts it last, and the copy the rest, a grid gutter apart. The picture's share is rounded once to whole
 	   columns, never all of them, and the copy starts on the line after it (or ends on the line before it), so on any
-	   column count the two fill one row. The picture steps down from the copy's first line. */
+	   column count the two fill one row. The picture steps down from the copy's first line. With no points, the actions
+	   follow the copy in a row that takes whatever height the picture needs beyond it. The points run under both, across
+	   the whole width in two columns of ruled rows, from below whichever of the picture and the copy ends lower, and the
+	   actions then close the section under them, in the order the page reads. */
 	@media (min-width: 1024px) {
 		.media__inner {
 			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
 			--media-line: calc(var(--media-span) + 1);
+			grid-template-rows: auto 1fr auto auto;
+			row-gap: 0;
 		}
 		:where(.media--layout-media-end) .media__inner {
 			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
 		}
 		.media__frame {
-			order: -1;
 			grid-column: 1 / var(--media-line);
+			grid-row: 1 / 3;
 			margin-block-start: var(--so-space-3xl);
 		}
-		.media__content {
+		.media__content,
+		.media__actions {
 			grid-column: var(--media-line) / -1;
+		}
+		.media__content {
+			grid-row: 1;
+		}
+		.media__actions {
+			grid-row: 2;
+			margin-block-start: var(--so-space-xl);
 		}
 		:where(.media--layout-media-end) .media__frame {
-			order: 0;
 			grid-column: var(--media-line) / -1;
 		}
-		:where(.media--layout-media-end) .media__content {
+		:where(.media--layout-media-end) .media__content,
+		:where(.media--layout-media-end) .media__actions {
 			grid-column: 1 / var(--media-line);
+		}
+		/* The copy keeps a gutter clear of the picture's side: always where the picture comes last, as its board steps
+		   out towards the copy, and on the even split the points bring, where a long heading otherwise runs up to it. */
+		:where(.media--layout-media-end) .media__content,
+		:where(.media__inner:has(> .media__points)) .media__content {
+			padding-inline-end: var(--so-grid-gutter);
+		}
+		:where(.media--layout-default .media__inner:has(> .media__points)) .media__content {
+			padding-inline-end: 0;
+			padding-inline-start: var(--so-grid-gutter);
+		}
+		/* After the points, the actions run from the start of the row. */
+		:where(.media__inner:has(> .media__points)) .media__actions {
+			grid-column: 1 / -1;
+			grid-row: 4;
+		}
+		.media__points {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-row: 3;
+			column-gap: var(--so-grid-gutter);
+			max-width: none;
+			margin-block-start: var(--so-space-3xl);
+		}
+		/* An odd count never leaves half a row: three points take a column each, and the last of five or more runs the
+		   full width. */
+		.media__points:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.media__point:where(:nth-child(odd):last-child:not(:nth-child(3))) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

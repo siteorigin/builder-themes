@@ -11,13 +11,19 @@
  *   /about/                 static page   About
  *   /contact/               static page   Contact (enquiry form, details, five questions)
  * Menus (header and footer links are filled by the Builder, pages first, then the collections marked inMenu):
- *   Home, About, Contact, Services, Case studies, Industries. The header's action is "Book a discovery call".
+ *   Home, About, Contact, Services, Case studies, Industries. The header's action is "Request a discovery call".
  *
  * Home order (spec ID 21): outcome proposition, service disciplines, example engagement, contextual evidence (cases,
  * then the measured panel in words, not numbers), industries, working process, team, discovery call.
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+
+/** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+/** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
+const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
 const EMAIL = { type: 'email', target: 'hello@example.com' };
 const NO_LINK = { type: 'none', target: '' };
@@ -41,7 +47,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           eyebrow: 'Digital marketing agency',
           heading: 'Marketing you can explain to your finance director',
           lead: '{siteName} plans and runs search, paid media and email for businesses that would like to know what is working. We write down where you start, say what we would change and why, and report on it in plain words.',
-          primaryLabel: 'Book a discovery call',
+          primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the four services',
           secondaryLink: collectionLink('services'),
@@ -68,22 +74,23 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           'content.media',
           {
             eyebrow: 'An example engagement',
-            heading: 'The first three months with a garden centre that emailed once a year',
+            heading: 'How a first workshop decides what to fix',
             body: [
-              'Fieldstone Garden Centre has a busy spring, a quiet autumn and a customer list kept in three places. We began with a workshop table, a pile of index cards and one question: how does anyone actually find you?',
-              'The answers went on a wall. Then we chose **three things to fix, in order**, and left the rest alone until those were steady.'
+              'An engagement starts at a table, not in an ad account. We map every way a customer finds the business, write down where each one stands today, and only then choose what to change.',
+              'The rule is **three things to fix, in order**, and the rest left alone until those are steady. Each case study below says which three were chosen, and why.'
             ],
             points: [
-              { text: 'A one-page baseline, written before anything changed' },
-              { text: 'One customer list instead of three, with consent recorded' },
-              { text: 'A seasonal email plan the garden centre can run itself' }
+              { text: 'A one-page baseline, written before anything changes' },
+              { text: 'Three fixes, chosen in order, with the reason for each' },
+              { text: 'A first month someone in the business can run without us' }
             ],
             image: sampleImage('gm-board'),
-            actionLabel: 'Read the Fieldstone case',
+            actionLabel: 'Read the case studies',
             actionLink: collectionLink('cases'),
             linkLabel: ''
           },
-          { variant: { tone: 'muted', layout: 'media-end' } }
+          // The picture at the start, so the hero's picture-at-the-end is not repeated one section later.
+          { variant: { tone: 'muted', layout: 'default' } }
         ),
         // 4. Contextual evidence: the cases, then the panel of how evidence is kept.
         b.place(
@@ -101,7 +108,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             showAuthor: false,
             showCategories: true
           },
-          { variant: { layout: 'grid' } }
+          // The first case leads, the other two beside it: one case to read, two to compare.
+          { variant: { layout: 'featured' } }
         ),
         b.place(
           'stats.row',
@@ -116,7 +124,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             ],
             note: ''
           },
-          { variant: { tone: 'inverse', layout: 'three-columns' } }
+          { variant: { layout: 'three-columns', tone: 'muted' }, overrides: SECONDARY_SECTION }
         ),
         // 5. Industries.
         b.place(
@@ -127,13 +135,12 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             lead: 'We work with owner-run businesses whose marketing grew by accident. These are the three kinds we see most, and the first thing we usually look at in each.',
             collection: '@collection:sectors',
             count: 3,
-            imageShape: '3/2',
             showExcerpt: true,
             showDate: false,
             showAuthor: false,
             showCategories: false
           },
-          { variant: { layout: 'alternating' } }
+          { variant: { layout: 'text' }, overrides: SECONDARY_SECTION }
         ),
         // 6. Working process.
         b.place(
@@ -143,15 +150,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             heading: 'Four steps, and you can stop after any of them',
             lead: 'Nothing here needs a contract longer than a month. We would rather earn the next month than lock it in.',
             steps: [
-              { title: 'Discovery call', description: 'Thirty minutes. You describe the business and the problem; we ask what you have already tried and say honestly whether we are the right people.' },
-              { title: 'Workshop and baseline', description: 'A half day with the people who touch marketing. We map the channels, record where things stand and agree what “working” would look like.' },
-              { title: 'Plan and first move', description: 'A written plan for the first three months, with the first change chosen and the reason for choosing it.' },
-              { title: 'Run and report', description: 'We do the work, you see every account, and a short monthly note says what changed, what we learned and what we will do next.' }
+              { title: 'Discovery call', icon: 'phone', description: 'Thirty minutes. You describe the business and the problem; we ask what you have already tried and say honestly whether we are the right people.' },
+              { title: 'Workshop and baseline', icon: 'clipboard-list', description: 'A half day with the people who touch marketing. We map the channels, record where things stand and agree what “working” would look like.' },
+              { title: 'Plan and first move', icon: 'compass', description: 'A written plan for the first three months, with the first change chosen and the reason for choosing it.' },
+              { title: 'Run and report', icon: 'chart-line', description: 'We do the work, you see every account, and a short monthly note says what changed, what we learned and what we will do next.' }
             ],
-            actionLabel: 'Book a discovery call',
-            actionLink: pageLink('contact')
+            // No action here: the discovery call is the page's closing field, one section down.
+            actionLabel: '',
+            actionLink: NO_LINK
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'muted', layout: 'split' }, overrides: SECONDARY_SECTION }
         ),
         // 7. Team.
         b.place('team.grid', {
@@ -163,13 +171,13 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             { portrait: sampleImage('gm-person-1'), name: 'Priya Raman', role: 'Channel lead', bio: 'Plans and runs paid media and email. Keeps a list of every test and the reason it was run.', link: NO_LINK },
             { portrait: sampleImage('gm-person-3'), name: 'Sasha Brenner', role: 'Analyst', bio: 'Sets up tracking and writes the monthly note. Distrusts any chart that cannot be read aloud.', link: NO_LINK }
           ]
-        }),
+        }, { overrides: SECONDARY_SECTION }),
         // 8. The discovery call: the page's one violet field.
         b.place('cta.banner', {
           eyebrow: 'Discovery call',
-          heading: 'Tell us what you are trying to move',
+          heading: 'Thirty minutes on what is and is not working',
           lead: 'Thirty minutes, by video or phone. You describe the business and the problem, we say whether we can help and what we would look at first. No deck, no obligation.',
-          primaryLabel: 'Book a discovery call',
+          primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Email us instead',
           secondaryLink: EMAIL
@@ -231,13 +239,14 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           eyebrow: 'Say hello',
           heading: 'Talk first, propose second',
           lead: 'Tell us about the business and what is not working. We will say what we would look at first, even if the answer is that you do not need us.',
-          primaryLabel: 'Book a discovery call',
+          primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
           secondaryLabel: ''
         })
       ]),
 
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Book a discovery call with {siteName}.' }, (b) => {
+      // Not in the menu: the header's action is the way here, so the row is not two routes to one page.
+      kitPage({ key: 'contact', title: 'Contact', inMenu: false, route: '/contact/', description: 'Request a discovery call with {siteName}.' }, (b) => {
         const form = b.place('contact.form', {
           eyebrow: 'Enquiry',
           heading: 'Tell us about the business',
@@ -275,7 +284,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
         return [
           b.place('intro.page', {
             eyebrow: 'Contact',
-            heading: 'Book a discovery call',
+            heading: 'Request a discovery call',
             lead: 'Thirty minutes to describe the business and the problem. We will say whether we can help and what we would look at first.'
           }),
           form,
@@ -341,7 +350,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               '## How we work',
               'Start with the pages that already almost work. Fix those, then write new ones in the order that matches how your customers buy. Every change goes in a log with the reason beside it.',
               '## Next step',
-              'Book a discovery call. If search looks like the right place to start, we scope the audit in writing before you spend anything.'
+              'Request a discovery call. If search looks like the right place to start, we scope the audit in writing before you spend anything.'
             ].join('\n\n')
           },
           {
@@ -364,7 +373,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               '## How we work',
               'We agree a stop rule before launch: the point at which a campaign is paused rather than defended. Tests are written down before they run, so a result cannot be explained after the fact.',
               '## Next step',
-              'Book a discovery call. If you already run adverts, bring a screen share and we will look at the account together.'
+              'Request a discovery call. If you already run adverts, bring a screen share and we will look at the account together.'
             ].join('\n\n')
           },
           {
@@ -387,7 +396,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               '## How we work',
               'We begin with the list, because everything else depends on it. Then a calendar of fewer, better messages. We write the first campaigns beside you so your team learns the rhythm, then hand over or carry on, as you prefer.',
               '## Next step',
-              'Book a discovery call. Bring whatever lists and tools you have; we will tell you what is worth keeping.'
+              'Request a discovery call. Bring whatever lists and tools you have; we will tell you what is worth keeping.'
             ].join('\n\n')
           },
           {
@@ -410,7 +419,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               '## How we work',
               'We start from the decisions, not the tools: what would you do differently if you knew this? Then we measure only what feeds a decision. Everything is documented, and the accounts are yours throughout.',
               '## Next step',
-              'Book a discovery call. You do not need to share logins; we can look at your set-up together on a screen.'
+              'Request a discovery call. You do not need to share logins; we can look at your set-up together on a screen.'
             ].join('\n\n')
           }
         ]
@@ -442,10 +451,10 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             activity: { type: 'string', label: 'Activity (what was done)', default: '', multiline: true },
             owner: { type: 'string', label: 'Who did what', default: '', multiline: true },
             result: { type: 'string', label: 'Result (only what the client has verified and agreed to publish)', default: '', multiline: true }
-          },
-          archivePreset: { layout: 'grid', columns: 2, imageShape: '3/2', show: { excerpt: true, date: false, author: false, categories: true, readMore: false } }
+          }
         },
         entryLayout: 'digital-marketing-case',
+        archiveLayout: 'digital-marketing-cases',
         inMenu: true,
         entries: [
           {
@@ -466,14 +475,14 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             },
             body: [
               'Fieldstone is a fictional, family-run garden centre, and this is a demonstration case written the way we would write a real one.',
-              '## Where it started',
+              '## What we found first',
               'Spring brought the crowds and autumn brought almost nobody. The customer list lived in a till export, a paper sign-up sheet and the manager’s personal inbox. Nothing recorded who had agreed to hear from the shop.',
               '## What we decided',
               'We chose three things in order: one list, one calendar, one honest listing. Adverts were left alone, because there was nothing yet to point them at.',
-              '## What we did',
+              '## How the work ran',
               'The lists were merged and anyone without a clear consent was asked again. A calendar of emails covered the year, each tied to something the shop already did: bulb week, the spring sale, the autumn planting weekend. Plant labels carried a short line and a web address for the care guide.',
               '## What happens next',
-              'The garden centre runs the calendar itself. A result will be added here only when the manager has figures they are happy to publish.'
+              'The garden centre runs the calendar itself. This is an example case, so no results are published for it.'
             ].join('\n\n')
           },
           {
@@ -494,14 +503,14 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             },
             body: [
               'Ledger & Lamp is a fictional two-partner bookkeeping practice, used here to show how we plan content for a service business.',
-              '## Where it started',
+              '## What we found first',
               'Every client came by recommendation. That worked until a partner went on leave and the enquiries slowed to nothing. The website said who they were and not what they could explain.',
               '## What we decided',
               'The partners already answer the same ten questions in every first meeting. Those answers, written down, would be the content. No blog, no news page, no calendar of “thought leadership”.',
-              '## What we did',
+              '## How the work ran',
               'We interviewed the partners, wrote the questions into a plan and edited their drafts into guides a worried freelancer could follow at midnight. Each guide ends on one clear next step. Enquiries from each page were tracked from day one.',
               '## What happens next',
-              'The partners add a guide a month. Once the practice has enough enquiries to compare, we will agree which figures to publish here.'
+              'The partners add a guide a month. This is an example case, so no figures are published for it.'
             ].join('\n\n')
           },
           {
@@ -522,14 +531,14 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             },
             body: [
               'Parcel Union is a fictional parcel consolidation service. This case shows how we approach a paid media account that has grown by accident.',
-              '## Where it started',
+              '## What we found first',
               'Dozens of campaigns, each created for a good reason at the time, none with a stated aim. Every advert pointed at the same page. When the budget was questioned, no one could say what any of it was for.',
               '## What we decided',
               'We would do less. One offer, the one operations could fulfil reliably, and a single question for each campaign: what would make us turn it off?',
-              '## What we did',
+              '## How the work ran',
               'We paused most of the account in stages, rebuilt around the chosen offer and wrote the stop rules before launch. Two versions of the landing page were drawn on paper first, then built, so the test was about the message and not the layout.',
               '## What happens next',
-              'The test is still running. We will publish a result when the business has read it and agreed what it means.'
+              'Each campaign runs until its stop rule. This is an example case, so no result is published for it.'
             ].join('\n\n')
           }
         ]
@@ -620,7 +629,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
-        ctaLabel: 'Book a discovery call',
+        ctaLabel: 'Request a discovery call',
         ctaLink: pageLink('contact')
       })
     ],
@@ -629,7 +638,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
         siteName: '{siteName}',
         tagline: 'Search, paid media, email and measurement, planned together and reported in plain words.',
         contactHeading: 'Contact',
-        contact: [{ label: 'hello@example.com', link: EMAIL }],
+        contact: [{ label: 'Request a discovery call', link: pageLink('contact') }, { label: 'hello@example.com', link: EMAIL }],
         copyright: '© {year} {siteName}.',
         legal: [],
         social: []

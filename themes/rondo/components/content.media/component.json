@@ -203,70 +203,70 @@
 									"text": {
 										"$prop": "body"
 									}
-								},
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "points",
+							"tag": "ul",
+							"children": [
 								{
-									"kind": "element",
-									"id": "points",
-									"tag": "ul",
+									"kind": "repeat",
+									"id": "md-points",
+									"list": "points",
 									"children": [
 										{
-											"kind": "repeat",
-											"id": "md-points",
-											"list": "points",
+											"kind": "element",
+											"id": "md-point",
+											"tag": "li",
 											"children": [
 												{
-													"kind": "element",
-													"id": "md-point",
-													"tag": "li",
-													"children": [
-														{
-															"kind": "text",
-															"id": "md-point-text",
-															"tag": "span",
-															"text": {
-																"$item": "text"
-															}
-														}
-													]
+													"kind": "text",
+													"id": "md-point-text",
+													"tag": "span",
+													"text": {
+														"$item": "text"
+													}
 												}
 											]
 										}
 									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "actions",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
 								},
 								{
-									"kind": "element",
-									"id": "actions",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "actionLink"
-											},
-											"label": {
-												"$prop": "actionLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "actionLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "link",
-											"link": {
-												"$prop": "link"
-											},
-											"label": {
-												"$prop": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$prop": "linkLabel"
-											}
-										}
-									]
+									"kind": "link",
+									"id": "link",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "linkLabel"
+									}
 								}
 							]
 						}
@@ -297,7 +297,7 @@
 					"css": "--media-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest.",
+					"description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest. Seven unless set, or six when the section lists points.",
 					"min": 4,
 					"max": 8,
 					"step": 1,

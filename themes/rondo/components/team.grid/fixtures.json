@@ -393,5 +393,77 @@
         }
       ]
     }
+  },
+  "pair": {
+    "props": {
+      "people": [
+        {
+          "id": "p1",
+          "name": "Maya Lindqvist",
+          "role": "Creative director",
+          "bio": "Leads the first call, sets the direction and signs off every proof.",
+          "portrait": {
+            "assetId": "@media:fs-person-1",
+            "alt": "Portrait of Maya Lindqvist"
+          },
+          "link": {
+            "type": "url",
+            "target": "https://example.com/team/1"
+          }
+        },
+        {
+          "id": "p2",
+          "name": "Tomas Adeyemi",
+          "role": "Strategy lead",
+          "bio": "Turns a loose brief into a plan with dates, a budget and a short list of questions.",
+          "portrait": {
+            "assetId": "@media:fs-person-2",
+            "alt": "Portrait of Tomas Adeyemi"
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "heading": "Two people, start to finish"
+    }
+  },
+  "pair-monograms-muted": {
+    "props": {
+      "people": [
+        {
+          "id": "p1",
+          "name": "Maya Lindqvist",
+          "role": "Creative director",
+          "bio": "Leads the first call and signs off every proof.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p2",
+          "name": "Tomas Adeyemi",
+          "role": "Strategy lead",
+          "bio": "Turns a loose brief into a plan.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
   }
 }

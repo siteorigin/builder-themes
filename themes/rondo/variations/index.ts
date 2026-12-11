@@ -1,7 +1,7 @@
 /**
  * Rondo's style variations: three coherent treatments of the same graphic system, chosen in Site styles. Each sets
  * only Rondo's own tokens, and every pair in contrast.ts still reads in each of them. Signal is Rondo as it ships;
- * Mono keeps the stepped layouts and scale but gives the page one cobalt action on white; Warm trades paper and
+ * Mono keeps the stepped layouts and scale but sets its solid fields in ink, leaving cobalt for the one action; Warm trades paper and
  * violet for plum and apricot, for weddings and personal creatives, keeping the sans type and graphic structure.
  *
  * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what
@@ -23,7 +23,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'mono',
     name: 'Mono',
-    description: 'White and black with one cobalt action and a pale blue mark. Type and stepped layouts carry the design.',
+    description: 'White paper, black ink fields and one cobalt action with a pale blue mark. Type and stepped layouts carry the design.',
     tags: ['monochrome', 'cobalt', 'white', 'minimal', 'sharp'],
     tokens: {
       'color.background': '#fbfbf9',
@@ -33,6 +33,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.muted': '#555550',
       'color.brand': '#1f3fe0',
       'color.brand-strong': '#142ca8',
+      'color.field': '#111111',
       'color.on-brand': '#ffffff',
       'color.accent': '#c7d2ff',
       'color.inverse': '#111111',
@@ -46,7 +47,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'warm',
     name: 'Warm',
-    description: 'Cream paper, deep plum ink and a muted apricot field. Personal and celebratory, still graphic and sans-serif.',
+    description: 'Cream paper, deep plum ink and fields, and a muted apricot mark. Personal and celebratory, still graphic and sans-serif.',
     tags: ['warm', 'plum', 'apricot', 'wedding', 'personal'],
     tokens: {
       'color.background': '#f8f0e6',
@@ -54,8 +55,11 @@ const VARIATIONS: StyleVariation[] = [
       'color.surface-alt': '#efdfce',
       'color.text': '#2b1424',
       'color.muted': '#5f4a55',
-      'color.brand': '#5c1f4c',
-      'color.brand-strong': '#431236',
+      // The action plum sits a clear step lighter than the ink, so links and buttons read apart from text; the field
+      // keeps the deeper plum.
+      'color.brand': '#842c6c',
+      'color.brand-strong': '#5c1f4c',
+      'color.field': '#5c1f4c',
       'color.on-brand': '#fff8ef',
       'color.accent': '#f0b98a',
       'color.inverse': '#2b1424',

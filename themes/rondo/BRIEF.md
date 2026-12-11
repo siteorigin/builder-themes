@@ -38,7 +38,7 @@ Confident, graphic, a little playful, never loud for its own sake. Quiet paper, 
 | `intro` | h1 at the left, the lead stepped to columns 7-12, a heavy rule beneath, mono breadcrumbs. |
 | `features` | `features.grid`: the services statement: ruled rows (index, display title, description, arrow). `features.bento`: solid colour fields of different sizes, the featured one violet. `features.alternating`: pictures that step left and right with an index tile overlapping. |
 | `content` | Stepped splits; steps as four columns of oversize numerals over a heavy rule; text in a rail beside the heading; schedule as a ruled mono timetable. |
-| `stats` | Display-size figures between vertical rules; labels small and mono. Empty items are hidden. |
+| `stats` | Display-size figures under one 2px opening rule, separated by space (hairlines between rows on phones); labels small and mono. Empty items are hidden. |
 | `testimonials`, `team`, `logos` | Quotes set in display type (never stars); team portraits on one ratio with every second item stepped down; logos as ruled names in the marker face, static. |
 | `pricing` | Ruled columns, price in display type, no shadow, the featured plan on an ink field only when the author marks one. |
 | `faq`, `data` | A start rail with the heading beside rows with display-size questions; tables under a 2px ink rule with mono headings. |

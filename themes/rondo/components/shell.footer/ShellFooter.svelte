@@ -2,8 +2,9 @@
 	/**
 	 * Footer: the tagline and social links, then up to four titled columns of page links (each link in the column its
 	 * `column` names) and one of contact details, every group hung from a heavy 2px rule, then the site's name set huge
-	 * across the foot (its size fitted to the footer's width by the length of the name) over a small mono row for the
-	 * copyright and legal links. "One row" sets the tagline beside a single row of every link instead. Dark by default.
+	 * across the foot (fitted to the footer's width from the name's own width: one line for a short name, two at most for
+	 * a long one) over a small mono row for the copyright and legal links. "One row" sets the tagline beside a single row
+	 * of every link instead. Dark by default.
 	 * With "Show logo" the site's logo stands in the first column, with the name still set across the foot (hidden, but
 	 * read by screen readers, with "Show site name" off). A Signup form in the Newsletter sign-up slot stands across the
 	 * footer above the name, on every page that shows the footer.
@@ -70,8 +71,33 @@
 	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
 	/** Whether the first column has anything to hold: a logo, a tagline or social links. */
 	const hasBrand = $derived(logoShown || has(tagline) || has(social));
-	/** How many characters the footer's name is fitted for: the size follows the width, so a long name wraps and stays modest. */
-	const nameChars = $derived(Math.min(Math.max(String(siteName ?? '').trim().length, 4), 24));
+	/**
+	 * How the name across the foot is fitted. Its width is estimated in ems from its characters (narrow, wide, capitals,
+	 * CJK at a full em each, less a little for the display face's tight tracking), so CSS can size it to the footer's
+	 * width with no script. A short name is the poster sign-off across the foot on one line; a long one (over 18
+	 * characters, or 10 CJK) is set at about the display size on at most two balanced lines.
+	 */
+	const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff00-\uffef]/u;
+	const HANGUL = /\p{Script=Hangul}/u;
+	/** Rough advances of a sans display face, in ems, by character class; anything else is 0.6. */
+	const WIDTHS = [
+		[/\s/, 0.26],
+		[/[ijlI!.,:;'|]/, 0.28],
+		[/[()[\]\/\-]/, 0.4],
+		[/[frt1]/, 0.44],
+		[/[acekszvxEFJL]/, 0.56],
+		[/[bdghnopquy0-9]/, 0.63],
+		[/[mwMW]/, 0.86],
+		[/[A-Z]/, 0.66]
+	];
+	const charEm = (ch) => (CJK.test(ch) ? 1 : (WIDTHS.find(([re]) => re.test(ch))?.[1] ?? 0.6) - 0.035);
+	const nameFit = $derived.by(() => {
+		const chars = [...String(siteName ?? '').trim()];
+		const cjk = chars.filter((ch) => CJK.test(ch)).length;
+		const em = Math.max(chars.reduce((sum, ch) => sum + charEm(ch), 0), 2);
+		const long = cjk > 0 ? chars.length > 10 : chars.length > 18;
+		return { em: Math.round(em * 100) / 100, long, cjk: cjk > 0, hangul: chars.some((ch) => HANGUL.test(ch)) };
+	});
 </script>
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, `footer--groups-${groups}`, columns.length > 1 && 'footer--columns', !hasBrand && 'footer--brandless', so_o?.root, className]} id={so_id} data-search-ignore>
@@ -128,7 +154,7 @@
 		</div>
 		{@render slot_newsletter?.()}
 		{#if named}
-			<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]} style:--footer-chars={nameChars}>{siteName}</p>
+			<p data-so-text={so_text?.('siteName')} class={['footer__name', nameFit.long && 'footer__name--long', nameFit.cjk && 'footer__name--cjk', nameFit.hangul && 'footer__name--hangul', nameHidden && 'so-visually-hidden', so_o?.brand]} style:--footer-name-em={nameFit.em}>{siteName}</p>
 		{/if}
 		<div class="footer__bottom">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
@@ -358,20 +384,37 @@
 		--so-surface-ink-secondary-edge: initial;
 	}
 
-	/* The name across the foot: display type fitted to the footer's width for the characters it has (a long name wraps
-	   and stays modest), never smaller than a heading nor larger than a poster line. */
+	/*
+	 * The name across the foot, in display type fitted to the footer's width from the name's estimated width in ems
+	 * (--footer-name-em, worked out above). A short name is the poster sign-off: one line spanning the foot, never
+	 * smaller than a row title (so a name of fifteen or more characters still fits one line of a narrow phone) nor
+	 * more than twice the display size, so a four-letter name signs off strongly without taking half the screen. A long name is set at about the display size, small enough to take two balanced lines
+	 * at most. Names break only between words: a single word wider than the footer is the one thing broken inside, as a
+	 * last resort. CJK names break by phrase (Japanese and Chinese) or keep their words whole (Korean).
+	 */
 	.footer__name {
-		--footer-chars: 8;
+		--footer-name-em: 4;
 		margin-block-start: var(--so-space-2xl);
 		font-family: var(--so-text-display-family);
-		font-size: clamp(var(--so-text-h2-size), calc(100cqi / (var(--footer-chars) * 0.6)), calc(var(--so-text-display-size) * 2.5));
+		font-size: clamp(var(--so-text-h3-size), calc(96cqi / var(--footer-name-em)), calc(var(--so-text-display-size) * 2));
 		line-height: 1;
 		padding-block-end: 0.08em;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: anywhere;
+		overflow-wrap: break-word;
+	}
+	.footer__name:where(.footer__name--long) {
+		font-size: clamp(var(--so-text-h3-size), calc(170cqi / var(--footer-name-em)), var(--so-text-display-size));
+		line-height: var(--so-text-display-line-height);
+	}
+	.footer__name:where(.footer__name--cjk) {
+		line-break: strict;
+		word-break: auto-phrase;
+	}
+	.footer__name:where(.footer__name--hangul) {
+		word-break: keep-all;
 	}
 	:where(.footer--layout-minimal) .footer__name {
 		margin-block-start: var(--so-space-xl);
@@ -429,8 +472,9 @@
 			justify-content: start;
 			row-gap: 0;
 		}
+		/* Only the rows close up: one-row links keep the space between them. */
 		.footer__list {
-			gap: 0;
+			row-gap: 0;
 		}
 		:where(.footer__inner) :global(.so-form) {
 			margin-block-start: var(--so-space-xl);

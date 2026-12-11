@@ -24,6 +24,7 @@ const grounds: Array<[token: string, label: string]> = [
 
 export const RONDO_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'button', use: 'Button text', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'button' },
+  { id: 'field-text', use: 'Text on the solid field', fg: 'color.on-brand', bg: 'color.field', state: 'rest', group: 'field-text' },
   { id: 'button-hover', use: 'Button text on hover', fg: 'color.on-brand', bg: 'color.brand-strong', state: 'hover', group: 'button' },
   { id: 'light-button', use: 'Light button text', fg: 'color.brand-strong', bg: 'color.on-brand', state: 'rest', group: 'light-button', fixable: false, varyingGround: true },
   { id: 'light-button-hover', use: 'Light button text on hover', fg: 'color.brand-strong', bg: { mix: ['color.on-brand', 88, 'color.brand'] }, state: 'hover', group: 'light-button', fixable: false, varyingGround: true },

@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Stats: display-size figures under one heavy rule, each in a column between vertical hairlines, its label a small mono line
-	 * beneath and a line of context under that, and a note set as a mono footnote. A figure with no value and no label is left out,
+	 * Stats: display-size figures under one heavy rule, set apart by space (hairlines between them only where they stack on a
+	 * phone), each with its label a small mono line beneath and a line of context under that, and a note set as a mono footnote. A figure with no value and no label is left out,
 	 * and one with only a label or only a value keeps just that. The figures sit four across, three across, or two across beside the
 	 * heading.
 	 */
@@ -179,8 +179,9 @@
 		min-width: 0;
 	}
 
-	/* Figures under one heavy rule, set apart by vertical hairlines: each is three rows of the grid (value, label, context),
-	   so the labels line up across a row of figures however their values wrap. */
+	/* Figures under one heavy rule: stacked on a phone with a hairline between each, side by side from tablet up and set
+	   apart by space alone, no box around any. Each is three rows of the grid (value, label, context), so the labels line
+	   up across a row of figures however their values wrap. */
 	.stats__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -195,6 +196,8 @@
 		row-gap: 0;
 		min-width: 0;
 		padding-block: var(--so-space-lg) var(--so-space-xl);
+	}
+	.stats__figure:where(:not(:last-child)) {
 		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 	}
 	/* The label is a small mono line under the figure; it stays first in the source, as the term it describes. */
@@ -207,27 +210,36 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	/* The value comes first on screen. */
+	/* The value comes first on screen, at the statistic size until its figure is too narrow for it. A word value
+	   ("Monthly", "Included") runs to nearly four em, so the size stops at a quarter of the figure's width and a word of
+	   up to eight letters keeps its line whole at any width; figures keep nearly the full size in three columns and the
+	   split, and step down where four sit across. The row is the container, never the figure: containing the figure
+	   would cut it from the grid's shared rows. */
 	.stats__value-row {
 		order: -1;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
 		column-gap: var(--so-space-xs);
+		container-type: inline-size;
 		font-family: var(--so-text-stat-family);
 		font-size: var(--so-text-stat-size);
 		line-height: var(--so-text-stat-line-height);
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 	}
+	/* A word breaks only where it cannot fit its figure at all, and never with a hyphen the author did not type. */
 	.stats__value {
+		min-width: 0;
+		max-width: 100%;
 		font-family: var(--so-text-stat-family);
-		font-size: var(--so-text-stat-size);
+		font-size: min(var(--so-text-stat-size), 25cqi);
 		line-height: var(--so-text-stat-line-height);
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 		font-variant-numeric: tabular-nums;
-		overflow-wrap: anywhere;
+		overflow-wrap: break-word;
+		hyphens: manual;
 	}
 	.stats__unit {
 		font-family: var(--so-text-eyebrow-family);
@@ -246,6 +258,7 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
+		text-wrap: pretty;
 		color: var(--so-color-muted);
 	}
 	:where(.stats--tone-inverse) .stats__context {
@@ -269,9 +282,11 @@
 	}
 
 	@media (min-width: 768px) {
-		.stats__figure {
-			padding-inline: var(--so-space-lg);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		.stats__grid {
+			column-gap: var(--so-grid-gutter);
+		}
+		.stats__figure:where(:not(:last-child)) {
+			border-block-end: 0;
 		}
 	}
 	@media (min-width: 768px) and (max-width: 1023.98px) {

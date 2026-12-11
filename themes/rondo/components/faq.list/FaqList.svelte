@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * FAQ: a heading pinned in a rail at the start, beside ruled rows with display-size questions and a square plus
+	 * FAQ: a heading pinned in a rail at the start, beside ruled rows of questions in the row-title style and a square plus
 	 * that becomes a minus as a row opens (questions and answers, a syllabus, an itinerary). The rows are native
 	 * disclosures under a heavy rule, so they open with the keyboard and read correctly without any script.
 	 */
@@ -163,13 +163,16 @@
 	.faq__question {
 		flex: 1 1 auto;
 		min-width: 0;
-		font-family: var(--so-text-h2-family);
-		font-size: calc(var(--so-text-h2-size) * 0.7);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		text-wrap: balance;
 		overflow-wrap: break-word;
+		/* Its first line centred on the square marker beside it (which is taller than a line). */
+		padding-block-start: max(0px, calc((2.5rem - 1lh) / 2));
 	}
 
 	/* The marker: a square box with a plus drawn in it, which loses its upright bar as the row opens (a minus), and
@@ -270,7 +273,8 @@
 			content: counter(faq, decimal-leading-zero);
 			flex: none;
 			width: 3rem;
-			padding-block-start: 0.7em;
+			/* Centred on the marker's height, level with the question's first line. */
+			padding-block-start: calc((2.5rem - 1lh) / 2);
 			font-family: var(--so-text-eyebrow-family);
 			font-size: var(--so-text-eyebrow-size);
 			line-height: var(--so-text-eyebrow-line-height);

@@ -748,11 +748,10 @@
 	.so-header__notice-text {
 		margin-inline: auto;
 		overflow-wrap: anywhere;
-		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-		font-size: 0.9rem;
-		/* design-lint-allow literal-font-weight: the notice's own scale, with its size above */
-		font-weight: 500;
-		line-height: 1.4;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
 		text-align: center;
 		text-wrap: balance;
 	}
@@ -779,8 +778,7 @@
 		padding-block: 14px;
 		padding-inline: 12px;
 		color: inherit;
-		/* design-lint-allow literal-font-weight: the notice's link at its title weight */
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		text-decoration: none;
 		text-underline-offset: 0.22em;
 	}
@@ -843,13 +841,13 @@
 		min-height: 44px;
 		overflow-wrap: anywhere;
 		color: inherit;
-		font-family: var(--so-text-h2-family);
-		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-		font-size: 1.5rem;
-		font-weight: var(--so-text-h2-weight);
-		line-height: 1.1;
+		/* The wordmark is set as a third-level heading: the display face, at a size that steps down on phones. */
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
-		letter-spacing: var(--so-text-h2-tracking);
+		letter-spacing: var(--so-text-h3-tracking);
 		text-decoration: none;
 	}
 	.so-header__brand:where(.so-header__brand--small) {
@@ -1009,8 +1007,8 @@
 		}
 	}
 	/* Each link is Inter at 600, muted at rest and the header's ink under the pointer (with an underline there, where the
-	   click lands). The current page, or the section holding it, carries a lime square under its first letter, outlined
-	   in the ink so it reads on paper: a mark, never text. */
+	   click lands). The current page, or the section holding it, is set in the ink and carries a small solid square of
+	   the mark colour under its first letter: a mark, never a control, so it has no edge of its own. */
 	.so-header__link {
 		position: relative;
 		display: flex;
@@ -1020,11 +1018,12 @@
 		padding-inline: var(--so-header-link-x);
 		border-radius: 0;
 		color: color-mix(in srgb, currentColor 72%, transparent);
-		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-		font-size: 0.95rem;
-		/* design-lint-allow literal-font-weight: Inter at 600 is the theme's navigation weight */
-		font-weight: 600;
-		line-height: 1.2;
+		/* Set as the theme's button labels are: Inter at 600. */
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		font-weight: var(--so-text-button-weight);
+		line-height: var(--so-text-button-line-height);
+		letter-spacing: var(--so-text-button-tracking);
 		text-decoration: none;
 	}
 	/* The current page, or the section holding it, is set in the ink, with the square. */
@@ -1036,12 +1035,24 @@
 	:where(.so-header__group--current) > .so-header__link::after {
 		content: '';
 		position: absolute;
-		inset-block-end: 0;
+		inset-block-end: var(--so-space-2xs);
 		inset-inline-start: var(--so-header-link-x);
-		width: 0.5rem;
-		height: 0.5rem;
-		border: 1px solid currentColor;
+		width: var(--so-space-xs);
+		height: var(--so-space-xs);
+		/* The theme's marker rule: violet on the paper bar, the lime mark on an ink bar, where violet would sink. */
+		background: var(--so-color-brand);
+	}
+	:where(.so-header--surface-inverse) .so-header__link:where([aria-current='page'])::after,
+	:where(.so-header--surface-inverse .so-header__group--current) > .so-header__link::after {
 		background: var(--so-color-accent);
+	}
+	/* Forced colours would drop the fill: the square takes the text colour there. */
+	@media (forced-colors: active) {
+		.so-header__link:where([aria-current='page'])::after,
+		:where(.so-header__group--current) > .so-header__link::after {
+			forced-color-adjust: none;
+			background: CanvasText;
+		}
 	}
 	.so-header__label {
 		display: grid;
@@ -1182,7 +1193,6 @@
 	.so-header__cta {
 		align-self: center;
 		min-height: 44px;
-		border-radius: 0;
 		/* A secondary button's heavier edge comes out of the padding (--so-btn-edge-give, base stylesheet). */
 		padding-block: max(0px, calc(0.55em - var(--so-btn-edge-give, 0px)));
 		padding-inline: max(0px, calc(1.15em - var(--so-btn-edge-give, 0px)));

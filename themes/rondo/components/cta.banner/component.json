@@ -366,7 +366,7 @@
 						"rules": {
 							"base": {
 								"background": {
-									"token": "color.brand"
+									"token": "color.field"
 								},
 								"color": {
 									"token": "color.on-brand"

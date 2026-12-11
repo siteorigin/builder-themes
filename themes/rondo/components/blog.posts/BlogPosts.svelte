@@ -4,7 +4,10 @@
 	 * and a display-size title, the second column stepped down the page. Featured first runs the newest entry large
 	 * across the columns; Text only is a numbered, ruled project index (mono number, display title, mono meta at the
 	 * end, an arrow) with no thumbnails. The Builder fills `items` from the collection, category, tag and count chosen
-	 * (Full post aside: a placed list carries each entry's excerpt, not its text); the component only draws them.
+	 * (Full post aside: a placed list carries each entry's excerpt, not its text); the component only draws them. Every
+	 * tile and row is one link, its title stretched over it: one tab stop, the keyboard's ring round the whole tile, and
+	 * the title underlined while a pointer is anywhere over it. A pictured tile with no Read more ends its title with a
+	 * quiet arrow, so a finger knows it is a link before touching it; the index rows have their own.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -58,9 +61,19 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const pictured = $derived(variant_layout !== 'text');
 	const beside = $derived(BESIDE.includes(variant_layout));
-	const across = $derived(IN_COLUMNS.includes(variant_layout) && ['2', '3', '4'].includes(String(columns)) ? String(columns) : '3');
+	const chosen = $derived(['2', '3', '4'].includes(String(columns)) ? Number(columns) : 3);
+	/**
+	 * Fewer tiles than columns leave no empty column: Grid and Featured first (whose large entry takes a row of its own)
+	 * lay out as many columns as they have tiles, two at least. Masonry keeps its columns, which fill down.
+	 */
+	const tiles = $derived(variant_layout === 'featured' ? entries.length - 1 : entries.length);
+	const across = $derived(
+		!IN_COLUMNS.includes(variant_layout) ? '3' : variant_layout === 'masonry' || tiles >= chosen ? String(chosen) : String(Math.max(2, tiles))
+	);
 	const shape = $derived(Object.hasOwn(SHAPES, variant_layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[variant_layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
+	/** A pictured tile says it is a link with an arrow after its title, unless Read more already says so. */
+	const arrow = $derived(pictured && !more);
 	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : variant_layout === 'standard' ? SIZES.column : SIZES[across]);
 </script>
 
@@ -85,6 +98,7 @@
 				{#each entries as item, index (item.id)}
 					{@const first = variant_layout === 'featured' && index === 0}
 					{@const image = pictured && has(item.image)}
+					{@const meta = (showCategories && has(item.category)) || (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
 					<li class={['posts__item', first && 'posts__item--lead']}>
 						<article
 							class={[
@@ -93,7 +107,7 @@
 								image && first && 'posts__card--split',
 								image && beside && 'posts__card--side',
 								image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
-								more && 'posts__card--more',
+								meta && 'posts__card--meta',
 								so_o?.card
 							]}
 						>
@@ -104,7 +118,7 @@
 							{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
+								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}{#if arrow}{'\u2060'}<span class="posts__arrow" aria-hidden="true"></span>{/if}</SoLink>
 								{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if showDate && has(item.dateLabel)}
@@ -290,9 +304,6 @@
 		break-inside: avoid;
 		margin-block-end: var(--so-space-2xl);
 	}
-	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card:where(:not(.posts__card--lead)) {
-		height: 100%;
-	}
 	/* Featured first: the newest entry large across every column, its picture beside its text where there is room. */
 	.posts__item--lead {
 		grid-column: 1 / -1;
@@ -317,6 +328,17 @@
 	.posts__category {
 		color: var(--so-color-brand);
 	}
+	/* On a pictured tile the category is a short line of words in the small text style, as written, so a long list of
+	   them ("Email and lifecycle, Search and content") reads as a phrase rather than a shouted code; the index keeps the
+	   marker face. */
+	:where(.posts:not(.posts--layout-text)) .posts__category {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: none;
+	}
 	.posts__meta {
 		display: flex;
 		flex-wrap: wrap;
@@ -335,10 +357,27 @@
 		text-wrap: balance;
 		overflow-wrap: break-word;
 	}
+	/* The tile's arrow: a quiet mark in the brand colour after the title's last word (held to it by a word joiner), never
+	   underlined with it, pointing the way the page reads. */
+	.posts__arrow {
+		display: inline-block;
+		margin-inline-start: 0.3em;
+		font-size: 0.8em;
+		line-height: 1;
+		color: var(--so-color-brand);
+	}
+	.posts__arrow::before {
+		content: '→';
+	}
+	.posts__arrow:where(:dir(rtl))::before {
+		content: '←';
+	}
+	:where(.posts--tone-inverse) .posts__arrow {
+		color: var(--so-color-accent);
+	}
+	/* The featured entry's title is a step up from the tiles', and a step below the page's own heading. */
 	:where(.posts__card--lead) :global(.posts__title) {
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		letter-spacing: var(--so-text-h1-tracking);
+		font-size: var(--so-text-h2-size);
 	}
 	.posts__text {
 		flex: 1 0 100%;
@@ -363,27 +402,31 @@
 		opacity: 0.78;
 	}
 
-	/* Text only: a numbered, ruled project index. A heavy rule opens it, a hairline closes each row, and each row reads
-	   number, title, meta, arrow. The numbers are the list's own and count whatever the feed brings. */
+	/*
+	 * Text only: a numbered, ruled project index. A heavy rule opens it, a hairline closes each row, and each row is one
+	 * link (its title, stretched over the row, below) reading number, title, excerpt, meta, arrow. The numbers are the
+	 * list's own and count whatever the feed brings. On phones the number and the arrow share the row's first line and
+	 * the title, excerpt and meta run the full width beneath, in that order, so a row with no meta leaves no gap.
+	 */
 	:where(.posts--layout-text) .posts__list {
 		gap: 0;
 		border-block-start: 2px solid currentColor;
 	}
 	:where(.posts--layout-text) .posts__card {
 		display: grid;
-		grid-template-columns: 2.5rem minmax(0, 1fr) 2rem;
-		align-items: start;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
 		column-gap: var(--so-space-sm);
 		row-gap: var(--so-space-xs);
 		padding-block: var(--so-space-xl);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		isolation: isolate;
 	}
 	:where(.posts--layout-text) .posts__card::before {
 		counter-increment: posts;
 		content: counter(posts, decimal-leading-zero);
 		grid-column: 1;
 		grid-row: 1;
-		padding-block-start: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -397,42 +440,45 @@
 	}
 	:where(.posts--layout-text) .posts__card::after {
 		content: '→';
-		grid-column: 3;
+		grid-column: 2;
 		grid-row: 1;
 		justify-self: end;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
-		line-height: 1.2;
+		line-height: 1;
 		color: var(--so-color-brand);
+	}
+	:where(.posts--layout-text) .posts__card:where(:dir(rtl))::after {
+		content: '←';
 	}
 	:where(.posts--layout-text.posts--tone-inverse) .posts__card::after {
 		color: var(--so-color-accent);
 	}
 	:where(.posts--layout-text) .posts__body {
-		grid-column: 2;
-		grid-row: 1;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-column: 1 / -1;
+		grid-row: 2;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
 		row-gap: var(--so-space-xs);
 	}
-	:where(.posts--layout-text) .posts__category {
-		order: 0;
-		grid-row: 2;
-	}
 	:where(.posts--layout-text .posts__card) :global(.posts__title) {
-		grid-row: 1;
-	}
-	:where(.posts--layout-text) .posts__meta {
 		order: 0;
-		grid-row: 3;
 	}
 	:where(.posts--layout-text) .posts__text {
-		grid-row: 4;
+		order: 1;
+	}
+	:where(.posts--layout-text) .posts__category,
+	:where(.posts--layout-text) .posts__meta {
+		order: 2;
+		flex: 0 1 auto;
 	}
 	:where(.posts--layout-text) .posts__more {
-		grid-row: 5;
+		order: 3;
 	}
 
+	/* Under a mouse the whole tile is the link, so the title underlines wherever the pointer is over it. */
 	@media (hover: hover) {
 		:where(.posts__card:hover) :global(a.posts__title) {
 			text-decoration: underline;
@@ -441,13 +487,35 @@
 		}
 	}
 	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-		:where(.posts--layout-text) .posts__card::after {
+		:where(.posts--layout-text) .posts__card::after,
+		.posts__arrow {
 			transition: translate 200ms ease;
+		}
+		:where(.posts__card:hover) .posts__arrow {
+			translate: var(--so-space-2xs) 0;
+		}
+		:where(.posts__card:hover) .posts__arrow:where(:dir(rtl)) {
+			translate: calc(var(--so-space-2xs) * -1) 0;
 		}
 		.posts__card:where(.posts--layout-text .posts__card:hover)::after {
 			translate: var(--so-space-xs) 0;
 		}
 		.posts__card:where(.posts--layout-text .posts__card:dir(rtl):hover)::after {
+			translate: calc(var(--so-space-xs) * -1) 0;
+		}
+	}
+	/* The keyboard sends the row's arrow on too. */
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.posts__card:has(a:focus-visible)) .posts__arrow {
+			translate: var(--so-space-2xs) 0;
+		}
+		:where(.posts__card:has(a:focus-visible)) .posts__arrow:where(:dir(rtl)) {
+			translate: calc(var(--so-space-2xs) * -1) 0;
+		}
+		.posts__card:where(.posts--layout-text .posts__card:has(a:focus-visible))::after {
+			translate: var(--so-space-xs) 0;
+		}
+		.posts__card:where(.posts--layout-text .posts__card:dir(rtl):has(a:focus-visible))::after {
 			translate: calc(var(--so-space-xs) * -1) 0;
 		}
 	}
@@ -501,41 +569,53 @@
 			align-items: end;
 			gap: var(--so-grid-gutter);
 		}
-		/* Text only: the meta moves to the end of the row, beside the title. */
+		/*
+		 * Text only: number, body and arrow side by side on one row. The title and the excerpt share the body's first
+		 * column; the meta, when the row has any, takes a narrow column at its end, beside the title.
+		 */
 		:where(.posts--layout-text) .posts__card {
 			grid-template-columns: 4rem minmax(0, 1fr) 2.5rem;
+			align-items: start;
 			column-gap: var(--so-grid-gutter);
+		}
+		:where(.posts--layout-text) .posts__card::before {
+			grid-column: 1;
+			padding-block-start: var(--so-space-xs);
+		}
+		:where(.posts--layout-text) .posts__card::after {
+			grid-column: 3;
+			padding-block-start: var(--so-space-xs);
 		}
 		:where(.posts--layout-text) .posts__body {
-			grid-template-columns: minmax(0, 1fr) minmax(8rem, 14rem);
-			column-gap: var(--so-grid-gutter);
+			grid-column: 2;
+			grid-row: 1;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
 			align-items: start;
 		}
-		:where(.posts--layout-text .posts__card) :global(.posts__title) {
+		:where(.posts--layout-text .posts__card--meta) .posts__body {
+			grid-template-columns: minmax(0, 1fr) minmax(8rem, 14rem);
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.posts--layout-text .posts__card--meta) :global(.posts__title) {
 			grid-column: 1;
 			grid-row: 1 / span 3;
 		}
-		:where(.posts--layout-text) .posts__category,
-		:where(.posts--layout-text) .posts__meta {
+		:where(.posts--layout-text .posts__card--meta) .posts__category,
+		:where(.posts--layout-text .posts__card--meta) .posts__meta {
 			grid-column: 2;
 			text-align: end;
 		}
-		:where(.posts--layout-text) .posts__category {
+		:where(.posts--layout-text .posts__card--meta) .posts__category {
 			grid-row: 1;
 		}
-		:where(.posts--layout-text) .posts__meta {
+		:where(.posts--layout-text .posts__card--meta) .posts__meta {
 			grid-row: 2;
 			justify-content: end;
 		}
-		:where(.posts--layout-text) .posts__text {
+		:where(.posts--layout-text .posts__card--meta) .posts__text,
+		:where(.posts--layout-text .posts__card--meta) .posts__more {
 			grid-column: 1;
-			grid-row: 4;
-		}
-		:where(.posts--layout-text) .posts__more {
-			grid-column: 1;
-		}
-		:where(.posts--layout-text) .posts__card::before {
-			padding-block-start: var(--so-space-xs);
 		}
 	}
 	@container posts (min-width: 944px) {
@@ -578,27 +658,27 @@
 		align-content: center;
 	}
 	/*
-	 * Wherever a finger can tap, the whole tile follows its title's link, and under a mouse too while it shows Read more
-	 * (a cue only, which the tile's one link covers). Otherwise a mouse leaves its picture and text their own.
+	 * Each tile and each row of the Text only index is one link under any pointer: its title covers it (the picture, the
+	 * meta, the excerpt and Read more, a cue the link covers), and the keyboard's ring goes round the tile rather than
+	 * the title. Nothing else in a tile is a link, so nothing needs lifting above the cover.
 	 */
-	.posts__card--more {
+	.posts__card {
 		isolation: isolate;
 	}
-	:where(.posts__card--more) :global(a.posts__title:where(.so-stretched-link))::after {
+	:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: 1;
 	}
-	@media (any-pointer: coarse) {
-		.posts__card {
-			isolation: isolate;
-		}
-		:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
-			content: '';
-			position: absolute;
-			inset: 0;
-			z-index: 1;
-		}
+	:where(.posts__card) :global(a.posts__title:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.posts__card) :global(a.posts__title:where(:focus-visible))::after {
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+	}
+	:where(.posts--tone-inverse .posts__card) :global(a.posts__title:where(:focus-visible))::after {
+		outline-color: var(--so-color-on-inverse);
 	}
 </style>

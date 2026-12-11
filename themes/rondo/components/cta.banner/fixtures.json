@@ -103,5 +103,28 @@
       "secondaryLabel": "実績を見る",
       "secondaryLink": { "type": "url", "target": "https://example.com/work" }
     }
+  },
+  "email-link": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Tell us what you are making and what is in the way.",
+      "lead": "A short brief is enough: who you are, what you need, roughly when. We reply within three working days, with questions or a suggested first call.",
+      "primaryLabel": "Start a project",
+      "primaryLink": { "type": "url", "target": "https://example.com/start" },
+      "secondaryLabel": "Or email hello@example.com",
+      "secondaryLink": { "type": "email", "target": "hello@example.com" }
+    }
+  },
+  "production-brief": {
+    "props": {
+      "eyebrow": "Production brief",
+      "heading": "Tell us what the film is for.",
+      "lead": "A production brief takes about ten minutes: format, audience, location, timing and scope. We reply within three working days, and nobody asks you to upload anything.",
+      "primaryLabel": "Send a production brief",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "Email the studio",
+      "secondaryLink": { "type": "email", "target": "hello@example.com" }
+    },
+    "variants": { "tone": "inverse", "layout": "start" }
   }
 }

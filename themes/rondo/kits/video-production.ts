@@ -20,6 +20,11 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+/** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+/** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
+const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
 const PROJECTS = '@collection:projects';
 const EMAIL = { type: 'email', target: 'hello@example.com' } as const;
@@ -79,7 +84,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             'hero.screenshot',
             {
               eyebrow: 'Film production studio',
-              heading: 'We make films about real places and the people who work in them.',
+              heading: 'Films about real places and the people in them.',
               lead: 'Frame Current is a small production studio. We take commercial, documentary and brand-film briefs, say what each stage needs from you, and deliver the cut in every shape it will be shown in.',
               primaryLabel: 'Send a production brief',
               primaryLink: pageLink('contact'),
@@ -175,17 +180,19 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               actionLabel: 'Read the questions we are asked most',
               actionLink: pageLink('services')
             },
-            { variant: { tone: 'inverse' } }
+            // The split layout: the heading holds its column while the five gates run beside it, so this home's process
+            // is not the same stair as the other kits'.
+            { variant: { tone: 'default', layout: 'split' }, overrides: SECONDARY_SECTION }
           ),
           b.place('team.grid', {
             eyebrow: 'Credits and team',
             heading: 'Three people hold every film from brief to delivery',
             lead: 'Sound, grade and music are booked for each project and credited on its page.',
             people: PEOPLE
-          }),
+          }, { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION }),
           b.place('cta.banner', {
             eyebrow: 'Production brief',
-            heading: 'Tell us what the film is for.',
+            heading: 'What is the film for?',
             lead: 'A production brief takes about ten minutes: format, audience, location, timing and scope. We reply within three working days, and nobody asks you to upload anything.',
             primaryLabel: 'Send a production brief',
             primaryLink: pageLink('contact'),
@@ -516,12 +523,12 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               }
             }
           },
-          archivePreset: { layout: 'grid', columns: 2, imageShape: '16/9', show: { excerpt: true, date: false, author: false, categories: true } },
           archiveSort: { field: 'publishedAt', direction: 'desc' },
           cardFields: ['runtime', 'year'],
           browse: { filters: ['terms.categories'] }
         },
         entryLayout: 'video-production-project',
+        archiveLayout: 'video-production-projects',
         inMenu: false,
         entries: [
           {
@@ -666,13 +673,12 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
           { label: 'Reel', link: pageLink('reel'), column: '1' },
           { label: 'Services', link: pageLink('services'), column: '1' },
-          { label: 'Team', link: pageLink('team'), column: '1' },
-          { label: 'Contact', link: pageLink('contact'), column: '1' }
+          { label: 'Team', link: pageLink('team'), column: '1' }
         ],
         contactHeading: 'Briefs',
         contact: [
-          { label: 'hello@example.com', link: EMAIL },
-          { label: 'Reply within three working days', link: pageLink('contact') }
+          { label: 'Send a production brief', link: pageLink('contact') },
+          { label: 'hello@example.com', link: EMAIL }
         ],
         copyright: '© {year} {siteName}.'
       })

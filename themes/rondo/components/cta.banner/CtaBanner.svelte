@@ -1,8 +1,9 @@
 <script>
 	/**
 	 * Call to action: a closing panel on the page's own ground, with a large heading, a line of copy, one button and an
-	 * optional text link. The tone paints the panel, not the band: brand by default, soft or dark. Stepped from tablet
-	 * up, or start-aligned with the actions beside the copy from desktop up.
+	 * optional text link. The tone paints the panel, not the band: the theme's solid field by default, soft or dark. From desktop the
+	 * heading runs across the whole panel and the lead and the actions share the line beneath it, the lead at the start
+	 * and the actions at the end, resting on its last line.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -100,7 +101,8 @@
 		padding-block: var(--so-space-2xl);
 		padding-inline: var(--so-space-lg);
 		border-radius: 0;
-		background: var(--so-color-brand);
+		/* The page's one solid field: the theme's field colour where it has one (violet, ink or plum), else the brand's. */
+		background: var(--so-color-field, var(--so-color-brand));
 		color: var(--so-color-on-brand);
 		text-align: start;
 	}
@@ -192,8 +194,11 @@
 		min-height: 44px;
 	}
 
-	/* On the soft panel the button takes the brand's fill, and the text link the panel's text colour. */
+	/* On the soft panel the button takes the brand's fill, and the text link the panel's text colour. The light button's
+	   focus ring is the ground's ink where one is set, else the colour on the brand (white, for a violet field): on pale
+	   paper it is the theme's focus colour instead, as every other ring on a light ground. */
 	:where(.cta--tone-muted .cta__actions) :global(.cta__primary) {
+		--so-surface-ink: var(--so-color-focus);
 		--so-btn-bg: var(--so-color-brand);
 		--so-btn-bg-hover: var(--so-color-brand-strong);
 		--so-btn-fg: var(--so-color-on-brand);
@@ -203,7 +208,7 @@
 	}
 
 	/* From tablet up the panel stays start-aligned, a solid field with the heading run large across it and the buttons
-	   in a row under it; from desktop the buttons sit beside the copy, resting on its last line. */
+	   in a row under it. */
 	@media (min-width: 768px) {
 		.cta__panel {
 			padding-block: var(--so-space-3xl);
@@ -221,21 +226,49 @@
 		}
 	}
 
+	/* From desktop the panel is a grid of two columns: the eyebrow and heading span both, and the last row holds the lead
+	   at the start and the actions at the end, level with the lead's last line. The copy shares the panel's rows and
+	   columns (a subgrid), so the heading can run the panel's width while the lead stops short of the actions; the
+	   actions take at most half the row, their labels wrapping inside it. One row per line the copy shows, so a panel
+	   without an eyebrow or a heading opens no empty row. */
 	@media (min-width: 1024px) {
 		.cta__panel {
-			flex-direction: row;
-			flex-wrap: wrap;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) fit-content(50%);
+			grid-template-rows: auto auto auto;
 			align-content: center;
-			align-items: end;
-			justify-content: space-between;
+			gap: var(--so-space-xs) var(--so-space-3xl);
 			padding-inline: var(--so-space-3xl);
 		}
+		.cta__panel:where(:not(:has(.cta__eyebrow)), :not(:has(.cta__heading))) {
+			grid-template-rows: auto auto;
+		}
+		.cta__panel:where(:not(:has(.cta__eyebrow)):not(:has(.cta__heading))) {
+			grid-template-rows: auto;
+		}
 		.cta__copy {
-			flex: 1 1 38rem;
-			max-width: 60rem;
+			display: grid;
+			grid-column: 1 / -1;
+			grid-row: 1 / -1;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
+			gap: normal;
+		}
+		.cta__eyebrow,
+		.cta__heading {
+			grid-column: 1 / -1;
+		}
+		.cta__lead {
+			grid-column: 1;
+			grid-row: -2;
+			margin-block-start: var(--so-space-xl);
 		}
 		.cta__actions {
-			flex-shrink: 0;
+			grid-column: 2;
+			grid-row: -2;
+			align-self: end;
+			justify-content: end;
+			margin-block-start: var(--so-space-xl);
 		}
 	}
 </style>

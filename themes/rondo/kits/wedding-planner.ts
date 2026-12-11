@@ -182,9 +182,9 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: wedding planning and design, with packages and a fee agreed in writing.', inMenu: false }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Wedding planner · Aldermere and the Saltings coast',
-          heading: 'Weddings planned with a point of view and a very good spreadsheet.',
-          lead: 'Gathered Days plans and designs weddings, suppers and small elopements. One planner, one timeline, and a fee you have in writing before anything is booked.',
+          eyebrow: 'Wedding planner',
+          heading: 'Weddings with a point of view.',
+          lead: '{siteName} plans and designs weddings, suppers and small elopements around Aldermere and the Saltings coast: one planner, one timeline and a very good spreadsheet, with the fee in writing before anything is booked.',
           primaryLabel: 'Enquire about your date',
           primaryLink: pageLink('enquire'),
           secondaryLabel: 'See recent celebrations',
@@ -250,7 +250,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           actionLink: pageLink('about'),
           linkLabel: '',
           link: { type: 'none', target: '' }
-        }, { variant: { layout: 'media-end' } }),
+        }, { variant: { layout: 'media-end' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
         b.place('content.steps', {
           eyebrow: 'The process',
           heading: 'Four stages, and what happens in each',
@@ -273,7 +273,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           eyebrow: 'Your date',
           heading: 'Tell us the date and the place. Or that you do not have either yet.',
-          lead: 'A date here is a request, not a booking: we do not hold dates until a package is agreed. For the full enquiry form, see the Enquire page.',
+          lead: `A date here is a request, not a booking: we do not hold dates until a package is agreed. Or write to ${EMAIL}; the Enquire page has the full form.`,
           fields: [
             { label: 'Your names', name: 'names', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -407,7 +407,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           actionLink: { type: 'none', target: '' },
           linkLabel: '',
           link: { type: 'none', target: '' }
-        }, { variant: { layout: 'media-end' } }),
+        }, { variant: { layout: 'media-end' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }),
         b.place('features.grid', {
           eyebrow: 'How she works',
           heading: 'Four promises',

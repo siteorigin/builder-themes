@@ -104,6 +104,9 @@ h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
    in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
    word still moves to the next line whole; the body's overflow-wrap stays the last resort. */
 h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+/* Display and section headings never hyphenate: a broken word at display size is the first thing a page shows
+   ("organi-sations"), and the body's overflow-wrap still wraps a word wider than the line. */
+h1, h2 { -webkit-hyphens: manual; hyphens: manual; }
 /* Narrow boxes that hold a word or two, a submenu link or a table cell, hyphenate long words on the same terms. */
 nav, th, td { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
 /* WebKit (the only engine with the prefixed hyphenation limits) breaks at a word's first hyphenation point even when
@@ -154,6 +157,9 @@ address, cite { font-style: normal; }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
 :focus-visible { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 0; }
+/* A light button only ever sits on a solid field, so its ring is drawn in the field's own text colour, even on a
+   panel that set its ground directly rather than through a section tone. */
+.so-btn--light:focus-visible { outline-color: var(--so-surface-ink, var(--so-color-on-brand)); }
 ::selection { background: var(--so-color-accent); color: var(--so-color-inverse); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
@@ -164,6 +170,14 @@ ${SURFACES}
 /* Inline links take the surrounding text colour, so they stay readable on every section tone. */
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
+/* An entry's own text: the Builder sets its subheads at the h2 size with two classes; Rondo's subhead scale and
+   spacing hold there too (the id-free :not() lifts it past the Builder's rule wherever its stylesheet lands). */
+.so-rich.so-article-body h2:not(#so-print) { margin-top: 1.6em; font-family: var(--so-text-h3-family); font-size: calc(var(--so-text-h3-size) * 1.3); line-height: 1.1; font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h2-tracking); }
+.so-rich.so-article-body > :is(h2, h3, h4):not(#so-print) + * { margin-top: 0.9em; }
+.so-rich.so-article-body > :is(h2, h3, h4):first-child:not(#so-print) { margin-top: 0; }
+/* A heading inside long text is a subhead, not a section heading: a step above the third level, well below the page's
+   own headings, with room above it and its paragraph close beneath. */
+.so-rich h2 { font-family: var(--so-text-h3-family); font-size: calc(var(--so-text-h3-size) * 1.3); line-height: 1.1; font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h2-tracking); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 2px solid currentColor; font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: 1.25; letter-spacing: var(--so-text-h3-tracking); }
@@ -252,6 +266,22 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 
 /* A list's category filter: a row of pills above its items, the one chosen filled in. Disabled until the page's script
    runs, they look the same, so nothing moves when they start working. */
+/* A collection's search and filters (drawn by the Builder): mono labels, square controls with a clear edge, and a
+   checked box filled with a square of the action colour, Rondo's marker. The :not() lifts each rule past the
+   Builder's own scoped styles. */
+.so-browse__label:not(#so-print) { font-family: var(--so-text-eyebrow-family); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform, none); }
+.so-browse__option:not(#so-print) { gap: var(--so-space-sm); cursor: pointer; }
+.so-browse__option input[type='checkbox']:not(#so-print) {
+  appearance: none; flex: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 1px solid var(--so-color-text);
+  border-radius: 0; background: var(--so-color-background); cursor: pointer;
+}
+.so-browse__option input[type='checkbox']:not(#so-print):checked { border-color: var(--so-color-brand); background: var(--so-color-brand); box-shadow: inset 0 0 0 3px var(--so-color-background); }
+.so-browse__option input[type='checkbox']:not(#so-print):focus-visible { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+@media (forced-colors: active) { .so-browse__option input[type='checkbox']:not(#so-print) { appearance: auto; } }
+.so-browse__input:not(#so-print), .so-browse__button:not(#so-print) { border: 1px solid var(--so-color-text); border-radius: var(--so-radius-sm); }
+.so-browse__button:not(#so-print):disabled { border-color: var(--so-color-border); }
+/* Clearing nothing does nothing: the reset shows once a filter is set, rather than floating greyed beside the options. */
+.so-browse__button:not(#so-print, .so-browse__more):disabled { display: none; }
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
   display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-sm);
@@ -418,8 +448,8 @@ ${ALL_PANELS()}
 /* Rich text's rhythm (from PageSugar's rich-text display, with the Text section): a heading inside the text takes
    more space above than below, so it belongs to what follows it rather than to what came before. Kept apart from the
    shared rules above, which it only adjusts. */
-.so-rich > * + :is(h2, h3, h4) { margin-top: 2em; }
-.so-rich > :is(h2, h3, h4) + * { margin-top: 0.75em; }
+.so-rich > * + :is(h2, h3, h4) { margin-top: 1.6em; }
+.so-rich > :is(h2, h3, h4) + * { margin-top: 0.9em; }
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
 :lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 
@@ -462,6 +492,9 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* A Call to action's band is always the page's own ground, so after a section on that ground it joins the band too:
+   one section's padding above its panel, not two. Its panel keeps its own padding. */
+${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], ${EXPLICIT_SPACING}) { padding-block-start: 0; }
 `;
 
 /** Rondo's base stylesheet: reset, document defaults and shared primitive styles. */

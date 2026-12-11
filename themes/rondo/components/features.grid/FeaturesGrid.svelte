@@ -3,7 +3,8 @@
 	 * Services index: each card is a ruled row, a mono index, a display title, its description and an icon across the
 	 * page, the list opened by a heavy rule. Options give two, three or four columns, or the heading pinned beside a
 	 * single column of rows as they scroll past. A card's own picture (a logo, an app icon or a thumbnail) takes the
-	 * icon's place in its own colours.
+	 * icon's place in its own colours. A row with a link is that link: it stretches over the row, which moves on hover and
+	 * takes the keyboard's ring; a row without one is still.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -60,7 +61,7 @@
 		{#if has(items)}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
+					<li class={['features__card', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
 						<div class="features__mark">
 							{#if has(item.image)}
 								{#if wide(item.image)}
@@ -171,17 +172,34 @@
 		counter-reset: features;
 		border-block-start: 2px solid currentColor;
 	}
+	/* On a phone the index and the mark share the row's first line, the index at the start and the mark at the end, and
+	   the title and description run the full width beneath; a wide picture leads the row above the index. */
 	.features__card {
+		position: relative;
+		isolation: isolate;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas:
+			'idx mark'
+			'title title'
+			'text text';
 		align-content: start;
+		align-items: center;
 		row-gap: var(--so-space-xs);
 		padding-block: var(--so-space-lg);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 		color: inherit;
 		background: none;
 	}
+	.features__card:where(:has(:global(.features__image--wide))) {
+		grid-template-areas:
+			'mark mark'
+			'idx idx'
+			'title title'
+			'text text';
+	}
 	.features__card::before {
+		grid-area: idx;
 		counter-increment: features;
 		content: counter(features, decimal-leading-zero);
 		font-family: var(--so-text-eyebrow-family);
@@ -195,9 +213,10 @@
 		color: var(--so-color-accent);
 	}
 	.features__mark {
+		grid-area: mark;
 		display: flex;
 		align-items: center;
-		order: -1;
+		justify-content: end;
 		font-size: var(--so-text-h3-size);
 		color: var(--so-color-brand);
 	}
@@ -218,6 +237,7 @@
 		border-radius: 0;
 	}
 	.features__title {
+		grid-area: title;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -226,6 +246,7 @@
 		text-transform: var(--so-text-h3-transform, none);
 	}
 	.features__text {
+		grid-area: text;
 		max-width: 34em;
 		color: var(--so-color-muted);
 	}
@@ -234,10 +255,35 @@
 		opacity: 0.8;
 	}
 	:where(.features__card) :global(.features__link) {
+		grid-column: 1 / -1;
 		justify-content: start;
 		width: fit-content;
 		min-height: 44px;
 		text-align: start;
+	}
+	/* The row's one link covers the row (its ::after is the theme's arrow, so the cover is its ::before), and the
+	   keyboard's ring goes round the row rather than the label. */
+	:where(.features__card) :global(a.features__link)::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+	:where(.features__card) :global(a.features__link:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.features__card) :global(a.features__link:where(:focus-visible))::before {
+		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+	}
+	:where(.features--tone-inverse .features__card) :global(a.features__link:where(:focus-visible))::before {
+		outline-color: var(--so-color-on-inverse);
+	}
+
+	@media (max-width: 767.98px) {
+		.features__title {
+			margin-block-start: var(--so-space-xs);
+		}
 	}
 
 	@media (min-width: 768px) {
@@ -252,33 +298,34 @@
 			padding-block: var(--so-space-xl);
 			align-items: start;
 		}
+		/* A wide picture is a thumbnail at the row's end, a quarter of it, never a track as wide as the picture; every
+		   row of a list that has one keeps the same columns, so the titles and descriptions still line up. */
+		.features__card:where(.features__grid:has(:global(.features__image--wide)) > *) {
+			grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr);
+		}
 		.features__card::before {
-			grid-area: idx;
 			padding-block-start: 0.6em;
 		}
 		.features__title {
-			grid-area: title;
 			line-height: var(--so-text-h2-line-height);
 			font-size: calc(var(--so-text-h2-size) * 0.72);
 		}
 		.features__text {
-			grid-area: text;
 			margin-block-start: 0.4em;
 		}
-		.features__mark {
-			grid-area: mark;
-			order: 0;
-			justify-content: end;
-		}
+		/* The row is already the link's target, so its label sits close under the description: it keeps a fingertip's
+		   height (44 px), but pulled up into the row gap by the room that height leaves above its line, so the gap reads
+		   as the row gap alone. */
 		:where(.features__card) :global(.features__link) {
 			grid-area: link;
-			margin-block-start: var(--so-space-xs);
+			margin-block: calc(var(--so-space-xs) * -1);
 		}
 		@media (hover: hover) and (prefers-reduced-motion: no-preference) {
 			.features__title {
 				transition: translate 200ms cubic-bezier(0.2, 0, 0, 1);
 			}
-			:where(.features__card:hover) .features__title {
+			/* Only a row that is a link moves under the pointer. */
+			:where(.features__card--linked:hover) .features__title {
 				translate: var(--so-space-xs) 0;
 			}
 			:where(.features--layout-two-columns .features__card:hover) .features__title,
@@ -304,6 +351,15 @@
 			border-block-start: 2px solid currentColor;
 			border-block-end: 0;
 			padding-block: var(--so-space-md) var(--so-space-xl);
+		}
+		/* Stacked, a wide picture leads the card above its index. */
+		:where(.features--layout-two-columns, .features--layout-four-columns) .features__card:where(:has(:global(.features__image--wide))) {
+			grid-template-areas:
+				'mark mark'
+				'idx idx'
+				'title title'
+				'text text'
+				'link link';
 		}
 		:where(.features--layout-two-columns) .features__title,
 		:where(.features--layout-four-columns) .features__title {
@@ -338,6 +394,9 @@
 				'idx title mark'
 				'idx text text'
 				'idx link link';
+		}
+		:where(.features--layout-sticky-split) .features__card:where(.features__grid:has(:global(.features__image--wide)) > *) {
+			grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 12rem);
 		}
 		:where(.features--layout-sticky-split) .features__title {
 			font-size: var(--so-text-h3-size);

@@ -1,8 +1,8 @@
 <script>
 	/**
 	 * Gallery: pictures on mixed shapes in a repeating run of wide and tall, each second one stepped down the page, with a
-	 * numbered mono caption under each. A picture can open full size in the page's image viewer (one viewer for the
-	 * whole gallery, stepping from picture to picture), follow a link, or do nothing. With the Settle in image entrance,
+	 * caption under each: a mono index, then the words as a sentence. A picture can open full size in the page's image
+	 * viewer (one viewer for the whole gallery, stepping from picture to picture), follow a link, or do nothing. With the Settle in image entrance,
 	 * each picture settles in the first time it scrolls into view, the ones that come into view together one after
 	 * another (a printout, a page without scripts and a visitor who asks for reduced motion simply show it).
 	 */
@@ -126,12 +126,12 @@
 		background: var(--so-color-accent);
 	}
 	.gallery__heading {
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform, none);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 		overflow-wrap: break-word;
 	}
@@ -198,23 +198,33 @@
 	:where(.gallery__item:nth-child(4n + 2), .gallery__item:nth-child(4n + 3)) :global(.gallery__image) {
 		aspect-ratio: 4 / 5;
 	}
-	/* Its place in the run, then the caption: the numbers are the gallery's own and count whatever is added or removed. */
+	/* Its place in the run as a mono index, then the caption as a sentence in the small text style, held to a readable
+	   measure under a hairline that spans the picture. The numbers are the gallery's own and count whatever is added or
+	   removed. */
 	.gallery__caption {
-		display: flex;
+		display: grid;
+		grid-template-columns: max-content minmax(0, 34em);
+		justify-content: start;
+		align-items: baseline;
 		gap: var(--so-space-sm);
 		padding-block-start: var(--so-space-xs);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		text-wrap: pretty;
+		overflow-wrap: break-word;
 		color: var(--so-color-muted);
 	}
 	.gallery__caption::before {
 		content: counter(gallery, decimal-leading-zero);
-		flex: none;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
 		font-variant-numeric: tabular-nums;
 		color: inherit;
 	}

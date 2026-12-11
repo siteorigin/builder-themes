@@ -21,6 +21,12 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+
+/** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+/** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
+const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
 const PROJECTS = '@collection:projects';
 const SERVICES = '@collection:services';
@@ -67,7 +73,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           secondaryLabel: 'See the work',
           secondaryLink: collectionLink('projects'),
           image: sampleImage('fs-wall')
-        }),
+        }, { variant: { layout: 'media-start' } }),
         // 2. Three selected projects, from the collection.
         b.place(
           'blog.posts',
@@ -113,12 +119,12 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             showDate: false,
             showAuthor: false,
             showCategories: false,
-            showReadMore: true,
+            showReadMore: false,
             readMoreLabel: 'See what is included'
           },
           { variant: { layout: 'text' } }
         ),
-        // 5. The process: the dark band of the page.
+        // 5. The process, on the muted ground (the page's one solid field is its call to action).
         b.place(
           'content.steps',
           {
@@ -132,7 +138,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               { icon: 'package', title: 'Hand over', description: 'Guidelines short enough to read, files organised for the person who inherits them, and a session to get your team using them.' }
             ]
           },
-          { variant: { tone: 'inverse' } }
+          { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION }
         ),
         // 6. The working shown: what a finished identity contains (a demonstration of deliverables, with no claims).
         b.place(
@@ -154,7 +160,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             actionLabel: '',
             linkLabel: ''
           },
-          { variant: { layout: 'media-end', tone: 'muted' } }
+          { variant: { layout: 'media-end' }, overrides: { ...SECONDARY_HEAD, body: { base: { textStyle: tok('text.body') } } } }
         ),
         // 7. The two people.
         b.place('team.grid', {
@@ -162,7 +168,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           heading: 'The two people you will work with',
           lead: 'No account managers between you and the work. Maya and Tomas are in the first conversation and the last.',
           people: people(false)
-        }),
+        }, { overrides: SECONDARY_SECTION }),
         // 8. The invitation: the page's one violet field.
         b.place('cta.banner', {
           eyebrow: 'Start a project',
@@ -367,13 +373,13 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             processCaption: { type: 'string', label: 'Process caption', default: '' },
             gallery: { type: 'gallery', label: 'More pictures (optional)', default: [] }
           },
-          archivePreset: { layout: 'featured', columns: 2, imageShape: '4/3', show: { excerpt: true, date: false, author: false, categories: true, readMore: false } },
           browse: { filters: ['terms.categories'] },
           authorArchives: false,
           rss: false,
           pageSize: 12
         },
         entryLayout: 'branding-agency-case',
+        archiveLayout: 'branding-agency-work',
         inMenu: true,
         entries: [
           {
@@ -393,15 +399,15 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               approach: 'We took the fold of the paper bag as the mark: one geometric shape that can be stamped, printed or cut from card. The palette of oat, rye and burnt crust came from the ovens, not from a mood board.',
               outcome: 'One shape, stamped by hand or printed on a box. The shop’s bags, cards and boxes now come from one short set of files.',
               detail: sampleImage('fs-kettle-detail'),
-              detailCaption: 'A stamped paper bag and a price card.'
+              detailCaption: 'Before the work: the croissant stamp and brush-marked price card the shop had been making do with.'
             },
             body: [
               '## What the shop had',
-              'Kettle & Fold had good bread, a queue out of the door on Saturdays and a hand-painted sign that had faded to the colour of the brick behind it. Its packaging was whatever the supplier had in stock, with a sticker on top.',
+              'Kettle & Fold had good bread, a queue out of the door on Saturdays and a hand-painted sign that had faded to the colour of the brick behind it. Its packaging was whatever the supplier had in stock, with a croissant stamp on top.',
               'Tomas spent a morning behind the counter before we wrote anything down. The staff already described the place in three words, warm, quick and a bit messy, and none of the three was visible from the pavement.',
               '## What we drew',
-              'The bakers fold every bag the same way, a quick double crease that closes the top. That fold became the mark: two triangles and a rectangle, drawn to be read at the size of a thumbnail and cut from a single piece of card. It works as a stamp, a sticker, a sign and a die for the box.',
-              'The type is one sturdy grotesque in two weights. The colour comes from the things on the shelves: oat for paper, rye for ink, and a burnt-crust orange kept for the stamp so it always feels hand-applied.',
+              'The bakers fold every bag the same way, a quick double crease that closes the top. That fold became the mark: an upright and two folded leaves, the shop’s initial, drawn to be read at the size of a thumbnail and cut from a single piece of card. It works as a stamp, a sticker, a sign and a die for the box.',
+              'The type is one sturdy grotesque in two weights. The colour comes from the things on the shelves: oat for paper, rye for ink, and a burnt-crust brown kept for the stamp so it always feels hand-applied.',
               '## What we handed over',
               'The shop got the mark in every format a printer or a stamp-maker asks for, a one-page guide to the palette and the type, and a set of price cards and bag templates the staff can print themselves. The guide is short enough to pin up next to the till.'
             ].join('\n\n')

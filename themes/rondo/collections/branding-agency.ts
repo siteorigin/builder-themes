@@ -11,22 +11,26 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { OPENING_RULE, ROW_LINK, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
-/** A rule across the page, the heavy one that opens and closes a list. */
-const HEAVY_RULE = '2px solid var(--so-color-text)';
-
-/** A link that fills a 44px tap target, however short its words. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
+/** A rule across the page, the heavy one (2px ink) that opens a list of facts or rows. */
+const HEAVY_RULE = OPENING_RULE;
 
 /** The page's twelve columns, which collapse to one on a phone. */
 const COLUMNS = { layout: 'grid', columns: 12, columnGap: tok('space.lg'), rowGap: tok('space.lg') };
 const ONE_COLUMN = { columns: 1 };
+/** One column with a rail label close over its content. */
+const RAILED_COLUMN = { columns: 1, rowGap: tok('space.sm') };
 /** One child's place on the twelve columns (from tablet up). */
 const at = (start: number, span: number, extra: Record<string, unknown> = {}) => ({ columnStart: String(start), columnSpan: String(span), ...extra });
 
-/** A band of the page: padded to the gutters, its content held to the content width. */
-function band(b: ContentBuilder, id: string, name: string, children: string[], opts: { outer?: Record<string, unknown>; inner?: Record<string, unknown>; tag?: string; when?: { $entry: string } } = {}): string {
-  const inner = b.el(`${id}-inner`, 'div', { name: `${name} (content)`, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, ...opts.inner }, tablet: ONE_COLUMN, phone: ONE_COLUMN } }, children);
+/**
+ * A band of the page: padded to the gutters, its content held to the content width. A `railed` band (a mono label in
+ * the rail beside its content) keeps the label close over its content once the columns collapse.
+ */
+function band(b: ContentBuilder, id: string, name: string, children: string[], opts: { outer?: Record<string, unknown>; inner?: Record<string, unknown>; tag?: string; when?: { $entry: string }; railed?: boolean } = {}): string {
+  const collapsed = opts.railed ? RAILED_COLUMN : ONE_COLUMN;
+  const inner = b.el(`${id}-inner`, 'div', { name: `${name} (content)`, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, ...opts.inner }, tablet: collapsed, phone: collapsed } }, children);
   return b.el(id, (opts.tag ?? 'div') as 'div', { name, ...(opts.when ? { when: opts.when } : {}), collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), ...opts.outer } } }, [inner]);
 }
 
@@ -42,15 +46,6 @@ function fact(b: ContentBuilder, id: string, label: string, field: string): stri
 const rail = (b: ContentBuilder, id: string, label: string, extra: Record<string, unknown> = {}) =>
   b.text(id, 'p', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted'), ...extra } });
 
-/** Previous and next entries, and a way to start a project, hung under a heavy rule. */
-function more(b: ContentBuilder, startLabel: string): string {
-  const row = b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', layout: 'row', wrap: true, justify: 'space-between', align: 'center', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: HEAVY_RULE } } }, [
-    b.link('more-prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-    b.link('more-start', pageLink('start'), startLabel, 'primary', { name: 'Start a project' }),
-    b.link('more-next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
-  ]);
-  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.xl') } } }, [row]);
-}
 
 export const CASE_LAYOUT = collectionLayout(
   {
@@ -84,7 +79,7 @@ export const CASE_LAYOUT = collectionLayout(
         b.el(
           'meta-row',
           'div',
-          { name: 'Facts', collapseEmpty: true, styles: { base: at(1, 12, { layout: 'grid', gridTemplate: 'repeat(auto-fit, minmax(12rem, 1fr))', columnGap: tok('space.lg'), borderBlockStart: HEAVY_RULE, paddingBlockEnd: tok('space.md') }) } },
+          { name: 'Facts', collapseEmpty: true, styles: { base: at(1, 12, { layout: 'grid', gridTemplate: 'repeat(auto-fit, minmax(12rem, 1fr))', columnGap: tok('space.lg'), ...HEAVY_RULE, paddingBlockEnd: tok('space.md') }) } },
           [
             fact(b, 'fact-client', 'Client', 'field.clientLabel'),
             fact(b, 'fact-sector', 'Sector', 'field.sector'),
@@ -99,7 +94,7 @@ export const CASE_LAYOUT = collectionLayout(
     // The cover, wide.
     const cover = b.el('cover', 'div', { name: 'Cover', when: { $entry: 'featuredImage' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('cover-frame', 'div', { name: 'Cover frame', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-        b.image('cover-image', { $entry: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover', radius: tok('radius.lg') } })
+        b.image('cover-image', { $entry: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '3 / 2', objectFit: 'cover' } })
       ])
     ]);
 
@@ -112,7 +107,7 @@ export const CASE_LAYOUT = collectionLayout(
         rail(b, 'approach-label', 'Approach', { columnStart: '1', columnSpan: '3' }),
         b.text('approach-text', 'p', { $entry: 'field.approach' }, { name: 'Approach', styles: { base: at(4, 8, { textStyle: tok('text.h3') }) } })
       ],
-      { when: { $entry: 'field.approach' }, outer: { paddingBlock: tok('space.xl') } }
+      { when: { $entry: 'field.approach' }, railed: true, outer: { paddingBlock: tok('space.xl') } }
     );
 
     // The work: the case narrative in a reading column, starting further in than the approach.
@@ -124,14 +119,14 @@ export const CASE_LAYOUT = collectionLayout(
         rail(b, 'work-label', 'The work', { columnStart: '1', columnSpan: '4' }),
         b.el('work-column', 'div', { name: 'Text', when: { $entry: 'body' }, collapseEmpty: true, styles: { base: at(6, 6, { maxWidth: tok('container.reading') }) } }, [b.rich('body', { $entry: 'body' }, { name: 'Text' })])
       ],
-      { when: { $entry: 'body' }, outer: { paddingBlock: tok('space.xl') } }
+      { when: { $entry: 'body' }, railed: true, outer: { paddingBlock: tok('space.xl') } }
     );
 
-    // The detail picture, wide, with its caption in the marker face.
+    // The detail picture, wide, with its caption in small text.
     const detail = b.el('detail', 'figure', { name: 'Detail', when: { $entry: 'field.detail' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.xl') } } }, [
       b.el('detail-frame', 'div', { name: 'Detail frame', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', layout: 'stack', gap: tok('space.sm') } } }, [
-        b.image('detail-image', { $entry: 'field.detail' }, { name: 'Detail picture', styles: { width: 'fill', aspectRatio: '16 / 9', objectFit: 'cover', radius: tok('radius.lg') } }),
-        b.text('detail-caption', 'figcaption', { $entry: 'field.detailCaption' }, { name: 'Detail caption', when: { $entry: 'field.detailCaption' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } })
+        b.image('detail-image', { $entry: 'field.detail' }, { name: 'Detail picture', styles: { width: 'fill', aspectRatio: '16 / 9', objectFit: 'cover' } }),
+        b.text('detail-caption', 'figcaption', { $entry: 'field.detailCaption' }, { name: 'Detail caption', when: { $entry: 'field.detailCaption' }, styles: { textStyle: tok('text.small'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
       ])
     ]);
 
@@ -142,8 +137,8 @@ export const CASE_LAYOUT = collectionLayout(
       'Process',
       [
         b.el('process-figure', 'figure', { name: 'Process', styles: { base: at(1, 7, { layout: 'stack', gap: tok('space.sm') }) } }, [
-          b.image('process-image', { $entry: 'field.process' }, { name: 'Process picture', styles: { width: 'fill', aspectRatio: '4 / 3', objectFit: 'cover', radius: tok('radius.lg') } }),
-          b.text('process-caption', 'figcaption', { $entry: 'field.processCaption' }, { name: 'Process caption', when: { $entry: 'field.processCaption' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } })
+          b.image('process-image', { $entry: 'field.process' }, { name: 'Process picture', styles: { width: 'fill', aspectRatio: '4 / 3', objectFit: 'cover' } }),
+          b.text('process-caption', 'figcaption', { $entry: 'field.processCaption' }, { name: 'Process caption', when: { $entry: 'field.processCaption' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
         ])
       ],
       { when: { $entry: 'field.process' }, outer: { paddingBlock: tok('space.xl') } }
@@ -159,7 +154,7 @@ export const CASE_LAYOUT = collectionLayout(
       b.el(
         'outcome-panel',
         'div',
-        { name: 'Outcome panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.brand'), color: tok('color.on-brand') }, tablet: ONE_COLUMN, phone: ONE_COLUMN } },
+        { name: 'Outcome panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, tablet: ONE_COLUMN, phone: ONE_COLUMN } },
         [
           b.text('outcome-label', 'p', 'Where it landed', { name: 'Outcome label', styles: { base: at(1, 3, { textStyle: tok('text.eyebrow') }) } }),
           b.text('outcome-text', 'p', { $entry: 'field.outcome' }, { name: 'Outcome', styles: { base: at(4, 8, { textStyle: tok('text.h2') }) } })
@@ -167,7 +162,19 @@ export const CASE_LAYOUT = collectionLayout(
       )
     ]);
 
-    return [b.el('case', 'article', { name: 'Case study' }, [opening, meta, cover, approach, detail, work, process, outcome, gallery, more(b, 'Start a project')])];
+    return [b.el('case', 'article', { name: 'Case study' }, [
+        opening,
+        meta,
+        cover,
+        approach,
+        detail,
+        work,
+        process,
+        outcome,
+        gallery,
+        enquiryRow(b, 'Have a brief of your own?', 'Start a project', pageLink('start')),
+        entryNav(b, 'Next project', 'Previous project')
+      ])];
   }
 );
 
@@ -195,12 +202,13 @@ export const SERVICE_LAYOUT = collectionLayout(
 
     const picture = b.el('picture', 'div', { name: 'Picture', when: { $entry: 'featuredImage' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('picture-frame', 'div', { name: 'Picture frame', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-        b.image('picture-image', { $entry: 'featuredImage' }, { name: 'Picture', styles: { width: 'fill', aspectRatio: '16 / 9', objectFit: 'cover', radius: tok('radius.lg') } })
+        b.image('picture-image', { $entry: 'featuredImage' }, { name: 'Picture', styles: { width: 'fill', aspectRatio: '16 / 9', objectFit: 'cover' } })
       ])
     ]);
 
-    // Each row: a mono label on the left, the content to its right, under a rule. Rows start at different columns.
-    const row = (id: string, label: string, field: string, start: number, span: number, content: 'text' | 'rich') =>
+    // Each row: a mono label on the left, the content to its right, under a rule (the first, which opens the list,
+    // the heavy one). Rows start at different columns.
+    const row = (id: string, label: string, field: string, start: number, span: number, content: 'text' | 'rich', rule: Record<string, unknown> = { borderBlockStart: tok('border.strong') }) =>
       band(
         b,
         id,
@@ -211,11 +219,11 @@ export const SERVICE_LAYOUT = collectionLayout(
             ? b.el(`${id}-column`, 'div', { name: label, styles: { base: at(start, span, { maxWidth: tok('container.reading') }) } }, [b.rich(`${id}-text`, { $entry: field }, { name: label })])
             : b.text(`${id}-text`, 'p', { $entry: field }, { name: label, styles: { base: at(start, span, { textStyle: tok('text.h3') }) } })
         ],
-        { when: { $entry: field }, outer: { paddingBlockEnd: tok('space.lg') }, inner: { borderBlockStart: HEAVY_RULE, paddingBlockStart: tok('space.lg') } }
+        { when: { $entry: field }, railed: true, outer: { paddingBlockEnd: tok('space.lg') }, inner: { ...rule, paddingBlockStart: tok('space.lg') } }
       );
 
     const rows = [
-      row('scope', 'Scope', 'field.scope', 4, 8, 'text'),
+      row('scope', 'Scope', 'field.scope', 4, 8, 'text', HEAVY_RULE),
       row('deliverables', 'You receive', 'field.deliverables', 6, 6, 'rich'),
       row('best-for', 'Best for', 'field.bestFor', 4, 7, 'text'),
       row('timescale', 'Timescale', 'field.timescale', 6, 6, 'text')
@@ -229,7 +237,7 @@ export const SERVICE_LAYOUT = collectionLayout(
         rail(b, 'narrative-label', 'How it runs', { columnStart: '1', columnSpan: '4' }),
         b.el('narrative-column', 'div', { name: 'Text', styles: { base: at(6, 6, { maxWidth: tok('container.reading') }) } }, [b.rich('body', { $entry: 'body' }, { name: 'Text' })])
       ],
-      { when: { $entry: 'body' }, outer: { paddingBlock: tok('space.lg') }, inner: { borderBlockStart: HEAVY_RULE, paddingBlockStart: tok('space.lg') } }
+      { when: { $entry: 'body' }, railed: true, outer: { paddingBlock: tok('space.lg') }, inner: { borderBlockStart: tok('border.strong'), paddingBlockStart: tok('space.lg') } }
     );
 
     // The next step, on a solid field.
@@ -237,7 +245,7 @@ export const SERVICE_LAYOUT = collectionLayout(
       b.el(
         'cta-panel',
         'div',
-        { name: 'Next step panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.brand'), color: tok('color.on-brand') }, tablet: ONE_COLUMN, phone: ONE_COLUMN } },
+        { name: 'Next step panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, tablet: ONE_COLUMN, phone: ONE_COLUMN } },
         [
           b.text('cta-label', 'p', 'Next step', { name: 'Next step label', styles: { base: at(1, 3, { textStyle: tok('text.eyebrow') }) } }),
           b.text('cta-text', 'p', 'Tell us what you are making and what is in the way. A short brief is enough.', { name: 'Next step text', styles: { base: at(4, 8, { textStyle: tok('text.h2') }) } }),
@@ -246,8 +254,54 @@ export const SERVICE_LAYOUT = collectionLayout(
       )
     ]);
 
-    return [b.el('service', 'article', { name: 'Service' }, [opening, picture, ...rows, narrative, next, more(b, 'Start a project')])];
+    return [b.el('service', 'article', { name: 'Service' }, [opening, picture, ...rows, narrative, next, entryNav(b, 'Next service', 'Previous service')])];
   }
 );
 
-export const BRANDING_AGENCY_COLLECTION_LAYOUTS = [CASE_LAYOUT, SERVICE_LAYOUT];
+/**
+ * The work index: a ruled project index under a stepped lead. Each project is a row parted by a rule: its cover at about
+ * five twelfths of the width beside the words (the disciplines, the title, the excerpt, client, sector and
+ * year as mono facts, and a cue), the whole row one link to the project; on a phone the cover sits above the words.
+ */
+export const WORK_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'branding-agency-work',
+    name: 'Work index (Form & Signal)',
+    description: 'The index of projects: a stepped lead, then a ruled project index, each row a square-cornered cover beside the disciplines, the title, the excerpt, client, sector and year; the whole row is one link to the case study.',
+    tags: ['work', 'index', 'portfolio', 'case studies', 'branding'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) => {
+    const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0' } } }, [
+      // The disciplines are a list of values, so they read in sentence case rather than the marker face.
+      b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { textStyle: tok('text.small'), color: tok('color.brand') } }),
+      rowTitle(b, 'row-title', 'h2', 'text.h2'),
+      b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
+      rowFacts(b, 'row-facts', [rowFact(b, 'row-fact-client', 'Client', 'field.clientLabel'), rowFact(b, 'row-fact-sector', 'Sector', 'field.sector'), rowFact(b, 'row-fact-year', 'Year', 'field.year')]),
+      rowCue(b, 'row-link', 'View the project')
+    ]);
+    const picture = b.el('row-picture', 'div', { name: 'Cover', when: { $item: 'featuredImage' }, styles: { base: { width: '42%', flexShrink: 0 }, phone: { width: 'fill' } } }, [
+      b.image('row-image', { $item: 'featuredImage' }, { name: 'Cover', styles: { width: 'fill', aspectRatio: '4 / 3', objectFit: 'cover' } })
+    ]);
+    const row = b.el(
+      'row',
+      'article',
+      {
+        name: 'Project',
+        ...ROW_LINK,
+        styles: {
+          base: { layout: 'row', align: 'start', gap: tok('space.xl'), paddingBlock: tok('space.xl'), borderBlockEnd: tok('border.default') },
+          phone: { layout: 'stack', gap: tok('space.md') }
+        }
+      },
+      [picture, words]
+    );
+    return [
+      archiveLead(b, 'Selected projects, each a demonstration for a fictional client.', { filters: true }),
+      archiveList(b, 'Projects on this page', row)
+    ];
+  }
+);
+
+export const BRANDING_AGENCY_COLLECTION_LAYOUTS = [CASE_LAYOUT, SERVICE_LAYOUT, WORK_INDEX_LAYOUT];

@@ -266,5 +266,85 @@
         "target": "https://example.com/visit"
       }
     }
+  },
+  "five-steps": {
+    "props": {
+      "eyebrow": "Production process",
+      "heading": "Five gates from brief to delivery",
+      "lead": "Each gate ends with something you can approve. Work on the next one starts when you have.",
+      "steps": [
+        {
+          "icon": "clipboard-list",
+          "title": "Brief",
+          "description": "A call and a one-page brief: what the film is for, who watches it, where it plays. You provide the audience, the date that matters and who signs off."
+        },
+        {
+          "icon": "map-pin",
+          "title": "Pre-production",
+          "description": "Treatment, shot list, schedule, locations and permissions, agreed in writing before a day is booked. You provide access to people and places, and approval of the treatment."
+        },
+        {
+          "icon": "camera",
+          "title": "Shoot",
+          "description": "A small crew for one to three days, with the producer on set to keep the day to the plan. You provide someone who can make decisions on the day."
+        },
+        {
+          "icon": "scissors",
+          "title": "Post",
+          "description": "Rough cut, fine cut, then grade, mix and captions. Two rounds of notes on the rough cut and one on the fine cut, each as a single document. You provide consolidated notes by the agreed date."
+        },
+        {
+          "icon": "download",
+          "title": "Delivery",
+          "description": "Masters and cut-downs in the shapes you asked for, with captions, a poster frame and delivery notes. You provide final sign-off and where the files should go."
+        }
+      ],
+      "actionLabel": ""
+    }
+  },
+  "seven-steps": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Seven steps to a finished identity",
+      "lead": "",
+      "steps": [
+        {
+          "icon": "calendar",
+          "title": "Call",
+          "description": "Twenty minutes to hear what you need."
+        },
+        {
+          "icon": "clipboard-list",
+          "title": "Brief",
+          "description": "One page, agreed before anything is drawn."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Sketch",
+          "description": "Three directions on paper."
+        },
+        {
+          "icon": "palette",
+          "title": "Refine",
+          "description": "One direction, in colour."
+        },
+        {
+          "icon": "type",
+          "title": "Set",
+          "description": "Type, layout and the small print."
+        },
+        {
+          "icon": "ruler",
+          "title": "Proof",
+          "description": "A printed proof on the real stock."
+        },
+        {
+          "icon": "truck",
+          "title": "Deliver",
+          "description": "Files and prints, handed over together."
+        }
+      ],
+      "actionLabel": ""
+    }
   }
 }

@@ -311,6 +311,70 @@
       "layout": "grid"
     }
   },
+  "grid-long-categories": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Case studies",
+      "lead": "",
+      "count": 3,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Email and lifecycle, Search and content",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Paid social",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Analytics and reporting, Email and lifecycle",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "grid"
+    }
+  },
   "featured": {
     "props": {
       "eyebrow": "Work",
@@ -635,6 +699,72 @@
     "variants": {
       "layout": "text",
       "tone": "inverse"
+    }
+  },
+  "text-excerpt-only": {
+    "props": {
+      "eyebrow": "Services",
+      "heading": "What we do, and how",
+      "count": 3,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        }
+      ],
+      "showDate": false,
+      "showAuthor": false,
+      "showCategories": false
+    },
+    "variants": {
+      "layout": "text"
     }
   },
   "standard": {

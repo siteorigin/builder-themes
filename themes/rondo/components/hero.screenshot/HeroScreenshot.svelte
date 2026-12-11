@@ -1,10 +1,11 @@
 <script>
 	/**
-	 * Work-first hero: a display heading across the page, its copy and buttons stepped beside it (eight and four of
-	 * twelve columns by default, or the split the owner drags), over ONE wide picture of a selected project set on a
-	 * solid colour field, the picture running off the field's end and foot like a print slid into a board. The window
-	 * frame adds a hairline bar with the project's title in the marker face; the plain frame leaves it out. A mono
-	 * caption strip under a heavy rule closes the picture. The stacked layout runs the copy under the heading instead.
+	 * Work-first hero: a display heading across the page on a line of its own, then its copy and buttons on the row
+	 * beneath, stepped in to the end columns (from the fifth of twelve by default, or the step the owner drags), over
+	 * ONE wide picture of a selected project set on a solid colour field, the picture running off the field's end and
+	 * foot like a print slid into a board. The window frame adds a hairline bar with the project's title in the marker
+	 * face; the plain frame leaves it out. A caption strip under a heavy rule, a sentence in the small text style,
+	 * closes the picture. The stacked layout runs the copy flush under the heading instead of stepping it in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -101,7 +102,7 @@
 
 <style>
 	.hero {
-		padding-block: clamp(4.5rem, 3rem + 5vw, 8rem);
+		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
@@ -127,11 +128,11 @@
 		margin-inline: auto;
 	}
 
-	/* The Introduction part: the title over the copy on a phone, side by side from desktop up (a grid gutter apart,
-	   so its row gap is the one to change); as wide as its place until a maximum width narrows it. Its split is how
-	   many of twelve columns the title takes beside the copy from desktop up: the owner drags it between the two. */
+	/* The Introduction part: the title over the copy at every size (its row gap is the one to change); as wide as its
+	   place until a maximum width narrows it. Its split is how many of twelve columns the copy steps in under the
+	   title from desktop up: the owner drags it, and the copy takes the rest. */
 	.hero__intro {
-		--hero-split: 8;
+		--hero-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
@@ -153,10 +154,11 @@
 		min-width: 0;
 	}
 
-	/* The marker: a square in the brand colour (lime on a dark band) and a mono label. */
+	/* The marker: a square in the brand colour (lime on a dark band) and a mono label. The square sits level with the
+	   label's first line, so a label that wraps keeps it at its start rather than between its lines. */
 	.hero__eyebrow {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -171,6 +173,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.hero--tone-inverse) .hero__eyebrow::before {
@@ -185,12 +188,13 @@
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
-		text-wrap: balance;
+		/* Pretty rather than balanced: the lines run long across the span and only a lone last word is avoided. */
+		text-wrap: pretty;
 		overflow-wrap: anywhere;
 	}
 
 	.hero__lead {
-		max-width: 30em;
+		max-width: 34em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -228,8 +232,9 @@
 		object-fit: cover;
 	}
 
-	/* The Frame part: the solid field, in the brand colour (lime on a dark band). It pads only its start and top edges,
-	   so the picture runs off its end and foot. Its text is the field's own ink, whatever the section's tone. */
+	/* The Frame part: the solid field, in the theme's field colour where it has one, else the brand's (lime on a dark
+	   band). It pads only its start and top edges, so the picture runs off its end and foot. Its text is the field's own
+	   ink, whatever the section's tone. */
 	.hero__frame {
 		display: flex;
 		flex: 1 1 auto;
@@ -238,7 +243,7 @@
 		padding-block-start: var(--so-space-lg);
 		padding-inline-start: var(--so-space-lg);
 		border-radius: 0;
-		background: var(--so-color-brand);
+		background: var(--so-color-field, var(--so-color-brand));
 		color: var(--so-color-on-brand);
 		object-fit: inherit;
 		object-position: inherit;
@@ -283,27 +288,32 @@
 		background: var(--so-color-surface-alt);
 	}
 
-	/* The caption strip: mono, under a heavy rule, the project's note. */
+	/* The caption strip: the project's note under a heavy ink rule that runs the figure's full width, as every heavy
+	   rule in the theme does, the sentence in the small text style held to a readable measure by its end padding. The
+	   mono face stays with the frame's short label above the picture. */
 	.hero__caption {
 		flex: none;
-		max-width: 48em;
 		padding-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
+		padding-inline-end: max(0px, calc(100% - 34em));
+		border-block-start: 2px solid var(--so-color-text);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		text-wrap: pretty;
+		overflow-wrap: break-word;
 		color: var(--so-color-muted);
 	}
 	:where(.hero--tone-inverse) .hero__caption {
+		border-block-start-color: var(--so-color-on-inverse);
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 	}
 
 	/* From tablet up the introduction and the picture sit on the site's grid, each across all of it and on a row of
 	   its own until desktop, so a span chosen for either lands on the same columns as the sections around it and they
-	   still stack. The stacked layout steps its copy in to the far seven columns. */
+	   still stack. The copy steps in under the title to the far eight columns; the stacked layout runs it flush. */
 	@media (min-width: 768px) {
 		.hero__inner {
 			display: grid;
@@ -337,25 +347,31 @@
 		:where(.hero__frame) :global(.hero__media) {
 			aspect-ratio: 16 / 9;
 		}
-		:where(.hero--layout-centered) .hero__intro {
+		.hero__intro {
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.hero--layout-centered) .hero__title {
-			grid-column: 1 / -1;
+		.hero__copy {
+			grid-column: 5 / -1;
 		}
+		.hero__title,
+		.hero__copy:where(:only-child),
 		:where(.hero--layout-centered) .hero__copy {
-			grid-column: 6 / -1;
+			grid-column: 1 / -1;
 		}
 	}
 
-	/* From desktop the introduction lays out on the site's columns too: the title's share of twelve scaled to the
-	   site's column count and rounded, never all of it, and the copy across the rest (eight and four by default), both
-	   resting on the same line. With only one of them, or in the stacked layout, it takes the whole width (the copy
-	   stepped in). */
+	/* From desktop the introduction lays out on the site's columns too: the title across all of them but the last, on a
+	   line of its own, and the copy on the row beneath, stepped in by the split's share of twelve scaled to the site's
+	   column count and rounded (four by default, so it starts on the fifth), never all of it. The stacked layout runs
+	   the copy flush under the title. A shorter lead-in, as the header sits right above, and closer rows, so the
+	   picture reaches the first screen. */
 	@media (min-width: 1024px) {
+		.hero {
+			padding-block-start: var(--so-space-3xl);
+		}
 		.hero__inner {
-			row-gap: var(--so-space-3xl);
+			row-gap: var(--so-space-xl);
 		}
 		.hero__intro,
 		.hero__figure {
@@ -366,25 +382,20 @@
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			--hero-line: calc(var(--hero-span) + 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
-			align-items: end;
+			align-items: start;
 			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-md);
 		}
 		.hero__title {
-			grid-column: 1 / var(--hero-line);
+			grid-column: 1 / -2;
 		}
 		.hero__copy {
 			grid-column: var(--hero-line) / -1;
 		}
-		:where(.hero--layout-centered) .hero__title,
-		.hero__title:where(:only-child),
-		.hero__copy:where(:only-child) {
-			grid-column: 1 / -1;
-		}
+		/* Flush at the start, as wide as it would be stepped in. */
+		.hero__copy:where(:only-child),
 		:where(.hero--layout-centered) .hero__copy {
-			grid-column: 7 / -1;
-		}
-		.hero__title:where(:only-child) {
-			grid-column: 1 / calc(var(--hero-columns) - 1);
+			grid-column: 1 / calc(var(--hero-columns) - var(--hero-span) + 1);
 		}
 	}
 </style>

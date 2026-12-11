@@ -1,8 +1,11 @@
 <script>
 	/**
 	 * Process steps: oversize numerals in the brand colour under a heavy rule, each with its title and description, an
-	 * icon at the corner. From desktop they run in a row with every second step stepped down; the split layout keeps
-	 * them in a column beside the heading.
+	 * icon at the corner. From desktop they run in a row with every second step stepped down, four at most to a row
+	 * (five or six steps go three and three, so a description never runs a few words to a line). The split layout is a
+	 * ruled index instead: a heavy rule opens it and hairlines part the stages, each a mono count beside its title with
+	 * the description under it (no icon); from desktop the heading holds its column while the stages scroll past it,
+	 * and the button follows the last stage.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -56,7 +59,7 @@
 				{#each steps as step (step.id)}
 					<li class="steps__step">
 						<div class="steps__track">
-							<div class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></div>
+							<div class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} class="steps__icon" /></div>
 						</div>
 						<div class="steps__body">
 							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
@@ -234,27 +237,89 @@
 			margin-block-start: var(--so-space-md);
 		}
 
-		/* In a row: four steps across, each opened by its rule, the lower ones stepped down when there are many. */
+		/* In a row: up to four steps across, each opened by its rule, every second one stepped down. Five or six wrap
+		   three to a row, seven or more four to a row, each row a full step below the last. */
 		:where(.steps--layout-default) .steps__list {
 			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
 			grid-auto-flow: column;
-			gap: 0 var(--so-grid-gutter);
+			gap: var(--so-space-2xl) var(--so-grid-gutter);
+		}
+		.steps__list:where(.steps--layout-default .steps__list:has(> :nth-child(5))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-auto-flow: row;
+		}
+		.steps__list:where(.steps--layout-default .steps__list:has(> :nth-child(7))) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 		:where(.steps--layout-default) .steps__step:where(:nth-child(even)) {
 			margin-block-start: var(--so-space-xl);
 		}
+		/* Three to a row, the middle column is the one stepped down, so both rows make the same stair. */
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(5)):not(:has(> :nth-child(7))) > *) {
+			margin-block-start: 0;
+		}
+		.steps__step:where(.steps--layout-default .steps__list:has(> :nth-child(5)):not(:has(> :nth-child(7))) > :nth-child(3n + 2)) {
+			margin-block-start: var(--so-space-xl);
+		}
 
-		/* Split: the heading takes two fifths, the steps run down the rest, the button under the heading. */
+		/* Split: the heading takes two fifths and holds still under the header while the stages scroll past it; the
+		   stages run down the rest, the button under the last. */
 		:where(.steps--layout-split) .steps__inner {
 			display: grid;
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			grid-template-rows: auto 1fr;
 			align-items: start;
-			column-gap: var(--so-space-3xl);
+			gap: 0 var(--so-space-3xl);
+		}
+		:where(.steps--layout-split) .steps__intro {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+			grid-column: 1;
+			grid-row: 1 / span 2;
 		}
 		:where(.steps--layout-split) .steps__list {
-			grid-row: span 2 / span 2;
+			grid-column: 2;
+		}
+		:where(.steps--layout-split .steps__inner) :global(.steps__action) {
+			grid-column: 2;
+			margin-block-start: var(--so-space-xl);
+		}
+	}
+
+	/* Split, at every width: a ruled index. A heavy rule opens it, a hairline parts each stage from the next, and each
+	   stage is its count in the marker face beside its title, the description under the title. */
+	:where(.steps--layout-split) .steps__list {
+		gap: 0;
+		border-block-start: 2px solid currentColor;
+	}
+	:where(.steps--layout-split) .steps__step {
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
+		padding-block: var(--so-space-lg);
+		border-block-start: 0;
+	}
+	:where(.steps--layout-split) .steps__step:where(:not(:last-child)) {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	}
+	:where(.steps--layout-split) .steps__marker {
+		width: auto;
+		min-height: 0;
+	}
+	:where(.steps--layout-split) .steps__marker::before {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+	}
+	:where(.steps--layout-split .steps__marker) :global(.steps__icon) {
+		display: none;
+	}
+	@media print {
+		:where(.steps--layout-split) .steps__intro {
+			position: static;
 		}
 	}
 </style>

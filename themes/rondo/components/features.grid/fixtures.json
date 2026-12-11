@@ -593,5 +593,111 @@
         }
       }
     }
+  },
+  "pictures-two-columns": {
+    "props": {
+      "eyebrow": "Our work",
+      "heading": "Pictures in place of icons",
+      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and type specimens on a studio wall"
+          },
+          "title": "First workshop",
+          "description": "Half a day with a strategist, and a written brief.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          },
+          "title": "Identity",
+          "description": "Marks, type and colour drawn to the millimetre.",
+          "linkLabel": "See identities",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/kitchens"
+          }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Websites",
+          "description": "Layouts, type and a clean build, chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "two-columns"
+    }
+  },
+  "pictures-sticky-split": {
+    "props": {
+      "eyebrow": "Our work",
+      "heading": "Pictures in place of icons",
+      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and type specimens on a studio wall"
+          },
+          "title": "First workshop",
+          "description": "Half a day with a strategist, and a written brief.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          },
+          "title": "Identity",
+          "description": "Marks, type and colour drawn to the millimetre.",
+          "linkLabel": "See identities",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/kitchens"
+          }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Websites",
+          "description": "Layouts, type and a clean build, chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "sticky-split"
+    }
   }
 }

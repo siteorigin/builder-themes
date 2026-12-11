@@ -381,5 +381,70 @@
     "variants": {
       "layout": "split"
     }
+  },
+  "words": {
+    "props": {
+      "eyebrow": "How we keep score",
+      "heading": "What you can count on every month",
+      "lead": "",
+      "items": [
+        {
+          "value": "Monthly",
+          "unit": "",
+          "label": "Reporting call and one-page note",
+          "context": "Read aloud, so it has to make sense aloud"
+        },
+        {
+          "value": "Written",
+          "unit": "",
+          "label": "Baseline before any change",
+          "context": "So “better” has something to be better than"
+        },
+        {
+          "value": "Yours",
+          "unit": "",
+          "label": "Every account in your name",
+          "context": "Analytics, ads and email: you can leave with all of it"
+        }
+      ],
+      "note": ""
+    },
+    "variants": {
+      "layout": "three-columns"
+    }
+  },
+  "words-four": {
+    "props": {
+      "eyebrow": "",
+      "heading": "How a retainer runs",
+      "lead": "",
+      "items": [
+        {
+          "value": "Weekly",
+          "unit": "",
+          "label": "Check-in",
+          "context": "Thirty minutes, same day each week"
+        },
+        {
+          "value": "Monthly",
+          "unit": "",
+          "label": "Report",
+          "context": "One page, read aloud on a call"
+        },
+        {
+          "value": "Yearly",
+          "unit": "",
+          "label": "Plan review",
+          "context": "What to keep, stop and try"
+        },
+        {
+          "value": "12",
+          "unit": "weeks",
+          "label": "Notice to leave",
+          "context": "With every account handed over"
+        }
+      ],
+      "note": ""
+    }
   }
 }

@@ -1,9 +1,11 @@
 <script>
 	/**
-	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, each across whole
-	 * columns of the site's grid (five and seven of twelve by default, or the split the owner drags), so its edges meet
-	 * the sections around it; stacked on smaller screens with the picture last. The media-start layout puts the picture
-	 * first.
+	 * Split hero, Rondo's graphic statement: the heading runs across the page, then the picture (on a solid field it
+	 * steps off) and the copy sit side by side beneath it, across whole columns of the site's grid (the copy five of
+	 * twelve by default, or the split the owner drags), with the copy one step lower than the picture's top edge.
+	 * Stacked on smaller screens with the picture last. The media-start layout puts the picture at the start.
+	 * With no picture the statement stands alone and the copy steps in under the heading; the editor still shows the
+	 * empty picture slot in Edit so it can be chosen.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -29,6 +31,7 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing,
 		class: className = ''
 	} = $props();
 
@@ -37,6 +40,8 @@
 	// yet is left out of the published site, so it does not count.
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
+	// The picture slot: drawn when there is a picture, and in the editor's Edit view so an empty one can be selected.
+	const showFigure = $derived(has(image) || so_editing === true);
 </script>
 
 <section
@@ -62,21 +67,26 @@
 						data-appear={headingEntrance === 'words' ? 'words' : undefined}
 					>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if hasActions}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+				{#if has(lead) || hasActions}
+					<!-- The standfirst and buttons, which step down beside the picture. -->
+					<div class="hero__copy">
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if hasActions}
+							<div class={['hero__actions', so_o?.actions]}>
+								{#if has(primaryLabel)}
+									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
+								{/if}
+								{#if has(secondaryLabel)}
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+								{/if}
+							</div>
 						{/if}
 					</div>
 				{/if}
 			</div>
 		{/if}
-		<!-- With no picture set the hero is its statement alone: no empty frame, no field behind nothing. -->
-		{#if has(image)}
+		<!-- With no picture set the published hero is its statement alone: no empty frame, no field behind nothing. -->
+		{#if showFigure}
 		<figure class={['hero__figure', so_o?.figure]}>
 			<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
 			     up (the default split), capped by the 1200px container, and the whole width below. Written out as it
@@ -125,10 +135,10 @@
 		width: 100%;
 	}
 
-	/* The marker: a lime square and a mono label, the one mark of the second colour. */
+	/* The marker: a square in the action colour and a mono label. A label that wraps keeps its square on its first line. */
 	.hero__eyebrow {
 		display: inline-flex;
-		align-items: center;
+		align-items: start;
 		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -143,6 +153,7 @@
 		flex: none;
 		width: 0.85em;
 		height: 0.85em;
+		margin-block-start: calc((var(--so-text-eyebrow-line-height) * 1em - 0.85em) / 2);
 		background: var(--so-color-brand);
 	}
 	:where(.hero--tone-inverse) .hero__eyebrow::before {
@@ -156,12 +167,21 @@
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
-		text-wrap: balance;
+		/* Pretty, not balanced: the lines run long across the span, as the signature line should. */
+		text-wrap: pretty;
 		overflow-wrap: break-word;
 	}
 
+	.hero__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-md);
+		width: 100%;
+		margin-block-start: var(--so-space-md);
+	}
+
 	.hero__lead {
-		margin-block-start: var(--so-space-xs);
 		max-width: 34rem;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -182,7 +202,7 @@
 		align-items: stretch;
 		gap: var(--so-space-sm);
 		width: 100%;
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-xs);
 	}
 	:where(.hero__actions) :global(.hero__primary),
 	:where(.hero__actions) :global(.hero__secondary) {
@@ -191,6 +211,8 @@
 
 	/* The Image container part: the picture on a solid field it steps off, like a print laid on a coloured board. */
 	.hero__figure {
+		/* How far the solid field steps off the picture: a little on a phone, where the page's gutter is narrow. */
+		--hero-offset: var(--so-space-xs);
 		position: relative;
 		width: 100%;
 		max-width: 100%;
@@ -201,16 +223,16 @@
 	.hero__figure::before {
 		content: '';
 		position: absolute;
-		inset-block: var(--so-space-md) calc(var(--so-space-md) * -1);
-		inset-inline: calc(var(--so-space-md) * -1) var(--so-space-md);
+		inset-block: var(--hero-offset) calc(var(--hero-offset) * -1);
+		inset-inline: calc(var(--hero-offset) * -1) var(--hero-offset);
 		z-index: -1;
-		background: var(--so-color-brand);
+		background: var(--so-color-field, var(--so-color-brand));
 	}
 	:where(.hero--tone-inverse) .hero__figure::before {
 		background: var(--so-color-accent);
 	}
 	:where(.hero--layout-media-start) .hero__figure::before {
-		inset-inline: var(--so-space-md) calc(var(--so-space-md) * -1);
+		inset-inline: var(--hero-offset) calc(var(--hero-offset) * -1);
 	}
 	:where(.hero__figure) :global(.hero__media) {
 		width: 100%;
@@ -224,6 +246,19 @@
 	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
 		background: var(--so-color-surface-alt);
 	}
+	/* Below desktop the field steps off inside the column, so the page's edge stays a straight line: the picture gives
+	   up the offset at its end and foot, and the field fills from the offset to the corner. */
+	@media (max-width: 1023.98px) {
+		.hero__figure {
+			padding-block-end: var(--hero-offset);
+			padding-inline-end: var(--hero-offset);
+		}
+		.hero__figure::before,
+		:where(.hero--layout-media-start) .hero__figure::before {
+			inset-block: var(--hero-offset) 0;
+			inset-inline: var(--hero-offset) 0;
+		}
+	}
 	/* A picture that is still its placeholder keeps its own tint: the field behind would only repeat it. */
 	.hero__figure:where(:has(.so-img--placeholder))::before {
 		display: none;
@@ -235,7 +270,7 @@
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-3xl);
+			row-gap: var(--so-space-2xl);
 		}
 		.hero__content {
 			grid-row: 1;
@@ -250,8 +285,7 @@
 			grid-column: 1 / -1;
 		}
 		/* The standfirst and buttons step in from the edge. */
-		.hero__lead,
-		.hero__actions {
+		.hero__copy {
 			grid-column: 6 / -1;
 		}
 		.hero__figure {
@@ -272,35 +306,70 @@
 		}
 	}
 
-	/* From desktop the statement runs across ten columns, the standfirst and buttons take the copy's share of the
-	   twelve at the far edge, and the picture steps the other way: it starts at the second column, or ends at the
-	   eleventh in the media-start layout, which also moves the standfirst to the start. */
+	/* From desktop the statement runs across the page, then the picture and the copy share the row beneath it: the
+	   copy takes its share of the twelve columns (five by default) and starts one step below the picture's top edge,
+	   so the page descends heading, picture, copy. The default layout puts the picture at the end, media-start at the
+	   start; either way its solid field steps toward the copy, inside the page's edges. The content subgrids the
+	   rows too, so the copy can sit in the picture's row. */
 	@media (min-width: 1024px) {
 		.hero__inner {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			grid-template-rows: auto auto auto;
+			row-gap: 0;
+		}
+		/* The header sits right above: a shorter lead-in, so the picture and the actions reach the first screen. */
+		.hero {
+			padding-block-start: var(--so-space-3xl);
+		}
+		.hero__content {
+			grid-row: 1 / -1;
+			grid-template-rows: subgrid;
+			row-gap: 0;
+		}
+		.hero__eyebrow {
+			grid-row: 1;
 		}
 		.hero__heading {
-			grid-column: 1 / calc(var(--hero-columns) - 1);
+			grid-row: 2;
+			grid-column: 1 / -2;
+			margin-block-start: var(--so-space-sm);
 		}
-		.hero__lead,
-		.hero__actions {
-			grid-column: var(--hero-line) / -1;
+		.hero__copy {
+			grid-row: 3;
+			grid-column: 1 / calc(var(--hero-span) + 1);
+			margin-block-start: calc(var(--so-space-xl) + var(--so-space-2xl));
 		}
 		.hero__figure {
-			grid-column: 1 / calc(var(--hero-columns) - 1);
+			--hero-offset: var(--so-space-md);
+			grid-row: 3;
+			grid-column: calc(var(--hero-span) + 1) / -1;
+			margin-block-start: var(--so-space-xl);
+			/* The field behind steps toward the copy: out past the start edge, short of the end. */
 		}
-		:where(.hero--layout-media-start) .hero__lead,
-		:where(.hero--layout-media-start) .hero__actions {
-			grid-column: 1 / calc(var(--hero-span) + 1);
+		/* Clear of the field that steps off the picture toward the copy. */
+		.hero__copy {
+			padding-inline-end: var(--so-space-md);
+		}
+		:where(.hero--layout-media-start) .hero__copy {
+			grid-column: var(--hero-line) / -1;
+			padding-inline: var(--so-space-md) 0;
 		}
 		:where(.hero--layout-media-start) .hero__figure {
-			grid-column: 2 / -1;
+			grid-column: 1 / var(--hero-line);
+		}
+		/* No picture: the copy steps in under the heading from the far edge, as on a tablet. */
+		:where(.hero__content:only-child) .hero__copy {
+			grid-column: var(--hero-line) / -1;
+			padding-inline: 0;
+			margin-block-start: var(--so-space-xl);
 		}
 		.hero__figure:where(:only-child) {
+			grid-row: 1 / -1;
 			grid-column: 1 / -1;
+			margin-block-start: 0;
 			justify-self: center;
 			width: min(100%, var(--so-container-reading));
 		}
