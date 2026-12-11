@@ -26,7 +26,8 @@
  *   `contacts` and `faqs` records they mirror.
  *
  * Dates are all `demoDate(n)` days from the demo anchor (kits/dates.ts). The Events archive lists upcoming events only,
- * which is worked out when the site is generated (`archiveDates`): the past event keeps its own page.
+ * which is worked out when the site is generated (`archiveDates`): the past event keeps its own page, which says it
+ * has taken place because its `past` field is ticked (the owner ticks it; nothing is worked out from the date).
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -295,15 +296,23 @@ const events: KitCollection = {
       audience: { type: 'string', label: 'Who it is for' },
       registration: { type: 'string', label: 'Taking part' },
       // Optional: an owner's real registration page. Without one the event page shows no button, and says so above.
-      destination: { type: 'link', label: 'Registration link' }
+      destination: { type: 'link', label: 'Registration link' },
+      // Ticked once the event is over: its page then says so beside the date and leads to the events still to come
+      // instead of the ways to take part. Nothing works this out on its own (a published site is not re-dated).
+      past: {
+        type: 'boolean',
+        label: 'Has taken place',
+        description: 'Tick once the event is over: its page then says so and points to the events still to come. Republish the site after ticking it.',
+        default: false
+      }
     },
     // Both are evaluated when the site is generated: the index lists events dated today or later, soonest first, and an
     // event that has passed drops off the list while keeping its own page. Change `show` to "past" for a record of them.
     archiveSort: { field: 'field.starts', direction: 'asc' },
-    archiveDates: { field: 'field.starts', show: 'upcoming' },
-    archivePreset: { layout: 'text', show: { excerpt: true, date: true, author: false, categories: true, readMore: false } }
+    archiveDates: { field: 'field.starts', show: 'upcoming' }
   },
   entryLayout: 'community-faith-event',
+  archiveLayout: 'community-faith-events',
   inMenu: true,
   entries: [
     entry({
@@ -319,7 +328,7 @@ const events: KitCollection = {
         ends: demoDateTime(6, '20:30'),
         place: `${ADDRESS}, main hall`,
         audience: 'Everyone. Children are welcome with a parent or carer.',
-        registration: 'No registration needed. Just come along.'
+        registration: 'Free, and no registration needed: just come along.'
       },
       body: paragraphs(
         'Bring one dish to share, as big or as small as suits you. We provide plates, cutlery, tea and a long table.',
@@ -339,9 +348,7 @@ const events: KitCollection = {
         ends: demoDateTime(29, '12:00'),
         place: 'Cedar Garden, behind Cedar Hall',
         audience: 'Anyone who would like to help. Children are welcome with an adult.',
-        registration: 'Please tell us you are coming so that we bring enough tools and tea.',
-        // The kit's own Contact page stands in for a registration provider until the owner adds one.
-        destination: pageLink('contact')
+        registration: 'Free. Please tell us you are coming, so that we bring enough tools and tea.'
       },
       body: paragraphs(
         'We will weed the beds, prune the herbs and plan what to plant in spring. Tools and gloves are provided, and there is tea at the end.',
@@ -361,7 +368,7 @@ const events: KitCollection = {
         ends: demoDateTime(37, '10:30'),
         place: `${ADDRESS}, entrance hall`,
         audience: 'Anyone new to Cedar Community, or thinking about coming.',
-        registration: 'No registration needed. Just come along.'
+        registration: 'Free, and no registration needed: just come along.'
       },
       body: 'Arrive a little early, meet a welcomer and have a look around before the weekly gathering begins. Stay for the gathering if you like, or leave afterwards.'
     }),
@@ -371,15 +378,16 @@ const events: KitCollection = {
       publishedAt: demoDate(-35),
       draft: false,
       terms: { categories: ['social'] },
-      excerpt: 'A shared lunch for neighbours in the hall. This event has taken place.',
+      excerpt: 'A shared lunch for neighbours in the hall, with soup, bread and a long table.',
       values: {
         starts: demoDateTime(-35, '12:30'),
         ends: demoDateTime(-35, '14:30'),
         place: `${ADDRESS}, main hall`,
         audience: 'Everyone',
-        registration: 'No registration was needed.'
+        registration: 'No registration was needed.',
+        past: true
       },
-      body: 'This event has taken place. The next community lunch will be added to the events list when the date is set.'
+      body: 'The next community lunch will be added to the events list when the date is set.'
     })
   ]
 };

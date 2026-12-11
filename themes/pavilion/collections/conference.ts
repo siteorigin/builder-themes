@@ -9,120 +9,113 @@
  * (docs/builder-gaps.md, "Reverse relations in entry layouts").
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
+import { TAP_TARGET, action, agendaIntro, agendaList, entryBody, entryOpening, entryReturn, linkedTitle, phoneOrder } from './dated';
 
 /** Dates and times use tabular numerals (BRIEF.md). */
 const TABULAR = 'font-variant-numeric: tabular-nums';
 
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
-const wide = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
 
-/** The track groupings' links, as the programme offers them: the sessions' archive of one track (BRIEF: routes, not a filter UI). */
+/** The programme, and one track's sessions (the sessions' archive of one track). */
+const PROGRAMME = { type: 'collection', target: '@collection:sessions' } as const;
 const trackLink = (term: string) => ({ type: 'collection', target: '@collection:sessions', term: { taxonomy: 'categories', id: term } }) as const;
 
-/** The session's practical facts as one ruled panel: a hairline between rows, a row hidden while its field is empty. */
-function factsPanel(b: ContentBuilder, prefix: string, read: (field: string) => { $entry: string } | { $item: string }): string {
-  const row = (key: string, label: string, field: string, rich = false) =>
-    b.el(`${prefix}-${key}`, 'div', { name: label, collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: tok('space.2xs'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md'), background: tok('color.surface') } }, when: read(field) as never }, [
-      b.text(`${prefix}-${key}-label`, 'span', label, { name: `${label} label`, styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'flex: 0 0 7rem' } }),
-      rich
-        ? b.rich(`${prefix}-${key}-value`, read(`${field}.links`) as never, { name: `${label} value`, styles: { customCss: 'flex: 1 1 14rem; min-width: 0' } })
-        : b.text(`${prefix}-${key}-value`, 'span', read(field) as never, { name: `${label} value`, datetime: field === 'field.start' ? (read(field) as never) : undefined, styles: { customCss: `flex: 1 1 14rem; min-width: 0; ${TABULAR}` } })
-    ]);
-  // The hairlines are the panel's ground showing through a one-pixel gap, so a hidden row leaves no doubled rule.
-  return b.el(`${prefix}-panel`, 'div', { name: 'Session facts', styles: { base: { background: tok('color.border'), border: tok('border.default'), radius: tok('radius.md'), customCss: 'display: grid; gap: 1px; overflow: hidden' } } }, [
-    row('when', 'When', 'field.start'),
-    row('length', 'Length', 'field.duration'),
-    row('room', 'Room', 'field.room'),
-    row('track', 'Track', 'categories'),
-    row('speakers', 'Speakers', 'field.speakers', true)
-  ]);
-}
+/** The forum's time zone, said once beside every time (the sessions' times are stored in it). */
+const ZONE = 'Central European Time (CET)';
 
-/** One session: the track, title and summary in a band, the facts in a ruled panel, the description, and the next steps. */
+/**
+ * One session: the way back to the programme, the track and title, and beside them when, in which time zone, how
+ * long, which room and who speaks (each speaker a link) in a ruled panel, with Register and the venue directly under
+ * it; then the description, and a way back to the whole programme.
+ */
 const SESSION_LAYOUT = collectionLayout(
   {
     id: 'conference-session',
     name: 'Conference session',
-    description: 'A session of a programme: its track, title and summary, a ruled panel of when, how long, which room and who speaks (each speaker a link), a Register action and a way back to the programme, then the description.',
+    description: 'A session of a programme: the way back to the programme, its track and title, and beside them a ruled panel of when (with the time zone), how long, which room and who speaks (each speaker a link) with the registration details and the venue under it; then the description, and a way back to the whole programme.',
     tags: ['conference', 'session', 'talk', 'programme', 'agenda', 'event'],
     target: 'entry',
     kind: 'structured'
   },
-  (b) => {
-    const band = b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text') } } }, [
-      b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
-        b.text('track', 'p', { $entry: 'categories' }, { name: 'Track', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-        b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } })
-      ])
-    ]);
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
-        factsPanel(b, 'facts', (field) => ({ $entry: field })),
-        b.text('zone', 'p', 'All times are Central European Time.', { name: 'Time zone', styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'margin-block-start: calc(-1 * var(--so-space-md))' } }),
-        // The next steps follow the facts, before the description: a visitor who has the time and room can act at once.
-        b.el('actions', 'div', { name: 'Actions', styles: { base: { layout: 'row', wrap: true, gap: tok('space.md') } } }, [
-          b.link('register', { type: 'page', target: '@page:register' }, 'Register', 'primary', { name: 'Register' }),
-          b.link('programme', { type: 'collection', target: '@collection:sessions' }, 'Back to the programme', 'secondary', { name: 'Programme' })
-        ]),
-        b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.md') } }),
-        b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } })
-      ])
-    ]);
-    return [b.el('article', 'article', { name: 'Session' }, [band, content])];
-  }
+  (b) => [
+    b.el('article', 'article', { name: 'Session' }, [
+      entryOpening(b, {
+        back: { label: 'Programme', link: PROGRAMME },
+        eyebrow: { $entry: 'categories' },
+        factsName: 'Session details',
+        facts: [
+          { label: 'Starts', field: 'field.start', kind: 'time', suffix: 'CET' },
+          { label: 'Length', field: 'field.duration' },
+          { label: 'Room', field: 'field.room' },
+          { label: 'Speakers', field: 'field.speakers', kind: 'rich' }
+        ],
+        // The forum's Register page says honestly whether ticketing is open yet, so the action promises details, not a
+        // ticket. It is the header's Register under another name, so it is outlined: the header's stays the one filled
+        // action on the page. The venue is a quieter link beside it.
+        actions: [
+          action(b, 'register', pageLink('register'), 'Registration details', 'secondary', { name: 'Registration details' }),
+          b.link('venue', pageLink('venue'), 'Venue and travel', 'link', { name: 'Venue and travel', styles: { fontWeight: 650, customCss: TAP_TARGET } })
+        ],
+        note: 'Check the Register page for ticketing updates.'
+      }),
+      entryBody(b),
+      // Not previous and next: the Builder orders sessions of one day by title, not by time, so the way on is the
+      // programme itself, which is in time order.
+      entryReturn(b, 'Every session, in time order', 'Full programme', PROGRAMME)
+    ])
+  ]
 );
 
 /**
- * The programme: the sessions in time order (the collection sorts them by start), each a ruled row with its time,
- * linked title, speakers, track and room. Day grouping is not offered by a loop over the archive, so every row carries
- * its full date and time, and the track links above the list are archives of one track.
+ * The programme: every session in time order (the collection sorts them by start), as an agenda. The Builder draws
+ * the page's heading (Programme, or the track's name on a track's page); under it a line of introduction with the
+ * time zone and the routes to each track, then one ruled list. Each row's rail carries the start written out and the
+ * room and length; beside it the track, the linked title, the speakers and the summary. A loop over the archive
+ * cannot group by day, so every row carries its full date.
  */
 const PROGRAMME_LAYOUT = collectionLayout(
   {
     id: 'conference-programme',
     name: 'Conference programme',
-    description: 'The programme: a header with the dates, time zone and links to each track, then every session in time order as a ruled row with its date and time, title, speakers, track and room.',
+    description: 'The programme: a line with the time zone and links to each track, then every session in time order in one ruled list, each row with its date, time, room and length on a rail down the start edge and its track, linked title, speakers and summary beside them.',
     tags: ['conference', 'programme', 'agenda', 'schedule', 'sessions'],
     target: 'archive',
     kind: 'structured'
   },
   (b) => {
-    const band = b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text') } } }, [
-      b.el('header-column', 'div', { name: 'Header column', styles: { base: wide({ gap: tok('space.md') }) } }, [
-        b.text('eyebrow', 'p', 'Both days', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-        b.text('title', 'h2', 'Two days of sessions', { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-        b.text('lead', 'p', 'Every session in time order. All times are Central European Time. Choose a session for its room, its speakers and what it covers.', { name: 'Introduction', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } }),
-        b.el('tracks', 'nav', { name: 'Tracks', ariaLabel: 'Sessions by track', styles: { base: { layout: 'row', wrap: true, gap: tok('space.md') } } }, [
-          b.link('all', { type: 'collection', target: '@collection:sessions' }, 'All sessions', 'secondary', { name: 'All sessions' }),
-          b.link('track-practice', trackLink('community-practice'), 'Community practice', 'secondary', { name: 'Community practice' }),
-          b.link('track-spaces', trackLink('shared-spaces'), 'Shared spaces', 'secondary', { name: 'Shared spaces' })
-        ])
-      ])
+    const route = (id: string, link: unknown, label: string) =>
+      b.link(id, link as never, label, 'link', { name: label, styles: { fontWeight: 650, customCss: TAP_TARGET } });
+    // The page's own heading names what is listed (Programme, or a track); these are the ways to narrow or widen it.
+    const routes = b.el('tracks', 'nav', { name: 'Tracks', ariaLabel: 'Browse by track', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.lg'), rowGap: 0 } } }, [
+      b.text('tracks-label', 'span', 'Browse by track:', { name: 'Tracks label', styles: { base: { textStyle: tok('text.small'), color: tok('color.muted'), fontWeight: 650 }, phone: { customCss: 'flex: 1 1 100%' } } }),
+      route('track-practice', trackLink('community-practice'), 'Community practice'),
+      route('track-spaces', trackLink('shared-spaces'), 'Shared spaces'),
+      route('all', PROGRAMME, 'Full programme')
     ]);
-    const meta = (id: string, field: string, label: string, extra: Record<string, unknown> = {}) =>
-      b.text(id, 'span', { $item: field }, { name: label, when: { $item: field }, styles: { textStyle: tok('text.small'), color: tok('color.muted'), ...extra } });
-    const row = b.el('row', 'article', { name: 'Session', styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') } } }, [
-      b.text('when', 'p', { $item: 'field.start' }, { name: 'Date and time', datetime: { $item: 'field.start' }, when: { $item: 'field.start' }, styles: { textStyle: tok('text.small'), color: tok('color.brand'), customCss: `font-weight: 650; ${TABULAR}` } }),
-      b.link('open', { $item: 'entryLink' }, { $item: 'title' }, 'link', { name: 'Session title', styles: { textStyle: tok('text.h3'), customCss: 'min-height: 44px; display: inline-flex; align-items: center' } }),
-      b.el('speakers-line', 'p', { name: 'Speakers', collapseEmpty: true, when: { $item: 'field.speakers' }, styles: { base: { layout: 'row', wrap: true, gap: tok('space.xs') } } }, [
-        meta('speakers', 'field.speakers', 'Speakers', { color: tok('color.text') })
-      ]),
-      b.el('detail', 'p', { name: 'Track, room and length', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md') } } }, [
-        meta('track', 'categories', 'Track'),
-        meta('room', 'field.room', 'Room'),
-        meta('length', 'field.duration', 'Length')
-      ]),
-      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } })
-    ]);
-    const loop = b.repeat('rows', 'unused', [row], { name: 'Sessions' });
-    (b.nodes[loop] as unknown as { list: unknown }).list = { $archive: true };
-    const list = b.el('list', 'div', { name: 'Sessions', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('list-column', 'div', { name: 'List column', styles: { base: wide({ gap: 0 }) } }, [loop])
-    ]);
-    return [b.el('programme', 'div', { name: 'Programme' }, [band, list])];
+    const meta = (id: string, field: string, label: string) =>
+      b.text(id, 'span', { $item: field }, { name: label, when: { $item: field }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
+    return [
+      agendaIntro(b, `In time order across both days. All times are ${ZONE}.`, [routes]),
+      agendaList(b, {
+        name: 'Sessions',
+        rail: [
+          b.text('when', 'p', { $item: 'field.start' }, { name: 'Starts', datetime: { $item: 'field.start' }, when: { $item: 'field.start' }, styles: { base: { fontWeight: 650, color: tok('color.text'), customCss: TABULAR }, ...phoneOrder(1, true) } }),
+          // Room and length stay together as one part, so a phone row never strands a duration on its own line.
+          b.el('where', 'p', { name: 'Room and length', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md') }, ...phoneOrder(5) } }, [
+            meta('room', 'field.room', 'Room'),
+            meta('length', 'field.duration', 'Length')
+          ])
+        ],
+        entry: [
+          b.text('track', 'p', { $item: 'categories' }, { name: 'Track', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(4) } }),
+          linkedTitle(b, 'title', 2),
+          b.text('speakers', 'p', { $item: 'field.speakers' }, { name: 'Speakers', when: { $item: 'field.speakers' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.text'), fontWeight: 650 }, ...phoneOrder(3, true) } }),
+          b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(7, true) } })
+        ]
+      })
+    ];
   }
 );
 

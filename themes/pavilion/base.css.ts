@@ -140,6 +140,10 @@ p { text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; }
+/* A heading that is one link (an entry's title in a list) gives it the house's 44px touch area, without moving the line. */
+:where(h1, h2, h3, h4, h5, h6) > a:only-child { padding-block: max(1px, (46px - 1lh) / 2); }
+/* So do the linked names in a summary list's value (a session's speakers), each its own 44px box. */
+:where(dd > .so-rich) a { display: inline-flex; align-items: center; min-height: 44px; }
 /* A phone number or email address keeps its own order inside right-to-left text: what the link says decides which
    way it runs, so "+1 555 0134" reads left to right while an Arabic "Call us" still reads right to left. */
 a:is([href^='tel:' i], [href^='mailto:' i]) { unicode-bidi: plaintext; }
@@ -293,7 +297,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
+  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and

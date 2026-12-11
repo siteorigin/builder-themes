@@ -5,7 +5,7 @@
  *
  * Route plan
  *   /                          Home (kit page): hero, facts panel, programme highlights, tracks, speakers, venue, FAQs, closing band
- *   /programme/                the sessions collection's index (conference-programme), upcoming sessions by start time
+ *   /programme/                the sessions collection's index (conference-programme), every session by start time
  *   /programme/<slug>/         a session (conference-session): facts panel, speaker links, description, Register
  *   /programme/category/<id>/  one track's sessions (the same layout; the term archive of "categories")
  *   /speakers/                 the speakers collection's index (conference-speakers)
@@ -15,9 +15,9 @@
  *   /contact/                  Contact (kit page): details and a form that says it is not connected
  * Collections own /programme/ and /speakers/, so no kit page claims either.
  *
- * Dates are all counted from the demo anchor (dates.ts). The programme's upcoming filter (`archiveDates`) is evaluated
- * when the site is generated: a published site keeps that day's list until it is published again, so after the forum
- * the owner replaces the sessions (nothing here is a scheduling feature). A session's day is its `start` date-time;
+ * Dates are all counted from the demo anchor (dates.ts). The programme lists every session of both days, so a site
+ * republished during the forum still shows the whole programme; after the forum the owner replaces the sessions
+ * (nothing here is a scheduling feature). A session's day is its `start` date-time;
  * its entry date (`publishedAt`) is the same day, because a collection feed shows an entry's own date and cannot read a
  * date field (docs/builder-gaps.md): change both together.
  *
@@ -495,10 +495,8 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             room: { type: 'string', label: 'Room' },
             speakers: { type: 'reference', collection: 'speakers', multiple: true, label: 'Speakers' }
           },
-          // Time order, and only upcoming sessions: worked out when the site is generated (a published site keeps that
-          // day's list until it is published again).
+          // Time order, every session of both days: a programme republished on day two still shows day one.
           archiveSort: { field: 'field.start', direction: 'asc' },
-          archiveDates: { field: 'field.start', show: 'upcoming' },
           termArchives: true,
           authorArchives: false,
           rss: false,
@@ -590,7 +588,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             excerpt: 'How to build partnerships with local organisations that help fund and fill a shared space.',
             body: [
               'Elena explains how a cooperative builds partnerships that bring in both funding and regular users, and what both sides expect from each other.',
-              'The forum closes straight after this session, at 16:30.'
+              'It is the last session of the programme; the forum’s hours run to 16:30 that day.'
             ]
           })
         ]
