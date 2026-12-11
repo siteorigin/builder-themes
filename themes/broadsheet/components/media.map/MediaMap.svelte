@@ -194,15 +194,87 @@
 	}
 	/*
 	 * On the ink ground the plate keeps an edge a reader can see: one hairline of the paper colour mixed into the ink,
-	 * past 3:1 against the band, and the pin's disc turns to the paper colour with the pin in ink. The focus ring, in
-	 * the full paper colour and set inside the edge, stays apart from it.
+	 * past 3:1 against the band. The focus ring, in the full paper colour and set inside the edge, stays apart from it.
 	 */
 	:where(.map-section--tone-inverse .map-section__figure) :global(.so-map__frame) {
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 44%, var(--so-color-inverse)) !important;
 	}
-	:where(.map-section--tone-inverse .map-section__figure) :global(.so-map__icon) {
-		background-color: var(--so-color-on-inverse) !important;
-		color: var(--so-color-inverse) !important;
+
+	/*
+	 * Held back until a reader asks (REVIEW.md D55): no pin on the drawn plan, but Show map as a button in the theme's
+	 * ink at the plate's foot, with the line saying where the map loads from beside it, as a newspaper holds back what
+	 * another site would load. The place's name stays in the button for a screen reader; on the page the address under
+	 * the plate names it. Printed, the runtime's own rules leave the name alone.
+	 */
+	:where(.map-section__figure) {
+		--map-mark: var(--so-color-text);
+		--map-mark-on: var(--so-color-background);
+		--map-mark-hover: var(--so-color-brand);
+		--map-mark-hover-on: var(--so-color-on-brand);
+	}
+	:where(.map-section--tone-inverse .map-section__figure) {
+		--map-mark: var(--so-color-on-inverse);
+		--map-mark-on: var(--so-color-inverse);
+		--map-mark-hover: var(--so-color-accent);
+		--map-mark-hover-on: var(--so-color-inverse);
+	}
+	:where(.map-section__figure) :global(.so-map__icon) {
+		display: none !important;
+	}
+	@media screen {
+		:where(.map-section__figure) :global(.so-map__show) {
+			flex-direction: row !important;
+			flex-wrap: wrap !important;
+			align-items: center !important;
+			align-content: flex-end !important;
+			justify-content: flex-start !important;
+			gap: var(--so-space-md) !important;
+			padding: var(--so-space-lg) !important;
+			text-align: start !important;
+		}
+		:where(.map-section__figure) :global(.so-map__title) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		:where(.map-section__figure) :global(.so-map__label) {
+		display: inline-flex !important;
+			align-items: center;
+			min-height: 44px;
+			padding-inline: var(--so-space-md);
+			border-radius: var(--so-radius-button);
+			background-color: var(--map-mark);
+			color: var(--map-mark-on) !important;
+			font-family: var(--so-text-button-family);
+			font-size: var(--so-text-button-size);
+			line-height: var(--so-text-button-line-height);
+			font-weight: var(--so-text-button-weight) !important;
+			letter-spacing: var(--so-text-button-tracking);
+			text-transform: var(--so-text-button-transform, none);
+		}
+		:where(.map-section__figure) :global(.so-map__note) {
+			font-size: var(--so-text-small-size) !important;
+			line-height: var(--so-text-small-line-height);
+			opacity: 1 !important;
+			color: var(--map-quiet, var(--so-color-muted));
+		}
+		:where(.map-section--tone-inverse .map-section__figure) :global(.so-map__note) {
+			--map-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		}
+	}
+	@media (hover: hover) {
+		:where(.map-section__figure) :global(.so-map__label:where(button:hover *)) {
+			background-color: var(--map-mark-hover);
+			color: var(--map-mark-hover-on) !important;
+		}
+	}
+	@media (forced-colors: active) {
+		:where(.map-section__figure) :global(.so-map__label) {
+			border: 1px solid ButtonText;
+		}
 	}
 	/* Broadsheet has no motion: each ring is there the moment its control takes focus. */
 	:where(.map-section__figure) :global(.so-map__show),

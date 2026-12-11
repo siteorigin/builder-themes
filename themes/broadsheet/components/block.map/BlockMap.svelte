@@ -108,18 +108,38 @@
 	:where(.map-block) :global(.so-map__frame.so-map__frame.so-map__frame)::before {
 		max-block-size: min(24rem, var(--so-container-reading));
 	}
-	/* Narrow, the pin and the words to press stack at the frame's start, a gutter inside its edge; the whole frame is
-	   still the button, on the frame's own corners. */
+	/*
+	 * Held back until a reader asks (REVIEW.md D55): no pin on the plan, but the place's name, then Show map as a button
+	 * in the theme's ink with the line saying where the map loads from beside it, at the frame's foot, as a newspaper
+	 * holds back what another site would load. The whole frame is still the button, on the frame's own corners.
+	 */
 	/* design-lint-allow selector-weight: the runtime MapFrame lays out its button at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
 	:where(.map-block) :global(.so-map__show.so-map__show.so-map__show) {
-		align-items: flex-start;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		align-content: flex-end;
+		justify-content: flex-start;
+		gap: var(--so-space-sm) var(--so-space-md);
 		padding: var(--so-space-lg);
 		border-radius: inherit;
 		text-align: start;
 	}
-	/* The words in the theme's own type: Show map as a button's label, the place's name as a subheading. */
+	/* design-lint-allow selector-weight: the runtime MapFrame sets its pin at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
+	:where(.map-block) :global(.so-map__icon.so-map__icon.so-map__icon) {
+		display: none;
+	}
+	/* Show map as the theme's button: the ink with the paper's colour on it, the brand red under the pointer. The frame
+	   keeps its paper and ink on every tone, so the button does too. */
 	/* design-lint-allow selector-weight: the runtime MapFrame sets its label's weight at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
 	:where(.map-block) :global(.so-map__label.so-map__label.so-map__label) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding-inline: var(--so-space-md);
+		border-radius: var(--so-radius-button);
+		background-color: var(--so-color-text);
+		color: var(--so-color-background);
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
 		line-height: var(--so-text-button-line-height);
@@ -127,9 +147,20 @@
 		letter-spacing: var(--so-text-button-tracking);
 		text-transform: var(--so-text-button-transform, none);
 	}
+	@media (hover: hover) {
+		/* design-lint-allow selector-weight: the runtime MapFrame sets its label's weight at its own class and scope (two classes, and it loads after the block's styles); the pointer's colour must outweigh the block's own label rule */
+		:where(.map-block) :global(.so-map__label.so-map__label.so-map__label:where(button:hover *)) {
+			background-color: var(--so-color-brand);
+			color: var(--so-color-on-brand);
+		}
+	}
+	@media (forced-colors: active) {
+		:where(.map-block) :global(.so-map__label) {
+			border: 1px solid ButtonText;
+		}
+	}
 	/* design-lint-allow selector-weight: the runtime MapFrame sets its title's measure at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
 	:where(.map-block) :global(.so-map__title.so-map__title.so-map__title) {
-		max-inline-size: 24em;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -137,37 +168,15 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
+		flex: 1 0 100%;
+		order: -1;
+		max-width: none;
 	}
 	/* Show map in focus: a ring a step inside the frame, in the page's ink over the frame's soft ground. */
 	/* design-lint-allow selector-weight: the runtime MapFrame draws its button's focus ring at its own class, scope and state (three); this one must outweigh it on every host */
 	:where(.map-block) :global(.so-map__show.so-map__show.so-map__show:focus-visible) {
 		outline: 2px solid var(--so-color-text);
 		outline-offset: -4px;
-	}
-	/* Wide, the pin and the words to press sit in one row at the frame's start, a gutter inside its edge, rather than in
-	   a narrow stack in the middle: on the start edge the address and directions keep under them. The whole frame is
-	   still the button. */
-	@container (width >= 36rem) {
-		/* design-lint-allow selector-weight: the runtime MapFrame lays out its button at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
-		:where(.map-block) :global(.so-map__show.so-map__show.so-map__show) {
-			display: grid;
-			grid-template-columns: auto minmax(0, max-content);
-			align-content: center;
-			justify-content: start;
-			justify-items: start;
-			column-gap: var(--so-space-md);
-			padding: var(--so-space-lg);
-			text-align: start;
-		}
-		/* design-lint-allow selector-weight: the runtime MapFrame sets its pin at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */
-		:where(.map-block) :global(.so-map__icon.so-map__icon.so-map__icon) {
-			grid-row: 1 / span 3;
-			align-self: center;
-			margin-block-end: 0;
-		}
-		:where(.map-block) :global(:where(.so-map__show) > :not(svg)) {
-			grid-column: 2;
-		}
 	}
 	/* The host's notice in small print, in the quiet ink. */
 	/* design-lint-allow selector-weight: the runtime MapFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Map's one part is its root, so nothing a placement styles is outweighed */

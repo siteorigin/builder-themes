@@ -54,6 +54,24 @@
 	.embed-block:where(.embed-block--tone-default) {
 		--so-surface-ink: inherit;
 	}
+	/* Show is the theme's button (REVIEW.md D55): the section's ink with its ground's colour on it, the brand red under
+	   the pointer; on the card the page's ink, on the dark tone the paper colour with the accent under the pointer. */
+	.embed-block {
+		--embed-mark: var(--so-surface-ink, var(--so-color-text));
+		--embed-mark-on: var(--so-surface-ink-text, var(--so-color-background));
+		--embed-mark-hover: var(--so-color-brand);
+		--embed-mark-hover-on: var(--so-color-on-brand);
+	}
+	.embed-block:where(.embed-block--tone-card) {
+		--embed-mark: var(--so-color-text);
+		--embed-mark-on: var(--so-color-background);
+	}
+	.embed-block:where(.embed-block--tone-inverse) {
+		--embed-mark: var(--so-color-on-inverse);
+		--embed-mark-on: var(--so-color-inverse);
+		--embed-mark-hover: var(--so-color-accent);
+		--embed-mark-hover-on: var(--so-color-inverse);
+	}
 	.embed-block:where(.embed-block--tone-card) {
 		padding: var(--so-space-lg);
 		background-color: var(--so-color-surface);
@@ -96,20 +114,26 @@
 		min-height: 0;
 		border: 0;
 		background: none;
+		/* The runtime frame measures its own height for its short-frame rules, which held this frame at no height at all:
+		   it measures its width only, so the panel is as tall as what it says (REVIEW.md D55). */
+		container-type: inline-size !important;
 	}
 	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
 	:where(.embed-block) :global(.so-embed__show.so-embed__show.so-embed__show) {
 		position: static;
 		height: auto;
 		overflow: visible;
-		align-items: flex-start;
-		gap: var(--so-space-xs);
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: flex-start;
+		gap: var(--so-space-xs) var(--so-space-sm);
 		padding: 0;
 		text-align: start;
 	}
 	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
 	:where(.embed-block) :global(.so-embed__icon.so-embed__icon.so-embed__icon) {
-		margin-block-end: var(--so-space-2xs);
+		display: none;
 	}
 	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
 	:where(.embed-block) :global(.so-embed__label.so-embed__label.so-embed__label) {
@@ -119,11 +143,31 @@
 		font-weight: var(--so-text-button-weight);
 		letter-spacing: var(--so-text-button-tracking);
 		text-transform: var(--so-text-button-transform, none);
-		color: var(--so-surface-ink, var(--so-color-brand));
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding-inline: var(--so-space-sm);
+		border-radius: var(--so-radius-button);
+		background-color: var(--embed-mark);
+		color: var(--embed-mark-on);
+	}
+	@media (hover: hover) {
+		/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the pointer's colour must outweigh the block's own label rule */
+		:where(.embed-block) :global(.so-embed__label.so-embed__label.so-embed__label:where(button:hover *)) {
+			background-color: var(--embed-mark-hover);
+			color: var(--embed-mark-hover-on);
+		}
+	}
+	@media (forced-colors: active) {
+		:where(.embed-block) :global(.so-embed__label) {
+			border: 1px solid ButtonText;
+		}
 	}
 	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
 	:where(.embed-block) :global(.so-embed__title.so-embed__title.so-embed__title) {
-		max-width: 24em;
+		flex: 1 0 100%;
+		order: -1;
+		max-width: none;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);

@@ -812,6 +812,28 @@ describe("Broadsheet's audio block", () => {
   });
 });
 
+describe("Broadsheet's held-back map and embed", () => {
+  const read = (id: string, file: string) => readFileSync(`themes/broadsheet/components/${id}/${file}`, 'utf8');
+  const parts = [
+    ['media.map', 'MediaMap.svelte', 'map'],
+    ['block.map', 'BlockMap.svelte', 'map'],
+    ['media.embed', 'MediaEmbed.svelte', 'embed'],
+    ['block.embed', 'BlockEmbed.svelte', 'embed']
+  ] as const;
+  for (const [id, file, kind] of parts) {
+    it(`${id} shows Show as the theme's button, with no pin or icon on it (REVIEW.md D55)`, () => {
+      const source = read(id, file);
+      expect(source).toMatch(new RegExp(`so-${kind}__icon[^{]*\\{\\s*display: none`));
+      expect(source).toMatch(new RegExp(`so-${kind}__label[^{]*\\{[^}]*min-height: 44px;[^}]*border-radius: var\\(--so-radius-button\\);`));
+    });
+  }
+  for (const [id, file] of [['media.embed', 'MediaEmbed.svelte'], ['block.embed', 'BlockEmbed.svelte']] as const) {
+    it(`${id}'s held-back panel grows to its words, not held at the runtime's 100 px (REVIEW.md D55)`, () => {
+      expect(read(id, file)).toContain('container-type: inline-size !important;');
+    });
+  }
+});
+
 describe("Broadsheet's carousel", () => {
   const source = readFileSync('themes/broadsheet/components/media.carousel/MediaCarousel.svelte', 'utf8');
   it('one at a time, sets every picture whole at one height, the next one showing (REVIEW.md D52)', () => {

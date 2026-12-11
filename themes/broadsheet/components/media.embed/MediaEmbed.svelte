@@ -149,6 +149,9 @@
 	:where(.embed-section__figure) :global(.so-embed__frame:where(:has(> .so-embed__show))) {
 		aspect-ratio: auto !important;
 		height: auto !important;
+		/* The runtime frame measures its own height for its short-frame rules, which stops a panel growing to its words:
+		   it measures its width only, so the panel is as tall as what it says (REVIEW.md D55). */
+		container-type: inline-size !important;
 	}
 	:where(.embed-section__figure) :global(.so-embed__show) {
 		position: static !important;
@@ -171,13 +174,46 @@
 	:where(.embed-section__figure) :global(.so-embed__icon) {
 		display: none;
 	}
+	/*
+	 * What the content is, then Show as a button in the theme's ink with the line saying where it loads from beside it,
+	 * as a newspaper holds back what another site would load (REVIEW.md D55).
+	 */
+	:where(.embed-section__figure) {
+		--embed-mark: var(--so-color-text);
+		--embed-mark-on: var(--so-color-background);
+		--embed-mark-hover: var(--so-color-brand);
+		--embed-mark-hover-on: var(--so-color-on-brand);
+	}
+	:where(.embed-section--tone-inverse .embed-section__figure) {
+		--embed-mark: var(--so-color-on-inverse);
+		--embed-mark-on: var(--so-color-inverse);
+		--embed-mark-hover: var(--so-color-accent);
+		--embed-mark-hover-on: var(--so-color-inverse);
+	}
+	:where(.embed-section__figure) :global(.so-embed__show) {
+		flex-direction: row !important;
+		flex-wrap: wrap !important;
+		align-items: center !important;
+		column-gap: var(--so-space-md) !important;
+	}
+	:where(.embed-section__figure) :global(.so-embed__title) {
+		flex: 1 0 100%;
+		order: -1;
+	}
 	:where(.embed-section__figure) :global(.so-embed__label) {
-		font-family: var(--so-text-button-family, var(--so-text-eyebrow-family));
-		font-size: var(--so-text-button-size, var(--so-text-eyebrow-size));
-		line-height: var(--so-text-button-line-height, var(--so-text-eyebrow-line-height));
-		font-weight: var(--so-text-button-weight, var(--so-text-eyebrow-weight)) !important;
-		letter-spacing: var(--so-text-button-tracking, var(--so-text-eyebrow-tracking));
-		text-transform: var(--so-text-button-transform, var(--so-text-eyebrow-transform, none));
+		display: inline-flex !important;
+		align-items: center;
+		min-height: 44px;
+		padding-inline: var(--so-space-md);
+		border-radius: var(--so-radius-button);
+		background-color: var(--embed-mark);
+		color: var(--embed-mark-on) !important;
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
+		font-weight: var(--so-text-button-weight) !important;
+		letter-spacing: var(--so-text-button-tracking);
+		text-transform: var(--so-text-button-transform, none);
 	}
 	/*
 	 * Open on is the booking action, not a footnote: in the caption face at the button's weight, with a mark that says
@@ -255,12 +291,14 @@
 			color: var(--so-color-inverse) !important;
 		}
 	}
+	/* The content's name takes its own line over Show, as wide as the panel. */
 	:where(.embed-section__figure) :global(.so-embed__title) {
-		max-width: 52ch;
+		max-width: none !important;
+		text-wrap: pretty;
 	}
 	:where(.embed-section__figure) :global(.so-embed__note) {
 		max-width: 52ch;
-		font-size: inherit !important;
+		font-size: var(--so-text-small-size) !important;
 		opacity: 1 !important;
 		color: var(--so-color-muted);
 	}
@@ -268,13 +306,15 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	@media (hover: hover) {
-		:where(.embed-section__figure) :global(.so-embed__label:where(button:hover *)),
 		:where(.embed-section__figure) :global(.so-embed__open:where(:hover)) {
 			color: var(--so-color-brand);
 		}
-		:where(.embed-section--tone-inverse .embed-section__figure) :global(.so-embed__label:where(button:hover *)),
 		:where(.embed-section--tone-inverse .embed-section__figure) :global(.so-embed__open:where(:hover)) {
 			color: var(--so-color-accent);
+		}
+		:where(.embed-section__figure) :global(.so-embed__label:where(button:hover *)) {
+			background-color: var(--embed-mark-hover);
+			color: var(--embed-mark-hover-on) !important;
 		}
 	}
 	/* Show fills the frame, which clips: its ring is drawn inside the frame's edge, 2px in the focus colour (the
