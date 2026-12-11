@@ -29,7 +29,7 @@
 		eyebrow = '',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
-		lead = 'Pitches, corrections and questions are all welcome. We read everything and reply within a few working days.',
+		lead = 'Pitches, corrections and questions are all welcome, and every message is read.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -378,6 +378,7 @@
 			data-field={i}
 			data-draft-field={field.id ?? i}
 			required={field.required}
+			disabled={!connected}
 			readonly={status === 'sending'}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
@@ -393,7 +394,7 @@
 			data-field={i}
 			data-draft-field={field.id ?? i}
 			required={field.required}
-			disabled={status === 'sending'}
+			disabled={status === 'sending' || !connected}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			oninput={(event) => edited(i, event)}
@@ -413,7 +414,7 @@
 			data-field={i}
 			accept={String(field.accept ?? '').trim() || undefined}
 			required={field.required}
-			disabled={status === 'sending'}
+			disabled={status === 'sending' || !connected}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			oninput={(event) => edited(i, event)}
@@ -427,6 +428,7 @@
 			data-field={i}
 			data-draft-field={field.id ?? i}
 			required={field.required}
+			disabled={!connected}
 			readonly={status === 'sending'}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
@@ -464,6 +466,12 @@
 		</div>
 		{/if}
 		<div class="so-form__main">
+		<!-- Live regions stay in the page, outside the busy form, so their changes are announced; empty, they take no room.
+		     Why the form cannot send yet comes before it, so it is said before anything is asked, and the form names it as
+		     its description. How sending went comes after the button, where the reader finishes. -->
+		<div class="so-form__messages">
+			<p class={['so-form__status', 'so-form__status--setup']} id={uid + '-status'} role="status">{ready ? '' : notice}</p>
+		</div>
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -474,6 +482,7 @@
 			data-netlify={provider === 'netlify' ? 'true' : undefined}
 			netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+			aria-describedby={ready ? undefined : uid + '-status'}
 			aria-busy={status === 'sending'}
 			novalidate={live || undefined}
 			data-keep-draft
@@ -488,7 +497,7 @@
 					<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
-					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending' || !connected}>
 						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 						{#each choicesOf(field) as choice, j (choice.key)}
 							<label class="so-form__option">
@@ -525,7 +534,7 @@
 								data-field={i}
 								data-draft-field={field.id ?? i}
 								required={field.required}
-								disabled={status === 'sending'}
+								disabled={status === 'sending' || !connected}
 								aria-invalid={problems[i] ? 'true' : undefined}
 								aria-describedby={describedBy(field, i)}
 								oninput={(event) => edited(i, event)}
@@ -562,10 +571,8 @@
 				</button>
 			</div>
 		</form>
-		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
-		     yet or how sending goes, and an error. Empty, they show nothing. -->
 		<div class="so-form__messages">
-			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{ready ? notice : ''}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
 		</div>
@@ -604,11 +611,14 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 	}
+	/* The rail's words under the rail's ink rule, as every headed band's are. */
 	.so-form__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		max-width: 30em;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
 	}
 	.so-form__eyebrow {
 		margin: 0 0 calc(var(--so-space-2xs) * -1);
@@ -790,12 +800,29 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* What the form says of its own progress: a plain line under it, marked by a rule as well as by its words. */
+	/*
+	 * What the form says of its own progress: a plain line above the fields, marked by a rule as well as by its words. A
+	 * form that cannot send yet gives its fields a dashed edge, so nothing looks ready to type into, as the signup does.
+	 */
+	:where(.so-form__main:has(.so-form__status--setup:not(:empty))) .so-form__control {
+		border-style: dashed;
+		background-color: transparent;
+	}
 	.so-form__messages {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		max-width: 44em;
+	}
+	/* Empty, a region (or one of its lines) takes no room, but stays in the page to announce what it is given. */
+	.so-form__status:where(:empty),
+	.so-form__messages:where(:not(:has(> :not(:empty)))) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 	.so-form__status {
 		margin: 0;
@@ -824,19 +851,29 @@
 		font-weight: var(--so-text-h3-weight);
 	}
 
-	/* On a wide section the heading sits in a rail beside the form, which keeps its own reading column. */
-	@container (min-width: 60rem) {
+	/*
+	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
+	 * gutter, the heading in the rail (a quarter of the columns) and the form from the next column line, the seam the
+	 * story lists, text, questions and the ways to get in touch start on too. The form's first line sits level with the
+	 * kicker under the rail's rule.
+	 */
+	@container (min-width: 56rem) {
 		.so-form__inner:where(.so-form__inner--rail) {
+			--form-columns: max(2, var(--so-grid-columns));
+			--form-rail: round(max(1, var(--form-columns) / 4), 1);
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.so-form__intro {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--form-rail);
 		}
 		.so-form__main {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--form-rail) + 1) / -1;
+		}
+		:where(.so-form__inner--rail) > .so-form__main {
+			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
 	}
 	/* Short answers pair up two to a row; a long answer, a choice or a file takes the whole width. */

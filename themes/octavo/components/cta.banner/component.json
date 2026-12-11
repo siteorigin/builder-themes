@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing ruled panel: an eyebrow, a heading, a line of copy, one primary button and an optional text link, set against the start edge.",
+	"description": "A closing band: an eyebrow and heading in the start rail, then a line of copy, one primary button and an optional text link on the seam the page's other headed bands share.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -287,13 +287,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Ruled panel"
+					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Soft"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark"
 				}
 			}
 		},

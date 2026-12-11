@@ -258,5 +258,16 @@
 				}
 			]
 		}
+	},
+	"on-the-section-ground": {
+		"variants": {
+			"tone": "inverse",
+			"frame": "band"
+		},
+		"props": {
+			"eyebrow": "Fridays",
+			"heading": "Get the next edition",
+			"lead": "One email a week with three short items. Every edition is also kept in the archive."
+		}
 	}
 }

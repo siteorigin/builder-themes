@@ -98,7 +98,7 @@ changed Octavo's ownership against Foundation, Bramwell, Mullion or Cruet.
 - `hero`: there is no hero. Where a page opens with one it is an opening statement: a left-aligned sans headline over a
   serif deck, hung from a top rule (`hero.centered` is start-aligned despite its id; `hero.split` pairs it with a 3:2
   cover; `hero.screenshot` is a framed figure under the statement).
-- `intro`: kicker, plain title, deck and a ruled meta line (a publication page header, not a banner).
+- `intro`: kicker, plain title and deck, with no rule of its own (a publication page header, not a banner); the first band's ruled rail is the page's one separator.
 - `logos`: a quiet ruled line of names (for "as heard on" or "contributing to" only where the owner supplies real ones).
 - `features`: ruled columns and numbered rows of short notes, never icon cards.
 - `content`: a reading column with a sidebar-free layout; `content.text` is the long-form typesetting component.
@@ -106,7 +106,7 @@ changed Octavo's ownership against Foundation, Bramwell, Mullion or Cruet.
   typeset pull quote with the source named; `team.grid` is the contributors list: square portrait, name, role, a line
   of biography.
 - `pricing`, `data`, `faq`, `contact`, `cta`: hairline rows and tables with sans headers; FAQ as a ruled list; the call
-  to action is a ruled panel with a single action (or a one-field signup); contact is plain labelled fields.
+  to action is a band on the section grid with a single action (or a one-field signup); contact is plain labelled fields.
 - `blog`: the signature. `blog.posts` Lead (a dominant story, two supporting, a ruled latest rail), Rows (topic,
   title, byline and date, then deck, on ruled rows, useful with no image; landscape or square row pictures), Ledger
   (dated edition archive), Grid (3:2 covers), Text (headlines only). `blog.featured` is one story set large.

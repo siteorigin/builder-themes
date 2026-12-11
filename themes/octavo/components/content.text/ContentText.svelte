@@ -62,26 +62,30 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The section is the container its split answers to, measured inside the page's gutters, as every headed band's is. */
 	.text {
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 	}
 	.text__inner {
-		--text-split: 4;
+		--text-split: 3;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-lg);
 		inline-size: 100%;
-		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		max-inline-size: var(--so-container-content);
 		margin-inline: auto;
-		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The rail's words: a kicker over a plain sans heading, both from the start edge. */
+	/* The rail's words: a kicker over a plain sans heading, both from the start edge, under the rail's ink rule. */
 	.text__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		min-inline-size: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
 	}
 	.text__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -106,20 +110,28 @@
 	}
 
 	/*
-	 * The Container's split, from desktop up and outside the stacked layout: how many of twelve columns the heading
-	 * rail takes beside the text. Each side takes its share of what the gap leaves; the reading measure sits on the
-	 * text inside its column, so it holds whatever share the rail is given.
+	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
+	 * gutter, the heading in the rail and the text from the next column line. The Container's split is how many of
+	 * twelve columns the rail takes (three by default, the seam the story lists, questions, schedules and forms start on),
+	 * scaled to the site's own column count. The text's first line sits level with the kicker under the rail's rule.
 	 */
-	@media (min-width: 1024px) {
+	@container (min-width: 56rem) {
 		:where(.text:not(.text--layout-stacked)) .text__inner {
-			flex-direction: row;
-			column-gap: var(--so-space-2xl);
+			--text-columns: max(2, var(--so-grid-columns));
+			--text-rail: round(max(1, min(var(--text-columns) - 1, var(--text-columns) * var(--text-split) / 12)), 1);
+			display: grid;
+			grid-template-columns: repeat(var(--text-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
 		}
 		:where(.text:not(.text--layout-stacked)) .text__intro {
-			flex: var(--text-split) 1 0;
+			grid-column: 1 / span var(--text-rail);
 		}
 		:where(.text:not(.text--layout-stacked)) .text__content {
-			flex: calc(12 - var(--text-split)) 1 0;
+			grid-column: calc(var(--text-rail) + 1) / -1;
+		}
+		:where(.text:not(.text--layout-stacked) .text__intro + .text__content) {
+			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
 	}
 
@@ -131,6 +143,10 @@
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
+	}
+	/* Beside a heading the text is a short passage, not a reading page: a measure of about seventy characters. */
+	:where(.text:not(.text--layout-stacked) .text__content) :global(.text__body) {
+		max-inline-size: min(100%, 32em);
 	}
 
 	/*

@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Pitches, corrections and questions are all welcome. We read everything and reply within a few working days.",
+			"default": "Pitches, corrections and questions are all welcome, and every message is read.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -226,14 +226,6 @@
 					"name": "email",
 					"type": "email",
 					"required": true,
-					"placeholder": ""
-				},
-				{
-					"id": "item-3",
-					"label": "Phone",
-					"name": "phone",
-					"type": "tel",
-					"required": false,
 					"placeholder": ""
 				},
 				{

@@ -292,23 +292,27 @@
           "css": "--faq-split",
           "kind": "number",
           "label": "Heading width",
-          "description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
+          "description": "How many of twelve columns the heading takes beside the questions, from a section about 900 px wide up; the questions take the rest. Three puts the questions on the seam the page's other headed sections share.",
           "min": 3,
           "max": 6,
           "step": 1,
-          "default": 4,
+          "default": 3,
           "presets": [
             {
               "value": 3,
-              "label": "Widest questions"
+              "label": "On the shared seam"
             },
             {
               "value": 4,
-              "label": "Wide questions"
+              "label": "A wider heading"
             },
             {
               "value": 5,
-              "label": "Questions a little wider"
+              "label": "Wider still"
+            },
+            {
+              "value": 6,
+              "label": "The widest heading"
             }
           ]
         }

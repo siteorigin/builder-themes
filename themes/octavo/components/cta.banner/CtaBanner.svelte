@@ -1,10 +1,10 @@
 <script>
 	/**
-	 * Call to action, Octavo's way. The move: a ruled panel, not a banner. A rule runs across the top, the copy starts
-	 * at the start edge, and one primary action (with an optional text link) closes it; nothing is centred and nothing
-	 * is a card. Its tone colours the panel rather than the band: the default is the page's own ground held by two
-	 * rules, the soft and dark tones fill it. `start` stacks the copy over its actions, `row` sets the actions at the
-	 * far end of the copy on a wide screen.
+	 * Call to action, Octavo's way. The move: a band like every other headed band on the page, not a banner or a card.
+	 * The kicker and heading hang in the start rail under its ink rule, and the lead and one primary action (with an
+	 * optional text link) start on the seam the page's lists and text share; nothing is centred. Its tone paints the
+	 * whole band: the page's own ground, the soft one or the dark one. `start` stacks the lead over its actions, `row`
+	 * sets the actions at the far end of the lead on a wide band.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -29,7 +29,7 @@
 		class: className = ''
 	} = $props();
 
-	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasCopy = $derived(has(eyebrow) || has(heading));
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 </script>
 
@@ -46,9 +46,11 @@
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
+			{#if has(lead) || hasActions}
+			<div class="cta__body">
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if hasActions}
 				<div class={['cta__actions', so_o?.actions]}>
 					{#if has(primaryLabel)}
@@ -59,53 +61,54 @@
 					{/if}
 				</div>
 			{/if}
+			</div>
+			{/if}
 		</div>
 	</div>
 </section>
 
 <style>
-	/* The band is the page's own ground; the tone paints the panel inside it. */
+	/* The tone paints the whole band; the band's width and gutters are the page's. */
 	.cta {
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	.cta:where(.cta--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	.cta:where(.cta--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	.cta__inner {
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
-	/* One rule across the top, a lighter one under: the panel is held by its rules, not boxed. */
 	.cta__panel {
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-lg);
-		padding-block: var(--so-space-xl);
-		padding-inline: 0;
-		border-block-start: 1px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		gap: var(--so-space-md);
 	}
-	/* A filled panel keeps the same rules, and takes air inside them so its words do not touch its edge. */
-	:where(.cta--tone-muted) .cta__panel {
-		padding-block: var(--so-space-2xl);
-		padding-inline: var(--so-space-xl);
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
-	}
-	:where(.cta--tone-inverse) .cta__panel {
-		padding-block: var(--so-space-2xl);
-		padding-inline: var(--so-space-xl);
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
-	}
-
+	/* The kicker and heading under the rail's ink rule, as every headed band's are. */
 	.cta__copy {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		max-width: 40rem;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
+	}
+	.cta__body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-lg);
+		min-inline-size: 0;
 	}
 	.cta__eyebrow {
 		margin: 0 0 calc(var(--so-space-2xs) * -1);
@@ -159,9 +162,30 @@
 		min-height: 44px;
 	}
 
-	/* On a wide screen the row layout sets the action at the far end of the copy, on the heading's last baseline. */
-	@media (min-width: 768px) {
-		:where(.cta--layout-row) .cta__panel {
+	/*
+	 * The section grid every headed band shares, from a band 56 rem wide inside its gutters: the site's columns and
+	 * gutter, the kicker and heading in the rail (a quarter of the columns), the lead and actions from the next column
+	 * line, with the lead's first line level with the kicker. The row layout sets the actions at the lead's far end.
+	 */
+	@container (min-width: 56rem) {
+		.cta__panel {
+			--cta-columns: max(2, var(--so-grid-columns));
+			--cta-rail: round(max(1, var(--cta-columns) / 4), 1);
+			display: grid;
+			grid-template-columns: repeat(var(--cta-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.cta__copy {
+			grid-column: 1 / span var(--cta-rail);
+		}
+		.cta__body {
+			grid-column: calc(var(--cta-rail) + 1) / -1;
+		}
+		:where(.cta__copy) + .cta__body {
+			padding-block-start: calc(var(--so-space-sm) + 1px);
+		}
+		:where(.cta--layout-row) .cta__body {
 			flex-direction: row;
 			align-items: flex-end;
 			justify-content: space-between;

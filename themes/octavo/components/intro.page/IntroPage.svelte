@@ -1,10 +1,12 @@
 <script>
 	/**
 	 * Page introduction: a publication's page header, not a banner. A small breadcrumb trail when Breadcrumbs are on,
-	 * a kicker, a plain sans title, a serif deck, and a hairline under it all, everything start-aligned.
+	 * a kicker, a plain sans title and a serif deck, everything start-aligned.
 	 *
-	 * The strong move: a compact, ruled header. The title sits on the page's own ground (no band, no centring) and the
-	 * hairline foot is the only decoration, so a very long title or no deck at all still reads as the top of a page.
+	 * The strong move: a compact header with no decoration of its own. The title sits on the page's own ground (no band,
+	 * no centring, no rule) and the page's first band below it opens on its own ruled rail, so the page carries one
+	 * separator, not a header rule stacked over a band rule; a very long title or no deck at all still reads as the top
+	 * of a page.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -73,11 +75,10 @@
 <style>
 	/* Each tone paints its ground from the core tokens; the section sits on the page by default, never in a band. */
 	.intro {
-		padding-block: var(--so-space-xl) 0;
+		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
-		--intro-rule: var(--so-color-border);
 		--intro-quiet: var(--so-color-muted);
 	}
 	.intro:where(.intro--tone-muted) {
@@ -86,15 +87,12 @@
 	.intro:where(.intro--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
-		--intro-rule: color-mix(in srgb, var(--so-color-on-inverse) 30%, transparent);
 		--intro-quiet: var(--so-color-accent);
 	}
 
 	.intro__inner {
 		max-width: var(--so-container-content);
 		margin-inline: auto;
-		padding-block-end: var(--so-space-lg);
-		border-block-end: 1px solid var(--intro-rule);
 	}
 
 	.intro__content {

@@ -80,18 +80,20 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The section is the container its split answers to, measured inside the page's gutters, as every headed band's is. */
 	.faq {
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 	}
 	.faq__inner {
-		--faq-split: 4;
+		--faq-split: 3;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
 		inline-size: 100%;
-		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		max-inline-size: var(--so-container-content);
 		margin-inline: auto;
-		padding-inline: var(--so-container-gutter);
 	}
 
 	/* The introduction: a kicker, a plain sans heading and a serif deck, from the start edge. */
@@ -100,6 +102,8 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		min-inline-size: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
 	}
 	.faq__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -126,19 +130,25 @@
 	}
 
 	/*
-	 * The Container's split, from desktop up: how many of twelve columns the heading rail takes beside the questions.
-	 * Each side takes its share of what the gap leaves.
+	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
+	 * gutter, the heading in the rail and the questions from the next column line. The Container's split is how many of
+	 * twelve columns the rail takes (three by default, the seam the story lists, text, schedules and forms start on),
+	 * scaled to the site's own column count. The first question's rule runs level with the rail's.
 	 */
-	@media (min-width: 1024px) {
+	@container (min-width: 56rem) {
 		.faq__inner {
-			flex-direction: row;
-			column-gap: var(--so-space-2xl);
+			--faq-columns: max(2, var(--so-grid-columns));
+			--faq-rail: round(max(1, min(var(--faq-columns) - 1, var(--faq-columns) * var(--faq-split) / 12)), 1);
+			display: grid;
+			grid-template-columns: repeat(var(--faq-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
 		}
 		.faq__intro {
-			flex: var(--faq-split) 1 0;
+			grid-column: 1 / span var(--faq-rail);
 		}
 		.faq__list {
-			flex: calc(12 - var(--faq-split)) 1 0;
+			grid-column: calc(var(--faq-rail) + 1) / -1;
 		}
 	}
 

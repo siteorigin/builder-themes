@@ -170,12 +170,15 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The rail's words under the rail's ink rule, as every headed band's are. */
 	.schedule__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		max-width: 30em;
 		min-width: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
 	}
 	.schedule__eyebrow {
 		margin: 0 0 calc(var(--so-space-2xs) * -1);
@@ -185,7 +188,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.schedule--tone-inverse) .schedule__eyebrow {
 		color: var(--so-color-accent);
@@ -240,12 +243,12 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* One strong rule above the rows, a hairline under each. */
+	/* Hairlines between the rows and above the first; the strong rule is the rail's. */
 	.schedule__items {
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border-block-start: 1px solid currentColor;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 	}
 	.schedule__item {
 		display: grid;
@@ -368,7 +371,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.schedule__item--past) .schedule__status,
 	:where(.schedule__item--sold-out) .schedule__status {
@@ -378,7 +380,8 @@
 	:where(.schedule--tone-inverse .schedule__item--sold-out) .schedule__status {
 		color: var(--so-color-on-inverse);
 	}
-	:where(.schedule__aside) :global(.schedule__link) {
+	:where(.schedule__aside) :global(.schedule__link),
+	:where(.schedule__inner) :global(.schedule__action) {
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
@@ -407,19 +410,25 @@
 			gap: var(--so-space-2xs);
 		}
 	}
-	/* Wide, with an introduction: the heading sits in a rail beside the list. */
-	@container (min-width: 60rem) {
+	/*
+	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
+	 * gutter, the heading in the rail (a quarter of the columns) and the rows from the next column line, the seam the
+	 * story lists, text, questions and forms start on too.
+	 */
+	@container (min-width: 56rem) {
 		.schedule__inner:where(.schedule__inner--rail) {
+			--schedule-columns: max(2, var(--so-grid-columns));
+			--schedule-rail: round(max(1, var(--schedule-columns) / 4), 1);
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--schedule-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.schedule__intro {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--schedule-rail);
 		}
 		.schedule__body {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--schedule-rail) + 1) / -1;
 		}
 	}
 </style>

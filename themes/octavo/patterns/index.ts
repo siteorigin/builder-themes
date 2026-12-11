@@ -61,5 +61,5 @@ export const OCTAVO_PATTERNS: Pattern[] = [
     b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
   ]),
   pattern({ id: 'subscribe-panel', name: 'Subscribe panel', description: 'A closing signup on a dark band.', category: 'conversion', tags: ['subscribe', 'newsletter', 'closing', 'signup'] }, (b) => [signupSection(b, { endpoint: '', accessKey: '' }, 'inverse')]),
-  pattern({ id: 'closing-action', name: 'Closing action', description: 'A ruled closing panel with one action.', category: 'conversion', tags: ['cta', 'closing', 'contact', 'pitch'] }, (b) => [b.place('cta.banner', { primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' })])
+  pattern({ id: 'closing-action', name: 'Closing action', description: 'A closing band with one action.', category: 'conversion', tags: ['cta', 'closing', 'contact', 'pitch'] }, (b) => [b.place('cta.banner', { primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' })])
 ];

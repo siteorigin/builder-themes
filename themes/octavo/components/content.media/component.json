@@ -346,27 +346,27 @@
           "css": "--media-split",
           "kind": "number",
           "label": "Picture width",
-          "description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest.",
-          "min": 4,
-          "max": 8,
+          "description": "How many of twelve columns the picture takes beside the copy, from a section about 900 px wide up. With the picture last, the heading keeps the start rail and the copy the columns between, at least a third of them.",
+          "min": 3,
+          "max": 6,
           "step": 1,
-          "default": 7,
+          "default": 4,
           "presets": [
             {
+              "value": 3,
+              "label": "A narrow picture"
+            },
+            {
+              "value": 4,
+              "label": "Standard"
+            },
+            {
               "value": 5,
-              "label": "Wide copy"
+              "label": "A wider picture"
             },
             {
               "value": 6,
-              "label": "Equal"
-            },
-            {
-              "value": 7,
-              "label": "Wide picture"
-            },
-            {
-              "value": 8,
-              "label": "Widest picture"
+              "label": "Half the width, with the picture first"
             }
           ]
         }

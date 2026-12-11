@@ -28,7 +28,7 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and the people who write here.', category: 'about', tags: ['about', 'story', 'team', 'who we are', 'masthead'] }, (b) => [
     intro(b),
-    b.place('content.media', { image: sampleImage('market-morning', 'An illustration of a market square at dawn'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('content.media', { image: sampleImage('market-morning', 'An illustration of a market square at dawn'), caption: 'A market square at dawn: a sample illustration.', credit: '', actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('team.grid', {}, muted)
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'tips', 'enquiry'] }, (b) => [

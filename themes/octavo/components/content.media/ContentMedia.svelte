@@ -2,8 +2,9 @@
 	/**
 	 * Content with image, Octavo: an editorial figure beside its text.
 	 * The one strong move: a 3:2 picture with its caption and credit set small, muted and in sans directly beneath it,
-	 * opposite a column of serif text (the picture first, or last), like a figure in a magazine feature. Without a
-	 * picture the text stands alone at the reading width. The text comes first in the source, so a screen reader meets
+	 * opposite a column of serif text (the picture first, or last), like a figure in a magazine feature. With the picture
+	 * last, the kicker and heading hang in the page's start rail and the text starts on the seam every headed band shares.
+	 * Without a picture the text stands alone at the reading width. The text comes first in the source, so a screen reader meets
 	 * the heading before the figure; the picture's place is the layout's.
 	 */
 	import { has } from '../runtime/util.js';
@@ -47,35 +48,43 @@
 >
 	<div class={['media__inner', so_o?.container]}>
 		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
-					{#each points as point (point.id)}
-						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
-				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+			{#if has(eyebrow) || has(heading)}
+				<div class="media__title">
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(linkLabel)}
-						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+				</div>
+			{/if}
+			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
+				<div class="media__text">
+					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+					{#if has(points)}
+						<ul class={['media__points', so_o?.points]}>
+							{#each points as point (point.id)}
+								<li class="media__point">
+									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if has(actionLabel) || has(linkLabel)}
+						<div class={['media__actions', so_o?.actions]}>
+							{#if has(actionLabel)}
+								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+							{/if}
+							{#if has(linkLabel)}
+								<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+							{/if}
+						</div>
 					{/if}
 				</div>
 			{/if}
 		</div>
 		{#if picture}
 			<figure class={['media__frame', so_o?.frame]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 64rem) 50vw, 100vw" class={['media__image', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 64rem) 34vw, 100vw" class={['media__image', so_o?.media]} />
 				{#if has(caption) || has(credit)}
 					<figcaption class={['media__caption', so_o?.caption]}>
 						{#if has(caption)}<span data-so-text={so_text?.('caption')} class="media__note">{caption}</span>{/if}
@@ -102,64 +111,25 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The section is the container its split answers to, measured inside the page's gutters, as every headed band's is. */
 	.media {
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 	}
 	.media__inner {
-		--media-split: 7;
+		--media-split: 4;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
 		inline-size: 100%;
-		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		max-inline-size: var(--so-container-content);
 		margin-inline: auto;
-		padding-inline: var(--so-container-gutter);
 	}
 
 	/* On a phone the picture comes before the text unless the layout puts it last. */
 	:where(.media--layout-default) .media__frame {
 		order: -1;
-	}
-
-	/*
-	 * The Container's split, from desktop up: how many of twelve columns the picture takes beside the text, on the
-	 * site's grid, rounded once to whole columns so the text keeps its own on either side. The picture is first in the
-	 * layout by default, and last in the other; a section with no picture gives the text its own measure.
-	 */
-	@media (min-width: 1024px) {
-		.media__inner {
-			--media-columns: max(2, var(--so-grid-columns));
-			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
-			--media-line: calc(var(--media-span) + 1);
-			display: grid;
-			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-			align-items: start;
-		}
-		.media__frame {
-			grid-row: 1;
-			grid-column: 1 / var(--media-line);
-			order: 0;
-		}
-		.media__content {
-			grid-row: 1;
-			grid-column: var(--media-line) / -1;
-			padding-inline-start: var(--so-space-lg);
-		}
-		:where(.media--layout-media-end) .media__inner {
-			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
-		}
-		:where(.media--layout-media-end) .media__frame {
-			grid-column: var(--media-line) / -1;
-		}
-		:where(.media--layout-media-end) .media__content {
-			grid-column: 1 / var(--media-line);
-			padding-inline: 0 var(--so-space-lg);
-		}
-		:where(.media--text-only) .media__content {
-			grid-column: 1 / -1;
-			padding-inline: 0;
-		}
 	}
 
 	.media__frame {
@@ -193,8 +163,28 @@
 		align-items: flex-start;
 		min-inline-size: 0;
 	}
-	:where(.media--text-only) .media__content > * {
+	:where(.media--text-only) .media__text > * {
 		max-inline-size: var(--so-container-reading);
+	}
+	/* The kicker and heading under the rail's ink rule, as every headed band's are. */
+	.media__title {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		align-self: stretch;
+		min-inline-size: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
+	}
+	.media__text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		align-self: stretch;
+		min-inline-size: 0;
+	}
+	:where(.media__title) + .media__text {
+		margin-block-start: var(--so-space-md);
 	}
 	.media__eyebrow {
 		margin-block-end: var(--so-space-xs);
@@ -214,8 +204,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
 	}
-	:where(.media__content) :global(.media__body) {
-		margin-block-start: var(--so-space-md);
+	:where(.media__text) :global(.media__body) {
 		max-inline-size: 36em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -256,5 +245,59 @@
 		align-items: center;
 		gap: var(--so-space-md) var(--so-space-lg);
 		margin-block-start: var(--so-space-lg);
+	}
+
+	/*
+	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
+	 * gutter, and the Container's split, how many of twelve columns the picture takes (scaled to the site's column count,
+	 * rounded to whole columns). With the picture last, or no picture, the kicker and heading sit in the rail (a quarter of
+	 * the columns) and the text starts on the seam the story lists, questions, schedules and forms start on, the picture
+	 * closing the row. With the picture first, the picture takes the start columns and the words follow it.
+	 */
+	@container (min-width: 56rem) {
+		.media__inner {
+			--media-columns: max(2, var(--so-grid-columns));
+			--media-span: round(max(1, min(var(--media-columns) - 2, var(--media-columns) * var(--media-split) / 12)), 1);
+			--media-rail: round(max(1, var(--media-columns) / 4), 1);
+			/* With the words in the rail and the well, the picture leaves the well at least a third of the columns. */
+			--media-end: max(1, min(var(--media-span), var(--media-columns) - var(--media-rail) - round(var(--media-columns) / 3, 1)));
+			display: grid;
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.media__frame {
+			grid-row: 1;
+			grid-column: 1 / span var(--media-span);
+			order: 0;
+		}
+		.media__content {
+			grid-row: 1;
+			grid-column: calc(var(--media-span) + 1) / -1;
+		}
+		:where(.media--layout-media-end, .media--text-only) .media__content {
+			display: grid;
+			grid-template-columns: subgrid;
+			align-items: start;
+		}
+		:where(.media--layout-media-end) .media__content {
+			grid-column: 1 / calc(var(--media-columns) - var(--media-end) + 1);
+		}
+		:where(.media--text-only) .media__content {
+			grid-column: 1 / -1;
+		}
+		:where(.media--layout-media-end) .media__frame {
+			grid-column: calc(var(--media-columns) - var(--media-end) + 1) / -1;
+		}
+		:where(.media--layout-media-end, .media--text-only) .media__title {
+			grid-column: 1 / span var(--media-rail);
+		}
+		:where(.media--layout-media-end, .media--text-only) .media__text {
+			grid-column: calc(var(--media-rail) + 1) / -1;
+		}
+		:where(.media--layout-media-end, .media--text-only) :where(.media__title) + .media__text {
+			margin-block-start: 0;
+			padding-block-start: calc(var(--so-space-sm) + 1px);
+		}
 	}
 </style>

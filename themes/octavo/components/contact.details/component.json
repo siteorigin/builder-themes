@@ -63,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Email is quickest. We read everything, and answer within a few working days.",
+			"default": "Email is quickest, and every message is read.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

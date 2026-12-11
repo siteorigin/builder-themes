@@ -24,12 +24,13 @@ const topics = [
   navLink('topic-rooms', 'Rooms', termLink('articles', 'categories', 'rooms'))
 ];
 
-const person = (id: string, name: string, role: string, bio: string, picture: string) => ({ id, portrait: sampleImage(picture, `Portrait of ${name}`), name, role, bio, link: collectionLink('contributors') });
+// Each card opens that writer's stories: the articles filed under their name in the Contributors list.
+const person = (id: string, name: string, role: string, bio: string, picture: string, term: string) => ({ id, portrait: sampleImage(picture, `Portrait of ${name}`), name, role, bio, link: termLink('articles', 'tags', term) });
 
 const CONTRIBUTORS = [
-  person('p1', 'Nell Okafor', 'Contributing writer', 'Writes about streets: stops, markets, frontages and the arrangements neighbours make without meaning to.', 'portrait-nell'),
-  person('p2', 'Tomas Reyes', 'Contributing writer', 'Tests ordinary objects, handles, benches, chairs, by living with them.', 'portrait-tomas'),
-  person('p3', 'Dara Quill', 'Contributing writer', 'Writes short notes about rooms and the objects that collect in them.', 'portrait-dara')
+  person('p1', 'Nell Okafor', 'Contributing writer', 'Writes about streets: stops, markets, frontages and the arrangements neighbours make without meaning to.', 'portrait-nell', 'nell-okafor'),
+  person('p2', 'Tomas Reyes', 'Contributing writer', 'Tests ordinary objects, handles, benches, chairs, by living with them.', 'portrait-tomas', 'tomas-reyes'),
+  person('p3', 'Dara Quill', 'Contributing writer', 'Writes short notes about rooms and the objects that collect in them.', 'portrait-dara', 'dara-quill')
 ];
 
 export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
@@ -49,9 +50,27 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 2, heading: 'Streets', eyebrow: 'Topic', count: 4 }, { variant: { layout: 'rows', tone: 'muted' } }),
         b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: 'Topic', count: 3, showExcerpt: true }, { variant: { layout: 'ledger' } }),
         b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
-        signupSection(b, { eyebrow: 'Stay in touch', heading: 'A short note when there is something new', lead: 'Add your address and we will write when a new issue is out.', endpoint: '', accessKey: '' })
+        signupSection(b, { eyebrow: 'Stay in touch', heading: 'New issue updates', lead: 'Add your address and we will write when a new issue is out, and at no other time.', endpoint: '', accessKey: '' })
       ]),
-      kitPage({ key: 'about', title: 'About', route: '/about/', layout: 'about', description: 'What {siteName} is and who writes it.' }),
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is and who writes it.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'About', lead: 'A small magazine about everyday design: the objects, streets and rooms people use without noticing.' }),
+        b.place('content.media', {
+          eyebrow: '',
+          heading: 'What we cover',
+          image: sampleImage('market-morning', 'An illustration of an empty market square at dawn'),
+          caption: 'A market square at dawn: a sample illustration.',
+          credit: '',
+          body: [
+            'Field Notes Quarterly looks closely at ordinary things: why a bench is the height it is, how a stop works on a market day, what collects on a kitchen shelf.',
+            'Each issue gathers a handful of short, careful pieces under three topics: objects, streets and rooms. This is sample copy for a fictional magazine.'
+          ],
+          points: [],
+          actionLabel: '',
+          linkLabel: 'Read the stories',
+          link: collectionLink('articles')
+        }, { variant: { layout: 'media-end' } }),
+        b.place('team.grid', { eyebrow: '', heading: 'Contributors', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } })
+      ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', layout: 'contact', description: 'Write to {siteName}.' })
     ],
     collections: PUBLICATION_COLLECTIONS

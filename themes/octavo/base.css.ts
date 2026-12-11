@@ -44,10 +44,9 @@ const SURFACES = `:where(
 
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
- * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground.
+ * own styles (which could give it another ground).
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'])`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -298,9 +297,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
-/* A button that cannot be used yet (a signup with no form service) says so: no fill, a quiet edge, the text colour
-   around it, and no hover or press, because no click lands. */
-button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 55%, transparent); }
+/* A button that cannot be used yet (a signup with no form service) says so: no fill, the dashed edge its unready fields
+   have, its label a step quieter than the text around it (still well above 4.5:1), and no hover or press, because no
+   click lands. */
+button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: color-mix(in srgb, currentColor 78%, transparent); border-style: dashed; border-color: color-mix(in srgb, currentColor 45%, transparent); }
 button.so-btn:disabled:active { transform: none; }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the

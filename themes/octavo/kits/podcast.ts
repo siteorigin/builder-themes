@@ -59,7 +59,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
         b.place('content.text', {
           eyebrow: 'Listen',
           heading: 'Where new episodes appear',
-          body: ['Each new episode goes out on the show’s feed, and the Listen page has its address. Every episode also has a page of its own here, with its notes and a transcript where there is one.', '[Find the feed on the Listen page](/listen/)'],
+          body: ['Every episode has a page of its own here, with its notes and a transcript where there is one. The show is not in a listening app yet.', '[Find an episode](/listen/)'],
         }, { variant: { tone: 'muted' } }),
         signupSection(b, { eyebrow: 'Newsletter', heading: 'A note when an episode is out', lead: 'One short email per episode, with its notes. Nothing else.', ...signup })
       ]),
@@ -70,24 +70,49 @@ export const PODCAST_KIT: SiteKit = siteKit(
           heading: 'How an episode works',
           body: ['A guest brings a notebook, a drawer or a folder. We go through it together and talk about why it is the way it is.', 'Every episode has show notes, and most have a transcript.']
         }),
-        b.place('team.grid', { eyebrow: 'The host', heading: 'Ellis Marlow', lead: '', people: [{ id: 'p1', portrait: sampleImage('portrait-host', 'Portrait of Ellis Marlow'), name: 'Ellis Marlow', role: 'Host', bio: 'Hosts the show and edits it.', link: { type: 'none', target: '' } }] }, { variant: { tone: 'muted' } })
+        b.place('content.media', {
+          eyebrow: '',
+          heading: 'The host',
+          image: sampleImage('portrait-host', 'Portrait of Ellis Marlow'),
+          caption: '',
+          credit: '',
+          body: ['Ellis Marlow hosts the show and edits every episode himself, from a corner of a spare room.', 'This is a short sample profile for a fictional host.'],
+          points: []
+        }, { variant: { layout: 'media-end', tone: 'muted' } })
       ]),
       kitPage({ key: 'listen', title: 'Listen', route: '/listen/', description: 'How to listen to {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Listen', heading: 'How to listen', lead: 'Where to find the show, and how to follow new episodes.' }),
+        b.place('intro.page', { eyebrow: 'Listen', heading: 'Episode notes and transcripts', lead: 'Every episode is on this site, with its notes and, for most, a transcript. The show is not in a listening app yet.' }),
         b.place('content.pages', {
           eyebrow: '',
-          heading: 'Ways to listen',
-          lead: 'Where to follow new episodes.',
-          items: [{ id: 'l1', pageLink: feed, title: 'Episode pages by RSS', description: 'A feed of the show’s episode pages, for a feed reader. It does not carry audio.', group: '' }]
-        }),
-        b.place('content.text', { eyebrow: '', heading: 'More places', body: ['Add the address of the show on each listening platform here when it has one. Until then, each episode page carries its notes and transcript.'] }, { variant: { tone: 'muted' } })
+          heading: 'Find an episode',
+          lead: '',
+          items: [
+            { id: 'l1', pageLink: collectionLink('episodes'), title: 'Every episode, newest first', description: 'Browse the archive by date, or by topic: habits, tools and archives.', group: '' },
+            // Shown once the site publishes its feed: the Builder leaves out a link to a feed the site does not have.
+            { id: 'l2', pageLink: feed, title: 'Episode pages by RSS', description: 'A feed of the show’s episode pages, for a feed reader. It does not carry audio.', group: '' }
+          ]
+        })
       ]),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', layout: 'contact', description: 'Write to {siteName}.' })
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Contact', lead: 'Suggest a guest, correct an episode or ask a question.' }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Write to the show',
+          lead: 'Ellis reads every message. Guest ideas are welcome, with a line on what the guest keeps their notes in.',
+          items: [
+            { id: 'c1', icon: 'mail', label: 'Email', value: 'show@theopennotebook.example', link: { type: 'email', target: 'show@theopennotebook.example' } },
+            { id: 'c2', icon: 'mail', label: 'Guest ideas', value: 'guests@theopennotebook.example', link: { type: 'email', target: 'guests@theopennotebook.example' } },
+            { id: 'c3', icon: 'clock', label: 'Replies', value: 'Usually within a week', link: { type: 'none', target: '' } }
+          ]
+        }),
+        // Not connected to any form service until its owner connects one.
+        b.place('contact.form', { eyebrow: '', heading: 'Send a message', lead: 'Guest ideas, corrections and questions about an episode are all welcome.', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+      ])
     ],
     collections: PODCAST_COLLECTIONS
   },
   {
-    header: (b) => masthead(b, { links: [navLink('n1', 'Episodes', collectionLink('episodes')), navLink('n2', 'Guests', collectionLink('guests')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Contact', pageLink('contact'))], ctaLabel: 'Follow the show', ctaLink: pageLink('listen') }),
+    header: (b) => masthead(b, { links: [navLink('n1', 'Episodes', collectionLink('episodes')), navLink('n2', 'Guests', collectionLink('guests')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Contact', pageLink('contact'))], ctaLabel: 'Episode notes', ctaLink: pageLink('listen') }),
     footer: (b) => colophon(b, { tagline: 'Conversations about how people keep their notes. A fictional show for this sample kit.', linksHeading: 'The show', links2Heading: '', links: [
       { id: 'f1', label: 'Episodes', link: collectionLink('episodes'), column: '1' },
       { id: 'f2', label: 'Guests', link: collectionLink('guests'), column: '1' },

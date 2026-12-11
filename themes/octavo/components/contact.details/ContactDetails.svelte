@@ -13,7 +13,7 @@
 		eyebrow = '',
 		heading = 'Reach the editors',
 		headingLevel = 'h2',
-		lead = 'Email is quickest. We read everything, and answer within a few working days.',
+		lead = 'Email is quickest, and every message is read.',
 		items,
 		actionLabel = '',
 		actionLink = null,
@@ -86,12 +86,15 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The rail's words (and its action) under the rail's ink rule, as every headed band's are. */
 	.contact__content {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--so-space-lg);
 		min-width: 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
 	}
 	.contact__intro {
 		display: flex;
@@ -142,7 +145,7 @@
 		padding: 0;
 		list-style: none;
 		min-width: 0;
-		border-block-start: 1px solid currentColor;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 	}
 	.contact__method {
 		display: grid;
@@ -212,19 +215,25 @@
 			block-size: auto;
 		}
 	}
-	/* Wide: the heading sits in a rail beside the list. */
-	@container (min-width: 60rem) {
+	/*
+	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
+	 * gutter, the heading in the rail (a quarter of the columns) and the ways to get in touch from the next column line,
+	 * the seam the story lists, text, questions and the form below start on too.
+	 */
+	@container (min-width: 56rem) {
 		.contact__inner:where(.contact__inner--rail) {
+			--contact-columns: max(2, var(--so-grid-columns));
+			--contact-rail: round(max(1, var(--contact-columns) / 4), 1);
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.contact__content {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--contact-rail);
 		}
 		.contact__list {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--contact-rail) + 1) / -1;
 		}
 	}
 </style>

@@ -731,17 +731,24 @@
 		:where(.posts--layout-grid.posts--columns-3) .posts__list {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+		/*
+		 * The section grid every headed band shares: the site's columns and gutter, the heading in the rail (a quarter of
+		 * the columns, three of twelve) and the list from the next column line, the seam the prose, questions, schedules,
+		 * contact and signup bands start on too.
+		 */
 		:where(.posts--hung) .posts__inner {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-			column-gap: var(--so-space-xl);
+			--posts-columns: max(2, var(--so-grid-columns));
+			--posts-rail: round(max(1, var(--posts-columns) / 4), 1);
+			grid-template-columns: repeat(var(--posts-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		:where(.posts--hung) .posts__head {
-			grid-column: 1;
+			grid-column: 1 / span var(--posts-rail);
 			grid-row: 1;
 		}
 		:where(.posts--hung) .posts__list {
-			grid-column: 2;
+			grid-column: calc(var(--posts-rail) + 1) / -1;
 			grid-row: 1;
 		}
 	}

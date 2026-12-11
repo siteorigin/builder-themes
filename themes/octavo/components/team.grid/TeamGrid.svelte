@@ -3,7 +3,9 @@
 	 * Team: Octavo's contributors and guests. The strong move is the ruled cell: every person hangs from a 1px rule with
 	 * a square portrait (a quiet placeholder where the others have one and this person does not), the name as a headline,
 	 * the role in small muted sans and a short biography in the reading serif. With no portraits at all the cells are
-	 * type alone, and the grid fills as many columns as fit, two to four, never a stranded one.
+	 * type alone, and the grid fills as many columns as fit, two to four, never a stranded one. A portrait sits small
+	 * beside the name at every width, so a phone reads three people, not three pictures. On a wide section the heading
+	 * hangs in the start rail under its ink rule and the people fill the well, on the seam every headed band shares.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -47,7 +49,7 @@
 				{#each people as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if portraits}
-							<SoImage image={person.portrait} sizes="(min-width: 56rem) 14rem, 40vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+							<SoImage image={person.portrait} sizes="7rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 						{/if}
 						<div class="team__text">
 							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
@@ -72,6 +74,7 @@
 	 * Each tone sets its ground and the three colours the rest reads: the rule, the muted text and the kicker.
 	 */
 	.team {
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 	}
@@ -143,7 +146,7 @@
 	 */
 	.team__grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 		column-gap: var(--so-space-xl);
 		row-gap: var(--so-space-lg);
 	}
@@ -177,9 +180,21 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	/* A name that opens something is underlined at rest, so the cell reads as a link before it is hovered. */
 	:where(.team__member) :global(.team__link) {
 		color: inherit;
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.18em;
+		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+	}
+	/* The whole cell is the target, so the keyboard's ring goes round the cell. */
+	:where(.team__member) :global(.team__link:focus-visible) {
+		outline: none;
+	}
+	.team__member:where(:has(:global(.team__link:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 4px;
 	}
 	/* A name that links makes the whole cell the link. */
 	:where(.team__member) :global(.team__link)::after {
@@ -207,40 +222,57 @@
 
 	@media (hover: hover) {
 		:where(.team__member:hover) :global(.team__link) {
-			text-decoration: underline;
-			text-decoration-thickness: max(1px, 0.0625em);
-			text-underline-offset: 0.18em;
+			text-decoration-color: currentColor;
 		}
 	}
 
 	/*
-	 * From tablet up a portrait sits beside the name and role, and the biography runs the cell's full width under both,
-	 * so the cell is one compact entry under its rule and the biography keeps a readable measure.
+	 * A portrait sits beside the name and role, and the biography runs the cell's full width under both, so the cell is
+	 * one compact entry under its rule and the biography keeps a readable measure.
 	 */
-	@media (min-width: 768px) {
-		.team__member:where(.team__grid--portraits > .team__member) {
-			grid-template-columns: 7rem minmax(0, 1fr);
-			column-gap: var(--so-space-md);
-			row-gap: var(--so-space-xs);
+	.team__member:where(.team__grid--portraits > .team__member) {
+		grid-template-columns: clamp(4.5rem, 22%, 7rem) minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		row-gap: var(--so-space-xs);
+	}
+	:where(.team__grid--portraits) .team__text {
+		display: contents;
+	}
+	:where(.team__grid--portraits .team__member) :global(.team__portrait) {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		width: 100%;
+	}
+	:where(.team__grid--portraits) :is(.team__name, .team__role) {
+		grid-column: 2;
+		align-self: end;
+	}
+	:where(.team__grid--portraits) .team__role {
+		align-self: start;
+	}
+	:where(.team__grid--portraits) .team__bio {
+		grid-column: 1 / -1;
+		margin-block-start: var(--so-space-xs);
+	}
+
+	/*
+	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
+	 * gutter, the heading in the rail (a quarter of the columns) and the people from the next column line.
+	 */
+	@container (min-width: 56rem) {
+		.team__inner:where(:has(> .team__intro)) {
+			--team-columns: max(2, var(--so-grid-columns));
+			--team-rail: round(max(1, var(--team-columns) / 4), 1);
+			grid-template-columns: repeat(var(--team-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
 		}
-		:where(.team__grid--portraits) .team__text {
-			display: contents;
+		:where(.team__inner) > .team__intro {
+			grid-column: 1 / span var(--team-rail);
 		}
-		:where(.team__grid--portraits .team__member) :global(.team__portrait) {
-			grid-column: 1;
-			grid-row: 1 / span 2;
-			width: 100%;
-		}
-		:where(.team__grid--portraits) :is(.team__name, .team__role) {
-			grid-column: 2;
-			align-self: end;
-		}
-		:where(.team__grid--portraits) .team__role {
-			align-self: start;
-		}
-		:where(.team__grid--portraits) .team__bio {
-			grid-column: 1 / -1;
-			margin-block-start: var(--so-space-xs);
+		:where(.team__inner:has(> .team__intro)) > .team__grid {
+			grid-column: calc(var(--team-rail) + 1) / -1;
+			column-gap: var(--so-grid-gutter);
 		}
 	}
 </style>

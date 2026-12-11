@@ -61,7 +61,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
               ]
             }
           ],
-          actionLabel: 'Read it in the archive',
+          actionLabel: 'Browse every edition',
           actionLink: collectionLink('editions')
         }, { variant: { tone: 'muted' } }),
         signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week. It contains three short items and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'inverse'),
@@ -85,14 +85,15 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
             'Every edition is kept in the archive, so you can read before you subscribe and after you leave.'
           ]
         }),
-        signupSection(b, { heading: 'Subscribe', ...signup }, 'muted')
+        signupSection(b, { eyebrow: 'Fridays', heading: 'Subscribe', lead: 'One short email each Friday: three small, useful things about everyday tools and small money, and a link to the archive. Nothing else is sent.', ...signup }, 'muted')
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Subscribe', heading: 'Get it on Fridays', lead: 'One short email a week. No accounts, nothing to click.' }),
-        signupSection(b, { eyebrow: '', heading: 'Your email address', lead: 'You will get a confirmation first. Each edition links to the archive and to a way to leave.', ...signup }),
+        signupSection(b, { eyebrow: '', heading: 'Subscribe by email', lead: 'You will get a confirmation first. Each edition links to the archive and to a way to leave.', ...signup }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you subscribe',
+          lead: 'Short answers about how the weekly email works.',
           items: [
             { id: 'q1', question: 'How often does it arrive?', answer: 'Once a week, on Friday.' },
             { id: 'q2', question: 'What does it cost?', answer: 'Nothing.' },

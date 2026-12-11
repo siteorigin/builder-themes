@@ -401,13 +401,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Ruled"
+					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Soft"
 				},
 				"inverse": {
-					"label": "Dark panel"
+					"label": "Dark"
+				}
+			}
+		},
+		"frame": {
+			"label": "Frame",
+			"prop": "variant_frame",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "A panel of its own"
+				},
+				"band": {
+					"label": "On the section's ground"
 				}
 			}
 		}

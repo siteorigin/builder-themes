@@ -244,6 +244,14 @@
 		text-decoration: none;
 		text-wrap: balance;
 	}
+	/* The whole row is the target, so the keyboard's ring goes round the row. */
+	:where(.page-list__card) :global(.page-list__title:focus-visible) {
+		outline: none;
+	}
+	.page-list__card:where(:has(:global(.page-list__title:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 4px;
+	}
 	/* The title's link covers the row, so the row is the target. */
 	:where(.page-list__card) :global(.page-list__title)::after {
 		content: '';
@@ -258,11 +266,6 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		color: var(--pages-muted);
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		line-clamp: 2;
-		overflow: hidden;
 	}
 	.page-list__arrow {
 		display: inline-flex;
@@ -296,11 +299,24 @@
 			grid-template-columns: 7rem minmax(0, 1fr) auto;
 		}
 	}
+	/*
+	 * The section grid every headed band shares: the site's columns and gutter, the heading in the rail (a quarter of the
+	 * columns) and the filter and the list from the next column line, the seam the story lists, text, questions,
+	 * schedules and forms start on too.
+	 */
 	@container pages (min-width: 56rem) {
 		.page-list__inner:where(.page-list--headed.page-list--layout-default .page-list__inner) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-			column-gap: var(--so-space-xl);
+			--pages-columns: max(2, var(--so-grid-columns));
+			--pages-rail: round(max(1, var(--pages-columns) / 4), 1);
+			grid-template-columns: repeat(var(--pages-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 			align-items: start;
+		}
+		:where(.page-list--headed.page-list--layout-default) .page-list__intro {
+			grid-column: 1 / span var(--pages-rail);
+		}
+		:where(.page-list--headed.page-list--layout-default .page-list__inner) > :not(.page-list__intro) {
+			grid-column: calc(var(--pages-rail) + 1) / -1;
 		}
 	}
 </style>

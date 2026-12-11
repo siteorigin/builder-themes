@@ -77,7 +77,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           actionLink: collectionLink('events')
         }),
         b.place('blog.posts', { collection: '@collection:journal', heading: 'From the journal', eyebrow: '', count: 3 }, { variant: { layout: 'rows', tone: 'muted' } }),
-        signupSection(b, { eyebrow: 'News', heading: 'Occasional news about new books and readings', lead: 'A few emails a year, and no more.', ...signup }, 'inverse')
+        signupSection(b, { eyebrow: 'News', heading: 'New books and readings', lead: 'Occasional news of a new book or a reading: a few emails a year, and no more.', ...signup }, 'inverse')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'About', heading: 'About Mara Linden', lead: 'Novels and essays about small places and the people who keep them going.' }),
@@ -92,7 +92,21 @@ export const AUTHOR_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Invite Mara to read', lead: 'For readings, talks and workshops, write with a date and a place.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'muted' } })
       ]),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', layout: 'contact', description: 'Write to {siteName}.' })
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Contact', lead: 'For readings, talks, interviews and questions about the books.' }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Write to Mara',
+          lead: 'Email is quickest. For an event, say when and where it is.',
+          items: [
+            { id: 'c1', icon: 'mail', label: 'Email', value: 'hello@maralinden.example', link: { type: 'email', target: 'hello@maralinden.example' } },
+            { id: 'c2', icon: 'mail', label: 'Readings', value: 'events@maralinden.example', link: { type: 'email', target: 'events@maralinden.example' } },
+            { id: 'c3', icon: 'clock', label: 'Replies', value: 'Usually within a week', link: { type: 'none', target: '' } }
+          ]
+        }),
+        // Not connected to any form service until its owner connects one.
+        b.place('contact.form', { eyebrow: '', heading: 'Send a message', lead: 'A question about a book, or an invitation to read or talk. Mara answers her own messages.', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+      ])
     ],
     collections: AUTHOR_COLLECTIONS
   },

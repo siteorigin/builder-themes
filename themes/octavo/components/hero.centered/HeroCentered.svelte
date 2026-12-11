@@ -2,10 +2,11 @@
 	/**
 	 * Opening statement (hero.centered keeps its ID for the contract; Octavo's is start-aligned, never centred).
 	 *
-	 * The strong move: a one-line strong rule over a sans headline and a serif deck, so a page opens like a masthead
-	 * statement rather than a banner. Stacked it is a kicker, the headline, the deck, one primary action with an optional
-	 * text link, and a small note. "Deck beside" (layout start) hangs the deck and actions from the same rule in the
-	 * columns beside the headline, on the site grid. No badge, no gradient, no centred paragraph.
+	 * The strong move: a sans headline and a serif deck hung from the masthead's own strong rule, so a page opens like a
+	 * masthead statement rather than a banner, with no second rule of its own stacked under the first. Stacked it is a
+	 * kicker, the headline, the deck, one primary action with an optional text link, and a small note. "Deck beside"
+	 * (layout start) sets the deck and actions in the columns beside the headline, on the site grid, level with it. No
+	 * badge, no gradient, no centred paragraph.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -107,13 +108,11 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The strong rule the statement hangs from. */
+	/* The statement, under the masthead's rule rather than one of its own. */
 	.hero__content {
 		display: grid;
 		justify-items: start;
 		align-content: start;
-		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid currentColor;
 	}
 	.hero__eyebrow {
 		margin-block-end: var(--so-space-xs);
@@ -168,23 +167,26 @@
 	}
 
 	/*
-	 * Deck beside: the headline takes the first seven columns of the site grid, the deck, actions and note the last
-	 * four, all hung from the same rule. Stacked below desktop.
+	 * Deck beside: the deck, actions and note take the last third of the site grid's columns (four of twelve), the
+	 * headline everything before them but one empty column, so a site of eight or sixteen columns keeps the same
+	 * proportions. Stacked below desktop.
 	 */
 	@media (min-width: 1024px) {
 		:where(.hero--layout-start) .hero__content {
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--hero-columns: max(4, var(--so-grid-columns));
+			--hero-deck: calc(var(--hero-columns) - round(var(--hero-columns) / 3, 1) + 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.hero--layout-start) .hero__eyebrow {
 			grid-column: 1 / -1;
 		}
 		:where(.hero--layout-start) .hero__heading {
-			grid-column: 1 / span 7;
+			grid-column: 1 / calc(var(--hero-deck) - 1);
 			grid-row: 2 / span 3;
 		}
 		:where(.hero--layout-start) :is(.hero__lead, .hero__actions, .hero__note) {
-			grid-column: 9 / -1;
+			grid-column: var(--hero-deck) / -1;
 		}
 		:where(.hero--layout-start) .hero__lead {
 			margin-block-start: 0;
