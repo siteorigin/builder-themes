@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s footer on every page: the firm’s name, tagline and social links, up to four titled columns of page links and one of contact details, each hung from one firm rule on the dark band, and the small print with the copyright and policy links under a hairline. Each link’s Column says which column shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
+	"description": "The site’s footer on every page, set as the firm’s letterhead under one firm rule on the dark band: the firm’s name, tagline and social links with its contact details as a ruled panel (each row labelled, such as Email or Phone) in the start rail, up to four titled groups of page links beside it, an optional notice for the firm’s regulatory or “not advice” statements with a link to the full text, and the small print with the copyright and policy links under a hairline. Each link’s Column says which group shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -130,6 +130,12 @@
 			"label": "Contact details",
 			"itemLabel": "Contact detail",
 			"fields": {
+				"term": {
+					"type": "string",
+					"label": "Row label",
+					"default": "",
+					"description": "Shown beside the detail, such as Email, Phone, Office or Hours. Leave empty to show the detail alone."
+				},
 				"label": {
 					"type": "string",
 					"label": "Text shown",
@@ -147,6 +153,7 @@
 			"default": [
 				{
 					"id": "item-1",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -155,6 +162,7 @@
 				},
 				{
 					"id": "item-2",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -163,6 +171,7 @@
 				},
 				{
 					"id": "item-3",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -171,6 +180,7 @@
 				},
 				{
 					"id": "item-4",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -180,7 +190,35 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "How to reach the firm, as a ruled panel under its name: email and phone as links, an address or opening hours as plain text."
+		},
+		"noticeHeading": {
+			"type": "string",
+			"label": "Notice heading",
+			"default": "",
+			"description": "A short heading for the notice, such as Important information."
+		},
+		"notice": {
+			"type": "richtext",
+			"label": "Notice",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "The firm’s regulatory or “not advice” statements, shown at reading size under the links on every page. Keep it to the few lines a visitor must see; put the full text on its own page and link to it below."
+		},
+		"noticeLinkLabel": {
+			"type": "string",
+			"label": "Notice link text",
+			"default": "",
+			"description": "Such as Read the full disclosures."
+		},
+		"noticeLink": {
+			"type": "link",
+			"label": "Notice link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		},
 		"copyright": {
 			"type": "string",
@@ -188,6 +226,12 @@
 			"default": "© {year} Northline Advisory.",
 			"description": "{year} after the © shows the year the site is built in.",
 			"sampleDefault": true
+		},
+		"legalLabel": {
+			"type": "string",
+			"label": "Policy links name",
+			"default": "Policies",
+			"description": "What screen readers call the row of policy links. A group of page links with the same name has its number added."
 		},
 		"legal": {
 			"type": "list",
@@ -249,6 +293,10 @@
 	"copyFields": [
 		"siteName",
 		"tagline",
+		"contact.term",
+		"noticeHeading",
+		"notice",
+		"noticeLinkLabel",
 		"copyright",
 		"contactHeading",
 		"links.label",
@@ -321,6 +369,14 @@
 			"label": "Current page link",
 			"styleControls": [
 				"fontWeight",
+				"color"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice",
+			"styleControls": [
+				"textStyle",
 				"color"
 			]
 		}
@@ -424,6 +480,7 @@
 				"contactHeading": "Contact",
 				"contact": [
 					{
+						"term": "Email",
 						"label": "hello@example.com",
 						"link": {
 							"type": "email",
@@ -431,6 +488,7 @@
 						}
 					},
 					{
+						"term": "Phone",
 						"label": "+1 555 0134",
 						"link": {
 							"type": "tel",
@@ -438,6 +496,7 @@
 						}
 					},
 					{
+						"term": "Office",
 						"label": "14 Hollis Row, Ashford",
 						"link": {
 							"type": "none",
@@ -465,7 +524,7 @@
 			}
 		},
 		{
-			"description": "A law practice’s footer with its regulatory line kept in the small print",
+			"description": "A law practice’s footer with its “not legal advice” notice and a link to its legal notice",
 			"props": {
 				"siteName": "Alder Practice",
 				"tagline": "Employment and commercial law for owner-managed businesses.",
@@ -516,6 +575,7 @@
 				"contactHeading": "Contact the firm",
 				"contact": [
 					{
+						"term": "Email",
 						"label": "enquiries@example.com",
 						"link": {
 							"type": "email",
@@ -523,6 +583,7 @@
 						}
 					},
 					{
+						"term": "Phone",
 						"label": "+1 555 0192",
 						"link": {
 							"type": "tel",
@@ -530,20 +591,13 @@
 						}
 					}
 				],
-				"copyright": "© {year} Alder Practice. Authorised and regulated as stated on our regulatory page.",
+				"copyright": "© {year} Alder Practice.",
 				"legal": [
 					{
-						"label": "Regulatory information",
+						"label": "Legal notice",
 						"link": {
 							"type": "url",
-							"target": "/regulatory/"
-						}
-					},
-					{
-						"label": "Complaints",
-						"link": {
-							"type": "url",
-							"target": "/complaints/"
+							"target": "/legal-notice/"
 						}
 					},
 					{
@@ -553,7 +607,16 @@
 							"target": "/privacy/"
 						}
 					}
-				]
+				],
+				"noticeHeading": "Legal notice",
+				"notice": [
+					"Information on this website is general information, not legal advice. Contacting the firm through it does not make you a client."
+				],
+				"noticeLinkLabel": "Read the legal notice",
+				"noticeLink": {
+					"type": "url",
+					"target": "/legal-notice/"
+				}
 			}
 		},
 		{

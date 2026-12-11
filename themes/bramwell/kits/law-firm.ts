@@ -12,9 +12,10 @@
  *   /insights/<slug>/          Article (3 entries)        collection `insights`, entry layout
  *   /contact/                  Contact                    static page (key `contact`)
  *   /legal-notice/             Legal notice               static page (key `legal-notice`), footer only
+ *   /privacy/                  Privacy                    static page (key `privacy`), footer only
  *
  * Linked from: the header (Practice areas, People, Our approach, Insights, and the action "Contact the firm" to
- * /contact/), the footer (the same, grouped, plus Legal notice), Home (practice areas and people lists are connected to
+ * /contact/), the footer (the same, grouped, plus Legal notice and Privacy), Home (practice areas and people lists are connected to
  * their collections, so every entry's link goes to its own page and a new entry appears without editing Home).
  *
  * Honest content: no admissions, outcomes, win statistics, awards or superlatives; the contact form carries the chosen
@@ -119,17 +120,20 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           { variant: { tone: 'inverse', layout: 'split' } }
         );
         const article = b.place('blog.posts', { eyebrow: 'Insights', heading: 'A practical read', lead: 'Plain explanations of things people ask us before they instruct a firm.', collection: INSIGHTS, count: 1, showReadMore: true, readMoreLabel: 'Read the article' }, { variant: { layout: 'image-left' } });
+        // The contact-and-location close is the green closing band: where the office is and when it is open, the intake
+        // guidance and the one action. Email, phone and hours are in the footer directly below.
         const contact = b.place(
-          'contact.details',
+          'cta.banner',
           {
             eyebrow: 'Contact and location',
-            heading: 'Write to us or call',
-            lead: 'The contact form lets you choose the practice area your matter falls under. Please keep confidential detail for the conversation that follows.',
-            items: CONTACT,
-            actionLabel: 'Contact the firm',
-            actionLink: pageLink('contact')
+            heading: 'Write to us, call or visit',
+            lead: 'We are at 2 Alder Court, Millbrook, Monday to Friday. The contact form lets you choose the practice area your matter falls under; please keep confidential detail for the conversation that follows.',
+            primaryLabel: 'Contact the firm',
+            primaryLink: pageLink('contact'),
+            secondaryLabel: '',
+            note: 'We reply by email.'
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'brand' } }
         );
         return [hero, areas, people, steps, article, contact];
       }),
@@ -251,6 +255,18 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             'The pages of this website are general information about the firm and the areas it works in. They are not legal advice, and they should not be relied on as advice about your own situation. The law and the right course of action depend on the facts, and on where you are.',
             'Sending a message through this website, or reading it, does not create a lawyer-client relationship. That relationship begins only when the firm agrees to act for you and confirms the terms in writing.',
             'Please do not send confidential information, documents or the names of other people involved through the contact form. If you need to tell the firm something urgently, call during office hours.'
+          ]
+        })
+      ]),
+      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
+        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Your enquiry',
+          body: [
+            'When you send an enquiry through this website, we receive the details you enter in the form. We use them to reply to you and to check whether we can act for you.',
+            'Please keep confidential detail for the conversation that follows: the form is for a short description of the matter only.',
+            'To ask what we hold about you, or to have it removed, email us at the address at the foot of every page.'
           ]
         })
       ])
@@ -551,12 +567,17 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           { label: 'Insights', link: collectionLink('insights'), column: '2' }
         ],
         contact: [
-          { label: 'hello@alderpractice.example', link: { type: 'email', target: 'hello@alderpractice.example' } },
-          { label: '+1 555 0182', link: { type: 'tel', target: '+15550182' } },
-          { label: '2 Alder Court, Millbrook', link: NO_LINK }
+          { term: 'Email', label: 'hello@alderpractice.example', link: { type: 'email', target: 'hello@alderpractice.example' } },
+          { term: 'Phone', label: '+1 555 0182', link: { type: 'tel', target: '+15550182' } },
+          { term: 'Office', label: '2 Alder Court, Millbrook', link: NO_LINK },
+          { term: 'Hours', label: 'Monday to Friday, 9am to 5pm', link: NO_LINK }
         ],
-        copyright: '© {year} {siteName}. General information on this site is not legal advice.',
-        legal: [{ label: 'Legal notice', link: pageLink('legal-notice') }]
+        noticeHeading: 'Legal notice',
+        notice: ['Information on this website is general information, not legal advice. Sending a message through it does not make you a client of the firm.'],
+        noticeLinkLabel: 'Read the legal notice',
+        noticeLink: pageLink('legal-notice'),
+        copyright: '© {year} {siteName}.',
+        legal: [{ label: 'Legal notice', link: pageLink('legal-notice') }, { label: 'Privacy', link: pageLink('privacy') }]
       })
     ]
   }

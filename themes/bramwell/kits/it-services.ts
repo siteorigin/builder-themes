@@ -144,7 +144,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         b.place(
           'cta.banner',
           {
-            note: NOTE,
+            note: '',
             eyebrow: 'Talk to us',
             heading: 'Tell us what is happening in the business',
             lead: 'A slow network, a system nobody dares touch, a move to the cloud you keep putting off. Describe it and we will reply by email with a question or two.',
@@ -612,8 +612,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         ],
         contactHeading: 'Contact',
         contact: [
-          { label: EMAIL, link: { type: 'email', target: EMAIL } },
-          { label: PHONE, link: { type: 'tel', target: PHONE } }
+          { term: 'Email', label: EMAIL, link: { type: 'email', target: EMAIL } },
+          { term: 'Phone', label: PHONE, link: { type: 'tel', target: PHONE } }
         ],
         legal: [{ label: 'Privacy', link: pageLink('privacy') }],
         copyright: '© {year} {siteName}.'

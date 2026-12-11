@@ -15,6 +15,7 @@
  * /resources/<slug>/       collection `resources` (3 entries)       the archive, Home's technical resources (connected list)
  * /about/                  static page `about`                      header, footer
  * /request-a-quote/        static page `quote` (contact.form)       header action, footer, hero, banners, entry pages
+ * /privacy/                static page `privacy`                    footer's policy links
  *
  * Every route is owned once: the three collections own their archive and their entries, and no static page shares one.
  * The header and footer menus are written out here (a collection's archive is linked by collectionLink), in the order a
@@ -616,6 +617,18 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           },
           { anchor: 'documents', variant: { tone: 'muted' } }
         )
+      ]),
+      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its quote form.', inMenu: false }, (b) => [
+        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Your quote request',
+          body: [
+            'When you request a quote through this website, we receive the details you enter in the form. We use them to price the work, to reply to you and to ask what else we need to know.',
+            'The form does not take files. Drawings you send by email afterwards stay with the people preparing your quote, and you can ask us to sign an agreement before you send them.',
+            'To ask what we hold about you, or to have it removed, email us at the address at the foot of every page.'
+          ]
+        })
       ])
     ],
     collections: [
@@ -744,10 +757,11 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         ],
         contactHeading: 'Quotations',
         contact: [
-          { label: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } },
-          { label: '+1 555 0100', link: { type: 'tel', target: '+15550100' } }
+          { term: 'Email', label: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } },
+          { term: 'Phone', label: '+1 555 0100', link: { type: 'tel', target: '+15550100' } }
         ],
-        copyright: '© {year} {siteName}. All rights reserved.'
+        copyright: '© {year} {siteName}.',
+        legal: [{ label: 'Privacy', link: pageLink('privacy') }]
       })
     ]
   }

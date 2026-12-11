@@ -123,6 +123,12 @@
 		background: none;
 		color: inherit;
 	}
+	/* The green band is the page's closing ask, directly above the footer's firm rule: the change of ground is its
+	   edge, so it draws no rule of its own and the footer's rule stays the only one there. */
+	:where(.cta--tone-brand) .cta__panel {
+		padding-block-start: 0;
+		border-width: 0;
+	}
 
 	.cta__copy {
 		display: flex;
@@ -226,6 +232,9 @@
 		:where(.cta--tone-inverse, .cta--tone-brand) .cta__panel {
 			padding-inline: 0;
 			padding-block: var(--so-space-xl) 0;
+		}
+		:where(.cta--tone-brand) .cta__panel {
+			padding-block-start: 0;
 		}
 		.cta__actions {
 			flex-direction: row;

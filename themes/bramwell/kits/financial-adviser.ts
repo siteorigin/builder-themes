@@ -13,13 +13,14 @@
  *   /resources/<slug>/         Resource (3 entries)         collection `resources`, entry layout
  *   /contact/                  Contact                      static page
  *   /disclosures/              Disclosures                  static page, footer only
+ *   /privacy/                  Privacy                      static page, footer only
  *
  * Linked from: the header (How we help, Services, Our process, About, Resources, and the action "Arrange an
- * introduction" to /contact/), the footer (grouped, plus Disclosures), Home (the scope list is connected to the
+ * introduction" to /contact/), the footer (grouped, plus Disclosures and Privacy), Home (the scope list is connected to the
  * services collection and the resources list to the resources collection).
  *
  * Honest content: no return promises, performance charts, invented credentials or regulator numbers. Disclosures are
- * generic and live in an owner-editable text block above the footer, and on the Disclosures page. Nothing on the pages
+ * generic and live in the footer's owner-editable notice on every page, and on the Disclosures page. Nothing on the pages
  * depends on pricing or metrics, so the site is complete without them.
  */
 import type { SiteKit } from '@catalogue/content';
@@ -219,7 +220,8 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             { question: 'Can I bring someone with me?', answer: ['Yes. Many people bring a partner or a relative. Planning goes better when the people it affects are part of the conversation.'] },
             { question: 'What do you need from me, and what do you not?', answer: ['We need the facts of your situation and your goals. We do not need account numbers, passwords or identity documents to arrange an introduction, and please do not send them through the contact form.'] }
           ]
-        })
+        }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Start with an introduction', lead: 'The first stage is a conversation about your situation. You decide afterwards whether to go further.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: how we work and the people you will meet.' }, (b) => [
         b.place('intro.page', { eyebrow: 'About', heading: 'A small practice that explains itself', lead: 'We work with a limited number of people at a time, so that each plan gets the attention it needs.', showBreadcrumbs: true }),
@@ -323,6 +325,18 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             'The pages of this website are general information about the practice and about financial planning. They do not take account of your objectives, your financial situation or your needs, and they are not personal advice. Please do not act on them without advice that does.',
             'The value of investments can fall as well as rise, and you may get back less than you put in. Tax treatment depends on individual circumstances and can change.',
             'Nothing on this website is an offer or a recommendation to buy or sell any investment or product.'
+          ]
+        })
+      ]),
+      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
+        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Your request for an introduction',
+          body: [
+            'When you ask for an introduction through this website, we receive the details you enter in the form. We use them to reply to you and to arrange the conversation.',
+            'The form does not ask for account numbers, passwords or identity documents, and you should not send them through it.',
+            'To ask what we hold about you, or to have it removed, email us at the address at the foot of every page.'
           ]
         })
       ])
@@ -524,19 +538,6 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
       })
     ],
     footer: (b) => [
-      // The firm's own disclosures: an ordinary text block, edited like any other section.
-      b.place(
-        'content.text',
-        {
-          eyebrow: '',
-          heading: 'Important information',
-          body: [
-            'The information on this website is general information, not personal advice. It does not take account of your objectives, financial situation or needs.',
-            'The value of investments can fall as well as rise, and you may get back less than you put in. Tax treatment depends on individual circumstances and can change.'
-          ]
-        },
-        { variant: { tone: 'inverse' }, name: 'Disclosures' }
-      ),
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Financial planning for the big decisions in family, work and retirement.',
@@ -551,12 +552,21 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           { label: 'Resources', link: collectionLink('resources'), column: '2' }
         ],
         contact: [
-          { label: 'hello@westmereplanning.example', link: { type: 'email', target: 'hello@westmereplanning.example' } },
-          { label: '+1 555 0147', link: { type: 'tel', target: '+15550147' } },
-          { label: '8 Westmere Row, Ashford', link: NO_LINK }
+          { term: 'Email', label: 'hello@westmereplanning.example', link: { type: 'email', target: 'hello@westmereplanning.example' } },
+          { term: 'Phone', label: '+1 555 0147', link: { type: 'tel', target: '+15550147' } },
+          { term: 'Office', label: '8 Westmere Row, Ashford', link: NO_LINK },
+          { term: 'Hours', label: 'Monday to Friday, 9am to 5pm', link: NO_LINK }
         ],
+        // The firm's own disclosures, on every page: the few lines a visitor must see, and the way to the full text.
+        noticeHeading: 'Important information',
+        notice: [
+          'The information on this website is general information, not personal advice. It does not take account of your objectives, financial situation or needs.',
+          'The value of investments can fall as well as rise, and you may get back less than you put in. Tax treatment depends on individual circumstances and can change.'
+        ],
+        noticeLinkLabel: 'Read the full disclosures',
+        noticeLink: pageLink('disclosures'),
         copyright: '© {year} {siteName}.',
-        legal: [{ label: 'Disclosures', link: pageLink('disclosures') }]
+        legal: [{ label: 'Disclosures', link: pageLink('disclosures') }, { label: 'Privacy', link: pageLink('privacy') }]
       })
     ]
   }

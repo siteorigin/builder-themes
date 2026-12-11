@@ -177,10 +177,10 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           ],
           points: [{ text: 'Choosing and setting up accounting software' }, { text: 'A routine you can keep to' }, { text: 'First-year bookkeeping and accounts' }],
           image: sampleImage('ledger-desk'),
-          actionLabel: 'Request a consultation',
-          actionLink: pageLink('contact'),
+          actionLabel: '',
           linkLabel: ''
-        }, { anchor: 'new-businesses', variant: { layout: 'media-end' } })
+        }, { anchor: 'new-businesses', variant: { layout: 'media-end' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Not sure which one you are?', lead: 'Tell us how the business works now and we will say which kind of help fits.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'getting-started', title: 'Getting started', route: '/getting-started/', description: 'How becoming a client of {siteName} works, in three stages.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Getting started', heading: 'How becoming a client works', lead: 'Three stages, with nothing agreed until you have read it.' }),
@@ -219,13 +219,13 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
                   eyebrow: '',
                   heading: 'Please keep sensitive details to yourself for now',
                   text: 'You do not need to send financial records, account numbers, passwords or identity numbers to make an enquiry. We will agree a secure way to share records once you are a client.',
-                  actionLabel: 'Request a consultation',
-                  actionLink: pageLink('contact')
+                  actionLabel: ''
                 })
               ]
             }
           }
-        )
+        ),
+        b.place('cta.banner', { eyebrow: '', heading: 'Ready for the first conversation?', lead: 'Request a consultation and tell us a little about the business. The conversation is where stage one begins.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'The people at {siteName} who will look after your books.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Team', heading: 'The people who look after your books', lead: 'A small practice, so you know who you are dealing with.' }),
@@ -480,8 +480,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         ],
         contactHeading: 'Contact',
         contact: [
-          { label: 'hello@clearbrook.example', link: { type: 'email', target: 'hello@clearbrook.example' } },
-          { label: '+1 555 0172', link: { type: 'tel', target: '+15550172' } }
+          { term: 'Email', label: 'hello@clearbrook.example', link: { type: 'email', target: 'hello@clearbrook.example' } },
+          { term: 'Phone', label: '+1 555 0172', link: { type: 'tel', target: '+15550172' } }
         ],
         copyright: '© {year} {siteName}.',
         legal: [{ label: 'Privacy', link: pageLink('privacy') }]

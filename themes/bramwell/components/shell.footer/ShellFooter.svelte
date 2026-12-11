@@ -1,26 +1,30 @@
 <script>
 	/**
-	 * Footer. The strong move: the navy band hangs its whole content from one firm rule with a short gold mark at its
-	 * start, so the firm's identity, its link columns and its contact details all begin on one line, as a letterhead
-	 * does; the small print sits under its own hairline. The site's name and tagline with its social links, up to four
-	 * columns of page links, each under its heading (a link shows in the column its Column names), and the contact
-	 * details under theirs, then the copyright and the policy links. With One row, every page link is in one list, in
-	 * list order, with no column headings or contact details. A Signup form in the Newsletter sign-up slot comes
-	 * before the small print. A link to the page being shown is marked as the current page.
+	 * Footer, set as the firm's letterhead. The navy band hangs its whole content from one firm rule with a short gold
+	 * mark at its start. The start rail (a third of the width from tablet up) holds who the firm is and how to reach it:
+	 * the name, tagline and social links, then the contact details as a compact ruled panel, each row's label (Email,
+	 * Phone, Office) beside its value. The wide column beside it holds up to four titled groups of page links (a link
+	 * shows in the group its Column names), two across on a phone so the footer stays short. An optional notice (the
+	 * firm's regulatory or "not advice" statements, with one link to the full text) follows under a hairline, its heading
+	 * in the rail and its text at reading size in the wide column, on every page. The small print (copyright and policy
+	 * links) closes it under its own hairline. With One row, the firm and every page link share one line, the contact
+	 * details sit inline under the name, and nothing is grouped. A Signup form in the Newsletter sign-up slot comes before
+	 * the small print. A link to the page being shown is marked as the current page.
 	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
-	 * Its Dark tone (the default) is the navy band, with the dark ground's own link and button colours (the
-	 * --so-surface-ink properties set in the styles below); Light takes the soft alternate ground.
+	 * Its Dark tone (the default) is the navy band, every word in the dark ground's own ink (the pair the theme checks),
+	 * with hierarchy from size, weight and labels rather than a dimmer grey; Light takes the soft alternate ground.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
 		siteName = 'Northline Advisory',
@@ -35,7 +39,12 @@
 		links = [],
 		contactHeading = 'Contact',
 		contact = [],
+		noticeHeading = '',
+		notice = [],
+		noticeLinkLabel = '',
+		noticeLink = null,
 		copyright = `© ${new Date().getFullYear()} Northline Advisory.`,
+		legalLabel = 'Policies',
 		legal = [],
 		social = [],
 		slot_newsletter = undefined,
@@ -47,16 +56,19 @@
 		class: className = ''
 	} = $props();
 
+	const uid = $props.id();
+
 	// Route IDs ("/about") do not depend on the base path the site is published under.
 	const current = $derived(page.route.id);
 	/** Whether a link goes to the page being shown. */
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
 
 	const oneRow = $derived(variant_layout === 'minimal');
+	const policyName = $derived(has(legalLabel) ? String(legalLabel).trim().replace(/\s+/g, ' ') : 'Policies');
 	/**
-	 * The columns of page links: each one that has links, in order, under its heading and named by it for screen
+	 * The groups of page links: each one that has links, in order, under its heading and named by it for screen
 	 * readers (by its number while it has none). A link with no column of its own is in the first. One row is a single
-	 * list of every link, named by the first column's heading.
+	 * list of every link, under no heading, named "Links".
 	 */
 	const columns = $derived.by(() => {
 		const all = [
@@ -66,88 +78,150 @@
 			{ key: '4', heading: links4Heading, name: 'Links, column 4' }
 		];
 		const items = Array.isArray(links) ? links : [];
-		if (oneRow) return items.length ? [{ ...all[0], items }] : [];
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
-		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
+		const shown = oneRow
+			? items.length ? [{ ...all[0], heading: '', items }] : []
+			: all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
+		// Each group's landmark is named by its heading. A name another landmark here already has (a repeated heading, or
+		// the policy links' name) gets the group's number added, and a count after that while it still collides, so
+		// screen readers can tell every landmark apart.
+		const base = (c) => (has(c.heading) ? String(c.heading).trim().replace(/\s+/g, ' ') : c.name);
+		const taken = new Set([policyName.toLowerCase()]);
+		return shown.map((c) => {
+			const repeated = shown.some((o) => o !== c && base(o).toLowerCase() === base(c).toLowerCase());
+			let label = repeated || taken.has(base(c).toLowerCase()) ? `${base(c)}, ${c.key}` : base(c);
+			for (let n = 2; taken.has(label.toLowerCase()); n++) label = `${base(c)}, ${c.key} (${n})`;
+			taken.add(label.toLowerCase());
+			return { ...c, label };
+		});
 	});
+	const contactRows = $derived((Array.isArray(contact) ? contact : []).filter((item) => has(item.label)));
+	/** Labelled details are a definition list; when any row has no label they are a plain list instead. */
+	const termed = $derived(contactRows.every((item) => has(item.term)));
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
 	const nameHidden = $derived(logoShown && named && !showSiteName);
-	/** How many groups of links stand beside the identity: the columns, and the contact details. */
-	const groups = $derived(columns.length + (has(contact) && !oneRow ? 1 : 0));
+	// The notice's link to its full text is left out on that page itself, where the current-page policy link marks it.
+	const noticeMore = $derived(has(noticeLinkLabel) && has(noticeLink) && !isCurrent(noticeLink));
+	const noticeShown = $derived(has(notice) || noticeMore);
+	const bottomShown = $derived(has(copyright) || has(legal));
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, `footer--groups-${groups}`, so_o?.root, className]} id={so_id} data-search-ignore>
+{#snippet detail(item)}
+	{#if has(item.link)}
+		<SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="link" class={['footer__direct', so_o?.link]}>{item.label}</SoLink>
+	{:else}
+		<span data-so-text={so_text?.('contact.label', item.id)} class="footer__static">{item.label}</span>
+	{/if}
+{/snippet}
+
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, !columns.length && 'footer--no-links', !contactRows.length && 'footer--no-contact', !oneRow && columns.length === 3 && 'footer--groups-3', so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__top', so_o?.columns]}>
-			<div class="footer__brand">
-				{#if logoShown}
-					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
-						<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
-						<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+			<div class="footer__lead">
+				<div class="footer__brand">
+					{#if logoShown}
+						<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
+							<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
+							<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+						</div>
+					{:else}
+						<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+					{/if}
+					{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+					{#if has(social)}
+						<ul class="footer__social">
+							{#each social as item (item.id)}
+								{#if has(item.link)}
+									<li class="footer__social-item">
+										<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+											<SoIcon name={item.icon} class="footer__social-icon" />
+										</SoLink>
+									</li>
+								{/if}
+							{/each}
+						</ul>
+					{/if}
+				</div>
+				{#if contactRows.length}
+					<div class="footer__contact">
+						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class={['footer__heading', oneRow && 'so-visually-hidden']} id={uid + '-contact'}>{contactHeading}</h2>{/if}
+						{#if termed}
+							<dl class="footer__panel" aria-labelledby={has(contactHeading) ? uid + '-contact' : undefined}>
+								{#each contactRows as item (item.id)}
+									<div class="footer__row">
+										<dt data-so-text={so_text?.('contact.term', item.id)} class="footer__term">{item.term}</dt>
+										<dd class="footer__value">{@render detail(item)}</dd>
+									</div>
+								{/each}
+							</dl>
+						{:else}
+							<ul class="footer__panel" aria-labelledby={has(contactHeading) ? uid + '-contact' : undefined}>
+								{#each contactRows as item (item.id)}
+									<li class={['footer__row', !has(item.term) && 'footer__row--bare']}>
+										{#if has(item.term)}<span data-so-text={so_text?.('contact.term', item.id)} class="footer__term">{item.term}</span>{/if}
+										<span class="footer__value">{@render detail(item)}</span>
+									</li>
+								{/each}
+							</ul>
+						{/if}
 					</div>
-				{:else}
-					<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
-				{/if}
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
-				{#if has(social)}
-					<ul class="footer__social">
-						{#each social as item (item.id)}
-							{#if has(item.link)}
-								<li class="footer__social-item">
-									<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-										<SoIcon name={item.icon} class="footer__social-icon" />
-									</SoLink>
-								</li>
-							{/if}
-						{/each}
-					</ul>
 				{/if}
 			</div>
-			{#each columns as column (column.key)}
-				<nav class="footer__group footer__explore" aria-label={has(column.heading) ? column.heading : column.name}>
-					{#if has(column.heading) && !oneRow}
-						{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-						{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
-					{/if}
-					<ul class="footer__list">
-						{#each column.items as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
-				</nav>
-			{/each}
-			{#if has(contact) && !oneRow}
-				<div class="footer__group footer__contact">
-					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-					<ul class="footer__list footer__list--ruled">
-						{#each contact as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
+			{#if columns.length}
+				<div class="footer__groups">
+					{#each columns as column (column.key)}
+						<nav class="footer__group" aria-label={column.label}>
+							{#if has(column.heading) && !oneRow}
+								{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+								{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+								{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+								{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+							{/if}
+							<ul class="footer__list">
+								{#each column.items as item (item.id)}
+									<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+								{/each}
+							</ul>
+						</nav>
+					{/each}
 				</div>
 			{/if}
 		</div>
+		{#if noticeShown}
+			<div class="footer__notice">
+				{#if has(noticeHeading)}<h2 data-so-text={so_text?.('noticeHeading')} class="footer__heading footer__notice-heading">{noticeHeading}</h2>{/if}
+				<div class="footer__notice-body">
+					{#if has(notice)}<SoRichText data-so-text={so_text?.('notice')} value={notice} class={['footer__notice-text', so_o?.notice]} />{/if}
+					{#if noticeMore}
+						<p class="footer__notice-more"><SoLink data-so-text={so_text?.('noticeLinkLabel')} link={noticeLink} appearance="text" class="footer__notice-link">{noticeLinkLabel}</SoLink></p>
+					{/if}
+				</div>
+			</div>
+		{/if}
 		{@render slot_newsletter?.()}
-		<div class="footer__bottom">
-			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-			{#if has(legal)}
-				<ul class="footer__legal">
-					{#each legal as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-			{/if}
-		</div>
+		{#if bottomShown}
+			<div class="footer__bottom">
+				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
+				{#if has(legal)}
+					<nav class="footer__legal-nav" aria-label={policyName}>
+						<ul class="footer__legal">
+							{#each legal as item (item.id)}
+								<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							{/each}
+						</ul>
+					</nav>
+				{/if}
+			</div>
+		{/if}
 	</div>
 </footer>
 
 <style>
-	/* The navy band. What is drawn straight on it (focus rings, links, the sign-up's buttons) takes the dark ground's
-	   own ink. The column labels name where their links go, so they are set in that ink too; gold stays a mark (the
-	   short rule where the top rule starts), never words. */
+	/* The navy band. Every word on it is in the dark ground's own ink, the pair the theme checks (Text in dark
+	   sections), so an owner's colours that pass there pass here; what is drawn straight on it (focus rings, links,
+	   the sign-up's buttons) takes that ink too. Labels and headings are told apart by size and weight, not by a dimmer
+	   grey. Gold stays a mark (the short rule where the top rule starts), never words. */
 	.footer {
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
@@ -155,8 +229,8 @@
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		--footer-label: var(--so-color-on-inverse);
-		--footer-quiet: color-mix(in srgb, currentColor 78%, transparent);
-		--footer-hair: color-mix(in srgb, currentColor 18%, transparent);
+		--footer-quiet: var(--so-color-on-inverse);
+		--footer-hair: color-mix(in srgb, currentColor 22%, transparent);
 		padding-block: var(--so-space-2xl) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
@@ -168,8 +242,9 @@
 		--so-surface-ink-hover: initial;
 		--so-surface-ink-secondary: initial;
 		--so-surface-ink-secondary-edge: initial;
-		--footer-label: var(--so-color-muted);
+		--footer-label: var(--so-color-text);
 		--footer-quiet: var(--so-color-muted);
+		--footer-hair: var(--so-color-border);
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -182,13 +257,15 @@
 		margin-inline: auto;
 	}
 
-	/* The one firm rule everything hangs from, with a short gold mark where it starts. */
+	/* The one firm rule everything hangs from, with a short gold mark where it starts. A phone stacks the rail over the
+	   groups; from tablet up the rail takes a third of the width (four of the site's twelve columns) and the groups the
+	   rest, as a section's heading rail and its content do. */
 	.footer__top {
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		gap: var(--so-space-xl);
+		gap: var(--so-space-xl) var(--so-grid-gutter);
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid currentColor;
 	}
@@ -202,13 +279,20 @@
 		background: var(--so-color-accent);
 	}
 
+	.footer__lead {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		min-width: 0;
+	}
 	.footer__brand {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		min-width: 0;
 	}
 	.footer__name {
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -238,16 +322,15 @@
 	:where(.footer__lockup) .footer__name {
 		flex: 1 1 8rem;
 		min-width: 0;
-		overflow-wrap: anywhere;
 	}
 	.footer__tagline {
-		max-width: 22em;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
-		text-transform: var(--so-text-body-transform, none);
+		max-width: 30em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--footer-quiet);
 	}
 
@@ -267,23 +350,16 @@
 		width: 44px;
 		height: 44px;
 		border-radius: var(--so-radius-sm);
-		color: var(--footer-quiet);
+		color: inherit;
 	}
 	:where(.footer__social-item) :global(.footer__social-link:where(:active)) {
 		background: color-mix(in srgb, currentColor 14%, transparent);
-		color: inherit;
 	}
 	:where(.footer__social-item) :global(.footer__social-icon) {
 		width: 20px;
 		height: 20px;
 	}
 
-	.footer__group {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-sm);
-		min-width: 0;
-	}
 	.footer__heading {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -292,6 +368,78 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--footer-label);
+	}
+
+	/* How to reach the firm: a compact ruled panel, the theme's definition list. Each row's label sits in a narrow
+	   track beside its value, a hairline between rows; a value that is a link (email, phone) is underlined as a link,
+	   one that is not (an address, hours) is plain text. A row without a label gives its value the whole width. */
+	.footer__contact {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.footer__panel {
+		display: flex;
+		flex-direction: column;
+		border-block: 1px solid var(--footer-hair);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
+		font-variant-numeric: tabular-nums;
+	}
+	/* Each row is a full touch target tall. Its label and a plain value carry the row's padding; a link value carries
+	   it inside the link, so the link itself is the whole row's height. */
+	.footer__row {
+		display: grid;
+		grid-template-columns: 4.5rem minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0 var(--so-space-sm);
+		min-height: 44px;
+	}
+	:where(.footer__row) + .footer__row {
+		border-block-start: 1px solid var(--footer-hair);
+	}
+	.footer__row:where(.footer__row--bare) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.footer__term,
+	.footer__static {
+		display: block;
+		padding-block: var(--so-space-sm);
+	}
+	.footer__term {
+		color: var(--footer-quiet);
+	}
+	.footer__value {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	/* A block, so a value that wraps lines up its first line with its label. */
+	:where(.footer__value) :global(.footer__direct) {
+		display: block;
+		width: fit-content;
+		max-width: 100%;
+		padding-block: var(--so-space-sm);
+		min-height: 44px;
+	}
+
+	/* The groups of page links: as many across as fit at about nine characters' worth of label each, two on a phone,
+	   up to four beside the rail on a desktop. */
+	.footer__groups {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+		gap: var(--so-space-lg) var(--so-grid-gutter);
+		min-width: 0;
+	}
+	.footer__group {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
 	}
 	.footer__list {
 		display: flex;
@@ -303,13 +451,8 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
-		font-variant-numeric: tabular-nums;
 	}
-	/* The contact details are a ruled list: a hairline between rows, as a compact panel's rows are. */
-	.footer__list:where(.footer__list--ruled) > :where(li + li) {
-		border-block-start: 1px solid var(--footer-hair);
-	}
-	:where(.footer__top, .footer__bottom) :global(.footer__link) {
+	:where(.footer__inner) :global(.footer__link) {
 		--so-btn-fg: var(--footer-quiet);
 		display: flex;
 		align-items: center;
@@ -317,14 +460,52 @@
 		padding-block: var(--so-space-xs);
 		color: var(--footer-quiet);
 	}
-	:global(.footer__link:where([aria-current='page'])) {
+	:where(.footer__inner) :global(.footer__link:where([aria-current='page'])) {
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
 		text-decoration: underline;
 		text-underline-offset: 0.28em;
 	}
 
-	/* One row: the firm on the start side, every link in one wrapping row beside it; no headings or contact details. */
+	/* The firm's notice (regulatory status, "not advice"): under a hairline, its heading where the section headings
+	   sit and its text at reading size in the wide column, in full ink. It is part of the firm's standing, so it is
+	   never small print. */
+	.footer__notice {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-sm) var(--so-grid-gutter);
+		margin-block-start: var(--so-space-xl);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--footer-hair);
+	}
+	.footer__notice-body {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		max-width: 32em;
+	}
+	:where(.footer__notice-body) :global(.footer__notice-text) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+	:where(.footer__notice-body) :global(.footer__notice-text > *) {
+		margin: 0;
+	}
+	:where(.footer__notice-more) :global(.footer__notice-link) {
+		min-height: 44px;
+	}
+
+	/* One row: the firm on the start side, every link in one wrapping row beside it, the contact details inline under
+	   the name; no group headings. */
 	:where(.footer--layout-minimal) .footer__top {
 		display: flex;
 		flex-wrap: wrap;
@@ -332,19 +513,43 @@
 		justify-content: space-between;
 		gap: var(--so-space-lg) var(--so-space-2xl);
 	}
-	:where(.footer--layout-minimal) .footer__brand {
-		max-width: 28em;
+	:where(.footer--layout-minimal) .footer__lead {
+		flex: 1 1 18rem;
+		max-width: 34rem;
+		gap: var(--so-space-sm);
+	}
+	/* From tablet the contact details run inline under the name; on a phone they keep the ruled panel. */
+	@media (min-width: 768px) {
+		:where(.footer--layout-minimal) .footer__panel {
+			flex-direction: row;
+			flex-wrap: wrap;
+			column-gap: var(--so-space-lg);
+			border-block: 0;
+		}
+		:where(.footer--layout-minimal) .footer__row {
+			display: flex;
+			align-items: baseline;
+			gap: var(--so-space-xs);
+			border: 0;
+		}
+	}
+	:where(.footer--layout-minimal) .footer__groups {
+		display: flex;
+		flex: 1 1 18rem;
+	}
+	:where(.footer--layout-minimal) .footer__group {
+		flex: 1 1 auto;
 	}
 	:where(.footer--layout-minimal) .footer__list {
 		flex-direction: row;
 		flex-wrap: wrap;
-		gap: 0 var(--so-space-xl);
+		gap: 0 var(--so-space-lg);
 	}
 
 	/* The sign-up: the Signup form in the Newsletter sign-up slot is a panel of its own across the footer, between the
-	   links and the small print. A light panel on the navy band draws its focus rings and links in its own ink. */
+	   notice and the small print. A light panel on the navy band draws its focus rings and links in its own ink. */
 	:where(.footer__inner) :global(.so-form) {
-		margin-block-start: var(--so-space-2xl);
+		margin-block-start: var(--so-space-xl);
 	}
 	:where(.footer__inner) :global(.so-form:where(:not(.so-form--tone-inverse))) {
 		--so-surface-ink: initial;
@@ -355,17 +560,21 @@
 	}
 
 	/* The small print under its own hairline: the copyright, then the policy links. */
+	/* One wrapping row: the copyright at the start and the policy links at the end while they fit, each on its own line
+	   when they don't. */
 	.footer__bottom {
 		display: flex;
-		flex-direction: column;
-		align-items: start;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
 		gap: 0 var(--so-space-xl);
-		margin-block-start: var(--so-space-2xl);
-		padding-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-xl);
+		padding-block-start: var(--so-space-xs);
 		border-block-start: 1px solid var(--footer-hair);
 	}
 	.footer__copyright {
-		max-width: 30em;
+		max-width: 40em;
+		padding-block: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -374,13 +583,14 @@
 		text-transform: var(--so-text-small-transform, none);
 		font-variant-numeric: tabular-nums;
 		color: var(--footer-quiet);
-		padding-block: var(--so-space-xs);
+	}
+	.footer__legal-nav {
+		min-width: 0;
 	}
 	.footer__legal {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 var(--so-space-xl);
-		min-width: 0;
+		gap: 0 var(--so-space-lg);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -388,78 +598,87 @@
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 	}
+	/* Links that sit side by side in a row are a full touch target wide as well as tall on a touch screen. */
+	@media (any-pointer: coarse) {
+		:where(.footer__legal, .footer--layout-minimal .footer__list) :global(.footer__link) {
+			min-width: 44px;
+			justify-content: center;
+		}
+		:where(.footer__value) :global(.footer__direct),
+		:where(.footer__notice-more) :global(.footer__notice-link) {
+			min-width: 44px;
+		}
+	}
 
-	@media (min-width: 640px) {
+	/* Tablet: the firm's name across the top, then how to reach it and the page links side by side, a half each. The
+	   notice keeps its heading over its text, at its reading measure. */
+	@media (min-width: 768px) {
 		.footer__top {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.footer__brand {
+		:where(.footer--layout-default) .footer__lead {
+			display: contents;
+		}
+		:where(.footer--layout-default) .footer__brand {
 			grid-column: 1 / -1;
 		}
-	}
-	@media (min-width: 768px) {
-		.footer__top {
-			column-gap: var(--so-grid-gutter);
-		}
-		.footer__bottom {
-			flex-direction: row;
-			align-items: center;
-			justify-content: space-between;
+		:where(.footer--no-contact) .footer__groups,
+		:where(.footer--no-links) .footer__contact {
+			grid-column: 1 / -1;
 		}
 		.footer__legal {
 			justify-content: end;
 		}
 	}
-	/* Desktop: the identity takes a wider first track, and each group a track of its own on the same line. */
+	/* Desktop: three zones on the same line under the rule, a third each: who the firm is, how to reach it, and the
+	   page links two groups across (a third or fourth group starts a second row under them). */
 	@media (min-width: 1024px) {
-		.footer__top {
-			--footer-n: 1;
-			grid-template-columns: minmax(0, 1.5fr) repeat(var(--footer-n), minmax(0, 1fr));
+		.footer__top,
+		.footer__notice {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		.footer__brand {
+		:where(.footer--layout-default) .footer__brand {
 			grid-column: auto;
 		}
-		:where(.footer--groups-0) .footer__top {
-			--footer-n: 1;
+		:where(.footer--no-links) .footer__contact {
+			grid-column: auto;
 		}
-		:where(.footer--groups-2) .footer__top {
-			--footer-n: 2;
+		.footer__notice-body {
+			grid-column: 2 / -1;
 		}
-		:where(.footer--groups-3) .footer__top {
-			--footer-n: 3;
+		.footer__groups {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			row-gap: var(--so-space-xl);
 		}
-		:where(.footer--groups-4) .footer__top {
-			--footer-n: 4;
+		:where(.footer--no-contact) .footer__groups {
+			grid-column: span 2;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		:where(.footer--groups-5) .footer__top {
-			--footer-n: 5;
+		/* Three groups sit in one row rather than leaving one alone on a second: the name's zone gives up a quarter of
+		   its width to the links (three, four and five parts of twelve), and the notice follows the same edges. */
+		:where(.footer--groups-3) :is(.footer__top, .footer__notice) {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
 		}
-		:where(.footer--layout-minimal) .footer__top {
-			display: flex;
-		}
-		:where(.footer--layout-minimal) .footer__explore {
-			flex: 1 1 0;
-			min-width: 16rem;
-		}
-		:where(.footer--layout-minimal) .footer__list {
-			justify-content: end;
+		:where(.footer--groups-3) .footer__groups {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 	@media (max-width: 767.98px) {
+		.footer__notice {
+			margin-block-start: var(--so-space-lg);
+		}
 		:where(.footer--layout-minimal) .footer__top {
 			flex-direction: column;
 			align-items: stretch;
 		}
-		:where(.footer--layout-minimal) .footer__brand {
+		:where(.footer--layout-minimal) :is(.footer__lead, .footer__groups) {
+			flex-basis: auto;
 			max-width: none;
-		}
-		.footer__contact {
-			grid-column: 1 / -1;
 		}
 	}
 
 	@media (hover: hover) {
-		:where(.footer__top, .footer__bottom) :global(.footer__link:where(:hover)) {
+		:where(.footer__inner) :global(.footer__link:where(:hover)) {
 			color: inherit;
 			text-decoration: underline;
 			text-decoration-thickness: 2px;
@@ -467,24 +686,24 @@
 		}
 		:where(.footer__social-item) :global(.footer__social-link:where(:hover)) {
 			background: color-mix(in srgb, currentColor 8%, transparent);
-			color: inherit;
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {
-		:where(.footer__top, .footer__bottom) :global(.footer__link),
+		:where(.footer__inner) :global(.footer__link),
 		:where(.footer__social-item) :global(.footer__social-link) {
 			transition-property: color, background-color, text-decoration-color;
 			transition-duration: 150ms;
 			transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
-	/* Printed, the footer keeps who the publisher is, how to reach them and the copyright. Its page, social and policy
-	   links only lead around the site, which a sheet of paper cannot, and its sign-up can't be sent from one. */
+	/* Printed, the footer keeps who the publisher is, how to reach them, the notice and the copyright. Its page, social
+	   and policy links only lead around the site, which a sheet of paper cannot, and its sign-up can't be sent from one. */
 	@media print {
 		:where(.footer__inner) :global(.so-form),
 		.footer__social,
-		.footer__explore,
-		.footer__legal {
+		.footer__groups,
+		.footer__legal-nav,
+		.footer__notice-more {
 			display: none;
 		}
 	}

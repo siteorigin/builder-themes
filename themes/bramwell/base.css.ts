@@ -320,6 +320,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
 :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; }
+/* With reduced motion the arrow stays put: the hover is the colour and underline alone. */
+@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 0; } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 /* A text button with an icon of its own (a way back, a download) shows that icon and no forward arrow. */

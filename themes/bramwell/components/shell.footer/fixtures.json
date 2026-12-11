@@ -65,6 +65,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -73,6 +74,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -81,6 +83,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -89,6 +92,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -134,6 +138,441 @@
 					}
 				}
 			]
+		}
+	},
+	"notice": {
+		"props": {
+			"siteName": "Westmere Planning",
+			"tagline": "Financial planning for the big decisions in family, work and retirement.",
+			"linksHeading": "Services",
+			"links2Heading": "The firm",
+			"links": [
+				{
+					"id": "i1",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"column": "1"
+				},
+				{
+					"id": "i2",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"column": "1"
+				},
+				{
+					"id": "i3",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"column": "1"
+				},
+				{
+					"id": "i4",
+					"label": "About us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "i5",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					},
+					"column": "2"
+				},
+				{
+					"id": "i6",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					},
+					"column": "2"
+				}
+			],
+			"contactHeading": "Contact",
+			"contact": [
+				{
+					"id": "i7",
+					"term": "Email",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "i8",
+					"term": "Phone",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "i9",
+					"term": "Office",
+					"label": "14 Hollis Row, Ashford",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "i10",
+					"term": "Hours",
+					"label": "Monday to Friday, 9am – 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© {year} Westmere Planning.",
+			"legal": [
+				{
+					"id": "l1",
+					"label": "Disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "linkedin",
+					"label": "Northline Advisory on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"noticeHeading": "Important information",
+			"notice": [
+				"The information on this website is general information, not personal advice. It does not take account of your objectives, financial situation or needs.",
+				"The value of investments can fall as well as rise, and you may get back less than you put in. Tax treatment depends on individual circumstances and can change."
+			],
+			"noticeLinkLabel": "Read the full disclosures",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/disclosures"
+			}
+		}
+	},
+	"notice-light": {
+		"props": {
+			"siteName": "Westmere Planning",
+			"tagline": "Financial planning for the big decisions in family, work and retirement.",
+			"linksHeading": "Services",
+			"links2Heading": "The firm",
+			"links": [
+				{
+					"id": "i1",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"column": "1"
+				},
+				{
+					"id": "i2",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"column": "1"
+				},
+				{
+					"id": "i3",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"column": "1"
+				},
+				{
+					"id": "i4",
+					"label": "About us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "i5",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					},
+					"column": "2"
+				},
+				{
+					"id": "i6",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					},
+					"column": "2"
+				}
+			],
+			"contactHeading": "Contact",
+			"contact": [
+				{
+					"id": "i7",
+					"term": "Email",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "i8",
+					"term": "Phone",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "i9",
+					"term": "Office",
+					"label": "14 Hollis Row, Ashford",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "i10",
+					"term": "Hours",
+					"label": "Monday to Friday, 9am – 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© {year} Westmere Planning.",
+			"legal": [
+				{
+					"id": "l1",
+					"label": "Disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "linkedin",
+					"label": "Northline Advisory on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"noticeHeading": "Important information",
+			"notice": [
+				"The information on this website is general information, not personal advice. It does not take account of your objectives, financial situation or needs.",
+				"The value of investments can fall as well as rise, and you may get back less than you put in. Tax treatment depends on individual circumstances and can change."
+			],
+			"noticeLinkLabel": "Read the full disclosures",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/disclosures"
+			}
+		},
+		"variants": {
+			"tone": "light"
+		}
+	},
+	"notice-one-row": {
+		"props": {
+			"siteName": "Westmere Planning",
+			"tagline": "Financial planning for the big decisions in family, work and retirement.",
+			"linksHeading": "Services",
+			"links2Heading": "The firm",
+			"links": [
+				{
+					"id": "i1",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"column": "1"
+				},
+				{
+					"id": "i2",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"column": "1"
+				},
+				{
+					"id": "i3",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"column": "1"
+				},
+				{
+					"id": "i4",
+					"label": "About us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "i5",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					},
+					"column": "2"
+				},
+				{
+					"id": "i6",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					},
+					"column": "2"
+				}
+			],
+			"contactHeading": "Contact",
+			"contact": [
+				{
+					"id": "i7",
+					"term": "Email",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "i8",
+					"term": "Phone",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "i9",
+					"term": "Office",
+					"label": "14 Hollis Row, Ashford",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "i10",
+					"term": "Hours",
+					"label": "Monday to Friday, 9am – 5pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"copyright": "© {year} Westmere Planning.",
+			"legal": [
+				{
+					"id": "l1",
+					"label": "Disclosures",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/disclosures"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "linkedin",
+					"label": "Northline Advisory on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"noticeHeading": "Important information",
+			"notice": [
+				"The information on this website is general information, not personal advice. It does not take account of your objectives, financial situation or needs.",
+				"The value of investments can fall as well as rise, and you may get back less than you put in. Tax treatment depends on individual circumstances and can change."
+			],
+			"noticeLinkLabel": "Read the full disclosures",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/disclosures"
+			}
+		},
+		"variants": {
+			"layout": "minimal"
 		}
 	},
 	"light": {
@@ -205,6 +644,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -213,6 +653,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -221,6 +662,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -229,6 +671,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -345,6 +788,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -353,6 +797,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -361,6 +806,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -369,6 +815,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -486,6 +933,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -494,6 +942,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -502,6 +951,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -510,6 +960,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -631,6 +1082,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -639,6 +1091,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -647,6 +1100,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -655,6 +1109,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -759,6 +1214,7 @@
 			"contact": [
 				{
 					"id": "i20",
+					"term": "Email",
 					"label": "enquiries.partners@hallworth-pemberton-strand.example",
 					"link": {
 						"type": "email",
@@ -767,6 +1223,7 @@
 				},
 				{
 					"id": "i21",
+					"term": "Phone",
 					"label": "+44 20 7946 0123",
 					"link": {
 						"type": "tel",
@@ -775,6 +1232,7 @@
 				},
 				{
 					"id": "i22",
+					"term": "Registered office",
 					"label": "Suite 4, Pemberton House, 14 Hollis Row, Ashford, Kent",
 					"link": {
 						"type": "none",
@@ -782,7 +1240,7 @@
 					}
 				}
 			],
-			"copyright": "© {year} Hallworth, Pemberton and Strand LLP. Registered in England and Wales, number 00000000. Registered office: 14 Hollis Row, Ashford.",
+			"copyright": "© {year} Hallworth, Pemberton and Strand LLP. Registered office: Suite 4, Pemberton House, 14 Hollis Row, Ashford, Kent.",
 			"legal": [
 				{
 					"id": "i11",
@@ -842,6 +1300,7 @@
 			"contact": [
 				{
 					"id": "i24",
+					"term": "Phone",
 					"label": "+1 555 0192",
 					"link": {
 						"type": "tel",
@@ -974,6 +1433,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -982,6 +1442,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -990,6 +1451,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -998,6 +1460,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -1113,6 +1576,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -1121,6 +1585,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -1129,6 +1594,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -1137,6 +1603,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -1403,6 +1870,7 @@
 			"contact": [
 				{
 					"id": "i43",
+					"term": "Email",
 					"label": "enquiries@example.com",
 					"link": {
 						"type": "email",
@@ -1411,6 +1879,7 @@
 				},
 				{
 					"id": "i44",
+					"term": "Phone",
 					"label": "+1 555 0192",
 					"link": {
 						"type": "tel",
@@ -1418,7 +1887,7 @@
 					}
 				}
 			],
-			"copyright": "© {year} Alder Practice. Sending a message does not create a client relationship.",
+			"copyright": "© {year} Alder Practice.",
 			"legal": [
 				{
 					"id": "i45",
@@ -1437,7 +1906,16 @@
 					}
 				}
 			],
-			"social": []
+			"social": [],
+			"noticeHeading": "Legal notice",
+			"notice": [
+				"Information on this website is general information, not legal advice. Sending a message through it does not make you a client of the firm."
+			],
+			"noticeLinkLabel": "Read the legal notice",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/legal-notice"
+			}
 		}
 	},
 	"another-business-engineering": {
@@ -1570,6 +2048,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -1578,6 +2057,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -1586,6 +2066,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -1594,6 +2075,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -1715,6 +2197,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -1723,6 +2206,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -1731,6 +2215,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -1739,6 +2224,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -1861,6 +2347,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -1869,6 +2356,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -1877,6 +2365,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -1885,6 +2374,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -2003,6 +2493,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -2011,6 +2502,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -2019,6 +2511,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -2027,6 +2520,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -2156,6 +2650,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -2164,6 +2659,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -2172,6 +2668,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -2180,6 +2677,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -2306,6 +2804,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -2314,6 +2813,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -2322,6 +2822,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -2330,6 +2831,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -2462,6 +2964,7 @@
 			"contact": [
 				{
 					"id": "i7",
+					"term": "Email",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -2470,6 +2973,7 @@
 				},
 				{
 					"id": "i8",
+					"term": "Phone",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -2478,6 +2982,7 @@
 				},
 				{
 					"id": "i9",
+					"term": "Office",
 					"label": "14 Hollis Row, Ashford",
 					"link": {
 						"type": "none",
@@ -2486,6 +2991,7 @@
 				},
 				{
 					"id": "i10",
+					"term": "Hours",
 					"label": "Monday to Friday, 9am – 5pm",
 					"link": {
 						"type": "none",
@@ -2595,6 +3101,7 @@
 			"contact": [
 				{
 					"id": "i57",
+					"term": "البريد",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -2603,6 +3110,7 @@
 				},
 				{
 					"id": "i58",
+					"term": "الهاتف",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",
@@ -2673,6 +3181,7 @@
 			"contact": [
 				{
 					"id": "i64",
+					"term": "メール",
 					"label": "hello@example.com",
 					"link": {
 						"type": "email",
@@ -2681,6 +3190,7 @@
 				},
 				{
 					"id": "i65",
+					"term": "電話",
 					"label": "+1 555 0134",
 					"link": {
 						"type": "tel",

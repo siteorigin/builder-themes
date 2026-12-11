@@ -548,8 +548,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         ],
         contactHeading: 'Contact',
         contact: [
-          { label: 'hello@northline.example', link: { type: 'email', target: 'hello@northline.example' } },
-          { label: '+1 555 0148', link: { type: 'tel', target: '+15550148' } }
+          { term: 'Email', label: 'hello@northline.example', link: { type: 'email', target: 'hello@northline.example' } },
+          { term: 'Phone', label: '+1 555 0148', link: { type: 'tel', target: '+15550148' } }
         ],
         copyright: '© {year} {siteName}.',
         legal: [{ label: 'Privacy', link: pageLink('privacy') }]

@@ -158,7 +158,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
         b.place(
           'cta.banner',
           {
-            note: 'We reply by email.',
+            note: '',
             eyebrow: 'Talk to us',
             heading: 'Hiring, or looking for the next role?',
             lead: 'Employers register a vacancy; candidates send their details. Either way, a consultant reads it and replies by email.',
@@ -783,8 +783,8 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
         ],
         contactHeading: 'Contact',
         contact: [
-          { label: EMAIL, link: { type: 'email', target: EMAIL } },
-          { label: PHONE, link: { type: 'tel', target: PHONE } }
+          { term: 'Email', label: EMAIL, link: { type: 'email', target: EMAIL } },
+          { term: 'Phone', label: PHONE, link: { type: 'tel', target: PHONE } }
         ],
         legal: [{ label: 'Privacy', link: pageLink('privacy') }],
         copyright: '© {year} {siteName}.'
