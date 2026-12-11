@@ -10,7 +10,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import type { LinkValue } from '@shared/types';
+import type { LinkValue, ResponsiveStyles } from '@shared/types';
 
 /** A link that fills a 44px tap target, its words at the start edge, however short they are. */
 export const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: flex-start; min-height: 44px; min-width: 44px';
@@ -92,7 +92,7 @@ export function archiveLead(b: ContentBuilder, lead: string, opts: { note?: stri
   const rise = opts.filters
     ? { customCss: 'margin-block-start: calc(-1 * var(--so-space-xl))' }
     : { customCss: 'margin-block-start: calc(var(--so-space-md) - var(--so-space-3xl))' };
-  const step = opts.filters
+  const step: ResponsiveStyles = opts.filters
     ? { base: { layout: 'stack', gap: tok('space.sm'), width: 'fill', maxWidth: tok('container.reading') } }
     : { base: { layout: 'stack', gap: tok('space.sm'), width: '50%', marginInlineStart: 'auto' }, tablet: { width: '75%' }, phone: { width: 'fill' } };
   return b.el('lead', 'div', { name: 'Lead', styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), ...rise } } }, [

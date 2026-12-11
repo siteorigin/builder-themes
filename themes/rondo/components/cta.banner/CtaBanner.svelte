@@ -196,9 +196,12 @@
 
 	/* On the soft panel the button takes the brand's fill, and the text link the panel's text colour. The light button's
 	   focus ring is the ground's ink where one is set, else the colour on the brand (white, for a violet field): on pale
-	   paper it is the theme's focus colour instead, as every other ring on a light ground. */
+	   paper it is the theme's focus colour instead, as every other ring on a light ground. The secondary button's pair
+	   starts afresh with it, as on any ground that sets its own ink. */
 	:where(.cta--tone-muted .cta__actions) :global(.cta__primary) {
 		--so-surface-ink: var(--so-color-focus);
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		--so-btn-bg: var(--so-color-brand);
 		--so-btn-bg-hover: var(--so-color-brand-strong);
 		--so-btn-fg: var(--so-color-on-brand);
