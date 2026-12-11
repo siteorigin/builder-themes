@@ -6,7 +6,7 @@
  * Service and job pages begin the way a customer reads them: what it is, then where and when, then the picture.
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 
 /** A link that fills a 44px tap target (WCAG 2.5.5), however short an author's link text makes it. */
 const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px; min-width: 44px';
@@ -21,6 +21,10 @@ const MORE = (b: any) =>
       b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
     ])
   ]);
+
+/** The closing call on a detail page: every Purlin kit's quote or booking page has the key `contact`. */
+const CALL = (b: any) =>
+  b.place('cta.banner', { eyebrow: 'Next step', heading: 'Ask about this job', lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact') });
 
 const header = (b: any, background: unknown) =>
   b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background, color: tok('color.text') } } }, [
@@ -44,11 +48,12 @@ export const SERVICE_LAYOUT = collectionLayout(
     b.el('service', 'article', { name: 'Service' }, [
       header(b, tok('color.surface-alt')),
       b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('column', 'div', { name: 'Content column', styles: { base: wide({ gap: tok('space.xl') }) } }, [
-          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.lg'), aspectRatio: '3 / 2' } }),
-          b.el('text', 'div', { name: 'Details', styles: { base: column() } }, [b.rich('body', { $entry: 'body' }, { name: 'Details', when: { $entry: 'body' } })])
+        b.el('columns', 'div', { name: 'Details and picture', styles: { base: wide({ layout: 'row', wrap: true, gap: tok('space.xl'), align: 'start' }) } }, [
+          b.el('text', 'div', { name: 'Details', styles: { base: column({ customCss: 'flex: 1 1 22rem; min-width: 0' }) } }, [b.rich('body', { $entry: 'body' }, { name: 'Details', when: { $entry: 'body' } })]),
+          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { radius: tok('radius.lg'), aspectRatio: '4 / 3', customCss: 'flex: 1 1 18rem; min-width: 0; max-width: 28rem; object-fit: cover' } })
         ])
       ]),
+      CALL(b),
       MORE(b)
     ])
   ]
@@ -67,7 +72,7 @@ export const PROJECT_LAYOUT = collectionLayout(
     b.el('project', 'article', { name: 'Project' }, [
       header(b, tok('color.background')),
       b.el('figure', 'div', { name: 'Picture', styles: { base: { paddingInline: tok('container.gutter') } } }, [
-        b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', radius: tok('radius.lg'), aspectRatio: '3 / 2' } })
+        b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', radius: tok('radius.lg'), aspectRatio: '2 / 1' } })
       ]),
       b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
         b.el('column', 'div', { name: 'Content column', styles: { base: wide({ gap: tok('space.lg') }) } }, [
@@ -75,6 +80,7 @@ export const PROJECT_LAYOUT = collectionLayout(
           b.el('text', 'div', { name: 'Account of the work', styles: { base: column() } }, [b.rich('body', { $entry: 'body' }, { name: 'Account of the work', when: { $entry: 'body' } })])
         ])
       ]),
+      CALL(b),
       MORE(b)
     ])
   ]

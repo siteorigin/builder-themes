@@ -137,7 +137,7 @@
 
 	@media (max-width: 599.98px) {
 		.hero__actions { flex-direction: column; align-items: stretch; }
-		.hero__actions :global(.so-btn) { width: 100%; }
+		:where(.hero__actions) :global(.so-btn) { width: 100%; }
 	}
 	@media (min-width: 1024px) {
 		.hero { padding-block: var(--so-space-3xl); }
@@ -152,7 +152,7 @@
 		.hero__content { grid-row: 1; grid-column: 1 / var(--hero-line); }
 		.hero__figure { grid-row: 1; grid-column: var(--hero-line) / -1; aspect-ratio: 4 / 5; max-height: 38rem; }
 		/* No picture: the copy takes the whole width. */
-		.hero__container > .hero__content:only-child { grid-column: 1 / -1; max-width: 52rem; }
+		.hero__content:where(:only-child) { grid-column: 1 / -1; max-width: 52rem; }
 		/* The picture first: the copy keeps its columns, at the end. */
 		:where(.hero--layout-media-start) .hero__container { --hero-line: calc(var(--hero-columns) - var(--hero-span) + 1); }
 		:where(.hero--layout-media-start) .hero__content { grid-column: var(--hero-line) / -1; }

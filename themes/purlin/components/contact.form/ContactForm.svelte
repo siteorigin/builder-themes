@@ -597,7 +597,8 @@
 		--so-form-error: var(--so-color-error);
 		--so-form-rule: var(--so-color-border);
 	}
-	.so-form { padding-block: var(--so-space-section); }
+	.so-form {
+		container-type: inline-size; padding-block: var(--so-space-section); }
 	:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);
 		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
@@ -783,7 +784,7 @@
 	.so-form__status:where(.so-form__status--sent) { font-weight: var(--so-text-h3-weight); }
 	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--so-form-error); font-weight: var(--so-text-h3-weight); }
 
-	@media (min-width: 1024px) {
+	@container (min-width: 60rem) {
 		.so-form__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
 		.so-form__intro { grid-column: 1 / span 5; }
 		.so-form__body { grid-column: 6 / -1; max-width: 44rem; }

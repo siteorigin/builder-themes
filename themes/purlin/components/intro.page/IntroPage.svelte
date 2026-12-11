@@ -83,7 +83,7 @@
 	.intro__breadcrumb { font-size: var(--so-text-small-size); color: var(--so-color-muted); }
 	:where(.intro--tone-inverse) .intro__breadcrumb { color: color-mix(in srgb, currentColor 78%, transparent); }
 	.intro__crumbs { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-xs); }
-	.intro__crumb + .intro__crumb::before { content: '/'; margin-inline-end: var(--so-space-xs); opacity: 0.6; }
+	.intro__crumb:where(:not(:first-child))::before { content: '/'; margin-inline-end: var(--so-space-xs); opacity: 0.6; }
 	.intro__crumb-link { display: inline-flex; align-items: center; min-height: 28px; color: inherit; }
 	.intro__eyebrow {
 		display: flex;

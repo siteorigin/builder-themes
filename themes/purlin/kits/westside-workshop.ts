@@ -57,7 +57,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             heading: 'Car servicing and repairs in Westside',
             lead: 'Tell us the car and what it needs. We contact you to agree a day, and explain the work and the cost before we start.',
             primaryLabel: 'Request a booking',
-            primaryLink: pageLink('booking'),
+            primaryLink: pageLink('contact'),
             secondaryLabel: 'See our services',
             secondaryLink: pageLink('services'),
             image: sampleImage('westside-hero')
@@ -101,7 +101,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
                 step('clipboard-check', 'Approve the work', 'We tell you what we found and what it costs before we go ahead.')
               ],
               actionLabel: 'Request a booking',
-              actionLink: pageLink('booking')
+              actionLink: pageLink('contact')
             },
             { variant: { tone: 'muted' } }
           ),
@@ -141,7 +141,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             heading: 'Ask for a time for your car',
             lead: 'Send the car and the job. We contact you to agree a day.',
             primaryLabel: 'Request a booking',
-            primaryLink: pageLink('booking'),
+            primaryLink: pageLink('contact'),
             secondaryLabel: 'Call ' + PHONE,
             secondaryLink: PHONE_LINK
           })
@@ -239,7 +239,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             heading: 'Not sure what the car needs?',
             lead: 'Send what you notice. You do not need a diagnosis to ask for a booking.',
             primaryLabel: 'Request a booking',
-            primaryLink: pageLink('booking')
+            primaryLink: pageLink('contact')
           })
         ]
       ),
@@ -335,7 +335,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
               heading: 'Want us to look at your car?',
               lead: 'Send the details and we will contact you to agree a day.',
               primaryLabel: 'Request a booking',
-              primaryLink: pageLink('booking')
+              primaryLink: pageLink('contact')
             },
             { variant: { tone: 'muted' } }
           )
@@ -367,7 +367,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
                     lead: 'Call, email or come in during opening hours.',
                     items: [detail('map-pin', 'Address', '14 Foundry Lane, Westside'), detail('phone', 'Telephone', PHONE, PHONE_LINK), detail('mail', 'Email', EMAIL, EMAIL_LINK)],
                     actionLabel: 'Request a booking',
-                    actionLink: pageLink('booking')
+                    actionLink: pageLink('contact')
                   })
                 ],
                 secondary: [
@@ -402,7 +402,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             heading: 'Plan your visit',
             lead: 'Send the car and the day you would like. We contact you to agree it.',
             primaryLabel: 'Request a booking',
-            primaryLink: pageLink('booking'),
+            primaryLink: pageLink('contact'),
             secondaryLabel: 'Call ' + PHONE,
             secondaryLink: PHONE_LINK
           })
@@ -411,7 +411,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
 
       kitPage(
         {
-          key: 'booking',
+          key: 'contact',
           title: 'Request a booking',
           route: '/request-a-booking/',
           description: 'Send {siteName} your car and the job. This is a request, not a confirmed booking.',
@@ -656,7 +656,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
       b.place('shell.header', {
         siteName: '{siteName}',
         ctaLabel: 'Request a booking',
-        ctaLink: pageLink('booking'),
+        ctaLink: pageLink('contact'),
         notice: 'Westside · Mon to Fri 7:30 to 17:30 · Sat 8:00 to 12:00',
         noticeLabel: 'Call ' + PHONE,
         noticeLink: PHONE_LINK
@@ -671,7 +671,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: EMAIL_LINK },
           { label: '14 Foundry Lane, Westside', link: pageLink('location') },
-          { label: 'Request a booking', link: pageLink('booking') }
+          { label: 'Request a booking', link: pageLink('contact') }
         ],
         copyright: '© {year} {siteName}. All rights reserved.'
       })

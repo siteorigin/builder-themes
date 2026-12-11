@@ -61,6 +61,22 @@
 
 	.facts { --facts-rule: var(--so-color-border); display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; padding: var(--so-space-lg); border-radius: var(--so-radius-md); }
 	.facts--tone-default { border: 1px solid var(--so-color-border); }
+	/*
+	 * Placed straight on a page, the facts are a full-width strip: the ground runs edge to edge and the rows line up with
+	 * the page's container. Inside a column or a section's content they are the plain boxed list above.
+	 */
+	.facts {
+		padding-block: var(--so-space-xl);
+		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
+		border-radius: 0;
+		border-inline: 0;
+	}
+	.facts:where(.split__primary > *, .split__secondary > *, .section__container > *) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
+		border-inline: 1px solid var(--so-color-border);
+	}
+	.facts--tone-muted:where(.split__primary > *, .split__secondary > *, .section__container > *), .facts--tone-inverse:where(.split__primary > *, .split__secondary > *, .section__container > *) { border-inline-color: transparent; }
 	.facts--tone-inverse { --facts-rule: color-mix(in srgb, currentColor 24%, transparent); }
 	.facts__heading {
 		display: flex;
@@ -102,7 +118,7 @@
 	/* Labels above values: each row is a short stack. */
 	:where(.facts--layout-stacked) .facts__row { grid-template-columns: minmax(0, 1fr); }
 	/* A grid of pairs: ruled cells of label over value, as many across as the width holds. */
-	:where(.facts--layout-grid) .facts__list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); column-gap: var(--so-space-lg); }
+	:where(.facts--layout-grid) .facts__list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); column-gap: var(--so-space-lg); }
 	:where(.facts--layout-grid) .facts__row { grid-template-columns: minmax(0, 1fr); align-content: start; }
 	@media (max-width: 479.98px) {
 		.facts { padding: var(--so-space-md); }

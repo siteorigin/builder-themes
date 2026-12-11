@@ -47,7 +47,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           heading: 'Home and workplace cleaning in Brightwater',
           lead: 'One-off, regular or deep cleans, with a written list of what each one covers.',
           primaryLabel: 'Get a cleaning quote',
-          primaryLink: pageLink('request-a-quote'),
+          primaryLink: pageLink('contact'),
           secondaryLabel: 'See what is included',
           secondaryLink: pageLink('service-options'),
           image: sampleImage('clearday-hero')
@@ -112,7 +112,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           heading: 'Get a cleaning quote',
           lead: 'Send the details of the property and we will quote for it.',
           primaryLabel: 'Request a quote',
-          primaryLink: pageLink('request-a-quote'),
+          primaryLink: pageLink('contact'),
           secondaryLabel: ''
         }, { variant: { tone: 'inverse' } })
       ]),
@@ -157,7 +157,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           heading: 'Want your home cleaned?',
           lead: 'Send the details and we will quote for it.',
           primaryLabel: 'Get a cleaning quote',
-          primaryLink: pageLink('request-a-quote'),
+          primaryLink: pageLink('contact'),
           secondaryLabel: 'See the options',
           secondaryLink: pageLink('service-options')
         }, { variant: { tone: 'inverse' } })
@@ -201,7 +201,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           heading: 'Need your workplace cleaned?',
           lead: 'Send the details and we will quote for it.',
           primaryLabel: 'Get a cleaning quote',
-          primaryLink: pageLink('request-a-quote')
+          primaryLink: pageLink('contact')
         }, { variant: { tone: 'inverse' } })
       ]),
 
@@ -242,14 +242,14 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           heading: 'Prices come with the quote',
           text: 'We do not use a price calculator. Send the property details and we quote for that property.',
           actionLabel: 'Get a cleaning quote',
-          actionLink: pageLink('request-a-quote')
+          actionLink: pageLink('contact')
         }),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Ready to choose?',
           lead: 'Tell us which option you want, or ask us to suggest one.',
           primaryLabel: 'Get a cleaning quote',
-          primaryLink: pageLink('request-a-quote')
+          primaryLink: pageLink('contact')
         }, { variant: { tone: 'inverse' } })
       ]),
 
@@ -275,11 +275,11 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           heading: 'Is your property in our area?',
           lead: 'Say where you are in your request and we will confirm.',
           primaryLabel: 'Get a cleaning quote',
-          primaryLink: pageLink('request-a-quote')
+          primaryLink: pageLink('contact')
         }, { variant: { tone: 'inverse' } })
       ]),
 
-      kitPage({ key: 'request-a-quote', title: 'Request a quote', route: '/request-a-quote/', description: 'Request a cleaning quote from {siteName}: property, size, how often and where.' }, (b) => [
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Request a cleaning quote from {siteName}: property, size, how often and where.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Request a quote', heading: 'Get a cleaning quote', lead: 'Tell us about the property and how often you want it cleaned. We quote from that.' }),
         b.place('layout.split', {}, {
           slots: {
@@ -335,7 +335,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
       b.place('shell.header', {
         siteName: '{siteName}',
         ctaLabel: 'Get a cleaning quote',
-        ctaLink: pageLink('request-a-quote'),
+        ctaLink: pageLink('contact'),
         notice: 'Serving Brightwater, Old Mill, Cranmore and Seaview. Mon-Sat 8:00-17:00.',
         noticeLabel: 'Call (555) 010-0171',
         noticeLink: PHONE_LINK

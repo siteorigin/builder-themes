@@ -173,9 +173,9 @@
 	.footer__name {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: 700;
+		font-weight: var(--so-text-h2-weight);
 		line-height: 1.1;
-		letter-spacing: -0.02em;
+		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.footer__tagline { max-width: 26em; color: color-mix(in srgb, currentColor 78%, transparent); text-wrap: pretty; }
 	:where(.footer--tone-light) .footer__tagline { color: var(--so-color-muted); }
@@ -195,18 +195,18 @@
 	:global(.footer__link) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 36px;
+		min-height: 44px;
 		color: inherit;
 		text-decoration: none;
 	}
-	.footer__contact :global(.footer__link) { min-height: 0; padding-block: var(--so-space-2xs); }
+	:where(.footer__contact) :global(.footer__link) { min-height: 44px; }
 	@media (hover: hover) { :global(.footer__link):where(:hover) { text-decoration: underline; text-underline-offset: 3px; } }
 	/* A contact line with no link is plain text: hours, an address. */
 	.footer__contact > li { padding-block: var(--so-space-2xs); }
 	.footer__copyright { font-size: var(--so-text-small-size); color: color-mix(in srgb, currentColor 72%, transparent); padding-block-start: var(--so-space-lg); border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
 	:where(.footer--tone-light) .footer__copyright { color: var(--so-color-muted); }
 	.footer__legal { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-lg); font-size: var(--so-text-small-size); }
-	.footer__legal :global(.footer__link) { min-height: 36px; }
+	:where(.footer__legal) :global(.footer__link) { min-height: 44px; }
 
 	.footer__brand { display: grid; gap: var(--so-space-md); align-content: start; max-width: 26em; }
 	.footer__brand > * { margin-block: 0; }
@@ -215,7 +215,7 @@
 		.footer__brand { grid-column: 1 / -1; }
 	}
 	@media (min-width: 1024px) {
-		.footer__columns { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); }
+		.footer__columns { grid-template-columns: minmax(0, 1.2fr) repeat(auto-fit, minmax(15rem, 1fr)); }
 		.footer__brand { grid-column: auto; }
 	}
 	:where(.footer--layout-minimal) .footer__columns { grid-template-columns: 1fr; }

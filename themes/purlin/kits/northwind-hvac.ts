@@ -43,7 +43,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           heading: 'Heating and cooling for Northfield homes',
           lead: 'We install, repair and service heat pumps, boilers and air conditioning in Northfield, Elm Park, Lakeside and Hartley.',
           primaryLabel: 'Request an estimate',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: 'See the systems',
           secondaryLink: page('systems'),
           image: sampleImage('northwind-hero')
@@ -110,7 +110,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           heading: 'Tell us what you need',
           lead: 'Say whether it is an installation or a repair, and what system you have if you know.',
           primaryLabel: 'Request an estimate',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: PHONE,
           secondaryLink: PHONE_LINK
         }, { variant: { tone: 'inverse' } })
@@ -137,7 +137,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           ],
           image: sampleImage('northwind-indoor'),
           actionLabel: 'Request an estimate',
-          actionLink: page('quote')
+          actionLink: page('contact')
         }, { variant: { layout: 'media-end' } }),
         b.place('content.steps', {
           eyebrow: 'How it runs',
@@ -166,7 +166,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           heading: 'Ask for an installation estimate',
           lead: 'Tell us about the property and what you want to heat or cool.',
           primaryLabel: 'Request an estimate',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: 'Browse the systems',
           secondaryLink: page('systems')
         }, { variant: { tone: 'inverse' } })
@@ -211,14 +211,14 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           ],
           image: sampleImage('northwind-tech'),
           actionLabel: 'Request a service visit',
-          actionLink: page('quote')
+          actionLink: page('contact')
         }, { variant: { layout: 'media-end' } }),
         b.place('cta.banner', {
           eyebrow: 'Repairs and maintenance',
           heading: 'Request a repair or service visit',
           lead: 'Tell us the make if you know it, and what the system is doing.',
           primaryLabel: 'Request a visit',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: PHONE,
           secondaryLink: PHONE_LINK
         }, { variant: { tone: 'inverse' } })
@@ -249,14 +249,14 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           heading: 'We can identify it on the visit',
           text: 'Put what you can see in the request: the make on the label, where the unit sits, how old the house is. We work out the rest when we arrive.',
           actionLabel: 'Request an estimate',
-          actionLink: page('quote')
+          actionLink: page('contact')
         }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
           eyebrow: 'Choosing a system',
           heading: 'Talk it through with us',
           lead: 'We recommend a system after we have seen the property.',
           primaryLabel: 'Request an estimate',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: 'Installation',
           secondaryLink: page('installation')
         }, { variant: { tone: 'inverse' } })
@@ -289,13 +289,13 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           heading: 'Check we cover you',
           lead: 'Put your area in the request and we will confirm whether we can come.',
           primaryLabel: 'Request an estimate',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: PHONE,
           secondaryLink: PHONE_LINK
         }, { variant: { tone: 'inverse' } })
       ]),
 
-      kitPage({ key: 'quote', title: 'Request a quote', route: '/request-a-quote/', description: 'Ask Northwind for an installation estimate or a repair visit.', inMenu: false }, (b) => [
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Ask Northwind for an installation estimate or a repair visit.', inMenu: false }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Request an estimate',
           heading: 'Request an estimate or a visit',
@@ -464,7 +464,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
       b.place('shell.header', {
         siteName: '{siteName}',
         ctaLabel: 'Request an estimate',
-        ctaLink: page('quote'),
+        ctaLink: page('contact'),
         notice: `Serving ${AREAS} · ${HOURS}`,
         noticeLabel: `Call ${PHONE}`,
         noticeLink: PHONE_LINK

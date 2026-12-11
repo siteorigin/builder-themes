@@ -50,7 +50,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           heading: 'Building and renovating homes in Oakline Valley',
           lead: 'Extensions, lofts, kitchens and bathrooms, planned with you and built by a small team you will meet before we start.',
           primaryLabel: 'Discuss a project',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: 'See our projects',
           secondaryLink: page('projects'),
           image: sampleImage('oakline-hero')
@@ -113,7 +113,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           heading: 'Tell us about your project',
           lead: 'A few lines on what you want built and where is enough to start the conversation.',
           primaryLabel: 'Discuss a project',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: PHONE,
           secondaryLink: PHONE_LINK
         }, { variant: { tone: 'inverse' } })
@@ -148,14 +148,14 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             { text: 'Clients who want one contact on site' }
           ],
           actionLabel: 'Discuss a project',
-          actionLink: page('quote')
+          actionLink: page('contact')
         }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
           eyebrow: 'Services',
           heading: 'Not sure which one it is?',
           lead: 'Describe what you want and we will tell you how we would approach it.',
           primaryLabel: 'Discuss a project',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: 'See our projects',
           secondaryLink: page('projects')
         }, { variant: { tone: 'inverse' } })
@@ -197,7 +197,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           heading: 'Have something to build?',
           lead: 'Tell us what you have in mind and where.',
           primaryLabel: 'Discuss a project',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: 'How we work',
           secondaryLink: page('process')
         }, { variant: { tone: 'inverse' } })
@@ -245,7 +245,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           heading: 'Ready to talk it through?',
           lead: 'Start with the project form. Include what you can; leave out what you do not know yet.',
           primaryLabel: 'Discuss a project',
-          primaryLink: page('quote')
+          primaryLink: page('contact')
         }, { variant: { tone: 'inverse' } })
       ]),
 
@@ -286,13 +286,13 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           heading: 'Talk to us about your project',
           lead: 'Call or send the project form.',
           primaryLabel: 'Discuss a project',
-          primaryLink: page('quote'),
+          primaryLink: page('contact'),
           secondaryLabel: PHONE,
           secondaryLink: PHONE_LINK
         }, { variant: { tone: 'inverse' } })
       ]),
 
-      kitPage({ key: 'quote', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell Oakline Build about your project.', inMenu: false }, (b) => [
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell Oakline Build about your project.', inMenu: false }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Request a quote',
           heading: 'Tell us about your project',
@@ -473,7 +473,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
       b.place('shell.header', {
         siteName: '{siteName}',
         ctaLabel: 'Discuss a project',
-        ctaLink: page('quote'),
+        ctaLink: page('contact'),
         notice: `Building in ${AREAS} · ${HOURS}`,
         noticeLabel: `Call ${PHONE}`,
         noticeLink: PHONE_LINK

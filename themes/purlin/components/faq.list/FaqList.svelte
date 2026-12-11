@@ -77,6 +77,7 @@
 		--faq-field: var(--so-color-surface);
 	}
 	.faq {
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
 	}
 	:where(.faq--tone-inverse) {
@@ -162,7 +163,7 @@
 	@media (hover: hover) {
 		:where(.faq__summary:hover) .faq__question { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 60rem) {
 		/* The heading's share of the twelve columns, the questions the rest, after the gap between them. */
 		.faq__inner { display: flex; align-items: flex-start; column-gap: var(--so-space-2xl); }
 		.faq__intro { flex: var(--faq-split) 1 0; min-width: 0; }

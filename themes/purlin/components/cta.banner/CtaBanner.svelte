@@ -136,7 +136,7 @@
 	@media (max-width: 599.98px) {
 		.cta__panel { padding: var(--so-space-lg); }
 		.cta__actions { flex-direction: column; align-items: stretch; }
-		.cta__actions :global(.so-btn--primary) { width: 100%; }
+		:where(.cta__actions) :global(.so-btn--primary) { width: 100%; }
 	}
 	@media (min-width: 900px) {
 		.cta__panel { grid-template-columns: minmax(0, 1fr) auto; gap: var(--so-space-2xl); padding: var(--so-space-2xl); }

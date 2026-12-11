@@ -34,7 +34,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           heading: 'Plumbing repairs and installs in Harbour Bay',
           lead: 'Leaks, blocked drains, hot water and bathroom or kitchen pipework for homes in Harbour Bay, Millbrook, Eastside and North Quay.',
           primaryLabel: 'Request a quote',
-          primaryLink: pageLink('quote'),
+          primaryLink: pageLink('contact'),
           secondaryLabel: `Call ${PHONE}`,
           secondaryLink: TEL,
           image: sampleImage('harbour-hero')
@@ -72,7 +72,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             heading: 'Two ways to reach us',
             lead: '',
             items: [
-              { icon: 'clipboard-list', title: 'Request a quote', description: 'Send the job, the suburb and a number to reach you on. We look at the work, then quote it.', linkLabel: 'Open the quote form', link: pageLink('quote') },
+              { icon: 'clipboard-list', title: 'Request a quote', description: 'Send the job, the suburb and a number to reach you on. We look at the work, then quote it.', linkLabel: 'Open the quote form', link: pageLink('contact') },
               { icon: 'phone', title: `Call ${PHONE}`, description: `Talk it through with us, ${HOURS.toLowerCase()}.`, linkLabel: 'Call now', link: TEL }
             ]
           },
@@ -120,7 +120,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           heading: 'Tell us what needs fixing',
           lead: 'Send the job and where it is. We will look at it and quote it.',
           primaryLabel: 'Request a quote',
-          primaryLink: pageLink('quote'),
+          primaryLink: pageLink('contact'),
           secondaryLabel: `Call ${PHONE}`,
           secondaryLink: TEL
         })
@@ -148,7 +148,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('cta.banner', { eyebrow: 'Not sure which one?', heading: 'Describe the job and we will help', lead: 'Tell us what is happening and we will say what it needs.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: `Call ${PHONE}`, secondaryLink: TEL })
+        b.place('cta.banner', { eyebrow: 'Not sure which one?', heading: 'Describe the job and we will help', lead: 'Tell us what is happening and we will say what it needs.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact'), secondaryLabel: `Call ${PHONE}`, secondaryLink: TEL })
       ]),
 
       kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) => [
@@ -177,7 +177,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Tell us where the job is', lead: 'Give us your suburb in the quote form and we will take it from there.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote') })
+        b.place('cta.banner', { eyebrow: '', heading: 'Tell us where the job is', lead: 'Give us your suburb in the quote form and we will take it from there.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works: plain quotes, tidy work and a local team.' }, (b) => [
@@ -204,10 +204,10 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           { icon: 'wrench', title: 'We do the work', description: 'Tidy, and explained as we go.' },
           { icon: 'circle-check', title: 'We check it', description: 'We test it and clean up.' }
         ] }, { variant: { tone: 'muted', layout: 'split' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Have a job in mind?', lead: 'Tell us what needs doing and where.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote') })
+        b.place('cta.banner', { eyebrow: '', heading: 'Have a job in mind?', lead: 'Tell us what needs doing and where.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
       ]),
 
-      kitPage({ key: 'quote', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell {siteName} what needs doing and where, and ask for a quote.' }, (b) => [
+      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell {siteName} what needs doing and where, and ask for a quote.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Request a quote',
           heading: 'Tell us about the job',
@@ -423,7 +423,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           { label: 'About', link: pageLink('about') }
         ],
         ctaLabel: 'Request a quote',
-        ctaLink: pageLink('quote'),
+        ctaLink: pageLink('contact'),
         notice: `Serving ${AREAS} · ${HOURS}`,
         noticeLabel: PHONE,
         noticeLink: TEL
@@ -439,7 +439,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           { label: 'Service areas', link: pageLink('areas'), column: '1' },
           { label: 'Recent jobs', link: collectionLink('jobs'), column: '1' },
           { label: 'About', link: pageLink('about'), column: '1' },
-          { label: 'Request a quote', link: pageLink('quote'), column: '1' }
+          { label: 'Request a quote', link: pageLink('contact'), column: '1' }
         ],
         contactHeading: 'Contact',
         contact: [

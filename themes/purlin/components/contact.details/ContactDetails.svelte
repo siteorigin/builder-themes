@@ -80,6 +80,7 @@
 		--contact-field: var(--so-color-surface);
 	}
 	.contact {
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
 	}
 	:where(.contact--tone-inverse) {
@@ -187,7 +188,7 @@
 	@media (hover: hover) {
 		:where(.contact__method) :global(a.contact__value:where(:hover)) { text-decoration-color: currentColor; }
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 60rem) {
 		.contact__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
 		.contact__content { grid-column: 1 / span 5; }
 		.contact__list { grid-column: 6 / -1; }
