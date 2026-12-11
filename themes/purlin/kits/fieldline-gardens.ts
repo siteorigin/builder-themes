@@ -8,6 +8,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage } from './areas-page';
 import { requestPage } from './request-page';
+import { WORK_FIELDS, jobFacts } from './work';
 
 const PROJECTS = '@collection:projects';
 const NOTES = '@collection:seasonal-notes';
@@ -279,24 +280,27 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       {
         key: 'projects',
         settings: {
-          name: 'Projects',
+          name: 'Example projects',
           singularName: 'Project',
           route: '/projects/',
           kind: 'editorial',
+          fields: WORK_FIELDS,
           taxonomies: {
             categories: { label: 'Work', terms: { patios: { label: 'Patios and paving' }, walls: { label: 'Walls and steps' }, planting: { label: 'Planting' }, lawns: { label: 'Lawns' } } }
           }
         },
         entryLayout: 'project',
+        archiveLayout: 'work',
         inMenu: true,
         entries: [
           {
-            title: 'Sandstone patio and raised beds',
+            title: 'Sandstone patio, Meadowvale',
             terms: { categories: ['patios'] },
             publishedAt: '2026-09-18',
             draft: false,
             excerpt: 'A worn concrete yard in Meadowvale became a sandstone patio with raised timber beds.',
             featuredImage: sampleRef('fieldline-patio'),
+            values: { facts: jobFacts([['Where', 'Meadowvale'], ['Size', 'One back yard: a patio and two beds'], ['Work', 'New base, sandstone paving, two raised timber beds'], ['Before', 'Cracked concrete that held water by the door']]) },
             body: [
               '## The problem',
               'The yard was cracked concrete that held water against the back door. There was nowhere to sit and nothing growing.',
@@ -307,12 +311,13 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Dry stone wall and terraced planting',
+            title: 'Dry stone wall and planting, Corbin Heath',
             terms: { categories: ['walls', 'planting'] },
             publishedAt: '2026-07-04',
             draft: false,
             excerpt: 'A sloping garden in Corbin Heath held back by a low dry stone wall, with planting behind it.',
             featuredImage: sampleRef('fieldline-wall'),
+            values: { facts: jobFacts([['Where', 'Corbin Heath'], ['Size', 'One sloping bank'], ['Work', 'Low dry stone retaining wall, drainage, planting'], ['Before', 'A bank slipping into the lawn']]) },
             body: [
               '## The problem',
               'The bank behind the house was slipping into the lawn after every wet spell.',
@@ -323,12 +328,13 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Lawn and border renovation',
+            title: 'Lawn and border renovation, Alder Bank',
             terms: { categories: ['lawns', 'planting'] },
             publishedAt: '2026-05-12',
             draft: false,
             excerpt: 'A patchy, mossy lawn in Alder Bank re-laid with fresh edging and a tree.',
             featuredImage: sampleRef('fieldline-lawn'),
+            values: { facts: jobFacts([['Where', 'Alder Bank'], ['Size', 'One back lawn and its borders'], ['Work', 'New turf, improved ground, cut edges, a young tree'], ['Before', 'Mostly moss and bare soil']]) },
             body: [
               '## The problem',
               'The lawn was mostly moss and bare soil, and the borders had run into the grass.',
@@ -339,12 +345,13 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
-            title: 'Mixed border along a hedge',
+            title: 'Mixed border along a hedge, Southfield',
             terms: { categories: ['planting'] },
             publishedAt: '2026-03-27',
             draft: false,
             excerpt: 'A bare strip beside a clipped hedge in Southfield, planted with perennials and grasses.',
             featuredImage: sampleRef('fieldline-planting'),
+            values: { facts: jobFacts([['Where', 'Southfield'], ['Size', 'One border along the hedge'], ['Work', 'Improved soil, perennials and grasses in drifts'], ['Before', 'A bare strip in front of a hedge']]) },
             body: [
               '## The problem',
               'A long, narrow strip in front of a hedge was bare soil, and nothing the owners planted had lasted.',

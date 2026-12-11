@@ -246,6 +246,9 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"record": {
+					"label": "Labelled sections"
 				}
 			}
 		}

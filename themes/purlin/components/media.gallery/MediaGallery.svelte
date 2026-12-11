@@ -21,6 +21,7 @@
 		imageEntrance = 'none',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -32,8 +33,20 @@
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// A row whose picture is missing (a site made without sample pictures, or one not chosen yet) is left out, so a
+	// caption such as "Before: …" never stands under an empty box. In the editor's Edit mode every row shows, its empty
+	// picture as the placeholder to fill.
+	// A picture whose description was left empty is described by its caption ("Before: …"), so a screen reader still
+	// hears which state it shows.
+	const shown = $derived(
+		(so_editing ? images : images.filter((item) => has(item.image))).map((item) =>
+			item.image && !has(item.image.alt) && has(item.caption) ? { ...item, image: { ...item.image, alt: item.caption } } : item
+		)
+	);
 </script>
 
+<!-- With nothing to show (every picture missing and no heading), the section is left out rather than left as a gap. -->
+{#if hasIntro || has(shown)}
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -48,9 +61,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(images)}
+		{#if has(shown)}
 			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each images as item (item.id)}
+				{#each shown as item (item.id)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
@@ -70,6 +83,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*
@@ -132,11 +146,18 @@
 	:where(.gallery__figure) :global(.gallery__image) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-sm); }
 	:where(.gallery__figure) :global(.so-img--placeholder) { min-height: 0; align-content: center; border-radius: var(--so-radius-sm); }
 	.gallery__caption { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--gallery-quiet); text-wrap: pretty; }
+	/* A pair (a before and an after) is two pictures to compare, not a wall: on a narrow phone each takes the width. */
+	@media (max-width: 479.98px) {
+		.gallery__grid:where(:has(> :last-child:nth-child(2))) { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-md); }
+	}
 	@media (min-width: 768px) {
 		.gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		/* Two pictures (a before and an after) or four share the width in pairs rather than leaving a third column
 		   empty. */
 		.gallery__grid:where(:has(> :last-child:nth-child(2)), :has(> :last-child:nth-child(4))) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md); }
 	}
+	/* One picture takes the width rather than half of it, up to a size it can be looked at (52rem), from the start edge.
+	   It follows the column rules above so it holds at every width. */
+	.gallery__grid:where(:has(> :only-child)) { grid-template-columns: minmax(0, 52rem); }
 	@media (forced-colors: active) { .gallery__eyebrow::before { background: Highlight; } }
 </style>

@@ -8,8 +8,10 @@
  * section: the owner adds their own licence details only if they have them, and nothing here claims any.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
+import { WORK_FIELDS, jobFacts } from './work';
 import { requestPage } from './request-page';
 
 const PROJECTS = '@collection:projects';
@@ -192,7 +194,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'projects', title: 'Projects', route: '/projects/', description: 'Finished electrical projects from {siteName}: homes and a business.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Example work', heading: 'Example projects', lead: 'Illustrative jobs of the kind we take on: what was asked and what we did.' }),
-        b.place('blog.posts', { eyebrow: '', heading: 'Projects', lead: '', collection: PROJECTS, count: 12, columns: '2', showDate: false, showAuthor: false, showCategories: true, showExcerpt: true }),
+        b.place('blog.posts', { eyebrow: '', heading: '', lead: '', collection: PROJECTS, count: 12, columns: '2', imageShape: '3/2', showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'See the project' }, { variant: { layout: 'grid' }, overrides: { root: { base: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.md') } } } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Have a job like these?', lead: 'Tell us what you need and where.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact') })
       ]),
 
@@ -264,6 +266,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/project/',
           kind: 'editorial',
+          fields: WORK_FIELDS,
           // Each project has its own page, linked from the Projects list; the list itself is the Projects page.
           pages: { detail: true, archive: false },
           taxonomies: {
@@ -279,7 +282,9 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'An old fuse board in a utility cupboard replaced with a new consumer unit and tidy cable runs.',
             featuredImage: sampleRef('circuit-panel'),
+            values: { facts: jobFacts([['Where', 'Ashgrove'], ['Size', 'One consumer unit and its circuits'], ['Work', 'New consumer unit, circuits rewired into it'], ['Finished with', 'Every circuit tested before we left']]) },
             body: [
+              '## The brief',
               'The old fuse board was crowded and hard to read. The owners wanted a modern unit and a cupboard that looked tidy.',
               '## What we did',
               'We replaced the board with a new consumer unit, rewired the circuits into it and dressed the cables in neat rows, then tested every circuit before we left.'
@@ -292,7 +297,9 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Extra sockets above the worktop and new downlights for a kitchen that was being refitted.',
             featuredImage: sampleRef('circuit-kitchen'),
+            values: { facts: jobFacts([['Where', 'Riverside'], ['Size', 'One kitchen, during a refit'], ['Work', 'Worktop socket circuits and recessed downlights'], ['Timing', 'Ready before the new units went in']]) },
             body: [
+              '## The brief',
               'A kitchen refit needed more sockets than the old room had, and better light over the worktop.',
               '## What we did',
               'We ran new circuits for the worktop sockets, fitted recessed downlights on their own switch and left everything ready for the new units.'
@@ -305,7 +312,9 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Low lights along a garden path, wired from the house on a switched supply.',
             featuredImage: sampleRef('circuit-garden'),
+            values: { facts: jobFacts([['Where', 'Marlow'], ['Size', 'One garden path'], ['Work', 'A protected supply and low path lights'], ['Switched', 'From inside the house']]) },
             body: [
+              '## The brief',
               'The owners wanted to see the path to the back garden in the evening without a floodlight.',
               '## What we did',
               'We laid a protected supply along the path, fitted low path lights and added a switch inside the house.'
@@ -318,7 +327,9 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'New LED panels and a cable tray for a small office whose old lighting was failing.',
             featuredImage: sampleRef('circuit-office'),
+            values: { facts: jobFacts([['Where', 'Fernhill'], ['Size', 'A small office'], ['Work', 'Cable tray, LED panels and rewired circuits'], ['Timing', 'Evenings, so the office stayed open']]) },
             body: [
+              '## The brief',
               'A small office had tired ceiling lights and cables run in no particular order.',
               '## What we did',
               'We fitted a cable tray, replaced the old fittings with LED panels and rewired the circuits behind them, working in the evenings so the office stayed open.'

@@ -7,8 +7,8 @@
 	 * redesign it in the theme's own language.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
-	 * hidden from screen readers, which hear the title's link once.
+	 * nothing when there are none. The title is each entry's one link, stretched over the whole card; the Read more cue
+	 * is a label inside that target, not a second link, so the keyboard and screen readers meet each entry once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -86,7 +86,7 @@
 								{/if}
 								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
 								{#if showReadMore && has(readMoreLabel)}
-									<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
+									<span aria-hidden="true" class={['so-btn', 'so-btn--text', 'posts__more', so_o?.cardReadMore]}>{readMoreLabel}</span>
 								{/if}
 							</div>
 						</article>
@@ -196,17 +196,28 @@
 	}
 	/* The whole row is the target: the title's link stretches over it. */
 	:where(.posts__card) :global(.posts__title)::after { content: ''; position: absolute; inset: 0; }
-	@media (hover: hover) { :where(.posts__card:hover) :global(.posts__title) { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; } }
+	@media (hover: hover) {
+		:where(.posts__card:hover) :global(.posts__title) { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+		:where(.posts__card:hover) .posts__more::after { inset-inline-start: 3px; }
+	}
+	/* Focus rings the whole card, the link's real target, rather than the title's words alone. */
+	:where(.posts__card) :global(.posts__title:where(:focus-visible)) { outline: none; }
+	:where(.posts__card) :global(.posts__title:where(:focus-visible))::after { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 4px; border-radius: var(--so-radius-sm); }
 	.posts__meta { display: flex; flex-wrap: wrap; align-items: center; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--posts-quiet); }
 	.posts__meta > * + *::before { content: ''; display: inline-block; width: 0.3em; height: 0.3em; margin-inline: 0.7em; background: currentColor; vertical-align: middle; }
 
 	.posts__text { max-width: 40em; margin: 0; color: var(--posts-quiet); text-wrap: pretty; }
-	:where(.posts__body) :global(.posts__more) { position: relative; justify-self: start; min-height: 2.75rem; padding-inline: 0; }
+	:where(.posts__body) .posts__more { pointer-events: none; justify-self: start; margin-block-start: var(--so-space-2xs); padding-inline: 0; font-weight: var(--so-text-h3-weight); }
 	@media (min-width: 640px) {
 		.posts__card:where(.posts__card--pictured) { grid-template-columns: var(--posts-cols); column-gap: var(--so-space-lg); align-items: start; }
 		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 15rem); --posts-image-order: 2; }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-xl); border-block-end: 0; }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__item { border-block-end: 0; }
+		/* In a grid each card fills its row and its cue sits at the foot, so a row's cues line up however titles wrap. */
+		:where(.posts--layout-grid) .posts__card { display: flex; flex-direction: column; align-items: stretch; height: 100%; }
+		:where(.posts--layout-grid) .posts__body { display: flex; flex-direction: column; flex-grow: 1; }
+		:where(.posts--layout-grid) .posts__more { align-self: flex-start; margin-block-start: auto; }
+		:where(.posts--layout-grid .posts__body) > :global(.posts__title) { align-self: flex-start; }
 	}
 	@media (min-width: 1024px) {
 		.posts__card:where(.posts__card--pictured) { column-gap: var(--so-space-xl); }

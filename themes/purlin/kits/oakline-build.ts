@@ -8,8 +8,10 @@
  * Before and after pictures are shown as two labelled pictures, never as a slider.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { requestPage } from './request-page';
+import { WORK_FIELDS, jobFacts, jobPictures } from './work';
 
 const PROJECTS = '@collection:projects';
 const PHONE = '(555) 010-0124';
@@ -151,11 +153,11 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Example work',
           heading: 'Our projects',
-          lead: 'Illustrative examples of the work we take on, from a single room to a larger rebuild.'
+          lead: 'Illustrative examples of the work we take on, from a single room to a larger rebuild. Each one has its before and after pictures where we have them.'
         }),
         b.place('blog.posts', {
           eyebrow: '',
-          heading: 'Example projects',
+          heading: '',
           lead: '',
           collection: PROJECTS,
           count: 12,
@@ -165,19 +167,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           showCategories: true,
           showReadMore: true,
           readMoreLabel: 'See the project'
-        }, { variant: { layout: 'grid' } }),
-        b.place('media.gallery', {
-          eyebrow: 'Example: before and after',
-          heading: 'Kitchen, Westmere',
-          lead: 'Each example pairs a before and an after view of the same room.',
-          images: beforeAfter('Kitchen, Westmere', 'oakline-kitchen-before', 'oakline-kitchen-after')
-        }, { variant: { tone: 'muted' } }),
-        b.place('media.gallery', {
-          eyebrow: 'Example: before and after',
-          heading: 'Loft, Stonebridge',
-          lead: '',
-          images: beforeAfter('Loft, Stonebridge', 'oakline-loft-before', 'oakline-loft-after')
-        }),
+        }, { variant: { layout: 'grid' }, overrides: { root: { base: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.md') } } } }),
         b.place('cta.banner', {
           eyebrow: 'Your project',
           heading: 'Have something to build?',
@@ -383,6 +373,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/project/',
           kind: 'editorial',
+          fields: WORK_FIELDS,
           taxonomies: {
             categories: {
               label: 'Project types',
@@ -391,6 +382,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           }
         },
         entryLayout: 'project',
+        archiveLayout: 'work',
         inMenu: false,
         entries: [
           {
@@ -400,13 +392,18 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'A dated kitchen stripped back and rebuilt in the same footprint, with oak units, a new floor and a pale worktop.',
             featuredImage: sampleRef('oakline-kitchen-after'),
+            values: {
+              facts: jobFacts([['Where', 'Westmere'], ['Job', 'Kitchen renovation'], ['Size', 'One room, no structural work']]),
+              pictures: jobPictures([
+                ['oakline-kitchen-before', 'Before: the old units, a worn floor and a tiled splashback.'],
+                ['oakline-kitchen-after', 'After: oak units, a pale worktop and a new tiled floor, from the same corner.']
+              ])
+            },
             body: [
               '## The brief',
               'The kitchen worked, but the units were worn and the floor was tired. The owners wanted a brighter room without moving walls.',
               '## What we did',
               '- Removed the old units, worktop and floor covering\n- Made good the walls and levelled the floor\n- Fitted new oak units, a pale worktop and tiled flooring\n- Arranged the plumber and electrician for the new layout',
-              '## Before and after',
-              'Example before-and-after pictures are on the projects page.',
               '## Scope',
               'A small refurbishment: one room, no structural work. The scale here is illustrative; every project is quoted after we have seen it.'
             ].join('\n\n')
@@ -418,13 +415,18 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'An empty roof space turned into a bedroom with a plastered sloping ceiling, a rooflight and a timber floor.',
             featuredImage: sampleRef('oakline-loft-after'),
+            values: {
+              facts: jobFacts([['Where', 'Stonebridge'], ['Job', 'Loft conversion'], ['Size', 'Structural work, new stairs, several trades']]),
+              pictures: jobPictures([
+                ['oakline-loft-before', 'Before: an empty loft with bare rafters and boards.'],
+                ['oakline-loft-after', 'After: a bedroom with a plastered sloping ceiling, a rooflight and a timber floor.']
+              ])
+            },
             body: [
               '## The brief',
               'The house had an unused loft with exposed rafters and boards. The owners wanted a bedroom without losing the rest of the upstairs.',
               '## What we did',
               '- Strengthened the floor and fitted a new staircase\n- Insulated and boarded the roof slopes and plastered them\n- Fitted a rooflight and a new timber floor\n- Ran lighting and sockets and decorated the room',
-              '## Before and after',
-              'The loft before we started and the finished bedroom, from the same spot, are on the projects page.',
               '## Scope',
               'A larger transformation: structural work, new stairs and several trades on site. Timing and cost depend on the house, so we set them out in the quote.',
               '## Working with the owners',
@@ -436,13 +438,16 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             terms: { categories: ['extensions'] },
             publishedAt: '2026-03-18',
             draft: false,
-            excerpt: 'A timber-framed extension to the back of a family house, shown here at the framing stage.',
+            excerpt: 'A timber-framed extension to the back of a family house, built in stages.',
             featuredImage: sampleRef('oakline-hero'),
+            values: {
+              facts: jobFacts([['Where', 'Kingsford'], ['Job', 'Rear extension'], ['Size', 'A larger project, built in stages']])
+            },
             body: [
               '## The brief',
               'A growing family wanted a bigger kitchen and living space at the back of the house.',
               '## What we did',
-              'We set out the foundations, built a timber frame and roof, and tied the new walls into the old house. The picture shows the frame in place, before the walls were closed in.',
+              'We set out the foundations, built a timber frame and roof, and tied the new walls into the old house before closing them in.',
               '## Scope',
               'A larger project, built over several stages. We agree each stage with the owners as the work goes on.'
             ].join('\n\n')
@@ -452,13 +457,16 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             terms: { categories: ['bathrooms'] },
             publishedAt: '2026-02-09',
             draft: false,
-            excerpt: 'A family bathroom stripped, replastered and re-tiled, shown here part-way through.',
+            excerpt: 'A family bathroom stripped back, replastered and re-tiled.',
             featuredImage: sampleRef('oakline-bath'),
+            values: {
+              facts: jobFacts([['Where', 'Oakline'], ['Job', 'Bathroom renovation'], ['Size', 'One room']])
+            },
             body: [
               '## The brief',
               'The bathroom had outlived its tiles and its shower tray. The owners wanted a clean, simple room with a walk-in shower.',
               '## What we did',
-              'We stripped the room back, replastered, fitted a new tray and started the tiling. The picture shows the room part-way through.',
+              'We stripped the room back, replastered, fitted a new tray and tiled the walls.',
               '## Scope',
               'A smaller refurbishment: one room, with plumbing and tiling by our team and trades we arranged.'
             ].join('\n\n')

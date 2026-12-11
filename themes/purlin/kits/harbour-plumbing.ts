@@ -11,6 +11,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
+import { WORK_FIELDS, jobFacts } from './work';
 
 const SERVICES = '@collection:services';
 const JOBS = '@collection:jobs';
@@ -355,15 +356,17 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
       {
         key: 'jobs',
         settings: {
-          name: 'Recent jobs',
+          name: 'Example jobs',
           singularName: 'Job',
           route: '/jobs/',
           kind: 'editorial',
+          fields: WORK_FIELDS,
           taxonomies: {
             categories: { label: 'Type of job', terms: { kitchen: { label: 'Kitchen' }, bathroom: { label: 'Bathroom' }, 'hot-water': { label: 'Hot water' } } }
           }
         },
         entryLayout: 'project',
+        archiveLayout: 'work',
         entries: [
           {
             title: 'Kitchen sink and tap, Millbrook',
@@ -372,7 +375,9 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'A new mixer tap and waste under a window sink, with the old supply pipes replaced.',
             featuredImage: sampleRef('harbour-kitchen'),
+            values: { facts: jobFacts([['Where', 'Millbrook'], ['Size', 'One sink and its pipework'], ['Work', 'Mixer tap, waste, supply pipes and isolation valves'], ['Finished with', 'Everything tested for leaks']]) },
             body: [
+              '## The brief',
               'The old taps had worn out and the supply pipes under the sink were corroded. The customer wanted a single mixer tap and a tidier cupboard.',
               '## What we did',
               'We replaced the tap, the waste and both supply pipes, added isolation valves so each can be shut off on its own, and tested everything for leaks.'
@@ -385,7 +390,9 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'New basin, taps and shower pipework for a bathroom that was tiled alongside.',
             featuredImage: sampleRef('harbour-bathroom'),
+            values: { facts: jobFacts([['Where', 'Eastside'], ['Size', 'One bathroom, before tiling'], ['Work', 'New supply and waste pipes to the basin and shower'], ['Timing', 'Ready before the tiler arrived']]) },
             body: [
+              '## The brief',
               'A bathroom refit where the plumbing had to be ready before the tiler arrived.',
               '## What we did',
               'We ran new supply and waste pipes to the basin and shower, tested them under pressure and left the connections ready for the final fittings.'
@@ -398,7 +405,9 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'A leaking cylinder swapped for a new insulated one, with the pipework redone around it.',
             featuredImage: sampleRef('harbour-heater'),
+            values: { facts: jobFacts([['Where', 'North Quay'], ['Size', 'One cylinder and its valves'], ['Work', 'A new insulated cylinder and valves'], ['Why', 'The old cylinder leaked at the base']]) },
             body: [
+              '## The brief',
               'The old cylinder had started to leak at the base, so it had to come out.',
               '## What we did',
               'We drained and removed the old cylinder, fitted a new insulated one, replaced the valves and insulated the first stretch of pipe.'
@@ -433,7 +442,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         links: [
           { label: 'Services', link: pageLink('services'), column: '1' },
           { label: 'Service areas', link: pageLink('areas'), column: '1' },
-          { label: 'Recent jobs', link: collectionLink('jobs'), column: '1' },
+          { label: 'Example jobs', link: collectionLink('jobs'), column: '1' },
           { label: 'About', link: pageLink('about'), column: '1' },
           { label: 'Request a quote', link: pageLink('contact'), column: '1' }
         ],

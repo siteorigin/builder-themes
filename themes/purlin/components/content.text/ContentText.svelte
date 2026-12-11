@@ -46,7 +46,8 @@
 
 <style>
 	/*
-	 * A text section: the heading at the start edge, the body in a reading measure beside it from 1024 px (or stacked).
+	 * A text section: the heading at the start edge, the body in a reading measure beside it from 1024 px (or stacked,
+	 * or as labelled sections: below).
 	 * The body is rich text, styled by the base stylesheet's `.so-rich`.
 	 */
 	:where(.text--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
@@ -85,15 +86,52 @@
 	}
 	.text__content { min-width: 0; max-width: var(--so-container-reading); }
 	@media (min-width: 1024px) {
-		:where(.text:not(.text--layout-stacked)) .text__inner {
+		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__inner {
 			--text-columns: 12;
 			grid-template-columns: repeat(var(--text-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.text:not(.text--layout-stacked)) .text__intro { grid-column: 1 / span var(--text-split); }
-		:where(.text:not(.text--layout-stacked)) .text__content { grid-column: calc(var(--text-split) + 1) / -1; max-width: none; }
-		:where(.text:not(.text--layout-stacked)) .text__intro:where(:only-child) { grid-column: 1 / -1; }
-		:where(.text:not(.text--layout-stacked)) .text__content:where(:only-child) { grid-column: 1 / span 9; }
+		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__intro { grid-column: 1 / span var(--text-split); }
+		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content { grid-column: calc(var(--text-split) + 1) / -1; max-width: none; }
+		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__intro:where(:only-child) { grid-column: 1 / -1; }
+		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content:where(:only-child) { grid-column: 1 / span 9; }
+	}
+
+	/*
+	 * Labelled sections, the way a job sheet is ruled: every subheading in the text starts a section under a hairline,
+	 * and from 768 px the subheading stands in a label column at the start with its text beside it, so "The brief",
+	 * "What we did" and "Scope" read down one edge, as wide as Heading width sets. Text before the first subheading spans
+	 * both columns.
+	 */
+	:where(.text--layout-record) .text__content { max-width: none; grid-column: 1 / -1; }
+	:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3)) {
+		margin-block: var(--so-space-xl) 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3):where(:first-child)) { margin-block-start: 0; }
+	:where(.text--layout-record .text__content) > :global(.text__body > :is(p, ul, ol, blockquote)) { max-width: min(var(--so-container-reading), 35rem); }
+	@media (min-width: 768px) {
+		:where(.text--layout-record .text__content) > :global(.text__body) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.text--layout-record .text__content) > :global(.text__body > *) { grid-column: 1 / -1; margin-block-start: var(--so-space-sm); }
+		:where(.text--layout-record .text__content) > :global(.text__body > :where(:first-child)) { margin-block-start: 0; }
+		/* A subheading takes the label column; whatever follows it, up to the next one, sits in the text column. */
+		:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3)) { grid-column: 1 / span var(--text-split); margin-block-start: var(--so-space-xl); }
+		:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3):where(:first-child)) { margin-block-start: 0; }
+		:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3) ~ *) { grid-column: calc(var(--text-split) + 1) / -1; }
+		:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3) ~ :is(h2, h3)) { grid-column: 1 / span var(--text-split); }
+		/* The first block after a subheading shares its row and its rule, so the hairline runs across both columns. */
+		:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3) + :not(h2, h3)) {
+			margin-block-start: var(--so-space-xl);
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		:where(.text--layout-record .text__content) > :global(.text__body > :is(h2, h3):where(:first-child) + :not(h2, h3)) { margin-block-start: 0; }
 	}
 </style>
