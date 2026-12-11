@@ -40,11 +40,12 @@ const VARIATIONS: StyleVariation[] = [
       'color.surface-alt': '#E8EEF4',
       'color.text': '#14263A',
       'color.muted': '#4F6074',
-      // A deep steel blue, lower in chroma than a software blue, so Slate stays a sibling of Paper's green.
-      'color.brand': '#1D3F6E',
-      'color.brand-strong': '#153054',
+      // A deep steel blue, lower in chroma than a software blue, so Slate stays a sibling of Paper's green. It sits a
+      // clear step lighter than the navy band, so a closing brand band never reads as a tint of the footer under it.
+      'color.brand': '#234E86',
+      'color.brand-strong': '#193A66',
       'color.accent': '#C9A25E',
-      'color.inverse': '#13263B',
+      'color.inverse': '#0F1F30',
       'color.border': '#C3CDD8'
     }
   }),

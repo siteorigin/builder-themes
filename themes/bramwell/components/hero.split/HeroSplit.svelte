@@ -108,7 +108,7 @@
 		{#if aside !== 'none'}
 			<div class={['hero__aside', so_o?.aside]}>
 				{#if hasPanel}
-					<div class={['hero__panel', so_o?.panel]}>
+					<div class={['hero__panel', !has(factsHeading) && 'hero__panel--untitled', so_o?.panel]}>
 						{#if has(factsHeading)}<p data-so-text={so_text?.('factsHeading')} class={['hero__panel-title', so_o?.panelTitle]}>{factsHeading}</p>{/if}
 						<!-- Each cell is a term and its description; a value with no label is a plain line of its own. -->
 						<div class={['hero__facts', `hero__facts--across-${across}`]}>
@@ -562,6 +562,14 @@
 		/* A single fact spans the ledger, its hairline the full width of the rule above, never stopping mid-air. */
 		:where(.hero--aside-panel) .hero__facts:where(.hero__facts--across-1) {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		/* With no label over the facts, their first row hangs from the masthead's own rule rather than a second hairline
+		   a step below it. */
+		:where(.hero--aside-panel .hero__panel--untitled .hero__facts) > .hero__fact:where(:first-child),
+		:where(.hero--aside-panel .hero__panel--untitled .hero__facts:not(.hero__facts--across-1)) > .hero__fact:where(:nth-child(2)),
+		:where(.hero--aside-panel .hero__panel--untitled .hero__facts--across-3) > .hero__fact:where(:nth-child(3)) {
+			padding-block-start: 0;
+			border-block-start: 0;
 		}
 	}
 

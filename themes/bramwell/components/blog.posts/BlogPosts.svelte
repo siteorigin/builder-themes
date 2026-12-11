@@ -42,6 +42,8 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	/** Each entry's title is a heading one level below the section's, so the page's outline lists the entries. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 
 	/** The shapes a picture may be cropped to; every layout but Masonry (each picture's own shape) defaults to 3:2. */
 	const SHAPES = ['16/9', '3/2', '4/3', '1/1', '3/4'];
@@ -107,7 +109,7 @@
 							{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+								<svelte:element this={itemHeading} class="posts__heading-item"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
 								{#if dated(item) || authored(item)}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if dated(item)}
@@ -129,6 +131,12 @@
 {/if}
 
 <style>
+	/* The heading that holds an entry's title adds nothing of its own: the title link carries the type. */
+	.posts__heading-item {
+		margin: 0;
+		font: inherit;
+		letter-spacing: inherit;
+	}
 	/* Each tone option paints its ground, from the core tokens and at no specificity, so a placement's own colours win. */
 	:where(.posts--tone-default) {
 		background-color: var(--so-color-background);
@@ -174,10 +182,16 @@
 		--posts-split: 4;
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* On a phone the list starts a step closer to its heading, as the numbered steps do; the full step from a tablet. */
+	@media (min-width: 768px) {
+		.posts__inner {
+			row-gap: var(--so-space-2xl);
+		}
 	}
 	.posts__intro {
 		display: flex;
@@ -186,6 +200,9 @@
 		min-width: 0;
 	}
 	.posts__eyebrow {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -197,10 +214,11 @@
 	/* The gold mark: a small square before the eyebrow, decoration only. */
 	.posts__eyebrow::before {
 		content: '';
-		display: inline-block;
-		width: 0.55em;
-		height: 0.55em;
-		margin-inline-end: var(--so-space-xs);
+		flex: none;
+		width: 7px;
+		height: 7px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.posts--tone-inverse) .posts__eyebrow {
@@ -435,6 +453,11 @@
 
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* Three entries (or six) in a three-column grid go three across from a tablet, so the third is never left alone
+		   beside an empty half. */
+		:where(.posts--layout-grid) .posts__list:where(.posts__list--columns-3):where(:has(> :nth-child(3n):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		:where(.posts--layout-masonry) .posts__list {
 			column-count: 2;

@@ -30,6 +30,7 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
@@ -65,6 +66,8 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- With no row left to show (every link cleared), the section leaves the page; the editor keeps it, to fill. -->
+{#if cards.length > 0 || so_editing}
 <section
 	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, !(has(eyebrow) || has(heading) || has(lead)) && 'page-list--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -120,6 +123,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, at no specificity. */
@@ -161,7 +165,7 @@
 	}
 	.page-list__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -176,6 +180,8 @@
 		flex: none;
 		width: 7px;
 		height: 7px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.page-list--tone-inverse) .page-list__eyebrow {

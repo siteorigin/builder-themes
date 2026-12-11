@@ -27,6 +27,7 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
@@ -43,6 +44,8 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+<!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
+{#if shown.length > 0 || has(actionLabel) || so_editing}
 <section
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -96,6 +99,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground at no specificity. */
@@ -143,7 +147,7 @@
 	/* The gold square before the eyebrow is a mark, never text. */
 	.steps__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -158,6 +162,8 @@
 		flex: none;
 		width: 0.5em;
 		height: 0.5em;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 0.5em) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.steps--tone-inverse) .steps__eyebrow {
@@ -291,7 +297,6 @@
 		.steps__step:where(.steps__step--meta) {
 			grid-template-columns: 2.75rem minmax(0, 1fr) clamp(12rem, 30%, 16rem);
 			grid-template-rows: auto 1fr;
-			column-gap: var(--so-space-lg);
 		}
 		/* Beside the words, the panel stands on its own hairline, the outcome first and in the ink. */
 		:where(.steps__step--meta) .steps__meta {
@@ -299,6 +304,9 @@
 			grid-row: 1 / span 2;
 			align-self: start;
 			margin-block-start: 0;
+			/* The number column keeps one gap in every row, so a step without a panel keeps the list's start edge; the
+			   panel takes its extra distance from the words on its own side. */
+			margin-inline-start: var(--so-space-xs);
 			padding-inline-start: var(--so-space-md);
 			border-inline-start: 1px solid var(--steps-rule);
 		}

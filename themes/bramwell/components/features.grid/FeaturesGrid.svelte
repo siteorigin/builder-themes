@@ -40,7 +40,14 @@
 	 * How many columns a hairline-celled layout has on a wide screen (the compact one fits three); the default grid takes
 	 * two for two or four cells, so none is left alone on a row of its own or beside an empty third.
 	 */
-	const columns = $derived(variant_layout === 'two-columns' || (variant_layout === 'default' && Array.isArray(items) && (items.length === 2 || items.length === 4)) ? 2 : 3);
+	const count = $derived(Array.isArray(items) ? items.length : 0);
+	const columns = $derived(variant_layout === 'two-columns' || (variant_layout === 'default' && (count === 2 || count === 4)) ? 2 : variant_layout === 'four-columns' && count % 4 === 0 ? 4 : 3);
+	/** Three cells (or six, or nine) go three across from a tablet, so the third never stands alone on a row of its own. */
+	const threes = $derived(columns === 3 && count > 0 && count % 3 === 0);
+	/** A cell's photo runs across it only when every cell has one, so the titles of a row start on one line. */
+	const allWide = $derived(count > 0 && items.every((item) => has(item.image) && wide(item.image)));
+	/** Some cells have a photo and some do not: each photo stands as a small plate, and every cell keeps a mark box of its height. */
+	const mixed = $derived(!allWide && Array.isArray(items) && items.some((item) => has(item.image) && wide(item.image)));
 	/** The index reserves a column for thumbnails only when a row has a picture. */
 	const hasPictures = $derived(index && Array.isArray(items) && items.some((item) => has(item.image)));
 	const pad = (n) => String(n).padStart(2, '0');
@@ -74,23 +81,23 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['features__grid', !index && !split && (columns === 2 ? 'features__grid--columns-2' : 'features__grid--columns-3'), hasPictures && 'features__grid--pictures', so_o?.grid]}>
+			<ul class={['features__grid', !index && !split && `features__grid--columns-${columns}`, !index && !split && threes && 'features__grid--threes', hasPictures && 'features__grid--pictures', !index && !split && mixed && 'features__grid--mixed', so_o?.grid]}>
 				{#each items as item, i (item.id)}
 					{@const labelled = has(item.linkLabel)}
 					{@const linked = labelled || goes(item.link)}
-					<li class={['features__card', linked && 'features__card--linked', has(item.image) && wide(item.image) && 'features__card--wide', so_o?.card, so_oi?.[item.id]?.card]}>
+					<li class={['features__card', linked && 'features__card--linked', has(item.image) && wide(item.image) && (split || allWide) && 'features__card--wide', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if index}
 							<span class="features__num" aria-hidden="true">{pad(i + 1)}</span>
 							{#if has(item.image)}
 								<SoImage image={item.image} sizes="auto, 6rem" class={['features__thumb', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
 						{:else}
-							<div class={['features__mark', has(item.image) && wide(item.image) && 'features__mark--wide']}>
+							<div class={['features__mark', has(item.image) && wide(item.image) && (split || allWide) && 'features__mark--wide']}>
 								{#if has(item.image)}
-									{#if wide(item.image)}
+									{#if wide(item.image) && (split || allWide)}
 										<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 									{:else}
-										<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+										<SoImage image={item.image} sizes="auto, 6rem" class={['features__image', wide(item.image) && 'features__image--plate', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 									{/if}
 								{:else}
 									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
@@ -151,10 +158,16 @@
 		--features-split: 4;
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* On a phone the list starts a step closer to its heading, as the numbered steps do; the full step from a tablet. */
+	@media (min-width: 768px) {
+		.features__inner {
+			row-gap: var(--so-space-2xl);
+		}
 	}
 
 	.features__intro {
@@ -166,7 +179,7 @@
 	/* The gold square before the eyebrow is a mark, never text. */
 	.features__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -181,6 +194,8 @@
 		flex: none;
 		width: 0.5em;
 		height: 0.5em;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 0.5em) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.features--tone-inverse) .features__eyebrow {
@@ -251,13 +266,13 @@
 	/* ---- The index: a number, the title and tag, the summary, an arrow ---- */
 	:where(.features--layout-index) .features__card {
 		display: grid;
-		grid-template-columns: 2rem minmax(0, 1fr) auto;
 		grid-template-areas:
 			'num title arrow'
 			'num tag arrow'
 			'num more more'
 			'num thumb thumb';
-		column-gap: var(--so-space-md);
+		grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+		column-gap: var(--so-space-sm);
 		align-items: start;
 		padding-block: var(--so-space-lg);
 	}
@@ -280,7 +295,7 @@
 	}
 	:where(.features--layout-index) .features__more {
 		grid-area: more;
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-sm);
 	}
 	.features__more > * + * {
 		margin-block-start: var(--so-space-xs);
@@ -401,6 +416,19 @@
 		height: 2.5rem;
 		object-fit: contain;
 	}
+	/* Beside icons and logos, a photo is a small plate of the photo's own shape, not a smudge at a mark's height; every
+	   cell of such a grid keeps a mark box that tall, so the titles of a row still start on one line. */
+	:where(.features__grid--mixed) .features__mark {
+		align-items: flex-start;
+		min-height: 4rem;
+	}
+	:where(.features__mark) :global(.features__image--plate) {
+		height: 4rem;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border: 1px solid var(--features-rule);
+		border-radius: var(--so-radius-md);
+	}
 	.features__mark--wide {
 		width: 100%;
 	}
@@ -441,20 +469,42 @@
 
 	/* ---- Sizes ---- */
 	/* A lone cell keeps a reading measure rather than running the full width of the column. */
-	.features__grid:where(.features__grid--columns-2, .features__grid--columns-3):where(:has(> :only-child)) {
+	.features__grid:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4):where(:has(> :only-child)) {
 		max-width: 36em;
 	}
 	@media (min-width: 640px) {
 		/* Two cells across: the second of each pair takes a hairline on its start side. */
-		.features__grid:where(.features__grid--columns-2, .features__grid--columns-3) {
+		.features__grid:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:where(.features__grid--columns-2, .features__grid--columns-3) .features__card:where(:nth-child(2n + 1)) {
+		:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) .features__card:where(:nth-child(2n + 1)) {
 			padding-inline-end: var(--so-space-lg);
 		}
-		:where(.features__grid--columns-2, .features__grid--columns-3) .features__card:where(:nth-child(2n)) {
+		:where(.features__grid--columns-2, .features__grid--columns-3, .features__grid--columns-4) .features__card:where(:nth-child(2n)) {
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: 1px solid var(--features-rule);
+		}
+		/* In a two-column grid an odd last cell takes the whole row, so no half-width rule closes the list. */
+		:where(.features__grid--columns-2) .features__card:where(:nth-child(2n + 1):last-child:not(:only-child)) {
+			grid-column: 1 / -1;
+			padding-inline-end: 0;
+		}
+	}
+	/* Three, six or nine cells go three across from a tablet, so none is left beside an empty half. */
+	@media (min-width: 768px) {
+		.features__grid:where(.features__grid--threes) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.features__grid--threes) .features__card:where(:nth-child(n)) {
+			padding-inline: var(--so-space-lg);
+			border-inline-start: 1px solid var(--features-rule);
+		}
+		:where(.features__grid--threes) .features__card:where(:nth-child(3n + 1)) {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
+		:where(.features__grid--threes) .features__card:where(:nth-child(3n)) {
+			padding-inline-end: 0;
 		}
 	}
 	@media (min-width: 768px) {
@@ -546,6 +596,21 @@
 			border-inline-start: 0;
 		}
 		:where(.features__grid--columns-3) .features__card:where(:nth-child(3n)) {
+			padding-inline-end: 0;
+		}
+		/* The compact grid runs four across when its cells come in fours. */
+		.features__grid:where(.features__grid--columns-4) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		:where(.features__grid--columns-4) .features__card:where(:nth-child(n)) {
+			padding-inline: var(--so-space-lg);
+			border-inline-start: 1px solid var(--features-rule);
+		}
+		:where(.features__grid--columns-4) .features__card:where(:nth-child(4n + 1)) {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
+		:where(.features__grid--columns-4) .features__card:where(:nth-child(4n)) {
 			padding-inline-end: 0;
 		}
 	}

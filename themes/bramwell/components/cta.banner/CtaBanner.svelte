@@ -138,7 +138,7 @@
 	}
 	.cta__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -153,6 +153,8 @@
 		flex: none;
 		width: 7px;
 		height: 7px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.cta--tone-inverse) .cta__eyebrow {
@@ -248,8 +250,10 @@
 		:where(.cta__actions) :global(.cta__action) {
 			width: fit-content;
 		}
+		/* The microcopy always takes a line of its own under the actions, however much room the row has. */
 		.cta__note {
 			flex-basis: 100%;
+			max-width: none;
 		}
 	}
 
@@ -281,6 +285,12 @@
 		}
 		:where(.cta--layout-default) .cta__copy:where(:only-child) {
 			grid-column: 1 / span 9;
+		}
+		/* A note with no button beside it is a line of the copy, not an action: no hairline, on the copy's edge. */
+		:where(.cta--layout-default) .cta__actions:where(:not(:has(:global(.cta__action), :global(.cta__link)))) {
+			grid-column: 1 / span 7;
+			padding-inline-start: 0;
+			border-inline-start: 0;
 		}
 	}
 </style>

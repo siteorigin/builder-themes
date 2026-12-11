@@ -24,12 +24,15 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+<!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
+{#if has(items) || so_editing}
 <section
 	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -61,6 +64,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone option paints its ground, from the core tokens and at no specificity, so a placement's own colours win. */
@@ -95,10 +99,16 @@
 		--faq-split: 4;
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* On a phone the list starts a step closer to its heading, as the numbered steps do; the full step from a tablet. */
+	@media (min-width: 768px) {
+		.faq__inner {
+			row-gap: var(--so-space-2xl);
+		}
 	}
 	.faq__intro {
 		display: flex;
@@ -107,6 +117,9 @@
 		min-width: 0;
 	}
 	.faq__eyebrow {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -118,10 +131,11 @@
 	/* The gold mark: a small square before the eyebrow, decoration only. */
 	.faq__eyebrow::before {
 		content: '';
-		display: inline-block;
-		width: 0.55em;
-		height: 0.55em;
-		margin-inline-end: var(--so-space-xs);
+		flex: none;
+		width: 7px;
+		height: 7px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.faq--tone-inverse) .faq__eyebrow {

@@ -21,6 +21,7 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
@@ -29,6 +30,11 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** How many people sit across the wide column: a small team keeps its portraits a sensible size instead of stretching. */
 	const across = $derived(people.length <= 2 ? Math.max(people.length, 1) : people.length === 4 ? 2 : 3);
+	/**
+	 * How many sit across from desktop: four people four across, and a larger team that would leave one person alone on
+	 * its last row of three (seven, ten, sixteen) four across instead.
+	 */
+	const acrossWide = $derived(people.length === 4 || (people.length > 4 && people.length % 3 === 1 && people.length % 4 !== 1) ? 4 : across);
 	/** A team with no portraits at all is a directory: ruled rows with a small initials mark, not a gallery of empty tiles. */
 	const plain = $derived(Array.isArray(people) && !people.some((person) => has(person.portrait)));
 	/** The letters on a portrait's tile: the first of the first and last words of a name, or the first two of an unspaced one. */
@@ -43,6 +49,8 @@
 	};
 </script>
 
+<!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
+{#if has(people) || so_editing}
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -55,7 +63,7 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', people.length <= 4 && 'team__grid--few', people.length <= 2 && 'team__grid--pair', plain && 'team__grid--plain', so_o?.grid]} style:--team-cols={across} style:--team-cols-wide={people.length === 4 ? 4 : across}>
+			<ul class={['team__grid', people.length <= 4 && 'team__grid--few', people.length <= 2 && 'team__grid--pair', plain && 'team__grid--plain', plain && people.length % 3 === 0 && 'team__grid--threes', so_o?.grid]} style:--team-cols={across} style:--team-cols-wide={acrossWide}>
 				{#each people as person (person.id)}
 					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
@@ -85,6 +93,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone option paints its ground, from the core tokens and at no specificity, so a placement's own colours win. */
@@ -123,10 +132,16 @@
 		--team-split: 4;
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* On a phone the list starts a step closer to its heading, as the numbered steps do; the full step from a tablet. */
+	@media (min-width: 768px) {
+		.team__inner {
+			row-gap: var(--so-space-2xl);
+		}
 	}
 	.team__intro {
 		display: flex;
@@ -135,6 +150,9 @@
 		min-width: 0;
 	}
 	.team__eyebrow {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -146,10 +164,11 @@
 	/* The gold mark: a small square before the eyebrow, decoration only. */
 	.team__eyebrow::before {
 		content: '';
-		display: inline-block;
-		width: 0.55em;
-		height: 0.55em;
-		margin-inline-end: var(--so-space-xs);
+		flex: none;
+		width: 7px;
+		height: 7px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.team--tone-inverse) .team__eyebrow {
@@ -337,6 +356,9 @@
 		.team__grid:where(.team__grid--few:not(.team__grid--pair)) {
 			grid-template-columns: repeat(var(--team-cols-wide), minmax(0, 17rem));
 		}
+		.team__grid:where(:not(.team__grid--few, .team__grid--plain)) {
+			grid-template-columns: repeat(var(--team-cols-wide), minmax(0, 1fr));
+		}
 		:where(.team__grid--pair) .team__member {
 			grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
@@ -372,12 +394,19 @@
 		.team__grid:where(.team__grid--plain:not(.team__grid--pair)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* Three, six or nine names go three across, so none is left alone on a row. */
+		.team__grid:where(.team__grid--plain.team__grid--threes) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 	/* On a touch screen a linked name is a fingertip tall, whatever the width (the entry's own link covers all of it). */
 	@media (pointer: coarse) {
 		:where(.team__name) :global(a.team__link) {
 			min-height: 44px;
 			align-content: center;
+			/* The target grows past the line without moving it: the name stays level with the portrait's top and close
+			   to the role under it. */
+			margin-block: calc((44px - 1lh) / -2);
 		}
 	}
 
@@ -399,7 +428,9 @@
 		.team__grid {
 			grid-column: var(--team-line) / -1;
 		}
-		.team__grid:where(:only-child) {
+		/* With no heading of its own a large team takes the whole width; a few people keep the wide column of the rail,
+		   so their fixed-width portraits end near the page's edge rather than leaving it empty. */
+		.team__grid:where(:only-child:not(.team__grid--few)) {
 			grid-column: 1 / -1;
 		}
 	}

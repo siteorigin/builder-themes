@@ -1111,7 +1111,8 @@
 		}
 		:where(.so-header__bar-slot) :global(.so-header__bar-cta) {
 			min-width: 0;
-			max-width: 15em;
+			/* Room for an ordinary four-word label on one line beside a short name; a longer one still wraps. */
+			max-width: min(22em, 46vw);
 			min-height: 44px;
 			padding-block: max(0px, calc(0.45em - var(--so-btn-edge-give, 0px)));
 			padding-inline: max(0px, calc(1.2em - var(--so-btn-edge-give, 0px)));

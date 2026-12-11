@@ -88,7 +88,7 @@
 	}
 	.map-section__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -103,6 +103,8 @@
 		flex: none;
 		width: 7px;
 		height: 7px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.map-section--tone-inverse) .map-section__eyebrow {

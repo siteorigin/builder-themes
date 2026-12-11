@@ -597,8 +597,9 @@
 						     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 						     group is required: a required checkbox would have to be ticked itself. -->
 						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-							<!-- A required group of checkboxes says how many it takes, in its legend so it is read with the group. -->
-							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}{#if field.type === 'checkboxes' && field.required}<span class="so-form__legend-note">{text().formChooseSome}</span>{/if}</legend>
+							<!-- A required group of checkboxes says how many it takes, in its legend so it is read with the group, unless
+							     the owner's own hint under it already says so. -->
+							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}{#if field.type === 'checkboxes' && field.required && !hintOf(field)}<span class="so-form__legend-note">{text().formChooseSome}</span>{/if}</legend>
 							<div class={['so-form__options', shortChoices(field) && 'so-form__options--short']}>
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The input covers its whole row, so the row is the target; the box is drawn beside the words. -->
@@ -829,7 +830,7 @@
 	}
 	.so-form__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -844,6 +845,8 @@
 		flex: none;
 		width: var(--so-space-xs);
 		height: var(--so-space-xs);
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - var(--so-space-xs)) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {

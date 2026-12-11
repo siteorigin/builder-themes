@@ -66,7 +66,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
     id: 'consultant',
     name: 'Consultant',
     description:
-      'For business consultants and small advisory practices: leads with an expertise-led hero and a numbered services index, with services and case studies as collections of their own pages, a four-step approach page, the advisers and an enquiry form.',
+      'For business consultants and small advisory practices: leads with an expertise-led hero and an example engagement, then a numbered services index, with services and case studies as collections of their own pages, a four-step approach page, the advisers and an enquiry form.',
     siteTypes: ['business'],
     tags: ['consultant', 'consulting', 'management consulting', 'business adviser', 'strategy', 'operations', 'case studies', 'professional services'],
     siteDescription:
@@ -92,21 +92,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             ]
           }
         ),
-        connected(
-          b,
-          'features.grid',
-          { eyebrow: 'Services', heading: 'Three ways we work with you', lead: 'Each service is a defined piece of work with a written scope. Most clients start with one.' },
-          { variant: { layout: 'index', tone: 'muted' } },
-          'services'
-        ),
-        b.place(
-          'logos.strip',
-          {
-            heading: 'Sectors we work in',
-            logos: ['Construction and trades', 'Professional services', 'Creative and design agencies', 'Wholesale and distribution', 'Light manufacturing', 'Health and care providers'].map((name) => ({ name }))
-          },
-          { variant: { layout: 'wrap' } }
-        ),
+        // The kit opens on a piece of its work: the example engagement straight under the hero, then the services and
+        // the sectors they serve.
         b.place(
           'content.media',
           {
@@ -123,7 +110,22 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             linkLabel: 'Read the case studies',
             link: collectionLink('case-studies')
           },
-          { variant: { layout: 'media-end', ratio: 'three-two' } }
+          { variant: { layout: 'media-end', tone: 'muted' } }
+        ),
+        connected(
+          b,
+          'features.grid',
+          { eyebrow: 'Services', heading: 'Three ways we work with you', lead: 'Each service is a defined piece of work with a written scope. Most clients start with one.' },
+          { variant: { layout: 'index' } },
+          'services'
+        ),
+        b.place(
+          'logos.strip',
+          {
+            heading: 'Sectors we work in',
+            logos: ['Construction and trades', 'Professional services', 'Creative and design agencies', 'Wholesale and distribution', 'Light manufacturing', 'Health and care providers'].map((name) => ({ name }))
+          },
+          { variant: { layout: 'wrap', tone: 'muted' } }
         ),
         b.place('content.steps', {
           eyebrow: 'Our approach',
@@ -319,7 +321,9 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           hasBody: true,
           pageSize: 24,
           fields: SERVICE_FIELDS as never,
-          description: 'The advisory services {siteName} offers: operating model review, growth planning, and process and systems improvement.'
+          description: 'The advisory services {siteName} offers: operating model review, growth planning, and process and systems improvement.',
+          // The index lists the services in the order the Home page numbers them.
+          archiveSort: { field: 'publishedAt', direction: 'asc' }
         },
         entryLayout: 'consultant-service-entry',
         archiveLayout: 'consultant-service-archive',

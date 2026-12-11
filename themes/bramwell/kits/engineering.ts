@@ -369,7 +369,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               linkLabel: 'See all projects',
               link: collectionLink('projects')
             },
-            { variant: { layout: 'media-end', ratio: 'three-two', tone: 'muted' } }
+            { variant: { layout: 'media-end', tone: 'muted' } }
           ),
           resources,
           b.place(

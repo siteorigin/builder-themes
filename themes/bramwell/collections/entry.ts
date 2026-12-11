@@ -31,10 +31,14 @@ type Binding = Record<string, unknown>;
 
 /** The theme's gold square before a hand-built eyebrow, drawn as a background so it needs no extra element. */
 export const EYEBROW_MARK =
-  'padding-inline-start: calc(7px + var(--so-space-xs)); background-image: linear-gradient(var(--so-color-accent), var(--so-color-accent)); background-repeat: no-repeat; background-position: 0 50%; background-size: 7px 7px';
+  'padding-inline-start: calc(7px + var(--so-space-xs)); background-image: linear-gradient(var(--so-color-accent), var(--so-color-accent)); background-repeat: no-repeat; background-position: 0 calc((1lh - 7px) / 2); background-size: 7px 7px';
 
-/** A link that fills a 44px tap target (WCAG 2.5.5), however short its words. */
-export const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
+/**
+ * A text link set as a row with its icon. On a touch screen or a narrow one the base stylesheet's text button is already a
+ * 44px target (its padding, centred on the words); on a desktop it keeps the line's own height, level with the eyebrow
+ * beside it.
+ */
+export const TAP_TARGET = 'display: inline-flex; align-items: center';
 
 /** The page's content column, centred at the theme's content width. */
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
@@ -250,7 +254,7 @@ function text(b: B, o: EntryOptions): string {
   // The note keeps to the text's measure, so its small print never runs wider than the account it qualifies.
   const note = own ? b.el('note-measure', 'div', { name: 'Note', collapseEmpty: true, styles: { base: { layout: 'stack', maxWidth: MEASURE } } }, [own]) : undefined;
   return b.el('text', 'div', { name: 'Text', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.xl'), minWidth: '0', maxWidth: tok('container.reading') }, TEXT_SPAN) }, [
-    ...(o.picture ? [b.image('picture', { $entry: 'featuredImage' }, { name: 'Lead picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } })] : []),
+    ...(o.picture ? [b.image('picture', { $entry: 'featuredImage' }, { name: 'Lead picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', maxWidth: MEASURE, aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } })] : []),
     ...(o.summary ? [b.text('summary', 'p', { $entry: o.summary }, { name: 'Summary', when: { $entry: o.summary }, styles: { textStyle: tok('text.lead'), maxWidth: MEASURE } })] : []),
     b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { maxWidth: MEASURE } }),
     ...(note ? [note] : [])

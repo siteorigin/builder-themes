@@ -169,7 +169,7 @@
 	/* The eyebrow, with its small gold square: decoration beside a label that is readable without it. */
 	.intro__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -184,6 +184,8 @@
 		flex: none;
 		width: 8px;
 		height: 8px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 8px) / 2);
 		background: var(--so-color-accent);
 	}
 

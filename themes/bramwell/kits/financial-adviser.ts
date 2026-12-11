@@ -69,16 +69,18 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             { label: 'If you go further', value: 'A written summary of what we heard, before any product is discussed' }
           ]
         });
-        // Four starting points, each a way into the page that says how that situation is usually approached.
+        // Four starting points, read here rather than chosen: each is one reader's situation, set out in a sentence, and
+        // How we help (the hero's second action) says how each is usually approached.
         const situations = b.place(
-          'content.pages',
+          'features.grid',
           {
             eyebrow: 'Situations',
             heading: 'Where people usually are when they get in touch',
             lead: 'Four starting points. Yours may be a mix, or none of them. The introduction is for working that out.',
-            items: SITUATIONS.map((x) => ({ pageLink: pageLink('how-we-help'), title: x.label, description: x.value, meta: '' }))
+            items: SITUATIONS.map((x, i) => ({ icon: ['clock', 'users', 'briefcase', 'layers'][i], title: x.label, description: x.value }))
           },
-          { variant: { tone: 'muted', layout: 'two-columns' } }
+          // The compact grid: the four in one row on a desktop, unlike the accountant's three wide routes.
+          { variant: { tone: 'muted', layout: 'four-columns' } }
         );
         const scope = connect(
           b,
@@ -165,7 +167,8 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               ]
             }))
           },
-          { variant: { tone: 'muted' } }
+          // The list of situations can be linked to on its own (/how-we-help/#situations).
+          { anchor: 'situations', variant: { tone: 'muted' } }
         ),
         (() => {
           const id = b.place(

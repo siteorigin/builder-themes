@@ -70,7 +70,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
     id: 'accountant',
     name: 'Accountant',
     description:
-      'For accountants and bookkeepers who serve freelancers and small businesses: leads with a service-led hero and a services index, with services as a collection, routes by kind of client, a three-stage onboarding, the team, FAQs and a consultation request form.',
+      'For accountants and bookkeepers who serve freelancers and small businesses: leads with a service-led hero, routes by kind of client straight after it, then a services index with services as a collection, a three-stage onboarding, the team, FAQs and a consultation request form.',
     siteTypes: ['business'],
     tags: ['accountant', 'accounting firm', 'bookkeeping', 'bookkeeper', 'tax returns', 'payroll', 'small business', 'professional services'],
     siteDescription: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.',
@@ -91,15 +91,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             { label: 'Then', value: 'An agreement in writing: what we do, how often and what it costs' }
           ]
         }),
-        connected(
-          b,
-          'features.grid',
-          { eyebrow: 'Services', heading: 'What we do for you', lead: 'Take one, or take them together. Each is agreed in writing before work starts.' },
-          { variant: { layout: 'index', tone: 'muted' } },
-          'services'
-        ),
-        // Three kinds of client as three cells across, between the two numbered lists, so the page is not three ruled
-        // lists in a row.
+        // The kit routes by kind of client first: three cells across straight under the hero, on the muted ground, before
+        // the numbered services index.
         b.place('features.grid', {
           eyebrow: 'Who we help',
           heading: 'Start with the kind of business you run',
@@ -109,7 +102,14 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             { icon: 'users', title: 'Owner-managed businesses with staff', tag: 'Bookkeeping, payroll, accounts, reports', description: 'Monthly books, payroll, year-end accounts and a regular look at the numbers.', linkLabel: 'How we help', link: clientLink('owner-managed') },
             { icon: 'sprout', title: 'New and first-year businesses', tag: 'Set-up, bookkeeping, first accounts', description: 'Setting up your records properly from the start, and knowing what the first year asks of you.', linkLabel: 'How we help', link: clientLink('new-businesses') }
           ]
-        }, { variant: { layout: 'default' } }),
+        }, { variant: { layout: 'default', tone: 'muted' } }),
+        connected(
+          b,
+          'features.grid',
+          { eyebrow: 'Services', heading: 'What we do for you', lead: 'Take one, or take them together. Each is agreed in writing before work starts.' },
+          { variant: { layout: 'index' } },
+          'services'
+        ),
         b.place('content.steps', {
           eyebrow: 'Getting started',
           heading: 'Three stages from first call to a regular routine',
@@ -278,7 +278,6 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               name: 'services',
               type: 'checkboxes',
               required: true,
-              hint: 'Choose at least one.',
               options: [
                 { label: 'Bookkeeping', value: 'bookkeeping' },
                 { label: 'Annual accounts and tax returns', value: 'accounts-and-tax' },
@@ -346,7 +345,9 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           hasBody: true,
           pageSize: 24,
           fields: SERVICE_FIELDS as never,
-          description: 'Bookkeeping, annual accounts and tax returns, payroll, and management reports from {siteName}.'
+          description: 'Bookkeeping, annual accounts and tax returns, payroll, and management reports from {siteName}.',
+          // The index lists the services in the order the Home page numbers them.
+          archiveSort: { field: 'publishedAt', direction: 'asc' }
         },
         entryLayout: 'accountant-service-entry',
         archiveLayout: 'accountant-service-archive',

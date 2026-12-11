@@ -128,7 +128,9 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             actionStyle: 'secondary',
             actionLink: pageLink('support')
           },
-          { variant: { tone: 'inverse' } }
+          // On Paper between the two muted bands: this kit keeps its navy for the footer, so its Home does not repeat the
+          // dark process band the other kits share.
+          {}
         ),
         b.place(
           'team.grid',

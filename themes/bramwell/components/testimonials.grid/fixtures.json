@@ -7,7 +7,7 @@
 					"quote": "Sample quote: say what the engagement was for, what changed afterwards and who you would recommend it to.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -45,7 +45,7 @@
 					"quote": "Sample quote: a single plain sentence from one client, with permission.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": "@media:p-helen-marsh",
 						"alt": "Client name"
@@ -63,7 +63,7 @@
 					"quote": "Sample quote: one or two plain sentences in the client’s own words.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -93,7 +93,7 @@
 					"quote": "Sample quote: the first in a set of four, from a client with a portrait.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": "@media:p-daniel-reyes",
 						"alt": "Client name"
@@ -147,7 +147,7 @@
 					"quote": "Sample quote 1: a sentence or two in the client’s own words, to show a long list.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -183,7 +183,7 @@
 					"quote": "Sample quote 4: a sentence or two in the client’s own words, to show a long list.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -219,7 +219,7 @@
 					"quote": "Sample quote 7: a sentence or two in the client’s own words, to show a long list.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -255,7 +255,7 @@
 					"quote": "Sample quote 10: a sentence or two in the client’s own words, to show a long list.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -298,7 +298,7 @@
 					"quote": "A much longer quote that runs to several sentences to show how a large quote holds more text than its default. It describes what the work was for, what changed in the business afterwards, how long that took and what the client would tell a colleague considering the same step.",
 					"name": "A client with a rather long name for a narrow phone",
 					"role": "A long role title at a long organisation name that wraps",
-					"source": "A client survey carried out by the firm in May 2026 and shared with permission",
+					"source": "Where and when this was said, written out in full by the firm so a reader can check it",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -373,7 +373,7 @@
 					"quote": "Sample quote: say what the engagement was for, what changed afterwards and who you would recommend it to.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -406,7 +406,7 @@
 					"quote": "Sample quote: say what the engagement was for, what changed afterwards and who you would recommend it to.",
 					"name": "Client name",
 					"role": "Role, organisation",
-					"source": "A client survey, May 2026",
+					"source": "Where and when this was said",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -450,7 +450,7 @@
 					"quote": "サンプル: 依頼の目的と、その後に何が変わったか、どなたに勧めたいかを具体的に書きます。",
 					"name": "お客様のお名前",
 					"role": "役職、会社名",
-					"source": "お客様アンケート、2026年5月",
+					"source": "出典と日付",
 					"portrait": {
 						"assetId": null,
 						"alt": ""
@@ -482,7 +482,7 @@
 					"quote": "عيّنة: اذكر الغرض من الارتباط وما الذي تغيّر بعده ومن تنصح به.",
 					"name": "اسم العميل",
 					"role": "المنصب، المؤسسة",
-					"source": "استطلاع العملاء، مايو 2026",
+					"source": "المصدر والتاريخ",
 					"portrait": {
 						"assetId": null,
 						"alt": ""

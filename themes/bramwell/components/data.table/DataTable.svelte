@@ -106,10 +106,16 @@
 		--data-table-split: 4;
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		min-width: 0;
 		margin-inline: auto;
+	}
+	/* On a phone the content starts a step closer to its heading, as the theme's other lists do; the full step from a tablet. */
+	@media (min-width: 768px) {
+		.data-table__inner {
+			row-gap: var(--so-space-2xl);
+		}
 	}
 	.data-table__intro {
 		display: flex;
@@ -118,6 +124,9 @@
 		min-width: 0;
 	}
 	.data-table__eyebrow {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -129,10 +138,11 @@
 	/* The gold mark: a small square before the eyebrow, decoration only. */
 	.data-table__eyebrow::before {
 		content: '';
-		display: inline-block;
-		width: 0.55em;
-		height: 0.55em;
-		margin-inline-end: var(--so-space-xs);
+		flex: none;
+		width: 7px;
+		height: 7px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.data-table--tone-inverse) .data-table__eyebrow {
@@ -218,6 +228,16 @@
 	.data-table__body :global(.data-table__row-head) {
 		font-weight: var(--so-text-h3-weight);
 	}
+	@media (min-width: 640px) {
+		/* design-lint-allow selector-weight: beside a tablet's or desktop's room a row's name keeps a few words a line, however long the values beside it run */
+		.data-table__body :global(:is(.data-table__row-head, .data-table__column-head:first-child)) {
+			min-width: 9em;
+		}
+		/* design-lint-allow selector-weight: a table of five or more columns gives its sentences a readable width and scrolls in its own region, rather than one or two words a line */
+		.data-table__body:where(:has(:global(.data-table__column-head:nth-child(5)))) :global(:is(.data-table__cell, .data-table__column-head)) {
+			min-width: 9em;
+		}
+	}
 
 	@media (min-width: 1024px) {
 		.data-table__inner {
@@ -237,6 +257,15 @@
 		}
 		.data-table__body:where(:only-child) {
 			grid-column: 1 / -1;
+		}
+		/* A table of five or more columns takes the whole width under its heading, so its columns are not squeezed into
+		   the wide column beside the rail. */
+		/* design-lint-allow selector-weight: the wide table's place must outweigh the rail placement above, one class heavier */
+		.data-table__inner:where(:has(:global(.data-table__column-head:nth-child(5)))) :is(.data-table__intro, .data-table__body) {
+			grid-column: 1 / -1;
+		}
+		:where(.data-table__inner:has(:global(.data-table__column-head:nth-child(5)))) .data-table__body {
+			margin-block-start: var(--so-space-lg);
 		}
 	}
 </style>

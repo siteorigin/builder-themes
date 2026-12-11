@@ -102,10 +102,16 @@
 		--stats-split: 4;
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* On a phone the content starts a step closer to its heading, as the theme's other lists do; the full step from a tablet. */
+	@media (min-width: 768px) {
+		.stats__inner {
+			row-gap: var(--so-space-2xl);
+		}
 	}
 	.stats__intro {
 		display: flex;
@@ -114,6 +120,9 @@
 		min-width: 0;
 	}
 	.stats__eyebrow {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -125,10 +134,11 @@
 	/* The gold mark: a small square before the eyebrow, decoration only. */
 	.stats__eyebrow::before {
 		content: '';
-		display: inline-block;
-		width: 0.55em;
-		height: 0.55em;
-		margin-inline-end: var(--so-space-xs);
+		flex: none;
+		width: 7px;
+		height: 7px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.stats--tone-inverse) .stats__eyebrow {

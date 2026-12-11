@@ -120,10 +120,16 @@
 	.alternating__inner {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* On a phone the content starts a step closer to its heading, as the theme's other lists do; the full step from a tablet. */
+	@media (min-width: 768px) {
+		.alternating__inner {
+			gap: var(--so-space-2xl);
+		}
 	}
 	.alternating__intro {
 		display: flex;
@@ -133,7 +139,7 @@
 	/* The gold square before the eyebrow is a mark, never text. */
 	.alternating__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -148,6 +154,8 @@
 		flex: none;
 		width: 0.5em;
 		height: 0.5em;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 0.5em) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.alternating--tone-inverse) .alternating__eyebrow {
@@ -186,9 +194,15 @@
 	.alternating__row {
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-lg);
+		/* On a phone the number and label stay close to the title they name; the picture keeps a full step below. */
+		row-gap: var(--so-space-sm);
 		padding-block: var(--so-space-xl);
 		border-block-end: 1px solid var(--alternating-rule);
+	}
+	@media (max-width: 767.98px) {
+		:where(.alternating__row) :global(.alternating__picture) {
+			margin-block-start: var(--so-space-sm);
+		}
 	}
 	.alternating__label {
 		display: flex;
@@ -251,6 +265,7 @@
 
 	@media (min-width: 768px) {
 		.alternating__row {
+			row-gap: var(--so-space-lg);
 			flex-direction: row;
 			flex-wrap: wrap;
 			column-gap: var(--so-space-2xl);

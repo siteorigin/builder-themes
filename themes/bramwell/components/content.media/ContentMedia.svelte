@@ -126,7 +126,7 @@
 	}
 	.media__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -141,6 +141,8 @@
 		flex: none;
 		width: 7px;
 		height: 7px;
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - 7px) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.media--tone-inverse) .media__eyebrow {
@@ -309,6 +311,41 @@
 		   lines keep their own reading measure, so the rule never stops at a line nothing else ends on. */
 		.media__content:where(:only-child) {
 			grid-column: 1 / -1;
+		}
+		/* With no picture the copy takes the theme's rail: its eyebrow and heading in the first four of twelve columns,
+		   its words, points and actions in the wide column beside them, as every other ruled section sets them. */
+		.media__content:where(:only-child) {
+			display: grid;
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			grid-template-rows: auto auto auto auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.media__content:only-child) > * {
+			grid-column: 5 / -1;
+		}
+		:where(.media__content:only-child) .media__eyebrow {
+			grid-row: 1;
+			grid-column: 1 / 5;
+		}
+		:where(.media__content:only-child) .media__heading {
+			grid-row: 2 / -1;
+			grid-column: 1 / 5;
+		}
+		/* The text is the rich-text helper's own element, which the scoped rule above never reaches. */
+		:where(.media__content:only-child) :global(.media__body) {
+			grid-column: 5 / -1;
+			grid-row: 1 / span 2;
+			margin-block-start: 0;
+		}
+		:where(.media__content:only-child) .media__points {
+			grid-row: 3;
+		}
+		:where(.media__content:only-child) .media__points:where(:first-child) {
+			margin-block-start: 0;
+		}
+		:where(.media__content:only-child) .media__actions {
+			grid-row: 4;
 		}
 	}
 </style>

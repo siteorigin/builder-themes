@@ -164,7 +164,7 @@
 	}
 	.billing__eyebrow {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -179,6 +179,8 @@
 		flex: none;
 		width: var(--so-space-xs);
 		height: var(--so-space-xs);
+		/* Level with the first line, however many lines the eyebrow takes. */
+		margin-block: calc((1lh - var(--so-space-xs)) / 2);
 		background: var(--so-color-accent);
 	}
 	:where(.billing--tone-inverse) .billing__eyebrow {
