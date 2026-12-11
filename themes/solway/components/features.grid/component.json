@@ -73,6 +73,12 @@
 			"default": "Who it suits",
 			"description": "The small label before each service’s “who it suits” line. Reword it for the site’s own voice, or in another language."
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": false,
+			"description": "Turn on to show each card’s icon. Each card keeps the icon it was given."
+		},
 		"items": {
 			"type": "list",
 			"label": "Services",

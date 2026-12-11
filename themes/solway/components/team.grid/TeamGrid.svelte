@@ -29,11 +29,13 @@
 
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Up to four per row, never more columns than people, so three people do not leave a gap. */
+	const count = $derived(Math.min(Array.isArray(people) ? people.length : 0, 4));
 	const anyPortrait = $derived(Array.isArray(people) && people.some((person) => has(person.portrait)));
 </script>
 
 <section
-	class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]}
+	class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, `team--count-${count}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['team__inner', so_o?.container]}>
@@ -159,10 +161,19 @@
 		:where(.team--layout-default) .team__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+		:where(.team--layout-default.team--count-2) .team__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 	@media (min-width: 1100px) {
 		:where(.team--layout-default) .team__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		:where(.team--layout-default.team--count-3) .team__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.team--layout-default.team--count-2) .team__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 

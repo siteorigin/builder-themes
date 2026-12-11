@@ -15,6 +15,7 @@
 		headingLevel = 'h2',
 		lead = 'Knowing what happens can make the first visit easier. Here is how it goes.',
 		steps,
+		showIcons = false,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -59,7 +60,7 @@
 						{#each steps as step, i (step.id)}
 							<li class="steps__step">
 								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
-									{#if has(step.icon)}<SoIcon name={step.icon} />{:else}<span class="steps__number" aria-hidden="true">{i + 1}</span>{/if}
+									{#if showIcons && has(step.icon)}<SoIcon name={step.icon} />{:else}<span class="steps__number" aria-hidden="true">{i + 1}</span>{/if}
 								</span>
 								<div class="steps__copy">
 									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>

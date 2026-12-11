@@ -18,6 +18,7 @@
 		lead = 'Each service is a conversation first. Here is what we offer, who it suits and what a session involves.',
 		suitsLabel = 'Who it suits',
 		items,
+		showIcons = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -60,7 +61,7 @@
 					<li class={['features__card', panels && 'so-surface', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if panels && has(item.image)}
 							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{:else if panels && has(item.icon)}
+						{:else if showIcons && panels && has(item.icon)}
 							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 						{/if}
 						<div class="features__body">

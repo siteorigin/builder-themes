@@ -70,6 +70,12 @@
 			"sampleDefault": true,
 			"group": "Text"
 		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": false,
+			"description": "Turn on to show each step’s icon in place of its number. Each step keeps the icon it was given."
+		},
 		"steps": {
 			"type": "list",
 			"label": "Steps",

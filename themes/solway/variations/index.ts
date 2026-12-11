@@ -1,4 +1,80 @@
-/** Solway's style variations: none yet (docs/CONTENT.md). */
+/**
+ * Solway's style variations: other values for some of its tokens, the same design in another look, chosen in Site
+ * styles. They change colour (and the tint of the one resting shadow) only: panel geometry, heading proportions,
+ * spacing and structure are the theme's in all three, so a page keeps its hierarchy when its look is changed.
+ *
+ * - Sage Practice is the theme's own look (its tokens in tokens.ts), listed so a project on another look can go back.
+ * - Clear Clinic: cooler neutral surfaces and a deep blue-green brand for clinical practices.
+ * - Warm Studio: warm sand grounds and a clay brand with a restrained peach accent, for studios and salons.
+ *
+ * Applying a variation sets its tokens over the site's current values, so each is completed below with Solway's own
+ * value for every token any of them sets (a variation never keeps what another left behind). Focus, error, on-brand
+ * and the button edges are left as they are: every pair in contrast.ts reads in each look.
+ */
 import type { StyleVariation } from '@catalogue/content';
+import { styleVariation } from '@catalogue/content-dsl';
+import { SOLWAY_TOKENS } from '../tokens';
 
-export const SOLWAY_VARIATIONS: StyleVariation[] = [];
+/** The one resting shadow's colour follows each look's text colour, as the theme's own does. */
+const shadows = (ink: string) => ({
+  'shadow.sm': `0 1px 2px rgb(${ink} / 0.06), 0 1px 1px rgb(${ink} / 0.04)`,
+  'shadow.md': `0 10px 30px -12px rgb(${ink} / 0.18), 0 2px 6px rgb(${ink} / 0.05)`,
+  'shadow.lg': `0 30px 60px -20px rgb(${ink} / 0.28), 0 8px 20px -8px rgb(${ink} / 0.12)`
+});
+
+const VARIATIONS: StyleVariation[] = [
+  styleVariation({
+    id: 'sage-practice',
+    name: 'Sage Practice',
+    description: 'The theme as designed: a quiet sage and ivory canvas, deep green brand and a soft peach detail.',
+    tags: ['default', 'sage', 'green', 'calm', 'counselling', 'therapy'],
+    tokens: {}
+  }),
+  styleVariation({
+    id: 'clear-clinic',
+    name: 'Clear Clinic',
+    description: 'Cool, clean grounds with a deep blue-green brand: practical facts read first, for physiotherapy and dental practices.',
+    tags: ['clinical', 'cool', 'blue', 'clean', 'physiotherapy', 'dental'],
+    tokens: {
+      'color.background': '#f3f6f8',
+      'color.surface': '#ffffff',
+      'color.surface-alt': '#e3ebef',
+      'color.text': '#1f3340',
+      'color.muted': '#4a5f6d',
+      'color.brand': '#1d5c68',
+      'color.brand-strong': '#154651',
+      'color.inverse': '#16323b',
+      'color.on-inverse': '#eef4f6',
+      'color.accent': '#bfd6dd',
+      'color.border': '#c6d3da',
+      ...shadows('31 51 64')
+    }
+  }),
+  styleVariation({
+    id: 'warm-studio',
+    name: 'Warm Studio',
+    description: 'Warm sand grounds, a clay brand and a restrained peach accent: for yoga, Pilates, personal training and salons.',
+    tags: ['warm', 'sand', 'clay', 'terracotta', 'studio', 'salon', 'fitness'],
+    tokens: {
+      'color.background': '#f8f3ec',
+      'color.surface': '#ffffff',
+      'color.surface-alt': '#efe3d6',
+      'color.text': '#3a2e28',
+      'color.muted': '#65564c',
+      'color.brand': '#8a442e',
+      'color.brand-strong': '#6e3523',
+      'color.inverse': '#3a2a24',
+      'color.on-inverse': '#f8f1e9',
+      'color.accent': '#e2b7a8',
+      'color.border': '#ddcfc0',
+      ...shadows('58 46 40')
+    }
+  })
+];
+
+/** Every token any variation sets, at Solway's own value: what a variation that leaves one out goes back to. */
+const RESET = Object.fromEntries(
+  [...new Set(VARIATIONS.flatMap((v) => Object.keys(v.tokens)))].map((id) => [id, SOLWAY_TOKENS.find((t) => t.id === id)!.value])
+);
+
+export const SOLWAY_VARIATIONS: StyleVariation[] = VARIATIONS.map((v) => ({ ...v, tokens: { ...RESET, ...v.tokens } }));

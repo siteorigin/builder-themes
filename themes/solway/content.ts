@@ -1,7 +1,8 @@
 /**
  * Solway's content beside its components (the Builder's catalogue/content.ts): page layouts, patterns, site kits,
- * style variations, collection layouts and the sample pictures they show, each kind in its own folder. All empty to
- * start with; docs/CONTENT.md says how each is written.
+ * style variations, collection layouts and the sample pictures they show, each kind in its own folder; docs/CONTENT.md
+ * says how each is written. Solway is its own design language, so it names no switchFamily: moving to or from another
+ * theme is a Redesign.
  */
 import type { PackMediaSource } from '@catalogue/pack';
 import type { ThemeContent } from '@catalogue/content';
@@ -19,7 +20,8 @@ export const SOLWAY_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMediaSou
   styleVariations: SOLWAY_VARIATIONS,
   collectionLayouts: SOLWAY_COLLECTION_LAYOUTS,
   media: SOLWAY_MEDIA,
-  // What a new project or collection starts with when nobody chooses: the site kit New project selects first and the
-  // entry layout a new blog starts with, once the theme has them.
-  defaults: {}
+  // What a new project or collection starts with when nobody chooses: the site kit New project selects first (the
+  // independent therapist's), the entry layout a new blog starts with, and sections lifting in quietly (about 200ms,
+  // off in reduced motion).
+  defaults: { siteKit: 'solway-therapist', entryLayout: 'article', motion: { entrance: 'lift', speed: 'brisk' } }
 };

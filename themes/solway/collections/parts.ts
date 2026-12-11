@@ -1,0 +1,68 @@
+/**
+ * What Solway's collection layouts share. Every block of an entry layout reads the entry through `{ $entry: field }`
+ * and carries a `when`, so a field an entry leaves empty leaves nothing behind, not a label with no value; a wrapper
+ * that holds only such blocks collapses with them. The fields they read are listed in README.md.
+ */
+import { tok } from '@catalogue/dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { LinkValue } from '@shared/types';
+
+/** An entry's field, as a binding or a condition. */
+export const entry = (field: string) => ({ $entry: field });
+/** A field of one entry of a list on an archive page. */
+export const item = (field: string) => ({ $item: field });
+
+/** The page's content width, centred, inside the page's gutter. */
+export const WIDTH = { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } as const;
+/** The reading column. */
+export const READING = { width: 'fill', maxWidth: tok('container.reading') } as const;
+
+/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it, however short an author's link text is. */
+export const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
+
+/** The small label above a value in a list of facts. */
+const LABEL = { textStyle: tok('text.small'), color: tok('color.muted') };
+
+/**
+ * One line of a panel of facts: a line icon, a visible label and the entry's value, shown only while the entry has it.
+ * `field` is the binding read; `rich` for a field that is rich text (a reference's linked titles).
+ */
+export function factRow(b: ContentBuilder, id: string, label: string, icon: string, field: string, opts: { rich?: boolean; gate?: string } = {}): string {
+  const value = opts.rich
+    ? b.rich(`${id}-value`, entry(field), { name: label })
+    : b.text(`${id}-value`, 'span', entry(field), { name: label });
+  return b.el(id, 'li', { name: label, when: entry(opts.gate ?? field), styles: { base: { layout: 'row', align: 'start', gap: tok('space.sm') } } }, [
+    b.icon(`${id}-icon`, icon, { name: `${label} icon`, styles: { base: { color: tok('color.brand'), flexShrink: 0, marginBlockStart: tok('space.2xs') } } }),
+    b.el(`${id}-text`, 'div', { name: label, styles: { base: { layout: 'stack', gap: '0', minWidth: '0' } } }, [
+      b.text(`${id}-label`, 'span', label, { name: `${label} label`, styles: { base: LABEL } }),
+      value
+    ])
+  ]);
+}
+
+/**
+ * The one next step of a page: the entry's own booking link and its words when it has them, else a link to the kit's
+ * Contact page worded as an enquiry (a site without that page gets neither the link nor its words).
+ */
+export function nextStep(b: ContentBuilder, id: string, enquiry: LinkValue, fallbackLabel: string): string[] {
+  return [
+    b.link(`${id}-own`, entry('field.bookingLink'), entry('field.bookingLabel'), 'primary', { name: 'Booking link', when: entry('field.bookingLink') }),
+    b.link(`${id}-enquiry`, enquiry, fallbackLabel, 'primary', { name: 'Enquiry link', unless: entry('field.bookingLink') })
+  ];
+}
+
+/** Makes a text node's words a link: the DSL's text helper has no link option, as a page's headings link nowhere. */
+export function linkText(b: ContentBuilder, id: string, link: Record<string, unknown>): string {
+  (b.nodes[id] as unknown as { link?: unknown }).link = link;
+  return id;
+}
+
+/**
+ * A loop over the entries the archive page lists: the DSL's repeat names a component's list property, so the node is
+ * made with a placeholder property and then given the archive as its source.
+ */
+export function archiveLoop(b: ContentBuilder, id: string, children: string[], name: string): string {
+  b.repeat(id, 'entries', children, { name });
+  (b.nodes[id] as unknown as { list: unknown }).list = { $archive: true };
+  return id;
+}
