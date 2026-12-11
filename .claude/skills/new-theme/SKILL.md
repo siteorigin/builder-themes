@@ -153,8 +153,9 @@ to say whether a capture keeps it.
 
 `references/foundations.md` is the stage: what each file decides, the contract it keeps, and what the sheet must show.
 
-1. Design `tokens.ts`, `base.css.ts`, `fonts.ts`, `contrast.ts`, the pack's description and AI guidance in `pack.ts`,
-   and the motion default in `content.ts`, from the brief's materials.
+1. Design `tokens.ts`, `base.css.ts`, `fonts.ts`, `contrast.ts`, the pack's description, tags (factual aesthetic/structural
+   words, see `docs/CONTENT.md` "Descriptions and tags for the theme finder") and AI guidance in `pack.ts`, and the
+   motion default in `content.ts`, from the brief's materials.
 2. `npm run foundations -- --theme <id>`, then read `sheet--1280.png`, `sheet--360.png` and the four `focus--*.png`
    yourself. Fix every failing contrast pair, every overflow and every missing core token before anyone else looks.
 3. One Codex review of the sheet against the brief and DESIGN.md §3 (`references/codex.md`, "Foundations"), with
@@ -229,6 +230,10 @@ into `createPack` the way Foundation's is:
   kits use (more where the theme's audience needs them); **patterns** for the theme's strongest arrangements;
   **variations** (two or three, each keeping every contrast pair); the **collection layouts** a blog starts with; the
   **defaults** (`siteKit`, `entryLayout`, `motion`) and `switchFamily: '<id>'`; the AI examples.
+- **Finder-ready metadata** (`docs/CONTENT.md`, "Descriptions and tags for the theme finder"): give every kit a
+  concrete, non-generic `description`, accurate `siteTypes`, and 5–10 specific lowercase `tags` for the niches and
+  capabilities it covers; give every style variation a concrete `description` naming light/dark ground, palette mood,
+  and any font change.
 - **No sample pictures for now**: no `media/index.ts` entries, and every image field empty.
 - **No fabricated proof**: no invented testimonials, ratings, client logos, counts or scarcity.
 - `tests/content.test.ts` runs every theme with kits through its own layouts, patterns, variations and kits, with no
