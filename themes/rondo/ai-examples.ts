@@ -167,16 +167,22 @@ export const RONDO_EXAMPLES: AiExample[] = [
     id: 'contact-form-brief',
     componentId: 'contact.form',
     keywords: ['contact', 'brief', 'enquiry', 'form', 'start a project', 'quote'],
-    description: 'A short project brief form, not connected to any form service until the owner connects one',
+    description: 'A short project brief form with the email and next step on a solid field beside it, not connected to any form service until the owner connects one',
     props: {
       eyebrow: 'Start a project',
       heading: 'Send us a short brief',
-      lead: 'A few lines is enough. We reply within three working days.',
+      lead: 'A few lines is enough: who you are, what you need and roughly when.',
       endpoint: '',
       accessKey: '',
+      directHeading: 'Rather write directly?',
+      details: [
+        { label: 'Email', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
+        { label: 'What happens next', value: 'Questions about the brief, or a suggested first call', link: { type: 'none', target: '' } }
+      ],
+      actionNote: 'We reply within three working days.',
       submitLabel: 'Send the brief',
       successMessage: 'Thank you. Your brief is with us and we will reply within three working days.',
-      errorMessage: 'Your message did not send. Please email us directly instead.'
+      errorMessage: 'We could not confirm that your brief arrived. Try again in a moment, or email us.'
     }
   },
   {

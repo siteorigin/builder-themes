@@ -9,7 +9,7 @@
  *   /projects/<slug>/     a film's page (collection entry layout `video-production-project`)
  *   /services/            Services (static)  three services, delivery formats (16:9 and 9:16), what moves the cost, questions
  *   /team/                Team (static)      the three roles, how a project is crewed
- *   /contact/             Contact (static)   production brief (no uploads), reply time, email fallback
+ *   /contact/             Contact (static)   production brief (no uploads), the email and reply time beside it
  *
  * Header: Projects, Reel, Services, Team, and the action "Send a production brief" (Contact). The header and footer
  * give their links explicitly so the archive sits first (the Builder otherwise lists pages, then collections).
@@ -408,26 +408,14 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         ]
       ),
       kitPage(
-        { key: 'contact', title: 'Contact', route: '/contact/', description: 'Send {siteName} a production brief: format, audience, location, timing and scope. No uploads; we reply within three working days.' },
+        { key: 'contact', title: 'Contact', route: '/contact/', description: 'Send {siteName} a production brief: the kind of film, who it is for and what it should do. No uploads; we reply within three working days.' },
         (b) => [
           b.place('intro.page', {
             eyebrow: 'Contact',
             heading: 'Send a production brief',
-            lead: 'Five answers are enough to start: what the film is, who it is for, where it will be shot, when you need it and how big the job feels. We reply within three working days.',
+            lead: 'Five answers are enough to start: who you are, how to reach you, the kind of film, who it is for and what it should do. Where and when help, but can wait for the reply.',
             showBreadcrumbs: false
           }, { variant: { tone: 'default' } }),
-          b.place('contact.details', {
-            eyebrow: 'Prefer to write?',
-            heading: 'hello@example.com',
-            lead: 'The form and the email reach the same inbox. Send links to references and footage, never attachments.',
-            items: [
-              { icon: 'mail', label: 'Email', value: 'hello@example.com', link: EMAIL },
-              { icon: 'clock', label: 'Reply time', value: 'Within three working days' },
-              { icon: 'map-pin', label: 'Shoots', value: 'On location, in the region and beyond. Travel and permits are quoted per brief.' }
-            ],
-            actionLabel: 'Email the studio',
-            actionLink: EMAIL
-          }),
           // Not connected to a form service until the owner connects one. No uploads: references go in as links.
           b.place(
             'contact.form',
@@ -438,7 +426,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               fields: [
                 { label: 'Your name', name: 'name', type: 'text', required: true },
                 { label: 'Email', name: 'email', type: 'email', required: true },
-                { label: 'Organisation', name: 'organisation', type: 'text' },
+                { label: 'Organisation (optional)', name: 'organisation', type: 'text' },
                 {
                   label: 'Kind of film',
                   name: 'film-type',
@@ -446,35 +434,29 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                   required: true,
                   options: options('Commercial or brand film', 'Documentary or interview', 'Cut-downs or social edits', 'Not sure yet')
                 },
-                {
-                  label: 'Formats you need',
-                  name: 'formats',
-                  type: 'checkboxes',
-                  options: options('16:9 (site, screens)', '9:16 (stories, phones)', '1:1 (feeds)', 'A trailer', 'Not sure yet'),
-                  hint: 'Tick all that apply.'
-                },
                 { label: 'Who is the film for?', name: 'audience', type: 'text', required: true, hint: 'Customers, staff, funders, a festival. One line is enough.' },
-                { label: 'Where would it be shot?', name: 'location', type: 'text', hint: 'A town, a region or “we do not know yet”.' },
                 {
-                  label: 'Timing',
-                  name: 'timing',
-                  type: 'select',
-                  options: options('A fixed date', 'Within two months', 'Later this year', 'Not decided')
-                },
-                { label: 'The date, if it is fixed', name: 'date', type: 'date', hint: 'When the film has to be finished, not when it is shot.' },
-                {
-                  label: 'Scope and what exists already',
+                  label: 'What should it do, and what exists already?',
                   name: 'scope',
                   type: 'textarea',
                   required: true,
-                  hint: 'What the film should do, how long it might be, and any footage or references you have. Paste links; please do not attach files.'
-                }
+                  hint: 'What the film should do, how long it might be, and any footage or references. Paste links; please do not attach files.'
+                },
+                { label: 'Where would it be shot? (optional)', name: 'location', type: 'text', hint: 'A town, a region or “we do not know yet”.' },
+                { label: 'When does it need to be finished? (optional)', name: 'finish', type: 'text', hint: 'A date, a month, or “not decided”.' }
               ],
               endpoint: '',
               accessKey: '',
+              directHeading: 'Rather write?',
+              details: [
+                { label: 'Email', value: 'hello@example.com', link: EMAIL },
+                { label: 'References', value: 'Send links to footage or references, never attachments', link: { type: 'none', target: '' } },
+                { label: 'Shoots', value: 'On location, in the region and beyond; travel and permits are quoted per brief', link: { type: 'none', target: '' } }
+              ],
+              actionNote: 'Kofi reads every brief and replies within three working days.',
               submitLabel: 'Send the brief',
               successMessage: 'Thank you. Your brief has reached the studio, and Kofi will reply within three working days.',
-              errorMessage: 'The brief did not send. Please email hello@example.com with the same details instead.'
+              errorMessage: 'We could not confirm that the brief arrived. Try again in a moment, or email the same details.'
             },
             { variant: { tone: 'muted' } }
           )

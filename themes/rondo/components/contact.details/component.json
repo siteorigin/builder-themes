@@ -146,15 +146,15 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
-			"default": "Email us",
+			"default": "",
 			"group": "Action"
 		},
 		"actionLink": {
 			"type": "link",
 			"label": "Action link",
 			"default": {
-				"type": "email",
-				"target": "hello@example.com"
+				"type": "none",
+				"target": ""
 			},
 			"group": "Action"
 		}

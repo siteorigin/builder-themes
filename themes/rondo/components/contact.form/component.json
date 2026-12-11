@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us what you do, what you need and roughly when, and we will reply within two working days.",
+			"default": "Tell us what you do, what you need and roughly when.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -337,12 +337,81 @@
 			},
 			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
 			"group": "Messages"
+		},
+		"directHeading": {
+			"type": "string",
+			"label": "Direct route heading",
+			"default": "Rather write directly?",
+			"group": "Direct route",
+			"description": "Over the ways to reach you without the form, on the solid field beside it. Empty: no heading."
+		},
+		"details": {
+			"type": "list",
+			"label": "Direct route",
+			"itemLabel": "Way to reach you",
+			"titleField": "label",
+			"max": 4,
+			"description": "Beside the form, on one solid field: the ways to reach you without it and what happens next. The first is set large, so make it the email address. The first one with a link is also offered when the form cannot send.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Email",
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "route-email",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "route-next",
+					"label": "What happens next",
+					"value": "A reply with questions, or times for a short call",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"group": "Direct route",
+			"sampleDefault": true
+		},
+		"actionNote": {
+			"type": "string",
+			"label": "Reply note",
+			"default": "We reply within two working days.",
+			"group": "Messages",
+			"description": "A short line on when the reply comes or who reads each message. It sits beside the send button; while the form cannot send, it closes the direct route beside the form instead. Empty: none."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"directHeading",
+		"details.label",
+		"details.value",
+		"actionNote"
 	],
 	"parts": {
 		"root": {
@@ -388,6 +457,26 @@
 				"maxWidth"
 			]
 		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Rail",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"direct": {
+			"nodeId": "direct",
+			"label": "Direct route field",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
 		"form": {
 			"nodeId": "form",
 			"label": "Form",
@@ -430,6 +519,23 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Reply note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"route": {
+			"nodeId": "route",
+			"label": "Way to reach you",
+			"styleControls": [
+				"paddingBlock",
+				"border"
+			],
+			"list": "details"
 		}
 	},
 	"variantAxes": {

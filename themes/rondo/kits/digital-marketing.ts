@@ -9,7 +9,7 @@
  *   /case-studies/          collection    Case studies (archive: two-column grid of 3:2 covers); /case-studies/<slug>/
  *   /industries/            collection    Industries (archive); detail pages /industries/<slug>/
  *   /about/                 static page   About
- *   /contact/               static page   Contact (enquiry form, details, five questions)
+ *   /contact/               static page   Contact (enquiry form with the direct route beside it, five questions)
  * Menus (header and footer links are filled by the Builder, pages first, then the collections marked inMenu):
  *   Home, About, Contact, Services, Case studies, Industries. The header's action is "Request a discovery call".
  *
@@ -250,37 +250,27 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
         const form = b.place('contact.form', {
           eyebrow: 'Enquiry',
           heading: 'Tell us about the business',
-          lead: 'Four questions and your email address. You do not need to send analytics logins or passwords, now or later; we will ask you to add us as a user when work begins.',
+          lead: 'Your name, email, business and what you want to change are all we need; the website and service are optional. Never send analytics logins or passwords: when work begins, you add us as a user.',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
             { label: 'Business', name: 'business', type: 'text', required: true, placeholder: '' },
-            { label: 'Website', name: 'website', type: 'url', required: false, placeholder: 'https://', hint: 'Leave it blank if you do not have one yet.' },
-            { label: 'Which service interests you', name: 'service', type: 'select', required: false, placeholder: '', options: [...SERVICE_NAMES, 'Not sure yet'].map(choice) },
+            { label: 'Website (optional)', name: 'website', type: 'url', required: false, placeholder: 'https://', hint: 'Leave it blank if you do not have one yet.' },
+            { label: 'Which service interests you (optional)', name: 'service', type: 'select', required: false, placeholder: '', options: [...SERVICE_NAMES, 'Not sure yet'].map(choice) },
             { label: 'What are you trying to change', name: 'challenge', type: 'textarea', required: true, placeholder: '', hint: 'A few sentences is plenty: what you sell, what is not working, what you have already tried.' }
           ],
           endpoint: '',
           accessKey: '',
+          directHeading: 'Rather write directly?',
+          details: [
+            { label: 'Email', value: 'hello@example.com', link: EMAIL },
+            { label: 'The call', value: 'Thirty minutes, by video or phone, at a time you pick from our reply', link: NO_LINK }
+          ],
+          actionNote: 'We reply within two working days with a few times for a call.',
           submitLabel: 'Send my enquiry',
           successMessage: 'Thank you. We will reply within two working days with a few times for a call.',
-          errorMessage: 'Your message did not send. Please email hello@example.com and we will pick it up from there.'
+          errorMessage: 'We could not confirm that your message arrived. Try again in a moment, or email us.'
         });
-        const details = b.place(
-          'contact.details',
-          {
-            eyebrow: 'Or write directly',
-            heading: 'The short way in',
-            lead: 'An email works as well as the form. Say what the business does and what you would like to change.',
-            items: [
-              { icon: 'mail', label: 'Email', value: 'hello@example.com', link: EMAIL },
-              { icon: 'clock', label: 'Replies', value: 'Within two working days', link: NO_LINK },
-              { icon: 'calendar', label: 'Calls', value: 'Thirty minutes, by video or phone. Our reply offers a few times to choose from.', link: NO_LINK }
-            ],
-            actionLabel: '',
-            actionLink: NO_LINK
-          },
-          { variant: { tone: 'muted' } }
-        );
         return [
           b.place('intro.page', {
             eyebrow: 'Contact',
@@ -288,7 +278,6 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             lead: 'Thirty minutes to describe the business and the problem. We will say whether we can help and what we would look at first.'
           }),
           form,
-          details,
           b.place(
             'faq.list',
             {

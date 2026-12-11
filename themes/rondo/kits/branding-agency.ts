@@ -32,6 +32,7 @@ const PROJECTS = '@collection:projects';
 const SERVICES = '@collection:services';
 
 const EMAIL = { type: 'email', target: 'hello@example.com' } as const;
+const NO_LINK = { type: 'none', target: '' } as const;
 
 /** The two people, shared by Home (short) and Studio (in full). */
 const people = (full: boolean) => [
@@ -240,7 +241,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Start a project',
           heading: 'Tell us what you are making.',
-          lead: 'A page is plenty. Say who you are, what you need and when you would like it done. Maya or Tomas reads every brief and replies within three working days.'
+          lead: 'A page is plenty. Say who you are, what you need and when you would like it done.'
         }),
         b.place(
           'contact.form',
@@ -296,9 +297,15 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             formName: 'brief',
+            directHeading: 'Rather write directly?',
+            details: [
+              { label: 'Email', value: 'hello@example.com', link: EMAIL },
+              { label: 'What happens next', value: 'Questions about the brief, or a suggested first call', link: NO_LINK }
+            ],
+            actionNote: 'Maya or Tomas reads every brief and replies within three working days.',
             submitLabel: 'Send the brief',
             successMessage: 'Thank you. Your brief has reached us. Maya or Tomas will read it and reply within three working days, either with questions or with a suggested first call.',
-            errorMessage: 'Your brief did not send, so nothing has reached us yet. Try again in a moment, or email it to hello@example.com and we will pick it up from there.'
+            errorMessage: 'We could not confirm that your brief arrived. Try again in a moment, or email it to us.'
           },
           {}
         ),
@@ -312,24 +319,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             { question: 'Can I send files or a presentation?', answer: 'Send a link in the brief. The form does not take attachments, and a link is enough for us to see what you have now.' },
             { question: 'We have no brief, only a feeling that something is off.', answer: 'That is a brief. Describe what is not working and who it is not working for, and we will start there.' }
           ]
-        }),
-        // The close: a large invitation with the practical details beside it.
-        b.place(
-          'contact.details',
-          {
-            eyebrow: 'Or write to us',
-            heading: 'Prefer to write to us?',
-            lead: 'If a form is not your thing, write to us directly. Say what you are making and we will reply the same way.',
-            items: [
-              { icon: 'mail', label: 'Email', value: 'hello@example.com', link: EMAIL },
-              { icon: 'clock', label: 'Reply time', value: 'Within three working days' },
-              { icon: 'message-square', label: 'What happens next', value: 'Questions, or a suggested first call' }
-            ],
-            actionLabel: 'Email us',
-            actionLink: EMAIL
-          },
-          { variant: { tone: 'inverse' } }
-        )
+        })
       ])
     ],
     collections: [

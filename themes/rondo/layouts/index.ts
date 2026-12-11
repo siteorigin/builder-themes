@@ -34,11 +34,10 @@ export const RONDO_LAYOUTS: PageLayout[] = [
     b.place('content.media', { eyebrow: 'The studio', actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('team.grid', {}, muted)
   ]),
-  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a brief form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry', 'brief'] }, (b) => [
+  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, then a brief form with the email, reply time and next step on a solid field beside it.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry', 'brief'] }, (b) => [
     intro(b),
-    b.place('contact.details', { eyebrow: '' }),
-    // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+    // Not connected to any form service until the author connects it; the email beside it is the way in until then.
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' })
   ]),
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the packages side by side, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => [
     intro(b),

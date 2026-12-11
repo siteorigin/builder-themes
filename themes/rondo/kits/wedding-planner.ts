@@ -447,37 +447,32 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Your enquiry',
-          lead: 'Every question is optional except your names and email, and “we do not know yet” is a good answer. We cannot confirm availability from this form: we check when we reply.',
+          lead: 'Only your names and email are needed. Leave the rest open, or answer “we do not know yet”.',
           fields: [
             { label: 'Your names', name: 'names', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'Date or date range', name: 'date', type: 'text', required: false, placeholder: 'June 2027, or “we do not know yet”' },
-            { label: 'Location', name: 'location', type: 'text', required: false, placeholder: 'A town, a venue, or “still looking”' },
-            { label: 'Approximate guest count', name: 'guests', type: 'text', required: false, placeholder: '60, “around 40”, or “not sure”' },
+            { label: 'Date or date range', name: 'date', type: 'text', required: false, placeholder: '', hint: 'June 2027, or “we do not know yet”.' },
+            { label: 'Location', name: 'location', type: 'text', required: false, placeholder: '', hint: 'A town, a venue, or “still looking”.' },
+            { label: 'Approximate guest count', name: 'guests', type: 'text', required: false, placeholder: '', hint: '60, “around 40”, or “not sure”.' },
             { label: 'Service you would like to discuss', name: 'service', type: 'select', required: false, options: ENQUIRY_SERVICES },
-            { label: 'Anything else', name: 'message', type: 'textarea', required: false, placeholder: 'The kind of day you picture, what worries you, who is involved' }
+            { label: 'Anything else', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'The kind of day you picture, what worries you, who is involved.' }
           ],
           formName: 'enquiry',
           endpoint: '',
           accessKey: '',
+          directHeading: 'Prefer to write or call?',
+          details: [
+            { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+            { label: 'Telephone', value: PHONE_LABEL, link: { type: 'tel', target: PHONE_LINK } },
+            { label: 'Calls', value: 'Weekday mornings, 9 to 12', link: { type: 'none', target: '' } },
+            { label: 'Studio', value: 'By appointment, Aldermere', link: { type: 'none', target: '' } }
+          ],
+          actionNote: 'We reply within three working days, and check your date when we do.',
           submitLabel: 'Send my enquiry',
           successMessage: 'Thank you. We have your enquiry and will reply within three working days.',
-          errorMessage: `That did not send. Please try again, or email ${EMAIL}.`,
+          errorMessage: 'We could not confirm that your enquiry arrived. Please try again, or email us.',
           privacyNotice: toRichText('We use what you send only to reply to your enquiry.')
-        }),
-        b.place('contact.details', {
-          eyebrow: 'Prefer to write?',
-          heading: 'Email, or call on weekday mornings',
-          lead: 'We reply to every enquiry within three working days, and most sooner. If a call suits you better, say so and we will find a time.',
-          items: [
-            { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-            { icon: 'phone', label: 'Telephone', value: PHONE_LABEL, link: { type: 'tel', target: PHONE_LINK } },
-            { icon: 'map-pin', label: 'Studio', value: 'By appointment, Aldermere', link: { type: 'none', target: '' } },
-            { icon: 'clock', label: 'Calls', value: 'Weekday mornings, 9 to 12', link: { type: 'none', target: '' } }
-          ],
-          actionLabel: 'Email us',
-          actionLink: { type: 'email', target: EMAIL }
-        }, { variant: { tone: 'muted' } })
+        })
       ])
     ],
     collections: [

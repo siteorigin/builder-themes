@@ -10,7 +10,7 @@
  *   /work/<slug>/   Project detail: the collection's entry layout `freelance-designer-case`
  *   /services/      Services (static page: three services, what each suits and delivers, questions)
  *   /about/         About (static page: full biography, profile facts, working style)
- *   /contact/       Contact (static page: direct email, then a short enquiry form)
+ *   /contact/       Contact (static page: a short enquiry form, the direct email beside it and first on a phone)
  *
  * Navigation (header and footer are filled by the Builder): the pages in order, Home, Services, About, Contact, then
  * the collections marked `inMenu`, so Selected work comes last. Home has the header's wordmark as well.
@@ -334,36 +334,30 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Contact',
           heading: 'Tell me about the project',
-          lead: 'Email is the quickest route. If you would rather write it all down in one go, the form below asks for only what I need to reply properly.'
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Write directly',
-          lead: 'No form needed: an email with a few lines about the project is a perfectly good start.',
-          items: [
-            { icon: 'mail', label: 'Email', value: 'hello@example.com', link: EMAIL },
-            { icon: 'clock', label: 'Replies', value: 'Within three working days', link: NO_LINK },
-            { icon: 'map-pin', label: 'Where', value: 'Working remotely, and meeting in person by arrangement', link: NO_LINK }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
+          lead: 'A few lines are plenty: what you are making, who it is for, and roughly when you would like to start.'
         }),
         // Not connected to any form service until the owner connects one.
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Or send an enquiry',
+          heading: 'Send a short enquiry',
           lead: 'Four fields. The timeframe is optional, and a rough idea is enough.',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'About the project', name: 'project', type: 'textarea', required: true, placeholder: 'What are you making, who is it for, and what do you need from a designer?' },
-            { label: 'Timeframe (optional)', name: 'timeframe', type: 'text', required: false, placeholder: 'For example: launching in the spring, or no fixed date' }
+            { label: 'About the project', name: 'project', type: 'textarea', required: true, placeholder: '', hint: 'What you are making, who it is for, and what you need from a designer.' },
+            { label: 'Timeframe (optional)', name: 'timeframe', type: 'text', required: false, placeholder: '', hint: 'For example: launching in the spring, or no fixed date.' }
           ],
           endpoint: '',
           accessKey: '',
+          directHeading: 'Email is quickest',
+          details: [
+            { label: 'Email', value: 'hello@example.com', link: EMAIL },
+            { label: 'Where', value: 'Working remotely, and meeting in person by arrangement', link: NO_LINK }
+          ],
+          actionNote: 'I read every enquiry myself and reply within three working days.',
           submitLabel: 'Send enquiry',
           successMessage: 'Thank you. I read every enquiry myself and will reply within three working days.',
-          errorMessage: 'That did not send. Please try again, or email hello@example.com.'
+          errorMessage: 'I could not confirm that your enquiry arrived. Please try again, or email me.'
         }, { variant: { tone: 'muted' } })
       ])
     ],

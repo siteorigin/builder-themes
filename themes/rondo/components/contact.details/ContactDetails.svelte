@@ -14,8 +14,8 @@
 		headingLevel = 'h2',
 		lead = 'The quickest way to reach us is by email or phone. We reply to every message within two working days.',
 		items = [],
-		actionLabel = 'Email us',
-		actionLink = { href: 'mailto:hello@example.com' },
+		actionLabel = '',
+		actionLink = { href: '' },
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -109,6 +109,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
+		min-width: 0;
+		max-width: 100%;
 	}
 	.contact__eyebrow {
 		display: inline-flex;
@@ -139,8 +141,9 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
+		min-width: 0;
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.contact__lead {
 		margin-block-start: var(--so-space-xs);
@@ -222,6 +225,13 @@
 		font-size: calc(var(--so-text-h1-size) * 0.8);
 		line-height: 1;
 		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* A linked value is underlined at rest, so a touch screen shows which rows can be tapped; the line thickens under
+	   the pointer. */
+	:where(.contact__method) :global(a.contact__value) {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.12em;
 	}
 	@media (hover: hover) {
 		/* design-lint-allow selector-weight: a class and :hover, as heavy as the theme's own hover of a plain link (.so-plain-link:hover), which it follows, so the value keeps its thicker underline */

@@ -1,8 +1,15 @@
 <script>
 	/**
 	 * Rondo's look: a one-column form of square, strong-edged fields (a 1px ink edge, 2px with a focus ring), labels set
-	 * above them in the marker face, a heading rail at the start beside it from desktop, a lime panel for a sent message
-	 * and a bordered one for an error.
+	 * above them in the marker face and what a field takes between its label and its control. From desktop a rail takes
+	 * the first five of twelve columns and stays beside the form: the heading, then the direct route on the page's one
+	 * solid field (details: the email set large and linked, then a ruled row for each other way in or next step), and
+	 * the form starts on the half-way column a step lower. On a phone the rail comes first. A note can sit beside the
+	 * send button; a sent message is a ruled line with a small accent tile, an error a panel with a heavy edge that
+	 * offers the rail's first linked method.
+	 *
+	 * Until the form can send, the reason comes before the first field (at the top of the solid field when there is
+	 * one), the fields are shown but take no answers, and the button stays off: nobody writes an enquiry that cannot go.
 	 *
 	 * Contact form that sends messages to an external form service: an HTTPS form endpoint (Formspree, Basin,
 	 * Getform and similar), Web3Forms or Netlify Forms.
@@ -52,12 +59,13 @@
 	import { siteAddress } from '../runtime/site-address.js';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = 'Contact',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
-		lead = 'Tell us what you do, what you need and roughly when, and we will reply within two working days.',
+		lead = 'Tell us what you do, what you need and roughly when.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -69,8 +77,12 @@
 		errorMessage = '',
 		privacyNotice = [],
 		redirect = null,
+		directHeading = 'Rather write directly?',
+		details = [],
+		actionNote = 'We reply within two working days.',
 		variant_tone = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -79,6 +91,12 @@
 	} = $props();
 
 	const uid = $props.id();
+	// The line under the button that says how sending went, brought into view (never focused) when a long form leaves
+	// it below the screen.
+	let messages = $state();
+	$effect(() => {
+		if (status === 'sent' || status === 'error') messages?.scrollIntoView?.({ block: 'nearest' });
+	});
 	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
 	let visits = 0;
 	// Set while the page after sending waits for the analytics' reports (count).
@@ -127,6 +145,17 @@
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// The direct route beside the form: the ways to reach the business without it (an email set large, a reply time,
+	// what happens next), on one solid field in the rail. The first method with a link is the way round a form that
+	// cannot send, offered again where the form says so.
+	const routes = $derived((Array.isArray(details) ? details : []).filter((item) => item && (has(item.label) || has(item.value))));
+	const direct = $derived(has(directHeading) || routes.length > 0);
+	const rail = $derived(intro || direct);
+	const linked = (item) => typeof item?.link?.href === 'string' && item.link.href.trim() !== '';
+	const fallback = $derived(routes.find((item) => linked(item) && has(item.value)));
+	// The direct route's heading: one level under the form's own, or the same level while the form cannot send, when
+	// the field comes before the form's heading.
+	const directLevel = $derived(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'][Math.min(5, Math.max(1, (Number(String(headingLevel).slice(1)) || 2) - (setup && intro ? 1 : 0)))]);
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -146,7 +175,10 @@
 	});
 
 	// The line under the form: why it cannot send yet, or how sending went.
-	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
+	// Why it cannot send yet comes before the first field, so nobody writes a whole enquiry first. The line under the
+	// button says how sending went.
+	const setup = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : '');
+	const notice = $derived(!ready ? '' : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
 	const noticeKind = $derived(!ready ? 'setup' : status);
 
 	// A file travels as one of the form's parts, which a form without one has no need of.
@@ -290,7 +322,9 @@
 	}
 
 	// The ids of what describes a field's control: its hint, then what is wrong with it.
-	const describedBy = (field, i) => [hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error'].filter(Boolean).join(' ') || undefined;
+	// A required group of checkboxes says before its options that one answer is enough, as the browser cannot.
+	const needsSome = (field) => field?.type === 'checkboxes' && !!field.required;
+	const describedBy = (field, i) => [needsSome(field) && uid + '-' + i + '-need', hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error'].filter(Boolean).join(' ') || undefined;
 
 	// The sent or error message describes the last attempt; once the visitor edits again it no longer does. A field
 	// that was wrong keeps saying what is wrong with it now, and loses its message as soon as its answer is right.
@@ -404,6 +438,43 @@
 
 {#snippet mark(kind)}<svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{#if kind === 'sent'}<path d="M13.25 4.75 6.5 11.5 2.75 7.75" />{:else if kind === 'setup'}<circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" />{:else}<circle cx="8" cy="8" r="6.25" /><path d="M8 4.75v3.75" /><circle cx="8" cy="11.1" r="0.9" fill="currentColor" stroke="none" />{/if}</svg>{/snippet}
 
+{#snippet directField()}
+				<!-- The solid field: how to reach the business without the form, and what happens after either. -->
+				<div class={['so-form__direct', so_o?.direct]}>
+					{#if setup}{@render setupNotice()}{/if}
+					{#if has(directHeading)}
+						{#if directLevel === 'h2'}<h2 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h2>
+						{:else if directLevel === 'h4'}<h4 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h4>
+						{:else if directLevel === 'h5'}<h5 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h5>
+						{:else if directLevel === 'h6'}<h6 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h6>
+						{:else}<h3 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h3>
+						{/if}
+					{/if}
+					{#if routes.length}
+						<ul class="so-form__routes">
+							{#each routes as item (item.id)}
+								<li class={['so-form__route', so_oi?.[item.id]?.route]}>
+									{#if has(item.label)}<span data-so-text={so_text?.('details.label', item.id)} class="so-form__route-label">{item.label}</span>{/if}
+									{#if has(item.value)}
+										{#if linked(item)}<SoLink data-so-text={so_text?.('details.value', item.id)} link={item.link} appearance="plain" class="so-form__route-value so-form__route-value--link">{item.value}</SoLink>
+										{:else}<span data-so-text={so_text?.('details.value', item.id)} class="so-form__route-value">{item.value}</span>{/if}
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					<!-- While the form cannot send, the reply promise goes with the way that can. -->
+					{#if setup && has(actionNote)}<p data-so-text={so_text?.('actionNote')} class={['so-form__direct-note', so_o?.note]}>{actionNote}</p>{/if}
+				</div>
+{/snippet}
+
+<!-- Why the form cannot send yet, before its first field: at the top of the solid field beside the form, over the way
+     round it, or above the fields when there is no field. Until then the fields are shown but take no answers. -->
+{#snippet setupNotice()}<p class="so-form__setup">{@render mark('setup')}<span>{setup}</span></p>{/snippet}
+
+<!-- The way round a form that did not send: the rail's first linked method, as its label and its link. -->
+{#snippet way()}<span class="so-form__way">{#if has(fallback.label)}<span>{fallback.label}</span>{/if}<SoLink link={fallback.link} appearance="plain" class="so-form__setup-route">{fallback.value}</SoLink></span>{/snippet}
+
 {#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
 
 <!-- Under the control, and read with it: the visitor hears it when the form moves them back to the field. The browser's
@@ -423,6 +494,7 @@
 			data-draft-field={field.id ?? i}
 			required={field.required}
 			readonly={status === 'sending'}
+			disabled={!ready}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			rows="5"
@@ -439,7 +511,7 @@
 				data-field={i}
 				data-draft-field={field.id ?? i}
 				required={field.required}
-				disabled={status === 'sending'}
+				disabled={status === 'sending' || !ready}
 				aria-invalid={problems[i] ? 'true' : undefined}
 				aria-describedby={describedBy(field, i)}
 				oninput={(event) => edited(i, event)}
@@ -455,6 +527,7 @@
 		<!-- A file chooser cannot be read-only, so it is disabled while a message sends: its file was already taken. A
 		     chosen file cannot be given back to a page, so it is no part of a kept draft. -->
 		<div class="so-form__upload">
+			{@render hint(field, i)}
 			<input
 				class={['so-form__control', so_o?.field]}
 				id={uid + '-' + i}
@@ -463,12 +536,11 @@
 				data-field={i}
 				accept={String(field.accept ?? '').trim() || undefined}
 				required={field.required}
-				disabled={status === 'sending'}
+				disabled={status === 'sending' || !ready}
 				aria-invalid={problems[i] ? 'true' : undefined}
 				aria-describedby={describedBy(field, i)}
 				oninput={(event) => edited(i, event)}
 			/>
-			{@render hint(field, i)}
 		</div>
 	{:else}
 		<input
@@ -480,6 +552,7 @@
 			data-draft-field={field.id ?? i}
 			required={field.required}
 			readonly={status === 'sending'}
+			disabled={!ready}
 			aria-invalid={problems[i] ? 'true' : undefined}
 			aria-describedby={describedBy(field, i)}
 			autocomplete={AUTOCOMPLETE[field.type] ?? (names[i] === 'name' ? 'name' : undefined)}
@@ -506,8 +579,12 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
-		{#if intro}
+	<div class={['so-form__inner', rail && 'so-form__inner--split', so_o?.container]}>
+		{#if rail}
+			<div class={['so-form__rail', setup && direct && 'so-form__rail--setup', so_o?.rail]}>
+			<!-- While the form cannot send, the way that can comes first: before the form's own heading and instructions. -->
+			{#if direct && setup}{@render directField()}{/if}
+			{#if intro}
 			<div class="so-form__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
@@ -522,8 +599,12 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
+			{/if}
+			{#if direct && !setup}{@render directField()}{/if}
+			</div>
 		{/if}
 		<div class="so-form__body">
+			{#if setup && !direct}{@render setupNotice()}{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -548,9 +629,11 @@
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending' || !ready}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 							<div class="so-form__options">
+								{#if needsSome(field)}<p class="so-form__hint" id={uid + '-' + i + '-need'}>{text().formChooseSome}</p>{/if}
+								{@render hint(field, i)}
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
 									<label class="so-form__option">
@@ -577,7 +660,6 @@
 										<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
 									</label>
 								{/each}
-								{@render hint(field, i)}
 							</div>
 							{@render fieldError(i)}
 						</fieldset>
@@ -586,6 +668,7 @@
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 					{:else if field.type === 'checkbox'}
 						<div class="so-form__field">
+							{@render hint(field, i)}
 							<label class="so-form__option so-form__check">
 								<input
 									class="so-form__toggle"
@@ -596,7 +679,7 @@
 									data-field={i}
 									data-draft-field={field.id ?? i}
 									required={field.required}
-									disabled={status === 'sending'}
+									disabled={status === 'sending' || !ready}
 									aria-invalid={problems[i] ? 'true' : undefined}
 									aria-describedby={describedBy(field, i)}
 									oninput={(event) => edited(i, event)}
@@ -606,14 +689,13 @@
 								>
 								<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
 							</label>
-							{@render hint(field, i)}
 							{@render fieldError(i)}
 						</div>
 					{:else}
 						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
-							<!-- A hint shares the control's row of the field, as a file's shares its chooser's. -->
-							{#if field.type !== 'file' && hintOf(field)}<div class="so-form__hinted">{@render control(field, i)}{@render hint(field, i)}</div>{:else}{@render control(field, i)}{/if}
+							<!-- A hint shares the control's row of the field, above the control, so it guides the answer before it is typed. -->
+							{#if field.type !== 'file' && hintOf(field)}<div class="so-form__hinted">{@render hint(field, i)}{@render control(field, i)}</div>{:else}{@render control(field, i)}{/if}
 							{@render fieldError(i)}
 						</div>
 					{/if}
@@ -628,12 +710,12 @@
 				</div>
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
-				<div class="so-form__actions">{@render send()}</div>
+				<div class="so-form__actions">{@render send()}{#if has(actionNote) && !(setup && direct)}<p data-so-text={so_text?.('actionNote')} class={['so-form__note', so_o?.note]}>{actionNote}</p>{/if}</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
-			<div class="so-form__messages">
-				<p class={['so-form__status', 'so-form__status--' + noticeKind]} role="status">{#if notice}{#if noticeKind === 'setup' || noticeKind === 'sent'}{@render mark(noticeKind)}{/if}<span>{notice}</span>{/if}</p>
-				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{@render mark('error')}<span>{errorMessage || text().formFailed}</span>{/if}</p>
+			<div class="so-form__messages" bind:this={messages}>
+				<p class={['so-form__status', 'so-form__status--' + noticeKind]} role="status">{#if notice}{#if noticeKind === 'sent'}<span class="so-form__tile">{@render mark('sent')}</span>{/if}<span>{notice}</span>{/if}</p>
+				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{@render mark('error')}<span class="so-form__setup-text"><span>{errorMessage || text().formFailed}</span>{#if fallback}{@render way()}{/if}</span>{/if}</p>
 			</div>
 		</div>
 	</div>
@@ -695,15 +777,204 @@
 	.so-form__inner:where(.so-form__inner--split) {
 		max-width: var(--so-container-content);
 	}
+	/* From desktop the rail takes the site's first five columns of twelve, the sixth is left clear, and the form starts
+	   on the half-way column one step lower, so the page descends from the rail into the form. The rail stays beside
+	   a long form as it scrolls. */
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form__inner--split) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			--so-form-tracks: max(2, var(--so-grid-columns));
+			--so-form-step: calc(round(down, var(--so-form-tracks) / 2, 1) + 1);
+			grid-template-columns: repeat(var(--so-form-tracks), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.so-form__intro:where(.so-form__inner--split > *) {
-			padding-inline-end: var(--so-space-2xl);
+		.so-form__rail:where(.so-form__inner--split > *) {
+			grid-column: 1 / max(2, calc(var(--so-form-step) - 1));
 		}
+	}
+	/* The rail stays beside a long form only on a screen tall enough to show all of it under the header; on a shorter
+	   one it scrolls with the page, so its last line is never out of reach. */
+	@media (min-width: 1024px) and (min-height: 56rem) {
+		.so-form__rail:where(.so-form__inner--split > *) {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-xl));
+		}
+	}
+	@media (min-width: 1024px) {
+		/* Beside the form the rail keeps its opening on top in every state; only a phone, where the form follows, needs
+		   the way that can send first. Nothing in the opening takes focus, so the order of focus is the same. */
+		:where(.so-form__rail--setup) > .so-form__intro {
+			order: -1;
+		}
+		.so-form__body:where(.so-form__inner--split > *) {
+			grid-column: var(--so-form-step) / -1;
+			margin-block-start: var(--so-space-xl);
+		}
+	}
+
+	/* The rail: the opening, then the solid field a step below it. */
+	.so-form__rail {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		min-width: 0;
+	}
+	/* The direct route on the page's one solid field: dark, with the email set large and underlined and each other
+	   fact on a ruled row of its own. On a dark section it is an outlined panel instead, so it never disappears. */
+	.so-form__direct {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		padding: var(--so-space-lg);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	/* A focus ring in the field's own text colour, so it shows on the dark ground in every theme. */
+	:where(.so-form__direct) :global(:focus-visible) {
+		outline-color: currentColor;
+	}
+	:where(.so-form--tone-inverse) .so-form__direct {
+		border: 2px solid currentColor;
+		color: inherit;
+	}
+	.so-form__direct-heading {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75em;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	.so-form__direct-heading::before {
+		content: '';
+		flex: none;
+		width: 0.85em;
+		height: 0.85em;
+		background: var(--so-color-accent);
+	}
+	.so-form__routes {
+		display: flex;
+		flex-direction: column;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 2px solid currentColor;
+	}
+	.so-form__route {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	}
+	.so-form__route:where(:last-child) {
+		border-block-end: 0;
+		padding-block-end: 0;
+	}
+	.so-form__route-label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		opacity: 0.78;
+	}
+	/* Each fact in the body face; the first, the email, in display type and large enough to be the field's subject. */
+	:where(.so-form__route) :global(.so-form__route-value) {
+		min-width: 0;
+		color: inherit;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		overflow-wrap: anywhere;
+	}
+	:where(.so-form__route:first-child) :global(.so-form__route-value) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* A linked fact is plainly a link, a fingertip tall. */
+	:where(.so-form__route) :global(a.so-form__route-value--link) {
+		--so-btn-fg: currentColor;
+		justify-self: start;
+		align-self: start;
+		min-height: 44px;
+		align-content: center;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.16em;
+	}
+
+	.so-form__direct-note {
+		margin: 0;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	/* The form cannot send yet: said before the first field, on a ruled strip, with the way round it. */
+	.so-form__setup {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		margin: 0;
+		margin-block-end: var(--so-space-md);
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px solid currentColor;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-ink);
+	}
+	:where(.so-form__direct) > .so-form__setup {
+		margin: 0;
+		padding: 0 0 var(--so-space-md);
+		border: 0;
+		border-block-end: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+		color: inherit;
+	}
+	.so-form__setup-text {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	.so-form__setup-text > :global(p) {
+		margin: 0;
+	}
+	.so-form__way {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+	}
+	.so-form__way > span {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	:where(.so-form__setup, .so-form__status) :global(.so-form__setup-route) {
+		--so-btn-fg: currentColor;
+		color: inherit;
+		min-height: 44px;
+		align-content: center;
+		font-weight: var(--so-text-button-weight);
+		text-decoration: underline;
+		text-underline-offset: 0.16em;
+		overflow-wrap: anywhere;
+	}
+	/* A line beside the button: when the reply comes, or who reads it. */
+	.so-form__note {
+		flex: 1 1 14rem;
+		margin: 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
 	}
 
 	/* The eyebrow sits on the heading; the lead takes a step of its own, larger from desktop. */
@@ -942,7 +1213,7 @@
 	/* What a field takes, under its control and read with it. */
 	.so-form__hint {
 		margin: 0;
-		margin-block-start: var(--so-space-2xs);
+		margin-block-end: var(--so-space-xs);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
@@ -1192,7 +1463,7 @@
 	/* design-lint-allow selector-weight: outweighs the theme's hover and press of a button while sending */
 	.so-form__send[aria-disabled='true'] {
 		cursor: progress;
-		background: var(--so-btn-bg);
+		background: var(--so-btn-bg, var(--so-color-brand));
 		transform: none;
 		translate: none;
 	}
@@ -1225,7 +1496,20 @@
 		padding: var(--so-space-md);
 		font-weight: var(--so-text-button-weight);
 	}
+	/* Sent: a ruled line with a small accent tile holding the tick, the words in ink. */
 	.so-form__status:where(.so-form__status--sent) {
+		align-items: center;
+		padding-inline: 0;
+		border-block-start: 2px solid currentColor;
+		color: var(--so-form-ink);
+	}
+	.so-form__tile {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		height: 2rem;
 		background: var(--so-color-accent);
 		color: var(--so-color-inverse);
 	}

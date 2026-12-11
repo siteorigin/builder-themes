@@ -71,7 +71,9 @@
           "required": true,
           "placeholder": ""
         }
-      ]
+      ],
+      "directHeading": "",
+      "details": []
     }
   },
   "rtl": {

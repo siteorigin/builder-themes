@@ -62,11 +62,11 @@ export const RONDO_PATTERNS: Pattern[] = [
     b.place('pricing.plans', { plans: defaultItems('pricing.plans', 'plans', () => ({ actionLink: pageLink('contact') })) }),
     b.place('faq.list', { heading: 'Questions about pricing' }, muted)
   ]),
-  pattern({ id: 'brief-and-form', name: 'Contact details and brief form', description: 'The ways to get in touch, then a brief form on a soft background.', category: 'conversion', tags: ['contact', 'form', 'brief', 'enquiry'] }, (b) => [
-    b.place('contact.details'),
-    // Not connected to any form service until the author connects it.
-    b.place('contact.form', { endpoint: '', accessKey: '' }, muted)
+  pattern({ id: 'brief-and-form', name: 'Brief form with the direct route', description: 'A brief form, with the email, reply time and next step on a solid field beside it.', category: 'conversion', tags: ['contact', 'form', 'brief', 'enquiry'] }, (b) => [
+    // Not connected to any form service until the author connects it; the email beside it is the way in until then.
+    b.place('contact.form', { endpoint: '', accessKey: '' })
   ]),
+  pattern({ id: 'contact-close', name: 'Contact close', description: 'The ways to reach you set large on a dark band, to end a page.', category: 'conversion', tags: ['contact', 'email', 'phone', 'closing'] }, (b) => [b.place('contact.details', { actionLabel: '' }, dark)]),
   pattern({ id: 'closing-call', name: 'Closing call to action', description: 'A solid brand-colour call to action, to end a page.', category: 'conversion', tags: ['cta', 'banner', 'closing'] }, (b) => [b.place('cta.banner', ctaLinks)]),
 
   // Media.
