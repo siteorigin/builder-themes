@@ -112,15 +112,6 @@ keeps Foundation and Foundation Alt for its tests, as [`themes/bundled.ts`](them
 | [`docs/THEMES.md`](docs/THEMES.md) | Every theme side by side |
 | [`docs/PLAYBOOK.md`](docs/PLAYBOOK.md) | Porting or refining one component |
 
-## Updating an older clone
-
-PageSugar, at `reference/pagesugar/`, was once a submodule and is now plain files. If your clone initialised it, save
-any work in it, then run this before pulling, or the pull stops on the files that replace it:
-
-```sh
-git submodule deinit -f -- reference/pagesugar
-```
-
 ## Licence
 
 Each theme sets its own licence in its `pack.ts`. A new theme is MIT-0 unless it is created with `--license`, and
