@@ -299,7 +299,7 @@ export function entryNeighbours(b: ContentBuilder, labels: { newer: string; olde
  */
 export function entryReturn(b: ContentBuilder, label: string, title: string, link: unknown, width: 'content' | 'reading' = 'content'): string {
   // A reading-width card still starts on the page's start edge, under the reading column above it.
-  const measure = width === 'reading' ? { maxWidth: tok('container.reading') } : {};
+  const measure: Record<string, ReturnType<typeof tok>> = width === 'reading' ? { maxWidth: tok('container.reading') } : {};
   return b.el('return', 'nav', { name: 'Back to the list', ariaLabel: title, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('return-width', 'div', { name: 'Width', styles: { base: { ...CONTENT } } }, [
       b.el(
