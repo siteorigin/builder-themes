@@ -1,0 +1,282 @@
+<script>
+	/**
+	 * Content with image, plain: a large picture, then an eyebrow, a heading, rich text, a list of check-marked points
+	 * and up to two actions (the picture after them with Image last). It keeps the contract and carries no design:
+	 * redesign it in the theme's own language.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'A heading for this section',
+		headingLevel = 'h2',
+		body = [],
+		points,
+		image = { src: null, alt: '' },
+		actionLabel = '',
+		actionLink = null,
+		linkLabel = '',
+		link = null,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+</script>
+
+{#snippet picture()}
+	<figure class={['media__frame', so_o?.frame]}>
+		<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
+	</figure>
+{/snippet}
+
+<section
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['media__inner', so_o?.container]}>
+		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
+		<div class={['media__content', so_o?.content]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+			{#if has(points)}
+				<ul class={['media__points', so_o?.points]}>
+					{#each points as point (point.id)}
+						<li class="media__point">
+							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+			{#if has(actionLabel) || has(linkLabel)}
+				<div class={['media__actions', so_o?.actions]}>
+					{#if has(actionLabel)}
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+					{/if}
+					{#if has(linkLabel)}
+						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
+		{#if variant_layout === 'media-end'}{@render picture()}{/if}
+	</div>
+</section>
+
+<style>
+	/*
+	 * The move: copy beside an interface frame. The picture sits on a quiet stage and is cropped by its end and foot, as a
+	 * window sliding out of it; the points are a ruled list under the text.
+	 */
+	:where(.media) {
+		--media-muted: var(--so-color-muted);
+		--media-line: var(--so-color-border);
+		--media-mark: var(--so-color-brand);
+		--media-rule: var(--so-color-text);
+	}
+	:where(.media--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.media--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+		--media-line: color-mix(in srgb, var(--so-color-text) 16%, transparent);
+	}
+	:where(.media--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--media-muted: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		--media-line: color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
+		--media-mark: var(--so-color-accent);
+		--media-rule: var(--so-color-on-inverse);
+	}
+
+	.media {
+		padding-block: var(--so-space-section);
+	}
+	.media__inner {
+		--media-split: 7;
+		display: grid;
+		row-gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	.media__content {
+		display: grid;
+		justify-items: start;
+		align-content: center;
+		min-width: 0;
+	}
+	.media__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		color: var(--media-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.media__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:global(.media__body) {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		color: var(--media-muted);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	.media__points {
+		width: 100%;
+		max-width: 30em;
+		margin-block-start: var(--so-space-lg);
+		border-block-end: 1px solid var(--media-line);
+	}
+	.media__point {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		padding-block: var(--so-space-sm);
+		border-block-start: 1px solid var(--media-line);
+	}
+	.media__mark {
+		display: grid;
+		place-items: center;
+		height: 1lh;
+		color: var(--media-mark);
+	}
+	.media__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-md) var(--so-space-lg);
+		margin-block-start: var(--so-space-lg);
+	}
+	/* A text link's own transparent edge would indent it a pixel from the start edge. */
+	:where(.media__actions) :global(.media__link) {
+		margin-inline-start: -1px;
+	}
+	@media (any-pointer: coarse) {
+		:where(.media__actions) :global(.media__link) {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+		}
+	}
+
+	/* The stage and its frame. */
+	.media__frame {
+		display: flex;
+		flex-direction: column;
+		padding-block-start: var(--so-space-lg);
+		padding-inline-start: var(--so-space-lg);
+		overflow: hidden;
+		min-width: 0;
+		border: 1px solid var(--media-line);
+		border-radius: var(--so-radius-lg);
+	}
+	:where(.media--tone-default) .media__frame {
+		background: color-mix(in srgb, var(--so-color-surface-alt) 55%, var(--so-color-background));
+	}
+	:where(.media--tone-muted) .media__frame {
+		background: color-mix(in srgb, var(--so-color-surface) 80%, var(--so-color-surface-alt));
+	}
+	:where(.media--tone-inverse) .media__frame {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+	}
+	:where(.media__frame) :global(.media__image) {
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		border: 1px solid var(--media-line);
+		border-block-end: 0;
+		border-inline-end: 0;
+		border-start-start-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		box-shadow: var(--so-shadow-md);
+		object-fit: cover;
+		object-position: top left;
+	}
+	:where(.media__frame) :global(.media__image:where(.so-img--placeholder)) {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: var(--so-space-xs);
+		border-inline-end: 1px solid var(--media-line);
+		border-end-start-radius: 0;
+		border-end-end-radius: 0;
+		border-start-end-radius: var(--so-radius-md);
+		margin-inline-end: var(--so-space-lg);
+		box-shadow: none;
+		color: var(--media-muted);
+	}
+	:where(.media__frame) :global(.media__image:where(.so-img--placeholder))::after {
+		content: 'Image';
+		content: 'Image' / '';
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--so-text-eyebrow-size);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: uppercase;
+	}
+	@media (max-width: 767.98px) {
+		:where(.media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
+			align-self: flex-start;
+			width: 135%;
+			max-width: none;
+		}
+	}
+
+	/* From tablet up the two sit side by side on the site grid; the picture's share is the Container's split. */
+	@media (min-width: 768px) {
+		.media__inner {
+			--media-columns: max(2, var(--so-grid-columns));
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
+			--media-line-at: calc(var(--media-span) + 1);
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: center;
+		}
+		.media__frame {
+			grid-row: 1;
+			grid-column: 1 / var(--media-line-at);
+		}
+		.media__content {
+			grid-row: 1;
+			grid-column: var(--media-line-at) / -1;
+		}
+		:where(.media--layout-media-end) .media__inner {
+			--media-line-at: calc(var(--media-columns) - var(--media-span) + 1);
+		}
+		:where(.media--layout-media-end) .media__frame {
+			grid-column: var(--media-line-at) / -1;
+		}
+		:where(.media--layout-media-end) .media__content {
+			grid-column: 1 / var(--media-line-at);
+		}
+	}
+</style>

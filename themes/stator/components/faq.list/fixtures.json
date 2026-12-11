@@ -1,0 +1,550 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Questions, answered",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A much longer question that runs over two or three lines on a phone, to show how the row holds it and where the plus sits beside it?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer answer that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph in the same answer, to show the spacing between two paragraphs inside a row."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A much longer question that runs over two or three lines on a phone, to show how the row holds it and where the plus sits beside it?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer answer that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph in the same answer, to show the spacing between two paragraphs inside a row."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"not-questions": {
+		"props": {
+			"structuredData": false,
+			"items": [
+				{
+					"id": "item-1",
+					"question": "First part",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two on what the first part covers."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point"
+									}
+								],
+								[
+									{
+										"text": "A second point"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Second part",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two on what the second part covers."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point"
+									}
+								],
+								[
+									{
+										"text": "A second point"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Third part",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two on what the third part covers."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point"
+									}
+								],
+								[
+									{
+										"text": "A second point"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Fourth part",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two on what the fourth part covers."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point"
+									}
+								],
+								[
+									{
+										"text": "A second point"
+									}
+								]
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Can I try Taskline before paying?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The Starter plan is free for small teams and has no time limit, so you can run real projects on it before deciding on anything else."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"many-items": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Question number 1?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 1, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Question number 2?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 2, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Question number 3?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 3, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Question number 4?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 4, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Question number 5?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 5, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Question number 6?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 6, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Question number 7?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 7, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Question number 8?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 8, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "Question number 9?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 9, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "Question number 10?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 10, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "Question number 11?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 11, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "Question number 12?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 12, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-13",
+					"question": "Question number 13?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 13, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-14",
+					"question": "Question number 14?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 14, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-15",
+					"question": "Question number 15?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 15, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-16",
+					"question": "Question number 16?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 16, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-17",
+					"question": "Question number 17?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 17, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-18",
+					"question": "Question number 18?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 18, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-19",
+					"question": "Question number 19?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 19, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-20",
+					"question": "Question number 20?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The answer to question 20, in a sentence or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أسئلة",
+			"heading": "قبل أن تبدأ",
+			"lead": "كيف تعمل الخطط والفوترة.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "هل يمكنني تجربة التطبيق قبل الدفع؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم. الخطة المجانية متاحة للفرق الصغيرة بلا حد زمني."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "كيف تتم الفوترة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "لكل عضو شهريًا أو سنويًا."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,913 @@
+{
+	"componentId": "hero.install",
+	"contractVersion": 1,
+	"name": "Install hero",
+	"description": "An opening for a developer tool: a heading and supporting copy, then the install command in one mono bar with a Copy button, and up to two actions. Several commands (a package manager or an operating system each) become tabs over the one bar. An optional terminal or product picture sits in an interface frame beside the copy, or below it when centred. The command is always real, selectable text; the Copy button shows only where the browser can copy.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"developer",
+		"install",
+		"command",
+		"terminal",
+		"cli",
+		"package",
+		"npm",
+		"code",
+		"copy",
+		"software",
+		"banner",
+		"landing"
+	],
+	"icon": "terminal",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Command line",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Manage team tasks from your terminal",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Add, assign and review tasks from the command line, next to the code they belong to.",
+			"group": "Text",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"commands": {
+			"type": "list",
+			"label": "Install commands",
+			"itemLabel": "Command",
+			"titleField": "label",
+			"group": "Install",
+			"description": "One command per package manager or system. The first shows; with two or more, a row of tabs lets a visitor choose. The commands below are placeholders: replace them with your tool’s real install steps.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": "npm",
+					"required": true,
+					"description": "Names the choice on its tab, such as npm, Homebrew or Windows. With one command no tab shows.",
+					"sampleDefault": true
+				},
+				"command": {
+					"type": "string",
+					"label": "Command",
+					"default": "npm install -g example-cli",
+					"required": true,
+					"description": "Shown as written, in one line of mono text, and copied exactly.",
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "npm",
+					"command": "npm install -g example-cli"
+				},
+				{
+					"id": "item-2",
+					"label": "Homebrew",
+					"command": "brew install example-cli"
+				},
+				{
+					"id": "item-3",
+					"label": "curl",
+					"command": "curl -fsSL https://example.com/install.sh | sh"
+				}
+			],
+			"min": 0,
+			"max": 6,
+			"sampleDefault": true
+		},
+		"copyLabel": {
+			"type": "string",
+			"label": "Copy button label",
+			"default": "Copy",
+			"group": "Install",
+			"description": "The word on the Copy button. The button shows only where the browser can copy."
+		},
+		"copiedLabel": {
+			"type": "string",
+			"label": "Copied message",
+			"default": "Copied",
+			"group": "Install",
+			"description": "Shown on the button, and announced to screen readers, once the command has been copied."
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Requires Node.js 20 or later.",
+			"group": "Install",
+			"description": "A small line under the command, such as the platforms it runs on or what it needs.",
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Picture",
+			"description": "Optional. A terminal session or a view of the product, about 16:10; it is cropped from its top corner. With none, the copy and command stand alone."
+		},
+		"frameTitle": {
+			"type": "string",
+			"label": "Frame title",
+			"default": "",
+			"group": "Picture",
+			"description": "A short mono title above the picture, such as a path or window name. Leave it empty for none."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"group": "Picture",
+			"description": "A short line under the picture, such as saying the output is an example."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"note",
+		"frameTitle",
+		"caption",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "content",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "repeat",
+							"id": "md-commands",
+							"list": "commands",
+							"children": [
+								{
+									"kind": "element",
+									"id": "panel",
+									"tag": "div",
+									"shownWhenChosen": true,
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-label",
+											"tag": "span",
+											"text": {
+												"$item": "label"
+											},
+											"when": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "command",
+											"tag": "div",
+											"text": {
+												"$item": "command"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "actions",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "primaryLink"
+									},
+									"label": {
+										"$prop": "primaryLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "primaryLabel"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "secondaryAction",
+									"link": {
+										"$prop": "secondaryLink"
+									},
+									"label": {
+										"$prop": "secondaryLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "secondaryLabel"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "figure",
+					"tag": "figure",
+					"when": {
+						"$prop": "image"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "caption",
+							"tag": "figcaption",
+							"text": {
+								"$prop": "caption"
+							},
+							"when": {
+								"$prop": "caption"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"align"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--install-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy and command",
+			"styleControls": [
+				"gap",
+				"align"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Heading group",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"install": {
+			"nodeId": "install",
+			"label": "Command and note",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"terminal": {
+			"nodeId": "terminal",
+			"label": "Command bar",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"tabs": {
+			"nodeId": "tabs",
+			"label": "Command tabs",
+			"styleControls": [
+				"gap",
+				"paddingInline",
+				"background"
+			]
+		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Command tab",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "commands"
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Command row",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "commands"
+		},
+		"command": {
+			"nodeId": "command",
+			"label": "Command",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"color"
+			],
+			"list": "commands"
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Copy button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Frame",
+			"styleControls": [
+				"radius",
+				"shadow",
+				"border",
+				"background"
+			]
+		},
+		"frameTitle": {
+			"nodeId": "frameTitle",
+			"label": "Frame title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"content",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Copy and picture side by side"
+				},
+				"centered": {
+					"label": "Centered, picture below"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"install",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"install__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"install__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"install__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"install__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"install__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h1"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"install__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.78
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"install__try"
+								],
+								"part": "install",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"install__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.72
+											}
+										},
+										"text": {
+											"prop": "note"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"install__figure"
+						],
+						"part": "figure",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"install__frame",
+									"so-surface"
+								],
+								"part": "frame",
+								"rules": {
+									"base": {
+										"background": {
+											"token": "color.surface"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"install__frame-title"
+										],
+										"part": "frameTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"prop": "frameTitle"
+										}
+									}
+								]
+							},
+							{
+								"tag": "figcaption",
+								"classes": [
+									"install__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.72
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "A database tool’s hero with two install routes",
+			"props": {
+				"eyebrow": "Open source CLI",
+				"heading": "Back up and restore databases in one command",
+				"lead": "Schedule snapshots, check them and restore a copy to a laptop or a server.",
+				"commands": [
+					{
+						"label": "macOS and Linux",
+						"command": "curl -fsSL https://example.com/install.sh | sh"
+					},
+					{
+						"label": "Windows",
+						"command": "winget install ExampleCLI.ExampleCLI"
+					}
+				],
+				"note": "Runs on macOS 13, Windows 11 and current Linux distributions."
+			}
+		}
+	]
+}

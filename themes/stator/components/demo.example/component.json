@@ -1,0 +1,874 @@
+{
+	"componentId": "demo.example",
+	"contractVersion": 1,
+	"name": "Static example",
+	"description": "One worked example in a labelled frame: an input beside its output, under a mono “Example” tab and a visible line saying where it came from. It is a static example and never a live demonstration: there is nothing to type into and nothing that looks like a conversation. Input and output are real text, never pictures. A very long output is capped with a fade and a link to the full example.",
+	"category": "content",
+	"tags": [
+		"example",
+		"demo",
+		"input",
+		"output",
+		"sample",
+		"ai",
+		"prompt",
+		"before and after",
+		"static",
+		"illustration"
+	],
+	"icon": "arrow-right-left",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "From rough notes to a status update",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "One worked example, so you can see the shape of the result before you try it.",
+			"group": "Text",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"exampleLabel": {
+			"type": "string",
+			"label": "Example tab",
+			"default": "Example",
+			"group": "Frame",
+			"description": "The mono tab at the start of the frame. It says this is an example."
+		},
+		"provenance": {
+			"type": "string",
+			"label": "Where it came from",
+			"default": "A static example written by hand. Not a live result.",
+			"group": "Frame",
+			"description": "A visible line beside the tab saying how the example was made. Keep it true: for instance “Written by the team, not generated live” or “Output from version 2.3, shortened”.",
+			"sampleDefault": true
+		},
+		"inputLabel": {
+			"type": "string",
+			"label": "Input label",
+			"default": "Input",
+			"group": "Input"
+		},
+		"input": {
+			"type": "string",
+			"label": "Input",
+			"default": "Turn these notes into a status update for the team.\n\nFixed the export bug. Invoices page ships Tuesday. Onboarding still needs a design review.",
+			"group": "Input",
+			"multiline": true,
+			"sampleDefault": true,
+			"description": "What went in, as plain text. Line breaks are kept."
+		},
+		"outputLabel": {
+			"type": "string",
+			"label": "Output label",
+			"default": "Output",
+			"group": "Output"
+		},
+		"output": {
+			"type": "richtext",
+			"label": "Output",
+			"codeForm": "blocks",
+			"group": "Output",
+			"sampleDefault": true,
+			"description": "What came out, as text: paragraphs, headings and lists are kept.",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Status update",
+							"strong": true
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Done: the export bug is fixed."
+							}
+						],
+						[
+							{
+								"text": "Next: the invoices page ships on Tuesday."
+							}
+						],
+						[
+							{
+								"text": "Needs attention: onboarding is waiting on a design review."
+							}
+						]
+					]
+				}
+			]
+		},
+		"outputMaxHeight": {
+			"type": "number",
+			"label": "Output height limit",
+			"default": 20,
+			"min": 0,
+			"max": 80,
+			"step": 1,
+			"group": "Output",
+			"description": "The tallest the output grows, in rem (about 16 pixels each), before it fades out where it is cut. 0 never cuts it. Applies to the live page, not while editing."
+		},
+		"moreLabel": {
+			"type": "string",
+			"label": "Full example link label",
+			"default": "",
+			"group": "Output",
+			"description": "For example “Read the full example”. Shown with its link, under the output."
+		},
+		"moreLink": {
+			"type": "link",
+			"label": "Full example link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Output",
+			"description": "Where the whole example is, when the output is longer than it shows here."
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"group": "Frame",
+			"description": "A small line under the frame, such as what the example leaves out."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"input",
+		"output",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "frame",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "tab",
+							"tag": "p",
+							"text": {
+								"$prop": "exampleLabel"
+							},
+							"when": {
+								"$prop": "exampleLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "provenance",
+							"tag": "p",
+							"text": {
+								"$prop": "provenance"
+							},
+							"when": {
+								"$prop": "provenance"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "inputLabel",
+							"tag": "p",
+							"text": {
+								"$prop": "inputLabel"
+							},
+							"when": {
+								"$prop": "inputLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "input",
+							"tag": "p",
+							"text": {
+								"$prop": "input"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "outputLabel",
+							"tag": "p",
+							"text": {
+								"$prop": "outputLabel"
+							},
+							"when": {
+								"$prop": "outputLabel"
+							}
+						},
+						{
+							"kind": "rich",
+							"id": "output",
+							"text": {
+								"$prop": "output"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "more",
+							"link": {
+								"$prop": "moreLink"
+							},
+							"label": {
+								"$prop": "moreLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "moreLabel"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Heading group",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Frame",
+			"styleControls": [
+				"radius",
+				"shadow",
+				"border",
+				"background"
+			]
+		},
+		"bar": {
+			"nodeId": "bar",
+			"label": "Frame title bar",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background"
+			]
+		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Example tab",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingInline"
+			]
+		},
+		"provenance": {
+			"nodeId": "provenance",
+			"label": "Where it came from",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Input and output",
+			"styleControls": []
+		},
+		"inputPanel": {
+			"nodeId": "inputPanel",
+			"label": "Input panel",
+			"styleControls": [
+				"background",
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"inputLabel": {
+			"nodeId": "inputLabel",
+			"label": "Input label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"input": {
+			"nodeId": "input",
+			"label": "Input",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"outputPanel": {
+			"nodeId": "outputPanel",
+			"label": "Output panel",
+			"styleControls": [
+				"background",
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"outputLabel": {
+			"nodeId": "outputLabel",
+			"label": "Output label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"output": {
+			"nodeId": "output",
+			"label": "Output",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"more": {
+			"nodeId": "more",
+			"label": "Full example link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Side by side from tablet"
+				},
+				"stacked": {
+					"label": "Always stacked"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"example",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"example__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"example__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"example__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"example__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"example__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.78
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"example__frame",
+							"so-surface"
+						],
+						"part": "frame",
+						"rules": {
+							"base": {
+								"background": {
+									"token": "color.surface"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"example__bar"
+								],
+								"part": "bar",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"example__tab"
+										],
+										"part": "tab",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.text"
+												}
+											}
+										},
+										"text": {
+											"prop": "exampleLabel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"example__provenance"
+										],
+										"part": "provenance",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"prop": "provenance"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"example__body"
+								],
+								"part": "body",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"example__input"
+										],
+										"part": "inputPanel",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"example__label"
+												],
+												"part": "inputLabel",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.muted"
+														}
+													}
+												},
+												"text": {
+													"prop": "inputLabel"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"example__input-text"
+												],
+												"part": "input",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"prop": "input"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"example__output"
+										],
+										"part": "outputPanel",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"example__label"
+												],
+												"part": "outputLabel",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.muted"
+														}
+													}
+												},
+												"text": {
+													"prop": "outputLabel"
+												}
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"example__clip"
+												],
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"example__inner"
+														],
+														"children": [
+															{
+																"tag": "div",
+																"classes": [
+																	"example__output-text",
+																	"so-rich"
+																],
+																"part": "output",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body"
+																	}
+																},
+																"text": {
+																	"prop": "output",
+																	"rich": true
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"example__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.small"
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "A recipe app turning a pantry list into a plan, with the full result on another page",
+			"props": {
+				"eyebrow": "How it works",
+				"heading": "From a pantry list to a week of dinners",
+				"lead": "A sample of what comes back for a short list.",
+				"provenance": "Written by hand to show the format. Your results will differ.",
+				"input": "Rice, lentils, two onions, canned tomatoes, spinach. Vegetarian, 20 minutes, no oven.",
+				"output": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Monday: ",
+								"strong": true
+							},
+							{
+								"text": "lentil and spinach curry over rice."
+							}
+						]
+					},
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Tuesday: ",
+								"strong": true
+							},
+							{
+								"text": "tomato rice with fried onions."
+							}
+						]
+					}
+				],
+				"moreLabel": "See the full week",
+				"moreLink": {
+					"type": "url",
+					"target": "https://example.com/examples/pantry"
+				}
+			}
+		}
+	]
+}

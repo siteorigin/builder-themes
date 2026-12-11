@@ -1,0 +1,109 @@
+<script>
+	/**
+	 * App store buttons: a row of equal, neutral buttons, one for each store or download the owner links, with an
+	 * optional small note under them (the requirements, such as "Requires iOS 16 or Android 10").
+	 *
+	 * Only stores that have a link are drawn, in the order the owner gave: a store without one would be a button that
+	 * goes nowhere, so it is left out, and with none linked the whole block shows nothing, its note included. In the
+	 * editor's Edit mode every store with a label stays, so a new one can be found and given its link.
+	 *
+	 * The buttons are the theme's own and never copy a vendor's badge. A site that must show a store's official badge
+	 * artwork supplies it itself, under that store's brand guidelines.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		stores = [],
+		note = '',
+		variant_tone = 'default',
+		so_text,
+		so_o = undefined,
+		so_oi = undefined,
+		so_id = undefined,
+		so_editing = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const shown = $derived((stores ?? []).filter((s) => has(s.label) && (so_editing || has(s.link))));
+</script>
+
+<div class={['stores', `stores--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if shown.length}
+		<ul class={['stores__list', so_o?.list]}>
+			{#each shown as store (store.id)}
+				<li class="stores__item">
+					<SoLink link={store.link} appearance="secondary" class={['stores__store', so_o?.store, so_oi?.[store.id]?.store]} data-platform={store.platform}>
+						<SoIcon name="download" class="stores__icon" />
+						<span data-so-text={so_text?.('stores.label', store.id)} class={['stores__label', so_o?.label, so_oi?.[store.id]?.label]}>{store.label}</span>
+					</SoLink>
+				</li>
+			{/each}
+		</ul>
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['stores__note', so_o?.note]}>{note}</p>{/if}
+	{/if}
+</div>
+
+<style>
+	.stores {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+
+	/* Equal buttons: they share a row's width up to a cap, and stack at full width on a phone. */
+	.stores__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm);
+	}
+	.stores__item {
+		display: flex;
+		flex: 1 1 12rem;
+		max-width: 15rem;
+		min-width: 0;
+	}
+	@media (max-width: 479.98px) {
+		.stores__item {
+			max-width: none;
+		}
+	}
+
+	/* The buttons: the dark ground by default (light on a dark section), drawn from the button's own variables. */
+	:where(.stores__item) :global(.stores__store) {
+		--so-btn-bg: var(--so-color-inverse);
+		--so-btn-bg-hover: var(--so-btn-bg);
+		--so-btn-fg: var(--so-color-on-inverse);
+		flex: 1 1 auto;
+		min-height: 52px;
+		justify-content: flex-start;
+		gap: var(--so-space-sm);
+		padding-inline: var(--so-space-md);
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 20%, var(--so-color-inverse));
+		box-shadow: none;
+	}
+	:where(.stores--tone-inverse) :global(.stores__store) {
+		--so-btn-bg: var(--so-color-on-inverse);
+		--so-btn-fg: var(--so-color-inverse);
+		border-color: var(--so-color-on-inverse);
+	}
+	:where(.stores__item) :global(.stores__icon) {
+		flex: none;
+	}
+	.stores__label {
+		min-width: 0;
+		overflow-wrap: anywhere;
+		text-align: start;
+	}
+
+	.stores__note {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		/* A shade of the text around it, so it reads on a light page and inside a dark section alike. */
+		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+</style>

@@ -1,0 +1,69 @@
+{
+	"json-config": {
+		"props": {
+			"title": "config.json",
+			"language": "JSON",
+			"code": "{\n  \"project\": \"example-app\",\n  \"retries\": 3,\n  \"output\": \"./dist\",\n  \"notify\": {\n    \"channel\": \"#releases\",\n    \"onFailure\": true\n  }\n}",
+			"caption": "The smallest configuration the tool accepts, with one optional section."
+		}
+	},
+	"long-unbroken-line": {
+		"props": {
+			"title": "install.sh",
+			"language": "Shell",
+			"code": "curl --proto '=https' --tlsv1.2 -fsSL https://downloads.example.com/example-cli/releases/latest/download/example-cli-installer-x86_64-unknown-linux-gnu-with-a-very-long-asset-name.sh | sh -s -- --yes --prefix /usr/local/lib/example-cli\n\nexample-cli --version",
+			"caption": "Long lines scroll inside the block; the page does not."
+		}
+	},
+	"wrapped": {
+		"props": {
+			"title": "install.sh",
+			"language": "Shell",
+			"wrap": true,
+			"code": "curl --proto '=https' --tlsv1.2 -fsSL https://downloads.example.com/example-cli/releases/latest/download/example-cli-installer-x86_64-unknown-linux-gnu-with-a-very-long-asset-name.sh | sh -s -- --yes --prefix /usr/local/lib/example-cli\n\nexample-cli --version"
+		}
+	},
+	"long-sample": {
+		"props": {
+			"title": "tasks.ts",
+			"language": "TypeScript",
+			"code": "import { createClient } from 'example-cli/sdk';\n\nconst client = createClient({ token: process.env.EXAMPLE_TOKEN });\n\nexport async function assignOverdue(projectId: string, ownerId: string) {\n  const tasks = await client.tasks.list({ projectId, status: 'open' });\n  const overdue = tasks.filter((task) => task.due && task.due < new Date());\n\n  for (const task of overdue) {\n    await client.tasks.update(task.id, { ownerId });\n  }\n\n  return overdue.length;\n}\n\nassignOverdue('p_123', 'u_456').then((count) => {\n  console.log(`Reassigned ${count} tasks`);\n});"
+		}
+	},
+	"no-header": {
+		"props": {
+			"title": "",
+			"language": "",
+			"showCopy": false,
+			"code": "example-cli status"
+		}
+	},
+	"language-only": {
+		"props": {
+			"title": "",
+			"language": "Shell",
+			"code": "example-cli status\nexample-cli list --assigned-to me"
+		}
+	},
+	"no-copy": {
+		"props": {
+			"showCopy": false
+		}
+	},
+	"empty": {
+		"props": {
+			"code": "",
+			"caption": "A caption with no code shows nothing."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "الأمر",
+			"language": "Shell",
+			"copyLabel": "نسخ",
+			"copiedLabel": "تم النسخ",
+			"caption": "تظل الشيفرة من اليسار إلى اليمين في الصفحات العربية."
+		}
+	}
+}

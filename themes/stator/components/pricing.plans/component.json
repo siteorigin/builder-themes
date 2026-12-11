@@ -1,0 +1,561 @@
+{
+	"componentId": "pricing.plans",
+	"contractVersion": 1,
+	"name": "Pricing",
+	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"category": "conversion",
+	"tags": [
+		"pricing",
+		"plans",
+		"packages",
+		"rates",
+		"fees",
+		"cost"
+	],
+	"icon": "tag",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Pricing"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Start free, add seats as the team grows",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every plan includes projects, tasks and shared timelines. The higher plans add review steps, reporting and admin controls.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"plans": {
+			"type": "list",
+			"label": "Plans",
+			"itemLabel": "Plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Plan",
+					"sampleDefault": true
+				},
+				"pricePrefix": {
+					"type": "string",
+					"label": "Before the price",
+					"default": "",
+					"description": "A word before the amount, such as From, for a price that starts there."
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "$0",
+					"sampleDefault": true
+				},
+				"period": {
+					"type": "string",
+					"label": "Period",
+					"default": "per member, per month",
+					"description": "What the price covers, such as per month or one visit."
+				},
+				"priceNote": {
+					"type": "string",
+					"label": "Price note",
+					"default": "",
+					"description": "A short qualifier after the period, such as plus GST or billed yearly."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"badge": {
+					"type": "string",
+					"label": "Badge",
+					"default": "",
+					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+				},
+				"features": {
+					"type": "richtext",
+					"label": "Features",
+					"default": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature"
+									}
+								]
+							]
+						}
+					],
+					"plainAs": "check",
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"pricePrefix": "",
+					"price": "$0",
+					"period": "per member, per month",
+					"priceNote": "Free for small teams",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"pricePrefix": "",
+					"price": "$9",
+					"period": "per member, per month",
+					"priceNote": "Billed annually",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Business",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per member, per month",
+					"priceNote": "Billed annually",
+					"description": "For larger teams with several departments and admin needs.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Team"
+									}
+								],
+								[
+									{
+										"text": "Roles and permissions"
+									}
+								],
+								[
+									{
+										"text": "Single sign-on"
+									}
+								],
+								[
+									{
+										"text": "Audit log"
+									}
+								],
+								[
+									{
+										"text": "Priority support"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"plans.name",
+		"plans.pricePrefix",
+		"plans.price",
+		"plans.period",
+		"plans.priceNote",
+		"plans.description",
+		"plans.features",
+		"plans.actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-plans",
+							"list": "plans",
+							"children": [
+								{
+									"kind": "element",
+									"id": "plan",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-name",
+											"tag": "h3",
+											"text": {
+												"$item": "name"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "md-badge",
+											"tag": "span",
+											"text": {
+												"$item": "badge"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-price",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-prefix",
+													"tag": "span",
+													"text": {
+														"$item": "pricePrefix"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "price",
+													"tag": "span",
+													"text": {
+														"$item": "price"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-period",
+													"tag": "span",
+													"text": {
+														"$item": "period"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-price-note",
+													"tag": "span",
+													"text": {
+														"$item": "priceNote"
+													}
+												}
+											]
+										},
+										{
+											"kind": "rich",
+											"id": "md-features",
+											"text": {
+												"$item": "features"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-action",
+											"link": {
+												"$item": "actionLink"
+											},
+											"label": {
+												"$item": "actionLabel"
+											},
+											"appearance": "secondary",
+											"when": {
+												"$item": "actionLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"columnGap"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Plan card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Plan button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "plans"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

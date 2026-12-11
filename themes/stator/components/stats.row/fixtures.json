@@ -1,0 +1,351 @@
+{
+	"three-columns-items": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "3",
+					"unit": "",
+					"label": "Views of one plan",
+					"context": "Board, list and timeline"
+				},
+				{
+					"id": "item-2",
+					"value": "1",
+					"unit": "",
+					"label": "Owner for every task",
+					"context": "Handed over, never shared by default"
+				},
+				{
+					"id": "item-3",
+					"value": "4",
+					"unit": "",
+					"label": "Task states",
+					"context": "Planned, in progress, in review, done"
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns"
+		}
+	},
+	"split": {
+		"props": {
+			"lead": "A plan, its owners and its reviews are one object in Taskline, not three tools."
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"split-dark": {
+		"props": {},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"lead": "A plan, its owners and its reviews are one object in Taskline."
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"split-heading-narrow": {
+		"props": {},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"eight-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "Context for figure 1"
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "Context for figure 2"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "Context for figure 3"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "Context for figure 4"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "Context for figure 5"
+				},
+				{
+					"id": "item-6",
+					"value": "6",
+					"unit": "",
+					"label": "Figure 6",
+					"context": "Context for figure 6"
+				},
+				{
+					"id": "item-7",
+					"value": "7",
+					"unit": "",
+					"label": "Figure 7",
+					"context": "Context for figure 7"
+				},
+				{
+					"id": "item-8",
+					"value": "8",
+					"unit": "",
+					"label": "Figure 8",
+					"context": "Context for figure 8"
+				}
+			]
+		}
+	},
+	"units": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250",
+					"unit": "ms",
+					"label": "A unit beside the figure",
+					"context": "Sample context"
+				},
+				{
+					"id": "item-2",
+					"value": "98.6",
+					"unit": "%",
+					"label": "Decimals line up",
+					"context": "Tabular numerals"
+				},
+				{
+					"id": "item-3",
+					"value": "12",
+					"unit": "min",
+					"label": "A short label",
+					"context": ""
+				},
+				{
+					"id": "item-4",
+					"value": "€4.50",
+					"unit": "/seat",
+					"label": "Currency and interval",
+					"context": "Stated beside the price"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "",
+					"label": "Second figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "3",
+					"unit": "",
+					"label": "Third figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "4",
+					"unit": "",
+					"label": "Fourth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "5",
+					"unit": "",
+					"label": "Fifth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "6",
+					"unit": "",
+					"label": "Sixth figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-7",
+					"value": "7",
+					"unit": "",
+					"label": "Seventh figure",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-8",
+					"value": "8",
+					"unit": "",
+					"label": "Eighth figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "",
+					"label": "First figure",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": []
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"note": ""
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"with-lead": {
+		"props": {
+			"lead": "A plan, its owners and its reviews are one object in Taskline, not three separate tools."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "نظرة سريعة",
+			"heading": "كيف يُنظَّم Taskline",
+			"note": "هذه الأرقام تصف إعداد Taskline وليست قياسات لاستخدام أي عميل.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "3",
+					"unit": "",
+					"label": "طرق عرض الخطة الواحدة",
+					"context": "اللوحة والقائمة والجدول الزمني"
+				},
+				{
+					"id": "item-2",
+					"value": "1",
+					"unit": "",
+					"label": "مسؤول عن كل مهمة",
+					"context": "يُسلَّم ولا يُشارك افتراضيًا"
+				},
+				{
+					"id": "item-3",
+					"value": "4",
+					"unit": "",
+					"label": "حالات المهمة",
+					"context": "مخطط، قيد التنفيذ، قيد المراجعة، منجز"
+				},
+				{
+					"id": "item-4",
+					"value": "2",
+					"unit": "",
+					"label": "خطوتان للتسليم",
+					"context": "كلّف بها ثم أضف ملاحظة"
+				}
+			]
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "ひと目で",
+			"heading": "Tasklineの仕組み",
+			"note": "数値はTasklineの設計を示すもので、利用実績ではありません。",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "3",
+					"unit": "",
+					"label": "ひとつの計画の表示",
+					"context": "ボード、リスト、タイムライン"
+				},
+				{
+					"id": "item-2",
+					"value": "1",
+					"unit": "",
+					"label": "各タスクの担当",
+					"context": "共有ではなく引き継ぎ"
+				},
+				{
+					"id": "item-3",
+					"value": "4",
+					"unit": "",
+					"label": "タスクの状態",
+					"context": "計画、進行中、レビュー中、完了"
+				},
+				{
+					"id": "item-4",
+					"value": "2",
+					"unit": "",
+					"label": "引き継ぎの手順",
+					"context": "割り当てて、メモを添える"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,561 @@
+{
+	"no-caption": {
+		"props": {
+			"caption": ""
+		}
+	},
+	"many-rows": {
+		"props": {
+			"rowHeaders": true,
+			"caption": "Twelve rows",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Item"
+					},
+					{
+						"id": "c1",
+						"label": "Note"
+					},
+					{
+						"id": "c2",
+						"label": "Amount",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 1"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$3.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 2"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$6.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 3"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$9.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 4"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$12.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r5",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 5"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$15.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r6",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 6"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$18.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r7",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 7"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$21.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r8",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 8"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$24.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r9",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 9"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$27.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r10",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 10"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$30.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r11",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 11"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$33.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r12",
+						"cells": {
+							"c0": [
+								{
+									"text": "Item 12"
+								}
+							],
+							"c1": [
+								{
+									"text": "A short note"
+								}
+							],
+							"c2": [
+								{
+									"text": "$36.00"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"wide": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Release"
+					},
+					{
+						"id": "c1",
+						"label": "Column 1"
+					},
+					{
+						"id": "c2",
+						"label": "Column 2"
+					},
+					{
+						"id": "c3",
+						"label": "Column 3"
+					},
+					{
+						"id": "c4",
+						"label": "Column 4"
+					},
+					{
+						"id": "c5",
+						"label": "Column 5"
+					},
+					{
+						"id": "c6",
+						"label": "Column 6"
+					},
+					{
+						"id": "c7",
+						"label": "Column 7"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.1"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 1.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 1.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 1.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 1.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 1.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 1.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 1.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.2"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 2.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 2.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 2.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 2.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 2.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 2.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 2.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.3"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 3.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 3.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 3.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 3.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 3.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 3.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 3.7"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c0": [
+								{
+									"text": "Version 1.4"
+								}
+							],
+							"c1": [
+								{
+									"text": "Value 4.1"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 4.2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 4.3"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 4.4"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 4.5"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 4.6"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 4.7"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"caption": "إضافات",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "الإضافة"
+					},
+					{
+						"id": "c1",
+						"label": "الفوترة"
+					},
+					{
+						"id": "c2",
+						"label": "السعر",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "a",
+						"cells": {
+							"c0": [
+								{
+									"text": "مساحة تخزين"
+								}
+							],
+							"c1": [
+								{
+									"text": "لكل 100 جيجابايت"
+								}
+							],
+							"c2": [
+								{
+									"text": "$4"
+								}
+							]
+						}
+					},
+					{
+						"id": "b",
+						"cells": {
+							"c0": [
+								{
+									"text": "تقارير"
+								}
+							],
+							"c1": [
+								{
+									"text": "لكل عضو"
+								}
+							],
+							"c2": [
+								{
+									"text": "$6"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	}
+}
