@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "capture": "tsx --tsconfig tsconfig.json scripts/capture.ts",
+    "audit": "tsx --tsconfig tsconfig.json scripts/audit.ts",
     "lint:design": "tsx --tsconfig tsconfig.json scripts/design-lint.ts",
     "measure": "node scripts/measure.mjs",
     "showcase": "tsx --tsconfig tsconfig.json scripts/showcase.ts",
