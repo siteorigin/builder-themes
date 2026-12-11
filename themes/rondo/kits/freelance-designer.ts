@@ -153,8 +153,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Email hello@example.com',
             secondaryLink: EMAIL
-          },
-          { variant: { layout: 'start' } }
+          }
         )
       ]),
 
@@ -249,8 +248,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             secondaryLink: NO_LINK
-          },
-          { variant: { layout: 'start' } }
+          }
         )
       ]),
 
@@ -324,8 +322,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             secondaryLink: NO_LINK
-          },
-          { variant: { layout: 'start' } }
+          }
         )
       ]),
 

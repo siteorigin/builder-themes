@@ -329,7 +329,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           primaryLink: pageLink('enquire'),
           secondaryLabel: 'How the process works',
           secondaryLink: pageLink('process')
-        }, { variant: { layout: 'start' } })
+        })
       ]),
 
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} plans a celebration, stage by stage, and what we ask of you.' }, (b) => [
@@ -441,7 +441,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           primaryLink: pageLink('enquire'),
           secondaryLabel: 'See the process',
           secondaryLink: pageLink('process')
-        }, { variant: { layout: 'start' } })
+        })
       ]),
 
       kitPage({ key: 'enquire', title: 'Enquire', route: '/enquire/', description: 'Enquire about your date with {siteName}. An unknown date or venue is welcome.', inMenu: false }, (b) => [
