@@ -802,6 +802,16 @@ describe("Broadsheet's audio", () => {
   });
 });
 
+describe("Broadsheet's audio block", () => {
+  const source = readFileSync('themes/broadsheet/components/block.audio/BlockAudio.svelte', 'utf8');
+  it("plays from the same 44 px square as the audio section, on one centre line (REVIEW.md D54)", () => {
+    expect(source).toContain('controls={!ready}');
+    expect(source).toMatch(/<button type="button" class="audio-block__play" aria-label=\{name\} aria-pressed=\{!paused\}/);
+    expect(source).toMatch(/\.audio-block__controls \{[^}]*grid-template-columns: auto auto minmax\(0, 1fr\) auto;\s*align-items: center;/);
+    expect(source).toMatch(/\.audio-block__play \{[^}]*width: 44px;\s*height: 44px;/);
+  });
+});
+
 describe("Broadsheet's carousel", () => {
   const source = readFileSync('themes/broadsheet/components/media.carousel/MediaCarousel.svelte', 'utf8');
   it('one at a time, sets every picture whole at one height, the next one showing (REVIEW.md D52)', () => {
