@@ -1,0 +1,922 @@
+{
+	"photos": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Design",
+					"icon": "pen-tool",
+					"heading": "Plans drawn around how you live",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price."
+								}
+							]
+						}
+					],
+					"actionLabel": "See recent projects",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/projects"
+					},
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "Material samples and drawings spread across a studio table"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Build",
+					"icon": "hammer",
+					"heading": "One team from demolition to handover",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A calm kitchen with timber cabinets and a stone worktop"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Care",
+					"icon": "shield-check",
+					"heading": "Looked after long after we leave",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A reading corner with an armchair and shelves of books"
+					}
+				}
+			]
+		}
+	},
+	"clinic-inverse": {
+		"props": {
+			"eyebrow": "Riverside Physiotherapy",
+			"heading": "What happens at your first visit",
+			"lead": "Three steps, all in one forty-five-minute appointment.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Assessment",
+					"icon": "stethoscope",
+					"heading": "We find out what hurts and why",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Your physiotherapist asks about the pain, watches how you move and tests strength and range before suggesting anything."
+								}
+							]
+						}
+					],
+					"actionLabel": "Book an assessment",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:ph-mira",
+						"alt": "Portrait of Hannah Wells, physiotherapist"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Treatment",
+					"icon": "heart-handshake",
+					"heading": "Hands-on treatment the same day",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Manual therapy, taping or acupuncture, each explained before we start and only with your agreement."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-person",
+						"alt": "Portrait of Marcus Lee, physiotherapist"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Exercises",
+					"icon": "dumbbell",
+					"heading": "A plan you can follow at home",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Three or four exercises, printed and sent to your phone, with a check-in after a fortnight."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Portrait of Sofia Alvarez, rehabilitation lead"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"six-long-labels": {
+		"props": {
+			"eyebrow": "Courses",
+			"heading": "Six ways into the pottery studio",
+			"lead": "Every course includes clay, glazes and firing.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Beginners on the wheel",
+					"icon": "coffee",
+					"heading": "Six Tuesday evenings",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Centre, throw and trim a set of bowls, two hours a week."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Hand building",
+					"icon": "palette",
+					"heading": "Pinch, coil and slab",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A weekend course for anyone who would rather not use the wheel."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Glazing day",
+					"icon": "sparkles",
+					"heading": "Colour and finish",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "One Saturday on glazes, for anyone who has thrown before."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Private sessions",
+					"icon": "users",
+					"heading": "Up to four people",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "At a time that suits you, with a potter to yourselves."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Children's club",
+					"icon": "heart",
+					"heading": "Saturday mornings",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Ages eight to twelve, with everything fired and ready in three weeks."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Open studio",
+					"icon": "clock",
+					"heading": "Members' hours",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Wheels, kiln space and clay for members, four evenings a week."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"sparse": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Two ways to order",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Collect",
+					"icon": "house",
+					"heading": "Collect from the shop",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Order by 4pm and your loaf is on the shelf by the door from 7am."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Delivery",
+					"icon": "truck",
+					"heading": "Delivered to your door",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Within three miles, before 8am, on Tuesdays and Fridays."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "From first sketch to finished room, and everything the builders need in between",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Design",
+					"icon": "pen-tool",
+					"heading": "Plans drawn around how you live, measured to the millimetre and checked on site twice before anything is ordered",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price. You see every option side by side, with the cost of each, before you choose."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Once the plan is fixed we draw the details: joinery, lighting circuits, tile setting-out and the height of every switch, so nobody on site has to guess."
+								}
+							]
+						}
+					],
+					"actionLabel": "Read how a design project runs, stage by stage",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/design"
+					},
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A bright living room with oak furniture"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Build",
+					"icon": "hammer",
+					"heading": "One team from demolition to handover",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": "A carpenter fitting a kitchen cabinet"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Care",
+					"icon": "shield-check",
+					"heading": "Looked after long after we leave",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": "A finished living room in afternoon light"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "طريقة عملنا",
+			"heading": "من أول رسم إلى غرفة مكتملة",
+			"lead": "كل مشروع يمر بالمراحل الثلاث نفسها. اختر واحدة لترى ما تتضمنه.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "التصميم",
+					"icon": "pen-tool",
+					"heading": "مخططات مرسومة حول طريقة عيشك",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نقيس ونستمع ونرسم حتى يبدو التصميم مناسبًا، ثم نحوله إلى رسومات يستطيع المقاولون تسعيرها."
+								}
+							]
+						}
+					],
+					"actionLabel": "شاهد مشاريعنا",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/projects"
+					},
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "عينات مواد ورسومات على طاولة المكتب"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "التنفيذ",
+					"icon": "hammer",
+					"heading": "فريق واحد من الهدم حتى التسليم",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نجارونا وسباكونا وكهربائيونا يعملون وفق جدول واحد، مع مشرف موقع يمكنك الوصول إليه دائمًا."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "مطبخ هادئ بخزائن خشبية وسطح من الحجر"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "الرعاية",
+					"icon": "shield-check",
+					"heading": "نعتني بك بعد رحيلنا بوقت طويل",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "يأتي كل مشروع مع ضمان عمل لمدة عامين وزيارة متابعة بعد الشتاء الأول."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "ركن قراءة فيه كرسي ورفوف كتب"
+					}
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "進め方",
+			"heading": "最初のスケッチから、完成した部屋まで",
+			"lead": "どの計画も同じ三つの段階を通ります。一つを選ぶと、その内容が分かります。",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "設計",
+					"icon": "pen-tool",
+					"heading": "暮らし方に合わせて描く図面",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "採寸し、話を聞き、しっくりくるまでスケッチを重ね、施工業者が見積もれる図面に仕上げます。"
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "机に広げた素材見本と図面"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "施工",
+					"icon": "hammer",
+					"heading": "解体から引き渡しまで一つのチームで",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "大工、配管工、電気工が一つの工程表で動き、現場責任者にいつでも連絡が取れます。"
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "木の収納と石の天板のある落ち着いたキッチン"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "アフターケア",
+					"icon": "shield-check",
+					"heading": "引き渡しの後も見守ります",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "すべての計画に二年間の施工保証と、最初の冬の後の点検訪問が付きます。"
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "肘掛け椅子と本棚のある読書コーナー"
+					}
+				}
+			]
+		}
+	},
+	"split-least": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Design",
+					"icon": "pen-tool",
+					"heading": "Plans drawn around how you live",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price."
+								}
+							]
+						}
+					],
+					"actionLabel": "See recent projects",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/projects"
+					},
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "Material samples and drawings spread across a studio table"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Build",
+					"icon": "hammer",
+					"heading": "One team from demolition to handover",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A calm kitchen with timber cabinets and a stone worktop"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Care",
+					"icon": "shield-check",
+					"heading": "Looked after long after we leave",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A reading corner with an armchair and shelves of books"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Design",
+					"icon": "pen-tool",
+					"heading": "Plans drawn around how you live",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We measure, listen and sketch until the layout feels right, then turn it into drawings builders can price."
+								}
+							]
+						}
+					],
+					"actionLabel": "See recent projects",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/projects"
+					},
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "Material samples and drawings spread across a studio table"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Build",
+					"icon": "hammer",
+					"heading": "One team from demolition to handover",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Our own carpenters, plumbers and electricians work to one schedule, with a site lead you can always reach."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-kitchen-1",
+						"alt": "A calm kitchen with timber cabinets and a stone worktop"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Care",
+					"icon": "shield-check",
+					"heading": "Looked after long after we leave",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every project comes with a two-year workmanship guarantee and a check-in visit after the first winter."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:in-reading-1",
+						"alt": "A reading corner with an armchair and shelves of books"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"one-item": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "pen-tool",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-icons": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Second tab",
+					"icon": "",
+					"heading": "What the second tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the second tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"icons-off": {
+		"props": {
+			"tabIcons": false
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"tabs": []
+		}
+	}
+}

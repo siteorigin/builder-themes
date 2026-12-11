@@ -15,6 +15,7 @@ import { BRAMWELL_PACK } from './bramwell';
 import { BROADSHEET_PACK } from './broadsheet';
 import { CRUET_PACK } from './cruet';
 import { FOUNDATION_PACK } from './foundation';
+import { MULLION_PACK } from './mullion';
 import { OCTAVO_PACK } from './octavo';
 import { RONDO_PACK } from './rondo';
 import { STATOR_PACK } from './stator';
@@ -42,6 +43,7 @@ export const IN_PROGRESS_THEMES: AuthoredPack[] = [
   RONDO_PACK,
   BARROW_PACK,
   STATOR_PACK,
+  MULLION_PACK,
 ];
 
 /** Themes whose components are another theme's, adopted unchanged: their sources and fixtures are that theme's. */

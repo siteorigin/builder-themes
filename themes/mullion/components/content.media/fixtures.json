@@ -1,0 +1,395 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			],
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"text": "Second point worth checking off"
+				},
+				{
+					"id": "item-3",
+					"text": "Third point worth checking off"
+				},
+				{
+					"id": "item-4",
+					"text": "Fourth point worth checking off"
+				},
+				{
+					"id": "item-5",
+					"text": "Fifth point worth checking off"
+				},
+				{
+					"id": "item-6",
+					"text": "Sixth point worth checking off"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": "First point worth checking off"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"points": []
+		}
+	},
+	"with-picture": {
+		"props": {
+			"eyebrow": "Residential, 2025",
+			"heading": "The long house",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A long, low house of timber and brick, set into a meadow so that the eaves are the first thing you see. We worked with the family for a year before the first drawing was made."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long timber house in a meadow at dusk"
+			},
+			"caption": "The long house, concept visualisation, 2025.",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Brief and site study"
+				},
+				{
+					"id": "item-2",
+					"text": "Concept design"
+				},
+				{
+					"id": "item-3",
+					"text": "Planning drawings"
+				}
+			],
+			"actionLabel": "",
+			"linkLabel": "Read the project",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/project"
+			}
+		}
+	},
+	"picture-last": {
+		"variants": {
+			"layout": "media-end"
+		},
+		"props": {
+			"heading": "The long house",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A long, low house of timber and brick, set into a meadow so that the eaves are the first thing you see. We worked with the family for a year before the first drawing was made."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long timber house in a meadow at dusk"
+			},
+			"caption": "The long house, concept visualisation, 2025.",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Brief and site study"
+				},
+				{
+					"id": "item-2",
+					"text": "Concept design"
+				}
+			],
+			"actionLabel": "Enquire about a project",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"equal-split": {
+		"props": {
+			"heading": "An equal split",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A long, low house of timber and brick, set into a meadow so that the eaves are the first thing you see. We worked with the family for a year before the first drawing was made."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long timber house in a meadow at dusk"
+			},
+			"caption": "The long house, 2025.",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "One"
+				},
+				{
+					"id": "item-2",
+					"text": "Two"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"widest-picture": {
+		"props": {
+			"heading": "The widest picture",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A long, low house of timber and brick, set into a meadow so that the eaves are the first thing you see. We worked with the family for a year before the first drawing was made."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long timber house in a meadow at dusk"
+			},
+			"caption": "The long house, 2025.",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "One"
+				},
+				{
+					"id": "item-2",
+					"text": "Two"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"portrait-picture": {
+		"props": {
+			"heading": "A portrait picture",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A long, low house of timber and brick, set into a meadow so that the eaves are the first thing you see. We worked with the family for a year before the first drawing was made."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ph-chapter-1",
+				"alt": "An older man seated by a window"
+			},
+			"caption": "Chapter, 2023.",
+			"points": []
+		}
+	},
+	"heading-only": {
+		"props": {
+			"heading": "A heading and a picture",
+			"body": [],
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long timber house in a meadow at dusk"
+			},
+			"points": []
+		}
+	},
+	"inverse-picture": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "The long house",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A long, low house of timber and brick, set into a meadow so that the eaves are the first thing you see. We worked with the family for a year before the first drawing was made."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long timber house in a meadow at dusk"
+			},
+			"caption": "The long house, 2025.",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Brief and site study"
+				},
+				{
+					"id": "item-2",
+					"text": "Concept design"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "سكني، 2025",
+			"heading": "البيت الطويل",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "بيت طويل منخفض من الخشب والطوب، يقع في مرج بحيث تكون الأفاريز أول ما تراه."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long timber house in a meadow at dusk"
+			},
+			"caption": "البيت الطويل، تصور أولي، 2025.",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "الموجز ودراسة الموقع"
+				},
+				{
+					"id": "item-2",
+					"text": "التصميم المبدئي"
+				}
+			],
+			"linkLabel": "اقرأ عن المشروع",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/project"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "住宅、2025年",
+			"heading": "長い家",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "木とレンガでできた低く長い家。草地に建ち、最初に目に入るのは深い軒です。"
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long timber house in a meadow at dusk"
+			},
+			"caption": "長い家、コンセプト、2025年。",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "要望と敷地の調査"
+				},
+				{
+					"id": "item-2",
+					"text": "基本設計"
+				}
+			],
+			"linkLabel": "プロジェクトを読む",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/project"
+			}
+		}
+	}
+}

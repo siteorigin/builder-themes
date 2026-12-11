@@ -1,0 +1,866 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"caption": "A caption that runs a little longer than most, to show how it wraps above the table",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$125"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$250"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "a link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "$750"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,250"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,125"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$500"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,500"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$2,500"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$3,125"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"row-headings": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$125"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$250"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "a link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "$750"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,250"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,125"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$500"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,500"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$2,500"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$3,125"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"one-row": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "First item"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Mondays"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$10"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"table-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"no-rows": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": []
+			}
+		}
+	},
+	"dark": {
+		"props": {
+			"heading": "Studio hours",
+			"caption": "When the studio is open",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Day"
+					},
+					{
+						"id": "c1",
+						"label": "Hours"
+					},
+					{
+						"id": "c2",
+						"label": "Notes"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Tuesday to Friday"
+								}
+							],
+							"c1": [
+								{
+									"text": "10:00 to 17:00"
+								}
+							],
+							"c2": [
+								{
+									"text": "By appointment"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"c1": [
+								{
+									"text": "10:00 to 14:00"
+								}
+							],
+							"c2": [
+								{
+									"text": "Open studio, no booking"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Sunday and Monday"
+								}
+							],
+							"c1": [
+								{
+									"text": "Closed"
+								}
+							],
+							"c2": [
+								{
+									"text": ""
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أسعار الطباعة",
+			"caption": "مطبوعات أرشيفية موقعة",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "المقاس"
+					},
+					{
+						"id": "c1",
+						"label": "الورق"
+					},
+					{
+						"id": "c2",
+						"label": "السعر",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "A4"
+								}
+							],
+							"c1": [
+								{
+									"text": "قطن، 310 غ"
+								}
+							],
+							"c2": [
+								{
+									"text": "65 $"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "A3"
+								}
+							],
+							"c1": [
+								{
+									"text": "قطن، 310 غ"
+								}
+							],
+							"c2": [
+								{
+									"text": "95 $"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "A2"
+								}
+							],
+							"c1": [
+								{
+									"text": "قطن، 310 غ"
+								}
+							],
+							"c2": [
+								{
+									"text": "160 $"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"heading": "プリントのサイズと価格",
+			"caption": "署名入りのアーカイバルプリント",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "サイズ"
+					},
+					{
+						"id": "c1",
+						"label": "用紙"
+					},
+					{
+						"id": "c2",
+						"label": "価格",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "A4"
+								}
+							],
+							"c1": [
+								{
+									"text": "コットン紙 310 gsm"
+								}
+							],
+							"c2": [
+								{
+									"text": "¥9,800"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "A3"
+								}
+							],
+							"c1": [
+								{
+									"text": "コットン紙 310 gsm"
+								}
+							],
+							"c2": [
+								{
+									"text": "¥14,500"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "A2"
+								}
+							],
+							"c1": [
+								{
+									"text": "コットン紙 310 gsm"
+								}
+							],
+							"c2": [
+								{
+									"text": "¥24,000"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		}
+	},
+	"muted": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	}
+}

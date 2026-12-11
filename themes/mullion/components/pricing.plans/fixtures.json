@@ -1,0 +1,611 @@
+{
+	"studio": {
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Clear packages, fixed fees",
+			"lead": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"plans": [
+				{
+					"name": "Consultation",
+					"price": "$350",
+					"period": "one visit",
+					"description": "Two hours in your home to explore ideas and priorities.",
+					"badge": "",
+					"features": [
+						"Two-hour site visit",
+						"Written summary",
+						"Budget guidance"
+					],
+					"actionLabel": "Book a visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"name": "Design",
+					"price": "$4,800",
+					"period": "fixed fee",
+					"description": "A complete design package, ready for builders to quote.",
+					"badge": "Recommended",
+					"features": [
+						"Concept and detailed design",
+						"Materials and finishes",
+						"Drawings for tender",
+						"Three review meetings"
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"name": "Full service",
+					"price": "By quote",
+					"period": "fixed after a visit",
+					"description": "Design plus coordination through to handover.",
+					"badge": "",
+					"features": [
+						"Everything in Design",
+						"Contractor coordination",
+						"Weekly site reports"
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"garden-two": {
+		"props": {
+			"eyebrow": "Garden care",
+			"heading": "A tidy garden, every fortnight",
+			"lead": "Visits run March to November. Pause any time with a week's notice.",
+			"plans": [
+				{
+					"name": "Lawn",
+					"price": "£45",
+					"period": "per visit",
+					"description": "Mowing, edging and clippings taken away.",
+					"badge": "",
+					"features": [
+						"Fortnightly visits",
+						"Edges trimmed",
+						"Clippings composted"
+					],
+					"actionLabel": "Book a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/lawn"
+					},
+					"priceNote": "incl. VAT"
+				},
+				{
+					"name": "Lawn and beds",
+					"price": "£70",
+					"period": "per visit",
+					"description": "The lawn, plus weeding and pruning.",
+					"badge": "Recommended",
+					"features": [
+						"Everything in Lawn",
+						"Beds weeded",
+						"Seasonal pruning",
+						"Leaves cleared in autumn"
+					],
+					"actionLabel": "Book a first visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/beds"
+					},
+					"priceNote": "incl. VAT"
+				}
+			]
+		}
+	},
+	"clinic-four": {
+		"props": {
+			"eyebrow": "Physiotherapy",
+			"heading": "Appointments and courses",
+			"lead": "Prices are per person. Most health insurers cover a course of treatment.",
+			"plans": [
+				{
+					"name": "First assessment",
+					"price": "$85",
+					"period": "60 minutes",
+					"description": "A full assessment and a plan you can start at home.",
+					"badge": "",
+					"features": [
+						"Movement and strength tests",
+						"A written plan",
+						"Exercises to start today"
+					],
+					"actionLabel": "Book an assessment",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"name": "Follow-up",
+					"price": "$60",
+					"period": "30 minutes",
+					"description": "Treatment and progress checks.",
+					"badge": "",
+					"features": [
+						"Hands-on treatment",
+						"Plan updated each visit"
+					],
+					"actionLabel": "Book a follow-up",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"name": "Course of six",
+					"price": "$330",
+					"period": "six follow-ups",
+					"description": "Six follow-ups paid up front.",
+					"badge": "Recommended",
+					"features": [
+						"Six 30-minute sessions",
+						"Use within four months",
+						"One free reschedule"
+					],
+					"actionLabel": "Buy a course",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				},
+				{
+					"name": "Workplace visit",
+					"price": "$240",
+					"period": "per site visit",
+					"description": "We assess desks and lifting at your workplace.",
+					"badge": "",
+					"features": [
+						"Up to twelve people",
+						"A written report"
+					],
+					"actionLabel": "Ask for a quote",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/d"
+					},
+					"pricePrefix": "From"
+				}
+			]
+		}
+	},
+	"no-features": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Bread subscriptions",
+			"lead": "Collect from the shop on your chosen day.",
+			"plans": [
+				{
+					"name": "One loaf",
+					"price": "$7",
+					"period": "a week",
+					"description": "A sourdough loaf, every week.",
+					"badge": "",
+					"features": [
+						"Choose white, rye or seeded",
+						"Skip any week"
+					],
+					"actionLabel": "Subscribe",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/one"
+					}
+				},
+				{
+					"name": "Pay as you go",
+					"price": "$8",
+					"period": "a loaf",
+					"description": "No subscription, no commitment.",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Order today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/payg"
+					}
+				},
+				{
+					"name": "Family",
+					"price": "$18",
+					"period": "a week",
+					"description": "Three loaves and a dozen rolls.",
+					"badge": "Recommended",
+					"features": [
+						"Mix any breads",
+						"Skip any week",
+						"Free delivery within two miles"
+					],
+					"actionLabel": "Subscribe",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/family"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Memberships for clubs, schools and community groups",
+			"heading": "Pool hire for groups, from a single lane to the whole pool on a Saturday",
+			"lead": "",
+			"plans": [
+				{
+					"name": "Single lane for a regular weekly club session",
+					"price": "$1,250.00",
+					"period": "per term of twelve weekly sessions, billed at the start of term",
+					"description": "For swimming clubs and schools that need one lane at the same time every week through the term.",
+					"badge": "Best for clubs and schools",
+					"features": [
+						"A lane at the same time every week, held for you all term long, with a lifeguard on duty",
+						"Changing rooms for up to twenty swimmers"
+					],
+					"actionLabel": "Book a lane for the whole of next term",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/lane"
+					},
+					"priceNote": "plus lifeguard cover for groups of more than twenty swimmers"
+				},
+				{
+					"name": "Whole pool",
+					"price": "$480",
+					"period": "per two-hour session",
+					"description": "Parties and galas.",
+					"badge": "",
+					"features": [
+						"Lifeguards included",
+						"Floats and lane ropes"
+					],
+					"actionLabel": "Check Saturday availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/pool"
+					},
+					"pricePrefix": "Starting from"
+				}
+			]
+		}
+	},
+	"single": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One price for every consultation",
+			"lead": "",
+			"plans": [
+				{
+					"name": "Consultation",
+					"price": "$350",
+					"period": "one visit",
+					"description": "Two hours in your home to explore ideas and priorities.",
+					"badge": "",
+					"features": [
+						"Two-hour site visit",
+						"Written summary",
+						"Budget guidance"
+					],
+					"actionLabel": "Book a visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				}
+			]
+		}
+	},
+	"six": {
+		"props": {
+			"eyebrow": "Workshops",
+			"heading": "Classes at the pottery",
+			"lead": "All clay, glazes and firing included.",
+			"plans": [
+				{
+					"name": "Taster",
+					"price": "$45",
+					"period": "two hours",
+					"description": "Try the wheel.",
+					"badge": "",
+					"features": [
+						"One evening",
+						"Two pieces fired"
+					],
+					"actionLabel": "Book",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"name": "Beginners",
+					"price": "$220",
+					"period": "six weeks",
+					"description": "Learn to throw and trim.",
+					"badge": "Recommended",
+					"features": [
+						"Six evenings",
+						"Ten pieces fired",
+						"Aprons provided"
+					],
+					"actionLabel": "Book",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"name": "Improvers",
+					"price": "$240",
+					"period": "six weeks",
+					"description": "For people who can centre.",
+					"badge": "",
+					"features": [
+						"Six evenings",
+						"Glaze tests"
+					],
+					"actionLabel": "Book",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"name": "Hand-building",
+					"price": "$200",
+					"period": "five weeks",
+					"description": "Pinch, coil and slab.",
+					"badge": "",
+					"features": [
+						"Five mornings",
+						"Eight pieces fired"
+					],
+					"actionLabel": "Book",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"name": "Studio time",
+					"price": "$60",
+					"period": "a month",
+					"description": "Use the studio on your own.",
+					"badge": "",
+					"features": [
+						"Twelve hours a month",
+						"Shelf space"
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				},
+				{
+					"name": "Private lesson",
+					"price": "$90",
+					"period": "per hour",
+					"description": "One to one at your pace.",
+					"badge": "",
+					"features": [
+						"Any level"
+					],
+					"actionLabel": "Book",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/6"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Packages for small offices",
+			"lead": "We are setting fees for workplace projects now. Until they are here, email the studio and we will send a quote within two working days.",
+			"plans": []
+		}
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Clear packages, fixed fees",
+			"lead": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"plans": [
+				{
+					"name": "Consultation",
+					"price": "$350",
+					"period": "one visit",
+					"description": "Two hours in your home to explore ideas and priorities.",
+					"badge": "",
+					"features": [
+						"Two-hour site visit",
+						"Written summary",
+						"Budget guidance"
+					],
+					"actionLabel": "Book a visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"name": "Design",
+					"price": "$4,800",
+					"period": "fixed fee",
+					"description": "A complete design package, ready for builders to quote.",
+					"badge": "Recommended",
+					"features": [
+						"Concept and detailed design",
+						"Materials and finishes",
+						"Drawings for tender",
+						"Three review meetings"
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"name": "Full service",
+					"price": "By quote",
+					"period": "fixed after a visit",
+					"description": "Design plus coordination through to handover.",
+					"badge": "",
+					"features": [
+						"Everything in Design",
+						"Contractor coordination",
+						"Weekly site reports"
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الباقات",
+			"heading": "باقات واضحة وأتعاب ثابتة",
+			"lead": "نتفق على كل أتعاب كتابيًا قبل بدء العمل.",
+			"plans": [
+				{
+					"name": "استشارة",
+					"price": "$350",
+					"period": "زيارة واحدة",
+					"description": "ساعتان في منزلك لاستكشاف الأفكار والأولويات.",
+					"badge": "",
+					"features": [
+						"زيارة لمدة ساعتين",
+						"ملخص مكتوب",
+						"إرشاد بشأن الميزانية"
+					],
+					"actionLabel": "احجز زيارة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"name": "التصميم",
+					"price": "$4,800",
+					"period": "أتعاب ثابتة",
+					"description": "باقة تصميم كاملة جاهزة لتسعير المقاولين.",
+					"badge": "نوصي بها",
+					"features": [
+						"تصميم مبدئي وتفصيلي",
+						"المواد والتشطيبات",
+						"رسومات للمناقصة"
+					],
+					"actionLabel": "ابدأ مشروعًا",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					},
+					"priceNote": "غير شاملة الضريبة"
+				},
+				{
+					"name": "خدمة كاملة",
+					"price": "$9,500",
+					"period": "تُحدَّد بعد الزيارة",
+					"description": "التصميم مع التنسيق حتى التسليم.",
+					"badge": "",
+					"features": [
+						"كل ما في التصميم",
+						"تنسيق المقاولين"
+					],
+					"actionLabel": "تحدث إلينا",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/c"
+					},
+					"pricePrefix": "ابتداءً من"
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "料金",
+			"heading": "わかりやすいパッケージと固定料金",
+			"lead": "料金はすべて作業開始前に書面で合意します。",
+			"plans": [
+				{
+					"name": "ご相談",
+					"price": "¥50,000",
+					"period": "1回の訪問",
+					"description": "ご自宅で2時間、アイデアと優先順位を整理します。",
+					"badge": "",
+					"features": [
+						"2時間の現地訪問",
+						"書面でのまとめ",
+						"予算のアドバイス"
+					],
+					"actionLabel": "訪問を予約",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					},
+					"priceNote": "税込"
+				},
+				{
+					"name": "デザイン",
+					"price": "¥680,000",
+					"period": "固定料金",
+					"description": "施工会社が見積もりできる完全なデザイン一式。",
+					"badge": "おすすめ",
+					"features": [
+						"基本設計と詳細設計",
+						"素材と仕上げ",
+						"入札用図面",
+						"3回の打ち合わせ"
+					],
+					"actionLabel": "プロジェクトを始める",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					},
+					"priceNote": "税込"
+				},
+				{
+					"name": "フルサービス",
+					"price": "個別見積もり",
+					"period": "訪問後にお見積もり",
+					"description": "デザインから引き渡しまでの調整。",
+					"badge": "",
+					"features": [
+						"デザインの内容すべて",
+						"施工会社との調整"
+					],
+					"actionLabel": "相談する",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		}
+	}
+}

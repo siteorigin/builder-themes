@@ -1,0 +1,78 @@
+{
+	"breadcrumb": {
+		"props": {
+			"showBreadcrumbs": true,
+			"eyebrow": "Work",
+			"heading": "Corner House",
+			"lead": "A brick terrace in the north coast, extended with a timber garden room to the south."
+		}
+	},
+	"heading-only": {
+		"props": {
+			"lead": "",
+			"heading": "Contact"
+		}
+	},
+	"eyebrow": {
+		"props": {
+			"eyebrow": "Practice",
+			"heading": "About the studio",
+			"lead": "A small architecture practice working with families on homes and extensions."
+		}
+	},
+	"default-tone-muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"showBreadcrumbs": true
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"showBreadcrumbs": true,
+			"eyebrow": "Journal"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"showBreadcrumbs": true,
+			"eyebrow": "A much longer label that runs to a second line on a narrow screen",
+			"heading": "A much longer page title that runs over three or four lines on a phone and still holds beside its description",
+			"lead": "A longer description that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a place and a year, and a second clause all wrap as they should."
+		}
+	},
+	"description-only": {
+		"props": {
+			"heading": "",
+			"lead": "Houses, extensions and interiors, each with the drawings and photographs that describe it."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"showBreadcrumbs": true,
+			"eyebrow": "الأعمال",
+			"heading": "بيت الزاوية",
+			"lead": "مبنى من الطوب في لندن، أضيفت إليه غرفة حديقة من الخشب إلى الجنوب."
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"showBreadcrumbs": true,
+			"eyebrow": "仕事",
+			"heading": "コーナー・ハウス",
+			"lead": "ロンドンのレンガ造りのテラスハウスに、南側の木造の庭の部屋を加えました。"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	}
+}

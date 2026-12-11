@@ -1,0 +1,736 @@
+{
+	"bakery": {
+		"props": {
+			"eyebrow": "Orders",
+			"heading": "Questions about cakes and collection",
+			"lead": "Anything else, ask at the counter or call the shop between 7am and 3pm.",
+			"items": [
+				{
+					"question": "How far ahead should I order a celebration cake?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Five days for most cakes, and two weeks for anything tiered. We bake to order, so a cake ordered today is ready from Saturday."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Can you make a cake without gluten or dairy?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We make a gluten-free sponge and a dairy-free one, but not both in one cake. Our kitchen handles flour all day, so we cannot promise a cake free of traces."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Do you deliver?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Within three miles of Harbour Street, on Fridays and Saturdays, for a flat $8. Further out, we will meet you at the shop door at a time that suits you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Can I change an order once it is placed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Up to two days before collection. After that the sponge is baked and the decoration is under way."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "Questions",
+			"heading": "What clients ask before we start",
+			"lead": "If yours is not here, email the studio and we will reply within two working days.",
+			"items": [
+				{
+					"question": "What happens at a consultation visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "After a free first call, we spend two hours in your home, looking at the space and how you use it. Within the week you get a written summary and guidance on budget, for a fixed $350."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "How long does a typical project take?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Most design projects take six to ten weeks from the first meeting to final drawings. We agree a schedule with you at the start."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "How are your fees calculated?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We quote a fixed fee for each stage once we understand the scope, so you always know the cost before work begins."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"single": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Is parking available?",
+			"lead": "",
+			"items": [
+				{
+					"question": "Where can I park when I visit the studio?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "There are two visitor spaces behind the building, reached from Mill Lane, and a public car park two minutes' walk away on Harbor Lane."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"many": {
+		"props": {
+			"eyebrow": "Membership",
+			"heading": "Everything about joining the community pool",
+			"lead": "",
+			"items": [
+				{
+					"question": "Who can join?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Anyone over sixteen. Younger swimmers join with a parent or guardian on a family membership."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "How much is membership?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Adult membership is $32 a month, concessions $20, and a family of up to four $70."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Can I pay for the year?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Paying for the year costs ten months' fees, taken in one payment."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "When is the pool open?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Weekdays 6am to 9pm, weekends 8am to 6pm. Lane swimming runs at every session except lessons on Saturday mornings."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Do I need to book a lane?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Not on weekdays. Weekend sessions are booked online up to seven days ahead, so everyone gets a fair turn."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Are there lessons for adults?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes, in small groups on Tuesday and Thursday evenings, from first strokes to stroke improvement."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Is the pool heated?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The main pool is kept at 28°C and the teaching pool at 31°C all year round."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Can I bring a guest?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Members can bring one guest a visit for $6, up to four times a month."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Is there step-free access?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. The changing rooms, poolside and café are step-free, and a pool hoist is available at every session."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "How do I cancel?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Give a month's notice at reception or by email. There is no fee for cancelling."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Can I freeze my membership?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For up to three months a year, for injury, illness or travel, at no charge."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Where do I park?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The car park beside the pool is free for the first three hours."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Questions about renovating a listed building, planning consent and working with the conservation officer before work starts",
+			"lead": "Written for owners of older houses in the conservation area. The answers assume the building is listed and that some of the work needs consent.",
+			"items": [
+				{
+					"question": "What happens to our schedule if the conservation officer asks for changes to the drawings after the planning application has gone in?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We revise the drawings and resubmit, usually within two weeks. The decision date moves with the resubmission, so we plan the build start a month after the expected decision rather than on it."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nothing on site starts until consent is granted in writing."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Why does the drawing called renovation_listed_building_ground_floor_rev_C_final_approved.pdf differ from the one we signed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Revision C adds the officer's requested changes to the sash windows. Every revision is listed on the cover sheet with what changed and why."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Do you charge for site visits?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. They are part of the fee."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "Questions",
+			"heading": "Questions about our new garden service",
+			"lead": "We are still collecting questions from our first garden clients. Until they are here, email the studio and we will reply within two working days.",
+			"items": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أسئلة",
+			"heading": "ما يسأله العملاء قبل أن نبدأ",
+			"lead": "إن لم تجد سؤالك هنا، راسل الاستوديو وسنرد خلال يومي عمل.",
+			"items": [
+				{
+					"question": "ماذا يحدث في الاستشارة الأولى؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نقضي ساعتين في منزلك نتعرف على المساحة وطريقة استخدامك لها، ثم نرسل لك خلال الأسبوع ملخصًا مكتوبًا وإرشادًا بشأن الميزانية."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "كم يستغرق المشروع عادةً؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "تستغرق معظم مشاريع التصميم من ستة إلى عشرة أسابيع من الاجتماع الأول حتى الرسومات النهائية."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "كيف تُحسب أتعابكم؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نقدّم أتعابًا ثابتة لكل مرحلة بعد أن نفهم نطاق العمل، فتعرف التكلفة دائمًا قبل البدء."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "よくある質問",
+			"heading": "ご依頼の前によくいただく質問",
+			"lead": "ここにない質問は、メールでお気軽にどうぞ。2営業日以内にお返事します。",
+			"items": [
+				{
+					"question": "最初の相談では何をしますか？",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "ご自宅で2時間、空間とその使い方を拝見します。1週間以内に、書面のまとめと予算のアドバイスをお送りします。"
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "プロジェクトの期間はどのくらいですか？",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "ほとんどのデザインプロジェクトは、最初の打ち合わせから最終図面まで6〜10週間です。"
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "料金はどのように決まりますか？",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "範囲を把握したうえで、各段階の固定料金をお見積もりします。作業前に費用が必ずわかります。"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"syllabus": {
+		"props": {
+			"eyebrow": "Course outline",
+			"heading": "What you will make in six weeks",
+			"lead": "Bring an apron. Clay, glazes and firing are included.",
+			"structuredData": false,
+			"items": [
+				{
+					"question": "Weeks 1 and 2: Hand building",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You start with "
+								},
+								{
+									"text": "pinch pots and coils",
+									"strong": true
+								},
+								{
+									"text": ", and finish with a lidded jar."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Wedging and preparing clay"
+									}
+								],
+								[
+									{
+										"text": "Joining with slip, and why a joint cracks when one side is drier than the other"
+									}
+								],
+								[
+									{
+										"text": "Smoothing and burnishing"
+									}
+								]
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Read the "
+								},
+								{
+									"text": "clay safety sheet",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/clay-safety.pdf"
+									}
+								},
+								{
+									"text": " before the first class."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Weeks 3 to 5: Throwing on the wheel",
+					"answer": [
+						{
+							"type": "h4",
+							"spans": [
+								{
+									"text": "In class"
+								}
+							]
+						},
+						{
+							"type": "ol",
+							"items": [
+								[
+									{
+										"text": "Centering"
+									}
+								],
+								[
+									{
+										"text": "Cylinders"
+									}
+								],
+								[
+									{
+										"text": "Bowls"
+									}
+								]
+							]
+						},
+						{
+							"type": "h4",
+							"spans": [
+								{
+									"text": "Between classes"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The studio is open for practice on "
+								},
+								{
+									"text": "Tuesday and Thursday",
+									"em": true
+								},
+								{
+									"text": " evenings."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Week 6: Glazing and firing",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You glaze two pieces, and collect them from the kiln a week later."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"split-least": {
+		"props": {
+			"eyebrow": "Orders",
+			"heading": "Questions about cakes and collection",
+			"lead": "Anything else, ask at the counter or call the shop between 7am and 3pm.",
+			"items": [
+				{
+					"question": "How far ahead should I order a celebration cake?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Five days for most cakes, and two weeks for anything tiered. We bake to order, so a cake ordered today is ready from Saturday."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Can you make a cake without gluten or dairy?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We make a gluten-free sponge and a dairy-free one, but not both in one cake. Our kitchen handles flour all day, so we cannot promise a cake free of traces."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Do you deliver?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Within three miles of Harbour Street, on Fridays and Saturdays, for a flat $8. Further out, we will meet you at the shop door at a time that suits you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Can I change an order once it is placed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Up to two days before collection. After that the sponge is baked and the decoration is under way."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"eyebrow": "Orders",
+			"heading": "Questions about cakes and collection",
+			"lead": "Anything else, ask at the counter or call the shop between 7am and 3pm.",
+			"items": [
+				{
+					"question": "How far ahead should I order a celebration cake?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Five days for most cakes, and two weeks for anything tiered. We bake to order, so a cake ordered today is ready from Saturday."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Can you make a cake without gluten or dairy?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We make a gluten-free sponge and a dairy-free one, but not both in one cake. Our kitchen handles flour all day, so we cannot promise a cake free of traces."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Do you deliver?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Within three miles of Harbour Street, on Fridays and Saturdays, for a flat $8. Further out, we will meet you at the shop door at a time that suits you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"question": "Can I change an order once it is placed?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Up to two days before collection. After that the sponge is baked and the decoration is under way."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	}
+}

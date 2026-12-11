@@ -1,0 +1,399 @@
+/**
+ * The Architect kit: Fieldline Architecture, a fictional small practice. Home opens on a project; Projects is the
+ * archive, with a page for each; Practice, Services and Process say how the practice works; Journal holds the
+ * practice's writing; Contact finishes it. Every project is a concept study and says so: nothing here is built, and no
+ * client, award or completed work is claimed.
+ */
+import { tok } from '@catalogue/dsl';
+import type { SiteKit } from '@catalogue/content';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue, OVER_RULED_LIST } from './common';
+
+const DESCRIPTION = '{siteName} is a small architecture practice designing houses, extensions and small public buildings. The projects shown are concept studies.';
+
+const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
+const CONCEPT = statusValue('Concept study');
+
+const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Practice', pageLink('practice')], ['Services', pageLink('services')], ['Process', pageLink('process')], ['Journal', collectionLink('journal')], ['Contact', pageLink('contact')]];
+const SHELL = shellFor({ nav: NAV, action: 'Discuss your project', actionLink: pageLink('contact'), tagline: 'Architecture for houses and small buildings. Projects shown are concept studies.', prompt: 'Thinking about a house or an extension? Tell us about the site.', email: 'studio@fieldline.example' });
+
+export const ARCHITECT_KIT: SiteKit = siteKit(
+  {
+    id: 'mullion-architect',
+    name: 'Architect',
+    description: 'For a small architecture practice: opens on a house study, then selected projects as a monograph sequence, each with a page of pictures and facts, plus the practice, services with an FAQ, a four-stage process, a journal (blog) and an enquiry form.',
+    siteTypes: ['portfolio', 'business'],
+    tags: ['architect', 'architecture', 'architecture practice', 'residential architect', 'house extension', 'new build', 'journal', 'portfolio'],
+    siteDescription: DESCRIPTION,
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Houses, extensions and small public buildings in brick, timber and lime.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: 'Architecture',
+          heading: 'Houses and extensions',
+          lead: 'New houses, extensions and small community buildings in brick, timber and lime, each drawn for the people who will use it.',
+          primaryLabel: 'Discuss your project',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: 'See projects',
+          secondaryLink: collectionLink('projects'),
+          image: sampleImage('ar-long-2', 'A long living room with a timber ceiling and a full-height window onto a meadow'),
+          caption: 'Meadow House, an unbuilt study, 2026. The long room, looking out to the meadow.'
+        }, { variant: { layout: 'media-start' } }),
+        b.place('blog.posts', {
+          eyebrow: '',
+          heading: 'Concept projects',
+          lead: 'Unbuilt studies of houses and extensions: what each is for, where it would stand and how it meets its ground.',
+          collection: '@collection:projects',
+          count: 3,
+          columns: '3',
+          imageShape: 'auto',
+          showExcerpt: true,
+          showReadMore: false,
+          showCategories: false,
+          showDate: false,
+          showAuthor: false,
+          linkLabel: 'All projects',
+          link: collectionLink('projects')
+        }, { variant: { layout: 'sequence' } }),
+        // How the practice works, as a short note rather than a picture: the work keeps the page's pictures.
+        b.place('content.text', {
+          eyebrow: 'How we work',
+          heading: 'Site first, model second, plan last',
+          body: [
+            {
+              type: 'p',
+              spans: [
+                { text: 'A good plan comes from understanding light, the ground and how a household moves through a day. We start with the site and the brief, build a model, and only then draw rooms. Every study here began that way. The ' },
+                { text: 'four stages of a project', link: pageLink('process') },
+                { text: ' take that first model through planning and construction.' }
+              ]
+            }
+          ]
+        }),
+        b.place('blog.posts', {
+          eyebrow: '',
+          heading: 'From the journal',
+          lead: '',
+          collection: '@collection:journal',
+          count: 1,
+          columns: '3',
+          imageShape: 'auto',
+          showExcerpt: true,
+          showReadMore: false,
+          showCategories: true,
+          showDate: true,
+          showAuthor: false,
+          linkLabel: 'All journal entries',
+          link: collectionLink('journal')
+        }, {
+          variant: { layout: 'text' },
+          // One essay close under its own heading. Its band joins the note's above it, as neighbouring sections on one
+          // ground do, so the note and the essay read as one short passage before the enquiry.
+          overrides: { container: { base: { gap: tok('space.lg') } } }
+        })
+      ]),
+      kitPage({ key: 'practice', title: 'Practice', route: '/practice/', description: 'Who is behind Fieldline Architecture and how the practice works.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Practice', lead: 'A small studio, so the people you meet are the people who draw.' }),
+        // The heading in the margin and the text beside it, so the opening statement sits on the grid rather than
+        // leaving most of its band empty.
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'How we work',
+          body: ['Fieldline is a two-person practice. We take on a few projects at a time so each is designed, not processed.', 'We prefer materials that age well: brick, timber, lime and zinc. We prefer plans that make daily life easier before they make a good picture.', 'The projects on this site are concept studies. We use them to test ideas openly, and we label them as unbuilt wherever they appear.'].join('\n\n')
+        }),
+        b.place('team.grid', {
+          eyebrow: '',
+          heading: 'The studio',
+          lead: '',
+          people: [
+            { id: 'p-1', portrait: sampleImage('ar-person-1', 'A woman architect in her forties in a plain shirt, standing in a bright studio'), name: 'Ines Calder', role: 'Architect, founder', bio: 'Leads design and the first conversation with every client.', link: NO_LINK },
+            { id: 'p-2', portrait: sampleImage('ar-person-2', 'A man architect in his fifties at a drawing table'), name: 'Tomas Wren', role: 'Architect', bio: 'Leads technical design and works with builders on site.', link: NO_LINK }
+          ]
+        }, { variant: { tone: 'muted' } })
+      ]),
+      kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'What Fieldline Architecture can do for a house, an extension or a small building.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Work can be taken in stages or as a whole, from the first sketch to the final inspection.' }, OVER_RULED_LIST),
+        b.place('features.grid', {
+          eyebrow: '',
+          heading: '',
+          // No section heading: the page title above is its heading, so each row's title is the next level down.
+          headingLevel: 'h1',
+          lead: '',
+          items: [
+            { id: 's-1', icon: 'compass', image: { assetId: null, alt: '' }, title: 'Feasibility and brief', description: 'A survey of the site, a conversation about how you live, and a written brief with a realistic range of cost and time.', linkLabel: '', link: NO_LINK },
+            { id: 's-2', icon: 'ruler', image: { assetId: null, alt: '' }, title: 'Concept and planning', description: 'Models, sketches and drawings that settle the design and support a planning application.', linkLabel: '', link: NO_LINK },
+            { id: 's-3', icon: 'hammer', image: { assetId: null, alt: '' }, title: 'Technical design and site', description: 'Drawings a builder can price and build from, and visits during construction to see them followed.', linkLabel: '', link: NO_LINK },
+            { id: 's-4', icon: 'file-text', image: { assetId: null, alt: '' }, title: 'Advice by the hour', description: 'A second opinion on a plan, a builder’s quote or a planning decision, without commissioning a full design.', linkLabel: '', link: NO_LINK }
+          ]
+        }, { variant: { layout: 'two-columns' } }),
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'Questions',
+          lead: '',
+          items: [
+            { id: 'q-1', question: 'How are fees set?', answer: answer('As a fixed fee for each stage, agreed before the stage begins, so you can decide stage by stage whether to go on.') },
+            { id: 'q-2', question: 'Do you work on small jobs?', answer: answer('Yes. An extension or a loft can be as interesting as a new house, and a good plan matters more the less space there is.') },
+            { id: 'q-3', question: 'Can you work outside your own area?', answer: answer('Within reason. Site visits are part of the work, so the first conversation covers travel.') }
+          ],
+          structuredData: false
+        }, { variant: { tone: 'muted' } })
+      ]),
+      kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'The four stages of a Fieldline project.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Process', lead: 'Four stages, each ending with something you can hold and decide on.' }, OVER_RULED_LIST),
+        b.place('content.steps', {
+          eyebrow: '',
+          heading: '',
+          // No section heading: the page title above is its heading, so each row's title is the next level down.
+          headingLevel: 'h1',
+          lead: '',
+          steps: [
+            { id: 'st-1', title: 'Brief', description: 'We visit the site, listen, and write down what the building has to do. You receive a short brief and a range for cost and time.' },
+            { id: 'st-2', title: 'Concept', description: 'A study model and sketches test two or three ideas. You choose one to develop.' },
+            { id: 'st-3', title: 'Design development', description: 'Plans, sections and a materials palette are resolved and agreed, and the application is prepared.' },
+            { id: 'st-4', title: 'Delivery', description: 'Drawings for the builder, then regular visits to see the work built as drawn.' }
+          ],
+          actionLabel: '',
+          actionLink: NO_LINK
+        }, { variant: { layout: 'default' } }),
+        b.place('content.media', {
+          points: [],
+          eyebrow: '',
+          heading: 'A model before a plan',
+          body: 'We build a study model at the start of every project. It is the quickest way to see light, mass and the way a building sits on its ground.',
+          image: sampleImage('ar-model', 'A wood and card study model of a house on a desk beside pencils and tracing paper'),
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: ''
+        }, { variant: { tone: 'muted', layout: 'media-end' } })
+      ]),
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Discuss a project with Fieldline Architecture.' }, (b) => [
+        b.place('intro.page', { eyebrow: '', heading: 'Discuss your project', lead: 'A few lines about the site and what you would like to change are enough. We reply within three working days.' }),
+        enquiry(
+          b,
+          {
+            heading: 'Write directly',
+            items: [
+              { id: 'c-mail', icon: 'mail', label: 'Email', value: 'studio@fieldline.example', link: { type: 'email', target: 'studio@fieldline.example' } },
+              { id: 'c-place', icon: 'map-pin', label: 'Studio', value: 'Visits by appointment', link: NO_LINK }
+            ]
+          },
+          {
+            heading: 'Tell us about the project',
+            fields: [
+              { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { id: 'f-type', label: 'Type of project', name: 'type', type: 'select', required: true, options: choices('New house\nExtension or alteration\nSmall public or commercial building\nAdvice only'), placeholder: '' },
+              { id: 'f-message', label: 'What would you like to build or change?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines about the site and the brief, and a rough budget if you have one. If a project on this site is close, name it.' },
+              { id: 'f-site', label: 'Where is the site?', name: 'site', type: 'text', required: false, placeholder: '' },
+              { id: 'f-time', label: 'When would you like to begin?', name: 'timing', type: 'select', required: false, options: choices('Within three months\nIn three to twelve months\nMore than a year away\nJust exploring'), placeholder: '' }
+            ],
+            submitLabel: 'Send enquiry'
+          }
+        )
+      ])
+    ],
+    collections: [
+      {
+        key: 'projects',
+        settings: {
+          name: 'Projects',
+          singularName: 'Project',
+          kind: 'structured',
+          hasBody: true,
+          route: '/projects/',
+          pages: { detail: true, archive: true },
+          taxonomies: { categories: { label: 'Categories', terms: { residential: { label: 'Residential' }, commercial: { label: 'Commercial' }, community: { label: 'Community' } } } },
+          fields: projectFields('Status', ['Concept study']),
+          cardFields: ['place', 'status'],
+          archivePreset: { layout: 'grid', columns: 3, imageShape: '3/2', show: { categories: true } },
+          browse: { search: false, filters: ['terms.categories'] },
+          pageSize: 12
+        },
+        entryLayout: 'project',
+        archiveLayout: 'project-index',
+        inMenu: true,
+        entries: [
+          {
+            title: 'Meadow House',
+            terms: { categories: ['residential'] },
+            publishedAt: '2026-10-02',
+            draft: false,
+            excerpt: 'An unbuilt 2026 study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.',
+            featuredImage: sampleRef('ar-long-1'),
+            values: {
+              place: 'Sloping meadow, edge of a village',
+              year: '2026',
+              status: CONCEPT,
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'A sloping meadow'], ['Materials', 'Larch cladding, timber frame, zinc roof'], ['Area', 'About 180 square metres'], ['Role', 'Architect, concept design: Fieldline']]),
+              pictures: shots([
+                ['ar-long-1', 'The house from the meadow at dusk.'],
+                ['ar-long-2', 'The main room, looking out across the meadow.']
+              ])
+            },
+            body: ['A study for a family of four who want to be outside as much as in. The house is one room deep and thirty metres long, so the garden is never more than a few steps away.', 'It is a concept: the site, the household and the brief are invented, and the building has not been built.'].join('\n\n')
+          },
+          {
+            title: 'Courtyard Extension',
+            terms: { categories: ['residential'] },
+            publishedAt: '2026-08-21',
+            draft: false,
+            excerpt: 'An unbuilt 2026 study for a glazed room that turns the end of a brick terrace into a courtyard.',
+            featuredImage: sampleRef('ar-court-1'),
+            values: {
+              place: 'End-of-terrace brick house',
+              year: '2026',
+              status: CONCEPT,
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Extension'], ['Materials', 'Brick, lime plaster, steel-framed glazing'], ['Area', 'About 28 square metres'], ['Role', 'Architect, concept design: Fieldline']]),
+              pictures: shots([
+                ['ar-court-1', 'The extension from the garden.'],
+                ['ar-court-2', 'Inside the courtyard room.'],
+                ['ar-plan', 'Concept drawing: an illustrative ground floor plan, not a measured survey.']
+              ])
+            },
+            body: 'A study for a family who needed a kitchen and a place to eat without losing their small garden. A glazed room and a tree make a courtyard at the back of the house, and the plan hangs on it.'
+          },
+          {
+            title: 'Terrace House',
+            terms: { categories: ['residential'] },
+            publishedAt: '2026-06-30',
+            draft: false,
+            excerpt: 'An unbuilt 2026 study for a house that steps down a hillside, each room opening onto its own terrace.',
+            featuredImage: sampleRef('ar-terrace-1'),
+            values: {
+              place: 'Steep south-facing slope',
+              year: '2026',
+              status: CONCEPT,
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'A steep south-facing slope'], ['Materials', 'Board-formed concrete, timber, planted roofs'], ['Role', 'Architect, concept design: Fieldline']]),
+              pictures: shots([
+                ['ar-terrace-1', 'The house stepping down the slope.'],
+                ['ar-terrace-2', 'The main stair and terrace, late afternoon.']
+              ])
+            },
+            body: 'The slope sets the section. Each level steps back so the roof below becomes the garden above, and the stair doubles as the way into the valley.'
+          },
+          {
+            title: 'Corner Bakery',
+            terms: { categories: ['commercial'] },
+            publishedAt: '2026-05-09',
+            draft: false,
+            excerpt: 'An unbuilt 2026 study for a small shopfront that is mostly window, with a lime plaster counter inside.',
+            featuredImage: sampleRef('ar-corner-1'),
+            values: {
+              place: 'High street corner',
+              year: '2026',
+              status: CONCEPT,
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Shopfront and interior'], ['Materials', 'Oak, lime plaster, brass'], ['Role', 'Architect, concept design: Fieldline']]),
+              pictures: shots([
+                ['ar-corner-1', 'The corner shopfront at dusk.'],
+                ['ar-corner-2', 'The counter and shelves.']
+              ])
+            },
+            body: 'A study for a neighbourhood bakery. Everything the shop sells is on show from the pavement, and the counter is placed so the oven can be seen from the door.'
+          },
+          {
+            title: 'Workshop Studio',
+            terms: { categories: ['commercial'] },
+            publishedAt: '2026-03-18',
+            draft: false,
+            excerpt: 'An unbuilt 2026 study for a studio raised above a workshop yard, under a single zinc roof.',
+            featuredImage: sampleRef('ar-studio-1'),
+            values: {
+              place: 'Former joinery yard',
+              year: '2026',
+              status: CONCEPT,
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Studio building'], ['Materials', 'Timber frame, plywood lining, zinc roof'], ['Role', 'Architect, concept design: Fieldline']]),
+              pictures: shots([
+                ['ar-studio-1', 'The studio above the yard.'],
+                ['ar-studio-2', 'The long worktable under the rooflight.']
+              ])
+            },
+            body: 'A study for a makers’ studio. The workshop stays at ground level; the drawing and meeting room above is lit entirely from the roof.'
+          },
+          {
+            title: 'Orchard Pavilion',
+            terms: { categories: ['community'] },
+            publishedAt: '2025-12-04',
+            draft: false,
+            excerpt: 'An unbuilt 2025 study for an open timber pavilion and a long table in a village orchard.',
+            featuredImage: sampleRef('ar-orchard-1'),
+            values: {
+              place: 'Edge of a village, among fruit trees',
+              year: '2025',
+              status: CONCEPT,
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2025'], ['Type', 'Community pavilion'], ['Materials', 'Oak frame, timber roof, gravel floor'], ['Role', 'Architect, concept design: Fieldline']]),
+              pictures: shots([
+                ['ar-orchard-1', 'The pavilion in the orchard, evening.'],
+                ['ar-orchard-2', 'A pegged joint at the top of a column.']
+              ])
+            },
+            body: 'A shelter for harvest suppers and work parties. The frame is pegged oak, cut so it can be built by a small crew and repaired by anyone.'
+          }
+        ]
+      },
+      {
+        key: 'journal',
+        settings: {
+          name: 'Journal',
+          singularName: 'Article',
+          kind: 'editorial',
+          route: '/journal/',
+          taxonomies: { categories: { label: 'Categories', terms: { practice: { label: 'Practice' }, materials: { label: 'Materials' } } } },
+          archivePreset: { layout: 'standard', imageShape: '3/2', show: { excerpt: true, date: true, categories: true } },
+          pageSize: 10
+        },
+        entryLayout: 'article',
+        archiveLayout: 'article-index',
+        inMenu: true,
+        entries: [
+          {
+            title: 'Why we draw the plan last',
+            terms: { categories: ['practice'] },
+            publishedAt: '2026-11-03',
+            draft: false,
+            authors: [{ credit: 'Ines Calder' }],
+            excerpt: 'A plan is the last thing to settle, not the first.',
+            featuredImage: sampleRef('ar-model'),
+            body: [
+              'Most people expect an architect to start with a plan. We start with a model, a section and a walk around the site.',
+              'A plan shows rooms. A model shows light, mass and the way a building meets the ground: where the morning sun reaches, how far the roof has to reach to keep the rain off a door, what you see from the kitchen sink. Those are the things a household lives with every day, and they are much harder to change once the rooms are drawn.',
+              'So the first weeks of a project are spent on the site and on the table. We walk the boundary at different times of day, note the trees and the neighbours’ windows, and build a rough card model of the ground. Then we try two or three ways of setting a building on it, each as a simple block, and look at them in a low light.',
+              'Only when one of those blocks feels right do we start dividing it into rooms. By then most of the hard decisions are made, and the plan nearly draws itself. It also tends to be shorter: fewer corridors, because the building was shaped around how people move before anyone drew a door.',
+              'It is a slower start, and we say so in the first conversation. The decisions it settles are the ones that are most expensive to change once a builder is on site.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Lime plaster, honestly',
+            terms: { categories: ['materials'] },
+            publishedAt: '2026-09-10',
+            draft: false,
+            authors: [{ credit: 'Tomas Wren' }],
+            excerpt: 'What lime plaster is good at, what it is not, and why we keep specifying it.',
+            featuredImage: sampleRef('ar-court-2'),
+            body: [
+              'Lime plaster breathes, ages gracefully and takes light well. It also marks, needs a skilled plasterer and cannot be rushed.',
+              'What it is good at: walls in old buildings that need to let moisture out, and walls that light falls across. A lime finish is never perfectly flat, so a low sun picks out a soft texture that gypsum plaster does not have. It also mends well; a chip can be filled and will blend in within a season.',
+              'What it is not: quick or cheap. Each coat has to cure before the next, so a room takes weeks rather than days, and the work needs a plasterer who has done it before. It scuffs more easily than paint on plasterboard, which matters in a hallway where bicycles live.',
+              'So we specify it where the wall will be looked at closely and left alone: a courtyard, a stair, a counter, the wall behind a bed. Elsewhere a good paint on a sound wall does the job, and the money goes further on windows and insulation.',
+              'If a client asks for lime everywhere, we talk through the time and the upkeep first. Lime throughout is a fair choice for a household that accepts the care it needs; lime on the one wall that catches the light is often the better one.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Small buildings, long tables',
+            terms: { categories: ['practice'] },
+            publishedAt: '2026-07-14',
+            draft: false,
+            authors: [{ credit: 'Ines Calder' }],
+            excerpt: 'How the Orchard Pavilion study began with a table for forty and a roof to keep it dry.',
+            featuredImage: sampleRef('ar-orchard-1'),
+            body: [
+              'A table is the smallest building a community needs. The Orchard Pavilion study began as one: a table long enough for forty people at a harvest supper, and the question of what it would take to keep the rain off it.',
+              'Starting from the table changes the order of the decisions. The size of the roof comes from the number of people and the room to pull a bench out, not from a floor area on a brief. The columns stand where they will not meet a knee. The open sides face the way people arrive, so nobody walks in behind someone eating.',
+              'It also keeps the building honest about what it is for. Every time the study wanted to grow (a kitchen, a store, a wall against the wind) we asked whether the table needed it. Usually the answer was a smaller thing: a dresser at one end, a canvas that rolls down on one side.',
+              'We think the same habit is useful in a house. Start with the table, the bed or the desk where the day actually happens, and let the rooms grow out from there only as far as the use demands.'
+            ].join('\n\n')
+          }
+        ]
+      }
+    ]
+  },
+  SHELL
+);
