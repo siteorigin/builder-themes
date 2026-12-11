@@ -199,7 +199,8 @@
 			display: grid;
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
-			align-items: end;
+			/* The sentence starts level with the title's first line, so a two-line title does not leave it hanging low. */
+			align-items: start;
 			row-gap: var(--so-space-md);
 		}
 		.intro__breadcrumb {
@@ -210,7 +211,7 @@
 		}
 		.intro__copy {
 			grid-column: span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 4 / 12)), 1) / -1;
-			padding-block-end: 0.4em;
+			padding-block-start: 0.5em;
 		}
 		/* With no sentence beside it, the title keeps the whole band. */
 		.intro__title:where(:last-child) {

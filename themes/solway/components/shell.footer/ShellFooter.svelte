@@ -300,19 +300,21 @@
 		font-size: var(--so-text-small-size);
 		font-variant-numeric: tabular-nums;
 	}
+	/* Day and times on one line where they fit; in a narrow column the times drop whole under the day, starting where it
+	   starts, never split across lines or stranded at the far edge. */
 	.footer__hours-row {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: var(--so-space-md);
+		align-items: baseline;
+		column-gap: var(--so-space-md);
 		padding-block: var(--so-space-xs);
 	}
-	.footer__hours-row dt {
+	.footer__hours-row :is(dt, dd) {
 		white-space: nowrap;
 	}
 	.footer__hours-row dd {
-		margin-inline-start: auto;
-		text-align: end;
+		margin: 0;
 		color: color-mix(in srgb, currentColor 82%, transparent);
 	}
 

@@ -57,8 +57,8 @@ export const SALON_KIT: SiteKit = siteKit(
             secondaryLink: pageLink('services'),
             facts: [
               { id: 'fact-1', icon: 'map-pin', label: 'Fenwick Yard, Quay Street' },
-              { id: 'fact-2', icon: 'clock', label: 'Open Tuesday to Saturday' },
-              { id: 'fact-3', icon: 'phone', label: SALON_PHONE }
+              { id: 'fact-2', icon: 'calendar', label: 'Open Tuesday to Saturday' },
+              { id: 'fact-3', icon: 'clock', label: 'A cut and finish takes about an hour' }
             ],
             image: sampleImage('salon-hero')
           },
@@ -124,7 +124,7 @@ export const SALON_KIT: SiteKit = siteKit(
               role: 'Owner and senior stylist',
               bio: 'Marisol opened Kindred Salon and still cuts most weeks. She loves curls, layers and long conversations about what you actually do with your hair in the morning.',
               credentials: '',
-              link: collectionLink('stylists')
+              link: { type: 'entry', target: 'en_stylistmarisolreyes' }
             },
             {
               id: 'person-2',
@@ -133,7 +133,7 @@ export const SALON_KIT: SiteKit = siteKit(
               role: 'Colourist',
               bio: 'Tom does most of our colour: balayage, root work and glosses. He mixes shades with you in daylight and explains what each step is for.',
               credentials: '',
-              link: collectionLink('stylists')
+              link: { type: 'entry', target: 'en_stylisttomashby' }
             },
             {
               id: 'person-3',
@@ -142,7 +142,7 @@ export const SALON_KIT: SiteKit = siteKit(
               role: 'Stylist',
               bio: 'Nia cuts short hair, bobs and children’s hair, and does the occasion styling. She is calm in a rush and good at the small details.',
               credentials: '',
-              link: collectionLink('stylists')
+              link: { type: 'entry', target: 'en_stylistniaokafor' }
             }
           ]
         }),
@@ -153,14 +153,16 @@ export const SALON_KIT: SiteKit = siteKit(
             heading: 'What the most-booked appointments cost',
             lead: 'Fees are shown with how long each takes. “From” means the price depends on your hair, and your stylist confirms it before they start.',
             items: menuItems(['Cut and finish', 'Restyle cut', 'Root colour', 'Full colour', 'Balayage or highlights', 'Blow-dry and style']),
-            note: 'The full menu, with children’s cuts, short crops and occasion hair, is on the services page.'
+            note: 'The full menu, with children’s cuts, short crops and occasion hair, is on the services page.',
+            linkLabel: 'See the full menu',
+            link: pageLink('services')
           },
           { variant: { tone: 'muted', layout: 'tight' } }
         ),
         b.place('media.gallery', {
           eyebrow: 'Our work',
-          heading: 'A few recent cuts and colours',
-          lead: 'Different lengths, textures and tones, each shot in the salon.',
+          heading: 'Cuts and colour',
+          lead: 'Different lengths, textures and tones, each with a caption saying what was done.',
           images: [
             { image: sampleImage('salon-work-1'), caption: 'A shoulder-length bob with soft layers', action: 'image' },
             { image: sampleImage('salon-work-4'), caption: 'Natural curls, cut to keep their shape', action: 'image' },
@@ -202,8 +204,7 @@ export const SALON_KIT: SiteKit = siteKit(
             altNote: 'Prefer to talk?',
             altLabel: `Call ${SALON_PHONE}`,
             altLink: telLink
-          },
-          { variant: { tone: 'muted' } }
+          }
         )
       ]),
       kitPage({ key: 'services', title: 'Services and prices', route: '/services/', description: 'Every service at {siteName}, with how long it takes and what it costs.' }, (b) => [
@@ -288,20 +289,19 @@ export const SALON_KIT: SiteKit = siteKit(
             secondaryLabel: '',
             facts: [
               { id: 'fact-1', icon: 'clock', label: 'We reply within one working day' },
-              { id: 'fact-2', icon: 'phone', label: SALON_PHONE }
+              { id: 'fact-2', icon: 'map-pin', label: 'Fenwick Yard, Quay Street' }
             ],
             altNote: 'Prefer to talk?',
             altLabel: `Call ${SALON_PHONE}`,
             altLink: telLink
-          },
-          { variant: { tone: 'muted' } }
+          }
         )
       ]),
-      kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Finished cuts and colour from {siteName}, and the salon itself.' }, (b) => [
+      kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Cuts, colour and styling at {siteName}, and the salon itself.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Gallery',
-          heading: 'Recent cuts, colour and styling',
-          lead: 'Real lengths and textures, each photographed in the salon. Every caption says what was done, so you can ask for something similar.',
+          heading: 'Cuts, colour and styling',
+          lead: 'Different lengths and textures. Every caption says what was done, so you can ask for something similar.',
           actionLabel: REQUEST,
           actionLink: pageLink('book')
         }),
@@ -398,8 +398,7 @@ export const SALON_KIT: SiteKit = siteKit(
             altNote: 'Prefer to talk?',
             altLabel: `Call ${SALON_PHONE}`,
             altLink: telLink
-          },
-          { variant: { tone: 'muted' } }
+          }
         )
       ]),
       kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Ask {siteName} for an appointment.' }, (b) => [
@@ -508,6 +507,7 @@ export const SALON_KIT: SiteKit = siteKit(
         inMenu: true,
         entries: [
           {
+            entryId: 'en_stylistmarisolreyes',
             title: 'Marisol Reyes',
             slug: 'marisol-reyes',
             draft: false,
@@ -529,6 +529,7 @@ export const SALON_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_stylisttomashby',
             title: 'Tom Ashby',
             slug: 'tom-ashby',
             draft: false,
@@ -550,6 +551,7 @@ export const SALON_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_stylistniaokafor',
             title: 'Nia Okafor',
             slug: 'nia-okafor',
             draft: false,
@@ -578,7 +580,14 @@ export const SALON_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        links: [
+          { label: 'Services and prices', link: pageLink('services'), sub: false },
+          { label: 'Stylists', link: collectionLink('stylists'), sub: false },
+          { label: 'Gallery', link: pageLink('gallery'), sub: false },
+          { label: 'Location and hours', link: pageLink('location'), sub: false }
+        ],
         ctaLabel: REQUEST,
+        ctaShortLabel: 'Request',
         ctaLink: pageLink('book'),
         phoneLabel: SALON_PHONE,
         phoneLink: telLink

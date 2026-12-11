@@ -61,9 +61,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               facts: [
                 { icon: 'map-pin', label: 'Private studio in Calder Bridge' },
                 { icon: 'clock', label: '45 or 60 minute sessions' },
-                { icon: 'video', label: 'Studio, outdoors or online' }
+                { icon: 'layers', label: 'Studio, outdoors or online' }
               ],
-              image: sampleImage('trainer-hero')
+              image: sampleImage('trainer-strength')
             },
             { variant: { frame: 'space' } }
           ),
@@ -75,7 +75,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               lead: 'The coaching is the same wherever it happens: a plan written for you, and someone paying attention to how you move.',
               items: [
                 {
-                  image: sampleImage('trainer-strength'),
+                  image: sampleImage('trainer-space'),
                   icon: 'dumbbell',
                   title: 'In the studio',
                   description:
@@ -190,7 +190,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '8 weeks, two sessions a week',
                   format: 'Studio or online',
                   linkLabel: 'Read about Foundations',
-                  link: PROGRAMMES
+                  link: { type: 'entry', target: 'en_progfoundations' }
                 },
                 {
                   icon: 'dumbbell',
@@ -202,7 +202,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '12 weeks, two or three sessions a week',
                   format: 'Studio',
                   linkLabel: 'Read about Strength Block',
-                  link: PROGRAMMES
+                  link: { type: 'entry', target: 'en_progstrengthblock' }
                 },
                 {
                   icon: 'leaf',
@@ -214,7 +214,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: '6 weeks, one session a week',
                   format: 'Outdoors, one to one or in a pair',
                   linkLabel: 'Read about Steady Outdoors',
-                  link: PROGRAMMES
+                  link: { type: 'entry', target: 'en_progsteadyoutdoors' }
                 },
                 {
                   icon: 'video',
@@ -226,7 +226,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
                   duration: 'Rolling, month to month',
                   format: 'Online',
                   linkLabel: 'Read about Online Check-in',
-                  link: PROGRAMMES
+                  link: { type: 'entry', target: 'en_progonlinecheckin' }
                 }
               ]
             },
@@ -897,6 +897,8 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             suits: { type: 'string', label: 'Who it suits', default: '' },
             fee: { type: 'string', label: 'Fee', default: '' },
             feeNote: { type: 'string', label: 'Fee note', default: '' },
+            feeLink: { type: 'link', label: 'Fees link', default: { type: 'none', target: '' } },
+            feeLinkLabel: { type: 'string', label: 'Fees link words', default: '' },
             bookingLink: { type: 'link', label: 'Next step link', default: { type: 'none', target: '' } },
             bookingLabel: { type: 'string', label: 'Next step label', default: '' }
           },
@@ -907,6 +909,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
         archiveLayout: 'service-archive',
         entries: [
           {
+            entryId: 'en_progfoundations',
             title: 'Foundations',
             slug: 'foundations',
             publishedAt: '2026-10-01',
@@ -919,8 +922,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               location: 'Unit 4, Foundry Yard, Calder Bridge, or by video',
               level: 'Beginner, or returning after a break',
               suits: 'People new to strength training, or coming back after a long break',
-              fee: 'Per-session fees are on the Coaching page',
-              feeNote: 'Sessions are paid for in advance',
+              fee: '£55 a session',
+              feeNote: 'For a 60-minute session in the studio; £36 for a 45-minute session online. Sessions are paid for in advance.',
+              feeLink: pageLink('coaching'),
+              feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
               bookingLabel: 'Request a consultation'
             },
@@ -939,6 +944,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_progstrengthblock',
             title: 'Strength Block',
             slug: 'strength-block',
             publishedAt: '2026-10-02',
@@ -951,8 +957,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               location: 'Unit 4, Foundry Yard, Calder Bridge',
               level: 'Some experience of lifting',
               suits: 'People who already train and want a structure to follow',
-              fee: 'Per-session fees are on the Coaching page',
-              feeNote: 'Sessions are paid for in advance',
+              fee: '£55 a session',
+              feeNote: 'For a 60-minute session in the studio; £42 for a 45-minute one. Sessions are paid for in advance.',
+              feeLink: pageLink('coaching'),
+              feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
               bookingLabel: 'Request a consultation'
             },
@@ -971,6 +979,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_progsteadyoutdoors',
             title: 'Steady Outdoors',
             slug: 'steady-outdoors',
             publishedAt: '2026-10-03',
@@ -983,8 +992,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               location: 'A park in Calder Bridge, agreed when we book',
               level: 'All levels',
               suits: 'People who prefer fresh air and simple equipment',
-              fee: 'Per-session fees are on the Coaching page',
-              feeNote: 'Sessions are paid for in advance',
+              fee: '£30 a person',
+              feeNote: 'For a 60-minute session outdoors in a pair. Sessions are paid for in advance.',
+              feeLink: pageLink('coaching'),
+              feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
               bookingLabel: 'Request a consultation'
             },
@@ -1003,6 +1014,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_progonlinecheckin',
             title: 'Online Check-in',
             slug: 'online-check-in',
             publishedAt: '2026-10-04',
@@ -1015,8 +1027,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               location: 'Wherever you train, at home or in a gym',
               level: 'All levels',
               suits: 'Busy schedules, regular travel, or living out of the area',
-              fee: 'Monthly fee is on the Coaching page',
-              feeNote: 'Paid monthly in advance',
+              fee: '£95 a month',
+              feeNote: 'Paid monthly in advance.',
+              feeLink: pageLink('coaching'),
+              feeLinkLabel: 'See all fees',
               bookingLink: pageLink('contact'),
               bookingLabel: 'Request a consultation'
             },
@@ -1050,6 +1064,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           { label: 'FAQs', link: pageLink('faqs'), sub: false }
         ],
         ctaLabel: 'Request a consultation',
+        ctaShortLabel: 'Request',
         ctaLink: pageLink('contact'),
         phoneLabel: PHONE,
         phoneLink: PHONE_LINK

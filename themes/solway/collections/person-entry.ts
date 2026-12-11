@@ -19,15 +19,16 @@ export const PERSON_ENTRY_LAYOUT = collectionLayout(
     kind: 'structured'
   },
   (b) => {
-    const portrait = b.el('portrait', 'figure', { name: 'Portrait', when: entry('featuredImage'), styles: { base: { width: 'fill', maxWidth: '24rem', marginInline: '0', flexShrink: 0 }, desktop: { width: '38%', maxWidth: '26rem' } } }, [
+    const portrait = b.el('portrait', 'figure', { name: 'Portrait', when: entry('featuredImage'), styles: { base: { width: 'fill', maxWidth: '24rem', marginInline: '0', flexShrink: 0 }, phone: { maxWidth: '13rem' }, desktop: { width: '38%', maxWidth: '26rem' } } }, [
+      // On a phone the portrait is a modest 13rem, so the name and role still share the first screen with it.
       b.image('portrait-image', entry('featuredImage'), { name: 'Portrait picture', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.lg') } } })
     ]);
 
-    const details = b.el('details', 'ul', { name: 'Details', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.md'), borderBlockStart: tok('border.default'), borderBlockEnd: tok('border.default'), customCss: 'list-style: none; margin: 0; padding-inline: 0' } } }, [
-      factRow(b, 'focus', 'Areas of focus', 'sparkles', 'field.specialisms'),
-      factRow(b, 'credentials', 'Qualifications', 'badge-check', 'field.credentials'),
-      factRow(b, 'languages', 'Languages', 'message-circle', 'field.languages'),
-      factRow(b, 'where', 'Where they work', 'map-pin', 'field.location')
+    const details = b.el('details', 'ul', { name: 'Details', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.md'), borderBlockStart: tok('border.default'), borderBlockEnd: tok('border.default'), customCss: 'list-style-type: none; margin: 0; padding-inline: 0' } } }, [
+      factRow(b, 'focus', 'Areas of focus', 'sparkles', 'field.specialisms', { prose: true }),
+      factRow(b, 'credentials', 'Qualifications', 'badge-check', 'field.credentials', { prose: true }),
+      factRow(b, 'languages', 'Languages', 'message-circle', 'field.languages', { prose: true }),
+      factRow(b, 'where', 'Where they work', 'map-pin', 'field.location', { prose: true })
     ]);
 
     const text = b.el('text', 'div', { name: 'Introduction and biography', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexGrow: 1, minWidth: '0', ...READING } } }, [

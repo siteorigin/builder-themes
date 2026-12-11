@@ -156,6 +156,23 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Button style",
+			"default": "secondary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"description": "Filled for the page's appointment or enquiry action; outlined for a way to read more, so the filled button always means the next step.",
+			"group": "Action"
 		}
 	},
 	"copyFields": [

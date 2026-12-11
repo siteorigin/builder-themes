@@ -96,6 +96,13 @@
 			"default": "",
 			"group": "Action"
 		},
+		"ctaShortLabel": {
+			"type": "string",
+			"label": "Action label on a phone",
+			"default": "",
+			"group": "Action",
+			"description": "A shorter label for the action in a phone's header bar, such as Request or Book. Without one, a label longer than 18 characters moves into the open menu on a phone."
+		},
 		"ctaLink": {
 			"type": "link",
 			"label": "Action link",
@@ -108,7 +115,7 @@
 		"ctaStyle": {
 			"type": "enum",
 			"label": "Action style",
-			"default": "primary",
+			"default": "secondary",
 			"options": [
 				{
 					"value": "primary",
@@ -307,6 +314,7 @@
 		"siteName",
 		"links.label",
 		"ctaLabel",
+		"ctaShortLabel",
 		"notice",
 		"noticeLabel",
 		"phoneLabel"

@@ -18,6 +18,7 @@
 		showIcons = false,
 		actionLabel = '',
 		actionLink = null,
+		actionStyle = 'secondary',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -76,7 +77,7 @@
 					</ol>
 				{/if}
 				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -187,9 +188,10 @@
 		place-items: center;
 		width: 2.5rem;
 		height: 2.5rem;
-		color: var(--so-color-brand);
-		background: var(--so-color-surface);
-		border: 1px solid var(--so-color-brand);
+		/* The same accent wash as the hero's fact tiles: the steps and the practical strip read as one family. */
+		color: var(--so-color-brand-strong);
+		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		border: 1px solid color-mix(in srgb, var(--so-color-brand) 30%, transparent);
 		border-radius: calc(var(--so-radius-lg) * 4);
 		font-size: var(--so-text-lead-size);
 	}
@@ -228,19 +230,18 @@
 	:where(.steps--tone-inverse) .steps__text {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
-	/* The preparation note: a small tinted line under the step, so "bring" and "allow" are found without reading the
-	   description. */
+	/* The preparation note: a small line set off by a short rule at its start, so "bring" and "allow" are found without
+	   reading the description, and it reads as a note rather than a box. */
 	.steps__note {
 		max-width: 30em;
 		margin-block-start: var(--so-space-xs);
-		padding: var(--so-space-xs) var(--so-space-sm);
+		padding-inline-start: var(--so-space-sm);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		background: color-mix(in srgb, var(--so-color-brand) 9%, transparent);
-		border-radius: var(--so-radius-sm);
+		border-inline-start: 2px solid color-mix(in srgb, var(--so-color-brand) 55%, transparent);
 	}
 	:where(.steps--tone-inverse) .steps__note {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 10%, transparent);
+		border-inline-start-color: color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
 	}
 
 	/* From desktop the steps run in a row, the hairline passing through the markers from one step to the next. Five steps

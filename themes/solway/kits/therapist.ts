@@ -29,7 +29,8 @@ import {
   PHONE_TEXT,
   PRACTITIONER,
   SESSION_LENGTH,
-  areaEntry
+  areaEntry,
+  areaEntryId
 } from './therapist-content';
 
 const NONE = { type: 'none', target: '' };
@@ -58,7 +59,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           facts: [
             { icon: 'map-pin', label: 'Redland, Bristol' },
             { icon: 'clock', label: `${SESSION_LENGTH} per session` },
-            { icon: 'video', label: 'In person or online' }
+            { icon: 'layers', label: 'In person or online' }
           ],
           image: sampleImage('therapist-practitioner')
         }),
@@ -77,10 +78,10 @@ export const THERAPIST_KIT: SiteKit = siteKit(
               duration: '',
               format: '',
               linkLabel: 'Read about this area',
-              link: collectionLink('support')
+              link: { type: 'entry', target: areaEntryId(a) }
             }))
           },
-          { variant: { layout: 'two-columns' } }
+          { variant: { layout: 'list' } }
         ),
         // 3. The practitioner and the way of working, in her own words, beside the room.
         b.place(
@@ -157,7 +158,8 @@ export const THERAPIST_KIT: SiteKit = siteKit(
                       { icon: 'map-pin', label: 'Where', value: `${ADDRESS_ONE_LINE}. A short walk from Redland station; step-free from the street.`, link: NONE },
                       { icon: 'clock', label: 'Sessions', value: `${SESSION_LENGTH}, usually weekly or fortnightly at a regular time.`, link: NONE },
                       { icon: 'banknote', label: 'Fees', value: `${FEE_IN_PERSON} in person, ${FEE_ONLINE} online. The introductory call is free.`, link: pageLink('fees') },
-                      { icon: 'phone', label: 'Call or email', value: `${PHONE_TEXT}, or ${EMAIL_TEXT}`, link: PHONE_LINK }
+                      { icon: 'phone', label: 'Call', value: PHONE_TEXT, link: PHONE_LINK },
+                      { icon: 'mail', label: 'Email', value: EMAIL_TEXT, link: EMAIL_LINK }
                     ]
                   },
                   { variant: { layout: 'grid', tone: 'muted' } }

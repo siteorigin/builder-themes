@@ -26,6 +26,7 @@
 		note = '',
 		actionLabel = '',
 		actionLink = null,
+		actionStyle = 'secondary',
 		variant_tone = 'default',
 		variant_layout = 'week',
 		so_text,
@@ -143,7 +144,7 @@
 			<div class="schedule__footer">
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['schedule__note', so_o?.note]}>{note}</p>{/if}
 				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -165,14 +166,7 @@
 		color: var(--so-color-on-inverse);
 		--schedule-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 		--schedule-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
-		--schedule-card: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 		--schedule-time: var(--so-color-on-inverse);
-	}
-	:where(.schedule--tone-default) {
-		--schedule-card: var(--so-color-surface);
-	}
-	:where(.schedule--tone-muted) {
-		--schedule-card: var(--so-color-surface);
 	}
 
 	.schedule {
@@ -252,8 +246,11 @@
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--schedule-rule);
 	}
+	/* The time at the small size, so the class name beside it leads the row. */
 	.schedule__time {
 		color: var(--schedule-time);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-button-weight);
 		font-variant-numeric: tabular-nums;
 	}
@@ -278,12 +275,14 @@
 	.schedule__tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: var(--so-space-xs);
 	}
+	.schedule__tag:where(:not(:last-child))::after {
+		content: '\00B7';
+		margin-inline: 0.4em;
+	}
+	/* Level and format as plain words run together ("Beginner · Mat"), not boxes: quieter than the class name, and
+	   never wrapping one box under another. */
 	.schedule__tag {
-		padding: 2px var(--so-space-xs);
-		border: 1px solid var(--schedule-rule);
-		border-radius: var(--so-radius-sm);
 		color: var(--schedule-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -332,30 +331,27 @@
 			margin-block-start: 0;
 		}
 
-		/* The week: one column for each day, its sessions as cards under the day's name. */
+		/* The week: one column for each day, its sessions under the day's name. */
 		:where(.schedule--layout-week) .schedule__days {
 			grid-template-columns: repeat(var(--schedule-days, 7), minmax(0, 1fr));
-			column-gap: var(--so-space-sm);
+			column-gap: var(--so-space-md);
 			align-items: start;
 		}
+		/* Each day a column of hairline-ruled sessions under its name, as a printed timetable sets them: no boxes. */
 		:where(.schedule--layout-week) .schedule__items {
 			display: grid;
-			gap: var(--so-space-sm);
+			gap: 0;
 			border-block-start: 0;
 		}
 		:where(.schedule--layout-week) .schedule__item {
-			gap: var(--so-space-xs);
-			padding: var(--so-space-sm);
-			border: 1px solid var(--schedule-rule);
-			border-radius: var(--so-radius-md);
-			background-color: var(--schedule-card);
-		}
-		:where(.schedule--layout-week) .schedule__time {
-			font-size: var(--so-text-small-size);
+			gap: var(--so-space-2xs);
+			padding-block: var(--so-space-sm);
+			padding-inline: 0;
+			border-block-end: 1px solid var(--schedule-rule);
 		}
 		:where(.schedule--layout-week) .schedule__day-heading {
 			padding-block-end: var(--so-space-xs);
-			border-block-end: 2px solid var(--schedule-time);
+			border-block-end: 1px solid var(--schedule-time);
 			font-size: var(--so-text-lead-size);
 		}
 	}

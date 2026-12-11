@@ -244,7 +244,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               lead: 'Five classes, on the mat and on the reformer. Each says who it suits, how long it is and what level it expects, in words.',
               suitsLabel: 'Who it suits',
               items: classRows()
-            }),
+            }, { variant: { layout: 'list' } }),
             'items',
             {
               query: classQuery,
@@ -335,7 +335,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             'layout.section',
             {},
             {
-              variant: { spacing: 'compact' },
+              variant: { tone: 'muted', spacing: 'compact' },
               slots: { content: [b.place('block.facts', { heading: 'The practical details', items: FIRST_CLASS_FACTS }, { variant: { layout: 'grid' } })] }
             }
           );
@@ -376,6 +376,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             items: sessionRows(),
             note: 'This timetable is for information and does not show whether a class has space. To book a place, enquire through the studio and we will confirm it with you.',
             actionLabel: 'Enquire about classes',
+            actionStyle: 'primary',
             actionLink: pageLink('book')
           }),
           'items',
@@ -434,7 +435,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             ],
             points: [],
             image: sampleImage('studio-reformer'),
-            actionLabel: 'Enquire about classes',
+            actionLabel: 'Ask which to try',
             actionLink: pageLink('book'),
             linkLabel: ''
           },
@@ -644,6 +645,8 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             practitioner: { type: 'reference', label: 'Taught by', collection: INSTRUCTORS, multiple: true, default: [] },
             fee: { type: 'string', label: 'Fee for one class', default: '' },
             feeNote: { type: 'string', label: 'Fee note', default: 'per class' },
+            feeLink: { type: 'link', label: 'Fees link', default: { type: 'none', target: '' } },
+            feeLinkLabel: { type: 'string', label: 'Fees link words', default: '' },
             bookingLink: { type: 'link', label: 'Next step', default: { type: 'page', target: '@page:book' } },
             bookingLabel: { type: 'string', label: 'Next step words', default: 'Enquire about this class' },
             linkText: { type: 'string', label: 'Link text on lists', default: 'About this class' }
@@ -671,7 +674,10 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             bring: c.bring,
             practitioner: c.instructors,
             fee: c.fee,
-            feeNote: c.feeQualifier
+            feeNote: c.feeQualifier,
+            // The trial price is named where it applies, so a beginner can tell it from the drop-in fee.
+            feeLink: pageLink('pricing'),
+            feeLinkLabel: c.level === 'Beginner' ? `First class ${PASS_LIST[0].price}: see passes` : 'See passes and memberships'
           },
           body: c.body.join('\n\n')
         })))
@@ -766,6 +772,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           { label: 'Pricing', link: pageLink('pricing'), sub: false }
         ],
         ctaLabel: 'Enquire about classes',
+        ctaShortLabel: 'Enquire',
         ctaLink: pageLink('book'),
         phoneLabel: PHONE_TEXT,
         phoneLink: PHONE_LINK

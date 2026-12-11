@@ -182,8 +182,13 @@ export const AREAS: Area[] = [
   }
 ];
 
+/** The ID an area's entry is created with. */
+export const areaEntryId = (a: Area) => `en_support${a.slug.replace(/[^a-z0-9]/g, '').slice(0, 24)}`;
+
 /** An area as the entry operation that creates it. */
 export const areaEntry = (a: Area, index: number) => ({
+  // Named, so the home page's cards can link straight to each area (a kit cannot yet link to an entry by its slug).
+  entryId: areaEntryId(a),
   title: a.title,
   slug: a.slug,
   publishedAt: `2026-11-0${index + 1}`,

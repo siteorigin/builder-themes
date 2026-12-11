@@ -113,18 +113,22 @@
 	.facts__row:where(:last-child) {
 		padding-block-end: 0;
 	}
+	/* The icon on the theme's accent-washed tile, as in the hero's practical strip: the same mark wherever practical
+	   facts are listed. */
 	.facts__icon {
 		display: flex;
 		flex: none;
 		align-items: center;
 		justify-content: center;
-		width: 1.5rem;
-		height: 1.5rem;
-		margin-block-start: calc(var(--so-space-xs) / 2);
-		color: var(--so-color-brand);
-		font-size: 1.25em;
+		width: 2.25rem;
+		height: 2.25rem;
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		color: var(--so-color-brand-strong);
+		font-size: 1.1em;
 	}
 	:where(.facts--tone-inverse) .facts__icon {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
 		color: var(--so-color-accent);
 	}
 	.facts__text {
@@ -162,6 +166,10 @@
 		:where(.facts--layout-grid) .facts__row {
 			padding-block: 0;
 			border-block-start: 0;
+		}
+		/* An odd last fact takes the whole row rather than leaving half of it empty. */
+		:where(.facts--layout-grid) .facts__row:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

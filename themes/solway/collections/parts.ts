@@ -27,14 +27,20 @@ const LABEL = { textStyle: tok('text.small'), color: tok('color.muted') };
  * One line of a panel of facts: a line icon, a visible label and the entry's value, shown only while the entry has it.
  * `field` is the binding read; `rich` for a field that is rich text (a reference's linked titles).
  */
-export function factRow(b: ContentBuilder, id: string, label: string, icon: string, field: string, opts: { rich?: boolean; gate?: string } = {}): string {
+export function factRow(b: ContentBuilder, id: string, label: string, icon: string, field: string, opts: { rich?: boolean; gate?: string; prose?: boolean } = {}): string {
   const value = opts.rich
     ? b.rich(`${id}-value`, entry(field), { name: label })
     : b.text(`${id}-value`, 'span', entry(field), { name: label });
   return b.el(id, 'li', { name: label, when: entry(opts.gate ?? field), styles: { base: { layout: 'row', align: 'start', gap: tok('space.sm') } } }, [
-    b.icon(`${id}-icon`, icon, { name: `${label} icon`, styles: { base: { color: tok('color.brand'), flexShrink: 0, marginBlockStart: tok('space.2xs') } } }),
-    b.el(`${id}-text`, 'div', { name: label, styles: { base: { layout: 'stack', gap: '0', minWidth: '0' } } }, [
-      b.text(`${id}-label`, 'span', label, { name: `${label} label`, styles: { base: LABEL } }),
+    // On the accent-washed tile the practical strip and the facts panels use: one mark for practical facts.
+    b.icon(`${id}-icon`, icon, { name: `${label} icon`, styles: { base: { color: tok('color.brand-strong'), flexShrink: 0, radius: tok('radius.sm'), customCss: 'width: 1.9em; height: 1.9em; padding: 0.45em; background-color: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface))' } } }),
+    // On a phone and a tablet a short fact's label and value share a line (the value wraps under itself), so a panel of
+    // six facts is six lines, not twelve; a sentence-long fact (`prose`) and every fact in the narrow desktop panel keep
+    // the label above, so the value has the whole width.
+    b.el(`${id}-text`, 'div', { name: label, styles: opts.prose
+      ? { base: { layout: 'stack', gap: '0', minWidth: '0', flexGrow: 1 } }
+      : { base: { layout: 'row', align: 'baseline', gap: tok('space.sm'), minWidth: '0', flexGrow: 1 }, desktop: { layout: 'stack', gap: '0' } } }, [
+      b.text(`${id}-label`, 'span', label, { name: `${label} label`, styles: opts.prose ? { base: LABEL } : { base: { ...LABEL, width: '5.25rem', flexShrink: 0 }, desktop: { width: 'auto' } } }),
       value
     ])
   ]);
@@ -44,10 +50,10 @@ export function factRow(b: ContentBuilder, id: string, label: string, icon: stri
  * The one next step of a page: the entry's own booking link and its words when it has them, else a link to the kit's
  * Contact page worded as an enquiry (a site without that page gets neither the link nor its words).
  */
-export function nextStep(b: ContentBuilder, id: string, enquiry: LinkValue, fallbackLabel: string): string[] {
+export function nextStep(b: ContentBuilder, id: string, enquiry: LinkValue, fallbackLabel: string, appearance: 'primary' | 'secondary' = 'primary'): string[] {
   return [
-    b.link(`${id}-own`, entry('field.bookingLink'), entry('field.bookingLabel'), 'primary', { name: 'Booking link', when: entry('field.bookingLink') }),
-    b.link(`${id}-enquiry`, enquiry, fallbackLabel, 'primary', { name: 'Enquiry link', unless: entry('field.bookingLink') })
+    b.link(`${id}-own`, entry('field.bookingLink'), entry('field.bookingLabel'), appearance, { name: 'Booking link', when: entry('field.bookingLink') }),
+    b.link(`${id}-enquiry`, enquiry, fallbackLabel, appearance, { name: 'Enquiry link', unless: entry('field.bookingLink') })
   ];
 }
 

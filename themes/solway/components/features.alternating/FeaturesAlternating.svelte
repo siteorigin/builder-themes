@@ -73,7 +73,7 @@
 									{#if has(item.duration) || has(item.format)}
 										<ul class="alternating__facts">
 											{#if has(item.duration)}<li class="alternating__fact"><SoIcon name="clock" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)}>{@render prose(item.duration)}</span></li>{/if}
-											{#if has(item.format)}<li class="alternating__fact"><SoIcon name="map-pin" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)}>{@render prose(item.format)}</span></li>{/if}
+											{#if has(item.format)}<li class="alternating__fact"><SoIcon name="layers" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)}>{@render prose(item.format)}</span></li>{/if}
 										</ul>
 									{/if}
 								</div>
@@ -254,13 +254,17 @@
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
-	.alternating__suits {
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-	}
+	/* Who it suits, the same everywhere Solway lists services: a small label in the brand colour over the words at
+	   reading size, as weighty as the description above it, since it is what tells one service from the next. */
 	.alternating__suits-label {
 		display: block;
+		color: var(--so-color-brand);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.alternating--tone-inverse) .alternating__suits-label {
+		color: var(--so-color-accent);
 	}
 	.alternating__facts {
 		display: flex;

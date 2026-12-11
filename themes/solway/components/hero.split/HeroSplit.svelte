@@ -207,22 +207,57 @@
 	}
 	.hero__fact {
 		display: flex;
-		align-items: flex-start;
-		gap: var(--so-space-xs);
+		align-items: center;
+		gap: var(--so-space-sm);
 		min-width: 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 	}
-	/* The icon sits in a box one line tall, so it stays level with the first line when a fact's words wrap. */
+	/* Solway's mark: each fact's icon on a small softly squared tile washed with the accent, the one place the warm
+	   accent meets a light ground. The tile is the same on every kit, so the strip reads as facts, not a caption. */
 	:where(.hero__fact) :global(.hero__fact-icon) {
 		flex: none;
-		width: 1.35em;
-		height: 1lh;
-		color: var(--so-color-brand);
+		box-sizing: content-box;
+		width: 1.15em;
+		height: 1.15em;
+		padding: 0.45em;
+		border-radius: var(--so-radius-sm);
+		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
+		color: var(--so-color-brand-strong);
 	}
 	:where(.hero--tone-inverse) :global(.hero__fact-icon) {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
 		color: var(--so-color-accent);
+	}
+
+	/* The inline strip is one object with the actions above it: a softly squared group washed with the accent, the
+	   facts inside it on white tiles, so the terms of a visit read as part of the call to act, not a caption after it. */
+	:where(.hero--facts-inline) .hero__facts {
+		margin-block-start: var(--so-space-lg);
+		padding: var(--so-space-md);
+		border-block-start: 0;
+		border-radius: var(--so-radius-md);
+		background: color-mix(in srgb, var(--so-color-accent) 26%, transparent);
+	}
+	:where(.hero--facts-inline) :global(.hero__fact-icon) {
+		background: var(--so-color-surface);
+	}
+	:where(.hero--facts-inline.hero--tone-inverse) .hero__facts {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	:where(.hero--facts-inline.hero--tone-inverse) :global(.hero__fact-icon) {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
+	}
+
+	/* From a tablet up the strip is a row of equal columns, a fact's words wrapping inside its own column, so three
+	   facts always sit three across rather than two and a stranded third. */
+	@media (min-width: 768px) {
+		:where(.hero:not(.hero--facts-row)) .hero__facts {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+			column-gap: var(--so-space-md);
+		}
 	}
 
 	/* The bordered row: the facts as one object of equal cells, a hairline between them. Stacked as rows on a phone. */
@@ -344,8 +379,10 @@
 			grid-column: var(--hero-line) / -1;
 			aspect-ratio: 4 / 5;
 		}
+		/* A space (a room, a session) is 5:4 beside the copy: tall enough to hold its own against the words and the
+		   facts, and still wide enough that a 3:2 scene of two people keeps them both in the frame. */
 		:where(.hero--frame-space) .hero__figure {
-			aspect-ratio: 3 / 2;
+			aspect-ratio: 5 / 4;
 		}
 		:where(.hero--layout-media-start) .hero__content {
 			grid-column: var(--hero-line) / -1;

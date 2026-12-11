@@ -4,7 +4,7 @@
  * spacing and structure are the theme's in all three, so a page keeps its hierarchy when its look is changed.
  *
  * - Sage Practice is the theme's own look (its tokens in tokens.ts), listed so a project on another look can go back.
- * - Clear Clinic: cooler neutral surfaces and a deep blue-green brand for clinical practices.
+ * - Clear Clinic: near-white surfaces, cool grey-blue tints and a deep petrol-blue brand for clinical practices.
  * - Warm Studio: warm sand grounds and a clay brand with a restrained peach accent, for studios and salons.
  *
  * Applying a variation sets its tokens over the site's current values, so each is completed below with Solway's own
@@ -33,21 +33,21 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'clear-clinic',
     name: 'Clear Clinic',
-    description: 'Cool, clean grounds with a deep blue-green brand: practical facts read first, for physiotherapy and dental practices.',
+    description: 'Near-white grounds, cool grey-blue tints and a deep petrol-blue brand: practical facts read first, for physiotherapy and dental practices.',
     tags: ['clinical', 'cool', 'blue', 'clean', 'physiotherapy', 'dental'],
     tokens: {
-      'color.background': '#f3f6f8',
+      'color.background': '#f7f9fb',
       'color.surface': '#ffffff',
-      'color.surface-alt': '#e3ebef',
-      'color.text': '#1f3340',
-      'color.muted': '#4a5f6d',
-      'color.brand': '#1d5c68',
-      'color.brand-strong': '#154651',
-      'color.inverse': '#16323b',
-      'color.on-inverse': '#eef4f6',
-      'color.accent': '#bfd6dd',
-      'color.border': '#c6d3da',
-      ...shadows('31 51 64')
+      'color.surface-alt': '#e6edf3',
+      'color.text': '#1c2d3a',
+      'color.muted': '#4a5c6b',
+      'color.brand': '#1b5675',
+      'color.brand-strong': '#143f57',
+      'color.inverse': '#132d3d',
+      'color.on-inverse': '#eef3f8',
+      'color.accent': '#b4cfe2',
+      'color.border': '#ccd7e0',
+      ...shadows('28 45 58')
     }
   }),
   styleVariation({

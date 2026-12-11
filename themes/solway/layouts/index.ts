@@ -108,12 +108,13 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
       body: ['Come as you are. The teacher will say hello before the class begins, show you where everything is and offer a simpler or a stronger version of each movement, so you can find your own level.'],
       points: [{ text: 'No experience needed for beginner classes' }, { text: 'Mats and props are ready for you' }, { text: 'Small groups, so everyone gets attention' }],
       actionLabel: 'Ask about a first class',
+      actionStyle: 'primary',
       actionLink: pageLink('contact'),
       linkLabel: '',
       image: sampleImage('studio-mat')
     }, { variant: { layout: 'media-end', tone: 'muted' } }),
     b.place('features.grid', { eyebrow: '', heading: 'Our classes', lead: 'Each class says what it is, who it suits and how long it lasts.', items: studioClasses() }),
-    b.place('content.schedule', { actionLabel: 'Ask about booking', actionLink: pageLink('contact') }, muted),
+    b.place('content.schedule', { actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }, muted),
     b.place('team.grid', { eyebrow: '', heading: 'Your teachers', people: studioTeam() }),
     b.place('pricing.plans', { eyebrow: '', plans: passes }, muted),
     b.place('cta.banner', { ...enquiryLinks, primaryLabel: 'Ask about classes', eyebrow: 'Come and try one', heading: 'Ask us anything before your first class', lead: 'Tell us what you have done before, if anything, and we will suggest a class to start with.', secondaryLabel: '' })
@@ -173,7 +174,7 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
   }),
   pageLayout({ id: 'timetable', name: 'Timetable', description: 'The week of classes as an informational timetable (a day-by-day list on a phone), how booking works, and the passes. It shows no places left: booking happens where the studio takes it.', category: 'services', tags: ['timetable', 'schedule', 'classes', 'week', 'sessions'] }, (b) => [
     intro(b),
-    b.place('content.schedule', { eyebrow: '', actionLabel: 'Ask about booking', actionLink: pageLink('contact') }),
+    b.place('content.schedule', { eyebrow: '', actionLabel: 'Ask about booking', actionLink: pageLink('contact'), actionStyle: 'primary' }),
     b.place('pricing.plans', { eyebrow: '', plans: passes }, muted),
     b.place('faq.list', { eyebrow: '', heading: 'Questions about classes' }),
     b.place('cta.banner', { ...enquiryLinks, primaryLabel: 'Ask about classes', secondaryLabel: '' }, muted)

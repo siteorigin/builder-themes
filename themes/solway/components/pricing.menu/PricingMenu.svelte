@@ -19,6 +19,8 @@
 		lead = 'What each appointment costs, how long it lasts and how to book it.',
 		items,
 		note = '',
+		linkLabel = '',
+		link = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -120,6 +122,7 @@
 			</div>
 		{/if}
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
+		{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['menu__more', so_o?.more]}>{linkLabel}</SoLink>{/if}
 	</div>
 </section>
 
@@ -205,6 +208,24 @@
 		}
 		:where(.menu--layout-default) .menu__category {
 			padding-block-start: var(--so-space-md);
+		}
+		/* The short list: the intro beside it rather than above, so the list keeps a hand's width of leader and the
+		   section is one balanced band, not a heading over a line running the whole screen. */
+		:where(.menu--layout-tight) .menu__inner:where(:has(> .menu__intro)) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		:where(.menu--layout-tight .menu__inner:has(> .menu__intro)) > .menu__intro {
+			grid-row: 1 / span 2;
+			margin-block-end: 0;
+		}
+		:where(.menu--layout-tight .menu__inner:has(> .menu__intro)) > :is(.menu__groups, .menu__note) {
+			grid-column: 2;
+		}
+		:where(.menu--layout-tight .menu__inner:has(> .menu__intro)) > :global(.menu__more) {
+			grid-column: 2;
 		}
 		:where(.menu--layout-columns) .menu__groups {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -327,6 +348,14 @@
 		color: var(--menu-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+	}
+	/* The text link under the list: a 44px target, left-aligned with the note above it. */
+	:global(.menu__more) {
+		display: inline-flex;
+		align-items: center;
+		justify-self: start;
+		min-height: 2.75rem;
+		margin-block-start: var(--so-space-xs);
 	}
 
 	/*

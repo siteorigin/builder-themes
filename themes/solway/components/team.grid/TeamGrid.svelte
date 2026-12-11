@@ -270,6 +270,23 @@
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 4px;
 	}
+	/* On a narrow phone each person is a row, a small portrait beside the name, so three people are not three screens. */
+	@media (max-width: 479.98px) {
+		:where(.team--layout-default) .team__grid {
+			gap: var(--so-space-lg);
+		}
+		:where(.team--layout-default) .team__member {
+			flex-direction: row;
+			align-items: start;
+		}
+		:where(.team--layout-default) .team__figure {
+			flex: 0 0 6.5rem;
+		}
+		:where(.team--layout-default) .team__details {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+	}
 	@media (hover: hover) {
 		:where(.team__member:hover) :global(.team__link) {
 			color: var(--so-color-brand);

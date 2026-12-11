@@ -241,6 +241,20 @@
 			"multiline": true,
 			"description": "A short line under the services, such as cancellation notice, what a qualifier means or how to ask about costs.",
 			"sampleDefault": true
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"description": "A text link under the list, such as to the full menu on another page."
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [
@@ -248,6 +262,7 @@
 		"heading",
 		"lead",
 		"note",
+		"linkLabel",
 		"items.name",
 		"items.price",
 		"items.description",
@@ -345,6 +360,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"more": {
+			"nodeId": "more",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"duration": {

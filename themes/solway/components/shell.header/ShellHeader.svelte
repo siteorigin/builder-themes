@@ -6,9 +6,11 @@
 	 * page, an optional telephone link (the practice's number, an icon alone on a narrow screen) and the one
 	 * appointment action.
 	 *
-	 * The action is not in the phone menu: it stays in the bar beside the menu button, so booking is one touch from
-	 * anywhere (and a long label takes a row of its own under the brand instead of crowding it). The menu holds the
-	 * links alone. Every target is 44px. The ground is solid and the header rests on a hairline, never a shadow.
+	 * The action is an outlined button by default, so the page's own appointment button (the hero's, a panel's) is the
+	 * one filled action on the screen. A short label stays in the phone bar beside the menu button, one touch from
+	 * anywhere. A long one would need a row of its own and push a second full-width button above the hero's, so on a
+	 * phone it closes the open menu instead. The call link stays in the bar at every width. Every target is 44px. The
+	 * ground is solid and the header rests on a hairline, never a shadow.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -38,8 +40,9 @@
 		logoSize = 'medium',
 		links = [],
 		ctaLabel = '',
+		ctaShortLabel = '',
 		ctaLink = null,
-		ctaStyle = 'primary',
+		ctaStyle = 'secondary',
 		phoneLabel = '',
 		phoneLink = null,
 		showSearch = false,
@@ -104,8 +107,11 @@
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
 	// The telephone link needs a number to read and somewhere to go; a number with no link would be a dead end.
 	const phoneShown = $derived(has(phoneLabel) && !!phoneLink?.href);
-	// A long label is given a row of its own on a phone, so it never crowds the brand and the menu button.
-	const ctaLong = $derived(ctaShown && ctaLabel.trim().length > 18);
+	// On a phone the bar can carry a shorter label of the same action ("Request"); its full label stays the link's name.
+	const ctaShort = $derived(ctaShown && has(ctaShortLabel));
+	// A long label with no short one moves into the open menu on a phone, so it never crowds the brand or takes a row
+	// of its own.
+	const ctaLong = $derived(ctaShown && (ctaShort ? ctaShortLabel : ctaLabel).trim().length > 18);
 	// Only a header with links has a menu: a button that opens nothing is left out. The action stays out in the bar.
 	const hasMenu = $derived(groups.length > 0);
 
@@ -357,7 +363,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', ctaLong && 'so-header--cta-long', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', ctaLong && 'so-header--cta-long', ctaShort && 'so-header--cta-short', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -434,13 +440,27 @@
 			</SoLink>
 		{/if}
 		{#if ctaShown}
-			<SoLink
-				data-so-text={so_text?.('ctaLabel')}
-				link={ctaLink}
-				appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
-				data-siteorigin-event={ctaLink.event}
-				class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
-			>
+			{#if ctaShort}
+				<SoLink
+					link={ctaLink}
+					appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+					data-siteorigin-event={ctaLink.event}
+					class={['so-header__cta', so_o?.action]}
+					><span data-so-text={so_text?.('ctaLabel')} class="so-header__cta-full">{ctaLabel}</span><span
+						data-so-text={so_text?.('ctaShortLabel')}
+						class="so-header__cta-short"
+						aria-hidden="true">{ctaShortLabel}</span
+					></SoLink
+				>
+			{:else}
+				<SoLink
+					data-so-text={so_text?.('ctaLabel')}
+					link={ctaLink}
+					appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+					data-siteorigin-event={ctaLink.event}
+					class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
+				>
+			{/if}
 		{/if}
 	</div>
 </header>
@@ -633,13 +653,6 @@
 		font-size: var(--so-text-small-size);
 		white-space: nowrap;
 	}
-	/* A long label takes a row of its own on a phone, just under the brand row. */
-	:where(.so-header--cta-long) :global(.so-header__cta) {
-		order: 4;
-		flex: 1 0 100%;
-		margin-block-end: var(--so-space-sm);
-		white-space: normal;
-	}
 
 	/* The menu button: a fingertip square with three bars, its word (read aloud) not drawn, the browser's marker gone. */
 	.so-header__menu {
@@ -772,6 +785,10 @@
 		color: var(--header-quiet);
 	}
 
+	/* The action's short label is the phone bar's alone. */
+	.so-header__cta-short {
+		display: none;
+	}
 	@media (max-width: 767.98px) {
 		/* With the menu shut, its links are not in the row at all. */
 		.so-header__nav:where(.so-header__inner:has(> .so-header__menu:not([open])) > *) {
@@ -788,16 +805,28 @@
 		.so-header__menu {
 			order: 4;
 		}
-		/* A long label: the menu button comes up beside the brand and the action drops to a row of its own. */
-		.so-header__menu:where(.so-header--cta-long .so-header__menu) {
-			order: 3;
+		/* A long label: out of the bar, and a full-width button closing the open menu, after the links as it is in the
+		   source, so the eye and the keyboard meet it in the same place. */
+		:where(.so-header--cta-long .so-header__inner) > :global(.so-header__cta) {
+			order: 10;
+			flex: 1 0 100%;
+			margin-block: var(--so-space-sm) var(--so-space-xs);
+			white-space: normal;
 		}
-	}
-
-	/* The narrowest phones keep the bar to the brand, the action and the menu: the number is in the page and the footer. */
-	@media (max-width: 479.98px) {
-		:where(.so-header__inner) :global(.so-header__phone) {
+		:where(.so-header--cta-long .so-header__inner:has(> .so-header__menu:not([open]))) > :global(.so-header__cta) {
 			display: none;
+		}
+		/* A short label: the bar shows it, and the full label stays in the link for a screen reader. */
+		.so-header__cta-full {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		.so-header__cta-short {
+			display: inline;
 		}
 	}
 

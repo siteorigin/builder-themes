@@ -19,6 +19,7 @@
 		image = { src: null, alt: '' },
 		actionLabel = '',
 		actionLink = null,
+		actionStyle = 'secondary',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
@@ -67,7 +68,7 @@
 			{#if has(actionLabel) || has(linkLabel)}
 				<div class={['media__actions', so_o?.actions]}>
 					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
 					{/if}
 					{#if has(linkLabel)}
 						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>

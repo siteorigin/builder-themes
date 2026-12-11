@@ -22,6 +22,7 @@
 		directionsLink = null,
 		actionLabel = '',
 		actionLink = null,
+		actionStyle = 'secondary',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -57,7 +58,7 @@
 					</div>
 				{/if}
 				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -229,10 +230,12 @@
 	.contact__rows {
 		border-block-start: 1px solid var(--sx-rule);
 	}
+	/* Day and times keep their sides on every row: a long day wraps within its own column, so the times stay one
+	   right-aligned column down the list. */
 	.contact__row {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
 		gap: var(--so-space-xs) var(--so-space-md);
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--sx-rule);
@@ -242,8 +245,10 @@
 		font-weight: var(--so-text-button-weight);
 	}
 	.contact__time {
+		margin: 0;
 		color: var(--sx-quiet);
 		text-align: end;
+		white-space: nowrap;
 	}
 	:global(.contact__directions) {
 		display: inline-flex;

@@ -32,6 +32,7 @@ the fields it fills. Field names are the collection's own `fields` keys: a layou
 | `field.practitioner` | reference to the people collection (several allowed) | "With": the names, linked to their pages |
 | `field.fee` | string | "Fee": owner-supplied text such as "From 65 per session" (never seeded as a claim) |
 | `field.feeNote` | string | the qualifier beside the fee: "Paid at the end of the session" |
+| `field.feeLink` / `field.feeLinkLabel` | link / string | a text link under the fee to where the fees are listed ("See the fees list"); shown only with its words |
 | `field.bookingLink` | link | the one next step. Absent: a link to the kit's Contact page |
 | `field.bookingLabel` | string | its words (only shown with `bookingLink`): "Book this class", "Request an appointment" |
 

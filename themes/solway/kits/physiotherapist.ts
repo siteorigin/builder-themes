@@ -39,7 +39,7 @@ const FEE_ROWS = [
     name: 'Initial assessment',
     description: 'Your first appointment: we talk through what has been happening, look at how you move and agree a plan together.',
     duration: '45 min',
-    qualifier: 'per appointment',
+    qualifier: '',
     price: '£65',
     tags: ''
   },
@@ -48,7 +48,7 @@ const FEE_ROWS = [
     name: 'Follow-up appointment',
     description: 'A regular appointment with the same physiotherapist: treatment, exercises and a check on how things are going.',
     duration: '30 min',
-    qualifier: 'per appointment',
+    qualifier: '',
     price: '£50',
     tags: ''
   },
@@ -57,7 +57,7 @@ const FEE_ROWS = [
     name: 'Extended follow-up',
     description: 'More time when there is a lot to cover, for example a new exercise programme or more than one area.',
     duration: '45 min',
-    qualifier: 'per appointment',
+    qualifier: '',
     price: '£62',
     tags: ''
   },
@@ -66,7 +66,7 @@ const FEE_ROWS = [
     name: 'Online follow-up',
     description: 'A video call to review your exercises and plan. First appointments are in the clinic, so we can see how you move.',
     duration: '30 min',
-    qualifier: 'per appointment',
+    qualifier: '',
     price: '£45',
     tags: 'Video call'
   }
@@ -149,7 +149,8 @@ const SERVICES = [
     who: ID.helen,
     image: 'physio-hero',
     suits: 'Adults with back or neck pain, whether it came on suddenly or has been there a while.',
-    duration: '45 minutes, then 30',
+    duration: '45 min first visit, 30 min follow-ups',
+    followUps: [1],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'Pain or stiffness in the back or neck, including pain that comes with long hours at a desk, a car or a bench.',
     description: 'Physiotherapy for back and neck pain and stiffness at Move Well Practice, with the same physiotherapist each visit.',
@@ -169,7 +170,8 @@ const SERVICES = [
     who: ID.tomas,
     image: 'physio-treatment',
     suits: 'Adults with a sore shoulder, knee, hip, ankle or elbow, from a strain, a fall or day-to-day wear.',
-    duration: '45 minutes, then 30',
+    duration: '45 min first visit, 30 min follow-ups',
+    followUps: [1],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'A shoulder, knee, hip, ankle or elbow that has become painful or stopped moving as freely as it should.',
     description: 'Physiotherapy for joint and muscle injuries at Move Well Practice: assessment, treatment and exercises.',
@@ -189,7 +191,8 @@ const SERVICES = [
     who: ID.meera,
     image: 'physio-exercise',
     suits: 'Adults of any age who want to feel stronger and steadier, including older adults.',
-    duration: '45 minutes, then 30',
+    duration: '45 min first visit, 30 min follow-ups',
+    followUps: [1],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'Supported, practical exercise for people who want to feel stronger and steadier on their feet.',
     description: 'Strength, balance and mobility physiotherapy at Move Well Practice: practical exercise guidance one to one.',
@@ -209,7 +212,8 @@ const SERVICES = [
     who: ID.meera,
     image: 'physio-treatment',
     suits: 'Adults who are getting moving again after an operation, a hospital stay or a long spell of being unwell.',
-    duration: '45 minutes, then 45 or 30',
+    duration: '45 min first visit, 30 or 45 min follow-ups',
+    followUps: [1, 2],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'Steady, supported exercise after an operation or an illness, built around what you need to do at home.',
     description: 'Rehabilitation physiotherapy after surgery or illness at Move Well Practice, with a plan built around daily life.',
@@ -229,7 +233,8 @@ const SERVICES = [
     who: ID.helen,
     image: 'physio-hero',
     suits: 'Adults living with pain that has lasted for months, or with a long-term condition that affects movement.',
-    duration: '45 minutes, then 45',
+    duration: '45 min first visit, 45 min follow-ups',
+    followUps: [2],
     format: 'In the clinic, with online follow-ups',
     excerpt: 'Time to talk through pain that has lasted, and to find gentle ways of moving that you can keep up.',
     description: 'Physiotherapy for persistent pain and long-term conditions at Move Well Practice: unhurried appointments and a plan you can keep up.',
@@ -308,6 +313,8 @@ const services: KitCollection = {
       },
       fee: { type: 'string', label: 'Fee', default: '' },
       feeNote: { type: 'string', label: 'Fee note', default: '' },
+      feeLink: { type: 'link', label: 'Fees link', default: { type: 'none', target: '' } },
+      feeLinkLabel: { type: 'string', label: 'Fees link label', default: '' },
       bookingLink: { type: 'link', label: 'Next step', default: { type: 'none', target: '' } },
       bookingLabel: { type: 'string', label: 'Next step label', default: '' }
     }
@@ -330,7 +337,9 @@ const services: KitCollection = {
         location: CLINIC,
         practitioner: s.who,
         fee: `${FEE_ROWS[0].price} first appointment`,
-        feeNote: `Then ${FEE_ROWS[1].price} for a ${FEE_ROWS[1].duration.replace(' min', '-minute')} follow-up, paid on the day. Fees are the same whichever physiotherapist you see.`,
+        feeNote: `Then ${s.followUps.map((r) => `${FEE_ROWS[r].price} for a ${FEE_ROWS[r].duration.replace(' min', '-minute')}`).join(' or ')} follow-up, paid on the day. Fees are the same whichever physiotherapist you see.`,
+        feeLink: pageLink('fees'),
+        feeLinkLabel: 'See all fees',
         bookingLink: REQUEST_LINK,
         bookingLabel: REQUEST
       },
@@ -473,14 +482,14 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'Find the kind of help you need',
-          lead: 'Every service starts with a first appointment where we listen, look at how you move and explain what we find. These are the main reasons people come.',
+          lead: 'Every service starts with a 45-minute first appointment in the clinic, where we listen, look at how you move and explain what we find. Follow-ups can be in the clinic or online. These are the main reasons people come.',
           items: SERVICES.map((s) => ({
             icon: s.icon,
             title: s.title,
             description: s.excerpt,
             suits: s.suits,
-            duration: s.duration,
-            format: s.format,
+            duration: '',
+            format: '',
             linkLabel: 'About this service',
             link: entryLink(s.id)
           }))
@@ -512,7 +521,9 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           heading: 'Fees, stated up front',
           lead: 'You are told the fee before you book, and it is the same whichever physiotherapist you see.',
           items: FEE_ROWS.slice(0, 2).concat(FEE_ROWS[3]).map(fee),
-          note: 'Fees are per appointment and payable on the day. The fees page has the full list, with cancellation and insurance details.'
+          note: 'Fees are per appointment and payable on the day. The fees page has the full list, with cancellation and insurance details.',
+          linkLabel: 'See all fees',
+          link: pageLink('fees')
         }, { variant: { tone: 'muted' } }),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -588,7 +599,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           altNote: 'Prefer to talk?',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        }, { variant: { tone: 'muted' } })
+        })
         ];
       }),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'Appointment fees at {siteName}, with cancellation, payment and insurance information.' }, (b) => [
@@ -690,6 +701,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           { label: 'Location', link: pageLink('location'), sub: false }
         ],
         ctaLabel: REQUEST,
+        ctaShortLabel: 'Request',
         ctaLink: REQUEST_LINK,
         phoneLabel: PHONE,
         phoneLink: PHONE_LINK
