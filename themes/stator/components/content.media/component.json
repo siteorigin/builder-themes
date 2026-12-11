@@ -459,6 +459,19 @@
 					"label": "Image last"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Landscape"
+				},
+				"phone": {
+					"label": "Phone screen"
+				}
+			}
 		}
 	}
 }

@@ -3,7 +3,7 @@
 	 * Alternating rows, plain: an eyebrow, a heading and supporting copy, then a list of rows, each an eyebrow, a title,
 	 * text and an optional link with a large picture after them, or before them where the row puts its picture at the
 	 * start (a modifier class on the row as well). The picture shape is a modifier class on the section for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * design; the Phone screen shape sets each picture on a stage of its own, shown whole at a phone's proportions. It keeps the contract and carries no design: redesign it in the theme's own language.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -26,9 +26,10 @@
 		class: className = ''
 	} = $props();
 
-	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	/** Each row's title sits one level below the section's heading (Heading 6 at most), or at the section's own level
+	 * when it has no heading, so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -53,11 +54,7 @@
 		{#if has(items)}
 			<ul class={['alternating__rows', so_o?.rows]}>
 				{#each items as item (item.id)}
-					{@const pictureFirst = item.side === 'start'}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if pictureFirst}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-						{/if}
+					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
@@ -66,7 +63,11 @@
 								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 							{/if}
 						</div>
-						{#if !pictureFirst}
+						{#if variant_shape === 'phone'}
+							<div class="alternating__stage">
+								<SoImage image={item.image} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							</div>
+						{:else}
 							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
 					</li>
@@ -190,7 +191,6 @@
 		justify-items: start;
 		column-gap: var(--so-space-md);
 		min-width: 0;
-		order: -1;
 	}
 	.alternating__copy::before {
 		content: counter(alternating, decimal-leading-zero);
@@ -309,8 +309,11 @@
 			align-items: center;
 			gap: var(--so-space-2xl);
 		}
+		/* The copy comes first in the markup (it is what the row says); a row with its picture at the start shows it first. */
+		.alternating__row--side-start {
+			flex-direction: row-reverse;
+		}
 		.alternating__copy {
-			order: 0;
 			flex: var(--alternating-split) 1 0;
 			min-width: 0;
 		}
@@ -323,6 +326,65 @@
 	@media (min-width: 1024px) {
 		.alternating__row {
 			gap: var(--so-space-3xl);
+		}
+	}
+
+	/* Phone screens: each picture shown whole at its own proportions (9:16 until it has them) in the device hero's frame (a slim dark
+	   edge, generous corners, flat), standing on the same quiet stage, never cropped to a landscape box. The phone keeps a size
+	   whose interface text reads (18rem wide beside the copy, 17.5rem on a phone, as the device hero's) and the stage takes the picture's
+	   share of the row. */
+	.alternating__stage {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		min-width: 0;
+		padding: var(--so-space-xl) var(--so-space-md);
+		border-radius: var(--so-radius-lg);
+		background: color-mix(in srgb, var(--so-color-surface-alt) 70%, var(--so-color-background));
+	}
+	:where(.alternating--tone-muted) .alternating__stage {
+		background: color-mix(in srgb, var(--so-color-surface-alt) 60%, var(--so-color-surface));
+	}
+	:where(.alternating--tone-inverse) .alternating__stage {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+	}
+	:where(.alternating__stage) :global(.alternating__picture) {
+		width: min(17.5rem, 100%);
+		aspect-ratio: auto 9 / 16;
+		object-fit: cover;
+		object-position: top;
+		border: calc(var(--so-space-2xs) * 1.5) solid var(--so-color-inverse);
+		border-radius: calc(var(--so-radius-lg) * 3);
+		background: var(--so-color-inverse);
+		box-shadow: var(--so-shadow-sm);
+	}
+	:where(.alternating--tone-inverse .alternating__stage) :global(.alternating__picture) {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
+		background: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
+	}
+	:where(.alternating__stage) :global(.alternating__picture:where(.so-img--placeholder)) {
+		background: var(--so-color-surface);
+		border-color: var(--alternating-line);
+		border-width: 1px;
+	}
+	@media (max-width: 767.98px) {
+		:where(.alternating__stage) :global(.alternating__picture:where(:not(.so-img--placeholder))) {
+			aspect-ratio: auto 9 / 16;
+		}
+	}
+	/* A phone is taller than a landscape frame, so its rows sit closer: the row's own rhythm steps down one. */
+	:where(.alternating--shape-phone) .alternating__row {
+		padding-block: var(--so-space-xl);
+	}
+	@media (min-width: 768px) {
+		.alternating__stage {
+			flex: calc(12 - var(--alternating-split)) 1 0;
+			align-self: stretch;
+			padding-block: var(--so-space-xl);
+		}
+		:where(.alternating__stage) :global(.alternating__picture) {
+			flex: none;
+			width: min(18rem, 100%);
 		}
 	}
 </style>

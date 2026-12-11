@@ -172,7 +172,7 @@
 				"alt": ""
 			},
 			"group": "Screens",
-			"description": "Optional. A second portrait screen shown beside the first from tablet width up. It is left out on a phone, which shows the first screen at a readable size."
+			"description": "Optional. A second portrait screen shown beside the first where there is room for both at a readable size (on wide screens, and on tablets with the copy above). Anywhere narrower it is left out and the first screen shows alone. With no main screen, this one is shown in its place."
 		},
 		"caption": {
 			"type": "string",

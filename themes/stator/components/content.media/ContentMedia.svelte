@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * Content with image, plain: a large picture, then an eyebrow, a heading, rich text, a list of check-marked points
-	 * and up to two actions (the picture after them with Image last). It keeps the contract and carries no design:
+	 * and up to two actions (the picture after them with Image last). The Phone screen shape shows the picture whole at
+	 * a phone's proportions, in a phone frame on its stage. It keeps the contract and carries no design:
 	 * redesign it in the theme's own language.
 	 */
 	import { has } from '../runtime/util.js';
@@ -23,6 +24,7 @@
 		link = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_shape = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -36,12 +38,12 @@
 
 {#snippet picture()}
 	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={variant_shape === 'phone' ? '(min-width: 768px) 288px, 256px' : '100vw'} class={['media__image', so_o?.media]} />
 	</figure>
 {/snippet}
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, `media--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
@@ -280,6 +282,48 @@
 		}
 		:where(.media--layout-media-end) .media__content {
 			grid-column: 1 / var(--media-line-at);
+		}
+	}
+	/* Phone screen: the picture shown whole at the theme's phone shape (9:16) in the device hero's frame, centred on the
+	   stage, never cropped to a landscape box or a 4:5 crop; it takes five columns of twelve beside the copy, and keeps
+	   a size whose interface text reads (18rem wide, 17.5rem on a phone, as the device hero's). */
+	:where(.media--shape-phone) .media__frame {
+		align-items: center;
+		padding: var(--so-space-xl) var(--so-space-md);
+	}
+	:where(.media--shape-phone .media__frame) :global(.media__image) {
+		width: min(17.5rem, 100%);
+		aspect-ratio: auto 9 / 16;
+		object-fit: cover;
+		object-position: top;
+		border: calc(var(--so-space-2xs) * 1.5) solid var(--so-color-inverse);
+		border-radius: calc(var(--so-radius-lg) * 3);
+		background: var(--so-color-inverse);
+		box-shadow: var(--so-shadow-sm);
+	}
+	:where(.media--tone-inverse.media--shape-phone .media__frame) :global(.media__image) {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
+		background: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
+	}
+	:where(.media--shape-phone .media__frame) :global(.media__image:where(.so-img--placeholder)) {
+		margin: 0;
+		border: 1px solid var(--media-line);
+		background: var(--so-color-surface);
+	}
+	@media (max-width: 767.98px) {
+		:where(.media--shape-phone .media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
+			width: min(17.5rem, 100%);
+			aspect-ratio: auto 9 / 16;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.media--shape-phone) .media__frame {
+			align-self: stretch;
+			justify-content: center;
+			padding-block: var(--so-space-2xl);
+		}
+		:where(.media--shape-phone .media__frame) :global(.media__image) {
+			width: min(18rem, 100%);
 		}
 	}
 </style>

@@ -56,7 +56,7 @@ export const STATOR_EXAMPLES: AiExample[] = [
     id: 'hero-device-notes-app',
     componentId: 'hero.device',
     keywords: ['hero', 'mobile', 'app', 'phone', 'ios', 'android', 'download', 'store', 'home', 'landing'],
-    description: 'Opening section for a phone app: the app on a phone, with store buttons for the platforms it is on',
+    description: 'Opening section for a phone app: the app on a phone (its screens added in the editor), with store buttons for the platforms it is on',
     props: {
       eyebrow: 'A habit tracker',
       heading: 'Small habits, tracked in a tap',

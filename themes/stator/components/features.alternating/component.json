@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A heading, then product walkthrough rows: each pairs copy (a mono index, a title, text and a related link) with an interface frame, the side alternating. Words come first on a phone.",
+	"description": "A heading, then product walkthrough rows: each pairs copy (a mono index, a title, text and a related link) with an interface frame, the side alternating. Words come first on a phone. With the Phone screen shape each picture shows whole, in a phone frame on a stage.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -135,7 +135,7 @@
 							"label": "From the end"
 						}
 					],
-					"description": "On a phone the picture is cropped to a taller frame so its interface reads: which part of it stays in view, the start, the main area (an app's working area past its sidebar) or the end (usually a detail panel)."
+					"description": "On a phone the picture is cropped to a taller frame so its interface reads: which part of it stays in view, the start, the main area (an app's working area past its sidebar) or the end (usually a detail panel). The Phone screen shape shows each picture whole and leaves this unused."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -472,6 +472,9 @@
 				},
 				"wide": {
 					"label": "Wide"
+				},
+				"phone": {
+					"label": "Phone screen"
 				}
 			}
 		}

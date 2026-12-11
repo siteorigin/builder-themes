@@ -2,7 +2,7 @@
 	/**
 	 * Gallery: an eyebrow, a heading and supporting copy, then a grid of pictures, each in an interface frame with a mono
 	 * caption bar when it has a caption. Its shape is landscape (each picture cropped to 3:2) or phone screens (each shown
-	 * whole at a phone's proportions, five to a row on a wide screen, the last row centred).
+	 * whole at a phone's proportions and a readable size, three to a row on a wide screen, the last row centred).
 	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
@@ -217,28 +217,37 @@
 		}
 	}
 
-	/* Phone screens: each shown whole at a phone's proportions, never cropped to a landscape box, in as many columns as
-	   fit at a size whose interface text stays legible; the row centres, so an odd count leaves no hole at the end. */
+	/* Phone screens: each shown whole at its own proportions (9:16 until it has them), never cropped to a landscape box, at a size whose
+	   interface text reads (18rem at most): one to a row on a phone, two from tablet up, three on a wide screen; the
+	   rows centre, so an odd count leaves no hole at the end. The frames stand flat: hairlines, no shadow. */
 	:where(.gallery--shape-screen .gallery__figure) :global(.gallery__image) {
-		aspect-ratio: 9 / 16;
+		aspect-ratio: auto 9 / 16;
 		object-position: top center;
+	}
+	:where(.gallery--shape-screen) .gallery__figure {
+		box-shadow: none;
 	}
 	.gallery__grid:where(.gallery--shape-screen *) {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: flex-start;
 		justify-content: center;
 	}
 	.gallery__item:where(.gallery--shape-screen *) {
-		flex: 0 1 calc((100% - var(--so-space-lg)) / 2);
+		flex: 0 1 18rem;
 	}
 	@media (min-width: 640px) {
 		.gallery__item:where(.gallery--shape-screen *) {
-			flex-basis: calc((100% - 2 * var(--so-space-lg)) / 3);
+			flex-basis: min(18rem, calc((100% - var(--so-space-lg)) / 2));
 		}
 	}
 	@media (min-width: 1024px) {
+		.gallery__grid:where(.gallery--shape-screen *) {
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-2xl);
+		}
 		.gallery__item:where(.gallery--shape-screen *) {
-			flex-basis: calc((100% - 4 * var(--so-grid-gutter)) / 5);
+			flex-basis: min(19rem, calc((100% - 2 * var(--so-grid-gutter)) / 3));
 		}
 	}
 </style>

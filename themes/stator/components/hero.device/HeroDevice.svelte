@@ -9,8 +9,11 @@
 	 * one can be found and given its link. The buttons are the theme's own and never copy a store's badge; a site that
 	 * needs official badge artwork supplies it itself.
 	 *
-	 * On a phone-width screen the second screen is left out and the first is shown at a readable size, rather than two
-	 * shrunk into a mosaic.
+	 * Each screen keeps its own proportions (9:16 until it loads, or with no picture), so a taller screenshot shows
+	 * whole, its tab bar included. The second screen shows only where the stage is wide enough for both at a readable
+	 * size; anywhere narrower the first is shown alone, rather than two shrunk into a mosaic. With no picture at all the
+	 * published hero is the copy alone (the empty phone stays in the editor's Edit mode, to be filled); with only the
+	 * second, it is the one shown.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -41,11 +44,16 @@
 	} = $props();
 
 	const shown = $derived((stores ?? []).filter((s) => has(s.label) && (so_editing || has(s.link))));
+	// The screens shown: in Edit both slots as set (an empty one is a phone to fill); published, the pictures there are.
+	// The first phone shows with its picture, or empty in Edit to be filled; the second whenever it has one, standing
+	// alone in the first's place when the first is not shown.
+	const first = $derived(has(image) || !!so_editing);
 	const second = $derived(has(imageSecondary));
+	const pair = $derived(first && second);
 </script>
 
 <section
-	class={['device', 'so-section', `device--tone-${variant_tone}`, `device--layout-${variant_layout}`, second && 'device--two', so_o?.root, className]}
+	class={['device', 'so-section', `device--tone-${variant_tone}`, `device--layout-${variant_layout}`, pair && 'device--two', !first && !second && 'device--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['device__container', so_o?.container]}>
@@ -76,21 +84,25 @@
 			{/if}
 		</div>
 
-		<figure class={['device__figure', so_o?.figure]}>
-			<div class={['device__stage', so_o?.stage]}>
-				<div class={['device__phones', so_o?.phones]}>
-					<div class={['device__phone', so_o?.phone]}>
-						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 240px, 60vw" class={['device__screen', so_o?.screen]} />
+		{#if first || second}
+			<figure class={['device__figure', so_o?.figure]}>
+				<div class={['device__stage', so_o?.stage]}>
+					<div class={['device__phones', so_o?.phones]}>
+						{#if first}
+							<div class={['device__phone', so_o?.phone]}>
+								<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 272px, 280px" class={['device__screen', so_o?.screen]} />
+							</div>
+						{/if}
+						{#if second}
+							<div class={['device__phone', pair && 'device__phone--second', so_o?.phoneSecondary]}>
+								<SoImage image={imageSecondary} eager={so_eager && !first} sizes={pair ? '272px' : '(min-width: 1024px) 272px, 280px'} class={['device__screen', so_o?.screenSecondary]} />
+							</div>
+						{/if}
 					</div>
-					{#if second}
-						<div class={['device__phone', 'device__phone--second', so_o?.phoneSecondary]}>
-							<SoImage image={imageSecondary} sizes="(min-width: 1024px) 240px, 40vw" class={['device__screen', so_o?.screenSecondary]} />
-						</div>
-					{/if}
 				</div>
-			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['device__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['device__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -118,12 +130,12 @@
 		--device-split: 6;
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--so-space-2xl);
+		row-gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 	@media (min-width: 1024px) {
-		:where(.device:not(.device--layout-centered)) .device__container {
+		:where(.device:not(.device--layout-centered, .device--bare)) .device__container {
 			--device-columns: max(2, var(--so-grid-columns));
 			--device-span: round(max(1, min(var(--device-columns) - 1, var(--device-columns) * var(--device-split) / 12)), 1);
 			--device-line: calc(var(--device-span) + 1);
@@ -132,11 +144,11 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: center;
 		}
-		:where(.device:not(.device--layout-centered)) .device__content {
+		:where(.device:not(.device--layout-centered, .device--bare)) .device__content {
 			grid-row: 1;
 			grid-column: 1 / var(--device-line);
 		}
-		:where(.device:not(.device--layout-centered)) .device__figure {
+		:where(.device:not(.device--layout-centered, .device--bare)) .device__figure {
 			grid-row: 1;
 			grid-column: var(--device-line) / -1;
 		}
@@ -147,6 +159,9 @@
 		flex-direction: column;
 		gap: var(--so-space-xl);
 		min-width: 0;
+	}
+	:where(.device--bare) .device__content {
+		max-width: 40rem;
 	}
 	:where(.device--layout-centered) .device__content {
 		align-items: center;
@@ -284,29 +299,30 @@
 		display: flex;
 		align-items: flex-start;
 		justify-content: center;
-		gap: var(--so-space-lg);
+		gap: var(--so-space-md);
 		width: 100%;
 	}
 
-	/* A neutral phone: a thick dark edge and generous corners, with the screen clipped to the inner curve. */
+	/* A neutral phone: a slim dark edge and generous corners, flat on the stage, with the screen clipped to the inner
+	   curve. It is drawn at a size whose interface text reads: 17rem a phone beside the copy, 17.5rem alone. */
 	.device__phone {
-		--device-bezel: var(--so-space-xs);
-		flex: 0 1 15rem;
+		--device-bezel: calc(var(--so-space-2xs) * 1.5);
+		flex: 0 1 17rem;
 		min-width: 0;
 		overflow: clip;
 		border: var(--device-bezel) solid var(--so-color-inverse);
 		border-radius: calc(var(--so-radius-lg) * 3);
 		background: var(--so-color-inverse);
-		box-shadow: var(--so-shadow-md);
+		box-shadow: var(--so-shadow-sm);
 	}
 	:where(.device--tone-inverse) .device__phone {
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
 		background: color-mix(in srgb, var(--so-color-on-inverse) 28%, var(--so-color-inverse));
 	}
-	/* Portrait at 9:16, so a taller screenshot is cropped only at its foot, filled from the top of the picture so the top of the app is what shows. */
+	/* The screen at its own proportions, 9:16 until it has them, so the phone is as tall as the screenshot in it. */
 	:where(.device__phone) :global(.device__screen) {
 		width: 100%;
-		aspect-ratio: 9 / 16;
+		aspect-ratio: auto 9 / 16;
 		object-fit: cover;
 		object-position: top;
 		border: 0;
@@ -315,12 +331,16 @@
 	:where(.device__phones) .device__phone--second {
 		margin-block-start: var(--so-space-2xl);
 	}
-	@media (max-width: 639.98px) {
+	/* Two phones need the room for two at 15rem (and the gap); with less the stage shows the first alone, at 17.5rem. */
+	.device__stage {
+		container-type: inline-size;
+	}
+	@container (max-width: 33rem) {
 		.device__phone--second {
 			display: none;
 		}
 		.device__phone {
-			flex-basis: 16rem;
+			flex-basis: 17.5rem;
 		}
 	}
 

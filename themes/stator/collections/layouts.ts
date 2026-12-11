@@ -70,12 +70,15 @@ function content(b: ContentBuilder, parts: string[]): string {
 const body = (b: ContentBuilder) => b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } });
 /** The entry's picture in the interface frame (a hairline, the large radius, the theme's low shadow), at the shared
  * figure width and centred, in its own band between the header and the text. A phone crops it from the top: to 4:5 by
- * default (a release's tall phone screen), or to 3:2 for the product pages, whose pictures are close-ups drawn at 3:2. */
+ * default, or to 3:2 for the product pages, whose pictures are close-ups drawn at 3:2. A release keeps its picture
+ * whole and flat (WHOLE_ON_PHONE), as a gallery's phone screens stand, since it is usually a screen of the app, which
+ * a crop would cut through: on a phone at 18rem wide at most, its height its own. */
 const WIDE_ON_PHONE = { aspectRatio: '3/2', objectPosition: '0% 0%' };
-const figure = (b: ContentBuilder, after = false, phoneCrop: Record<string, string> = { aspectRatio: '4/5', objectPosition: '38% 0%' }) =>
+const WHOLE_ON_PHONE = null;
+const figure = (b: ContentBuilder, after = false, phoneCrop: Record<string, string> | null = { aspectRatio: '4/5', objectPosition: '38% 0%' }) =>
   b.el('picture-band', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: after ? { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } : { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('picture-column', 'div', { name: 'Picture column', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'center', width: 'fill', maxWidth: FIGURE_WIDTH, marginInline: 'auto' } } }, [
-      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'auto', maxWidth: '100%', maxHeight: FIGURE_HEIGHT, radius: tok('radius.lg'), border: tok('border.default'), shadow: tok('shadow.md'), background: tok('color.surface') }, phone: { width: 'fill', objectFit: 'cover', ...phoneCrop } } })
+      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'auto', maxWidth: '100%', maxHeight: FIGURE_HEIGHT, radius: tok('radius.lg'), border: tok('border.default'), ...(phoneCrop ? { shadow: tok('shadow.md') } : {}), background: tok('color.surface') }, phone: phoneCrop ? { width: 'fill', objectFit: 'cover', ...phoneCrop } : { maxWidth: '18rem', maxHeight: '48rem' } } })
     ])
   ]);
 const tags = (b: ContentBuilder) => b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
@@ -118,7 +121,7 @@ export const RELEASE_LAYOUT = collectionLayout(
         [dateFact(b), b.text('version', 'span', { $entry: 'field.version' }, { name: 'Version', when: { $entry: 'field.version' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })]
       ),
       content(b, [body(b)]),
-      figure(b, true),
+      figure(b, true, WHOLE_ON_PHONE),
       more(b)
     ])
   ]

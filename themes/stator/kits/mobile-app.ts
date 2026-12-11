@@ -11,7 +11,7 @@
  * store row to reduce the app to one platform. Official store badge artwork is the owner's to supply (docs/builder-gaps).
  */
 import type { SiteKit } from '@catalogue/content';
-import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { inSection } from './shared';
 import { paragraphs } from '../rich';
@@ -25,6 +25,19 @@ const STORES = [
   { platform: 'ios', label: 'Download for iPhone', link: { type: 'url', target: 'https://example.com/trailnote/ios' } },
   { platform: 'android', label: 'Download for Android', link: { type: 'url', target: 'https://example.com/trailnote/android' } }
 ];
+
+/** The install close every page that sells the app ends on: the store buttons on the dark band. */
+const downloadBand = (b: ContentBuilder, anchor: string) =>
+  b.place('layout.section', {}, {
+    anchor,
+    variant: { tone: 'inverse' },
+    slots: {
+      content: [
+        b.text(`${anchor}-heading`, 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h2'), marginBlockEnd: tok('space.lg') } }),
+        b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone: 'inverse' } })
+      ]
+    }
+  });
 
 export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
@@ -59,14 +72,14 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         b.place('content.media', {
           eyebrow: 'Offline maps',
           heading: 'Save the area, then leave the signal behind',
-          body: ['Choose an area before you set out and {siteName} saves its map to your phone.', 'Your notes work without a signal, and sync the next time you are online.'],
-          points: [{ text: 'Choose an area while you are on Wi-Fi' }, { text: 'Notes and photos work without a signal' }, { text: 'They sync the next time you are online' }],
-          image: sampleImage('trailnote-screens'),
+          body: ['Choose an area before you set out and {siteName} saves its map to your phone.'],
+          points: [{ text: 'Saves over Wi-Fi only, if you choose' }, { text: 'Notes and photos work without a signal' }, { text: 'They sync the next time you are online' }],
+          image: sampleImage('trailnote-offline'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: 'See the screenshots',
           link: pageLink('screenshots')
-        }, { variant: { layout: 'media-end' }, overrides: { media: { phone: { aspectRatio: '8/15', objectPosition: '100% 0%' } } } }),
+        }, { variant: { layout: 'media-end', shape: 'phone' }, overrides: { container: { base: { 'var:pictureShare': 5 } } } }),
         inSection(b, [b.place('block.facts', {
           heading: 'What you need',
           items: [
@@ -83,19 +96,10 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           items: [
             { question: 'Does it work without a signal?', answer: paragraphs('Yes, for any map area you saved to your phone. Notes can be written anywhere.') },
             { question: 'Can I use it on a tablet?', answer: paragraphs('It is made for phones. It runs on a tablet but is not laid out for one.') },
-            { question: 'Where are my notes kept?', answer: paragraphs('On your phone first. Say here how and whether they are backed up. This is a placeholder: write your own answer.') }
+            { question: 'Can I take a walk into another app?', answer: paragraphs('Yes. On a walk’s share screen, choose Route file to export it as GPX, which most outdoor and mapping apps open.') }
           ]
         }, muted),
-        b.place('layout.section', {}, {
-          anchor: 'download',
-          variant: { tone: 'inverse' },
-          slots: {
-            content: [
-              b.text('download-heading', 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h2'), marginBlockEnd: tok('space.lg') } }),
-              b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone: 'inverse' } })
-            ]
-          }
-        })
+        downloadBand(b, 'download')
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: notes on the map, offline use and sharing.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Features', heading: 'Made for the time between the trailhead and the car', lead: 'Three groups of features, each built around being outdoors.' }),
@@ -105,26 +109,31 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           lead: '',
           items: [
             { eyebrow: 'Record', title: 'Notes tied to places', text: 'Write a note, attach a photo and tag it. Each note stays pinned to the place you wrote it.', image: sampleImage('trailnote-note'), linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Offline', title: 'A map that comes with you', text: 'Save areas to your phone over Wi-Fi. When you have no signal, the map and your notes still open.', image: sampleImage('trailnote-offline'), linkLabel: '', link: NO_LINK },
-            { eyebrow: 'Share', title: 'Send a walk, not a screenshot', text: 'Share a walk as a link, a PDF or a route file. Only people with the link can see it.', image: sampleImage('trailnote-share'), linkLabel: '', link: NO_LINK }
+            { eyebrow: 'Offline', title: 'A map that comes with you', text: 'Save areas to your phone over Wi-Fi. When you have no signal, the map and your notes still open.', image: sampleImage('trailnote-offline'), side: 'start', linkLabel: '', link: NO_LINK },
+            { eyebrow: 'Share', title: 'Send a walk, not a screenshot', text: 'Anyone with the link can view the walk while sharing is on. Or export it as a PDF, or as a GPX route file for other apps.', image: sampleImage('trailnote-share'), linkLabel: 'See the screenshots', link: pageLink('screenshots') }
           ]
-        }),
-        b.place('cta.banner', { eyebrow: '', heading: 'See them on a phone', lead: 'Five screens from the app.', primaryLabel: 'View screenshots', primaryLink: pageLink('screenshots'), secondaryLabel: '' }, { variant: { tone: 'inverse' } })
+        }, { variant: { shape: 'phone' } }),
+        downloadBand(b, 'features-download')
       ]),
       kitPage({ key: 'screenshots', title: 'Screenshots', route: '/screenshots/', description: 'Screenshots of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Screenshots', heading: 'The app, screen by screen', lead: 'Select a screen to see it larger. All text in the screens is sample text.' }),
+        b.place('intro.page', { eyebrow: 'Screenshots', heading: 'The app, screen by screen', lead: 'One walk, from the map to sharing it. The walks and notes in them are samples.' }),
+        b.place('layout.section', {}, {
+          variant: { tone: 'default', width: 'default', spacing: 'compact' },
+          overrides: { root: { base: { paddingBlockEnd: tok('space.md') } } },
+          slots: { content: [b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' })] }
+        }),
         b.place('media.gallery', {
           eyebrow: '',
           heading: '',
           images: [
             { image: sampleImage('trailnote-map'), caption: 'A walk on the map', action: 'image' },
-            { image: sampleImage('trailnote-note'), caption: 'Writing a note', action: 'image' },
+            { image: sampleImage('trailnote-note'), caption: 'A pinned note', action: 'image' },
             { image: sampleImage('trailnote-walks'), caption: 'Your walks', action: 'image' },
             { image: sampleImage('trailnote-offline'), caption: 'Offline maps', action: 'image' },
-            { image: sampleImage('trailnote-share'), caption: 'Sharing a walk', action: 'image' }
+            { image: sampleImage('trailnote-share'), caption: 'Sharing a walk', action: 'image' },
+            { image: sampleImage('trailnote-pdf'), caption: 'Exporting a PDF', action: 'image' }
           ]
-        }, { variant: { shape: 'screen' } }),
-        inSection(b, [b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' })], 'default')
+        }, { variant: { shape: 'screen' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } })
       ]),
       kitPage({ key: 'support', title: 'Support', route: '/support/', description: 'Help with {siteName}: common problems and how to reach us.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Support', heading: 'Help with the app', lead: 'The answers people look for most. If yours is not here, write to us.' }),
@@ -185,7 +194,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         },
         entryLayout: 'release',
         entries: [
-          { title: 'Version 1.1.0: Share walks as a PDF', publishedAt: '2026-02-10', draft: false, excerpt: 'A walk and its notes can now be exported as a PDF.', featuredImage: sampleRef('trailnote-share'), values: { version: 'Version 1.1.0', kind: 'New' }, body: ['## What is new', 'On the share screen, choose Export as a PDF. The map of the walk and every note on it go into one printable file.', '## Fixed', 'A saved map area no longer shows as missing after the phone restarts.', '## Needs', 'iOS 16 or Android 10, as before.'].join('\n\n') },
+          { title: 'Version 1.1.0: Share walks as a PDF', publishedAt: '2026-02-10', draft: false, excerpt: 'A walk and its notes can now be exported as a PDF.', featuredImage: sampleRef('trailnote-pdf'), values: { version: 'Version 1.1.0', kind: 'New' }, body: ['## What is new', 'On a walk’s share screen, choose PDF. The map of the walk and every note on it go into one printable file.', '## Fixed', 'A saved map area no longer shows as missing after the phone restarts.', '## Needs', 'iOS 16 or Android 10, as before.'].join('\n\n') },
           { title: 'Version 1.0.0: The first release', publishedAt: '2026-01-20', draft: false, excerpt: 'Notes on the map, offline areas and sharing a walk by link.', featuredImage: sampleRef('trailnote-map'), values: { version: 'Version 1.0.0', kind: 'First release' }, body: ['## What is in it', 'Notes pinned to the map, with photos and tags.', 'Map areas saved to your phone for use without a signal.', 'Sharing a walk by link.'].join('\n\n') }
         ]
       }
