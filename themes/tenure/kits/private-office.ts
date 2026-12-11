@@ -267,13 +267,13 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             { label: 'Introductory meeting', value: 'No charge', link: null },
             { label: 'New families each year', value: '[number]', link: null }
           ]
-        }, muted);
+        });
         const fit = b.place('block.disclosure', {
           label: 'If we are not the right office',
           text: 'We will say so in the first meeting, and suggest where to go instead. A smaller portfolio is often better served by an independent planner on a fixed fee.',
           linkLabel: '',
           link: null
-        }, muted);
+        });
         return [
           b.place('intro.page', { eyebrow: 'Who we are right for', heading: 'A small number of families, looked after closely', lead: 'We are not the right office for everyone. Here is who we work with best, and what we ask before we take on a new family.' }),
           b.place('features.grid', {
@@ -282,8 +282,9 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             lead: '',
             advisedByLabel: 'Usually with',
             items: FAMILIES
-          }),
-          b.place('layout.split', {}, { variant: { tone: 'muted' }, slots: { primary: [minimums], secondary: [fit] }, name: 'Minimums' }),
+          }, muted),
+          // On paper, the facts and the note ruled on it like every other ledger in the theme, with no boxes.
+          b.place('layout.split', {}, { slots: { primary: [minimums], secondary: [fit] }, name: 'Minimums' }),
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'What families ask before an introduction',

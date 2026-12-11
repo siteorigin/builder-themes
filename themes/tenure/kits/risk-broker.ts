@@ -372,6 +372,10 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             ),
             note: ''
           }, { variant: { narrow: 'rows' } }),
+          // How the firm is paid comes straight after the comparison it qualifies, before the questions: at content width so
+          // the note hangs from the page's edge like the sections around it (it caps its own measure), and at the standard
+          // spacing so it joins the table's band on the same ground, one section's room below it.
+          b.place('layout.section', {}, { slots: { content: [paid] }, name: 'How we are paid' }),
           b.place(
             'faq.list',
             {
@@ -386,7 +390,6 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             },
             muted
           ),
-          b.place('layout.section', {}, { variant: { spacing: 'compact', width: 'reading' }, slots: { content: [paid] }, name: 'How we are paid' }),
           b.place('cta.banner', review('See what your cover really does', 'Bring the policies you have. We will read them with you before suggesting anything.'), muted)
         ];
       }),
