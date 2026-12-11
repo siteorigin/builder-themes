@@ -10,7 +10,7 @@ import { sampleAssetId } from '@engine/theme-content';
 import { generateProject } from '@generator/index';
 import { defFile } from '@shared/component-paths';
 import { THEMES } from '@themes/index';
-import { HOME, MIXED_PAGE, firstFixture, mixedPlacements, showcasePages, showcaseState } from '../scripts/showcase-state';
+import { HOME, MIXED_PAGE, firstFixture, mixedPlacements, openingFixture, showcasePages, showcaseState } from '../scripts/showcase-state';
 import { packOf } from '../shared/release';
 
 // The packs as the showcase registers them: built in memory from this checkout, sample pictures listed.
@@ -87,6 +87,20 @@ describe('the showcase', () => {
     for (const shell of [state.site.shell.header!, state.site.shell.footer!]) expect(menuTargets(shell)).toEqual(state.site.pageOrder);
     const packsUsed = new Set(Object.values(state.components).map((d) => d.provenance?.pack));
     expect([...packsUsed]).toEqual(['foundation']);
+  });
+
+  it('ends Pricing with the call to action, and opens Contact with the page opening a theme wrote for it', () => {
+    const opening = (pack: string, page: string) => openingFixture(process.cwd(), pack, page);
+    const plain = showcaseState({ site: 'foundation', packs, fixture, opening });
+    expect(sections(plain, '/pricing/').at(-1)).toBe('foundation/cta.banner');
+    // Foundation wrote no Contact opening: its Contact page is its contact sections alone.
+    expect(sections(plain, '/contact/').every((s) => s.startsWith('foundation/contact.'))).toBe(true);
+    const own = showcaseState({ site: 'broadsheet', packs, fixture, opening });
+    expect(sections(own, '/contact/')).toEqual(['broadsheet/intro.page', 'broadsheet/contact.details', 'broadsheet/contact.form']);
+    const head = pageAt(own, '/contact/')!.nodes[pageAt(own, '/contact/')!.rootIds[0]] as InstanceNode;
+    expect(head.props.heading).toBe(openingFixture(process.cwd(), 'broadsheet', 'contact')!.props.heading);
+    // The Heroes page keeps the opening's first fixture.
+    expect(sections(own, '/heroes/')).toContain('broadsheet/intro.page');
   });
 
   it('adds a Mixed page of both themes between the site theme’s hero and call to action, linked from the header and footer', () => {

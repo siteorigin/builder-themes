@@ -25,19 +25,30 @@ export function firstFixture(root: string, themeId: string, componentId: string)
 }
 
 /**
+ * The fixture a theme wrote for one showcase page's opening (`intro.page`'s fixture named after the page, such as
+ * `contact`), or nothing when it wrote none: the page then opens with its first section.
+ */
+export function openingFixture(root: string, themeId: string, page: string): Fixture | undefined {
+  const f = loadFixtures<{ props?: Record<string, unknown>; variants?: Record<string, string> }>(root, themeId, 'intro.page', ADOPTED_COMPONENTS[themeId])[page];
+  return f ? { props: f.props ?? {}, variants: f.variants } : undefined;
+}
+
+/**
  * The pages: Home is a site as an owner might assemble it from the strongest sections; the rest show every component
  * the theme ships, grouped the way a visitor would meet them. A component no group claims lands on "More".
  */
 export const HOME = ['hero.split', 'logos.strip', 'features.grid', 'content.media', 'stats.row', 'testimonials.grid', 'pricing.plans', 'faq.list', 'cta.banner'];
-export const PAGES: Array<{ title: string; route: string; match: (id: string) => boolean }> = [
+export const PAGES: Array<{ title: string; route: string; match: (id: string) => boolean; opening?: string }> = [
   { title: 'Home', route: '/', match: (id) => HOME.includes(id) },
   { title: 'Heroes', route: '/heroes/', match: (id) => id.startsWith('hero.') || id === 'intro.page' },
   { title: 'Features', route: '/features/', match: (id) => id.startsWith('features.') || id.startsWith('tabs.') || id.startsWith('content.steps') },
   { title: 'Content', route: '/content/', match: (id) => ['content.media', 'content.text', 'content.schedule', 'data.table'].includes(id) || id.startsWith('layout.') },
   { title: 'Media', route: '/media/', match: (id) => id.startsWith('media.') },
   { title: 'Proof', route: '/proof/', match: (id) => ['logos.strip', 'stats.row', 'testimonials.grid', 'team.grid'].includes(id) },
-  { title: 'Pricing', route: '/pricing/', match: (id) => id.startsWith('pricing.') || id === 'faq.list' },
-  { title: 'Contact', route: '/contact/', match: (id) => id.startsWith('contact.') || id === 'cta.banner' },
+  // The call to action closes the page that sells: after the plans and their questions, as on Home.
+  { title: 'Pricing', route: '/pricing/', match: (id) => id.startsWith('pricing.') || id === 'faq.list' || id === 'cta.banner' },
+  // A contact page names itself and lists where to write, then the form: its opening is the theme's to write (`opening`).
+  { title: 'Contact', route: '/contact/', match: (id) => id.startsWith('contact.'), opening: 'contact' },
   { title: 'Blog', route: '/blog/', match: (id) => id.startsWith('blog.') || ['content.pages', 'site.search'].includes(id) },
   { title: 'Shop', route: '/shop/', match: (id) => id.startsWith('shop.') },
   { title: 'Blocks', route: '/blocks/', match: (id) => id.startsWith('block.') },
@@ -92,8 +103,8 @@ export function mixedPlacements(site: string, chosen: readonly string[]): Placem
  * The showcase site for theme `site`: a page per group of its components, and with `mix` (two or more theme IDs, the
  * site theme among them or not) the Mixed page too. Every pack named must be registered.
  */
-export function showcaseState(opts: { site: string; packs: readonly ThemePack[]; fixture: (pack: string, componentId: string) => Fixture; mix?: readonly string[] }): ProjectState {
-  const { site, packs, fixture, mix } = opts;
+export function showcaseState(opts: { site: string; packs: readonly ThemePack[]; fixture: (pack: string, componentId: string) => Fixture; opening?: (pack: string, page: string) => Fixture | undefined; mix?: readonly string[] }): ProjectState {
+  const { site, packs, fixture, opening, mix } = opts;
   const packOf = (id: string) => {
     const pack = packs.find((p) => p.id === id);
     if (!pack) throw new Error(`No theme has the ID "${id}".`);
@@ -106,9 +117,9 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     const pack = packOf(id);
     provisionalSamples(state, pack, (pack.media ?? []).map((m) => m.id));
   }
-  const place = (componentId: string, packId = site) => {
+  const place = (componentId: string, packId = site, given?: Fixture) => {
     const def = state.components[installComponent(state, componentId, packId)];
-    const { props, variants } = fixture(packId, componentId);
+    const { props, variants } = given ?? fixture(packId, componentId);
     return makeInstance(def, resolveRefs(state, packOf(packId), props, {}) as Record<string, unknown>, variants);
   };
   const home = state.pages[state.site.homePageId];
@@ -130,6 +141,11 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     section.slots = { ...section.slots, content: [node.id] };
     inside.set(section.id, node);
     roots.push(section);
+  }
+  // A page the theme wrote an opening for starts with it: `intro.page` again, with that page's own copy.
+  for (const p of PAGES) {
+    const given = p.opening && sitePack.components.some((c) => c.componentId === 'intro.page') ? opening?.(site, p.opening) : undefined;
+    if (given) byPage.get(p.route)!.unshift(place('intro.page', site, given));
   }
   for (const id of HOME.filter((id) => sitePack.components.some((c) => c.componentId === id))) byPage.get('/')!.push(place(id));
   const pages: Array<{ title: string; route: string }> = [...PAGES];
