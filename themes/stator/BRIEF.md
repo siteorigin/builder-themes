@@ -192,9 +192,9 @@ Bar: 8
 | Step | Status | Date | Commit |
 | --- | --- | --- | --- |
 | Gate A1: brief | approved by the supplied specification | 2026-12-11 | |
-| Scaffold | done | 2026-12-11 | |
+| Scaffold | done | 2026-12-11 | 27d8c97 |
 | Gate A2: foundations | approved by the supplied specification | 2026-12-11 | |
-| Components | done | 2026-12-11 | |
-| Content | done | 2026-12-11 | |
+| Components | done | 2026-12-11 | 27d8c97 |
+| Content | done | 2026-12-11 | 27d8c97 |
 | Gate B: showcase and kits | approved by the supplied specification | 2026-12-11 | |
 | Handover | see .tmp/handoff/s1-report.md | | |
