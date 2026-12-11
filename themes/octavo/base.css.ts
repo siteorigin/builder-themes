@@ -38,7 +38,9 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  /* Stronger than on the dark ground: on Evening's light clay, 52% of the dark ink falls under 3:1; 60% holds 3.5:1 or
+     more on every variation's brand colour. */
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 }`;
 
 
@@ -629,6 +631,7 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-tablist > .so-plain-link[role='tab']:not([aria-selected='true'])::after { display: none; }
   .so-tablist > .so-plain-link[role='tab'][aria-selected='true']::after,
   .so-tablist > .so-plain-link[role='tab'][aria-selected='true']:active::after { border-block-end-color: CanvasText; }
+  .so-filter__pill[aria-pressed='true'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
   .so-choice-group > .so-btn--secondary[aria-pressed='true'] { position: relative; }
   .so-choice-group > .so-btn--secondary[aria-pressed='true']::after {
     content: ''; position: absolute; inset-inline: 25%; inset-block-end: 4px; border-block-end: 2px solid ButtonText; pointer-events: none;

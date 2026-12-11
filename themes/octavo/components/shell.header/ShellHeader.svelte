@@ -99,7 +99,14 @@
 	/** A site path as the address bar spells it: resolved, then read against the page's own address. */
 	const absolute = (path) => trim(new URL(resolve(path), page.url).pathname);
 	const homePath = $derived(absolute('/'));
-	const search = $derived(page.url.search);
+	/*
+	 * The page's query, read in the browser only: a prerendered page has none, and reading it while prerendering throws,
+	 * so a link that names a query (an entry link with ?mode=...) would stop the export.
+	 */
+	let search = $state('');
+	$effect(() => {
+		search = page.url.search;
+	});
 	/** Where a link to a page of this site leads, in the same spelling; null for anchors, other sites and nowhere. */
 	const target = (link) => {
 		const href = link?.href;
@@ -107,7 +114,7 @@
 		return absolute(href.split('?')[0]);
 	};
 	/** The query a link names, or '' for none. */
-	const query = (link) => (link.href.includes('?') ? `?${link.href.split('?')[1]}` : '');
+	const query = (link) => (link.href.includes('?') ? link.href.slice(link.href.indexOf('?')) : '');
 	/** Whether a link leads to the page being shown: the same path, and the same query where it names one. */
 	const leadsHere = (link) => target(link) === here && (!query(link) || query(link) === search);
 	/**

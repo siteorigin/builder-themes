@@ -141,8 +141,9 @@ export const NOTE_COLUMN = 'section';
  * the credited author has a biography of their own.
  */
 export function reading(b: ContentBuilder, o: ReadingOptions = {}): string {
-  return b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('column', o.endMark === false ? NOTE_COLUMN : 'div', { name: 'Reading column', styles: { base: measure({ gap: tok('space.xl') }) } }, [
+  // Both collapse when the entry has no text and nothing for the colophon, so an empty entry leaves no padded band.
+  return b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('column', o.endMark === false ? NOTE_COLUMN : 'div', { name: 'Reading column', collapseEmpty: true, styles: { base: measure({ gap: tok('space.xl') }) } }, [
       b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
       b.el('colophon', 'footer', { name: 'Colophon', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.default') } } }, [
         b.el('colophon-row', 'div', { name: 'People and topics', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.md') } } }, [

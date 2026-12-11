@@ -42,7 +42,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('hero.centered', {
           eyebrow: 'A free weekly email',
-          heading: 'Three small, useful things, every Friday',
+          heading: 'One small, useful thing, every Friday',
           lead: 'A short email about what is worth buying, keeping or reading twice.',
           // The sample edition follows on the same screen, so the one action goes to the signup after it.
           primaryLabel: 'Get the Friday email',
@@ -79,7 +79,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           actionLabel: 'Browse every edition',
           actionLink: collectionLink('editions')
         }, { anchor: 'sample' }),
-        signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week. It contains three short items and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'inverse', 'signup'),
+        signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week: one short piece, and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'inverse', 'signup'),
         b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 4, skip: 1, showExcerpt: true, showAuthor: false }, { variant: { layout: 'ledger' } }),
         b.place('content.text', {
           eyebrow: 'Who writes it',
@@ -96,7 +96,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'How it works',
           body: [
-            'Each Friday, one email with three short items about everyday tools and small money. Each item says what it is, why it was worth including and what to do next.',
+            'Each Friday, one email with one short piece about everyday tools or small money: what it is, why it was worth including and what to do next.',
             'Every edition is kept in the archive, so you can read before you subscribe and after you leave.',
             'It is written by Iris Vane, who tries each thing before it goes in.'
           ]
@@ -105,7 +105,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'How to leave',
           body: [
-            'Every edition ends with a link to unsubscribe. One click takes you off the list, with nothing to confirm and nothing sent afterwards.',
+            'Every edition ends with a link to unsubscribe, and nothing more is sent once you use it.',
             'You can also reply to any edition and say so, and Iris will take you off by hand.'
           ]
         }, { variant: { tone: 'muted' } }),
@@ -118,11 +118,11 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
             { id: 'c2', icon: 'clock', label: 'Replies', value: 'Usually within a week', link: { type: 'none', target: '' } }
           ]
         }, { anchor: 'write' }),
-        signupSection(b, { eyebrow: 'Fridays', heading: 'Subscribe', lead: 'One short email each Friday: three small, useful things about everyday tools and small money, and a link to the archive. Nothing else is sent.', ...signup }, 'muted')
+        signupSection(b, { eyebrow: 'Fridays', heading: 'Subscribe', lead: 'One short email each Friday: one small, useful piece about everyday tools or small money, and a link to the archive. Nothing else is sent.', ...signup }, 'muted')
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Subscribe', heading: 'Get it on Fridays', lead: 'One short email a week. No accounts, nothing to click.' }),
-        signupSection(b, { eyebrow: '', heading: 'Subscribe by email', lead: 'You will get a confirmation first. Each edition links to the archive and to a way to leave.', ...signup }),
+        signupSection(b, { eyebrow: '', heading: 'Subscribe by email', lead: 'Each edition links to the archive and to a way to leave.', ...signup }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you subscribe',
@@ -131,7 +131,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
             { id: 'q1', question: 'How often does it arrive?', answer: 'Once a week, on Friday.' },
             { id: 'q2', question: 'What does it cost?', answer: 'Nothing.' },
             { id: 'q3', question: 'Can I read before I subscribe?', answer: 'Yes. Every edition is in the archive.' },
-            { id: 'q4', question: 'How do I leave?', answer: 'Every edition ends with a link to unsubscribe. One click takes you off the list.' }
+            { id: 'q4', question: 'How do I leave?', answer: 'Every edition ends with a link to unsubscribe. You can also reply and ask.' }
           ]
         }, { variant: { tone: 'muted' } })
       ])

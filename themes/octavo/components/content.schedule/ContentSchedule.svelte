@@ -45,7 +45,9 @@
 	const monthName = $derived.by(() => {
 		let format;
 		try {
-			format = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
+			// The day and year beside it are the event's Gregorian ones, so the month is named in that calendar too, in
+			// whatever language the page is in.
+			format = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC', calendar: 'gregory' });
 		} catch {
 			format = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
 		}

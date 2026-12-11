@@ -40,14 +40,24 @@
 	const here = $derived(trim(page.url.pathname));
 	/** A site path as the address bar spells it: resolved, then read against the page's own address. */
 	const absolute = (path) => trim(new URL(resolve(path), page.url).pathname);
-	const search = $derived(page.url.search);
+	/*
+	 * The page's query, read in the browser only: a prerendered page has none, and reading it while prerendering throws,
+	 * so a link that names a query (an entry link with ?mode=...) would stop the export.
+	 */
+	let search = $state('');
+	$effect(() => {
+		search = page.url.search;
+	});
 
 	/** Whether a link goes to the page being shown: a site page, the same path, the same query where it names one. */
 	function leadsHere(link) {
 		const href = link?.href;
 		if (typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//') || href.includes('#')) return false;
-		const [path, query = ''] = href.split('?');
-		return absolute(path) === here && (!query || `?${query}` === search);
+		// Split at the first ? only, so a ? inside the query's own value stays part of it.
+		const at = href.indexOf('?');
+		const path = at < 0 ? href : href.slice(0, at);
+		const query = at < 0 ? '' : href.slice(at);
+		return absolute(path) === here && (!query || query === search);
 	}
 
 	const items = $derived(Array.isArray(links) ? links.filter((item) => has(item.label)) : []);

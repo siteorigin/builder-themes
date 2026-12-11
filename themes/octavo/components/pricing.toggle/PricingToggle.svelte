@@ -66,7 +66,8 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['billing__switch', 'so-choice-group', so_o?.switch]} hidden={!has(plans)} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
+		{#if has(plans)}
+		<div class={['billing__switch', 'so-choice-group', so_o?.switch]} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
 			<SoLink
 				data-so-text={so_text?.('monthlyLabel')}
 				link={null}
@@ -86,6 +87,7 @@
 				class={['billing__option', so_o?.option]}>{has(annualLabel) ? annualLabel : 'Annual'}</SoLink
 			>
 		</div>
+		{/if}
 		{#if has(plans)}
 			<ul class={['billing__plans', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
@@ -181,6 +183,16 @@
 		justify-self: start;
 		margin-block-end: var(--so-space-xl);
 		border: 1px solid currentColor;
+	}
+	/* Without scripts the switch would do nothing (every price shows, with its own note), and a printed page shows the
+	   period chosen, which its note names: either way the switch is left out. */
+	:where(:global(:root:not(.so-js))) .billing__switch {
+		display: none;
+	}
+	@media print {
+		.billing__switch {
+			display: none;
+		}
 	}
 	:where(.billing__switch) :global(.billing__option) {
 		min-height: 2.75rem;

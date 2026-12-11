@@ -67,7 +67,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-11-20',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
-        excerpt: 'Six small things that have earned their drawer space, and one I would not.',
+        excerpt: 'Five small things that have earned their drawer space, and one I would not.',
         values: { issue: 'No. 29' },
         body: md(
           'This is not a recommendation list. It is what is still in use after a year of moving house twice.',

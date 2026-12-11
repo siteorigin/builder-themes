@@ -26,7 +26,8 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         binding: { type: 'string', label: 'Format' },
         pages: { type: 'string', label: 'Length' },
         imprint: { type: 'string', label: 'Imprint' },
-        buyLabel: { type: 'string', label: 'Buy button label' },
+        // A book given a bookseller's link and no label still names its button.
+        buyLabel: { type: 'string', label: 'Buy button label', default: 'Find a bookseller' },
         buyLink: { type: 'link', label: 'Where to buy' }
       }
     },

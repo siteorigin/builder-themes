@@ -28,7 +28,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
   {
     id: 'podcast',
     name: 'The Open Notebook',
-    description: 'For an interview podcast: Home leads with the show’s premise and newest episode, then earlier episodes, the host and a newsletter. Includes episode pages with show notes and transcripts, guest profiles, a Listen page, About and Contact. It hosts no audio.',
+    description: 'For an interview podcast: Home leads with the show’s premise and newest episode, then earlier episodes, the host and a newsletter. Includes episode pages with show notes and selected transcripts, guest profiles, a Listen page, About and Contact. It hosts no audio.',
     siteTypes: ['publication', 'personal'],
     tags: ['podcast', 'interview podcast', 'show notes', 'transcripts', 'episodes', 'guests', 'host'],
     siteDescription: '{siteName}: conversations about how people keep their notes.',

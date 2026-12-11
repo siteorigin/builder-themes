@@ -59,17 +59,28 @@
 	const here = $derived(trim(page.url.pathname));
 	/** A site path as the address bar spells it: resolved, then read against the page's own address. */
 	const absolute = (path) => trim(new URL(resolve(path), page.url).pathname);
-	const search = $derived(page.url.search);
+	/*
+	 * The page's query, read in the browser only: a prerendered page has none, and reading it while prerendering throws,
+	 * so a link that names a query (an entry link with ?mode=...) would stop the export.
+	 */
+	let search = $state('');
+	$effect(() => {
+		search = page.url.search;
+	});
 	/** Whether a link leads to the page being shown: a site page, the same path, and the same query where it names one. */
 	const leadsHere = (link) => {
 		const href = link?.href;
 		if (typeof href !== 'string' || !href.startsWith('/') || href.startsWith('//') || href.includes('#')) return false;
-		const [path, query = ''] = href.split('?');
-		return absolute(path) === here && (!query || `?${query}` === search);
+		// Split at the first ? only, so a ? inside the query's own value stays part of it.
+		const at = href.indexOf('?');
+		const path = at < 0 ? href : href.slice(0, at);
+		const query = at < 0 ? '' : href.slice(at);
+		return absolute(path) === here && (!query || query === search);
 	};
 	/** The one row in the colophon that carries aria-current: the first that leads here, preferring one naming the query. */
 	const currentKey = $derived.by(() => {
-		const rows = Object.entries({ links, contact, legal }).flatMap(([list, items]) => (Array.isArray(items) ? items : []).map((item) => ({ key: `${list}:${item?.id}`, link: item?.link }))).filter(({ link }) => leadsHere(link));
+		// Only the rows this layout shows: One row leaves out the contact column, so it never takes the mark from a visible link.
+		const rows = Object.entries(oneRow ? { links, legal } : { links, contact, legal }).flatMap(([list, items]) => (Array.isArray(items) ? items : []).map((item) => ({ key: `${list}:${item?.id}`, link: item?.link }))).filter(({ link }) => leadsHere(link));
 		return (rows.find(({ link }) => link.href.includes('?')) ?? rows[0])?.key ?? null;
 	});
 	/** Whether the row with this key (its list and item ID) is the one that carries aria-current. */
@@ -224,7 +235,8 @@
 		}
 	}
 
-	.footer__logo {
+	/* The logo is the runtime image's own element, outside this component's scope, so the cap reaches it through :global. */
+	:where(.footer__identity) :global(.footer__logo) {
 		max-width: 160px;
 		height: auto;
 	}

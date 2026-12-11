@@ -47,8 +47,9 @@
 		width: auto;
 		min-width: min(100%, 12rem);
 	}
+	/* Muted from the ground's own ink, so the labels hold their contrast on a dark product grid as on paper. */
 	.collection-filters :global(.shop-filters__legend) {
-		color: var(--so-color-muted);
+		color: color-mix(in srgb, currentColor 74%, transparent);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -57,7 +58,7 @@
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.collection-filters :global(.shop-filters__sort label) {
-		color: var(--so-color-muted);
+		color: color-mix(in srgb, currentColor 74%, transparent);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);

@@ -66,7 +66,7 @@
     "lead": {
       "type": "string",
       "label": "Supporting text",
-      "default": "Counted on weekday afternoons over one winter, at one shelter. A field note, not a study.",
+      "default": "Sample figures for a fictional field note: weekday afternoons over one winter, at one shelter. Not a study.",
       "multiline": true,
       "sampleDefault": true
     },

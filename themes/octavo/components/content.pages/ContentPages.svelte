@@ -37,7 +37,8 @@
 	const text = visitorText();
 	const headed = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// One level below the section's heading, or the heading's own level when none is shown, so the outline skips none.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
 	// Once any row has a picture, every row keeps its place for one, so the titles line up.
 	const thumbs = $derived(cards.some((item) => has(item.image)));

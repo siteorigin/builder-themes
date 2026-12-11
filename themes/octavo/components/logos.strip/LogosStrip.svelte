@@ -11,7 +11,7 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		heading = 'Contributors have also written for',
+		heading = 'Publications we read',
 		logos,
 		speed = 'standard',
 		direction = 'start',

@@ -4,7 +4,7 @@
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"logos": [
 				{
-					"id": "item-1",
+					"id": "item-long",
 					"name": "A much longer name that runs over two or three lines on a phone, to show how it holds",
 					"logo": {
 						"assetId": null,
