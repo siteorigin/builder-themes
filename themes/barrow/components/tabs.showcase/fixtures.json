@@ -1,0 +1,293 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "pen-tool",
+					"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Second tab",
+					"icon": "hammer",
+					"heading": "What the second tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the second tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Third tab",
+					"icon": "shield-check",
+					"heading": "What the third tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the third tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fourth tab",
+					"icon": "pen-tool",
+					"heading": "What the fourth tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the fourth tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Fifth tab",
+					"icon": "hammer",
+					"heading": "What the fifth tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the fifth tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Sixth tab",
+					"icon": "shield-check",
+					"heading": "What the sixth tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the sixth tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "pen-tool",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-icons": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Second tab",
+					"icon": "",
+					"heading": "What the second tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the second tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "An action",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"icons-off": {
+		"props": {
+			"tabIcons": false
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"tabs": []
+		}
+	}
+}

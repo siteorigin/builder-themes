@@ -1,0 +1,307 @@
+<script>
+	/**
+	 * Product search: searches the store as a visitor types. A search that is no longer the one typed is canceled. Suggestions are
+	 * plain links after the box, so Tab reaches them and Escape clears the search.
+	 * Barrow's search is a labelled box with its Search button beside it; under it, one line says how many products
+	 * match, or that nothing does and what to try, and is what a screen reader hears. Results use the catalogue's grid.
+	 */
+	import { onMount } from 'svelte';
+	import { has } from '../runtime/util.js';
+	import ShopCard from '../runtime/ShopCard.svelte';
+	import ShopNote from '../runtime/ShopNote.svelte';
+	import { rememberSearch } from '../runtime/search-history.js';
+	import { collectionHref, productHref, productSearch, shopOn } from '../runtime/shop.svelte.js';
+	import { fill, visitorText } from '../runtime/visitor-text.js';
+
+	let {
+		heading = 'Search our products',
+		headingLevel = 'h2',
+		lead = '',
+		label = '',
+		placeholder = '',
+		pageSize = 12,
+		showVendor = false,
+		showBadge = true,
+		quickAdd = false,
+		quickAddLabel = '',
+		emptyMessage = '',
+		narrowMessage = 'Add a word to narrow the search.',
+		loadingMessage = '',
+		errorMessage = '',
+		retryLabel = '',
+		variant_tone = 'default',
+		variant_layout = 'results',
+		so_text,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const uid = $props.id();
+	const text = visitorText();
+	let input;
+	const search = productSearch(() => ({ suggest: variant_layout === 'suggestions', count: pageSize }));
+	const found = $derived(variant_layout === 'suggestions' ? search.suggestions : search.results);
+	const products = $derived(found.value?.products ?? found.value?.nodes ?? []);
+	const links = $derived(found.value?.collections ?? []);
+	const searched = $derived(search.query.length >= 2);
+	const settled = $derived(searched && found.status === 'ready' && !found.unreached);
+	// How many match. When the store finds more than the page shows, the line says both: "12 of 37 matches".
+	const shown = $derived(products.length + links.length);
+	const total = $derived(Math.max(shown, Number(found.value?.totalCount) || 0));
+	const counted = $derived(total > shown && text().imageCount ? fill(text().imageCount, { index: shown, count: total }) : total);
+	// A search of one character is not run; submitted, it says why instead of doing nothing.
+	let short = $state(false);
+	const outcome = $derived(short ? text().searchShort : !settled ? '' : total === 0 ? emptyMessage || text().browseNone : total === 1 ? text().browseOne : fill(text().browseMany, { count: counted }));
+
+	// Back from a product brings the search back, with what it found.
+	onMount(() => (input ? rememberSearch(input, search.history) : undefined));
+
+	function submit(event) {
+		event.preventDefault();
+		short = search.typed.trim().length < 2;
+		if (!short) search.submit();
+	}
+	function keydown(event) {
+		// Escape while an input method is composing belongs to the input method.
+		if (event.isComposing || event.key !== 'Escape' || !search.typed) return;
+		event.preventDefault();
+		short = false;
+		search.clear();
+	}
+</script>
+
+<!-- With no store connected and no samples to show (a published site before its store is connected), the section
+     draws nothing: no heading, control or note over an empty space. -->
+{#if shopOn}
+<section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['shop-search__inner', so_o?.container]}>
+		{#if has(heading) || has(lead)}
+			<div class="shop-search__intro">
+				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		<form class="shop-search__form" role="search" onsubmit={submit}>
+			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
+			<div class="shop-search__row">
+				<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} oninput={() => (short = false)} onkeydown={keydown} aria-controls="{uid}-found" />
+				<button type="submit" class="so-btn so-btn--primary shop-search__submit">{text().searchButton}</button>
+			</div>
+		</form>
+		<div class="shop-search__found" id="{uid}-found">
+			<div class={['shop-search__outcome', settled && total === 0 && 'shop-search__outcome--none']}>
+				<p class="shop-search__count" role="status">{outcome}</p>
+				{#if settled && total === 0}<p class="shop-search__advice">{text().searchAdvice}</p>
+				{:else if settled && total > shown && narrowMessage}<p class="shop-search__advice">{narrowMessage}</p>{/if}
+			</div>
+			{#if searched}
+				<ShopNote status={found.status} empty={false} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+				{#if variant_layout === 'suggestions' && (products.length || links.length)}
+					<ul class={['shop-search__suggestions', so_o?.suggestions]}>
+						{#each products as item (item.id)}<li><a class="shop-search__link" href={productHref(item.handle)}>{item.title}</a></li>{/each}
+						{#each links as item (item.id)}<li><a class="shop-search__link" href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
+					</ul>
+				{:else if products.length}
+					<ul class={['shop-search__grid', so_o?.grid]}>
+						{#each products as product (product.id)}<li><ShopCard {product} sample={found.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>{/each}
+					</ul>
+				{/if}
+			{/if}
+		</div>
+	</div>
+</section>
+{/if}
+
+<style>
+	.shop-search {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
+	}
+	.shop-search:where(.shop-search--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.shop-search:where(.shop-search--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.shop-search__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.shop-search__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 760px;
+	}
+	.shop-search__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.shop-search__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.shop-search--tone-inverse) .shop-search__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+	/* One result lies across the row on the grid's own columns, its picture a card's width and its name and price
+	   beside it, as in the product grid. */
+	.shop-search__grid > :where(li:only-child) {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: subgrid;
+	}
+	.shop-search__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-md);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 768px) {
+		.shop-search__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+	}
+	/* The catalogue's columns: two on a phone, three on a tablet, four wide, so a product is the same size wherever it is
+	   listed and a short result keeps its cards at that size. */
+	.shop-search__grid {
+		gap: var(--so-space-lg) var(--so-space-sm);
+	}
+	@media (min-width: 768px) {
+		.shop-search__grid {
+			column-gap: var(--so-space-md);
+			row-gap: var(--so-space-xl);
+		}
+	}
+	@media (min-width: 1100px) {
+		.shop-search__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+	}
+	.shop-search__form {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+	}
+	.shop-search__label {
+		font-size: var(--so-text-small-size);
+		font-weight: 600;
+	}
+	/* The box and its button on one row; the button keeps its label's width and the box takes the rest. */
+	.shop-search__row {
+		display: flex;
+		gap: var(--so-space-xs);
+	}
+	:where(.shop-search__row) .shop-search__field {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	:where(.shop-search__row) :global(.shop-search__submit) {
+		flex: none;
+		min-height: 48px;
+	}
+	/* The results sit closer to the box than the box to the heading. Before a search they take no room at all, so the
+	   next section follows the box; the line that announces the outcome stays in the page, empty, so it is heard when
+	   it fills. */
+	.shop-search__found {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
+	}
+	.shop-search__found:where(:not(:has(.shop-search__count:not(:empty), .shop-search__grid, .shop-search__suggestions, .shop-note:not(.shop-note--silent), .shop-note__retry))) {
+		margin-block-start: calc(-1 * var(--so-space-xl));
+	}
+	/* A silent notice keeps its place for what it will announce, but adds no gap. */
+	:where(.shop-search__found) > :global(.shop-note--silent) {
+		margin-block-end: calc(-1 * var(--so-space-lg));
+	}
+	.shop-search__outcome {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+	}
+	.shop-search__count {
+		margin: 0;
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		font-variant-numeric: tabular-nums;
+	}
+	.shop-search__advice {
+		margin: 0;
+		color: var(--so-color-muted);
+	}
+	/* Nothing found: the line is the result, at the body's size and ink, with what to try under it. */
+	:where(.shop-search__outcome--none) .shop-search__count {
+		color: inherit;
+		font-size: var(--so-text-body-size);
+		font-weight: 500;
+	}
+	:where(.shop-search--tone-inverse) .shop-search__count,
+	:where(.shop-search--tone-inverse) .shop-search__advice {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+	.shop-search__field {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 48px;
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+		border-radius: var(--so-radius-md);
+		background: transparent;
+		color: inherit;
+		font: inherit;
+	}
+	/* A column with no gap of its own, so a gap the owner gives the list spaces the suggestions. */
+	.shop-search__suggestions {
+		display: flex;
+		flex-direction: column;
+		max-width: 36rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.shop-search__link {
+		display: block;
+		padding-block: var(--so-space-sm);
+		color: inherit;
+	}
+
+	/* Barrow's search field is the page's one control, so it stands on the surface with the controls' muted edge, like
+	   the sort and the quantity, instead of a faint outline on the ground. */
+	.shop-search__field {
+		border-color: var(--so-color-muted);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		caret-color: var(--so-color-text);
+	}
+</style>
