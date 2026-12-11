@@ -74,7 +74,10 @@ owner has not supplied.
 ## Moves by family
 
 - **shell**: a culinary masthead header: the business name in the display face, menu and visit links, one rust action,
-  the masthead rule beneath; a dark footer whose columns hang from the same double rule over small print.
+  the masthead rule beneath; a dark footer whose columns hang from the same double rule over small print. Below desktop
+  the menu button is three rules (named Menu for screen readers only): on a food site a worded "Menu" button reads as
+  the way to the dishes. The action is outlined and marked current on its own page, and its page stays out of the
+  menus, so the header never offers the same page twice.
 - **hero**: `hero.split`, an unboxed masthead (one double rule across the composition, then eyebrow, display heading,
   lead and two actions on the paper) beside a 3:2 picture on a paper mat, copy first on a phone; `hero.centered`, the name and the day's offer centred between rules with a note in italic; `hero.screenshot`,
   re-imagined as a wide table picture under a centred masthead (no window chrome). Without a picture there is no
@@ -198,3 +201,8 @@ one-way overlap contract still win where they conflict.
   hours, address and a call link, then a priced excerpt of both menus (`pricing.menu`'s `excerpt` layout) in place of
   route cards and photo cards, the story in a rail, the visiting facts, the private room, questions and a paper
   closing panel. Morning Crumb's home menu uses the same excerpt.
+- Audit cleanup (stage A2), 2026-12-11: no placeholder directions action on any contact list; maps find the place from
+  the written address (no sample coordinates); the visit strip's column titles step up to Heading 2 under a page title
+  (`labelLevel`) and open on one hairline there; collection entries open on Cruet's printed page title with a
+  breadcrumb back to the index, and the kits' archives are ruled lists; closed days written into Rolling Ember's week;
+  a phone and email beside every enquiry form; date fields draw their calendar in the field's own ink.

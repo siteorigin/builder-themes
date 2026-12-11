@@ -37,9 +37,9 @@ export const CAFE_KIT: SiteKit = siteKit(
   {
     id: 'morning-crumb',
     name: 'Morning Crumb',
-    description: 'A neighbourhood café and bakery: what is baked today, the hours and address up front, a short menu and an advance-order enquiry.',
-    siteTypes: ['hospitality', 'shop'],
-    tags: ['cafe', 'bakery', 'coffee', 'breakfast', 'pastry', 'advance orders'],
+    description: 'For a neighbourhood café or bakery: opens on what is baked each morning with the address and opening hours, then signature bakes, a short priced menu, the story and seasonal notes (a small blog). Includes a full café menu, a visit page with a map and an advance-order enquiry for cakes, loaves and boxes.',
+    siteTypes: ['hospitality', 'shop', 'business'],
+    tags: ['cafe', 'bakery', 'coffee shop', 'breakfast', 'pastry', 'sourdough', 'cake orders', 'seasonal notes'],
     siteDescription: '{siteName} is a neighbourhood bakery and café. See what is baked, find us and order ahead.',
     variation: 'neighbourhood-bakery',
     pages: [
@@ -57,7 +57,9 @@ export const CAFE_KIT: SiteKit = siteKit(
           image: sampleImage('bakery-counter', 'A glass counter of croissants, buns and sourdough loaves in morning light'),
           frameTitle: 'The cabinet, most mornings',
           caption: 'What the counter usually holds at opening: sourdough, buns and butter pastries.'
-        }),
+          // The picture's bread is in its lower part: anchoring the crop there puts the pastries, not the wall above
+          // them, in a laptop's first screen.
+        }, { overrides: { media: { base: { objectPosition: '50% 100%' } } } }),
         // 2. Address and the week's hours.
         b.place('visit.strip', {
           eyebrow: 'Come by',
@@ -74,7 +76,8 @@ export const CAFE_KIT: SiteKit = siteKit(
           primaryLabel: 'Order ahead',
           primaryLink: pageLink('orders')
         }, muted),
-        // 3. Signature products.
+        // 3. Signature products. Icons off: without pictures each bake opens on its name, never on four identical
+        //    utensils.
         b.place('features.grid', {
           eyebrow: 'Baked today',
           heading: 'What the counter is known for',
@@ -84,7 +87,8 @@ export const CAFE_KIT: SiteKit = siteKit(
             { image: sampleImage('buns', 'A tray of glazed cardamom buns'), title: 'Cardamom buns', description: 'Glazed and warm, on Saturdays and Sundays.', linkLabel: '', link: { type: 'none', target: '' } },
             { image: sampleImage('coffee-croissant', 'A flat white and a croissant on a marble table'), title: 'Butter croissants', description: 'Folded over two days, baked from 6 am.', linkLabel: '', link: { type: 'none', target: '' } },
             { image: sampleImage('pastry-case', 'Fruit tarts and almond croissants in the pastry case'), title: 'Tarts and almond croissants', description: 'Seasonal fruit, almond cream and a crisp case.', linkLabel: '', link: { type: 'none', target: '' } }
-          ]
+          ],
+          showIcons: false
         }, { variant: { layout: 'four-columns' } }),
         // 4. The menu in brief.
         b.place('pricing.menu', {
@@ -125,7 +129,8 @@ export const CAFE_KIT: SiteKit = siteKit(
             { icon: 'map-pin', label: 'Address', value: '9 Cooper Street, Old Market', link: { type: 'page', target: '@page:visit' } },
             { icon: 'clock', label: 'Hours', value: 'Tuesday to Friday from 7 am, Saturday and Sunday from 8 am', link: { type: 'page', target: '@page:visit' } },
             { icon: 'phone', label: 'Phone', value: '+1 555 0177', link: { type: 'tel', target: '+15550177' } }
-          ]
+          ],
+          actionLabel: ''
         }, muted),
         // 8. The enquiry.
         b.place('cta.banner', {
@@ -171,6 +176,7 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('visit.strip', {
           eyebrow: '',
           heading: '',
+          labelLevel: 'h2',
           addressHeading: 'Our location',
           address: '9 Cooper Street\nOld Market',
           addressNote: 'Next to the flower stall. Step-free entrance and a low counter at one end.',
@@ -182,10 +188,13 @@ export const CAFE_KIT: SiteKit = siteKit(
           primaryLabel: 'Order ahead',
           primaryLink: pageLink('orders')
         }),
-        b.place('media.map', { eyebrow: '', heading: 'On the map', address: '9 Cooper Street, Old Market' }, muted),
+        // The map finds the place from its written address (Google Maps, loaded only when asked for), so the one
+        // address an owner edits moves the map and the directions with it; no sample coordinates to forget.
+        b.place('media.map', { eyebrow: '', heading: 'On the map', lead: 'On Cooper Street in the Old Market, next to the flower stall.', provider: 'google', address: '9 Cooper Street, Old Market', latitude: '', longitude: '', title: 'Map showing 9 Cooper Street, Old Market' }, muted),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you come',
+          lead: 'If yours is not here, ask at the counter or ring us.',
           items: faqs(
             ['Do you take reservations?', 'No. We are a counter with a few tables, so it is first come, first served. For a group, order food ahead and we will have it ready.'],
             ['Can I bring my dog?', 'Dogs are welcome at the benches on the pavement. Water bowls are by the door.'],
@@ -195,11 +204,13 @@ export const CAFE_KIT: SiteKit = siteKit(
           )
         })
       ]),
-      kitPage({ key: 'orders', title: 'Catering and orders', route: '/orders/', description: 'Order cakes, loaves and boxes ahead from {siteName}.' }, (b) => [
+      // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
+      kitPage({ key: 'orders', title: 'Catering and orders', route: '/orders/', description: 'Order cakes, loaves and boxes ahead from {siteName}.', inMenu: false }, (b) => [
         intro(b, { eyebrow: 'Advance orders', lead: 'Order ahead for loaves, cakes and boxes. We ask for at least two days of notice and reply to confirm.' }),
         // What to know before asking: notice, collection and what is confirmed.
         inSection(b, b.place('block.facts', {
           heading: 'Before you order',
+          headingLevel: 'h2',
           items: [
             { label: 'Notice', value: 'Two days for loaves and boxes; a week for a celebration cake' },
             { label: 'Collection', value: 'From the counter at 9 Cooper Street, in our opening hours' },
@@ -247,6 +258,8 @@ export const CAFE_KIT: SiteKit = siteKit(
           singularName: 'Note',
           route: '/notes/',
           kind: 'editorial',
+          // Two short notices read best as a ruled list with their pictures beside them, not a lead card over a grid.
+          archivePreset: { layout: 'image-left', show: { author: false } },
           taxonomies: { categories: { label: 'Categories', terms: { seasonal: { label: 'Seasonal' }, bakery: { label: 'In the bakery' } } } }
         },
         entryLayout: 'article',
@@ -256,7 +269,6 @@ export const CAFE_KIT: SiteKit = siteKit(
             terms: { categories: ['seasonal'] },
             publishedAt: '2026-10-05',
             draft: false,
-            authors: [{ credit: 'The bakery' }],
             excerpt: 'From this weekend, glazed cardamom buns on Saturdays and Sundays, until the weather turns.',
             featuredImage: sampleRef('buns'),
             body: ['Cardamom buns come out of the oven at eight on Saturdays and Sundays through the cold months.', 'If you want some kept for you, add them to an advance order.'].join('\n\n')
@@ -266,7 +278,6 @@ export const CAFE_KIT: SiteKit = siteKit(
             terms: { categories: ['bakery'] },
             publishedAt: '2026-09-14',
             draft: false,
-            authors: [{ credit: 'The bakery' }],
             excerpt: 'Sundays now run from 8 am to 2 pm, so the ovens can rest in the afternoon.',
             featuredImage: sampleRef('cafe-interior'),
             body: 'We are open 8 am to 2 pm on Sundays. The hours on this site always show the current times.'

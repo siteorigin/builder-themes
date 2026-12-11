@@ -3,7 +3,9 @@
 	 * Header, Cruet's culinary masthead: an optional notice with its link, then the brand (the logo, the site name in the
 	 * display face, or both) leading home at the start, the navigation (the site's links, each link marked to show under
 	 * the one above in the submenu of the nearest top-level link, and one rust action), an optional link to the site's
-	 * search page and, below desktop, the Menu button that opens the navigation as a list of menu rows. The masthead rule
+	 * search page and, below desktop, the menu button that opens the navigation as a list of menu rows. The button is
+	 * three rules with its name for screen readers (the site's Menu wording): on a food site the word Menu is the food's
+	 * page, so a worded button would read as a way to the dishes. The masthead rule
 	 * (a heavy ink line over a hairline) runs beneath the whole header.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
@@ -95,6 +97,9 @@
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
+	// On the action's own page it is marked as the current page and drawn outlined, so it does not ask to go where the
+	// visitor already is.
+	const ctaCurrent = $derived(ctaShown && isCurrent(ctaLink));
 	// Only a header with links or an action has a menu: a button that opens nothing is left out.
 	const hasMenu = $derived(groups.length > 0 || ctaShown);
 
@@ -374,7 +379,7 @@
 		{#if hasMenu}
 			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
 			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
-				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span></summary>
+				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span class="so-header__bars" aria-hidden="true"></span><span class="so-visually-hidden" lang={textLang('menu')}>{text().menu}</span></summary>
 			</details>
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
@@ -417,7 +422,8 @@
 					<SoLink
 						data-so-text={so_text?.('ctaLabel')}
 						link={ctaLink}
-						appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+						appearance={ctaStyle === 'secondary' || ctaCurrent ? 'secondary' : 'primary'}
+						aria-current={ctaCurrent ? 'page' : undefined}
 						data-siteorigin-event={ctaLink.event}
 						onclick={chose}
 						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
@@ -586,16 +592,17 @@
 		text-underline-offset: 0.4em;
 	}
 
-	/* The menu button: a hairline rectangle with a chevron, shown below desktop where the navigation folds into it. */
+	/* The menu button: a hairline square with three rules, shown below desktop where the navigation folds into it. */
 	.so-header__menu {
 		display: none;
 	}
 	.so-header__toggle {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--so-space-xs);
+		justify-content: center;
 		min-height: 44px;
-		padding-inline: var(--so-space-md);
+		min-width: 44px;
+		padding-inline: var(--so-space-sm);
 		/* A control's edge, not a decorative rule: the secondary button's shade of the ink, clear of 3:1 on every ground. */
 		border: 1px solid color-mix(in srgb, var(--header-ink) 62%, transparent);
 		border-radius: var(--so-radius-button);
@@ -606,18 +613,39 @@
 		cursor: pointer;
 		user-select: none;
 	}
-	.so-header__toggle::after {
-		content: '';
-		inline-size: 0.5em;
-		block-size: 0.5em;
-		margin-block-end: 0.2em;
-		border-inline-end: 2px solid currentColor;
-		border-block-end: 2px solid currentColor;
-		transform: rotate(45deg);
+	/* Three rules drawn as borders (so forced colours keep them), the middle one the span's own; open, they cross. */
+	.so-header__bars {
+		position: relative;
+		inline-size: 1.25rem;
+		block-size: 0;
+		border-block-start: 2px solid currentColor;
+		/* The open cross hides its middle rule with a transparent edge, which forced colours would otherwise redraw. */
+		forced-color-adjust: none;
 	}
-	:where(.so-header__menu[open]) .so-header__toggle::after {
-		margin-block-end: -0.2em;
-		transform: rotate(-135deg);
+	.so-header__bars::before,
+	.so-header__bars::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: -2px;
+		border-block-start: 2px solid currentColor;
+	}
+	.so-header__bars::before {
+		translate: 0 -0.375rem;
+	}
+	.so-header__bars::after {
+		translate: 0 0.375rem;
+	}
+	:where(.so-header__menu[open]) .so-header__bars {
+		border-block-start-color: transparent;
+	}
+	:where(.so-header__menu[open]) .so-header__bars::before {
+		translate: 0;
+		rotate: 45deg;
+	}
+	:where(.so-header__menu[open]) .so-header__bars::after {
+		translate: 0;
+		rotate: -45deg;
 	}
 
 	/* The navigation: its links in the eyebrow's small capitals, the current page marked by a heavy underline. */

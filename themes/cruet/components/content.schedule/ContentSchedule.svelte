@@ -509,8 +509,10 @@
 			font-size: var(--so-text-body-size);
 			line-height: var(--so-text-body-line-height);
 		}
+		/* The day's track holds the longest weekday whole at the display size, with room for a wider fallback face or
+		   larger text, so Wednesday never breaks mid-word. */
 		:where(.schedule--layout-masthead) .schedule__day {
-			grid-template-columns: 10rem minmax(0, 1fr);
+			grid-template-columns: 12rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 			align-items: baseline;
 			padding-block: var(--so-space-md);

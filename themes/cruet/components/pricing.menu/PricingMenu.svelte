@@ -653,9 +653,10 @@
 	:where(.menu--bare) .menu__inner {
 		max-inline-size: calc(var(--menu-measure) + 2 * var(--so-container-gutter));
 	}
-	/* The plate: a 4:3 picture on a paper mat, after the dishes on a phone, never wider than a plate needs to be. */
+	/* The plate: a 4:3 picture on a paper mat, after the dishes below desktop and as wide as they are, so a tablet's
+	   band has no empty half beside it. */
 	.menu__figure {
-		max-inline-size: 26rem;
+		max-inline-size: var(--menu-measure);
 		margin: var(--menu-gap) 0 0;
 		padding: var(--so-space-xs);
 		background: var(--so-color-surface);

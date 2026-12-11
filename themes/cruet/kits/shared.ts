@@ -21,8 +21,12 @@ export const hours = (...rows: Array<[days: string, time: string]>) => rows.map(
 /** The page that follows the title: a page's own title over its introduction. */
 export const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
 
-/** Question and answer lists: answers are plain paragraphs, written by the owner. */
-export const faqs = (...pairs: Array<[question: string, answer: string]>) => pairs.map(([question, answer]) => ({ question, answer: [answer] }));
+/** A paragraph of rich text, for an answer that links to another page. */
+type RichParagraph = { type: 'p'; spans: Array<{ text: string; link?: ReturnType<typeof pageLink> }> };
+
+/** Question and answer lists: answers are plain paragraphs, written by the owner (rich ones where an answer links on). */
+export const faqs = (...pairs: Array<[question: string, answer: string | RichParagraph[]]>) =>
+  pairs.map(([question, answer]) => ({ question, answer: typeof answer === 'string' ? [answer] : answer }));
 
 /** The note that goes under every form until the author connects it: a request is not a confirmation. */
 export const requestNote = 'Sending this is a request, not a booking. We reply by email or phone to confirm.';

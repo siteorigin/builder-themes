@@ -611,6 +611,8 @@
 		--form-error: var(--so-color-error-on-inverse);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		/* The browser's own parts (the date picker's popup, autofill, the caret) drawn for a dark ground. */
+		color-scheme: dark;
 	}
 
 	/* One column on a phone; from desktop the words hang in a rail and the form sits beside them. */
@@ -754,6 +756,17 @@
 		color: inherit;
 		font: inherit;
 		cursor: pointer;
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: the browser's icon stays black, which
+	   all but vanishes on a dark field (the Evening Service variation, an inverse form). */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background-color: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	.so-form__control::placeholder {
 		color: var(--form-quiet);

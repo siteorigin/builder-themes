@@ -89,7 +89,9 @@
 										{
 											"kind": "text",
 											"id": "address-heading",
-											"tag": "h3",
+											"tag": {
+												"$prop": "labelLevel"
+											},
 											"text": {
 												"$prop": "addressHeading"
 											},
@@ -150,7 +152,9 @@
 										{
 											"kind": "text",
 											"id": "hours-heading",
-											"tag": "h3",
+											"tag": {
+												"$prop": "labelLevel"
+											},
 											"text": {
 												"$prop": "hoursHeading"
 											},
@@ -216,7 +220,9 @@
 										{
 											"kind": "text",
 											"id": "contact-heading",
-											"tag": "h3",
+											"tag": {
+												"$prop": "labelLevel"
+											},
 											"text": {
 												"$prop": "contactHeading"
 											},
@@ -318,6 +324,27 @@
 				}
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"labelLevel": {
+			"type": "enum",
+			"label": "Column heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				}
+			],
+			"description": "Where the three column titles sit in the page outline. Use Heading 2 when the strip has no heading of its own and opens a page under its title; it does not change how they look.",
+			"group": "Text"
 		},
 		"addressHeading": {
 			"type": "string",

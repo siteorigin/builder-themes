@@ -14,7 +14,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'terracotta-kitchen',
     name: 'Terracotta Kitchen',
-    description: 'Warm menu paper, espresso ink and rust actions: the look Cruet is designed in.',
+    description: 'Light: warm cream paper, espresso-brown text and rust-red buttons, with Fraunces serif headings over DM Sans text; the look Cruet is designed in.',
     tags: ['warm', 'terracotta', 'cream', 'restaurant'],
     tokens: {
       'color.background': '#FBF3E6',
@@ -35,7 +35,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'evening-service',
     name: 'Evening Service',
-    description: 'A warm brown dining room after dark: ivory text on deep espresso, with a lit terracotta for actions.',
+    description: 'Dark: ivory text on deep espresso brown with warm terracotta buttons, keeping the Fraunces serif headings and DM Sans text; a dining room after dark.',
     tags: ['dark', 'evening', 'dinner', 'moody', 'warm'],
     tokens: {
       'color.background': '#241813',
@@ -61,7 +61,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'neighbourhood-bakery',
     name: 'Neighbourhood Bakery',
-    description: 'Lighter, creamier paper with muted olive actions and sandy accents: a morning counter.',
+    description: 'Light: paler cream paper with muted olive-green buttons and sandy accents, keeping the Fraunces serif headings and DM Sans text; a morning bakery counter.',
     tags: ['light', 'bakery', 'cafe', 'olive', 'morning'],
     tokens: {
       'color.background': '#FFF9EE',

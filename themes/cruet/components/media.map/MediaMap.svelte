@@ -20,7 +20,7 @@
 		address = '28 Orchard Row, Millbrook',
 		latitude = '51.5',
 		longitude = '-0.12',
-		title = 'Map showing the restaurant',
+		title = 'Map showing where to find us',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

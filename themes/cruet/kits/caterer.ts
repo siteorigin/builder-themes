@@ -25,13 +25,13 @@ const FIELDS = {
 
 /**
  * The four kinds of event, written once: the home page's comparison and the collection's entries both read these, so
- * the guest numbers, service and notice say the same thing in both places when the site is made. Each entry keeps a
+ * the guest numbers, service and notice say the same thing in both places when the site is made. An entry's excerpt
+ * is its summary alone: its numbers are its fields, which its page and the index show beside it. Each entry keeps a
  * short fixed address (its slug).
  */
 const EVENT_TYPES = [
   {
     slug: 'weddings',
-    excerpt: 'Long tables and family-style food. 40 to 200 guests; ask about three months ahead.',
     title: 'Weddings and celebrations',
     summary: 'Long tables and family-style food.',
     guests: '40 to 200 guests',
@@ -43,7 +43,6 @@ const EVENT_TYPES = [
   },
   {
     slug: 'office-lunches',
-    excerpt: 'Boxes or platters, every dish labelled. 15 to 150 guests; two weeks’ notice, or one for a repeat order.',
     title: 'Office lunches and meetings',
     summary: 'Boxes or platters, every dish labelled.',
     guests: '15 to 150 guests',
@@ -55,7 +54,6 @@ const EVENT_TYPES = [
   },
   {
     slug: 'receptions',
-    excerpt: 'Canapés passed by staff and a table to share. 30 to 300 guests; six weeks’ notice.',
     title: 'Receptions and cocktail parties',
     summary: 'Canapés passed by staff, and a table to share.',
     guests: '30 to 300 guests',
@@ -67,7 +65,6 @@ const EVENT_TYPES = [
   },
   {
     slug: 'private-dinners',
-    excerpt: 'A seated meal in your own dining room. 8 to 24 guests; four weeks’ notice.',
     title: 'Private dinners at home',
     summary: 'A seated meal in your own dining room.',
     guests: '8 to 24 guests',
@@ -93,9 +90,9 @@ export const CATERER_KIT: SiteKit = siteKit(
   {
     id: 'gather-catering',
     name: 'Gather Catering',
-    description: 'An event and corporate caterer: the kinds of event first, sample menus in plain text, a clear process and a brief form that asks the right things in the right order.',
+    description: 'For an event or corporate caterer: opens on who it caters for and a quote request, then the kinds of event compared by guests, service and notice, a sample menu, a gallery, the process, service area and questions. Includes a page for each event type, three sample set menus, service formats and a quote brief form.',
     siteTypes: ['hospitality', 'business'],
-    tags: ['catering', 'caterer', 'events', 'weddings', 'corporate', 'quote'],
+    tags: ['catering', 'caterer', 'event catering', 'wedding catering', 'corporate catering', 'office lunches', 'private dinners', 'quote'],
     siteDescription: '{siteName} caters weddings, office lunches and celebrations. See the event types and sample menus, then tell us about your day.',
     variation: 'terracotta-kitchen',
     pages: [
@@ -161,6 +158,7 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: 'Good to know',
           heading: 'Questions before you ask',
+          lead: 'If yours is not here, put it in the brief and we will answer it with the quote.',
           items: faqs(
             ['How far ahead should I ask?', 'Ideally three months for a wedding, six weeks for a reception, four weeks for a dinner at home and two weeks for an office lunch, or one for a repeat order. Shorter notice is sometimes possible, so ask.'],
             ['How do you handle allergies and dietary needs?', 'Tell us in the brief. We plan the menu around them and label each dish at the table. We cannot promise a kitchen free of any allergen, and we will say so.'],
@@ -213,13 +211,16 @@ export const CATERER_KIT: SiteKit = siteKit(
         b.place('pricing.plans', {
           eyebrow: 'Service formats',
           heading: 'How it is served',
-          lead: 'Three ways to run the day. The quote prices whichever you choose, and you can mix them.',
+          // Each format's large line says how the food arrives (the price slot): all three are priced per guest in the
+          // quote, so the price is said once, quietly, and the page's one way to ask is the banner under them.
+          lead: 'Three ways to run the day. The quote prices whichever you choose, per guest, and you can mix them.',
           plans: [
-            { name: 'Drop-off', pricePrefix: '', price: 'Priced per guest', period: '', priceNote: 'Delivered and set out', description: 'Food arrives ready to serve, in trays or boxes, with serving spoons and napkins.', badge: '', features: [{ type: 'check', items: [[{ text: 'Delivered at an agreed time' }], [{ text: 'Set out on your tables' }], [{ text: 'Collected the next day, or compostable' }]] }], actionLabel: 'Request a quote', actionLink: pageLink('quote') },
-            { name: 'Buffet or family-style', pricePrefix: '', price: 'Priced per guest', period: '', priceNote: 'With a team', description: 'Our team sets up, serves and clears, with chafing dishes and platters.', badge: '', features: [{ type: 'check', items: [[{ text: 'A team to set up and serve' }], [{ text: 'Platters, chafing dishes and serving ware' }], [{ text: 'Clear-down at the end' }]] }], actionLabel: 'Request a quote', actionLink: pageLink('quote') },
-            { name: 'Plated service', pricePrefix: '', price: 'Priced per guest', period: '', priceNote: 'Full service', description: 'A seated meal in courses, served to the table with front-of-house staff.', badge: '', features: [{ type: 'check', items: [[{ text: 'Courses served to each guest' }], [{ text: 'Front-of-house staff' }], [{ text: 'Crockery, glassware and linen available' }]] }], actionLabel: 'Request a quote', actionLink: pageLink('quote') }
+            { name: 'Drop-off', pricePrefix: '', price: 'Delivered', period: '', priceNote: 'Priced per guest', description: 'Food arrives ready to serve, in trays or boxes, with serving spoons and napkins.', badge: '', features: [{ type: 'check', items: [[{ text: 'Delivered at an agreed time' }], [{ text: 'Set out on your tables' }], [{ text: 'Collected the next day, or compostable' }]] }], actionLabel: '' },
+            { name: 'Buffet or family-style', pricePrefix: '', price: 'Served', period: '', priceNote: 'Priced per guest', description: 'Our team sets up, serves and clears, with chafing dishes and platters.', badge: '', features: [{ type: 'check', items: [[{ text: 'A team to set up and serve' }], [{ text: 'Platters, chafing dishes and serving ware' }], [{ text: 'Clear-down at the end' }]] }], actionLabel: '' },
+            { name: 'Plated service', pricePrefix: '', price: 'Plated', period: '', priceNote: 'Priced per guest', description: 'A seated meal in courses, served to the table with front-of-house staff.', badge: '', features: [{ type: 'check', items: [[{ text: 'Courses served to each guest' }], [{ text: 'Front-of-house staff' }], [{ text: 'Crockery, glassware and linen available' }]] }], actionLabel: '' }
           ]
-        }, muted)
+        }, muted),
+        b.place('cta.banner', { eyebrow: '', heading: 'Found a menu and a format?', lead: 'Tell us the date and the numbers, and which you liked.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Examples of the food {siteName} serves, at celebrations and at work.' }, (b) => [
         intro(b, { eyebrow: 'Gallery', lead: 'Examples of two kinds of table, and what each might hold.' }),
@@ -260,7 +261,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           actionLabel: 'Request a quote',
           actionLink: pageLink('quote')
         }),
-        b.place('faq.list', { eyebrow: '', heading: 'Questions about the process', items: faqs(['What do you need from me first?', 'The date, a guest number, the place and the kind of event. The more we know, the closer the first quote.'], ['When do I pay?', 'A deposit confirms the date, and the rest is due before the event. The details are in your quote.'], ['Can I change the numbers?', 'Yes, up to a deadline that is written in your quote.']) }, muted)
+        b.place('faq.list', { eyebrow: '', heading: 'Questions about the process', lead: 'Anything else, ask in the brief or email us: the same person answers.', items: faqs(['What do you need from me first?', 'The date, a guest number, the place and the kind of event. The more we know, the closer the first quote.'], ['When do I pay?', 'A deposit confirms the date, and the rest is due before the event. The details are in your quote.'], ['Can I change the numbers?', 'Yes, up to a deadline that is written in your quote.']) }, muted)
       ]),
       kitPage({ key: 'quote', title: 'Request a quote', route: '/quote/', description: 'Tell {siteName} about your event.', inMenu: false }, (b) => [
         intro(b, { eyebrow: 'Request a quote', lead: 'Start with the event, then how to reach you. This is an enquiry; nothing is booked until we have agreed it with you.' }),
@@ -282,7 +283,18 @@ export const CATERER_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send the brief'
-        })
+        }),
+        // A way to ask that does not depend on the form.
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Rather talk it through?',
+          lead: 'Call or email with the date and the numbers; we answer within two working days.',
+          items: [
+            { icon: 'phone', label: 'Phone', value: '+1 555 0163', link: { type: 'tel', target: '+15550163' } },
+            { icon: 'mail', label: 'Email', value: 'events@example.com', link: { type: 'email', target: 'events@example.com' } }
+          ],
+          actionLabel: ''
+        }, muted)
       ])
     ],
     collections: [
@@ -295,7 +307,9 @@ export const CATERER_KIT: SiteKit = siteKit(
           kind: 'structured',
           hasBody: true,
           pages: { detail: true, archive: true },
-          fields: FIELDS
+          fields: FIELDS,
+          // A ruled list, each type's picture beside its name, summary and facts.
+          archivePreset: { layout: 'image-left' }
         },
         entryLayout: 'event-type',
         inMenu: true,
@@ -304,7 +318,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           slug: e.slug,
           publishedAt: e.publishedAt,
           draft: false,
-          excerpt: e.excerpt,
+          excerpt: e.summary,
           featuredImage: sampleRef(e.featuredImage),
           values: { guests: e.guests, service: e.service, notice: e.notice },
           body: e.body

@@ -2,7 +2,8 @@
 	/**
 	 * Signature dishes, products or event types: open columns on dotted vertical rules, no cards. Each entry has an
 	 * optional 4:3 picture on a paper mat, a display-face title, a short description and an optional link. In a set
-	 * with no pictures each entry opens on its quiet olive icon (no numerals: the entries are choices, not steps); in a
+	 * with no pictures each entry opens on its quiet olive icon (no numerals: the entries are choices, not steps), or with
+	 * Show icons off on its name (a list of products, which a row of similar glyphs only makes look templated); in a
 	 * set with some, an entry without one keeps the picture's place with a paper panel set like a table card (its name
 	 * in italic over a printer's ornament), so it reads as a card rather than a picture that failed to load, and every
 	 * title still sits on one line.
@@ -20,6 +21,7 @@
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
 		items,
+		showIcons = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -69,7 +71,7 @@
 							<div class="features__figure features__figure--empty" aria-hidden="true">
 								<span class="features__panel"><span class="features__panel-name">{item.title}</span><span class="features__ornament"></span></span>
 							</div>
-						{:else}
+						{:else if showIcons !== false}
 							<div class="features__mark" aria-hidden="true">
 								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 							</div>

@@ -1,7 +1,8 @@
 /**
- * The layout for one type of event in a caterer's collection of them: a header band with the title and what the
- * service is, a short row of its practical facts (usual size, how it is served, notice needed) and the link to ask
- * for a quote right under them, then the picture and the description in one reading column. The facts read the entry's own fields
+ * The layout for one type of event in a caterer's collection of them: the page's printed title (Page introduction: the
+ * trail back through the collection's index, the title over the double rule and what the service is as its
+ * standfirst), then in one reading column a short row of its practical facts (usual size, how it is served, notice
+ * needed) with the link to ask for a quote right under them, the picture and the description. The facts read the entry's own fields
  * (`field.<name>`), and a row with none collapses.
  */
 import { tok } from '@catalogue/dsl';
@@ -13,7 +14,7 @@ export const EVENT_TYPE_LAYOUT = collectionLayout(
   {
     id: 'event-type',
     name: 'Event type',
-    description: 'A header band with the event type, a short line on it, its practical facts and a link to ask for a quote; then the picture and the description in one reading column.',
+    description: 'The printed page title with a breadcrumb back to the index, the event type and a short line on it; then its practical facts, a link to ask for a quote, the picture and the description in one reading column.',
     tags: ['event', 'catering', 'service', 'offer'],
     target: 'entry',
     kind: 'structured'
@@ -25,29 +26,16 @@ export const EVENT_TYPE_LAYOUT = collectionLayout(
         b.text(`${id}-label`, 'span', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
         b.text(`${id}-value`, 'span', { $entry: field }, { name: label, styles: { textStyle: tok('text.body') } })
       ]);
-    const band = b.el(
-      'header',
-      'header',
-      {
-        name: 'Header band',
-        styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text'), borderBlockStart: '2px solid currentColor' } }
-      },
-      [
-        b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
-          b.text('kicker', 'p', 'Event type', { name: 'Kicker', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-          b.el('facts', 'div', { name: 'Practical facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.md'), paddingBlockStart: tok('space.md'), borderBlockStart: '1px dotted currentColor' } } }, [
-            fact('guests', 'Usual size', 'field.guests'),
-            fact('service', 'How it is served', 'field.service'),
-            fact('notice', 'Notice we need', 'field.notice')
-          ]),
-          b.link('quote', pageLink('quote'), 'Request a quote for this event', 'primary', { name: 'Request a quote' })
-        ])
-      ]
-    );
+    // The title as every inner page of the theme has it, with the trail back to the collection's index.
+    const intro = b.place('intro.page', { eyebrow: 'Event type', heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true });
     const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
+        b.el('facts', 'div', { name: 'Practical facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.md'), paddingBlockEnd: tok('space.md'), borderBlockEnd: '1px dotted currentColor' } } }, [
+          fact('guests', 'Usual size', 'field.guests'),
+          fact('service', 'How it is served', 'field.service'),
+          fact('notice', 'Notice we need', 'field.notice')
+        ]),
+        b.link('quote', pageLink('quote'), 'Request a quote for this event', 'primary', { name: 'Request a quote', styles: { alignSelf: 'start' } }),
         b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.sm') } }),
         b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
       ])
@@ -63,6 +51,6 @@ export const EVENT_TYPE_LAYOUT = collectionLayout(
         ]
       )
     ]);
-    return [b.el('article', 'article', { name: 'Event type' }, [band, content, nav])];
+    return [b.el('article', 'article', { name: 'Event type' }, [intro, content, nav])];
   }
 );

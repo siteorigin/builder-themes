@@ -12,7 +12,7 @@ export const CRUET = createPack({
   name: "Cruet",
   version: '0.1.0',
   license: "MIT-0",
-  description: "Warm menu paper, rust actions and a Fraunces masthead for restaurants, cafés and bakeries, caterers and food trucks: readable text menus, visiting information and one clear next step.",
+  description: "Printed-menu warmth: cream paper, espresso ink, one rust action colour, Fraunces serif headings over DM Sans text, and dotted and double rules like a menu card. For restaurants, cafés and bakeries, caterers and food trucks: readable text menus with prices, opening hours and directions, and reservation, order or quote enquiries.",
   tokens: CRUET_TOKENS,
   contrastPairs: CRUET_CONTRAST_PAIRS,
   baseCss: CRUET_BASE_CSS,

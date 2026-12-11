@@ -65,7 +65,7 @@
 		"title": {
 			"type": "string",
 			"label": "Map title",
-			"default": "Map showing the restaurant",
+			"default": "Map showing where to find us",
 			"maxLength": 200,
 			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in.",
 			"sampleDefault": true

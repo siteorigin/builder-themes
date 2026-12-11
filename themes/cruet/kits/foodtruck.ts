@@ -21,7 +21,9 @@ const STOPS = [
   { day: 'Wednesday', time: '11:30 am to 2 pm', title: 'Hall Square', details: 'On the square beside the market stalls.', place: 'Hall Square' },
   { day: 'Thursday', time: '5 pm to 9 pm', title: 'Pier Market, evening', details: 'The weekly evening market, beside the fountain.', place: 'Pier Market, Quay Street car park' },
   { day: 'Friday', time: '5 pm to 9:30 pm', title: 'Brewery yard', details: 'In the yard behind the brewery taproom.', place: 'Brewery yard, Mill Lane' },
-  { day: 'Saturday', time: '11 am to 3 pm', title: 'Saturday market', details: `At the top of the market. Last orders at ${SATURDAY_LAST_ORDERS}.`, place: 'Old Market, north end' }
+  { day: 'Saturday', time: '11 am to 3 pm', title: 'Saturday market', details: `At the top of the market. Last orders at ${SATURDAY_LAST_ORDERS}.`, place: 'Old Market, north end' },
+  // The days off, written out, so nobody wonders whether Sunday's stop is missing.
+  { day: 'Sunday and Monday', time: '', title: 'Closed', details: '', place: '' }
 ];
 /** The week on Home: the same stops, with only the detail that changes a plan (Saturday's earlier last orders). */
 const HOME_STOPS = STOPS.map((stop) => ({ ...stop, details: stop.day === 'Saturday' ? `Last orders at ${SATURDAY_LAST_ORDERS}.` : '' }));
@@ -50,9 +52,9 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
   {
     id: 'rolling-ember',
     name: 'Rolling Ember',
-    description: 'A food truck: its usual week of stops as the opening, a short menu, pictures of the truck and an enquiry for hiring it, with a fallback for weeks with no stops yet.',
+    description: 'For a food truck or street-food business: opens on the week of stops with times and streets, then the menu with prices, pictures of the truck and private hire. Includes a Find us page with weather and cancellation notes, an event catering enquiry for hiring the truck and a contact page.',
     siteTypes: ['hospitality', 'business'],
-    tags: ['food truck', 'street food', 'mobile', 'catering', 'market', 'schedule'],
+    tags: ['food truck', 'street food', 'food van', 'mobile catering', 'market', 'weekly schedule', 'event hire', 'menu'],
     siteDescription: '{siteName} is a food truck. See where we stop each week, the menu and how to book us for an event.',
     variation: 'terracotta-kitchen',
     pages: [
@@ -116,9 +118,11 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu from the {siteName} truck, with prices.' }, (b) => [
         intro(b, { eyebrow: 'The menu', lead: 'Ten things, the same at every stop, each cooked to order.' }),
         b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', items: MENU, note: MENU_NOTE }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Where to find us', lead: 'The week’s stops are on one page.', primaryLabel: 'See the week’s stops', primaryLink: pageLink('find-us'), secondaryLabel: '' }, muted)
+        // A text link: the header's action already goes to the week, so the page keeps one filled action.
+        b.place('cta.banner', { eyebrow: '', heading: 'Where to find us', lead: 'The week’s stops are on one page.', primaryLabel: '', secondaryLabel: 'See the week’s stops', secondaryLink: pageLink('find-us') }, muted)
       ]),
-      kitPage({ key: 'find-us', title: 'Find us', route: '/find-us/', description: 'Where the {siteName} truck stops each week.' }, (b) => [
+      // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
+      kitPage({ key: 'find-us', title: 'Find us', route: '/find-us/', description: 'Where the {siteName} truck stops each week.', inMenu: false }, (b) => [
         intro(b, { eyebrow: 'Find us', lead: 'The usual week, in plain text. Changes are posted here first.' }),
         // The week, where changes are made first: a stop that moves or is cancelled is changed here, in its own row.
         // Home's "Weather and changes" lands here, with the weather and cancellation facts directly under it.
@@ -130,18 +134,19 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
             { label: 'Weather', value: 'We serve in light rain. In strong wind or storms we may cancel a stop, and say so here before we leave the kitchen.' },
             { label: 'Cancellations', value: 'If we cannot make a stop, we post it on this page as early as we can.' },
             { label: 'Last orders', value: `15 minutes before closing, unless a stop says otherwise: on Saturdays, ${SATURDAY_LAST_ORDERS}.` },
-            { label: 'No stops listed?', value: 'If the schedule reads “Schedule to be announced”, the next stops are not set yet. Ask us on the contact page.' }
+            { label: 'Winter and holidays', value: 'When the truck takes a break, the week above says so and when we are back. Email or call us if you are not sure.' }
           ]
         })] } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions',
+          lead: 'If yours is not here, ask at the hatch or message us.',
           items: faqs(
             ['Is the schedule always right?', 'It is the plan. We update it when it changes, but check it before you set out, especially in bad weather.'],
             ['Do you take cards?', 'Yes, by card or cash at the hatch.'],
             ['Can I order ahead?', 'Not at the moment. Come to the hatch; the queue moves quickly.'],
             ['Do you have vegetarian and vegan food?', 'Yes. The halloumi and falafel flatbreads, and most sides, are meat-free. Ask about allergies at the hatch.'],
-            ['Can you come to my event?', 'Yes, see the event catering page.']
+            ['Can you come to my event?', [{ type: 'p', spans: [{ text: 'Yes. Tell us about it on the ' }, { text: 'event catering page', link: pageLink('event-catering') }, { text: '.' }] }]]
           )
         })
       ]),
@@ -174,7 +179,18 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }, muted)
+        }, muted),
+        // A way to ask that does not depend on the form.
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'Rather talk it through?',
+          lead: 'Call or email us with the date and the place, and we will tell you whether the truck is free.',
+          items: [
+            { icon: 'phone', label: 'Phone', value: '+1 555 0188', link: { type: 'tel', target: '+15550188' } },
+            { icon: 'mail', label: 'Email', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
+          ],
+          actionLabel: ''
+        })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The truck and the people behind {siteName}.' }, (b) => [
         intro(b, { eyebrow: 'About', lead: 'A truck, a flat-top and a short menu.' }),
@@ -204,12 +220,14 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Get in touch',
-          lead: 'For events, use the event catering page; for anything else, write here.',
+          lead: 'Email or call for anything at all. The truck moves, so there is no address to visit: the week’s stops are on the Find us page.',
           items: [
             { icon: 'mail', label: 'Email', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
             { icon: 'phone', label: 'Phone', value: '+1 555 0188', link: { type: 'tel', target: '+15550188' } },
-            { icon: 'calendar', label: 'Each week', value: 'Where the truck stops: the Find us page', link: { type: 'page', target: '@page:find-us' } }
-          ]
+            { icon: 'calendar', label: 'Each week', value: 'Where the truck stops: the Find us page', link: { type: 'page', target: '@page:find-us' } },
+            { icon: 'party-popper', label: 'Events', value: 'Hiring the truck: the Event catering page', link: { type: 'page', target: '@page:event-catering' } }
+          ],
+          actionLabel: ''
         }),
         b.place('contact.form', {
           eyebrow: '',

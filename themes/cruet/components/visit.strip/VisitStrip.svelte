@@ -5,6 +5,8 @@
 	 * under a hero or a header that already owns the page's one filled action). Three columns divided by dotted
 	 * rules on a wide screen, stacked on a phone with the hours first after the address. The `stop` layout leads with
 	 * the heading as the place and time of a food truck's next stop. It never says whether the place is open now.
+	 * Without a heading of its own (on a visit page, under the page's title and its double rule) the columns open on a
+	 * single hairline, so two masthead rules never stack, and their titles can step up a level (labelLevel).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -13,6 +15,7 @@
 		eyebrow = 'Visit us',
 		heading = 'Come in, or ring ahead',
 		headingLevel = 'h2',
+		labelLevel = 'h3',
 		addressHeading = 'Find us',
 		address = '14 Juniper Lane, Harbour Quarter',
 		addressNote = 'Entrance on the side street, opposite the bakery.',
@@ -49,7 +52,7 @@
 		{/if}
 		<div class={['visit__grid', so_o?.grid]}>
 			<div class={['visit__col', 'visit__where', so_o?.where]}>
-				{#if has(addressHeading)}<h3 data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</h3>{/if}
+				{#if has(addressHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</svelte:element>{/if}
 				{#if has(address)}<address data-so-text={so_text?.('address')} class={['visit__address', so_o?.address]}>{address}</address>{/if}
 				{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__note">{addressNote}</p>{/if}
 				{#if has(addressLink) && has(addressLabel)}
@@ -57,7 +60,7 @@
 				{/if}
 			</div>
 			<div class={['visit__col', 'visit__when', so_o?.when]}>
-				{#if has(hoursHeading)}<h3 data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</h3>{/if}
+				{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
 				{#if has(hours)}
 					<dl class="visit__hours">
 						{#each hours as item (item.id)}
@@ -71,7 +74,7 @@
 				{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 			</div>
 			<div class={['visit__col', 'visit__next', so_o?.next]}>
-				{#if has(contactHeading)}<h3 data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</h3>{/if}
+				{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
 				{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class="visit__text">{contactText}</p>{/if}
 				{#if has(phoneLink) && has(phone)}
 					<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
@@ -167,6 +170,16 @@
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
 	}
 	:where(.visit--tone-inverse) .visit__grid::before {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
+	}
+	/* No heading over it (a visit page, under the title's double rule): the columns open on one hairline instead. */
+	.visit__grid:where(:first-child) {
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	.visit__grid:where(:first-child)::before {
+		content: none;
+	}
+	:where(.visit--tone-inverse) .visit__grid:where(:first-child) {
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
 	}
 

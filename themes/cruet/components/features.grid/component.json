@@ -209,6 +209,12 @@
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"description": "With no pictures, each entry opens on its icon. Turn it off for a list of products or dishes, which reads better opening on their names than on a row of similar glyphs."
 		}
 	},
 	"copyFields": [

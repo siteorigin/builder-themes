@@ -9,6 +9,7 @@
 			"addressLink": { "type": "url", "target": "https://example.com/map" }
 		}
 	},
+	"no-heading": { "props": { "eyebrow": "", "heading": "", "labelLevel": "h2", "primaryLabel": "Reserve a table", "primaryLink": { "type": "url", "target": "https://example.com/reserve" } } },
 	"soft": { "props": { "primaryLabel": "Book now", "primaryLink": { "type": "url", "target": "https://example.com/reserve" } }, "variants": { "tone": "muted" } },
 	"dark": { "props": { "primaryLabel": "Book now", "primaryLink": { "type": "url", "target": "https://example.com/reserve" }, "phone": "+1 555 0142", "phoneLink": { "type": "tel", "target": "+15550142" } }, "variants": { "tone": "inverse" } },
 	"next-stop": {

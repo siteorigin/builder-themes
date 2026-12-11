@@ -151,7 +151,7 @@
 		color: color-mix(in srgb, currentColor 82%, transparent);
 	}
 
-	/* One ratio, three columns on a desktop, two on a tablet and one on a phone. */
+	/* One ratio, three columns on a desktop, two on a tablet (three for a set of three) and one on a phone. */
 	.gallery__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -160,6 +160,12 @@
 	@media (min-width: 560px) {
 		.gallery__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* Three pictures (or six, or nine) take three columns from a tablet, so a row never ends on a lone picture. */
+	@media (min-width: 720px) {
+		.gallery__grid:where(:has(> :last-child:nth-child(3n))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 	@media (min-width: 960px) {

@@ -55,9 +55,9 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
   {
     id: 'juniper-table',
     name: 'Juniper Table',
-    description: 'An independent restaurant: a menu you can read, the hours and the way to reserve always close, and a quiet, warm table.',
+    description: 'For an independent restaurant or bistro: opens on what the kitchen cooks and a table request, then dishes and prices from the menus, the hours and location, private dining and questions. Includes dinner and weekend lunch menus as text, a visit page with a map, a reservation request form and a private-room enquiry.',
     siteTypes: ['hospitality', 'business'],
-    tags: ['restaurant', 'dinner', 'bistro', 'reservations', 'menu', 'private dining'],
+    tags: ['restaurant', 'bistro', 'dinner', 'lunch', 'menu', 'reservations', 'private dining', 'neighbourhood restaurant'],
     siteDescription: '{siteName} is a neighbourhood restaurant. See the menus, find us and ask for a table.',
     variation: 'terracotta-kitchen',
     pages: [
@@ -143,6 +143,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: 'Before you come',
           heading: 'Questions guests ask',
+          lead: `If yours is not here, ring us on ${PHONE.phone} during opening hours.`,
           items: faqs(
             ['Do I need to reserve?', 'Walk-ins are welcome when there is a table. At weekends it is wise to ask for one ahead of time; send a request from the reservations page and we reply to confirm.'],
             ['Can you cook for allergies and dietary needs?', 'Tell us when you ask for a table and again when you sit down. The kitchen will tell you honestly what it can and cannot do; we will not guess.'],
@@ -191,7 +192,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
             { image: sampleImage('dish-tart', 'A plum and almond tart with one slice cut'), caption: 'Plum and almond tart', action: 'image' }
           ]
         }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'Come and see for yourself', lead: 'Request a table, or call us on +1 555 0142.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: '' })
+        b.place('cta.banner', { eyebrow: '', heading: 'Come and see for yourself', lead: 'Ask for a table online, or ring us during opening hours.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: `Call ${PHONE.phone}`, secondaryLink: PHONE.phoneLink })
       ]),
       kitPage({ key: 'private-dining', title: 'Private dining', route: '/private-dining/', description: 'The private room at {siteName} for seated dinners and lunches.' }, (b) => [
         intro(b, { eyebrow: 'Private dining', lead: 'A long table in the room at the back, for up to twelve seated.' }),
@@ -221,13 +222,13 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           heading: 'Tell us about your evening',
           lead: 'This is an enquiry. We reply within two working days to talk it through; nothing is held until we have confirmed it.',
           fields: [
-            field('Your name', 'name', 'text', { required: true, group: 'About you' }),
-            field('Email', 'email', 'email', { required: true }),
-            field('Phone', 'phone', 'tel'),
             field('Date you have in mind', 'date', 'date', { required: true, group: 'Your table' }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '2', maxNumber: '12' }),
             field('Meal', 'meal', 'select', { options: choices('Lunch', 'Dinner', 'Not sure yet') }),
             field('Allergies or dietary needs', 'dietary', 'textarea'),
+            field('Your name', 'name', 'text', { required: true, group: 'About you' }),
+            field('Email', 'email', 'email', { required: true }),
+            field('Phone', 'phone', 'tel'),
             field('Anything else', 'message', 'textarea')
           ],
           endpoint: '',
@@ -240,6 +241,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         b.place('visit.strip', {
           eyebrow: '',
           heading: '',
+          labelLevel: 'h2',
           address: ADDRESS,
           addressNote: 'Entrance on the side street. Step-free from the pavement; ask us if you need anything else.',
           hours: WEEK,
@@ -250,22 +252,25 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           primaryLabel: 'Request a table',
           primaryLink: pageLink('reservations')
         }),
-        b.place('media.map', { eyebrow: '', heading: 'On the map', address: '14 Juniper Lane, Harbour Quarter', lead: 'Walking from the harbour, take the second lane on the left.' }, muted),
+        // The map finds the place from its written address (Google Maps, loaded only when asked for), so the one
+        // address an owner edits moves the map and the directions with it; no sample coordinates to forget.
+        b.place('media.map', { eyebrow: '', heading: 'On the map', provider: 'google', address: '14 Juniper Lane, Harbour Quarter', latitude: '', longitude: '', title: 'Map showing 14 Juniper Lane, Harbour Quarter', lead: 'Walking from the harbour, take the second lane on the left.' }, muted),
         inSection(b, b.place('block.facts', { heading: 'Getting here', items: [{ label: 'On foot', value: 'Five minutes from the harbour front' }, { label: 'By bike', value: 'Rails on the lane outside' }, { label: 'By car', value: 'Street parking after 6 pm; no car park of our own' }] }))
       ]),
-      kitPage({ key: 'reservations', title: 'Reservations', route: '/reservations/', description: 'Ask for a table at {siteName}.' }, (b) => [
+      // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
+      kitPage({ key: 'reservations', title: 'Reservations', route: '/reservations/', description: 'Ask for a table at {siteName}.', inMenu: false }, (b) => [
         intro(b, { eyebrow: 'Reservations', lead: requestNote }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Request a table',
-          lead: 'Tell us the day, the time and how many. For parties above six, or for the private room, use the private dining page.',
+          lead: 'Tell us the day, the time and how many. For parties above six, or for the private room, see private dining below.',
           fields: [
-            field('Your name', 'name', 'text', { required: true }),
-            field('Email', 'email', 'email', { required: true }),
-            field('Phone', 'phone', 'tel'),
-            field('Day', 'date', 'date', { required: true }),
+            field('Day', 'date', 'date', { required: true, group: 'Your table' }),
             field('Time', 'time', 'select', { required: true, options: choices('12 noon', '1 pm', '5 pm', '6 pm', '7 pm', '8 pm', '9 pm') }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '1', maxNumber: '6' }),
+            field('Your name', 'name', 'text', { required: true, group: 'About you' }),
+            field('Email', 'email', 'email', { required: true }),
+            field('Phone', 'phone', 'tel'),
             field('Allergies or anything else we should know', 'message', 'textarea')
           ],
           endpoint: '',
@@ -279,8 +284,10 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           items: [
             { icon: 'phone', label: 'Phone', value: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
             { icon: 'mail', label: 'Email', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
-            { icon: 'map-pin', label: 'Address', value: '14 Juniper Lane, Harbour Quarter', link: { type: 'page', target: '@page:visit' } }
-          ]
+            { icon: 'map-pin', label: 'Address', value: '14 Juniper Lane, Harbour Quarter', link: { type: 'page', target: '@page:visit' } },
+            { icon: 'users', label: 'Parties above six', value: 'The private room, for up to twelve', link: { type: 'page', target: '@page:private-dining' } }
+          ],
+          actionLabel: ''
         }, muted)
       ])
     ]
