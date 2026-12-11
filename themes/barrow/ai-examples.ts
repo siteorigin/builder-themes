@@ -50,8 +50,22 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'product-details-page',
     componentId: 'shop.product-details',
     keywords: ['product', 'product page', 'details', 'buy', 'options', 'size', 'colour', 'add to cart'],
-    description: 'A product page: gallery, price, options and the buy button, with facts underneath',
-    props: {}
+    description: 'A product page: a breadcrumb back to the category, gallery, price, the options with the fact that decides them right under them, the buy button with one delivery line, then the description, the facts and delivery, returns and care as rows that open. Never invent delivery times or costs',
+    props: {
+      trail: [{ label: 'Shop', link: '/shop/' }, { label: 'Workwear', link: '/collections/workwear/' }],
+      choiceNote: 'A relaxed fit, cut to layer over a knit.',
+      choiceLinkLabel: 'Size guide',
+      choiceLink: '/size-and-care/',
+      buyNote: 'Delivery options and costs are shown at checkout.',
+      buyLinkLabel: 'Delivery and returns',
+      buyLink: '/delivery-and-returns/',
+      soldOutLabel: 'Browse the rest of Workwear',
+      notes: [
+        { title: 'Delivery', body: 'Delivery options, costs and times for your address are shown at checkout.' },
+        { title: 'Returns', body: 'How to start a return, and how long you have, are on the Delivery and returns page.' },
+        { title: 'Care', body: 'Machine wash cool, then dry flat or tumble on low.' }
+      ]
+    }
   },
   {
     id: 'product-facts',

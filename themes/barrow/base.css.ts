@@ -507,36 +507,56 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 
 /* Options: exposed buttons, never hidden in a dropdown. The chosen one is filled and heavier, so it never relies on colour. */
 .shop-options__legend.shop-options__legend.shop-options__legend { font-size: var(--so-text-small-size); font-weight: 600; }
-.shop-options__chosen.shop-options__chosen.shop-options__chosen { color: var(--so-color-muted); }
-.shop-options__value.shop-options__value.shop-options__value { border-color: var(--so-color-muted); border-radius: var(--so-radius-sm); min-width: 44px; min-height: 44px; justify-content: center; align-items: center; padding: 0.5rem 0.9rem; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
-@media (hover: hover) { .shop-options__value.shop-options__value.shop-options__value:hover { border-color: var(--so-color-text); } }
-.shop-options__value.shop-options__value.shop-options__value:has(input:checked) { border-color: var(--so-color-text); background: var(--so-color-text); color: var(--so-color-background); box-shadow: none; font-weight: 600; }
-.shop-options__value--off.shop-options__value--off.shop-options__value--off { border-style: dashed; color: var(--so-color-muted); }
-.shop-options__value--off.shop-options__value--off.shop-options__value--off:has(input:checked) { background: var(--so-color-surface-alt); color: var(--so-color-text); border-style: dashed; border-color: var(--so-color-text); }
+.shop-options__chosen.shop-options__chosen.shop-options__chosen { color: var(--so-surface-ink-secondary, var(--so-color-muted)); }
+.shop-options__value.shop-options__value.shop-options__value { border-color: var(--so-surface-ink-secondary-edge, var(--so-color-muted)); border-radius: var(--so-radius-sm); min-width: 44px; min-height: 44px; justify-content: center; align-items: center; padding: 0.5rem 0.9rem; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+@media (hover: hover) { .shop-options__value.shop-options__value.shop-options__value:hover { border-color: var(--so-surface-ink, var(--so-color-text)); } }
+.shop-options__value.shop-options__value.shop-options__value:has(input:checked) { border-color: var(--so-surface-ink, var(--so-color-text)); background: var(--so-surface-ink, var(--so-color-text)); color: var(--so-surface-ink-text, var(--so-color-background)); box-shadow: none; font-weight: 600; }
+.shop-options__value--off.shop-options__value--off.shop-options__value--off { border-style: dashed; color: var(--so-surface-ink-secondary, var(--so-color-muted)); }
+.shop-options__value--off.shop-options__value--off.shop-options__value--off:has(input:checked) { background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; border-style: dashed; border-color: currentColor; }
 .shop-options__swatch.shop-options__swatch.shop-options__swatch { border-radius: var(--so-radius-sm); }
 .shop-options__select.shop-options__select.shop-options__select { border-radius: var(--so-radius-sm); }
 
 /* The purchase row: the quantity beside one full-width action. The stock line is stated in the text's own ink, since it
    is part of the decision. */
 .shop-buy__button.shop-buy__button.shop-buy__button { min-height: 48px; }
-.shop-buy__quantity.shop-buy__quantity.shop-buy__quantity { border-radius: var(--so-radius-sm); border-color: var(--so-color-muted); }
+.shop-buy__quantity.shop-buy__quantity.shop-buy__quantity { border-radius: var(--so-radius-sm); border-color: var(--so-surface-ink-secondary-edge, var(--so-color-muted)); }
 .shop-buy__quantity.shop-buy__quantity.shop-buy__quantity button { font-size: 1.125rem; }
-.shop-buy__quantity.shop-buy__quantity.shop-buy__quantity button:disabled { opacity: 1; color: var(--so-color-muted); }
-.shop-buy__stock.shop-buy__stock.shop-buy__stock { color: var(--so-color-text); font-size: var(--so-text-small-size); font-weight: 500; }
+.shop-buy__quantity.shop-buy__quantity.shop-buy__quantity button:disabled { opacity: 0.55; color: inherit; }
+.shop-buy__stock.shop-buy__stock.shop-buy__stock { color: inherit; font-size: var(--so-text-small-size); font-weight: 500; }
 /* A combination that cannot be bought: the action goes quiet and flat, outlined in dashes like an unavailable option,
-   so it never looks pressable, and the quantity beside it stands down with it. */
+   so it never looks pressable. (Product details leaves the quantity out while its choice is sold out.) */
 .shop-buy__button.shop-buy__button.shop-buy__button:disabled {
-  border: 1px dashed var(--so-color-muted); background: var(--so-color-surface-alt); color: var(--so-color-text); cursor: not-allowed;
+  border: 1px dashed var(--so-surface-ink-secondary-edge, var(--so-color-muted)); background: color-mix(in srgb, currentColor 6%, transparent); color: inherit; cursor: not-allowed;
 }
-.shop-buy__row:has(.shop-buy__button:disabled) .shop-buy__quantity { opacity: 0.45; pointer-events: none; }
 
-/* Gallery: the picture on a quiet ground, a thumbnail strip with the current picture ringed. */
+/* Gallery: the picture on a quiet ground, a thumbnail strip with the current picture ringed. Placed beside the picture,
+   the strip runs down its start edge at every width, so on a phone the pictures cost one frame's height and the options
+   follow them on the first screen; below it, it is a row. */
 .shop-gallery__image.shop-gallery__image.shop-gallery__image { border-radius: var(--so-radius-sm); }
-.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 64px; height: 80px; border-color: var(--so-color-border); border-radius: var(--so-radius-sm); }
+.shop-gallery--beside.shop-gallery--beside.shop-gallery--beside { flex-direction: row-reverse; align-items: start; }
+.shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__frame { flex: 1; }
+/* The strip is never taller than the picture: it takes no height of its own (contain: size), stretches to the frame's,
+   and scrolls when a product has more pictures than fit; the padding keeps each ring inside the scrolling box. */
+.shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails {
+  flex-direction: column; flex-wrap: nowrap; flex: none; align-self: stretch; contain: size; contain-intrinsic-size: 48px 0;
+  overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px; margin: -4px;
+}
+@media (min-width: 768px) { .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails { contain-intrinsic-size: 64px 0; } }
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 48px; height: 60px; border-color: var(--so-color-border); border-radius: var(--so-radius-sm); }
+@media (min-width: 768px) { .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 64px; height: 80px; } }
 /* The chosen thumbnail is edged in ink inside its frame, over the picture; keyboard focus is a ring outside it, so a
    chosen thumbnail that has focus shows both. */
-.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-color-text); outline-offset: -2px; }
-.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail:focus-visible { box-shadow: 0 0 0 2px var(--so-color-background), 0 0 0 4px var(--so-color-focus); }
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-surface-ink, var(--so-color-text)); outline-offset: -2px; }
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail:focus-visible { outline-color: transparent; box-shadow: 0 0 0 3px var(--so-surface-ink, var(--so-color-focus)); }
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true']:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-text)); outline-offset: -2px; }
+/* Forced colours drop the ring's shadow: there the chosen thumbnail is a thick system-colour border and focus an outline
+   just outside it, inside the rail's padding. */
+@media (forced-colors: active) {
+  .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: none; border: 3px solid SelectedItem; }
+  .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail:focus-visible { outline: 2px solid Highlight; outline-offset: 1px; }
+}
+/* An option's focus ring is drawn in the section's ink, so it shows on a dark product page as on a light one. */
+.shop-options__value.shop-options__value.shop-options__value:has(input:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
 
 /* Filters: a toolbar above the grid at every width, so the products keep the whole width. Each group is a labelled row
    of values drawn as pills, each holding its checkbox, name and count; the sort closes the row at the end. A chosen

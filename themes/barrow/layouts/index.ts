@@ -65,12 +65,15 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('intro.page', { eyebrow: 'Collection', heading: '{pageTitle}', lead: '', showBreadcrumbs: true }),
     b.place('shop.product-grid', { heading: '', pageSize: 12 }, { slots: { filters: [b.place('shop.collection-filters')] } })
   ]),
-  pageLayout({ id: 'shop-product', name: 'Shop: product', description: 'A product page: gallery, price, options and purchase, a facts block, delivery and returns, and more to browse. Place it at /products/<handle>/ to show that product.', category: 'other', tags: ['product', 'details', 'purchase', 'buy'] }, (b) => {
-    const facts = b.place('block.facts', { heading: 'Details' }, { variant: { layout: 'stacked' } });
+  pageLayout({ id: 'shop-product', name: 'Shop: product', description: 'A product page: gallery, price, options and purchase with the delivery line under it, the facts, delivery and returns as rows that open, and the categories to keep browsing. Place it at /products/<handle>/ to show that product.', category: 'other', tags: ['product', 'details', 'purchase', 'buy'] }, (b) => {
+    const facts = b.place('block.facts', { heading: 'Details', headingLevel: 'h2' });
     return [
-      b.place('shop.product-details', {}, { slots: { details: [facts] } }),
-      b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and care' }, muted),
-      b.place('shop.product-grid', { heading: 'You may also like', pageSize: 4 })
+      b.place('shop.product-details', { trail: [{ id: 'step-shop', label: 'Shop', link: pageLink('shop') }], buyLinkLabel: 'Delivery and returns', buyLink: pageLink('delivery'), soldOutLabel: 'Browse the shop',
+        notes: [
+          { id: 'note-delivery', title: 'Delivery', body: 'Delivery options, costs and times for your address are shown at checkout, from the store’s own shipping settings.', linkLabel: '', link: { type: 'none', target: '' } },
+          { id: 'note-returns', title: 'Returns', body: 'How to start a return, and how long you have, are set out in the store’s returns policy.', linkLabel: 'Delivery and returns', link: pageLink('delivery') }
+        ] }, { slots: { details: [facts] } }),
+      b.place('shop.collection-grid', { heading: 'Keep browsing', lead: '' })
     ];
   }),
   pageLayout({ id: 'shop-search', name: 'Shop: search', description: 'Product search with suggestions and results. Place it at /search/.', category: 'other', tags: ['search', 'find', 'products'] }, (b) => [

@@ -54,6 +54,38 @@
 			],
 			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
+		"trail": {
+			"type": "list",
+			"label": "Breadcrumb",
+			"itemLabel": "Step",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Shop",
+					"required": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 3,
+			"titleField": "label",
+			"description": "The steps above the product’s name that lead back up, such as Shop and its category; the product itself ends the trail. Empty: no breadcrumb."
+		},
+		"trailLabel": {
+			"type": "string",
+			"label": "Breadcrumb name",
+			"default": "Breadcrumb",
+			"group": "Messages",
+			"description": "What screen readers call the breadcrumb."
+		},
 		"optionStyle": {
 			"type": "enum",
 			"label": "Options as",
@@ -70,6 +102,22 @@
 				{
 					"value": "swatches",
 					"label": "Swatches"
+				}
+			],
+			"group": "Built-in arrangement"
+		},
+		"thumbnails": {
+			"type": "enum",
+			"label": "Thumbnails",
+			"default": "beside",
+			"options": [
+				{
+					"value": "beside",
+					"label": "Beside the picture"
+				},
+				{
+					"value": "below",
+					"label": "Below the picture"
 				}
 			],
 			"group": "Built-in arrangement"
@@ -103,6 +151,128 @@
 			"group": "Built-in arrangement",
 			"description": "Empty: the site’s own wording."
 		},
+		"choiceNote": {
+			"type": "string",
+			"label": "Help with the options",
+			"default": "",
+			"multiline": true,
+			"group": "Built-in arrangement",
+			"description": "A sentence right under the options with the fact that decides them, such as the fit, the dimensions or which grind to choose."
+		},
+		"choicePlacement": {
+			"type": "enum",
+			"label": "Help sits",
+			"default": "after",
+			"options": [
+				{
+					"value": "after",
+					"label": "Under the options"
+				},
+				{
+					"value": "before",
+					"label": "Above the options"
+				}
+			],
+			"group": "Built-in arrangement",
+			"description": "Above the options when it decides the first of them, such as a size guide for a size."
+		},
+		"choiceLinkLabel": {
+			"type": "string",
+			"label": "Help link label",
+			"default": "",
+			"group": "Built-in arrangement"
+		},
+		"choiceLink": {
+			"type": "link",
+			"label": "Help link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Built-in arrangement",
+			"description": "Where the help goes on, such as a size guide."
+		},
+		"buyNote": {
+			"type": "string",
+			"label": "Delivery line",
+			"default": "Delivery options and costs for your address are shown at checkout.",
+			"multiline": true,
+			"group": "Built-in arrangement",
+			"description": "One line under the buy button. Say only what the store’s own settings say."
+		},
+		"buyLinkLabel": {
+			"type": "string",
+			"label": "Delivery link label",
+			"default": "",
+			"group": "Built-in arrangement"
+		},
+		"buyLink": {
+			"type": "link",
+			"label": "Delivery link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Built-in arrangement",
+			"description": "Such as the Delivery and returns page."
+		},
+		"soldOutLabel": {
+			"type": "string",
+			"label": "Sold out link label",
+			"default": "",
+			"group": "Built-in arrangement",
+			"description": "Shown when the chosen option is sold out, linking to the last step of the breadcrumb (the product’s category). Empty: no link."
+		},
+		"notes": {
+			"type": "list",
+			"label": "More about it",
+			"itemLabel": "Answer",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Care",
+					"required": true,
+					"sampleDefault": true
+				},
+				"body": {
+					"type": "string",
+					"label": "Text",
+					"default": "How to look after it.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the full answer is, such as the Delivery and returns page."
+				}
+			},
+			"default": [
+				{
+					"id": "note-delivery",
+					"title": "Delivery",
+					"body": "Delivery options, costs and times for your address are shown at checkout, from the store’s own shipping settings."
+				},
+				{
+					"id": "note-returns",
+					"title": "Returns",
+					"body": "How to start a return, and how long you have, are set out in the store’s returns policy."
+				}
+			],
+			"max": 6,
+			"titleField": "title",
+			"description": "Rows that open under the facts: delivery, returns, care."
+		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
@@ -132,6 +302,17 @@
 			"description": "Empty: the site’s own wording."
 		}
 	},
+	"copyFields": [
+		"trail.label",
+		"choiceNote",
+		"choiceLinkLabel",
+		"buyNote",
+		"buyLinkLabel",
+		"soldOutLabel",
+		"notes.title",
+		"notes.body",
+		"notes.linkLabel"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -149,6 +330,14 @@
 				"maxWidth"
 			]
 		},
+		"trail": {
+			"nodeId": "trail",
+			"label": "Breadcrumb",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
@@ -164,7 +353,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 7,
+					"default": 6,
 					"presets": [
 						{
 							"value": 5,
@@ -268,6 +457,14 @@
 				"minHeight"
 			]
 		},
+		"help": {
+			"nodeId": "help",
+			"label": "Help with the options",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"purchase": {
 			"nodeId": "purchase",
 			"label": "Purchase area",
@@ -289,6 +486,14 @@
 				"minHeight"
 			]
 		},
+		"assure": {
+			"nodeId": "assure",
+			"label": "Delivery line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"description": {
 			"nodeId": "description",
 			"label": "Description",
@@ -296,6 +501,22 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "More about it",
+			"styleControls": [
+				"border"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Answer row",
+			"styleControls": [
+				"border",
+				"paddingBlock"
+			],
+			"list": "notes"
 		}
 	},
 	"handles": [
@@ -319,7 +540,7 @@
 		},
 		"details": {
 			"label": "Details column",
-			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+			"description": "After the description: the product’s facts, above the rows that open. With your own blocks, in place of the built-in controls."
 		}
 	},
 	"variantAxes": {

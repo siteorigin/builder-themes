@@ -107,6 +107,8 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
       collectionKitPage('body-and-lips', 'Body and lips', 'A body oil, a hand balm and a lip balm.', 'Body care from {siteName}.'),
       kitPage({ key: 'product-daily-serum', title: 'Daily serum', route: '/products/daily-serum/', description: 'The daily serum from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
+          category: { title: 'Treat and moisturise', handle: 'treat-and-moisturise' },
+          choice: { note: 'The same serum in both sizes, with no fragrance added. The full ingredient list is in Details.', linkLabel: 'Ingredient glossary', link: pageLink('ingredients') },
           facts: [
             { label: 'Size', value: '15 ml or 30 ml, in amber glass with a dropper' },
             { label: 'How to use', value: 'A few drops on clean skin, before moisturiser, morning and evening' },

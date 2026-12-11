@@ -122,6 +122,8 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       collectionKitPage('brewing-gear', 'Brewing gear', 'A dripper, a grinder and a mug: the few things worth having.', 'Brewing gear from {siteName}.'),
       kitPage({ key: 'product-lantern-honey', title: 'Lantern, honey process', route: '/products/lantern-honey/', description: 'Lantern, a Colombian honey-process coffee from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
+          category: { title: 'Single origin', handle: 'single-origin' },
+          choice: { note: 'Whole bean, or ground for your brewer.', linkLabel: 'Brewing guide', link: pageLink('brewing') },
           facts: [
             { label: 'Origin', value: 'Colombia, Huila' },
             { label: 'Process', value: 'Honey' },

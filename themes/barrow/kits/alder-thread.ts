@@ -115,10 +115,11 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
       collectionKitPage('accessories', 'Accessories', 'A tote, a belt, a scarf and a hat: the small things that finish an outfit.', 'Accessories from {siteName}.'),
       kitPage({ key: 'product-field-overshirt', title: 'Field overshirt', route: '/products/field-overshirt/', description: 'The field overshirt from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
+          category: { title: 'Workwear', handle: 'workwear' },
+          choice: { note: 'A relaxed fit, cut to layer over a knit.', linkLabel: 'Size guide', link: pageLink('size-and-care'), before: true },
           facts: [
             { label: 'Fabric', value: 'Cotton twill with a washed finish' },
             { label: 'Fit', value: 'Relaxed through the body, made to layer over a knit' },
-            { label: 'Size', value: 'Measurements for every size', link: pageLink('size-and-care') },
             { label: 'Pockets and buttons', value: 'Four flap pockets, horn-effect buttons' }
           ],
           care: 'Machine wash cool, then dry flat or tumble on low. Wash with similar colours; the twill softens with each wash.',

@@ -3,8 +3,16 @@
 	 * Product details: one product and the variant a visitor’s options make, shared with every control inside it. The title and
 	 * description are always the product’s; its Arrangement says whether the gallery and the controls are built in or the author’s
 	 * own blocks, which follow the same options.
+	 *
+	 * Barrow reads it as one decision, in order: where the product sits in the shop (a breadcrumb), its name and price, the
+	 * options with the fact that decides them beside them (a size guide, the dimensions, the ingredients, the grind), the
+	 * purchase with the one line on delivery and returns under it, then the description, the facts and the longer answers as
+	 * disclosures. Sold out, the purchase row gives way to a route back to the product’s category; with no picture, the
+	 * gallery steps aside and the details take one reading column.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
 	import ShopDescription from '../runtime/ShopDescription.svelte';
 	import ShopGallery from '../runtime/ShopGallery.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
@@ -16,12 +24,27 @@
 	let {
 		product = null,
 		headingLevel = 'h1',
+		trail = [],
+		trailLabel = 'Breadcrumb',
 		optionStyle = 'buttons',
+		thumbnails = 'beside',
 		showVendor = false,
 		showThumbnails = true,
 		showQuantity = true,
 		showDescription = true,
 		buttonLabel = '',
+		choiceNote = '',
+		choicePlacement = 'after',
+		choiceLinkLabel = '',
+		choiceLink = undefined,
+		buyNote = 'Delivery options and costs for your address are shown at checkout.',
+		buyLinkLabel = '',
+		buyLink = undefined,
+		soldOutLabel = '',
+		notes = [
+			{ id: 'note-delivery', title: 'Delivery', body: 'Delivery options, costs and times for your address are shown at checkout, from the store’s own shipping settings.' },
+			{ id: 'note-returns', title: 'Returns', body: 'How to start a return, and how long you have, are set out in the store’s returns policy.' }
+		],
 		emptyMessage = '',
 		loadingMessage = '',
 		errorMessage = '',
@@ -31,6 +54,8 @@
 		variant_layout = 'split',
 		slot_gallery = undefined,
 		slot_details = undefined,
+		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -39,9 +64,23 @@
 	} = $props();
 
 	const shop = productDetails(() => ({ product }));
+	const steps = $derived((Array.isArray(trail) ? trail : []).filter((step) => has(step?.label)));
+	// The way on when the chosen option cannot be bought: the last step of the trail, the product's own category.
+	const way = $derived([...steps].reverse().find((step) => has(step.link)));
+	const soldOut = $derived(shop.state === 'sold-out');
+	const built = $derived(variant_content !== 'blocks');
 </script>
 
-<section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#snippet help()}
+	{#if has(choiceNote) || (has(choiceLinkLabel) && has(choiceLink))}
+		<p class={['product-details__help', `product-details__help--${choicePlacement === 'before' ? 'before' : 'after'}`, so_o?.help]}>
+			{#if has(choiceNote)}<span data-so-text={so_text?.('choiceNote')}>{choiceNote}</span>{/if}
+			{#if has(choiceLinkLabel) && has(choiceLink)}<SoLink data-so-text={so_text?.('choiceLinkLabel')} link={choiceLink} appearance="link" class="product-details__help-link">{choiceLinkLabel}</SoLink>{/if}
+		</p>
+	{/if}
+{/snippet}
+
+<section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, soldOut && 'product-details--sold-out', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-details__inner', so_o?.container]}>
 		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if shop.product}
@@ -49,20 +88,61 @@
 				<!-- The product is named, and priced, before its pictures: first in reading order at every width. From tablet
 				     the name sits at the top of the details column, beside the gallery. -->
 				<div class="product-details__head">
+					{#if steps.length}
+						<nav class={['product-details__trail', so_o?.trail]} aria-label={has(trailLabel) ? trailLabel : 'Breadcrumb'}>
+							<ol class="product-details__steps">
+								{#each steps as step (step.id ?? step.label)}
+									<li class="product-details__step">
+										{#if has(step.link)}<SoLink data-so-text={so_text?.('trail.label', step.id)} link={step.link} appearance="plain" class="product-details__step-link">{step.label}</SoLink>{:else}<span data-so-text={so_text?.('trail.label', step.id)}>{step.label}</span>{/if}
+									</li>
+								{/each}
+								<li class="product-details__step product-details__step--current" aria-current="page"><span class="product-details__step-name">{shop.product.title}</span></li>
+							</ol>
+						</nav>
+					{/if}
 					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
 					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
-					{#if variant_content !== 'blocks'}<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />{/if}
+					{#if built}<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />{/if}
 				</div>
 				<div class={['product-details__column', 'product-details__column--gallery', so_o?.galleryColumn]}>
-					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
+					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} beside={thumbnails === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
 				</div>
 				<div class={['product-details__column', 'product-details__column--details', so_o?.details]}>
-					{#if variant_content !== 'blocks'}
+					{#if built}
+						{#if choicePlacement === 'before'}{@render help()}{/if}
 						<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
-						<ShopPurchase {showQuantity} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+						{#if choicePlacement !== 'before'}{@render help()}{/if}
+						<ShopPurchase showQuantity={showQuantity && !soldOut} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+						{#if soldOut && has(soldOutLabel) && way}
+							<p class="product-details__way">
+								<SoLink data-so-text={so_text?.('soldOutLabel')} link={way.link} appearance="plain" class="product-details__way-link"><span>{soldOutLabel}</span><SoIcon name="arrow-right" class="product-details__way-icon" /></SoLink>
+							</p>
+						{/if}
+						{#if !soldOut && (has(buyNote) || (has(buyLinkLabel) && has(buyLink)))}
+							<p class={['product-details__assure', so_o?.assure]}>
+								{#if has(buyNote)}<span data-so-text={so_text?.('buyNote')}>{buyNote}</span>{/if}
+								{#if has(buyLinkLabel) && has(buyLink)}<SoLink data-so-text={so_text?.('buyLinkLabel')} link={buyLink} appearance="link" class="product-details__assure-link">{buyLinkLabel}</SoLink>{/if}
+							</p>
+						{/if}
 					{/if}
 					{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
 					{@render slot_details?.()}
+					{#if has(notes)}
+						<div class={['product-details__notes', so_o?.notes]}>
+							{#each notes as note (note.id)}
+								<details class={['product-details__note', so_o?.note, so_oi?.[note.id]?.note]}>
+									<summary class="product-details__note-summary">
+										<span data-so-text={so_text?.('notes.title', note.id)} class="product-details__note-title">{note.title}</span>
+										<span class="product-details__note-mark" aria-hidden="true"><SoIcon name="plus" class="product-details__note-icon" /></span>
+									</summary>
+									<div class="product-details__note-body">
+										<p data-so-text={so_text?.('notes.body', note.id)} class="product-details__note-text">{note.body}</p>
+										{#if has(note.linkLabel) && has(note.link)}<SoLink data-so-text={so_text?.('notes.linkLabel', note.id)} link={note.link} appearance="link" class="product-details__note-link">{note.linkLabel}</SoLink>{/if}
+									</div>
+								</details>
+							{/each}
+						</div>
+					{/if}
 				</div>
 			</div>
 		{/if}
@@ -71,7 +151,7 @@
 
 <style>
 	.product-details {
-		padding-block: var(--so-space-xl) var(--so-space-section);
+		padding-block: var(--so-space-lg) var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
@@ -98,7 +178,7 @@
 	.product-details__columns {
 		--product-split: 6;
 		display: grid;
-		gap: var(--so-space-lg);
+		gap: var(--so-space-md);
 	}
 	.product-details__column {
 		display: flex;
@@ -179,8 +259,11 @@
 	:where(.product-details__column) > :global(.shop-description) {
 		padding-block-start: 0;
 		border-block-start: 0;
+		/* Prose keeps a reading measure while the controls and facts beside it take the column's full width. */
+		max-width: 34em;
+		text-wrap: pretty;
 	}
-	:where(.product-details__column--details) > :global(:not(.shop-options, .shop-buy, .shop-description)) {
+	:where(.product-details__column--details) > :global(:not(.shop-options, .shop-buy, .shop-description, .product-details__help, .product-details__assure, .product-details__way)) {
 		margin-block-start: var(--so-space-md);
 	}
 	/* On a phone the product's name still leads every heading below it on the page. */
@@ -189,5 +272,230 @@
 	}
 	:where(.product-details__head) :global(.product-details__price) {
 		font-variant-numeric: tabular-nums;
+	}
+	/* The breadcrumb: one quiet line above the name, each step a link back up, the product itself last and plain. The
+	   separator is drawn, not read. */
+	.product-details__trail {
+		margin-block-end: var(--so-space-xs);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.product-details__steps {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.product-details__step {
+		display: flex;
+		align-items: center;
+		min-width: 0;
+	}
+	.product-details__step:where(:not(:first-child))::before {
+		content: '/';
+		content: '/' / '';
+		margin-inline: var(--so-space-xs);
+		opacity: 0.6;
+	}
+	/* The steps back up keep their width; the product's own step is already the heading below it, so on a narrow line it
+	   gives way first, ending in an ellipsis. */
+	.product-details__step {
+		flex: none;
+	}
+	.product-details__step--current {
+		flex: 1 1 0;
+	}
+	.product-details__step-name {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	/* A 44 px target on a line of small text, even for a step as short as "Shop": the padding reaches past the words and
+	   the margin takes it back, so the line keeps its spacing. */
+	:where(.product-details__step) :global(.product-details__step-link) {
+		display: inline-block;
+		padding: 12px 8px;
+		margin: -12px -8px;
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.2em;
+		transition: text-decoration-color 150ms ease, color 150ms ease;
+	}
+	@media (hover: hover) {
+		:where(.product-details__step) :global(.product-details__step-link:hover) {
+			color: var(--so-surface-ink, var(--so-color-text));
+			text-decoration-color: currentColor;
+		}
+	}
+	:where(.product-details--tone-inverse) .product-details__trail {
+		color: inherit;
+	}
+
+	/* The fact that decides an option, right under the options: a sentence and its link, in the small text style. */
+	.product-details__help,
+	.product-details__assure {
+		margin: 0;
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-wrap: pretty;
+	}
+	:where(.product-details--tone-inverse) .product-details__help,
+	:where(.product-details--tone-inverse) .product-details__assure {
+		color: inherit;
+	}
+	:where(.product-details__help, .product-details__assure) :global(.product-details__help-link),
+	:where(.product-details__help, .product-details__assure) :global(.product-details__assure-link) {
+		/* A link inside a sentence, beside the controls: its target reaches 4 px past the words, which stays clear of
+		   the button and options around it (their gap is wider) while keeping it 24 px tall. */
+		display: inline-block;
+		padding-block: 4px;
+		margin-block: -4px;
+		color: var(--so-color-text);
+		font-weight: 500;
+	}
+	:where(.product-details--tone-inverse) :global(.product-details__help-link),
+	:where(.product-details--tone-inverse) :global(.product-details__assure-link) {
+		color: inherit;
+	}
+	/* Under the options it reads as their note: as close to the last choice as the help above them is to the first. */
+	.product-details__help--after {
+		margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
+	}
+	/* Placed before the options, the help leads into them: closer to the first option group than to the price. */
+	.product-details__help--before {
+		margin-block-end: calc(var(--so-space-xs) - var(--so-space-md));
+	}
+	/* The delivery line belongs to the purchase above it, so it sits closer to it than the next block. */
+	.product-details__assure {
+		margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
+	}
+
+	/* Sold out: the button already says so, so the status line above it is left to screen readers, and the quantity is
+	   gone. What takes their place is the way back to the product's category. */
+	:where(.product-details--sold-out) :global(.shop-buy__stock) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.product-details__way {
+		margin: 0;
+		margin-block-start: calc(var(--so-space-xs) - var(--so-space-md));
+	}
+	:where(.product-details__way) :global(.product-details__way-link) {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-height: 44px;
+		color: inherit;
+		font-weight: 600;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+	:where(.product-details__way) :global(.product-details__way-icon) {
+		flex: none;
+		transition: translate 150ms ease;
+	}
+	@media (hover: hover) {
+		:where(.product-details__way) :global(:where(.product-details__way-link:hover) .product-details__way-icon) {
+			translate: 0.2em 0;
+		}
+	}
+	:where(:dir(rtl)) :global(.product-details__way-icon) {
+		scale: -1 1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:where(.product-details__way) :global(.product-details__way-icon) {
+			transition: none;
+		}
+	}
+
+	/* Paragraphs of the store's description are spaced as paragraphs. */
+	:where(.product-details__column) > :global(.shop-description > * + *) {
+		margin-block-start: var(--so-space-sm);
+	}
+
+	/* Delivery, returns and care: native disclosures under the facts, hairline rows in the same ink, each a 48 px row
+	   with a mark that turns when it opens. */
+	.product-details__notes {
+		display: flex;
+		flex-direction: column;
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	:where(.product-details--tone-inverse) .product-details__notes,
+	:where(.product-details--tone-inverse) .product-details__note {
+		border-color: color-mix(in srgb, currentColor 18%, transparent);
+	}
+	.product-details__note {
+		border-block-end: 1px solid var(--so-color-border);
+	}
+	.product-details__note-summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+		min-height: 48px;
+		padding-block: var(--so-space-xs);
+		cursor: pointer;
+		list-style: none;
+		font-weight: 500;
+	}
+	.product-details__note-summary::-webkit-details-marker {
+		display: none;
+	}
+	.product-details__note-mark {
+		display: flex;
+		flex: none;
+		color: var(--so-color-muted);
+	}
+	:where(.product-details--tone-inverse) .product-details__note-mark {
+		color: inherit;
+	}
+	.product-details__note-body {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
+		padding-block-end: var(--so-space-md);
+		max-width: 34em;
+		color: var(--so-color-muted);
+	}
+	.product-details__note-text {
+		margin: 0;
+		white-space: pre-line;
+	}
+	:where(.product-details__note-body) :global(.product-details__note-link) {
+		display: inline-block;
+		padding-block: 12px;
+		margin-block: -12px;
+		color: var(--so-surface-ink, var(--so-color-text));
+		font-weight: 500;
+	}
+	:where(.product-details--tone-inverse) .product-details__note-body {
+		color: inherit;
+	}
+
+	/* With no picture the gallery steps aside: no empty frame, and the name and the details take one reading column. */
+	:where(.product-details__columns:has(.product-details__column--gallery :global(div.shop-gallery__image))) > .product-details__column--gallery {
+		display: none;
+	}
+	@media (min-width: 768px) {
+		:where(.product-details--layout-split .product-details__columns:has(.product-details__column--gallery :global(div.shop-gallery__image))) > .product-details__head,
+		:where(.product-details--layout-split .product-details__columns:has(.product-details__column--gallery :global(div.shop-gallery__image))) > .product-details__column--details {
+			grid-column: 1 / -1;
+			max-width: 40rem;
+			padding-inline-start: 0;
+		}
 	}
 </style>

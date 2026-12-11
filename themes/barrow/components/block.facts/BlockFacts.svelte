@@ -194,6 +194,7 @@
 		border: 0;
 		border-radius: 0;
 		background: none;
+		color: inherit;
 	}
 	.facts__heading {
 		font-family: var(--so-text-eyebrow-family);
@@ -232,5 +233,35 @@
 			grid-template-columns: min(8.5rem, 32%) minmax(0, 1fr);
 			gap: 0 var(--so-space-md);
 		}
+	}
+	/* In a phone's column the label rail narrows, so a long value (an ingredient list) keeps most of the width. */
+	@container (min-width: 320px) and (max-width: 439.98px) {
+		:where(.facts--layout-default) .facts__row {
+			grid-template-columns: min(6.5rem, 28%) minmax(0, 1fr);
+			gap: 0 var(--so-space-sm);
+		}
+	}
+	/* Words, not figures in a column: proportional numerals, so a hyphen in "hand-oiled" sits tight to its letters.
+	   Numbers that are compared row by row belong in a table. */
+	.facts__value,
+	:where(.facts__value-cell) :global(.facts__value-link) {
+		font-variant-numeric: normal;
+	}
+	/* With no ground of its own, the default sheet takes its ink from the ground it sits on: its labels, rules and links
+	   are drawn from the inherited text colour, so on a dark product page they stay readable. On a light ground the
+	   labels come out within a shade of the muted text colour. Last, so it wins over the generic heading and rule colours
+	   above. */
+	:where(.facts--tone-default) .facts__label,
+	:where(.facts--tone-default) .facts__heading,
+	:where(.facts--tone-default) .facts__empty {
+		color: color-mix(in srgb, currentColor 74%, transparent);
+	}
+	:where(.facts--tone-default) .facts__list,
+	:where(.facts--tone-default) .facts__row {
+		border-color: color-mix(in srgb, currentColor 15%, transparent);
+	}
+	:where(.facts--tone-default .facts__value-cell) :global(.facts__value-link) {
+		color: inherit;
+		font-weight: 500;
 	}
 </style>

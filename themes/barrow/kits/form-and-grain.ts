@@ -129,6 +129,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       collectionKitPage('textiles', 'Textiles', 'Wool and linen for sofas and beds, in colours that sit quietly with oak.', 'Textiles from {siteName}.'),
       kitPage({ key: 'product-oak-coffee-table', title: 'Oak coffee table', route: '/products/oak-coffee-table/', description: 'The oak coffee table from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
+          category: { title: 'Furniture', handle: 'furniture' },
+          choice: { note: '120 cm wide, 60 cm deep, 32 cm high. Natural oak shows the grain; smoked oak is deeper and hides marks better.', linkLabel: 'Oak and its care', link: pageLink('materials-and-care') },
           facts: [
             { label: 'Dimensions', value: '120 cm wide, 60 cm deep, 32 cm high' },
             { label: 'Material', value: 'Solid oak, hand-oiled' },
@@ -142,6 +144,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       ),
       kitPage({ key: 'product-tall-shelving', title: 'Tall shelving unit', route: '/products/tall-shelving/', description: 'The tall shelving unit from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
+          category: { title: 'Furniture', handle: 'furniture' },
+          choice: { note: '40 cm wide, 30 cm deep, 190 cm high, with a wall fixing for safety.' },
           facts: [
             { label: 'Dimensions', value: '40 cm wide, 30 cm deep, 190 cm high' },
             { label: 'Material', value: 'Solid oak, hand-oiled' },

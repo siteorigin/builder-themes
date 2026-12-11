@@ -123,33 +123,51 @@ export function collectionBody(b: ContentBuilder, what: { eyebrow: string; title
 }
 
 /**
- * A product page: the details (gallery, title, price, options, purchase, description) with the product's facts beside
- * them, then the store's policies and the shop's categories to keep browsing. The categories, not a grid of products: a
- * grid on a product page cannot leave out the product it sits under, so it would offer the shopper what they are
- * already looking at.
+ * A product page, as one decision: the breadcrumb back to its category, the name and price, the options with the fact
+ * that decides them right under them, the purchase with the delivery line under it, then the description, the facts and
+ * the longer answers (delivery, returns, care) as rows that open, all in the column beside the gallery. Sold out, a link
+ * takes the shopper back to the category. Then the shop's categories to keep browsing: the categories, not a grid of
+ * products, because a grid on a product page cannot leave out the product it sits under, so it would offer the shopper
+ * what they are already looking at.
  */
 export function productBody(
   b: ContentBuilder,
-  what: { facts: Array<{ label: string; value: string; link?: LinkValue }>; care?: string; moreHeading: string }
+  what: {
+    /** The product's category, which the breadcrumb and the sold-out link lead back to. */
+    category: { title: string; handle: string };
+    /** The fact that decides the options, right under them, and where it goes on. */
+    choice: { note: string; linkLabel?: string; link?: LinkValue; before?: boolean };
+    facts: Array<{ label: string; value: string; link?: LinkValue }>;
+    care?: string;
+    moreHeading: string;
+  }
 ): string[] {
-  // The policy is one row of the facts, beside the buy button, as well as the full answers below the product.
-  const rows = [...what.facts, { label: 'Delivery and returns', value: 'How they work', link: pageLink('delivery-and-returns') }];
-  const facts = b.place('block.facts', { heading: 'Details', items: rows.map((f) => ({ ...f, link: f.link ?? NO_LINK })) });
+  const facts = b.place('block.facts', { heading: 'Details', headingLevel: 'h2', items: what.facts.map((f) => ({ ...f, link: f.link ?? NO_LINK })) });
+  const notes = [
+    { id: 'note-delivery', title: 'Delivery', body: 'Delivery options, costs and times for your address are shown at checkout, from the store’s own shipping settings.', linkLabel: '', link: NO_LINK },
+    { id: 'note-returns', title: 'Returns', body: 'Email us with the order and what you would like to send back, and we will reply with what to do next. The returns window is the one in the store’s policy.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },
+    ...(what.care ? [{ id: 'note-care', title: 'Care', body: what.care, linkLabel: '', link: NO_LINK }] : [])
+  ];
   return [
-    b.place('shop.product-details', { showVendor: false }, { slots: { details: [facts] } }),
     b.place(
-      'faq.list',
+      'shop.product-details',
       {
-        eyebrow: '',
-        heading: 'Delivery, returns and care',
-        lead: '',
-        items: [
-          { question: 'Delivery', answer: para('Delivery options and times for your address are shown at checkout, from the store’s own shipping settings.') },
-          { question: 'Returns', answer: para('The returns window and how to start a return are set out on the Delivery and returns page.') },
-          ...(what.care ? [{ question: 'Care', answer: para(what.care) }] : [])
-        ]
+        showVendor: false,
+        trail: [
+          { id: 'step-shop', label: 'Shop', link: SHOP_LINK },
+          { id: 'step-category', label: what.category.title, link: collectionRoute(what.category.handle) }
+        ],
+        choiceNote: what.choice.note,
+        choicePlacement: what.choice.before ? 'before' : 'after',
+        choiceLinkLabel: what.choice.link ? (what.choice.linkLabel ?? '') : '',
+        choiceLink: what.choice.link ?? NO_LINK,
+        buyNote: 'Delivery options and costs are shown at checkout.',
+        buyLinkLabel: 'Delivery and returns',
+        buyLink: pageLink('delivery-and-returns'),
+        soldOutLabel: `Browse the rest of ${what.category.title}`,
+        notes
       },
-      muted
+      { slots: { details: [facts] } }
     ),
     b.place('shop.collection-grid', { heading: what.moreHeading, lead: '' })
   ];
