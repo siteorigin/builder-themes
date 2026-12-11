@@ -266,6 +266,19 @@
 			margin-inline: calc(-100% - var(--so-space-xl) + 40px + var(--so-space-xs)) var(--so-space-xs);
 			background: color-mix(in srgb, currentColor 16%, transparent);
 		}
+		/* Five steps or more: rows of three, so no step's words are squeezed into a sixth of the row. Each row shares its
+		   marker, title and description lines, and its hairline starts again at the row's first step. */
+		:where(.steps--layout-default) .steps__list:where(:has(> :nth-child(5))) {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-rows: none;
+		}
+		:where(.steps--layout-default .steps__list:has(> :nth-child(5))) .steps__step:where(:nth-child(n + 4)) {
+			margin-block-start: var(--so-space-2xl);
+		}
+		:where(.steps--layout-default .steps__list:has(> :nth-child(5)) .steps__step:nth-child(3n + 1)) .steps__track::before {
+			content: none;
+		}
 
 		/* Split: the heading takes two fifths, the steps run down the rest, the button under the heading. */
 		:where(.steps--layout-split) .steps__inner {

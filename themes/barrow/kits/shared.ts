@@ -187,7 +187,7 @@ export const homeLink = pageLink('home');
 export function signupBand(b: ContentBuilder, what: { heading: string; lead: string }): string {
   return b.place('layout.section', {}, {
     variant: { spacing: 'compact', tone: 'muted' },
-    slots: { content: [b.place('block.signup', { eyebrow: '', heading: what.heading, headingLevel: 'h2', lead: what.lead, endpoint: '', accessKey: '', submitLabel: 'Subscribe' }, { variant: { tone: 'muted' }, overrides: { inner: { base: { paddingBlock: '0px', paddingInline: '0px' } } } })] }
+    slots: { content: [b.place('block.signup', { eyebrow: '', heading: what.heading, headingLevel: 'h2', lead: what.lead, endpoint: '', accessKey: '', submitLabel: 'Subscribe' }, { variant: { tone: 'muted' }, overrides: { inner: { base: { paddingBlock: '0px', paddingInline: '0px' } }, heading: { base: { textStyle: { token: 'text.h2' } } } } })] }
   });
 }
 

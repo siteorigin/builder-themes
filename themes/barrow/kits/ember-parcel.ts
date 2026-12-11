@@ -82,7 +82,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           image: sampleImage('ember-hero', 'A ceramic dripper brewing into a glass server on a wooden counter beside a kraft coffee bag')
-        }, { variant: { tone: 'muted', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 7 } }, figure: { phone: { aspectRatio: '16/9' } }, media: { base: { objectPosition: '68% 50%' }, phone: { objectPosition: '55% 50%' } } } }),
+        }, { variant: { tone: 'muted', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '16/9' } }, media: { base: { objectPosition: '68% 50%' }, phone: { objectPosition: '55% 50%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '' }),
         b.place('shop.product-grid', { heading: 'On the shelf now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 4, fullRows: true, showBadge: true }),
         // Shopping starts from how you brew: each method is a route to the coffee and kit for it, and the grind is
@@ -97,7 +97,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { icon: 'timer', image: { assetId: null, alt: '' }, title: 'Grind and ratio', description: 'Every coffee comes whole or ground for your method, chosen on its page. Start at 1 part coffee to 16 parts water for filter.', linkLabel: 'Ratios by method', link: pageLink('brewing') }
           ]
         }, { variant: { tone: 'muted', layout: 'routes' } }),
-        b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: 'Guides', heading: 'Brew guides', lead: 'Pour-over, espresso and grind, step by step.', count: 3, imageShape: '1/1', showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: 'Guides', heading: 'Brew guides', lead: 'Pour-over, espresso and grind, step by step.', count: 3, imageShape: '4/3', showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
         // Provenance last, tied to a coffee on the shelf: the farm photograph is Lantern's own second picture.
         b.place('content.media', {
           eyebrow: 'Producers',

@@ -228,15 +228,20 @@
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	/* The recommended plan's lift: a brand edge over the card's own and a soft shadow, behind its content. */
+	/* The recommended plan's mark: a two-pixel brand edge over the card's own, behind its content. Flat, as every
+	   surface in Barrow is: a shadow is kept for what floats over the page. */
 	.billing__plan:where(.billing__plan--featured)::before {
 		content: '';
 		position: absolute;
 		inset: -1px;
 		z-index: -1;
-		border: 1px solid var(--so-color-brand);
+		border: 2px solid var(--so-color-brand);
 		border-radius: var(--so-radius-lg);
-		box-shadow: var(--so-shadow-md);
+	}
+
+	/* On a dark section the edge is drawn in the accent, so the recommended plan still stands out from its neighbours. */
+	:where(.billing--tone-inverse) .billing__plan:where(.billing__plan--featured)::before {
+		border-color: var(--so-color-accent);
 	}
 
 	.billing__plan-head {
@@ -263,7 +268,7 @@
 		padding-block: var(--so-space-2xs);
 		padding-inline: var(--so-space-xs);
 		border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-		border-radius: var(--so-radius-pill);
+		border-radius: var(--so-radius-sm);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);

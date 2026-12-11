@@ -31,9 +31,10 @@
 
 	const text = (v) => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
 	const headingText = $derived(text(heading).trim());
+	const empty = $derived(!Array.isArray(table?.rows) || table.rows.length === 0);
 </script>
 
-<section class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-table', 'so-section', `so-table--tone-${variant_tone}`, empty && 'so-table--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-table__inner', so_o?.container]}>
 		{#if eyebrow || headingText || lead}
 			<div class={['so-table__intro', so_o?.intro]}>
@@ -51,7 +52,9 @@
 				{#if lead}<p data-so-text={so_text?.('lead')} class={['so-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+		<div class="so-table__region">
+			<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+		</div>
 	</div>
 </section>
 
@@ -136,5 +139,24 @@
 	.so-table__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 52rem);
+		container-type: inline-size;
+	}
+	/* A caption is read before the columns are scrolled: it wraps to the width that shows and stays at the start. */
+	:where(.so-table__inner) :global(.so-table__caption) {
+		position: sticky;
+		inset-inline-start: 0;
+		max-inline-size: 100cqi;
+	}
+	/* A table with no rows yet is left off the published page; its heading and text stay. */
+	.so-table__region {
+		min-inline-size: 0;
+	}
+	:global(:where(html:not([data-so-editing]))) .so-table__region:where(.so-table--empty *) {
+		display: none;
+	}
+	/* Five columns or more is a comparison read across the page, not a reference sheet: it takes the section's content
+	   width before it scrolls, and its heading keeps its own reading measure. */
+	.so-table__inner:where(:has(:global(.so-table__column-head:nth-child(5)))) {
+		grid-template-columns: minmax(0, 1fr);
 	}
 </style>

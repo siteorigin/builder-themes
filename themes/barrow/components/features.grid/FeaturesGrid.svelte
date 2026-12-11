@@ -281,6 +281,12 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
+	/* A single card is the whole panel, at any column count, rather than one cell beside empty ones. */
+	@media (min-width: 768px) {
+		.features__grid:where(:has(> :only-child)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
 
 	/* Ruled routes: no panel and no boxes. The cards lie between two hairlines, ruled from each other row by row, a
 	   gutter between columns: one column on a phone, two from 768 px (the last of an odd number across both), and up to
@@ -381,6 +387,33 @@
 		}
 		.features__card:where(.features--layout-routes .features__card:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
+		}
+		/* Exactly three routes: one row of three, as the category directory has on a tablet, not two and one across. */
+		.features__grid:where(.features--layout-routes *):where(:has(> :last-child:nth-child(3))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.features__card:where(.features--layout-routes .features__card:last-child:nth-child(3)) {
+			grid-column: auto;
+			border-block-start: 0;
+		}
+	}
+	/* In those three narrower columns on a tablet, the icon sits above the words, which take the column's whole width. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.features__grid:where(.features--layout-routes *):where(:has(> :last-child:nth-child(3))) {
+			column-gap: var(--so-space-lg);
+		}
+		.features__card:where(.features--layout-routes .features__grid:has(> :last-child:nth-child(3)) > *) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.features--layout-routes .features__grid:has(> :last-child:nth-child(3))) .features__mark {
+			grid-row: auto;
+			margin-block-end: var(--so-space-xs);
+		}
+		:where(.features--layout-routes .features__grid:has(> :last-child:nth-child(3))) .features__title,
+		:where(.features--layout-routes .features__grid:has(> :last-child:nth-child(3))) .features__text,
+		:where(.features--layout-routes .features__grid:has(> :last-child:nth-child(3)) .features__card) :global(.features__link) {
+			grid-column: 1;
+			grid-row: auto;
 		}
 	}
 	@media (min-width: 1024px) {

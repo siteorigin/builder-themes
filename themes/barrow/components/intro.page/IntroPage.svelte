@@ -123,9 +123,11 @@
 		min-height: 24px;
 		align-content: center;
 		color: var(--so-color-muted);
+		/* Drawn as the product page's trail is: no line at rest, one on hover. */
 		text-decoration: underline;
-		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+		text-decoration-color: transparent;
 		text-underline-offset: 0.2em;
+		transition: text-decoration-color 150ms ease, color 150ms ease;
 	}
 	.intro__crumb-sep {
 		color: var(--so-color-muted);
@@ -179,8 +181,9 @@
 		opacity: 0.78;
 	}
 
-	/* At phone width a step's link is a fingertip wide and tall however short its name (WCAG 2.5.5's 44 px). */
-	@media (max-width: 767.98px) {
+	/* At phone width, and on any touch screen, a step's link is a fingertip wide and tall however short its name
+	   (WCAG 2.5.5's 44 px). */
+	@media (max-width: 767.98px), (pointer: coarse) {
 		.intro__crumb-link {
 			min-width: 44px;
 			min-height: 44px;

@@ -66,7 +66,7 @@
 </script>
 
 <section
-	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, imageShape === 'auto' && 'posts--shape-auto', so_o?.root, className]}
+	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, imageShape === 'auto' && 'posts--shape-auto', entries.length === 0 && 'posts--empty', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -482,5 +482,11 @@
 			position: relative;
 			z-index: 2;
 		}
+	}
+
+	/* A list with no entries yet (an empty collection, a tag nothing carries) is left off the published page rather than
+	   showing a heading over nothing; in the editor it stays, to be set up. */
+	:global(:where(html:not([data-so-editing]))) .posts:where(.posts--empty) {
+		display: none;
 	}
 </style>

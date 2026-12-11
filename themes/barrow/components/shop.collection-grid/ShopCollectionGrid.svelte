@@ -351,6 +351,25 @@
 		.collection-grid__card:where(:nth-child(n + 3)) {
 			border-block-start: 1px solid var(--collection-grid-rule);
 		}
+		/* Exactly three routes in a three-across directory: one row of three on a tablet too, rather than two with the
+		   third alone under them. */
+		.collection-grid__grid:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-md);
+		}
+		/* In those narrower columns the arrow follows the name, as it does from 1100 px, rather than keeping a slot. */
+		.collection-grid__title:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child) *) {
+			display: inline;
+		}
+		.collection-grid__arrow:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child) *)::before {
+			content: '\00a0→';
+		}
+		.collection-grid__arrow:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child) *):where(:dir(rtl))::before {
+			content: '\00a0←';
+		}
+		.collection-grid__card:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child) > :nth-child(3)) {
+			border-block-start: 0;
+		}
 	}
 	@media (min-width: 1100px) {
 		.collection-grid__grid:where(.collection-grid__grid--columns-3) {
@@ -394,21 +413,23 @@
 		color: var(--so-color-muted);
 		font-size: var(--so-text-body-size);
 		font-weight: 500;
-		text-decoration: none;
-		box-shadow: inset 0 -2px 0 transparent;
-		transition: color 150ms ease, box-shadow 150ms ease;
+		text-decoration: underline 2px transparent;
+		text-underline-offset: 0.55em;
+		transition: color 150ms ease, text-decoration-color 150ms ease;
 	}
+	/* The current category is underlined under its own words, so when the links wrap onto two lines on a phone the mark
+	   stays with its label rather than falling between the rows. */
 	.collection-grid__link:where([aria-current='page']) {
 		color: var(--so-color-text);
-		box-shadow: inset 0 -2px 0 currentColor;
+		text-decoration-color: currentColor;
 	}
 	@media (hover: hover) {
 		.collection-grid__link:where(:hover) {
 			color: var(--so-color-text);
-			box-shadow: inset 0 -1px 0 currentColor;
+			text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
 		}
 		.collection-grid__link:where([aria-current='page']:hover) {
-			box-shadow: inset 0 -2px 0 currentColor;
+			text-decoration-color: currentColor;
 		}
 	}
 	.collection-grid__link:where(:focus-visible) {

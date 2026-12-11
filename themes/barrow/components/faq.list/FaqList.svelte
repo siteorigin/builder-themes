@@ -168,13 +168,10 @@
 	:where(.faq__mark) :global(.faq__icon) {
 		font-size: var(--so-text-body-size);
 		color: var(--so-color-muted);
-		transition: color 150ms cubic-bezier(0.2, 0, 0, 1), rotate 150ms cubic-bezier(0.2, 0, 0, 1);
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	:where(.faq--tone-inverse .faq__mark) :global(.faq__icon) {
 		color: var(--so-color-on-inverse);
-	}
-	:where(.faq__item[open] .faq__mark) :global(.faq__icon) {
-		rotate: 45deg;
 	}
 	@media (hover: hover) {
 		:where(.faq__summary:hover .faq__mark) :global(.faq__icon) {

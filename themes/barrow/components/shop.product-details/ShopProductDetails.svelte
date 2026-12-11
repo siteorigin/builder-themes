@@ -291,6 +291,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
+		/* A trail that wraps leaves room between its lines for each link's 44 px target. */
+		row-gap: var(--so-space-lg);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -310,6 +312,7 @@
 	   gives way first, ending in an ellipsis. */
 	.product-details__step {
 		flex: none;
+		max-width: 100%;
 	}
 	.product-details__step--current {
 		flex: 1 1 0;
@@ -324,6 +327,7 @@
 	   the margin takes it back, so the line keeps its spacing. */
 	:where(.product-details__step) :global(.product-details__step-link) {
 		display: inline-block;
+		min-inline-size: 44px;
 		padding: 12px 8px;
 		margin: -12px -8px;
 		color: inherit;
@@ -404,9 +408,14 @@
 		min-height: 44px;
 		color: inherit;
 		font-weight: 600;
-		text-decoration: underline;
+		text-decoration: none;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
+	}
+	@media (hover: hover) {
+		:where(.product-details__way) :global(.product-details__way-link:where(:hover)) {
+			text-decoration: underline;
+		}
 	}
 	:where(.product-details__way) :global(.product-details__way-icon) {
 		flex: none;
@@ -438,12 +447,13 @@
 		flex-direction: column;
 		border-block-start: 1px solid var(--so-color-border);
 	}
+	.product-details__note {
+		border-block-end: 1px solid var(--so-color-border);
+	}
+	/* On a dark product page every rule is the same faint ink; after the rules themselves, so it wins over them. */
 	:where(.product-details--tone-inverse) .product-details__notes,
 	:where(.product-details--tone-inverse) .product-details__note {
 		border-color: color-mix(in srgb, currentColor 18%, transparent);
-	}
-	.product-details__note {
-		border-block-end: 1px solid var(--so-color-border);
 	}
 	.product-details__note-summary {
 		display: flex;

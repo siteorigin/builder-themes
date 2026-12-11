@@ -208,6 +208,10 @@
 	:where(.facts--tone-inverse) .facts__heading {
 		color: inherit;
 	}
+	/* A heading set as a section title (an h1 or h2) is in the ground's ink, not the small label's muted one. */
+	.facts__heading:where(h1, h2) {
+		color: inherit;
+	}
 	.facts {
 		gap: var(--so-space-sm);
 	}
@@ -252,7 +256,7 @@
 	   labels come out within a shade of the muted text colour. Last, so it wins over the generic heading and rule colours
 	   above. */
 	:where(.facts--tone-default) .facts__label,
-	:where(.facts--tone-default) .facts__heading,
+	:where(.facts--tone-default) .facts__heading:where(:not(h1, h2)),
 	:where(.facts--tone-default) .facts__empty {
 		color: color-mix(in srgb, currentColor 74%, transparent);
 	}
@@ -263,5 +267,20 @@
 	:where(.facts--tone-default .facts__value-cell) :global(.facts__value-link) {
 		color: inherit;
 		font-weight: 500;
+	}
+	/* A linked value keeps its underline (a link among plain values needs a cue besides weight), drawn faint at rest
+	   and full on hover and focus, so a sheet of links reads as a sheet of values. */
+	:where(.facts__value-cell) :global(.facts__value-link) {
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
+		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+	}
+	:where(.facts__value-cell) :global(.facts__value-link:where(:focus-visible)) {
+		text-decoration-color: currentColor;
+	}
+	@media (hover: hover) {
+		:where(.facts__value-cell) :global(.facts__value-link:where(:hover)) {
+			text-decoration-color: currentColor;
+		}
 	}
 </style>

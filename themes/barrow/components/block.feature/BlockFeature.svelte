@@ -92,7 +92,7 @@
 		margin-inline: calc(var(--so-space-xs) - var(--so-space-lg));
 		overflow: clip;
 		border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
-		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
+		border-radius: max(var(--so-radius-sm), calc(var(--so-radius-lg) - var(--so-space-xs)));
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 	:where(.feature__media) :global(.feature__image) {

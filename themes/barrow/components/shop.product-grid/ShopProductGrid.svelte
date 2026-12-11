@@ -231,6 +231,10 @@
 		:where(.product-grid--layout-three-columns) .product-grid__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+		/* A preview of three products is one row of three, as on a tablet, rather than four columns with the last empty. */
+		:where(.product-grid--layout-default) .product-grid__grid:where(.product-grid__grid--full-rows:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 		:where(.product-grid--layout-two-columns) .product-grid__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}

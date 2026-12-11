@@ -77,7 +77,8 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     ];
   }),
   pageLayout({ id: 'shop-search', name: 'Shop: search', description: 'Product search with suggestions and results. Place it at /search/.', category: 'other', tags: ['search', 'find', 'products'] }, (b) => [
-    b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1' })
+    b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1' }),
+    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, muted)
   ]),
   pageLayout({ id: 'delivery', name: 'Delivery and returns', description: 'How delivery and returns work, as questions and answers, with a place to say who to contact. The figures come from the store, never from this page.', category: 'other', tags: ['delivery', 'shipping', 'returns', 'policy', 'help'] }, (b) => [
     intro(b, { eyebrow: 'Help', heading: 'Delivery and returns' }),

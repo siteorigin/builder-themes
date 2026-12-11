@@ -110,6 +110,7 @@
 						{#each plans as plan (plan.key)}
 							<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__action-cell--highlight']}>
 								{#if has(plan.actionLabel)}
+									{#if has(plan.name)}<span class="compare__action-plan">{plan.name}</span>{/if}
 									<SoLink link={plan.actionLink} appearance="secondary" class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
 								{/if}
 							</td>
@@ -370,6 +371,11 @@
 		width: 100%;
 		margin-block-start: var(--so-space-sm);
 	}
+	/* On a phone the plans' names are far above, so each button carries its plan's name over it. */
+	.compare__action-plan {
+		margin-block-start: var(--so-space-md);
+		font-weight: var(--so-text-h3-weight);
+	}
 	/* The recommended plan's button filled in the ground's colours. */
 	:where(.compare__action-cell--highlight) :global(.compare__action) {
 		--so-btn-bg: var(--so-surface-ink, var(--so-color-brand));
@@ -482,6 +488,10 @@
 			white-space: nowrap;
 		}
 
+		/* From a tablet each button sits under its plan's own column, which names it. */
+		.compare__action-plan {
+			display: none;
+		}
 		.compare__actions {
 			padding-block-start: 0;
 		}

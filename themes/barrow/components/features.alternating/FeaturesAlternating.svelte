@@ -58,7 +58,7 @@
 		{/if}
 		<ul class={['alternating__rows', so_o?.rows]}>
 			{#each items as item (item.id)}
-				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start', so_o?.row, so_oi?.[item.id]?.row]}>
+				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start', !has(item.image) && 'alternating__row--no-picture', so_o?.row, so_oi?.[item.id]?.row]}>
 					<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
@@ -267,6 +267,22 @@
 		}
 		:where(.alternating__row--frame-start) > .alternating__copy {
 			grid-column: var(--alternating-line) / -1;
+		}
+	}
+
+	/* On the published site a row with no picture is its words alone, in a reading column at the start edge, rather than
+	   an empty frame; in the editor the frame stays, to take one. */
+	:global(:where(html:not([data-so-editing]))) :where(.alternating__row--no-picture) > .alternating__frame {
+		display: none;
+	}
+	/* A list with no pictures at all is a short run of related entries: a block's gap apart, not a section's. */
+	:global(:where(html:not([data-so-editing]))) .alternating__rows:where(:not(:has(.alternating__row:not(.alternating__row--no-picture)))) {
+		gap: var(--so-space-2xl);
+	}
+	@media (min-width: 1024px) {
+		:global(:where(html:not([data-so-editing]))) :where(.alternating__row--no-picture) > .alternating__copy {
+			grid-column: 1 / -1;
+			max-width: var(--so-container-reading);
 		}
 	}
 </style>

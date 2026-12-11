@@ -112,7 +112,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
                 description: 'How to clean, oil and wash each of them.',
                 linkLabel: 'Materials and care',
                 link: pageLink('materials-and-care')
-              }, { variant: { tone: 'muted' }, overrides: { image: { base: { aspectRatio: '16/9' } } } })
+              }, { overrides: { image: { base: { aspectRatio: '16/9' } } } })
             ]
           }
         }),

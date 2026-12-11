@@ -17,7 +17,7 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * All four lists match with no specificity, in this order: light, soft, dark, brand.
  */
 const SURFACES = `:where(
-  [class*='--tone-'], .so-surface,
+  [class*='--tone-']:not(.facts--tone-default), .so-surface,
   .so-form, .so-overlay
 ) {
   --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial;
@@ -320,7 +320,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
 :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; }
 /* Right to left, the arrow points the way the text runs and moves that way. */
@@ -491,6 +491,17 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 @media (hover: hover) { .shop-card__link.shop-card__link.shop-card__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
 .shop-card__link.shop-card__link.shop-card__link:focus-visible { outline: none; }
 .shop-card:has(.shop-card__link:focus-visible) .shop-card__image { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+/* A list in which no product has a picture yet reads as ruled rows of names and prices rather than a wall of empty
+   frames. A list with some pictures keeps every frame, so its rows stay level. */
+.shop-card__image.shop-card__image.shop-card__image:where(div):where(ul:not(:has(img.shop-card__image)) *) { display: none; }
+.shop-card__frame.shop-card__frame.shop-card__frame:where(ul:not(:has(img.shop-card__image)) *):where(:not(:has(.shop-card__badge))) { display: none; }
+.shop-card__frame.shop-card__frame.shop-card__frame:where(ul:not(:has(img.shop-card__image)) *) { position: absolute; inset: 0; pointer-events: none; }
+/* The badge sits at the start of its own row, over the name it belongs to; every row of such a list keeps that line,
+   so names and prices stay level across the row. */
+.shop-card.shop-card.shop-card.shop-card:where(ul:not(:has(img.shop-card__image)):has(.shop-card__badge) *) { padding-block-start: calc(var(--so-space-sm) + 1.75rem); }
+.shop-card.shop-card.shop-card:where(ul:not(:has(img.shop-card__image)) *) { padding-block-start: var(--so-space-sm); border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.shop-card__badge.shop-card__badge.shop-card__badge.shop-card__badge:where(ul:not(:has(img.shop-card__image)) *) { inset-block: var(--so-space-sm) auto; inset-inline: 0 auto; }
+.shop-card:has(.shop-card__link:focus-visible):where(ul:not(:has(img.shop-card__image)) *) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
 .shop-card__vendor.shop-card__vendor.shop-card__vendor { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
 .shop-card__status.shop-card__status.shop-card__status { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
 /* A card's price a step above its name, in the theme's price style. */
@@ -499,6 +510,8 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-price.shop-price.shop-price { font-variant-numeric: tabular-nums; }
 .shop-card .shop-price__now { font-weight: 600; }
 .shop-price__was.shop-price__was.shop-price__was { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
+/* On a dark or brand ground the secondary ink is the ground's own, so the former price steps down from the current one. */
+:where(${ends('--tone-inverse')}, ${ends('--tone-brand')}) .shop-price__was.shop-price__was.shop-price__was { color: color-mix(in srgb, currentColor 70%, transparent); }
 .shop-card__badge.shop-card__badge.shop-card__badge {
   inset-block-start: var(--so-space-xs); inset-inline-start: var(--so-space-xs); padding: 0.2em 0.55em; border: 1px solid var(--so-color-border);
   border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); border-color: var(--so-color-text);
@@ -534,7 +547,8 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 
 /* Gallery: the picture on a quiet ground, a thumbnail strip with the current picture ringed. Placed beside the picture,
    the strip runs down its start edge at every width, so on a phone the pictures cost one frame's height and the options
-   follow them on the first screen; below it, it is a row. */
+   follow them on the first screen; below it, it is a row. The current picture's ring is drawn outside the thumbnail, on
+   the page's ground, so it shows whatever the photograph's colours. */
 .shop-gallery__image.shop-gallery__image.shop-gallery__image { border-radius: var(--so-radius-sm); }
 .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside { flex-direction: row-reverse; align-items: start; }
 .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__frame { flex: 1; }
@@ -549,9 +563,9 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 @media (min-width: 768px) { .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 64px; height: 80px; } }
 /* The chosen thumbnail is edged in ink inside its frame, over the picture; keyboard focus is a ring outside it, so a
    chosen thumbnail that has focus shows both. */
-.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-surface-ink, var(--so-color-text)); outline-offset: -2px; }
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-surface-ink, var(--so-color-text)); outline-offset: 2px; }
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail:focus-visible { outline-color: transparent; box-shadow: 0 0 0 3px var(--so-surface-ink, var(--so-color-focus)); }
-.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true']:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-text)); outline-offset: -2px; }
+.shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true']:focus-visible { outline: 3px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 1px; }
 /* Forced colours drop the ring's shadow: there the chosen thumbnail is a thick system-colour border and focus an outline
    just outside it, inside the rail's padding. */
 @media (forced-colors: active) {
@@ -582,7 +596,7 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-filters__option.shop-filters__option.shop-filters__option:has(input:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
 .shop-filters__option input:focus-visible { outline: none; }
 /* A value no product has is greyed by the runtime; its pill stands down with it. */
-.shop-filters__option.shop-filters__option.shop-filters__option:has(input:disabled) { border-style: dashed; color: var(--so-color-muted); cursor: default; }
+.shop-filters__option.shop-filters__option.shop-filters__option:has(input:disabled) { border-style: dashed; color: var(--so-surface-ink-secondary, var(--so-color-muted)); cursor: default; }
 /* A long value's name wraps inside its pill rather than pushing the row past the screen. */
 .shop-filters__option.shop-filters__option.shop-filters__option { max-width: 100%; overflow-wrap: anywhere; }
 .shop-filters__option input { flex: none; margin: 0; accent-color: var(--so-color-brand); width: 1rem; height: 1rem; }

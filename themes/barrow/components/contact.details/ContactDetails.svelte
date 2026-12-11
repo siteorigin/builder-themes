@@ -201,11 +201,12 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	/* From desktop the heading and its action take one half, the methods the other. */
+	/* From desktop the heading and its action take five twelfths, the methods the rest: the contact form's column lines,
+	   so the two sections a contact page stacks share one inner edge. */
 	@media (min-width: 1024px) {
 		.contact__inner {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: var(--so-space-3xl);
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			gap: var(--so-space-2xl);
 		}
 		.contact__lead {
 			margin-block-start: var(--so-space-md);

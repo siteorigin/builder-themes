@@ -160,6 +160,9 @@
 	/* design-lint-allow literal-font-size: the quotation mark is drawn at an optical size of its own, set against the quote rather than any text role */
 	:where(.testimonials__quote-block) :global(.testimonials__mark) {
 		font-size: 1.375rem;
+		color: var(--so-color-brand);
+	}
+	:where(.testimonials--tone-inverse .testimonials__quote-block) :global(.testimonials__mark) {
 		color: var(--so-color-accent);
 	}
 	/* design-lint-allow literal-font-size: the featured quote's larger mark, at an optical size of its own */
