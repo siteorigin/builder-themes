@@ -1,9 +1,10 @@
 <script>
 	/**
 	 * Broadsheet's split front page, from desktop two equal columns (REVIEW.md D27): the kicker, headline, italic
-	 * standfirst and actions as one group, centred on the height of a large square picture beside them. "Image first"
-	 * puts the picture in the opening column instead, by grid placement, so the picture always follows the copy in
-	 * reading order. A published hero with no picture closes to one column of copy, its headline across the page at the
+	 * standfirst and actions as one group (the Copy part), centred on the height of a large square picture beside them.
+	 * The owner drags the split between the two on the canvas (the container's copyShare, in twelfths of the site grid).
+	 * "Image first" puts the picture in the opening columns instead, by grid placement, so the picture always follows the
+	 * copy in reading order. A published hero with no picture closes to one column of copy, its headline across the page at the
 	 * display size; the editor keeps the empty slot so a picture can be added.
 	 */
 	import { has } from '../runtime/util.js';
@@ -44,26 +45,28 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element
-				this={headingLevel}
-				data-so-text={so_text?.('heading')}
-				data-appear={headingEntrance === 'words' ? 'words' : undefined}
-				class={['hero__heading', so_o?.heading]}
-			>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if has(primaryLabel) || has(secondaryLabel)}
-			<div class={['hero__actions', so_o?.actions]}>
-				{#if has(primaryLabel)}
-					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-				{/if}
-				{#if has(secondaryLabel)}
-					<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-				{/if}
-			</div>
-		{/if}
+		<div class={['hero__content', so_o?.content]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element
+					this={headingLevel}
+					data-so-text={so_text?.('heading')}
+					data-appear={headingEntrance === 'words' ? 'words' : undefined}
+					class={['hero__heading', so_o?.heading]}
+				>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if has(primaryLabel) || has(secondaryLabel)}
+				<div class={['hero__actions', so_o?.actions]}>
+					{#if has(primaryLabel)}
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+					{/if}
+					{#if has(secondaryLabel)}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
 		{@render picture()}
 	</div>
 </section>
@@ -71,7 +74,9 @@
 <style>
 	/* The page's lead, with a section's room above and below: the next section follows at the ordinary section gap, so
 	   the page has one section gap (REVIEW.md D1, D11). */
+	/* A taller minimum height (the Section's handle) centres the opening in it. */
 	.hero {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -85,15 +90,27 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* One column on a phone and tablet, in source order: kicker, headline, standfirst, actions, picture. */
+	/* One column on a phone and tablet, in source order: the copy, then the picture. The split is how many of twelve
+	 * columns the copy takes beside the picture from desktop up: equal halves unless the owner drags it. */
 	.hero__container {
+		--hero-split: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions' 'media';
+		grid-template-areas: 'content' 'media';
 		align-content: start;
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+
+	/* The Copy part: kicker, headline, standfirst and actions, a grid of one column so their margins stay their own. */
+	.hero__content {
+		grid-area: content;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions';
+		align-content: start;
+		min-width: 0;
 	}
 
 	/* The opening's parts open up going down (REVIEW.md D19): the kicker `space.lg` over the headline, the headline
@@ -194,34 +211,39 @@
 		}
 	}
 
-	/* From desktop: the copy and the picture side by side in equal columns, each centred on the taller one's
-	 * height, the copy by the free rows above and below it (REVIEW.md D27). */
+	/* From desktop: the copy and the picture side by side across whole columns of the site grid, each centred on the
+	 * taller one's height (REVIEW.md D27). The copy's share of twelve is scaled to the site's column count and rounded
+	 * once, so both edges meet the grid's lines; six by default, two equal halves. "Image first" gives the copy the same
+	 * count of columns, at the end. */
 	@media (min-width: 1024px) {
 		.hero__container {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: 1fr auto auto auto auto 1fr;
-			grid-template-areas:
-				'. media'
-				'eyebrow media'
-				'heading media'
-				'lead media'
-				'actions media'
-				'. media';
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			--hero-line: calc(var(--hero-span) + 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			grid-template-areas: none;
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.hero--layout-media-start) .hero__container {
-			grid-template-areas:
-				'media .'
-				'media eyebrow'
-				'media heading'
-				'media lead'
-				'media actions'
-				'media .';
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+		}
+		.hero__content {
+			grid-row: 1;
+			grid-column: 1 / var(--hero-line);
+			align-self: center;
+		}
+		:where(.hero--layout-media-start) .hero__content {
+			grid-column: var(--hero-line) / -1;
 		}
 		:where(.hero__container) :global(.hero__media) {
+			grid-row: 1;
+			grid-column: var(--hero-line) / -1;
 			align-self: center;
 			margin-block-start: 0;
 			aspect-ratio: 1;
+		}
+		:where(.hero--layout-media-start .hero__container) :global(.hero__media) {
+			grid-column: 1 / var(--hero-line);
 		}
 	}
 
@@ -233,10 +255,11 @@
 	@media (min-width: 1024px) {
 		:where(.hero:not(.hero--editing)) .hero__container:where(:has(> :global(.so-img--placeholder))) {
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: auto;
-			grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions';
 		}
-		.hero__heading:where(.hero:not(.hero--editing) *):where(:has(~ :global(.so-img--placeholder))) {
+		.hero__content:where(.hero:not(.hero--editing) .hero__container:has(> :global(.so-img--placeholder)) *) {
+			grid-column: 1 / -1;
+		}
+		.hero__heading:where(.hero:not(.hero--editing) .hero__container:has(> :global(.so-img--placeholder)) *) {
 			font-family: var(--so-text-display-family);
 			font-size: var(--so-text-display-size);
 			line-height: var(--so-text-display-line-height);

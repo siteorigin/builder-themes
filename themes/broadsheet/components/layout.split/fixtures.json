@@ -1,8 +1,5 @@
 {
 	"text-and-callout": {
-		"variants": {
-			"ratio": "wide-left"
-		},
 		"slots": {
 			"primary": [
 				{
@@ -39,11 +36,17 @@
 					}
 				}
 			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
 		}
 	},
 	"pinned-divider": {
 		"variants": {
-			"ratio": "wider-left",
 			"divider": "line",
 			"sticky": "pin-secondary"
 		},
@@ -137,6 +140,13 @@
 					}
 				}
 			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
 		}
 	},
 	"long-copy": {
@@ -201,9 +211,6 @@
 		}
 	},
 	"title-rail": {
-		"variants": {
-			"ratio": "wide-right"
-		},
 		"slots": {
 			"primary": [
 				{
@@ -294,11 +301,17 @@
 					"text": "Reyes says the ferry is the only way to cross the river slowly enough to see it."
 				}
 			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 4
+				}
+			}
 		}
 	},
 	"clinic": {
 		"variants": {
-			"ratio": "wider-left",
 			"tone": "muted",
 			"divider": "line"
 		},
@@ -346,12 +359,16 @@
 					"text": "Monday to Friday, 8am to 6pm. Saturday, 9am to 1pm. Closed on public holidays."
 				}
 			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
 		}
 	},
 	"notes-sidebar": {
-		"variants": {
-			"ratio": "wide-left"
-		},
 		"slots": {
 			"primary": [
 				{
@@ -388,173 +405,17 @@
 					}
 				}
 			]
-		}
-	},
-	"facts-rail": {
-		"variants": {
-			"ratio": "wider-right",
-			"divider": "line"
-		},
-		"slots": {
-			"primary": [
-				{
-					"component": "block.facts",
-					"props": {
-						"heading": "About this essay",
-						"items": [
-							{
-								"id": "item-1",
-								"label": "Writer",
-								"value": "Tomas Lindqvist",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
-							},
-							{
-								"id": "item-2",
-								"label": "Issue",
-								"value": "14, Crossings, Winter 2026",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
-							},
-							{
-								"id": "item-3",
-								"label": "Length",
-								"value": "6,400 words, about 30 minutes",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
-							}
-						]
-					}
-				}
-			],
-			"secondary": [
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "The ferry still crosses at six in the evening, though the bridge took most of its riders a decade ago. Its captain has made the crossing for thirty-one years and keeps a log of every passenger who asks why she has not retired."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "On the night we rode with her there were eleven: two nurses coming off a shift, a man with a cello, and three students who said they took the ferry because the bridge was too fast."
-				}
-			]
-		}
-	},
-	"pinned-divider-tight-gap": {
-		"variants": {
-			"ratio": "wider-left",
-			"divider": "line",
-			"sticky": "pin-secondary"
-		},
-		"slots": {
-			"primary": [
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "Crossings: the winter issue on the bridges, ferries and reading rooms that hold a city together",
-					"styles": {
-						"base": {
-							"textStyle": {
-								"token": "text.h2"
-							}
-						}
-					}
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "The city has nine bridges, two ferries and fourteen public reading rooms, and every one of them depends on a handful of people most of us never see. This issue follows them through one winter, from the swing bridge that still opens by hand to the last ferry captain on the harbor run."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "Nine Bridges walks the river at dusk with the engineers who inspect them. The Last Ferry spends a week of crossings with a captain who has made the trip for thirty-one years. Reading Rooms sits up with the librarians who keep the doors open until midnight, and asks who comes in after ten."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "Between the long pieces, shorter dispatches record what the writers found along the way: a tollbooth turned into a café, a bridge named after a woman nobody remembers, a ferry timetable that has not changed since 1964."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "As always, the issue closes with letters from readers, including three corrections to the autumn issue and a long reply from a retired lock keeper on the canals we left out."
-				}
-			],
-			"secondary": [
-				{
-					"component": "block.facts",
-					"props": {
-						"heading": "About this issue",
-						"items": [
-							{
-								"id": "item-1",
-								"label": "Issue",
-								"value": "14, Crossings",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
-							},
-							{
-								"id": "item-2",
-								"label": "Season",
-								"value": "Winter 2026",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
-							},
-							{
-								"id": "item-3",
-								"label": "Published",
-								"value": "4 December 2026",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
-							},
-							{
-								"id": "item-4",
-								"label": "Subject",
-								"value": "The city’s bridges, ferries and reading rooms",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
-							},
-							{
-								"id": "item-5",
-								"label": "Inside",
-								"value": "Six essays, four dispatches and eleven letters",
-								"link": {
-									"type": "none",
-									"target": ""
-								}
-							}
-						]
-					}
-				}
-			]
 		},
 		"overrides": {
 			"container": {
 				"base": {
-					"columnGap": "12px"
+					"var:primaryShare": 8
 				}
 			}
 		}
 	},
-	"divider-tight-gap": {
+	"facts-rail": {
 		"variants": {
-			"ratio": "wider-right",
 			"divider": "line"
 		},
 		"slots": {
@@ -611,14 +472,13 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"columnGap": "12px"
+					"var:primaryShare": 5
 				}
 			}
 		}
 	},
 	"divider-align-center": {
 		"variants": {
-			"ratio": "wider-right",
 			"divider": "line"
 		},
 		"slots": {
@@ -675,14 +535,14 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"align": "center"
+					"align": "center",
+					"var:primaryShare": 5
 				}
 			}
 		}
 	},
 	"pinned-styled-secondary": {
 		"variants": {
-			"ratio": "wider-left",
 			"divider": "line",
 			"sticky": "pin-secondary"
 		},
@@ -791,62 +651,15 @@
 						"token": "space.md"
 					}
 				}
-			}
-		}
-	},
-	"tight-gap": {
-		"variants": {
-			"ratio": "wide-left"
-		},
-		"slots": {
-			"primary": [
-				{
-					"kind": "text",
-					"tag": "h2",
-					"text": "Nine Bridges",
-					"styles": {
-						"base": {
-							"textStyle": {
-								"token": "text.h2"
-							}
-						}
-					}
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "The engineers start at the swing bridge an hour before dusk, when the river traffic thins and the old iron has cooled enough to listen to. They walk all nine crossings in one night, upstream to down, and write down every sound the bridges make."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "Most of what they hear is nothing. The point, the senior inspector says, is to know what nothing sounds like, so that the night something changes they will hear it at once."
-				}
-			],
-			"secondary": [
-				{
-					"component": "block.callout",
-					"props": {
-						"icon": "pencil",
-						"eyebrow": "From the writer",
-						"heading": "Why we walked at night",
-						"text": "The bridges are inspected after dark because that is when they are quiet enough to hear. We went along on four nights in October."
-					}
-				}
-			]
-		},
-		"overrides": {
+			},
 			"container": {
 				"base": {
-					"columnGap": "12px"
+					"var:primaryShare": 7
 				}
 			}
 		}
 	},
 	"nested-narrow": {
-		"variants": {
-			"ratio": "wide-left"
-		},
 		"slots": {
 			"primary": [
 				{
@@ -904,6 +717,221 @@
 					}
 				}
 			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"split-least": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "How an issue is made",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Each issue starts a year ahead with a single subject and a list of people who know it from the inside: a bridge keeper, a ferry captain, the night staff of a reading room. Writers spend a season with them before a word is drafted."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The pieces are edited in pairs, so every essay is read by a second writer before it reaches the editors, and every fact is checked against a source we can name."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.callout",
+					"props": {
+						"icon": "pencil",
+						"eyebrow": "Editor’s note",
+						"heading": "How we check a fact",
+						"text": "Every date, name and number in the Review is checked against a source we can name, by someone other than the writer. When we still get one wrong, the correction runs in the next issue."
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"split-most": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "How an issue is made",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Each issue starts a year ahead with a single subject and a list of people who know it from the inside: a bridge keeper, a ferry captain, the night staff of a reading room. Writers spend a season with them before a word is drafted."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The pieces are edited in pairs, so every essay is read by a second writer before it reaches the editors, and every fact is checked against a source we can name."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.callout",
+					"props": {
+						"icon": "pencil",
+						"eyebrow": "Editor’s note",
+						"heading": "How we check a fact",
+						"text": "Every date, name and number in the Review is checked against a source we can name, by someone other than the writer. When we still get one wrong, the correction runs in the next issue."
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"split-least-divider": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "How an issue is made",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Each issue starts a year ahead with a single subject and a list of people who know it from the inside: a bridge keeper, a ferry captain, the night staff of a reading room. Writers spend a season with them before a word is drafted."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The pieces are edited in pairs, so every essay is read by a second writer before it reaches the editors, and every fact is checked against a source we can name."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.callout",
+					"props": {
+						"icon": "pencil",
+						"eyebrow": "Editor’s note",
+						"heading": "How we check a fact",
+						"text": "Every date, name and number in the Review is checked against a source we can name, by someone other than the writer. When we still get one wrong, the correction runs in the next issue."
+					}
+				}
+			]
+		},
+		"variants": {
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"split-most-divider": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "How an issue is made",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Each issue starts a year ahead with a single subject and a list of people who know it from the inside: a bridge keeper, a ferry captain, the night staff of a reading room. Writers spend a season with them before a word is drafted."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The pieces are edited in pairs, so every essay is read by a second writer before it reaches the editors, and every fact is checked against a source we can name."
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.callout",
+					"props": {
+						"icon": "pencil",
+						"eyebrow": "Editor’s note",
+						"heading": "How we check a fact",
+						"text": "Every date, name and number in the Review is checked against a source we can name, by someone other than the writer. When we still get one wrong, the correction runs in the next issue."
+					}
+				}
+			]
+		},
+		"variants": {
+			"divider": "line"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"preset-wide-primary": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"preset-wide-secondary": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 4
+				}
+			}
 		}
 	}
 }

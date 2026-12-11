@@ -108,5 +108,119 @@
 			"eyebrow": "Subscribe",
 			"heading": ""
 		}
+	},
+	"picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four issues fanned out, the newest, Thresholds, on top"
+			}
+		}
+	},
+	"picture-media-end": {
+		"props": {
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four issues fanned out, the newest, Thresholds, on top"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	},
+	"split-least": {
+		"props": {
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four issues fanned out, the newest, Thresholds, on top"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four issues fanned out, the newest, Thresholds, on top"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"split-least-media-end": {
+		"props": {
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four issues fanned out, the newest, Thresholds, on top"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"split-most-media-end": {
+		"props": {
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four issues fanned out, the newest, Thresholds, on top"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"resized-parts": {
+		"props": {
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four issues fanned out, the newest, Thresholds, on top"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "60rem"
+				}
+			},
+			"content": {
+				"base": {
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": {
+						"token": "space.3xl"
+					}
+				}
+			}
+		}
 	}
 }

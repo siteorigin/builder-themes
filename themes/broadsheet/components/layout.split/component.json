@@ -31,11 +31,43 @@
 			"label": "Columns",
 			"styleControls": [
 				"maxWidth",
-				"gap",
 				"rowGap",
-				"columnGap",
 				"align"
-			]
+			],
+			"variables": {
+				"primaryShare": {
+					"css": "--split-share",
+					"kind": "number",
+					"label": "Primary width",
+					"description": "How many of twelve parts of the width Primary takes beside Secondary, once they sit side by side; Secondary takes the rest.",
+					"min": 3,
+					"max": 9,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide Secondary"
+						},
+						{
+							"value": 5,
+							"label": "Wider Secondary"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wider Primary"
+						},
+						{
+							"value": 8,
+							"label": "Wide Primary"
+						}
+					]
+				}
+			}
 		},
 		"primary": {
 			"nodeId": "primary",
@@ -64,6 +96,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Primary and Secondary",
+			"part": "container",
+			"variable": "primaryShare",
+			"between": [
+				"primary",
+				"secondary"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"slots": {
 		"primary": {
 			"label": "Primary",
@@ -75,28 +121,6 @@
 		}
 	},
 	"variantAxes": {
-		"ratio": {
-			"label": "Proportions",
-			"prop": "variant_ratio",
-			"default": "equal",
-			"options": {
-				"equal": {
-					"label": "Equal (1:1)"
-				},
-				"wide-left": {
-					"label": "Wide left (2:1)"
-				},
-				"wide-right": {
-					"label": "Wide right (1:2)"
-				},
-				"wider-left": {
-					"label": "Wider left (3:2)"
-				},
-				"wider-right": {
-					"label": "Wider right (2:3)"
-				}
-			}
-		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",

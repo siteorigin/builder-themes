@@ -50,56 +50,64 @@
 	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, plain && 'media--plain', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if !last && !plain}{@render picture()}{/if}
-	<div class="media__content">
-		{#if has(eyebrow) || has(heading)}
-			<div class="media__head">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-			</div>
-		{/if}
-		{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
-			<div class="media__copy">
-				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-				{#if has(points)}
-					<ul class={['media__points', so_o?.points]}>
-						{#each points as point (point.id)}
-							<li class="media__point">
-								<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"></span>
-								<span class="media__point-text" data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-							</li>
-						{/each}
-					</ul>
-				{/if}
-				{#if has(actionLabel) || has(linkLabel)}
-					<div class="media__actions">
-						{#if has(actionLabel)}
-							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-						{/if}
-						{#if has(linkLabel)}
-							<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
+	<div class={['media__container', so_o?.container]}>
+		{#if !last && !plain}{@render picture()}{/if}
+		<div class={['media__content', so_o?.content]}>
+			{#if has(eyebrow) || has(heading)}
+				<div class="media__head">
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+				</div>
+			{/if}
+			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
+				<div class="media__copy">
+					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+					{#if has(points)}
+						<ul class={['media__points', so_o?.points]}>
+							{#each points as point (point.id)}
+								<li class="media__point">
+									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"></span>
+									<span class="media__point-text" data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if has(actionLabel) || has(linkLabel)}
+						<div class="media__actions">
+							{#if has(actionLabel)}
+								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+							{/if}
+							{#if has(linkLabel)}
+								<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
+				</div>
+			{/if}
+		</div>
+		{#if last && !plain}{@render picture()}{/if}
 	</div>
-	{#if last && !plain}{@render picture()}{/if}
 </section>
 
 <style>
-	/* Below desktop: the picture and the words in one column, in the layout's order. */
+	/* A taller minimum height (the Section's handle) centres the picture and the words in it. */
 	.media {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: start;
-		row-gap: var(--so-space-xl);
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	/* Below desktop: the picture and the words in one column, in the layout's order. The split is how many of twelve
+	   parts the picture takes of what the gap leaves beside the words from desktop up: seven unless the owner drags it. */
+	.media__container {
+		--media-split: 7;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		row-gap: var(--so-space-xl);
 	}
 	.media:where(.media--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -240,18 +248,19 @@
 	}
 
 	/*
-	 * From desktop, the picture takes the wider column and the words the other, their top level with the picture's. With
-	 * no picture, the heading stands beside the text, points and actions.
+	 * From desktop, the picture takes the wider column and the words the other, their top level with the picture's: the
+	 * picture's share of what the gap leaves, seven of twelve by default, on whichever side the layout puts it. With no
+	 * picture, the heading stands beside the text, points and actions.
 	 */
 	@media (min-width: 1024px) {
-		.media:where(:not(.media--plain)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		.media__container:where(:not(.media--plain > *)) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--media-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
-		.media:where(.media--layout-media-end:not(.media--plain)) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		.media__container:where(.media--layout-media-end:not(.media--plain) > *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-space-2xl)) * var(--media-split) / 12));
 		}
-		.media__content:where(.media--plain > *):where(:has(> .media__head + .media__copy)) {
+		.media__content:where(.media--plain > * > *):where(:has(> .media__head + .media__copy)) {
 			grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--so-container-reading));
 			column-gap: var(--so-space-2xl);
 			align-items: start;

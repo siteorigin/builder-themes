@@ -1,12 +1,10 @@
 <script>
 	/**
 	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components. Its options (the proportions, tone, a divider between them and a Secondary that stays in view) are
-	 * modifier classes on the section for the theme to design. It keeps the contract and carries no design: redesign it
-	 * in the theme's own language.
+	 * components. Its options (tone, a divider between them and a Secondary that stays in view) are modifier classes on
+	 * the section; the proportions are the Columns' primaryShare, which the owner drags between the two on the canvas.
 	 */
 	let {
-		variant_ratio = 'equal',
 		variant_tone = 'default',
 		variant_divider = 'none',
 		variant_sticky = 'flow',
@@ -24,7 +22,6 @@
 	class={[
 		'split',
 		'so-section',
-		`split--ratio-${variant_ratio}`,
 		`split--tone-${variant_tone}`,
 		`split--divider-${variant_divider}`,
 		`split--sticky-${variant_sticky}`,
@@ -49,10 +46,10 @@
 
 <style>
 	/*
-	 * Broadsheet's split: two columns on one start edge in the proportions chosen, the whole held so its wide column
-	 * never runs past the article measure, so running text in either never runs long. In the unequal proportions the
-	 * narrow column has a role of its own: at the start (Wide right, Wider right) it is the rail for the section's title
-	 * or its facts, beside the article; at the end (Wide left, Wider left) it is the sidebar of notes after it. A column
+	 * Broadsheet's split: two columns on one start edge in the proportions chosen (Primary's share of twelve), the whole
+	 * held so its wide column never runs past the article measure, so running text in either never runs long. In the
+	 * unequal proportions the narrow column has a role of its own: at the start (a narrow Primary) it is the rail for the
+	 * section's title or its facts, beside the article; at the end (a wide Primary) it is the sidebar of notes after it. A column
 	 * rule stands in the gutter only when the author asks for one (Hairline between) and both columns hold something;
 	 * otherwise space parts them. On a phone they stack, Primary first, parted by space.
 	 */
@@ -90,7 +87,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Columns part. Its split is how many of twelve parts Primary takes of what the gap leaves, side by side: equal
+	   halves unless the owner drags it. */
 	.split__container {
+		--split-share: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
@@ -127,46 +127,20 @@
 
 	/*
 	 * From 42rem of room (a tablet's page, or a slot as wide) the columns stand side by side in their proportions,
-	 * mirrored for the other side. Each column is its share of the article measure wide, and the grid is only as wide as
-	 * the two columns and the gap between them, so the article never runs past its measure and the gutter is the gap set
-	 * (the author's own Column gap included): the tracks are flexible, so the grid takes the real gap off before it
-	 * shares out the rest. Where the room is narrower the columns give way together, in their proportions. What the
-	 * page has left over collects after Secondary, as a page's outer margin does.
+	 * mirrored for the other side. The wider column is the article measure wide and the other its share of that, and the
+	 * grid is only as wide as the two columns and the gap between them, so the article never runs past its measure.
+	 * Primary's track is its share of twelve of what the gap leaves (a percentage of the grid, which takes its width from
+	 * the two columns first) and Secondary takes the rest, so where the room is narrower the columns give way together,
+	 * in their proportions. What the page has left over collects after Secondary, as a page's outer margin does.
 	 */
 	@container split (min-width: 42rem) {
 		.split__container {
-			--split-pn: 1;
-			--split-sn: 1;
-			--split-wide: 1;
-			--split-p: 1fr;
-			--split-s: 1fr;
+			--split-pn: var(--split-share);
+			--split-sn: calc(12 - var(--split-share));
+			--split-wide: max(var(--split-pn), var(--split-sn));
 			inline-size: fit-content;
 			max-inline-size: 100%;
-			grid-template-columns: minmax(0, var(--split-p)) minmax(0, var(--split-s));
-		}
-		.split__container:where(.split--ratio-wide-left > *) {
-			--split-pn: 2;
-			--split-wide: 2;
-			--split-p: 2fr;
-		}
-		.split__container:where(.split--ratio-wide-right > *) {
-			--split-sn: 2;
-			--split-wide: 2;
-			--split-s: 2fr;
-		}
-		.split__container:where(.split--ratio-wider-left > *) {
-			--split-pn: 3;
-			--split-sn: 2;
-			--split-wide: 3;
-			--split-p: 3fr;
-			--split-s: 2fr;
-		}
-		.split__container:where(.split--ratio-wider-right > *) {
-			--split-pn: 2;
-			--split-sn: 3;
-			--split-wide: 3;
-			--split-p: 2fr;
-			--split-s: 3fr;
+			grid-template-columns: minmax(0, calc((100% - var(--split-gap)) * var(--split-share) / 12)) minmax(0, 1fr);
 		}
 		/* Each column asks for its share of the measure, which sets the grid's width; it never runs past its track. */
 		.split__primary {
@@ -192,8 +166,8 @@
 		}
 
 		/*
-		 * With a rule between them (and something on both sides), the columns keep their two tracks and the one gutter, the
-		 * author's own Column gap included, and the rule stands in the middle of it. The rule is drawn by a box hung off
+		 * With a rule between them (and something on both sides), the columns keep their two tracks and the one gutter, and
+		 * the rule stands in the middle of it. The rule is drawn by a box hung off
 		 * Secondary's start edge that takes the gutter's width from the Columns gap itself (an empty grid whose one gap is
 		 * inherited from the Columns), so it finds the middle of whatever gap is set; the box is moved half its own width
 		 * towards Secondary and the rule is its start edge.

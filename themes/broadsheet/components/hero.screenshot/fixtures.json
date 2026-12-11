@@ -37,5 +37,96 @@
 			"lead": "",
 			"caption": ""
 		}
+	},
+	"split-least": {
+		"props": {
+			"primaryLabel": "Open the archive",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			},
+			"secondaryLabel": "See the rates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			},
+			"image": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"primaryLabel": "Open the archive",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			},
+			"secondaryLabel": "See the rates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			},
+			"image": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"resized-parts": {
+		"props": {
+			"primaryLabel": "Open the archive",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			},
+			"secondaryLabel": "See the rates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rates"
+			},
+			"image": {
+				"assetId": "@media:issue-14",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "60rem"
+				}
+			},
+			"content": {
+				"base": {
+					"rowGap": {
+						"token": "space.sm"
+					}
+				}
+			}
+		}
 	}
 }

@@ -95,6 +95,6 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   pattern({ id: 'facts-and-note', name: 'Facts beside an editor’s note', description: 'Two columns: the publication’s facts on one side, an editor’s note on the other.', category: 'layout', tags: ['split', 'facts', 'callout', 'note', 'columns'] }, (b) => {
     const facts = b.place('block.facts');
     const note = b.place('block.callout');
-    return [b.place('layout.split', {}, { variant: { ratio: 'wide-right' }, slots: { primary: [facts], secondary: [note] } })];
+    return [b.place('layout.split', {}, { overrides: { container: { base: { 'var:primaryShare': 4 } } }, slots: { primary: [facts], secondary: [note] } })];
   })
 ];
