@@ -99,7 +99,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           b.place('blog.posts', {
             eyebrow: 'Selected projects',
             heading: 'Four films, four kinds of brief',
-            lead: 'Every project page holds the synopsis, our role and the credits, whether or not the film can be played where you are reading.',
+            lead: 'A ferry documentary, a pottery’s brand film, a market-stall spot and a self-initiated night study. Each page gives the synopsis, our role and the credits.',
             collection: PROJECTS,
             count: 4,
             columns: '2',
@@ -518,7 +518,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-18',
             draft: false,
             authors: [{ credit: 'Ines Duarte' }],
-            excerpt: 'A winter on the last passenger crossing of a small estuary, told from the deck: one deckhand, one thermos and the regulars who plan their week around the timetable.',
+            excerpt: 'A winter on an estuary’s last passenger crossing, told from the deck: one deckhand, one thermos, the regulars.',
             featuredImage: sampleRef('fc-ferry'),
             values: {
               client: 'Harbourline Ferries (fictional)',
@@ -577,7 +577,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             publishedAt: '2026-06-24',
             draft: false,
             authors: [{ credit: 'Kofi Mensah' }],
-            excerpt: 'A thirty-second and a fifteen-second spot for a harbour co-operative’s market stall, shot at sunrise and cut for a stall screen and a local cinema.',
+            excerpt: '30- and 15-second spots for a harbour co-operative’s market stall, shot at sunrise for a stall screen and a local cinema.',
             featuredImage: sampleRef('fc-tidewater'),
             values: {
               client: 'Tidewater Fish Co-op (fictional)',

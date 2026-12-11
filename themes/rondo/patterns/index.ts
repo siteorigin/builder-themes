@@ -45,7 +45,7 @@ export const RONDO_PATTERNS: Pattern[] = [
     b.place('blog.posts', { heading: 'Selected work', eyebrow: 'Work', count: 6 }, { variant: { layout: 'text' } }),
     b.place('cta.banner', ctaLinks, muted)
   ]),
-  pattern({ id: 'selected-work-grid', name: 'Selected work grid', description: 'The latest projects as covers, the second column stepped down.', category: 'content', tags: ['work', 'projects', 'portfolio', 'grid', 'covers'] }, (b) => [
+  pattern({ id: 'selected-work-grid', name: 'Selected work grid', description: 'The latest projects under a heavy rule, each numbered and titled above its cover, the covers stepping down a row at a time.', category: 'content', tags: ['work', 'projects', 'portfolio', 'grid', 'covers'] }, (b) => [
     b.place('blog.posts', { heading: 'Selected work', eyebrow: 'Work', count: 4 }, { variant: { layout: 'grid' } })
   ]),
   pattern({ id: 'questions-and-call', name: 'Questions and a call to action', description: 'The questions people ask, then a band for the ones that are left.', category: 'content', tags: ['faq', 'questions', 'cta'] }, (b) => [

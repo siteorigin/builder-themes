@@ -194,7 +194,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         b.place('blog.posts', {
           eyebrow: 'Selected celebrations',
           heading: 'Three days, written up',
-          lead: 'These are examples, written to show how a celebration page reads. Replace them with your own days.',
+          lead: 'Example celebrations: a supper in a walled orchard, a town hall wedding and an elopement on a coastal headland.',
           collection: CELEBRATIONS,
           count: 3,
           columns: '3',
@@ -517,7 +517,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-18',
             draft: false,
             authors: [{ credit: 'Elodie Marsh' }],
-            excerpt: 'Example celebration. One long table in a walled orchard, a supper cooked by the host family’s friend and no top table at all.',
+            excerpt: 'One long table in a walled orchard, a supper cooked by the host family’s friend and no top table at all.',
             featuredImage: sampleRef('gd-orchard'),
             values: {
               setting: 'A walled orchard, set for one long table',
@@ -547,7 +547,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             publishedAt: '2026-06-06',
             draft: false,
             authors: [{ credit: 'Elodie Marsh' }],
-            excerpt: 'Example celebration. A civil ceremony in a council hall, dressed in plum and cream, with a paper suite designed to match.',
+            excerpt: 'A civil ceremony in a council hall, dressed in plum and cream, with a paper suite designed to match.',
             featuredImage: sampleRef('gd-townhall'),
             values: {
               setting: 'A council hall with a wooden floor and tall windows',
@@ -577,7 +577,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             publishedAt: '2026-04-11',
             draft: false,
             authors: [{ credit: 'Elodie Marsh' }],
-            excerpt: 'Example celebration. Two people, two witnesses and a driftwood arch on a headland, with the tide table on the run sheet.',
+            excerpt: 'Two people, two witnesses and a driftwood arch on a headland, with the tide table on the run sheet.',
             featuredImage: sampleRef('gd-coast'),
             values: {
               setting: 'A grassy headland above a shingle beach',

@@ -1,14 +1,19 @@
 <script>
 	/**
-	 * Selected work: the newest entries of a collection as tiles with no card chrome, 4:3 covers over a mono meta line
-	 * and a display-size title, the second column stepped down the page. Featured first runs the newest entry large
-	 * across the columns; Text only is a numbered, ruled project index (mono number, display title, mono meta at the
-	 * end, an arrow) with no thumbnails. The Builder fills `items` from the collection, category, tag and count chosen
-	 * (Full post aside: a placed list carries each entry's excerpt, not its text); the component only draws them. Every
-	 * tile and row is one link, its title stretched over it: one tab stop, the keyboard's ring round the whole tile, and
-	 * the title underlined while a pointer is anywhere over it. A pictured tile with no Read more ends its title with a
-	 * quiet arrow, so a finger knows it is a link before touching it; the index rows have their own. Entries with no
-	 * covers at all are drawn as the index whatever the layout, so a site without pictures lists its work deliberately.
+	 * Selected work: the newest entries of a collection, introduced by their words before their pictures. A 2 px ink rule
+	 * opens the list; each tile reads a head line (its mono index, its labels, and the cue that it opens), its title in
+	 * display type, its one-line premise, and then its cover. Across a row the head lines, titles and premises share
+	 * their lines and only the covers step down, the drop changing sides from row to row, so the step is a move on the
+	 * grid rather than a ragged edge. A last row with fewer entries than columns is composed rather than left with a
+	 * hole: a pair takes half the width each, a single entry sets its words beside a cover one tile wide. The first
+	 * entry's index sits on the accent tile: the place to start. Featured first runs the newest entry large across the
+	 * columns, its cover beside its words; the side by side layouts set the words beside the cover; Text only is a
+	 * numbered, ruled project index (mono number, display title, mono meta at the end, an arrow) with no thumbnails. The
+	 * Builder fills `items` from the collection, category, tag and count chosen (Full post aside: a placed list carries
+	 * each entry's excerpt, not its text); the component only draws them. Every tile and row is one link, its title
+	 * stretched over it: one tab stop, the keyboard's ring round the whole tile, and the title underlined while a pointer
+	 * is anywhere over it. Entries with no covers at all are drawn as the index whatever the layout, so a site without
+	 * pictures lists its work deliberately.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -51,7 +56,7 @@
 	const BESIDE = ['image-left', 'image-right', 'alternating'];
 	/** How wide each picture is shown, for the browser to pick its file by. */
 	const SIZES = {
-		lead: '(min-width: 768px) 50vw, 100vw',
+		lead: '(min-width: 768px) 60vw, 100vw',
 		column: '(min-width: 768px) 720px, 100vw',
 		side: '(min-width: 768px) 40vw, 100vw',
 		2: '(min-width: 768px) 50vw, 100vw',
@@ -83,9 +88,9 @@
 	);
 	const shape = $derived(Object.hasOwn(SHAPES, layout) ? (SHAPE_CHOICES.includes(imageShape) ? imageShape : SHAPES[layout]) : '');
 	const more = $derived(showReadMore && has(readMoreLabel));
-	/** A pictured tile says it is a link with an arrow after its title, unless Read more already says so. */
-	const arrow = $derived(pictured && !more);
 	const sizes = (first) => (first ? SIZES.lead : beside ? SIZES.side : layout === 'standard' ? SIZES.column : SIZES[across]);
+	/** The tile's index, in the marker face: 01, 02 … */
+	const ordinal = (index) => String(index + 1).padStart(2, '0');
 </script>
 
 {#snippet labels(item)}
@@ -101,7 +106,7 @@
 {/snippet}
 
 <section
-	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--opening-${variant_opening}`, `posts--layout-${layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
+	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--opening-${variant_opening}`, `posts--layout-${layout}`, more && 'posts--more', shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -122,7 +127,7 @@
 					{@const first = layout === 'featured' && index === 0}
 					{@const image = pictured && has(item.image)}
 					{@const meta = (showCategories && has(item.category)) || (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
-					<li class={['posts__item', first && 'posts__item--lead']}>
+					<li class={['posts__item', first && 'posts__item--lead', pictured && !image && 'posts__item--bare']}>
 						<article
 							class={[
 								'posts__card',
@@ -134,20 +139,32 @@
 								so_o?.card
 							]}
 						>
-							{#if image}
-								<div class="posts__media">
-									<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
+							{#if pictured}
+								<!-- A tile reads its labels, its title and its premise before its picture, in that order here too. -->
+								<div class={['posts__body', so_o?.cardBody]}>
+									<div class="posts__head">
+										<span class="posts__index" aria-hidden="true">{ordinal(index)}</span>
+										{#if meta}<div class="posts__labels">{@render labels(item)}</div>{/if}
+										<span class="posts__go" aria-hidden="true">{#if more}<span class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</span>{/if}<span class="posts__arrow"></span></span>
+									</div>
+									<svelte:element this={titleLevel} class="posts__title-heading"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
+									{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
 								</div>
+								{#if image}
+									<div class="posts__media">
+										<SoImage image={item.image} sizes={sizes(first)} class={['posts__image', so_o?.cardImage]} />
+									</div>
+								{/if}
+							{:else}
+								<!-- An index row reads title, text, then labels, in that order here too. -->
+								<div class={['posts__body', so_o?.cardBody]}>
+									<svelte:element this={titleLevel} class="posts__title-heading"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
+									{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+									{@render labels(item)}
+									{#if more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
+								</div>
+								<span class="posts__cue" aria-hidden="true"></span>
 							{/if}
-							<div class={['posts__body', so_o?.cardBody]}>
-								<!-- A tile reads its labels over its title; an index row reads title, text, then labels, in that order here too. -->
-								{#if pictured}{@render labels(item)}{/if}
-								<svelte:element this={titleLevel} class="posts__title-heading"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}{#if arrow}{'\u2060'}<span class="posts__arrow" aria-hidden="true"></span>{/if}</SoLink></svelte:element>
-								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if !pictured}{@render labels(item)}{/if}
-								{#if more}<span class={['posts__more', so_o?.cardReadMore]} aria-hidden="true">{readMoreLabel}</span>{/if}
-							</div>
-							{#if !pictured}<span class="posts__cue" aria-hidden="true"></span>{/if}
 						</article>
 					</li>
 				{/each}
@@ -239,14 +256,19 @@
 	}
 
 	/*
-	 * One column of entries. Standard and the side by side layouts rule each entry off from the next with a hairline;
-	 * Grid, Masonry and Featured first lay the tiles in columns (below) and Text only is the numbered index.
+	 * One column of entries, opened by a heavy ink rule (BRIEF.md: heavy rules open lists). Standard and the side by side
+	 * layouts rule each entry off from the next with a hairline; Grid, Masonry and Featured first lay the tiles in
+	 * columns (below), Featured first's large entry carrying the opening rule itself; Text only is the numbered index.
 	 */
 	.posts__list {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
 		counter-reset: posts;
+	}
+	:where(.posts:not(.posts--layout-text, .posts--layout-featured)) .posts__list {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 2px solid currentColor;
 	}
 	:where(.posts--layout-standard) .posts__list {
 		max-width: var(--so-container-reading);
@@ -260,7 +282,7 @@
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-lg);
 	}
 	.posts__body {
 		display: flex;
@@ -305,37 +327,71 @@
 		aspect-ratio: auto;
 	}
 
-	/* Grid and Featured first: tiles in even columns, one on phones, two from 640px, three (or two, or four) from 944px. */
-	:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		column-gap: var(--so-grid-gutter);
-		row-gap: var(--so-space-2xl);
+	/*
+	 * A pictured tile's words: the head line, the title and the premise, one column, grouped tight (a step of space
+	 * between the head and the title, less between the title and the premise), the picture a larger step below.
+	 */
+	:where(.posts:not(.posts--layout-text)) .posts__body {
+		display: flex;
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: stretch;
+		gap: 0;
 	}
-	/* Masonry: columns of tiles of their own heights, filled down one column and then the next. */
-	:where(.posts--layout-masonry) .posts__list {
-		display: block;
-		column-count: 1;
-		column-gap: var(--so-grid-gutter);
+	/* The head line: the index, the labels as written, and the cue that the tile opens, pushed to the line's end. */
+	.posts__head {
+		display: flex;
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
+		min-width: 0;
 	}
-	:where(.posts--layout-masonry) .posts__item {
-		break-inside: avoid;
-		margin-block-end: var(--so-space-2xl);
+	.posts__index {
+		flex: none;
+		padding-inline: 0.45em;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: 1.8;
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-variant-numeric: tabular-nums;
+		box-shadow: inset 0 0 0 1px currentColor;
 	}
-	/* Featured first: the newest entry large across every column, its picture beside its text where there is room. */
-	.posts__item--lead {
-		grid-column: 1 / -1;
-		padding-block-start: var(--so-space-xl);
-		border-block-start: 2px solid currentColor;
+	/* The first entry's index is the one mark: an accent tile with ink on it, where the reading starts. */
+	.posts__index:where(.posts__item:first-child *) {
+		background: var(--so-color-accent);
+		color: var(--so-color-inverse);
+		box-shadow: none;
 	}
-	.posts__card--lead {
-		gap: var(--so-space-xl);
+	.posts__labels {
+		flex: 1 1 auto;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	/* The cue's words wrap within a bounded width rather than pushing the labels off the line; the arrow keeps its place. */
+	.posts__go {
+		flex: 0 1 auto;
+		max-inline-size: 12em;
+		display: inline-flex;
+		align-items: baseline;
+		text-align: end;
+		gap: var(--so-space-2xs);
+		margin-inline-start: auto;
+		padding-inline-start: var(--so-space-sm);
+		color: var(--so-color-brand);
+	}
+	:where(.posts--tone-inverse) .posts__go {
+		color: var(--so-color-accent);
+	}
+	:where(.posts:not(.posts--layout-text)) .posts__text {
+		margin-block-start: var(--so-space-xs);
 	}
 
-	/* The meta line: category, then date and author, in the marker face, above the title. */
+	/* The meta line: category, then date and author, in the marker face. */
 	.posts__category,
 	.posts__meta {
-		order: -1;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -346,9 +402,9 @@
 	.posts__category {
 		color: var(--so-color-brand);
 	}
-	/* On a pictured tile the category is a short line of words in the small text style, as written, so a long list of
-	   them ("Email and lifecycle, Search and content") reads as a phrase rather than a shouted code; the index keeps the
-	   marker face. */
+	/* On a pictured tile the category is a short line of words in the small text style, as written and in the quiet
+	   text colour, so a long list of them ("Email and lifecycle, Search and content") reads as a phrase rather than a
+	   shouted code and the brand colour is left to the cue; the index keeps the marker face. */
 	:where(.posts:not(.posts--layout-text)) .posts__category {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -356,6 +412,7 @@
 		font-weight: var(--so-text-button-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: none;
+		color: var(--so-color-muted);
 	}
 	.posts__meta {
 		display: flex;
@@ -376,6 +433,13 @@
 		text-transform: none;
 		text-wrap: balance;
 	}
+	:where(.posts:not(.posts--layout-text)) .posts__title-heading {
+		flex: none;
+	}
+	.posts__title-heading:where(.posts__head + *) {
+		margin-block-start: var(--so-space-sm);
+	}
+	/* A tile's title: display type, a step under the section's heading, larger on a phone, where the tile has the width. */
 	:where(.posts__card) :global(.posts__title) {
 		font-family: var(--so-text-h2-family);
 		font-size: calc(var(--so-text-h2-size) * 0.72);
@@ -385,28 +449,27 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 		overflow-wrap: break-word;
+		word-break: auto-phrase;
 	}
-	/* The tile's arrow: a quiet mark in the brand colour after the title's last word (held to it by a word joiner), never
-	   underlined with it, pointing the way the page reads. */
+	:where(.posts:not(.posts--layout-text) .posts__card) :global(.posts__title) {
+		font-size: calc(var(--so-text-h2-size) * 0.88);
+	}
+	/* The cue: the Read more words when there are any, and an arrow pointing the way the page reads. */
 	.posts__arrow {
+		flex: none;
 		display: inline-block;
-		margin-inline-start: 0.3em;
-		font-size: 0.8em;
+		/* The glyph sits high on the line; set it on the optical middle of the cue's words. */
+		position: relative;
+		inset-block-start: 0.14em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
 		line-height: 1;
-		color: var(--so-color-brand);
 	}
 	.posts__arrow::before {
 		content: '→';
 	}
 	.posts__arrow:where(:dir(rtl))::before {
 		content: '←';
-	}
-	:where(.posts--tone-inverse) .posts__arrow {
-		color: var(--so-color-accent);
-	}
-	/* The featured entry's title is a step up from the tiles', and a step below the page's own heading. */
-	:where(.posts__card--lead) :global(.posts__title) {
-		font-size: var(--so-text-h2-size);
 	}
 	.posts__text {
 		flex: 1 0 100%;
@@ -420,13 +483,23 @@
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
+	.posts__more:where(.posts__go *) {
+		flex: 0 1 auto;
+		min-width: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: inherit;
+		text-decoration: none;
+	}
 
 	:where(.posts--tone-inverse) .posts__category,
 	:where(.posts--tone-inverse) .posts__more {
 		color: var(--so-color-accent);
 	}
 	:where(.posts--tone-inverse) .posts__meta,
-	:where(.posts--tone-inverse) .posts__text {
+	:where(.posts--tone-inverse) .posts__text,
+	:where(.posts--tone-inverse:not(.posts--layout-text)) .posts__category {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
@@ -510,6 +583,16 @@
 		order: 3;
 	}
 
+	/* Where there is no pointer to hover with and the cue is an arrow alone, the title carries a quiet underline at rest,
+	   so a finger knows the words are the way in. */
+	@media (hover: none) {
+		:where(.posts:not(.posts--layout-text, .posts--more) .posts__card) :global(a.posts__title) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+			text-underline-offset: 0.14em;
+		}
+	}
 	/* Under a mouse the whole tile is the link, so the title underlines wherever the pointer is over it. */
 	@media (hover: hover) {
 		:where(.posts__card:hover) :global(a.posts__title) {
@@ -536,7 +619,7 @@
 			translate: calc(var(--so-space-xs) * -1) 0;
 		}
 	}
-	/* The keyboard sends the row's arrow on too. */
+	/* The keyboard sends the cue on too. */
 	@media (prefers-reduced-motion: no-preference) {
 		:where(.posts__card:has(a:focus-visible)) .posts__arrow {
 			translate: var(--so-space-2xs) 0;
@@ -553,23 +636,95 @@
 	}
 
 	/*
+	 * Grid and Featured first lay their tiles on twelve tracks (a tile spans six, four or three of them), and each tile is
+	 * a subgrid of two of the list's rows: its words, which start level with every other tile's in the row and keep
+	 * together however its labels or title wrap, and its cover, which starts on one line with the row's other covers
+	 * (or a step below it). The rows keep no gap of their own; the space between one row of tiles and the next is the
+	 * tile's end margin (the list hands the last row's back).
+	 */
+	:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: var(--so-grid-gutter);
+		row-gap: 0;
+		margin-block-end: calc(var(--so-space-2xl) * -1);
+	}
+	.posts__item:where(.posts--layout-grid *, .posts--layout-featured *):where(:not(.posts__item--lead)) {
+		grid-column: span 12;
+		grid-row: span 2;
+		display: grid;
+		grid-template-columns: subgrid;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.posts__card:where(.posts--layout-grid *, .posts--layout-featured *):where(:not(.posts__card--lead)) {
+		grid-column: 1 / -1;
+		grid-row: 1 / -1;
+		/* A plain column instead where its row has no other cover to share a line with (below). */
+		display: var(--posts-card-display, grid);
+		flex-direction: column;
+		grid-template-columns: subgrid;
+		grid-template-rows: subgrid;
+		row-gap: 0;
+	}
+	.posts__body:where(.posts--layout-grid *, .posts--layout-featured *):where(:not(.posts__card--lead *)) {
+		grid-column: var(--posts-words, 1 / -1);
+		grid-row: 1;
+	}
+	/* The cover: a step of space under the words, a further step down where the tile is a stepped one (below). */
+	.posts__media:where(.posts--layout-grid *, .posts--layout-featured *):where(:not(.posts__card--lead *)) {
+		grid-column: var(--posts-cover, 1 / -1);
+		grid-row: var(--posts-cover-rows, 2);
+		margin-block-start: var(--posts-alone-drop, var(--posts-cover-drop, var(--so-space-lg)));
+	}
+	/* A tile with no cover keeps its words on the row's line and ends there, so its link and focus ring end with them. */
+	.posts__card:where(.posts__item--bare *) {
+		grid-row: 1;
+		align-self: start;
+		display: block;
+		min-height: 44px;
+	}
+	/* Masonry: columns of tiles of their own heights, filled down one column and then the next. */
+	:where(.posts--layout-masonry) .posts__list {
+		display: block;
+		column-count: 1;
+		column-gap: var(--so-grid-gutter);
+	}
+	:where(.posts--layout-masonry) .posts__item {
+		break-inside: avoid;
+		margin-block-end: var(--so-space-2xl);
+	}
+	/* Featured first: the newest entry large across every column under the heavy rule, its picture beside its words. */
+	.posts__item--lead {
+		grid-column: 1 / -1;
+		margin-block-end: var(--so-space-2xl);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 2px solid currentColor;
+	}
+	.posts__card--lead {
+		gap: var(--so-space-lg);
+	}
+	/* The featured entry's title is a step up from the tiles', and a step below the page's own heading. */
+	:where(.posts__card--lead) :global(.posts__title) {
+		font-size: var(--so-text-h2-size);
+	}
+
+	/*
 	 * Measured against the section's own width, at the widths a section across the page has on a 768 (whatever the
-	 * page's side gutter), 1024 and 1280 px screen. Below the first, every layout is one column, each picture above its text. In pixels, as the index's
-	 * breakpoints are: the widest is the content width itself, which a larger default text size never reaches in rem.
+	 * page's side gutter), 1024 and 1280 px screen. Below the first, every layout is one column, each tile's words above
+	 * its picture. In pixels, as the index's breakpoints are: the widest is the content width itself, which a larger
+	 * default text size never reaches in rem.
 	 */
 	@container posts (min-width: 640px) {
-		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		:where(.posts:not(.posts--layout-text) .posts__card) :global(.posts__title) {
+			font-size: calc(var(--so-text-h2-size) * 0.72);
+		}
+		:where(.posts__card--lead) :global(.posts__title) {
+			font-size: var(--so-text-h2-size);
 		}
 		:where(.posts--layout-masonry) .posts__list {
 			column-count: 2;
-		}
-		/* The second column steps down the page. */
-		.posts__item:where(.posts--layout-grid .posts__list > :nth-child(even)) {
-			margin-block-start: var(--so-space-3xl);
-		}
-		.posts__item:where(.posts--layout-featured .posts__list > :nth-child(odd):not(.posts__item--lead)) {
-			margin-block-start: var(--so-space-3xl);
 		}
 		/* The picture beside the text, on the reading side unless the layout says otherwise. */
 		.posts__card--side {
@@ -577,6 +732,12 @@
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 			align-items: start;
 			gap: var(--so-space-xl);
+		}
+		:where(.posts__card--side) .posts__media {
+			grid-area: 1 / 1;
+		}
+		:where(.posts__card--side) .posts__body {
+			grid-area: 1 / 2;
 		}
 		/* Image left and Image right keep their side of the screen whichever way the text runs; Alternating starts where reading starts. */
 		.posts__card--flip,
@@ -594,12 +755,18 @@
 		:where(.posts--layout-image-left .posts__card--side:dir(rtl)) .posts__body {
 			grid-area: 1 / 1;
 		}
-		/* Featured first: the picture takes seven columns of twelve and the copy sits at its foot, one step in. */
+		/* Featured first: the picture takes seven columns of twelve and the words start level with its top, one step in. */
 		.posts__card--split {
 			display: grid;
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			align-items: end;
+			align-items: start;
 			gap: var(--so-grid-gutter);
+		}
+		:where(.posts__card--split) .posts__media {
+			grid-area: 1 / 1;
+		}
+		:where(.posts__card--split) .posts__body {
+			grid-area: 1 / 2;
 		}
 		/*
 		 * Text only: number, body and arrow side by side on one row, the title, the excerpt and then the labels down the
@@ -626,7 +793,48 @@
 			align-items: start;
 		}
 	}
+
+	/*
+	 * The columns, each width range drawing one count of them, the stepped covers dropping by a step that suits the
+	 * width (a short one where two tiles share the row, so no cover drifts from its words). Two across (a tablet, or a
+	 * list of two columns at any width): six tracks a tile, the cover stepping down on the right of the first row and
+	 * the left of the next. Three across: four tracks a tile, the middle cover of each row a step down. Four across, once the section is wide enough
+	 * for four tiles of a readable measure: three tracks a tile, the covers of the even tiles stepping down in one row
+	 * and of the odd ones in the next. A short last row is composed rather than left with a hole: two or three tiles
+	 * share its width; a tile alone sets its words across the start tracks beside a cover one tile wide, level with the
+	 * words' top. Featured first counts its tiles from the second entry.
+	 */
+	@container posts (min-width: 640px) and (max-width: 943.98px) {
+		/* A row of two whose other tile has no cover: the cover follows its own words. */
+		.posts__item:where(.posts--layout-grid .posts__list > :nth-child(2n + 1):has(+ .posts__item--bare), .posts--layout-grid .posts__list > .posts__item--bare:nth-child(2n + 1) + *),
+		.posts__item:where(.posts--layout-featured .posts__list > :nth-child(2n + 2):has(+ .posts__item--bare), .posts--layout-featured .posts__list > .posts__item--bare:nth-child(2n + 2) + *) {
+			--posts-card-display: flex;
+		}
+		.posts__item:where(.posts--layout-grid .posts__list > :not(.posts__item--lead)) {
+			grid-column: span 6;
+		}
+		.posts__item:where(.posts--layout-featured .posts__list > :not(.posts__item--lead)) {
+			grid-column: span 6;
+		}
+		.posts__item:where(.posts--layout-grid .posts__list > :is(:nth-child(4n + 2), :nth-child(4n + 3))),
+		.posts__item:where(.posts--layout-featured .posts__list > :is(:nth-child(4n + 3), :nth-child(4n + 4))) {
+			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-xl));
+		}
+		.posts__item:where(.posts--layout-grid .posts__list > :nth-child(2n + 1):last-child),
+		.posts__item:where(.posts--layout-featured .posts__list > :nth-child(2n + 2):last-child) {
+			grid-column: 1 / -1;
+			--posts-words: 1 / 7;
+			--posts-cover: 7 / -1;
+			--posts-cover-rows: 1 / -1;
+			--posts-alone-drop: 0;
+		}
+	}
 	@container posts (min-width: 944px) {
+		/* A row of two whose other tile has no cover: the cover follows its own words. */
+		.posts__item:where(.posts--layout-grid .posts__list--columns-2 > :nth-child(2n + 1):has(+ .posts__item--bare), .posts--layout-grid .posts__list--columns-2 > .posts__item--bare:nth-child(2n + 1) + *),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-2 > :nth-child(2n + 2):has(+ .posts__item--bare), .posts--layout-featured .posts__list--columns-2 > .posts__item--bare:nth-child(2n + 2) + *) {
+			--posts-card-display: flex;
+		}
 		/* Text only: the labels, when the row has any, take a narrow rail at the body's end, beside the title, once the
 		   title and excerpt keep a full measure beside it. */
 		:where(.posts--layout-text .posts__card--meta) .posts__body {
@@ -653,49 +861,142 @@
 		:where(.posts--layout-text .posts__card--meta) .posts__more {
 			grid-column: 1;
 		}
-		:where(.posts--layout-grid, .posts--layout-featured) .posts__list:where(:not(.posts__list--columns-2)) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-		}
 		:where(.posts--layout-masonry) .posts__list:where(:not(.posts__list--columns-2)) {
 			column-count: 3;
 		}
-		/* Three columns: only the middle one steps down, so the outer two keep a common top. */
-		.posts__item:where(.posts--layout-grid .posts__list:not(.posts__list--columns-2, .posts__list--columns-4) > :nth-child(even)) {
-			margin-block-start: 0;
+		.posts__item:where(.posts--layout-grid .posts__list--columns-2 > :not(.posts__item--lead)) {
+			grid-column: span 6;
 		}
-		.posts__item:where(.posts--layout-grid .posts__list:not(.posts__list--columns-2, .posts__list--columns-4) > :nth-child(3n + 2)) {
-			margin-block-start: var(--so-space-3xl);
+		.posts__item:where(.posts--layout-featured .posts__list--columns-2 > :not(.posts__item--lead)) {
+			grid-column: span 6;
 		}
-		.posts__item:where(.posts--layout-featured .posts__list:not(.posts__list--columns-2, .posts__list--columns-4) > :not(.posts__item--lead)) {
-			margin-block-start: 0;
+		.posts__item:where(.posts--layout-grid .posts__list--columns-2 > :is(:nth-child(4n + 2), :nth-child(4n + 3))),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-2 > :is(:nth-child(4n + 3), :nth-child(4n + 4))) {
+			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-xl));
 		}
-		.posts__item:where(.posts--layout-featured .posts__list:not(.posts__list--columns-2, .posts__list--columns-4) > :nth-child(3n):not(.posts__item--lead)) {
-			margin-block-start: var(--so-space-3xl);
+		.posts__item:where(.posts--layout-grid .posts__list--columns-2 > :nth-child(2n + 1):last-child),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-2 > :nth-child(2n + 2):last-child) {
+			grid-column: 1 / -1;
+			--posts-words: 1 / 7;
+			--posts-cover: 7 / -1;
+			--posts-cover-rows: 1 / -1;
+			--posts-alone-drop: 0;
 		}
 	}
-	@container posts (min-width: 1200px) {
-		:where(.posts--layout-grid, .posts--layout-featured) .posts__list:where(.posts__list--columns-4) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+	@container posts (min-width: 944px) and (max-width: 1099.98px) {
+		/* A row of two whose other tile has no cover: the cover follows its own words. */
+		.posts__item:where(.posts--layout-grid :is(.posts__list--columns-3, .posts__list--columns-4) > :nth-child(3n + 1):nth-last-child(2):has(+ .posts__item--bare), .posts--layout-grid :is(.posts__list--columns-3, .posts__list--columns-4) > .posts__item--bare:nth-child(3n + 1):nth-last-child(2) + *),
+		.posts__item:where(.posts--layout-featured :is(.posts__list--columns-3, .posts__list--columns-4) > :nth-child(3n + 2):nth-last-child(2):has(+ .posts__item--bare), .posts--layout-featured :is(.posts__list--columns-3, .posts__list--columns-4) > .posts__item--bare:nth-child(3n + 2):nth-last-child(2) + *) {
+			--posts-card-display: flex;
+		}
+		.posts__item:where(.posts--layout-grid :is(.posts__list--columns-3, .posts__list--columns-4) > :not(.posts__item--lead)) {
+			grid-column: span 4;
+		}
+		.posts__item:where(.posts--layout-featured :is(.posts__list--columns-3, .posts__list--columns-4) > :not(.posts__item--lead)) {
+			grid-column: span 4;
+		}
+		.posts__item:where(.posts--layout-grid :is(.posts__list--columns-3, .posts__list--columns-4) > :is(:nth-child(3n + 2))),
+		.posts__item:where(.posts--layout-featured :is(.posts__list--columns-3, .posts__list--columns-4) > :is(:nth-child(3n + 3))) {
+			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-2xl));
+		}
+		.posts__item:where(.posts--layout-grid :is(.posts__list--columns-3, .posts__list--columns-4) > :is(:nth-child(3n + 1):nth-last-child(2), :nth-child(3n + 2):nth-last-child(1))),
+		.posts__item:where(.posts--layout-featured :is(.posts__list--columns-3, .posts__list--columns-4) > :is(:nth-child(3n + 2):nth-last-child(2), :nth-child(3n + 3):nth-last-child(1))) {
+			grid-column: span 6;
+		}
+		.posts__item:where(.posts--layout-grid :is(.posts__list--columns-3, .posts__list--columns-4) > :nth-child(3n + 1):last-child),
+		.posts__item:where(.posts--layout-featured :is(.posts__list--columns-3, .posts__list--columns-4) > :nth-child(3n + 2):last-child) {
+			grid-column: 1 / -1;
+			--posts-words: 1 / 9;
+			--posts-cover: 9 / -1;
+			--posts-cover-rows: 1 / -1;
+			--posts-alone-drop: 0;
+		}
+	}
+	@container posts (min-width: 1100px) {
+		/* A row of two whose other tile has no cover: the cover follows its own words. */
+		.posts__item:where(.posts--layout-grid .posts__list--columns-3 > :nth-child(3n + 1):nth-last-child(2):has(+ .posts__item--bare), .posts--layout-grid .posts__list--columns-3 > .posts__item--bare:nth-child(3n + 1):nth-last-child(2) + *),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-3 > :nth-child(3n + 2):nth-last-child(2):has(+ .posts__item--bare), .posts--layout-featured .posts__list--columns-3 > .posts__item--bare:nth-child(3n + 2):nth-last-child(2) + *) {
+			--posts-card-display: flex;
+		}
+		/* A row of two whose other tile has no cover: the cover follows its own words. */
+		.posts__item:where(.posts--layout-grid .posts__list--columns-4 > :nth-child(4n + 1):nth-last-child(2):has(+ .posts__item--bare), .posts--layout-grid .posts__list--columns-4 > .posts__item--bare:nth-child(4n + 1):nth-last-child(2) + *),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-4 > :nth-child(4n + 2):nth-last-child(2):has(+ .posts__item--bare), .posts--layout-featured .posts__list--columns-4 > .posts__item--bare:nth-child(4n + 2):nth-last-child(2) + *) {
+			--posts-card-display: flex;
 		}
 		:where(.posts--layout-masonry) .posts__list:where(.posts__list--columns-4) {
 			column-count: 4;
 		}
-		.posts__item:where(.posts--layout-grid .posts__list--columns-4 > :nth-child(even)) {
-			margin-block-start: var(--so-space-3xl);
+		/* A quarter-width tile's title a step smaller, so a two-line title stays two lines. */
+		:where(.posts__list--columns-4 .posts__card:not(.posts__card--lead)) :global(.posts__title) {
+			font-size: calc(var(--so-text-h2-size) * 0.58);
+		}
+		.posts__item:where(.posts--layout-grid .posts__list--columns-3 > :not(.posts__item--lead)) {
+			grid-column: span 4;
+		}
+		.posts__item:where(.posts--layout-featured .posts__list--columns-3 > :not(.posts__item--lead)) {
+			grid-column: span 4;
+		}
+		.posts__item:where(.posts--layout-grid .posts__list--columns-3 > :is(:nth-child(3n + 2))),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-3 > :is(:nth-child(3n + 3))) {
+			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-2xl));
+		}
+		.posts__item:where(.posts--layout-grid .posts__list--columns-3 > :is(:nth-child(3n + 1):nth-last-child(2), :nth-child(3n + 2):nth-last-child(1))),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-3 > :is(:nth-child(3n + 2):nth-last-child(2), :nth-child(3n + 3):nth-last-child(1))) {
+			grid-column: span 6;
+		}
+		.posts__item:where(.posts--layout-grid .posts__list--columns-3 > :nth-child(3n + 1):last-child),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-3 > :nth-child(3n + 2):last-child) {
+			grid-column: 1 / -1;
+			--posts-words: 1 / 9;
+			--posts-cover: 9 / -1;
+			--posts-cover-rows: 1 / -1;
+			--posts-alone-drop: 0;
+		}
+		.posts__item:where(.posts--layout-grid .posts__list--columns-4 > :not(.posts__item--lead)) {
+			grid-column: span 3;
+		}
+		.posts__item:where(.posts--layout-featured .posts__list--columns-4 > :not(.posts__item--lead)) {
+			grid-column: span 3;
+		}
+		.posts__item:where(.posts--layout-grid .posts__list--columns-4 > :is(:nth-child(8n + 2), :nth-child(8n + 4), :nth-child(8n + 5), :nth-child(8n + 7))),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-4 > :is(:nth-child(8n + 3), :nth-child(8n + 5), :nth-child(8n + 6), :nth-child(8n + 8))) {
+			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-2xl));
+		}
+		.posts__item:where(.posts--layout-grid .posts__list--columns-4 > :is(:nth-child(4n + 1):nth-last-child(2), :nth-child(4n + 2):nth-last-child(1))),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-4 > :is(:nth-child(4n + 2):nth-last-child(2), :nth-child(4n + 3):nth-last-child(1))) {
+			grid-column: span 6;
+		}
+		.posts__item:where(.posts--layout-grid .posts__list--columns-4 > :is(:nth-child(4n + 1):nth-last-child(3), :nth-child(4n + 2):nth-last-child(2), :nth-child(4n + 3):nth-last-child(1))),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-4 > :is(:nth-child(4n + 2):nth-last-child(3), :nth-child(4n + 3):nth-last-child(2), :nth-child(4n + 4):nth-last-child(1))) {
+			grid-column: span 4;
+		}
+		.posts__item:where(.posts--layout-grid .posts__list--columns-4 > :nth-child(4n + 1):last-child),
+		.posts__item:where(.posts--layout-featured .posts__list--columns-4 > :nth-child(4n + 2):last-child) {
+			grid-column: 1 / -1;
+			--posts-words: 1 / 10;
+			--posts-cover: 10 / -1;
+			--posts-cover-rows: 1 / -1;
+			--posts-alone-drop: 0;
 		}
 	}
+	/* Beside a tile with no cover the step has nothing to step against, so the cover keeps the plain gap. Here, after
+	   the width ranges above, so it wins at the same specificity. */
+	.posts__item:where(.posts__item--bare + *, :has(+ .posts__item--bare)) {
+		--posts-cover-drop: var(--so-space-lg);
+	}
 
-	/* The title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
-	:where(.posts__card) :global(a.posts__title) {
+
+	/*
+	 * Each tile and each row of the Text only index is one link under any pointer: its title covers it (the picture, the
+	 * meta, the excerpt and the cue, which the link covers), and the keyboard's ring goes round the tile rather than
+	 * the title. Nothing else in a tile is a link, so nothing needs lifting above the cover. An index row's title is a
+	 * fingertip tall however short it is (WCAG 2.5.5's 44 px); a pictured tile is itself far larger.
+	 */
+	:where(.posts--layout-text .posts__card) :global(a.posts__title) {
 		display: block;
 		min-height: 44px;
 		align-content: center;
 	}
-	/*
-	 * Each tile and each row of the Text only index is one link under any pointer: its title covers it (the picture, the
-	 * meta, the excerpt and Read more, a cue the link covers), and the keyboard's ring goes round the tile rather than
-	 * the title. Nothing else in a tile is a link, so nothing needs lifting above the cover.
-	 */
 	.posts__card {
 		isolation: isolate;
 	}

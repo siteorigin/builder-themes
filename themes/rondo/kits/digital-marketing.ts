@@ -98,7 +98,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Case studies',
             heading: 'How we write up the work',
-            lead: 'Three fictional examples, written the way we write a real case: where the work started, what was changed and who owned each part. A result appears only when a client has checked the figures and agreed to publish them.',
+            lead: 'Fictional case studies, written the way we write a real one: where the work started, what changed and who did it.',
             collection: '@collection:cases',
             count: 3,
             columns: '3',
@@ -116,7 +116,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           {
             eyebrow: 'How we keep score',
             heading: 'What gets measured, and who can check it',
-            lead: '',
+            lead: 'A result appears in a case only once the client has checked the figures and agreed to publish them.',
             items: [
               { value: 'Before', unit: '', label: 'A written baseline', context: 'Enquiries, orders and sign-ups as your own records show them, noted before anything changes' },
               { value: 'Monthly', unit: '', label: 'A review and a one-page note', context: 'What moved against the baseline, what did not, and which page or campaign we change next' },

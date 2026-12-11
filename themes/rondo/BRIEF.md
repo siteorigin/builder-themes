@@ -42,7 +42,7 @@ Confident, graphic, a little playful, never loud for its own sake. Quiet paper, 
 | `testimonials`, `team`, `logos` | Quotes set in display type (never stars); team portraits on one ratio with every second item stepped down; logos as ruled names in the marker face, static. |
 | `pricing` | Ruled columns, price in display type, no shadow, the featured plan on an ink field only when the author marks one. |
 | `faq`, `data` | A start rail with the heading beside rows with display-size questions; tables under a 2px ink rule with mono headings. |
-| `blog` | The selected-work grid (4:3 covers, mono meta, second column stepped down), the featured entry large, and the `text` layout as a numbered, ruled project index with no thumbnails. |
+| `blog` | The selected-work grid, opened by a heavy rule: each tile its mono index (the first on the accent tile), labels and arrow on one line, its display title and premise, then its 4:3 cover, the covers alone stepping down a row at a time on alternate sides and a short last row composed rather than left with a hole, the featured entry large, and the `text` layout as a numbered, ruled project index with no thumbnails. |
 | `media` | Reel poster with a labelled square play action and a credits strip; galleries on mixed ratios with mono captions. |
 | `cta` | A large solid field with display-size heading and one action, with one lime index; start-aligned. |
 | `contact` | Ruled list of methods with the email set large; a one-column form with square, strong-edged fields and labels above. |
