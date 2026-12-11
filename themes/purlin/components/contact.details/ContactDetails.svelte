@@ -217,7 +217,7 @@
 	:where(.contact--layout-desk .contact__method--primary .contact__icon) :global(.so-icon) { width: 1.35rem; height: 1.35rem; }
 	:where(.contact--layout-desk .contact__method--primary) :global(.contact__value) {
 		min-height: 2.75rem;
-		font-size: clamp(1.6rem, 1.2rem + 2.2cqi, 2.15rem);
+		font-size: calc(var(--so-text-h3-size) * 1.4);
 		line-height: 1.05;
 	}
 	/* Below the number the rows run edge to edge without a closing rule; the card's own edge closes them. */

@@ -823,7 +823,7 @@
 		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 		text-underline-offset: 0.25em;
 	}
-	@media (hover: hover) { :where(.so-form__messages) :global(.so-form__fallback:hover) { text-decoration-color: currentColor; } }
+	@media (hover: hover) { :where(.so-form__messages) :global(.so-form__fallback:where(:hover)) { text-decoration-color: currentColor; } }
 	.so-form__status:where(.so-form__status--sent) { font-weight: var(--so-text-h3-weight); }
 	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--so-form-error); font-weight: var(--so-text-h3-weight); }
 
