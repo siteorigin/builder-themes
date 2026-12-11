@@ -1,0 +1,270 @@
+{
+  "quote-three": {
+    "props": {
+      "eyebrow": "Quick quotes",
+      "heading": "From a brief to a fixed price, the same week",
+      "lead": "Send a brief before noon and most quotes are with you by Friday.",
+      "steps": [
+        {
+          "icon": "phone",
+          "title": "Call or send a brief",
+          "description": "Tell us what you need. A link to your current site or a photo of the old sign saves a meeting."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "We look at it",
+          "description": "A designer reviews it within the day, finds the real problem and says so plainly."
+        },
+        {
+          "icon": "circle-check",
+          "title": "A fixed price, in writing",
+          "description": "No hourly surprises: the price we quote is the price on the invoice."
+        }
+      ],
+      "actionLabel": "Book a call",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    }
+  },
+  "client-inverse": {
+    "props": {
+      "eyebrow": "Working with us",
+      "heading": "How to start a project",
+      "lead": "Anyone with a business and a brief can ask. Every project starts with a fixed-fee workshop.",
+      "steps": [
+        {
+          "icon": "users",
+          "title": "Get in touch",
+          "description": "By email, by phone or through the form, with a few lines about what you need."
+        },
+        {
+          "icon": "map-pin",
+          "title": "Visit the studio",
+          "description": "Come to the studio or we visit you, during opening hours."
+        },
+        {
+          "icon": "gift",
+          "title": "Sign the brief",
+          "description": "We write it up with you and point you to what happens next."
+        }
+      ],
+      "actionLabel": "Find the studio",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/centres"
+      }
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "process-split-five": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "Your first project with us",
+      "lead": "What happens from the day you book to the day you are handed the files.",
+      "steps": [
+        {
+          "icon": "calendar",
+          "title": "Book a first call",
+          "description": "Online or by phone. No brief needed."
+        },
+        {
+          "icon": "mail",
+          "title": "Fill in a short form",
+          "description": "We email it the day before so your workshop starts with you, not paperwork."
+        },
+        {
+          "icon": "compass",
+          "title": "Workshop",
+          "description": "Half a day to find the point of view and agree a plan with you."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Design rounds",
+          "description": "Usually three, each with something to look at and mark up between them."
+        },
+        {
+          "icon": "circle-check",
+          "title": "Handover",
+          "description": "A written summary for you and, if you want one, for your developer."
+        }
+      ],
+      "actionLabel": "Book a first call",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    },
+    "variants": {
+      "layout": "split",
+      "tone": "muted"
+    }
+  },
+  "six-steps": {
+    "props": {
+      "eyebrow": "Packaging",
+      "heading": "Six steps to a new box",
+      "lead": "",
+      "steps": [
+        {
+          "icon": "ruler",
+          "title": "Measure",
+          "description": "Every panel, fold and glue flap."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Design",
+          "description": "Two layouts drawn to scale."
+        },
+        {
+          "icon": "palette",
+          "title": "Choose finishes",
+          "description": "Stock, ink and foil."
+        },
+        {
+          "icon": "truck",
+          "title": "Deliver",
+          "description": "Proofs arrive the week before."
+        },
+        {
+          "icon": "layout-grid",
+          "title": "Print",
+          "description": "Five to eight working days."
+        },
+        {
+          "icon": "sparkles",
+          "title": "Hand over",
+          "description": "Checked, packed and signed off."
+        }
+      ],
+      "actionLabel": ""
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Commissioning a poster from the print room",
+      "heading": "How a made-to-measure poster goes from a conversation in the studio to your wall",
+      "lead": "Every poster is made to order in our own print room, so the process takes a little longer than buying from stock. Here is what happens at each stage, and how long each one usually takes.",
+      "steps": [
+        {
+          "icon": "message-circle",
+          "title": "An unhurried conversation about how the poster will be used",
+          "description": "We talk through the wall, how many people pass it on an ordinary day and on the busiest day of the year, and the stocks and finishes that suit both. Bring photographs of the space if you can."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "Drawings and a fixed quotation",
+          "description": "Within two weeks you receive scaled drawings, a sample of the chosen stock and a quotation that does not change once you accept it."
+        },
+        {
+          "icon": "hammer",
+          "title": "Printing, in the print room, by one printer from start to finish",
+          "description": "Two to three weeks. You are welcome to visit the print room and see the sheet before it is finished."
+        },
+        {
+          "icon": "truck",
+          "title": "Delivery and hanging",
+          "description": "Two of us bring it, hang it on the wall and take every scrap of packaging away with us."
+        }
+      ],
+      "actionLabel": "Arrange a visit to the studio and print room",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/visit"
+      }
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "steps": [
+        {
+          "icon": "calendar",
+          "title": "Book",
+          "description": ""
+        },
+        {
+          "icon": "circle-check",
+          "title": "Come in",
+          "description": ""
+        }
+      ],
+      "actionLabel": ""
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "كيف نعمل",
+      "heading": "ما الذي يحدث بعد أن تتواصل معنا",
+      "lead": "أربع خطوات من أول مكالمة إلى موقع منشور، ولكل خطوة رسوم ثابتة متفق عليها مسبقًا.",
+      "steps": [
+        {
+          "icon": "phone",
+          "title": "مكالمة قصيرة",
+          "description": "ربع ساعة على الهاتف عن نشاطك وموعدك وميزانيتك التقريبية."
+        },
+        {
+          "icon": "ruler",
+          "title": "ورشة",
+          "description": "نصف يوم برسوم ثابتة: نستمع وننظر في ما لديك ونترك لك موجزًا مكتوبًا."
+        },
+        {
+          "icon": "pen-tool",
+          "title": "التصميم والبناء",
+          "description": "من ستة إلى عشرة أسابيع من الهوية والتخطيطات والمراجعات المركزة."
+        },
+        {
+          "icon": "app-window",
+          "title": "الإطلاق والتسليم",
+          "description": "نختبر ونطلق ونرسل إليك تحديثًا قصيرًا كل أسبوع."
+        }
+      ],
+      "actionLabel": "احجز ورشة",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/visit"
+      }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "ご依頼の流れ",
+      "heading": "お問い合わせから公開までの四つのステップ",
+      "lead": "各ステップの料金は、始める前に固定額でお約束します。",
+      "steps": [
+        {
+          "icon": "phone",
+          "title": "お電話でのご相談",
+          "description": "お客様の事業のこと、ご希望の時期、おおよそのご予算を十五分ほどお聞きします。"
+        },
+        {
+          "icon": "palette",
+          "title": "ワークショップ",
+          "description": "半日、固定料金で話を聞き、今あるものを確認し、書面でブリーフをお渡しします。"
+        },
+        {
+          "icon": "pen-tool",
+          "title": "デザインと制作",
+          "description": "六〜十週間でアイデンティティとレイアウトを決め、自分で編集できるサイトにまとめます。"
+        },
+        {
+          "icon": "app-window",
+          "title": "公開とお引き渡し",
+          "description": "テストと公開、毎週のご報告、運用のご案内まで私たちが担当します。"
+        }
+      ],
+      "actionLabel": "ワークショップを予約する",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/visit"
+      }
+    }
+  }
+}

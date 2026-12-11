@@ -1,0 +1,251 @@
+<script>
+	/**
+	 * Gallery: pictures on mixed shapes in a repeating run of wide and tall, each second one stepped down the page, with a
+	 * numbered mono caption under each. A picture can open full size in the page's image viewer (one viewer for the
+	 * whole gallery, stepping from picture to picture), follow a link, or do nothing. With the Settle in image entrance,
+	 * each picture settles in the first time it scrolls into view, the ones that come into view together one after
+	 * another (a printout, a page without scripts and a visitor who asks for reduced motion simply show it).
+	 */
+	import { has, thumbnail } from '../runtime/util.js';
+	import SoAction from '../runtime/Action.svelte';
+	import SoImage from '../runtime/Image.svelte';
+
+	let {
+		eyebrow = 'Selected work',
+		heading = 'Recent projects',
+		headingLevel = 'h2',
+		lead = '',
+		images = [],
+		imageEntrance = 'none',
+		variant_tone = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const uid = $props.id();
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+</script>
+
+<section class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['gallery__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['gallery__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(images)}
+			<ul class={['gallery__grid', so_o?.grid]}>
+				{#each images as item (item.id)}
+					<li class="gallery__item">
+						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
+								<SoImage
+									image={item.action === 'image' ? thumbnail(item.image) : item.image}
+									sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, (min-width: 768px) 50vw, 100vw"
+									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+									data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
+									data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
+								/>
+								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+							</figure>
+						</SoAction>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	.gallery {
+		min-width: 0;
+		max-width: 100%;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
+		align-content: center;
+	}
+	.gallery:where(.gallery--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.gallery:where(.gallery--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.gallery__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-3xl);
+		width: 100%;
+		min-width: 0;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.gallery__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	/* The marker: a square and a mono label. */
+	.gallery__eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75em;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: inherit;
+	}
+	.gallery__eyebrow::before {
+		content: '';
+		flex: none;
+		width: 0.85em;
+		height: 0.85em;
+		background: var(--so-color-brand);
+	}
+	:where(.gallery--tone-inverse) .gallery__eyebrow::before {
+		background: var(--so-color-accent);
+	}
+	.gallery__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+	.gallery__lead {
+		max-width: 34rem;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.gallery--tone-inverse) .gallery__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.8;
+	}
+
+	/* From desktop the statement runs across nine columns and the standfirst steps in beneath it, to the far side. */
+	@media (min-width: 1024px) {
+		.gallery__intro {
+			display: grid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-sm);
+		}
+		.gallery__eyebrow,
+		.gallery__heading {
+			grid-column: 1 / span 9;
+		}
+		.gallery__lead {
+			grid-column: 7 / -1;
+		}
+	}
+
+	/* A masonry-like run of mixed shapes: pictures of different widths and ratios, a mono caption under each, every
+	   second one stepped down. One column on phones (the even ones set in from the edge), two on tablets, and from
+	   desktop the twelve columns of the site's grid in a repeating run of four: wide, tall, tall, wide. */
+	.gallery__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl) var(--so-grid-gutter);
+		counter-reset: gallery;
+	}
+	.gallery__item {
+		min-width: 0;
+		counter-increment: gallery;
+	}
+	.gallery__item:where(:nth-child(even)) {
+		padding-inline-start: var(--so-space-2xl);
+	}
+	.gallery__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		margin: 0;
+	}
+	:where(.gallery__figure) :global(.gallery__image) {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: 0;
+	}
+	:where(.gallery__item:nth-child(4n + 2), .gallery__item:nth-child(4n + 3)) :global(.gallery__image) {
+		aspect-ratio: 4 / 5;
+	}
+	/* Its place in the run, then the caption: the numbers are the gallery's own and count whatever is added or removed. */
+	.gallery__caption {
+		display: flex;
+		gap: var(--so-space-sm);
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+	.gallery__caption::before {
+		content: counter(gallery, decimal-leading-zero);
+		flex: none;
+		font-variant-numeric: tabular-nums;
+		color: inherit;
+	}
+	:where(.gallery--tone-inverse) .gallery__caption {
+		color: var(--so-color-on-inverse);
+	}
+
+	@media (min-width: 768px) {
+		.gallery__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.gallery__item:where(:nth-child(even)) {
+			padding-inline-start: 0;
+			margin-block-start: var(--so-space-3xl);
+		}
+	}
+	@media (min-width: 1024px) {
+		.gallery__grid {
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+		}
+		.gallery__item:where(:nth-child(4n + 1)) {
+			grid-column: 1 / span 7;
+		}
+		.gallery__item:where(:nth-child(4n + 2)) {
+			grid-column: 8 / -1;
+		}
+		.gallery__item:where(:nth-child(4n + 3)) {
+			grid-column: 1 / span 5;
+		}
+		.gallery__item:where(:nth-child(4n + 4)) {
+			grid-column: 6 / -1;
+		}
+	}
+</style>

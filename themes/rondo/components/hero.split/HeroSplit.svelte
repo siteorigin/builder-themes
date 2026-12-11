@@ -1,0 +1,316 @@
+<script>
+	/**
+	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, each across whole
+	 * columns of the site's grid (five and seven of twelve by default, or the split the owner drags), so its edges meet
+	 * the sections around it; stacked on smaller screens with the picture last. The media-start layout puts the picture
+	 * first.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'Brand and web studio',
+		heading = 'Identity, packaging and a website that all look related',
+		headingLevel = 'h1',
+		headingEntrance = 'none',
+		lead = 'We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.',
+		primaryLabel = '',
+		primaryLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
+		image = { src: null, alt: 'Printed identity, packaging and stationery laid out together on one table' },
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_px = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// The only action on the hero is its primary one, whichever field the owner filled: a primary with no destination
+	// yet is left out of the published site, so it does not count.
+	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
+	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
+</script>
+
+<section
+	class={[
+		'hero',
+		'so-section',
+		`hero--tone-${variant_tone}`,
+		`hero--layout-${variant_layout}`,
+		so_o?.root,
+		className
+	]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['hero__inner', so_o?.container]}>
+		{#if hasContent}
+			<div class={['hero__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element
+						data-so-text={so_text?.('heading')}
+						this={headingLevel}
+						class={['hero__heading', so_o?.heading]}
+						data-appear={headingEntrance === 'words' ? 'words' : undefined}
+					>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if hasActions}
+					<div class={['hero__actions', so_o?.actions]}>
+						{#if has(primaryLabel)}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if has(secondaryLabel)}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
+		<!-- With no picture set the hero is its statement alone: no empty frame, no field behind nothing. -->
+		{#if has(image)}
+		<figure class={['hero__figure', so_o?.figure]}>
+			<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
+			     up (the default split), capped by the 1200px container, and the whole width below. Written out as it
+			     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
+			     another split and a picture with no copy beside it show within a column or two of it. -->
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 690px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		</figure>
+		{/if}
+	</div>
+</section>
+
+<style>
+	.hero {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.hero:where(.hero--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.hero:where(.hero--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The Container part: a statement, then a picture stepped to one side. Its row gap spaces them stacked at every
+	   size. Its split is how many of twelve columns the standfirst and buttons take, from desktop up. */
+	.hero__inner {
+		--hero-split: 5;
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		width: 100%;
+	}
+
+	/* The marker: a lime square and a mono label, the one mark of the second colour. */
+	.hero__eyebrow {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75em;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: inherit;
+	}
+	.hero__eyebrow::before {
+		content: '';
+		flex: none;
+		width: 0.85em;
+		height: 0.85em;
+		background: var(--so-color-brand);
+	}
+	:where(.hero--tone-inverse) .hero__eyebrow::before {
+		background: var(--so-color-accent);
+	}
+
+	.hero__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		text-wrap: balance;
+		overflow-wrap: break-word;
+	}
+
+	.hero__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 34rem;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.hero--tone-inverse) .hero__lead {
+		color: var(--so-color-on-inverse);
+		opacity: 0.8;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-sm);
+		width: 100%;
+		margin-block-start: var(--so-space-md);
+	}
+	:where(.hero__actions) :global(.hero__primary),
+	:where(.hero__actions) :global(.hero__secondary) {
+		width: 100%;
+	}
+
+	/* The Image container part: the picture on a solid field it steps off, like a print laid on a coloured board. */
+	.hero__figure {
+		position: relative;
+		width: 100%;
+		max-width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		isolation: isolate;
+	}
+	.hero__figure::before {
+		content: '';
+		position: absolute;
+		inset-block: var(--so-space-md) calc(var(--so-space-md) * -1);
+		inset-inline: calc(var(--so-space-md) * -1) var(--so-space-md);
+		z-index: -1;
+		background: var(--so-color-brand);
+	}
+	:where(.hero--tone-inverse) .hero__figure::before {
+		background: var(--so-color-accent);
+	}
+	:where(.hero--layout-media-start) .hero__figure::before {
+		inset-inline: var(--so-space-md) calc(var(--so-space-md) * -1);
+	}
+	:where(.hero__figure) :global(.hero__media) {
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		aspect-ratio: inherit;
+		object-fit: inherit;
+		object-position: inherit;
+		border-radius: 0;
+	}
+	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
+		background: var(--so-color-surface-alt);
+	}
+	/* A picture that is still its placeholder keeps its own tint: the field behind would only repeat it. */
+	.hero__figure:where(:has(.so-img--placeholder))::before {
+		display: none;
+	}
+
+	@media (min-width: 768px) {
+		.hero__inner {
+			display: grid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-3xl);
+		}
+		.hero__content {
+			grid-row: 1;
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: subgrid;
+			align-items: start;
+			row-gap: var(--so-space-sm);
+		}
+		.hero__eyebrow,
+		.hero__heading {
+			grid-column: 1 / -1;
+		}
+		/* The standfirst and buttons step in from the edge. */
+		.hero__lead,
+		.hero__actions {
+			grid-column: 6 / -1;
+		}
+		.hero__figure {
+			grid-row: 2;
+			grid-column: 2 / -1;
+		}
+		.hero__figure:where(:only-child) {
+			grid-row: 1;
+		}
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		:where(.hero__actions) :global(.hero__primary),
+		:where(.hero__actions) :global(.hero__secondary) {
+			width: fit-content;
+		}
+	}
+
+	/* From desktop the statement runs across ten columns, the standfirst and buttons take the copy's share of the
+	   twelve at the far edge, and the picture steps the other way: it starts at the second column, or ends at the
+	   eleventh in the media-start layout, which also moves the standfirst to the start. */
+	@media (min-width: 1024px) {
+		.hero__inner {
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+		}
+		.hero__heading {
+			grid-column: 1 / calc(var(--hero-columns) - 1);
+		}
+		.hero__lead,
+		.hero__actions {
+			grid-column: var(--hero-line) / -1;
+		}
+		.hero__figure {
+			grid-column: 1 / calc(var(--hero-columns) - 1);
+		}
+		:where(.hero--layout-media-start) .hero__lead,
+		:where(.hero--layout-media-start) .hero__actions {
+			grid-column: 1 / calc(var(--hero-span) + 1);
+		}
+		:where(.hero--layout-media-start) .hero__figure {
+			grid-column: 2 / -1;
+		}
+		.hero__figure:where(:only-child) {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: min(100%, var(--so-container-reading));
+		}
+	}
+
+	@media print and (not (min-width: 1024px)) {
+		.hero__inner {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+		}
+	}
+</style>

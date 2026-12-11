@@ -1,0 +1,397 @@
+{
+  "portraits": {
+    "props": {
+      "people": [
+        {
+          "id": "p1",
+          "name": "Maya Lindqvist",
+          "role": "Creative director",
+          "bio": "Leads the first call, sets the direction and signs off every proof.",
+          "portrait": {
+            "assetId": "@media:fs-person-1",
+            "alt": "Portrait of Maya Lindqvist"
+          },
+          "link": {
+            "type": "url",
+            "target": "https://example.com/team/1"
+          }
+        },
+        {
+          "id": "p2",
+          "name": "Tomas Adeyemi",
+          "role": "Strategy lead",
+          "bio": "Turns a loose brief into a plan with dates, a budget and a short list of questions.",
+          "portrait": {
+            "assetId": "@media:fs-person-2",
+            "alt": "Portrait of Tomas Adeyemi"
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p3",
+          "name": "Priya Raman",
+          "role": "Web designer",
+          "bio": "Builds the site, tests it on a real phone and hands over something you can edit.",
+          "portrait": {
+            "assetId": "@media:gm-person-1",
+            "alt": "Portrait of Priya Raman"
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "monograms": {
+    "props": {
+      "people": [
+        {
+          "id": "p1",
+          "name": "Maya Lindqvist",
+          "role": "Creative director",
+          "bio": "Leads the first call and signs off every proof.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p2",
+          "name": "Tomas Adeyemi",
+          "role": "Strategy lead",
+          "bio": "Turns a loose brief into a plan.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p3",
+          "name": "Priya Raman",
+          "role": "Web designer",
+          "bio": "Builds the site and tests it on a real phone.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p4",
+          "name": "Daniel Okafor",
+          "role": "Founder",
+          "bio": "Runs the studio and answers the email.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p5",
+          "name": "Sasha",
+          "role": "Producer",
+          "bio": "",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "mixed-dark": {
+    "props": {
+      "people": [
+        {
+          "id": "p1",
+          "name": "Maya Lindqvist",
+          "role": "Creative director",
+          "bio": "Leads the first call, sets the direction and signs off every proof.",
+          "portrait": {
+            "assetId": "@media:fs-person-1",
+            "alt": "Portrait of Maya Lindqvist"
+          },
+          "link": {
+            "type": "url",
+            "target": "https://example.com/team/1"
+          }
+        },
+        {
+          "id": "p2",
+          "name": "Tomas Adeyemi",
+          "role": "Strategy lead",
+          "bio": "Turns a loose brief into a plan.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p3",
+          "name": "Priya Raman",
+          "role": "Web designer",
+          "bio": "Builds the site and tests it on a real phone.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p2",
+          "name": "Tomas Adeyemi",
+          "role": "Strategy lead",
+          "bio": "Turns a loose brief into a plan with dates, a budget and a short list of questions.",
+          "portrait": {
+            "assetId": "@media:fs-person-2",
+            "alt": "Portrait of Tomas Adeyemi"
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "many-muted": {
+    "props": {
+      "people": [
+        {
+          "id": "p1",
+          "name": "Maya Lindqvist",
+          "role": "Creative director",
+          "bio": "Direction and proofs.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p2",
+          "name": "Tomas Adeyemi",
+          "role": "Strategy lead",
+          "bio": "Briefs and plans.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p3",
+          "name": "Priya Raman",
+          "role": "Web designer",
+          "bio": "Sites and handover.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p4",
+          "name": "Daniel Okafor",
+          "role": "Founder",
+          "bio": "Email and invoices.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p5",
+          "name": "Sasha Brenner",
+          "role": "Analyst",
+          "bio": "Search and reports.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p6",
+          "name": "Elodie Marsh",
+          "role": "Producer",
+          "bio": "Schedules and suppliers.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p7",
+          "name": "Ines Duarte",
+          "role": "Director",
+          "bio": "Film and motion.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p8",
+          "name": "Kofi Mensah",
+          "role": "Producer",
+          "bio": "Budgets and crew.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p9",
+          "name": "Lena Voss",
+          "role": "Photographer",
+          "bio": "Stills and light.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "long-and-cjk": {
+    "props": {
+      "people": [
+        {
+          "id": "p1",
+          "name": "Alexandra Montgomery-Featherstonehaugh",
+          "role": "Head of brand strategy and long-form editorial design",
+          "bio": "A long bio line that runs well past the end of the first line so the column has to grow.",
+          "portrait": {
+            "assetId": "@media:fs-person-1",
+            "alt": "Portrait"
+          },
+          "link": {
+            "type": "url",
+            "target": "https://example.com/team/1"
+          }
+        },
+        {
+          "id": "p2",
+          "name": "林 小雨",
+          "role": "品牌设计师",
+          "bio": "负责标志、字体与整套视觉系统。",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "p3",
+          "name": "",
+          "role": "Unnamed",
+          "bio": "No name given.",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "single": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "people": [
+        {
+          "id": "p1",
+          "name": "Maya Lindqvist",
+          "role": "Creative director",
+          "bio": "Leads the first call, sets the direction and signs off every proof.",
+          "portrait": {
+            "assetId": "@media:fs-person-1",
+            "alt": "Portrait of Maya Lindqvist"
+          },
+          "link": {
+            "type": "url",
+            "target": "https://example.com/team/1"
+          }
+        }
+      ]
+    }
+  }
+}

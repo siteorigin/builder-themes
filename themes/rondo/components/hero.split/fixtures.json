@@ -1,0 +1,367 @@
+{
+  "photo": {
+    "props": {
+      "eyebrow": "Brand and web studio",
+      "heading": "Identity, packaging and a website that all look related",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging, stationery and a business card laid out together"
+      }
+    }
+  },
+  "photo-media-start": {
+    "props": {
+      "eyebrow": "How we work",
+      "heading": "Sketches first, screens second",
+      "lead": "Every project starts on paper. You see rough ideas early, choose a direction together, and only then do we make it tidy.",
+      "primaryLabel": "Read about our process",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/process"
+      },
+      "secondaryLabel": "See recent work",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "image": {
+        "assetId": "@media:fs-process",
+        "alt": "Sketches, colour chips and tracing paper spread across a desk"
+      }
+    },
+    "variants": {
+      "layout": "media-start"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Taking on new projects from next month, with room for two at a time",
+      "heading": "Identity, packaging and websites for independent shops, clinics and charities, made by one small team",
+      "lead": "We keep the team small and the briefs few, so the person who answers your first email is the person who designs the work. We write down what we will make, what it costs and when it is due before we start, and we keep to it.",
+      "primaryLabel": "See how a project runs from start to finish",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/process"
+      },
+      "secondaryLabel": "Ask about availability",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "image": {
+        "assetId": "@media:fs-marrow-cover",
+        "alt": "A leaflet, an appointment card and a sign designed for a clinic"
+      }
+    }
+  },
+  "single-action": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Meet the person who leads your project",
+      "lead": "Maya Lindqvist, creative director, runs every project from the first call to the launch day checklist.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "",
+      "image": {
+        "assetId": "@media:fs-person-1",
+        "alt": "Portrait of Maya Lindqvist, creative director"
+      }
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "استوديو علامات ومواقع",
+      "heading": "هوية وتغليف وموقع يبدون كأنهم من عائلة واحدة",
+      "lead": "نصمّم العلامة الصغيرة كاملةً، من أول رسم للشعار إلى آخر صفحة في الموقع، ونسلّمها جاهزة للاستخدام.",
+      "primaryLabel": "ابدأ مشروعاً",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "عن الاستوديو",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "هوية مطبوعة وتغليف وقرطاسية موضوعة معًا على طاولة واحدة"
+      }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "ブランドとウェブのスタジオ",
+      "heading": "ロゴも、パッケージも、ウェブサイトも、ひと続きに",
+      "lead": "小さなブランドを、最初のロゴのスケッチから最後のウェブページまで、まるごとデザインして、すぐ使える状態でお渡しします。",
+      "primaryLabel": "相談を申し込む",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "スタジオについて",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "机の上に並べた印刷物、パッケージ、文房具"
+      }
+    }
+  },
+  "photo-media-start-wide-image": {
+    "props": {
+      "eyebrow": "How we work",
+      "heading": "Sketches first, screens second",
+      "lead": "Every project starts on paper. You see rough ideas early, choose a direction together, and only then do we make it tidy.",
+      "primaryLabel": "Read about our process",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/process"
+      },
+      "secondaryLabel": "See recent work",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/work"
+      },
+      "image": {
+        "assetId": "@media:fs-process",
+        "alt": "Sketches, colour chips and tracing paper spread across a desk"
+      }
+    },
+    "variants": {
+      "layout": "media-start"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 4
+        }
+      }
+    }
+  },
+  "resized-parts": {
+    "props": {
+      "eyebrow": "Brand and web studio",
+      "heading": "Identity, packaging and a website that all look related",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging, stationery and a business card laid out together"
+      }
+    },
+    "overrides": {
+      "container": {
+        "desktop": {
+          "var:copyShare": 4
+        }
+      },
+      "figure": {
+        "base": {
+          "aspectRatio": "16/9"
+        }
+      }
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Brand and web studio",
+      "heading": "Identity, packaging and a website that all look related",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging, stationery and a business card laid out together"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 4
+        }
+      }
+    }
+  },
+  "split-most-media-start": {
+    "props": {
+      "eyebrow": "Taking on new projects from next month, with room for two at a time",
+      "heading": "Identity, packaging and websites for independent shops, clinics and charities, made by one small team",
+      "lead": "We keep the team small and the briefs few, so the person who answers your first email is the person who designs the work. We write down what we will make, what it costs and when it is due before we start, and we keep to it.",
+      "primaryLabel": "See how a project runs from start to finish",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/process"
+      },
+      "secondaryLabel": "Ask about availability",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "image": {
+        "assetId": "@media:fs-marrow-cover",
+        "alt": "A leaflet, an appointment card and a sign designed for a clinic"
+      }
+    },
+    "variants": {
+      "layout": "media-start"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 8
+        }
+      }
+    }
+  },
+  "split-preset-equal": {
+    "props": {
+      "eyebrow": "Brand and web studio",
+      "heading": "Identity, packaging and a website that all look related",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging, stationery and a business card laid out together"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 6
+        }
+      }
+    }
+  },
+  "split-preset-wide-copy": {
+    "props": {
+      "eyebrow": "Brand and web studio",
+      "heading": "Identity, packaging and a website that all look related",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging, stationery and a business card laid out together"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 7
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Brand and web studio",
+      "heading": "Identity, packaging and a website that all look related",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging, stationery and a business card laid out together"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 8
+        }
+      }
+    }
+  },
+  "split-least-media-start": {
+    "props": {
+      "eyebrow": "Brand and web studio",
+      "heading": "Identity, packaging and a website that all look related",
+      "lead": "We design the whole of a small brand, from the first sketch of the logo to the last page of the website, and hand it over ready to use.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging, stationery and a business card laid out together"
+      }
+    },
+    "variants": {
+      "layout": "media-start"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:copyShare": 4
+        }
+      }
+    }
+  }
+}

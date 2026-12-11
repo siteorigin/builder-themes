@@ -1,0 +1,639 @@
+{
+  "photos": {
+    "props": {
+      "featured": {
+        "title": "One designer, start to finish",
+        "description": "The person who runs your first workshop draws the identity, builds the site and is on the call when it goes live.",
+        "image": {
+          "assetId": "@media:fs-wall",
+          "alt": "Posters and abstract type specimens pinned to a studio wall"
+        },
+        "linkLabel": "Meet the studio",
+        "link": {
+          "type": "url",
+          "target": "https://example.com/about"
+        }
+      },
+      "items": [
+        {
+          "title": "Fixed fees",
+          "description": "Each stage is priced before it starts, so the figure you agree is the figure you pay.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Files you can use",
+          "description": "Logos, type and a one-page guide, handed over in formats any printer or developer can open.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Process boards",
+          "description": "Sketches and colour chips, shown early.",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Merch and tags",
+          "description": "Aprons, tags and stickers that survive the workshop.",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers for a bicycle repair collective"
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Leaflets and signs",
+          "description": "Folded leaflets and entrance signs, set in one clear system.",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign on a sage-green wall"
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "studio-inverse": {
+    "props": {
+      "eyebrow": "Open studio",
+      "heading": "What we make, week in and week out",
+      "lead": "Everything is drawn, built and proofed in the room behind the front desk.",
+      "featured": {
+        "title": "Breakfast reviews at the long table",
+        "description": "Drafts on the wall from 9am, strong coffee and an honest hour of feedback every Thursday.",
+        "image": {
+          "assetId": "@media:fs-orchard-cover",
+          "alt": "A long wooden table with printed drafts laid out"
+        },
+        "linkLabel": "See the schedule",
+        "link": {
+          "type": "url",
+          "target": "https://example.com/menu"
+        }
+      },
+      "items": [
+        {
+          "title": "Lunchtime crits",
+          "description": "A short talk and two portfolio reviews that change with the season.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Print runs",
+          "description": "Order three days ahead; we proof every sheet by hand.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "Book a run",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/cakes"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "library-end-muted": {
+    "props": {
+      "eyebrow": "The studio",
+      "heading": "More than logos, and open every weekday",
+      "lead": "",
+      "featured": {
+        "title": "The type library",
+        "description": "Specimens from 9, proofs until 3, and a pot of coffee on the table all day.",
+        "image": {
+          "assetId": "@media:fs-orchard-cover",
+          "alt": "Printed type specimens on a long table"
+        },
+        "linkLabel": "",
+        "link": {
+          "type": "none",
+          "target": ""
+        }
+      },
+      "items": [
+        {
+          "title": "Portfolio clinic",
+          "description": "Bring a stuck project to the front desk on Thursday mornings.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Free local pickup",
+          "description": "Printed jobs ready to collect within eight miles, most days of the week.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Workshops",
+          "description": "Naming, type and layout, two hours each, all materials provided.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "Book a place",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/workshops"
+          }
+        },
+        {
+          "title": "Visitors’ corner",
+          "description": "A quiet table by the window, in sight of the studio floor.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Parking",
+          "description": "Free, with spaces by the door for blue badge holders.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "featured-end",
+      "tone": "muted"
+    }
+  },
+  "eight-cards": {
+    "props": {
+      "eyebrow": "Services",
+      "heading": "Open for projects, six days a week",
+      "lead": "A small studio for brand and web work. Prices are per project unless marked.",
+      "featured": {
+        "title": "Brand identity",
+        "description": "Name, mark, type and colour, drawn and tested over six to eight weeks.",
+        "image": {
+          "assetId": null,
+          "alt": "Sketches and colour chips on the studio desk"
+        },
+        "linkLabel": "",
+        "link": {
+          "type": "none",
+          "target": ""
+        }
+      },
+      "items": [
+        {
+          "title": "Naming",
+          "description": "A short list of names that are easy to say, spell and register.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Packaging",
+          "description": "Boxes, labels and tape, proofed on the real stock.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Websites",
+          "description": "Pages built in the browser, edited by you.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Print",
+          "description": "Cards, posters and reports, sent to a printer we trust.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Art direction",
+          "description": "Photography and illustration briefed, shot and chosen together.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Team workshops",
+          "description": "Half-day sessions for a team that needs one point of view.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Support",
+          "description": "Small fixes and new pages after launch.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Accessibility",
+          "description": "Contrast, type size and keyboard use checked on every page.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Everything included in a full identity and website project with the studio",
+      "heading": "What you can expect from us at every stage of an identity and website project, from the first workshop to the year after",
+      "lead": "A full identity and website is a long project, and it helps to know what is included before you start. Here is everything we take care of, and what we leave with you.",
+      "featured": {
+        "title": "A single designer who stays with your project from the first workshop to the final check-in a year after launch",
+        "description": "You will never be passed between departments. The person who listens to how the business works is the person who draws the identity, chooses every typeface with you, briefs the developers, checks their work every week and answers your emails.",
+        "image": {
+          "assetId": "@media:fs-wall",
+          "alt": "Posters and abstract type specimens pinned to a studio wall"
+        },
+        "linkLabel": "Read about how a project runs, week by week",
+        "link": {
+          "type": "url",
+          "target": "https://example.com/process"
+        }
+      },
+      "items": [
+        {
+          "title": "Fixed fees for every stage, agreed in writing before work begins",
+          "description": "No hourly billing and no surprises: if the scope changes, we price the change and wait for your agreement before going ahead.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Files and guidelines that belong to you",
+          "description": "Logo files, fonts you may use and a one-page guide you can hand to any printer or developer.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Weekly progress notes",
+          "description": "Screenshots, progress against the schedule and decisions we need from you, every Friday.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "featured": {
+        "title": "Brand identity",
+        "description": "",
+        "image": {
+          "assetId": null,
+          "alt": ""
+        },
+        "linkLabel": "",
+        "link": {
+          "type": "none",
+          "target": ""
+        }
+      },
+      "items": [
+        {
+          "title": "Websites",
+          "description": "",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "Support",
+          "description": "",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "ما يحصل عليه كل مشروع",
+      "heading": "استوديو صغير واحد من أول رسم إلى يوم الإطلاق",
+      "lead": "ما يتضمنه كل مشروع، سواء بدأت بشعار أو بموقع كامل.",
+      "featured": {
+        "title": "مصمم واحد من البداية إلى النهاية",
+        "description": "الشخص الذي يدير ورشتك الأولى يرسم الهوية ويبني الموقع ويكون حاضرًا في المكالمة عند الإطلاق.",
+        "image": {
+          "assetId": "@media:fs-wall",
+          "alt": "ملصقات وعينات خطوط مثبّتة على جدار الاستوديو"
+        },
+        "linkLabel": "تعرّف إلى الاستوديو",
+        "link": {
+          "type": "url",
+          "target": "https://example.com/about"
+        }
+      },
+      "items": [
+        {
+          "title": "رسوم ثابتة",
+          "description": "تُسعَّر كل مرحلة قبل أن تبدأ، فالمبلغ الذي تتفق عليه هو ما تدفعه.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "ملفات جاهزة للاستخدام",
+          "description": "شعارات وخطوط ودليل من صفحة واحدة بصيغ يفتحها أي مطبعة أو مطوّر.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "مسودات حقيقية",
+          "description": "يُعرض العمل مبكرًا على الشاشة وعلى الورق، فتصل الملاحظات حين يكون التعديل رخيصًا.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "موقع يمكنك تحريره",
+          "description": "يُبنى ليسهل عليك تغيير النصوص والصور بنفسك دون الاتصال بنا.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "رسالة كل جمعة",
+          "description": "طوال المشروع: ما أُنجز وما يأتي وما نحتاجه منك.",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "すべてのプロジェクトに含まれるもの",
+      "heading": "最初のスケッチから公開の日まで、小さなスタジオが一貫して",
+      "lead": "ロゴから始めても、サイト全体から始めても、すべてのプロジェクトに含まれる内容です。",
+      "featured": {
+        "title": "最初から最後まで、一人のデザイナー",
+        "description": "最初のワークショップを進行したデザイナーが、アイデンティティを描き、サイトを組み、公開の通話にも立ち会います。",
+        "image": {
+          "assetId": "@media:fs-wall",
+          "alt": "スタジオの壁に貼られたポスターと書体見本"
+        },
+        "linkLabel": "",
+        "link": {
+          "type": "none",
+          "target": ""
+        }
+      },
+      "items": [
+        {
+          "title": "固定料金",
+          "description": "各段階の料金は始める前に決まります。合意した金額がお支払いの金額です。",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "そのまま使えるファイル",
+          "description": "ロゴ、書体、1ページのガイドを、印刷会社や開発者がすぐ開ける形式でお渡しします。",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "早めに見せる下書き",
+          "description": "制作途中の案を画面と紙で早めにお見せするので、修正が軽いうちに意見をいただけます。",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "自分で編集できるサイト",
+          "description": "文章や画像をご自身で差し替えられるように作ります。",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "title": "毎週金曜日のご報告",
+          "description": "制作中は、進み具合と次の予定、ご判断いただきたいことをお知らせします。",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          },
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  }
+}

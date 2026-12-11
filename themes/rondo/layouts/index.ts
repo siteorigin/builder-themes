@@ -1,0 +1,74 @@
+/**
+ * Rondo's page layouts: whole pages of its sections, offered when a page is added. Each placement gives only what
+ * differs from the component's own defaults, `{pageTitle}` is the new page's title, and `pageLink('<key>')` reaches the
+ * project's page at `/<key>/` (`home`: Home), or no link when there is none.
+ *
+ * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
+ */
+import type { PageLayout } from '@catalogue/content';
+import { pageLayout, pageLink } from '@catalogue/content-dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import { defaultItems } from '../defaults';
+
+/** A page's own title over its introduction, with nothing else said yet. */
+const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
+
+const muted = { variant: { tone: 'muted' } };
+const dark = { variant: { tone: 'inverse' } };
+
+/** The sections' buttons: a section starts with none, so content gives each its label and its natural page. */
+const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null };
+/** The plans' buttons, which start as an email to an example address, go to Contact. */
+const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
+
+export const RONDO_LAYOUTS: PageLayout[] = [
+  pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
+  pageLayout({ id: 'services', name: 'Services', description: 'An introduction, the services as a ruled list and a closing call to action.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => [
+    intro(b),
+    b.place('features.grid'),
+    b.place('cta.banner', ctaLinks)
+  ]),
+  pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and the people.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => [
+    intro(b),
+    // Its button and link would have nowhere to go from the About page itself.
+    b.place('content.media', { eyebrow: 'The studio', actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('team.grid', {}, muted)
+  ]),
+  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a brief form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry', 'brief'] }, (b) => [
+    intro(b),
+    b.place('contact.details', { eyebrow: '' }),
+    // Not connected to any form service until the author connects it.
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+  ]),
+  pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the packages side by side, and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'plans', 'prices', 'packages'] }, (b) => [
+    intro(b),
+    b.place('pricing.plans', { eyebrow: '', ...plans('pricing.plans') }),
+    b.place('faq.list', { eyebrow: '', heading: 'Questions about pricing' }, muted)
+  ]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+
+  // Other kinds of page.
+  pageLayout({ id: 'process', name: 'How we work', description: 'An introduction, the steps of the work, the questions people ask and a call to action.', category: 'services', tags: ['process', 'how it works', 'steps'] }, (b) => [
+    intro(b),
+    b.place('content.steps'),
+    b.place('faq.list', {}, muted),
+    b.place('cta.banner', ctaLinks, dark)
+  ]),
+  pageLayout({ id: 'team', name: 'Team', description: 'An introduction, the people and a call to action.', category: 'team', tags: ['team', 'people', 'staff', 'who we are'] }, (b) => [intro(b), b.place('team.grid'), b.place('cta.banner', ctaLinks)]),
+  pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [intro(b), b.place('blog.posts', { heading: '', count: 6 })]),
+  pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal'] }, (b) => [
+    intro(b),
+    b.place('content.text', {
+      eyebrow: '',
+      heading: '',
+      body: [
+        '## Who we are',
+        'Say who runs this website and how to reach you about this policy.',
+        '## What we collect',
+        'List what the site collects (messages sent through its forms, for example) and why.',
+        '## How long we keep it',
+        'Say how long you keep each kind of information, and how someone can ask you to remove theirs.'
+      ].join('\n\n')
+    }, { variant: { layout: 'stacked' } })
+  ])
+];

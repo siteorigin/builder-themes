@@ -1,0 +1,744 @@
+{
+	"componentId": "pricing.toggle",
+	"contractVersion": 1,
+	"name": "Pricing with billing switch",
+	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan lifted. There is no checkout.",
+	"category": "conversion",
+	"tags": [
+		"pricing",
+		"plans",
+		"subscription",
+		"monthly",
+		"annual",
+		"yearly",
+		"billing",
+		"toggle",
+		"switch",
+		"membership"
+	],
+	"icon": "toggle-right",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Retainers",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Keep the studio on call",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Sample prices: replace them with your own. Pay month to month, or for the year in one go.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"monthlyLabel": {
+			"type": "string",
+			"label": "Monthly button",
+			"default": "Monthly",
+			"group": "Billing switch"
+		},
+		"annualLabel": {
+			"type": "string",
+			"label": "Annual button",
+			"default": "Annual",
+			"group": "Billing switch"
+		},
+		"switchLabel": {
+			"type": "string",
+			"label": "Switch name",
+			"default": "Billing period",
+			"description": "What screen readers call the pair of buttons.",
+			"group": "Billing switch"
+		},
+		"plans": {
+			"type": "list",
+			"label": "Plans",
+			"itemLabel": "Plan",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Plan",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"badge": {
+					"type": "string",
+					"label": "Badge",
+					"default": "",
+					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+				},
+				"monthlyPrice": {
+					"type": "string",
+					"label": "Monthly price",
+					"default": ""
+				},
+				"monthlyNote": {
+					"type": "string",
+					"label": "Monthly billing note",
+					"default": "per month"
+				},
+				"annualPrice": {
+					"type": "string",
+					"label": "Annual price",
+					"default": ""
+				},
+				"annualNote": {
+					"type": "string",
+					"label": "Annual billing note",
+					"default": "per year"
+				},
+				"features": {
+					"type": "richtext",
+					"label": "Features",
+					"default": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature"
+									}
+								]
+							]
+						}
+					],
+					"plainAs": "check",
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Check-in",
+					"description": "A small retainer for a site and brand that are already working.",
+					"badge": "",
+					"monthlyPrice": "$400",
+					"monthlyNote": "per month",
+					"annualPrice": "$4,400",
+					"annualNote": "per year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two hours of design time"
+									}
+								],
+								[
+									{
+										"text": "Small edits to your site"
+									}
+								],
+								[
+									{
+										"text": "Reply within two working days"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start a check-in",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Studio hours",
+					"description": "Steady design time for new pages, campaigns and print.",
+					"badge": "Recommended",
+					"monthlyPrice": "$1,200",
+					"monthlyNote": "per month",
+					"annualPrice": "$13,200",
+					"annualNote": "per year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Eight hours of design time"
+									}
+								],
+								[
+									{
+										"text": "New pages and layouts"
+									}
+								],
+								[
+									{
+										"text": "A monthly planning call"
+									}
+								],
+								[
+									{
+										"text": "Reply within one working day"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book studio hours",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Design partner",
+					"description": "The studio as part of your team, with room for bigger pieces.",
+					"badge": "",
+					"monthlyPrice": "$2,800",
+					"monthlyNote": "per month",
+					"annualPrice": "$30,800",
+					"annualNote": "per year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Studio hours"
+									}
+								],
+								[
+									{
+										"text": "Twenty hours of design time"
+									}
+								],
+								[
+									{
+										"text": "First call on launch dates"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"plans.name",
+		"plans.description",
+		"plans.features",
+		"plans.actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-plans",
+									"list": "plans",
+									"children": [
+										{
+											"kind": "element",
+											"id": "plan",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-badge",
+													"tag": "span",
+													"text": {
+														"$item": "badge"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-monthly",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-monthly-label",
+															"tag": "dt",
+															"when": {
+																"$item": "monthlyPrice"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-monthly-name",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "monthlyLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-monthly-name-fallback",
+																	"tag": "span",
+																	"text": "Monthly",
+																	"unless": {
+																		"$prop": "monthlyLabel"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-monthly-label-note",
+															"tag": "dt",
+															"when": {
+																"$item": "monthlyNote"
+															},
+															"unless": {
+																"$item": "monthlyPrice"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-monthly-name-note",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "monthlyLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-monthly-name-note-fallback",
+																	"tag": "span",
+																	"text": "Monthly",
+																	"unless": {
+																		"$prop": "monthlyLabel"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "md-monthly-price",
+															"tag": "span",
+															"text": {
+																"$item": "monthlyPrice"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-monthly-note",
+															"tag": "span",
+															"text": {
+																"$item": "monthlyNote"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-annual",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-annual-label",
+															"tag": "dt",
+															"when": {
+																"$item": "annualPrice"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-annual-name",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "annualLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-annual-name-fallback",
+																	"tag": "span",
+																	"text": "Annual",
+																	"unless": {
+																		"$prop": "annualLabel"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-annual-label-note",
+															"tag": "dt",
+															"when": {
+																"$item": "annualNote"
+															},
+															"unless": {
+																"$item": "annualPrice"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-annual-name-note",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "annualLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-annual-name-note-fallback",
+																	"tag": "span",
+																	"text": "Annual",
+																	"unless": {
+																		"$prop": "annualLabel"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "md-annual-price",
+															"tag": "span",
+															"text": {
+																"$item": "annualPrice"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-annual-note",
+															"tag": "span",
+															"text": {
+																"$item": "annualNote"
+															}
+														}
+													]
+												},
+												{
+													"kind": "rich",
+													"id": "md-features",
+													"text": {
+														"$item": "features"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$item": "actionLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"switch": {
+			"nodeId": "switch",
+			"label": "Billing switch",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"radius"
+			]
+		},
+		"option": {
+			"nodeId": "option",
+			"label": "Switch options",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"columnGap"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Plan card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "plans"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Plan button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "plans"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Pool memberships paid monthly or yearly",
+			"props": {
+				"eyebrow": "Memberships",
+				"heading": "Swim all year",
+				"monthlyLabel": "Monthly",
+				"annualLabel": "Yearly",
+				"plans": [
+					{
+						"name": "Junior",
+						"monthlyPrice": "$19",
+						"monthlyNote": "a month",
+						"annualPrice": "$190",
+						"annualNote": "a year, paid once",
+						"features": [
+							"Every public session"
+						],
+						"actionLabel": "Join as a junior"
+					},
+					{
+						"name": "Adult",
+						"badge": "Recommended",
+						"monthlyPrice": "$38",
+						"monthlyNote": "a month",
+						"annualPrice": "$380",
+						"annualNote": "a year, paid once",
+						"features": [
+							"Every public session",
+							"Lane swimming"
+						],
+						"actionLabel": "Join as an adult"
+					}
+				]
+			}
+		}
+	],
+	"fullListingOnly": true
+}
