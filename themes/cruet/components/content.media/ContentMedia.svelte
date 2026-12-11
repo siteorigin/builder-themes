@@ -332,7 +332,7 @@
 			border-inline-start: 1px dotted var(--media-rule);
 		}
 		/* In the rail the text opens the column beside the head, level with the eyebrow. */
-		:where(.media--rail .media__detail) > :global(.media__body:first-child) {
+		:where(.media--rail .media__detail) > :global(.media__body:where(:first-child)) {
 			margin-block-start: 0;
 		}
 		:where(.media--spread) .media__note:where(:first-child) {

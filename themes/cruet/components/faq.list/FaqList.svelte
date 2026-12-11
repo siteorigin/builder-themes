@@ -176,7 +176,7 @@
 			content: '+' / '';
 			background: none;
 			color: CanvasText;
-			font-size: 1.25rem;
+			font-size: 1.25em;
 			line-height: 1;
 			text-align: center;
 		}
