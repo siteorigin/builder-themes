@@ -120,7 +120,7 @@
 		align-items: center;
 		align-content: flex-end;
 		justify-content: flex-start;
-		gap: var(--so-space-sm) var(--so-space-md);
+		gap: var(--so-space-xs) var(--so-space-md);
 		padding: var(--so-space-lg);
 		border-radius: inherit;
 		text-align: start;
@@ -171,6 +171,8 @@
 		flex: 1 0 100%;
 		order: -1;
 		max-width: none;
+		/* With the row's gap, twice the step from Show to the provider's line under it, so that line reads with the button. */
+		margin-block-end: var(--so-space-xs);
 	}
 	/* Show map in focus: a ring a step inside the frame, in the page's ink over the frame's soft ground. */
 	/* design-lint-allow selector-weight: the runtime MapFrame draws its button's focus ring at its own class, scope and state (three); this one must outweigh it on every host */

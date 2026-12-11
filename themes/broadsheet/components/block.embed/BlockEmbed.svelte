@@ -168,6 +168,8 @@
 		flex: 1 0 100%;
 		order: -1;
 		max-width: none;
+		/* With the row's gap, twice the step from Show to the provider's line under it, so that line reads with the button. */
+		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);

@@ -196,9 +196,14 @@
 		align-items: center !important;
 		column-gap: var(--so-space-md) !important;
 	}
+	/* The content's name takes its own line over Show, as wide as the panel. */
 	:where(.embed-section__figure) :global(.so-embed__title) {
 		flex: 1 0 100%;
 		order: -1;
+		max-width: none !important;
+		text-wrap: pretty;
+		/* With the row's gap, twice the step from Show to the provider's line under it, so that line reads with the button. */
+		margin-block-end: var(--so-space-xs);
 	}
 	:where(.embed-section__figure) :global(.so-embed__label) {
 		display: inline-flex !important;
@@ -290,11 +295,6 @@
 			background-color: var(--so-color-accent);
 			color: var(--so-color-inverse) !important;
 		}
-	}
-	/* The content's name takes its own line over Show, as wide as the panel. */
-	:where(.embed-section__figure) :global(.so-embed__title) {
-		max-width: none !important;
-		text-wrap: pretty;
 	}
 	:where(.embed-section__figure) :global(.so-embed__note) {
 		max-width: 52ch;

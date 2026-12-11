@@ -832,6 +832,11 @@ describe("Broadsheet's held-back map and embed", () => {
       expect(read(id, file)).toContain('container-type: inline-size !important;');
     });
   }
+  for (const [id, file] of [['block.map', 'BlockMap.svelte'], ['media.embed', 'MediaEmbed.svelte'], ['block.embed', 'BlockEmbed.svelte']] as const) {
+    it(`${id} keeps the provider's line nearer Show than the content's name is (REVIEW.md D55)`, () => {
+      expect(read(id, file)).toMatch(/__title[^{]*\{[^}]*order: -1;[^}]*margin-block-end: var\(--so-space-xs\);/);
+    });
+  }
 });
 
 describe("Broadsheet's carousel", () => {

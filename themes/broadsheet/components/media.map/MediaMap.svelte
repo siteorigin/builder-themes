@@ -228,7 +228,8 @@
 			align-items: center !important;
 			align-content: flex-end !important;
 			justify-content: flex-start !important;
-			gap: var(--so-space-md) !important;
+			/* Wrapped under Show on a phone, the provider's line keeps a small step from the button it explains. */
+			gap: var(--so-space-xs) var(--so-space-md) !important;
 			padding: var(--so-space-lg) !important;
 			text-align: start !important;
 		}
