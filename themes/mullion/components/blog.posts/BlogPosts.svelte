@@ -342,7 +342,7 @@
 	}
 	/* The whole plate is the link, so the focus ring is drawn round the whole plate, on the paper outside it, rather
 	   than round the title (whose outline would cut into the picture) and the picture separately. */
-	:where(.posts--layout-sequence .posts__body) :global(.posts__title:focus-visible) {
+	:where(.posts--layout-sequence .posts__body) :global(.posts__title:where(:focus-visible)) {
 		outline: none;
 	}
 	:where(.posts--layout-sequence .posts__card:has(:global(.posts__title:focus-visible))) {
