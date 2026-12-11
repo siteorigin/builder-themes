@@ -363,7 +363,13 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           b.place('intro.page', {
             eyebrow: '',
             heading: 'Fees and practical information',
-            lead: 'What sessions cost, how to pay, and everything practical about coming to the room or meeting online.'
+            lead: 'What sessions cost, how to pay, and everything practical about coming to the room or meeting online.',
+            facts: [
+              { icon: 'banknote', label: `${FEE_IN_PERSON} in person, ${FEE_ONLINE} online` },
+              { icon: 'clock', label: `Sessions last ${SESSION_LENGTH}` }
+            ],
+            actionLabel: 'How to pay and find the room',
+            actionLink: { ...pageLink('fees'), anchor: 'practical' }
           }),
           // The one place the fees live in full. The figures come from therapist-content.ts, as on Home and in each area.
           b.place('pricing.menu', {
@@ -422,6 +428,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             'layout.split',
             {},
             {
+              anchor: 'practical',
               variant: { tone: 'muted', divider: 'line' },
               slots: {
                 primary: [

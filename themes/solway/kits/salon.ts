@@ -223,11 +223,15 @@ export const SALON_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'services', title: 'Services and prices', route: '/services/', description: 'Every service at {siteName}, with how long it takes and what it costs.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Services and prices',
-          heading: 'What we do, how long it takes and what it costs',
-          lead: 'Ten appointments in three groups. Prices are our standard fees; your stylist confirms the exact price at the consultation, before anything starts.',
-          actionLabel: REQUEST,
-          actionLink: pageLink('book')
+          eyebrow: '',
+          heading: 'Services and prices',
+          lead: 'Cuts, colour and occasion hair: what each appointment involves, how long it usually takes and our standard fee.',
+          facts: [
+            { id: 'fact-1', icon: 'pound-sterling', label: '“From” prices agreed before we start' },
+            { id: 'fact-2', icon: 'calendar', label: '24 hours’ notice to change or cancel' }
+          ],
+          actionLabel: 'See the service menu',
+          actionLink: menuLink
         }),
         b.place(
           'pricing.menu',
@@ -235,7 +239,7 @@ export const SALON_KIT: SiteKit = siteKit(
             heading: 'The service menu',
             lead: 'Each time includes a consultation and a wash. “From” means the price goes up with hair length, thickness or the amount of colour.',
             items: menuItems(),
-            note: 'Prices are for adult hair of average length and thickness. Please give us 24 hours’ notice to change or cancel an appointment.'
+            note: 'Prices are for adult hair of average length and thickness.'
           },
           { anchor: 'menu' }
         ),

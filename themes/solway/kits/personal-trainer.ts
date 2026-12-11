@@ -328,6 +328,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             eyebrow: '',
             heading: 'Coaching',
             lead: 'Three places to train, sessions that run the same way every time, and programmes with a clear shape. Here is how it all fits together.',
+            facts: [
+              { icon: 'clock', label: '45 or 60 minute sessions' },
+              { icon: 'layers', label: 'Studio, outdoors or online' }
+            ],
             actionLabel: 'Request a consultation',
             actionLink: pageLink('contact')
           }),
@@ -335,7 +339,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             'features.alternating',
             {
               eyebrow: 'Where you train',
-              heading: 'Studio, outdoors or online',
+              heading: 'Choose where to train',
               lead: 'You can stay with one or mix them. The plan travels with you.',
               items: [
                 {
@@ -383,7 +387,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             {
               eyebrow: 'How a session works',
               heading: 'Every session has the same simple shape',
-              lead: 'Whatever the format, an hour with me runs like this, so you always know what comes next.',
+              lead: 'Whatever the format, a session with me runs like this. Here is an hour, so you always know what comes next.',
               steps: [
                 {
                   icon: 'message-circle',

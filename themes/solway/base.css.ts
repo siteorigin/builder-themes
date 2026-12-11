@@ -44,10 +44,10 @@ const SURFACES = `:where(
 
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
- * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground.
+ * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, and so does
+ * a Page introduction's, so neither is taken for a neighbour on the same ground.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, .intro)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's

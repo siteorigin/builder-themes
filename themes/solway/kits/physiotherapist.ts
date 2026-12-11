@@ -401,10 +401,8 @@ const FACTS = [
 ];
 
 const PREPARE_FACTS = [
-  { icon: 'clock', label: 'How long', value: 'The first appointment is 45 minutes', link: NONE },
   { icon: 'shirt', label: 'What to wear', value: 'Comfortable clothes you can move in; shorts or a vest help for a knee or shoulder', link: NONE },
   { icon: 'clipboard-list', label: 'What to bring', value: 'Referral letters, scan reports and a list of your medicines, if you have them', link: NONE },
-  { icon: 'pound-sterling', label: 'Cost', value: `${FEE_ROWS[0].price} for the first appointment, paid on the day`, link: NONE },
   { icon: 'map-pin', label: 'Where', value: 'The Mill Yard, Mill Lane, with step-free access', link: NONE }
 ];
 
@@ -581,9 +579,14 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         });
         return [
         b.place('intro.page', {
-          eyebrow: 'Your first appointment',
+          eyebrow: '',
           heading: 'What happens at your first appointment',
-          lead: 'A first appointment lasts 45 minutes. Here is how it goes, what to bring and what you can ask for.',
+          lead: 'What to bring, and how we agree your treatment plan.',
+          facts: [
+            { icon: 'clock', label: '45 minutes' },
+            { icon: 'pound-sterling', label: `${FEE_ROWS[0].price}, paid on the day` },
+            { icon: 'accessibility', label: 'Step-free, ground floor' }
+          ],
           actionLabel: REQUEST,
           actionLink: REQUEST_LINK
         }),
@@ -614,7 +617,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
           facts: [
-            { icon: 'clock', label: '45 minutes' },
+            { icon: 'clock', label: 'Open Monday to Saturday' },
             { icon: 'map-pin', label: 'Mill Lane, Brookfield' }
           ],
           altNote: 'Prefer to talk?',
@@ -628,8 +631,13 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           eyebrow: 'Fees',
           heading: 'Fees and practical information',
           lead: 'What each appointment costs and how long it lasts. You are told the fee before you book.',
-          actionLabel: REQUEST,
-          actionLink: REQUEST_LINK
+          facts: [
+            { icon: 'pound-sterling', label: `${FEE_ROWS[0].name} ${FEE_ROWS[0].price}, ${FEE_ROWS[0].duration}` },
+            { icon: 'credit-card', label: 'Paid on the day, by card or cash' },
+            { icon: 'calendar', label: '24 hours’ notice to change a time' }
+          ],
+          actionLabel: 'Cancellations, insurance and receipts',
+          actionLink: { ...pageLink('fees'), anchor: 'good-to-know' }
         }),
         b.place('pricing.menu', {
           heading: 'Appointment fees',
@@ -645,7 +653,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             '**Private medical insurance.** If you have insurance that covers physiotherapy, check with your insurer before you book whether they need a referral or a claim number. We give you a receipt after each appointment that you can use to claim.',
             '**Paying.** You pay at the end of each appointment. If you would like to talk about spreading the cost of a longer course, ask when you request an appointment.'
           ]
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'muted' }, anchor: 'good-to-know' }),
         b.place('cta.banner', {
           eyebrow: 'Next step',
           heading: 'Ask for an appointment',
@@ -667,7 +675,9 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Location and booking',
           heading: 'Find us, and ask for an appointment',
-          lead: 'Send a request below, call, or call in. The practical details, hours and directions are underneath.'
+          lead: 'Send a request below, call, or call in. The practical details, hours and directions are underneath.',
+          actionLabel: 'See opening hours and contact details',
+          actionLink: { ...pageLink('location'), anchor: 'contact' }
         }),
         b.place('contact.form', {
           eyebrow: REQUEST,
@@ -687,7 +697,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             { icon: 'map-pin', label: 'Address', value: ADDRESS, link: NONE }
           ],
           hours: HOURS
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'muted' }, anchor: 'contact' }),
         b.place('media.map', {
           heading: 'Where we are',
           lead: 'In The Mill Yard, off Mill Lane, behind the old corn exchange.',

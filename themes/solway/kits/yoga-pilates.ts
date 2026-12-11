@@ -370,9 +370,13 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'timetable', title: 'Timetable', route: '/timetable/', description: 'The weekly yoga and Pilates timetable at Open Form Studio, with each class’s level and format.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Timetable',
+          eyebrow: '',
           heading: 'The weekly timetable',
-          lead: 'Every class repeats each week. Find a day and a time that suits you, and check the level: it is written next to each class.',
+          lead: 'Find a day and a time that suits you, then check the level written beside it.',
+          facts: [
+            { icon: 'clock', label: '50 to 60 minute classes' },
+            { icon: 'layers', label: 'Three levels, from complete beginner' }
+          ],
           actionLabel: 'About the classes',
           actionLink: collectionLink(CLASSES)
         }),
@@ -454,11 +458,15 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Passes, memberships and single-class fees at Open Form Studio.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Pricing',
+          eyebrow: '',
           heading: 'Passes and fees',
           lead: 'What each option costs and what it includes. Fees are stated in full, and nothing here is a booking.',
-          actionLabel: 'Enquire about classes',
-          actionLink: pageLink('book')
+          facts: [
+            { icon: 'pound-sterling', label: `First beginner class ${PASS_LIST[0].price}` },
+            { icon: 'layers', label: 'A reformer class counts as two on a pass' }
+          ],
+          actionLabel: 'Compare the passes',
+          actionLink: { ...pageLink('pricing'), anchor: 'passes' }
         }),
         connect(
           b,
@@ -467,7 +475,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
             heading: 'Pay in the way that suits you',
             lead: 'Try one class, buy ten to use when you can, or join for the month.',
             plans: passRows(PASS_LIST)
-          }),
+          }, { anchor: 'passes' }),
           'plans',
           {
             query: { collectionId: PASSES, sort: [{ field: 'entryOrder' }] },

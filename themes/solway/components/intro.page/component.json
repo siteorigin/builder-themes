@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A quiet opening for an inner page: a modest title, one orienting sentence and an optional next action as a text link. Breadcrumbs are available but off by default.",
+	"description": "A quiet opening for an inner page, in a soft rounded panel: a modest title with one orienting sentence directly under it, and, when the page has practical facts of its own, a small visit card beside the title holding those facts and the page's next step, hanging from the foot of the panel. One fact on its own is a note under the sentence; with no facts the next step is a text link there. Breadcrumbs are available but off by default.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -11,7 +11,9 @@
 		"heading",
 		"inner page",
 		"breadcrumb",
-		"breadcrumbs"
+		"breadcrumbs",
+		"at a glance",
+		"key facts"
 	],
 	"icon": "heading-1",
 	"properties": {
@@ -65,11 +67,36 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"facts": {
+			"type": "list",
+			"label": "Practical facts",
+			"itemLabel": "Fact",
+			"group": "Practical details",
+			"description": "Up to four facts this page answers at a glance, such as what a first appointment costs, how long it lasts or how to pay: each a line icon and a few words. Two or more, or one with a next step, sit in a visit card beside the title; one on its own is a note under the sentence; leave the list empty and the card goes. Use only facts the page itself states, and not the ones the closing panel repeats.",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "clock"
+				},
+				"label": {
+					"type": "string",
+					"label": "Text",
+					"default": "A practical fact",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [],
+			"max": 4,
+			"min": 0,
+			"titleField": "label"
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Next action label",
 			"default": "",
-			"description": "An optional link to the page a reader will want next, such as the fees or the booking page. It shows only when it also has a link."
+			"description": "An optional link to the page a reader will want next, such as the fees or the booking page. It shows only when it also has a link: under the sentence, or at the foot of the visit card when there are facts."
 		},
 		"actionLink": {
 			"type": "link",
@@ -90,6 +117,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"facts.label",
 		"actionLabel"
 	],
 	"outline": {
@@ -128,6 +156,45 @@
 					}
 				},
 				{
+					"kind": "element",
+					"id": "card",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "facts",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "fact",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-fact-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					"when": {
+						"$prop": "facts"
+					}
+				},
+				{
 					"kind": "link",
 					"id": "action",
 					"link": {
@@ -156,16 +223,17 @@
 		},
 		"container": {
 			"nodeId": "container",
-			"label": "Container",
+			"label": "Panel",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"background",
+				"radius"
 			]
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"maxWidth",
 				"rowGap"
 			]
 		},
@@ -217,6 +285,47 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Visit card",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border",
+				"radius",
+				"shadow"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Practical facts",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"border",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			],
+			"list": "facts"
+		},
+		"factIcon": {
+			"nodeId": "factIcon",
+			"label": "Fact icon",
+			"styleControls": [
+				"color"
+			],
+			"list": "facts"
 		}
 	},
 	"variantAxes": {
@@ -226,13 +335,13 @@
 			"default": "muted",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "No panel"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Soft panel"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Dark panel"
 				}
 			}
 		}
@@ -248,7 +357,19 @@
 				"actionLink": {
 					"type": "url",
 					"target": "https://example.com/fees"
-				}
+				},
+				"facts": [
+					{
+						"id": "fact-1",
+						"icon": "clock",
+						"label": "About 40 minutes for a first visit"
+					},
+					{
+						"id": "fact-2",
+						"icon": "clipboard-list",
+						"label": "Bring a list of your medicines"
+					}
+				]
 			}
 		},
 		{

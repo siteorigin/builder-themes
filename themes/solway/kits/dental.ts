@@ -590,6 +590,10 @@ export const DENTAL_KIT: SiteKit = siteKit(
           eyebrow: 'New patients',
           heading: 'New to Parkside Dental?',
           lead: 'A short guide to your first visit: how to ask, what happens, what to bring and what appointments cost.',
+          facts: [
+            { icon: 'clock', label: 'About 40 minutes for a first visit' },
+            { icon: 'pound-sterling', label: `${FEE.newPatient} new patient examination` }
+          ],
           actionLabel: REQUEST,
           actionLink: pageLink('location')
         }),
@@ -692,8 +696,8 @@ export const DENTAL_KIT: SiteKit = siteKit(
           eyebrow: 'Location and booking',
           heading: 'Find us and ask for an appointment',
           lead: 'Send a request and the team will get back to you to agree a time. Prefer to talk? The telephone number and opening hours are just below.',
-          actionLabel: '',
-          actionLink: NO_LINK
+          actionLabel: 'See opening hours and contact details',
+          actionLink: { ...pageLink('location'), anchor: 'contact' }
         }),
         b.place('contact.form', {
           heading: 'Request an appointment',
@@ -766,7 +770,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: NO_LINK
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'muted' }, anchor: 'contact' }
         ),
         section(
           b,

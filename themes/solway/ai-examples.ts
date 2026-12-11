@@ -100,11 +100,15 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     id: 'intro-page-first-visit',
     componentId: 'intro.page',
     keywords: ['intro', 'inner', 'page', 'first', 'visit', 'about', 'services', 'fees', 'team', 'title'],
-    description: 'Opening section for an inner page, with an optional action',
+    description: 'Opening section for an inner page: a title and one sentence in a soft panel, with the page’s own facts in a visit card beside them',
     props: {
       eyebrow: 'Your first visit',
       heading: 'What happens at a first appointment',
-      lead: 'How long it takes, what to bring and what to expect, so there are no surprises on the day.',
+      lead: 'How it goes, what to bring and what you can ask for, so there are no surprises on the day.',
+      facts: [
+        { icon: 'clock', label: '45 minutes' },
+        { icon: 'clipboard-list', label: 'Bring any referral letters' }
+      ],
       actionLabel: 'Request an appointment',
       actionLink: '/contact/'
     }

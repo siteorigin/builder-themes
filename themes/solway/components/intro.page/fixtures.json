@@ -62,5 +62,192 @@
 				"target": "https://example.com/fees"
 			}
 		}
+	},
+	"facts": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"facts-four": {
+		"props": {
+			"eyebrow": "Fees",
+			"heading": "Fees and practical information",
+			"lead": "What each appointment costs and how long it lasts.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "pound-sterling",
+					"label": "From £45 an appointment"
+				},
+				{
+					"id": "f2",
+					"icon": "credit-card",
+					"label": "Card or cash on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "calendar",
+					"label": "24 hours' notice to change"
+				},
+				{
+					"id": "f4",
+					"icon": "receipt",
+					"label": "Receipts for insurers"
+				}
+			],
+			"actionLabel": "See the fees",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
+	},
+	"facts-one": {
+		"props": {
+			"heading": "Passes and fees",
+			"lead": "",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "info",
+					"label": "Fees are stated in full, and nothing here is a booking"
+				}
+			]
+		}
+	},
+	"facts-inverse": {
+		"props": {
+			"eyebrow": "Your first appointment",
+			"heading": "What happens at your first appointment",
+			"lead": "Here is how a first visit goes, what to bring and what you can ask for.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "pound-sterling",
+					"label": "£65, paid on the day"
+				},
+				{
+					"id": "f3",
+					"icon": "clipboard-list",
+					"label": "Bring any referral letters"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"facts-long": {
+		"props": {
+			"eyebrow": "Practical information for new and returning clients",
+			"heading": "Fees, cancellation, concessions and what to expect when you arrive for your first appointment",
+			"lead": "A longer passage that runs to two or three sentences, to show how the section holds more text than its defaults give. It covers the length of a session, how payment works and what we ask if you need to change a time.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "Sessions are fifty minutes, at the same time each week where possible"
+				},
+				{
+					"id": "f2",
+					"icon": "video",
+					"label": "In the room on Westfield Road, or by video call"
+				}
+			],
+			"actionLabel": "Read about cancellations and changes to appointments",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
+	},
+	"facts-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "معلومات عملية",
+			"heading": "ماذا تتوقع في موعدك الأول",
+			"lead": "دليل قصير للزيارة الأولى: مدتها وما تحضره معك وما يحدث في النهاية.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "clock",
+					"label": "خمس وأربعون دقيقة"
+				},
+				{
+					"id": "f2",
+					"icon": "map-pin",
+					"label": "شارع الطاحونة"
+				}
+			],
+			"actionLabel": "اطلب موعدًا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
+	},
+	"short-title": {
+		"props": {
+			"heading": "Fees",
+			"lead": ""
+		}
+	},
+	"label-no-link": {
+		"props": {
+			"eyebrow": "Fees",
+			"heading": "Fees and practical information",
+			"lead": "What each appointment costs and how long it lasts.",
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "pound-sterling",
+					"label": "From £45 an appointment"
+				},
+				{
+					"id": "f2",
+					"icon": "credit-card",
+					"label": "Card or cash on the day"
+				}
+			],
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }
