@@ -1,0 +1,458 @@
+{
+	"winter-issue": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/what-the-river-keeps"
+					},
+					"title": "What the river keeps",
+					"description": "Ruth Ainsley spent four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"description": "Daniel Reyes on the crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/late-reading-room"
+					},
+					"title": "The late reading room",
+					"description": "Priya Natarajan on the librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/signal-box"
+					},
+					"title": "A signal box at the end of the line",
+					"description": "One electrician, forty years of wiring and the timetable that depends on both.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Dispatches"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/paving"
+					},
+					"title": "Spring on Market Street",
+					"description": "The mason who resets the paving each April, and what the winter takes out of it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Dispatches"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/letters"
+					},
+					"title": "Letters",
+					"description": "Readers on the autumn issue, the price of print and a bicycle repair shop in Duluth.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Letters"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"categories": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/second-page"
+					},
+					"title": "Second page",
+					"description": "A sentence or two about the second page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/third-page"
+					},
+					"title": "Third page",
+					"description": "A sentence or two about the third page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fourth-page"
+					},
+					"title": "Fourth page",
+					"description": "A sentence or two about the fourth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "First category"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/fifth-page"
+					},
+					"title": "Fifth page",
+					"description": "A sentence or two about the fifth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Second category"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/sixth-page"
+					},
+					"title": "Sixth page",
+					"description": "A sentence or two about the sixth page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "A third, longer category"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/first-page"
+					},
+					"title": "First page",
+					"description": "A sentence or two about the first page.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "A heading for this section",
+			"items": []
+		}
+	},
+	"winter-issue-dark-two": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/what-the-river-keeps"
+					},
+					"title": "What the river keeps",
+					"description": "Ruth Ainsley spent four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"description": "Daniel Reyes on the crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/late-reading-room"
+					},
+					"title": "The late reading room",
+					"description": "Priya Natarajan on the librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Essays"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/signal-box"
+					},
+					"title": "A signal box at the end of the line",
+					"description": "One electrician, forty years of wiring and the timetable that depends on both.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Dispatches"
+				},
+				{
+					"id": "item-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/paving"
+					},
+					"title": "Spring on Market Street",
+					"description": "The mason who resets the paving each April, and what the winter takes out of it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Dispatches"
+				},
+				{
+					"id": "item-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/letters"
+					},
+					"title": "Letters",
+					"description": "Readers on the autumn issue, the price of print and a bicycle repair shop in Duluth.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "Letters"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		}
+	},
+	"card-gap": {
+		"props": {
+			"heading": "Also in this issue",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/what-the-river-keeps"
+					},
+					"title": "What the river keeps",
+					"description": "Ruth Ainsley spent four seasons with the volunteers who rebuild the banks of the lower river by hand.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/eleven-nights"
+					},
+					"title": "Eleven nights on the Orchard Street bridge",
+					"description": "Daniel Reyes on the crew that keeps a ninety-year-old crossing open, one night at a time.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/essays/late-reading-room"
+					},
+					"title": "The late reading room",
+					"description": "Priya Natarajan on the librarians who keep a city branch open until midnight.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"gap": "40px"
+				}
+			}
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Contents",
+			"heading": ""
+		}
+	}
+}

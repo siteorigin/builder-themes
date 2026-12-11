@@ -1,0 +1,21 @@
+{
+  "booking": {
+    "props": {
+      "eyebrow": "Start a project",
+      "heading": "Book an intro call",
+      "lead": "Thirty minutes, no slides. Pick a time and tell us what you are making.",
+      "url": "https://cal.com/example/intro",
+      "title": "Intro call calendar",
+      "size": "16:9"
+    }
+  },
+  "tall": {
+    "props": {
+      "heading": "A newsletter form in a tall frame",
+      "url": "https://example.com/newsletter",
+      "title": "Newsletter form",
+      "size": "custom",
+      "height": 360
+    }
+  }
+}

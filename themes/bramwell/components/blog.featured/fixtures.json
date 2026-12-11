@@ -1,0 +1,110 @@
+{
+	"with-intro": {
+		"props": {
+			"eyebrow": "Insight",
+			"heading": "From the practice",
+			"lead": "One article we think is worth your time this month."
+		}
+	},
+	"read-more": {
+		"props": {
+			"eyebrow": "Insight",
+			"heading": "From the practice",
+			"readMoreLabel": "Read the article"
+		}
+	},
+	"standard-rail": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {
+			"eyebrow": "Insight",
+			"heading": "From the practice",
+			"lead": "One article we think is worth your time this month.",
+			"readMoreLabel": "Read the article"
+		}
+	},
+	"standard-no-intro": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {}
+	},
+	"no-intro": {
+		"props": {}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "From the practice"
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Insight",
+			"heading": "From the practice",
+			"readMoreLabel": "Read the article"
+		}
+	},
+	"inverse-standard": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "standard"
+		},
+		"props": {
+			"eyebrow": "Insight",
+			"heading": "From the practice"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over several lines on a phone to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"filtered": {
+		"props": {
+			"heading": "From the practice",
+			"collection": "insights",
+			"category": "property",
+			"tag": ""
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "コラム",
+			"heading": "注目の記事",
+			"lead": "今月お読みいただきたい一本です。",
+			"readMoreLabel": "記事を読む"
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "رؤى",
+			"heading": "من الممارسة",
+			"lead": "مقال نراه جديرًا بوقتك هذا الشهر.",
+			"readMoreLabel": "اقرأ المقال"
+		}
+	},
+	"no-entry": {
+		"props": {
+			"eyebrow": "Insight",
+			"heading": "From the practice",
+			"collection": "a-collection-with-nothing-in-it"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"collection": "a-collection-with-nothing-in-it"
+		}
+	}
+}

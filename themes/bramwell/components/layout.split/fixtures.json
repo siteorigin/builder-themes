@@ -1,0 +1,1992 @@
+{
+	"article-aside": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Briefing",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Reading a management letter",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A management letter is the short list of things your accountant noticed while preparing your accounts.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Most points are housekeeping. A few matter. Start with anything that mentions cash, tax or a deadline: those are the points with a cost if they are left.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.sm"
+							},
+							"paddingBlock": {
+								"token": "space.lg"
+							},
+							"paddingInline": {
+								"token": "space.lg"
+							},
+							"background": {
+								"token": "color.surface"
+							},
+							"border": "1px solid var(--so-color-border)",
+							"radius": {
+								"token": "radius.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"text": "At a glance",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									}
+								}
+							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Reading time",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "6 minutes",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Last reviewed",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "14 March 2027",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Written by",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Northline Advisory",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"pinned-divider": {
+		"variants": {
+			"divider": "line",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Process",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Four steps from first call to signed engagement",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.sm"
+							},
+							"paddingBlock": {
+								"token": "space.lg"
+							},
+							"paddingInline": {
+								"token": "space.lg"
+							},
+							"background": {
+								"token": "color.surface"
+							},
+							"border": "1px solid var(--so-color-border)",
+							"radius": {
+								"token": "radius.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"text": "Next step",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									}
+								}
+							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "First call",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "30 minutes",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Scope letter",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Within 2 days",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Fee",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Fixed, in writing",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"pinned-divider-end": {
+		"variants": {
+			"divider": "line",
+			"sticky": "pin-secondary",
+			"side": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Process",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Primary on the end side",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Primary stays first in the document, so a phone shows it on top, and takes the second column from tablet up.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.sm"
+							},
+							"paddingBlock": {
+								"token": "space.lg"
+							},
+							"paddingInline": {
+								"token": "space.lg"
+							},
+							"background": {
+								"token": "color.surface"
+							},
+							"border": "1px solid var(--so-color-border)",
+							"radius": {
+								"token": "radius.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"text": "Next step",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									}
+								}
+							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "First call",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "30 minutes",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Fee",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Fixed, in writing",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"muted-picture": {
+		"variants": {
+			"tone": "muted"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Our office",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "A small firm, in one room",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Seven people share an office above the high street. You meet whoever is working on your account, usually the same day you ask.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				},
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "row",
+							"gap": {
+								"token": "space.sm"
+							},
+							"wrap": true,
+							"align": "center"
+						}
+					},
+					"children": [
+						{
+							"kind": "link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/team"
+							},
+							"label": "Meet the team",
+							"appearance": "secondary"
+						}
+					]
+				}
+			],
+			"secondary": [
+				{
+					"kind": "image",
+					"image": {
+						"assetId": "@media:open-office",
+						"alt": "A quiet open-plan office with desks and a long window"
+					},
+					"styles": {
+						"base": {
+							"aspectRatio": "4/3",
+							"objectFit": "cover",
+							"radius": {
+								"token": "radius.lg"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 5
+				}
+			}
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Law",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Acting for owners, not their competitors",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We act for owner-managed businesses on contracts, employment and disputes. We tell you early whether a matter is worth contesting.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Sending a message does not create a client relationship. Please do not include confidential detail until we have confirmed that we can act.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Our approach",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.sm"
+							},
+							"paddingBlock": {
+								"token": "space.lg"
+							},
+							"paddingInline": {
+								"token": "space.lg"
+							},
+							"background": {
+								"token": "color.surface"
+							},
+							"border": "1px solid var(--so-color-border)",
+							"radius": {
+								"token": "radius.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"text": "Terms",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									}
+								}
+							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Engagement",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "12 months, rolling",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Fee",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Fixed, billed monthly",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Notice",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "30 days either side",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Review",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Every quarter",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Reporting",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "One page, monthly",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-side": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Only Primary",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "The second column is empty",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "From tablet up it keeps its place, so Primary keeps its side. Stacked on a phone, it takes no room.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "المذكرة",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "قراءة خطاب الإدارة",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "خطاب الإدارة هو قائمة قصيرة بما لاحظه المحاسب أثناء إعداد حساباتك.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.sm"
+							},
+							"paddingBlock": {
+								"token": "space.lg"
+							},
+							"paddingInline": {
+								"token": "space.lg"
+							},
+							"background": {
+								"token": "color.surface"
+							},
+							"border": "1px solid var(--so-color-border)",
+							"radius": {
+								"token": "radius.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"text": "لمحة سريعة",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									}
+								}
+							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "مدة القراءة",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "6 دقائق",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "解説",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "管理レターの読み方",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "管理レターは、決算をする中で会計士が気づいた点の短い一覧です。",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.sm"
+							},
+							"paddingBlock": {
+								"token": "space.lg"
+							},
+							"paddingInline": {
+								"token": "space.lg"
+							},
+							"background": {
+								"token": "color.surface"
+							},
+							"border": "1px solid var(--so-color-border)",
+							"radius": {
+								"token": "radius.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"text": "要点",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									}
+								}
+							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "読了時間",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "6分",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"split-least": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Narrow Primary",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "A third of the width",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Primary at its narrowest share beside a wide Secondary.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "image",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room with a long table and chairs"
+					},
+					"styles": {
+						"base": {
+							"aspectRatio": "4/3",
+							"objectFit": "cover",
+							"radius": {
+								"token": "radius.lg"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"split-most-end": {
+		"variants": {
+			"side": "end"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Wide Primary",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "Three quarters, on the end side",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Primary at its widest share, taking the second column, with a narrow Secondary beside it.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							},
+							"maxWidth": "40em"
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.sm"
+							},
+							"paddingBlock": {
+								"token": "space.lg"
+							},
+							"paddingInline": {
+								"token": "space.lg"
+							},
+							"background": {
+								"token": "color.surface"
+							},
+							"border": "1px solid var(--so-color-border)",
+							"radius": {
+								"token": "radius.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"text": "Details",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									}
+								}
+							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "Share",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "9 of 12",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,317 @@
+{
+	"componentId": "block.table",
+	"contractVersion": 1,
+	"name": "Table",
+	"description": "A ruled table from a table property: an ink rule under small tracked column headings, a hairline under every row, tabular figures, and a scroll inside its own region when it is wider than its column. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "content",
+	"tags": [
+		"table",
+		"data table",
+		"rows",
+		"columns",
+		"price list",
+		"timetable",
+		"schedule",
+		"comparison",
+		"specifications",
+		"block"
+	],
+	"icon": "table",
+	"properties": {
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_service",
+						"label": "Engagement"
+					},
+					{
+						"id": "col_cadence",
+						"label": "Cadence"
+					},
+					{
+						"id": "col_fee",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_service": [
+								{
+									"text": "Introductory conversation"
+								}
+							],
+							"col_cadence": [
+								{
+									"text": "Once"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "No charge"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_service": [
+								{
+									"text": "Diagnostic review"
+								}
+							],
+							"col_cadence": [
+								{
+									"text": "Over two weeks"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "£1,800"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_service": [
+								{
+									"text": "Monthly advisory"
+								}
+							],
+							"col_cadence": [
+								{
+									"text": "Monthly meeting"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "£950 a month"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": false
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table block",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"density": {
+			"label": "Density",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		}
+	},
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "An accounting firm’s fees",
+			"props": {
+				"caption": "Fixed monthly fees",
+				"table": {
+					"columns": [
+						{
+							"id": "c1",
+							"label": "Service"
+						},
+						{
+							"id": "c2",
+							"label": "Includes"
+						},
+						{
+							"id": "c3",
+							"label": "Fee",
+							"align": "end"
+						}
+					],
+					"rows": [
+						{
+							"id": "r1",
+							"cells": {
+								"c1": [
+									{
+										"text": "Bookkeeping"
+									}
+								],
+								"c2": [
+									{
+										"text": "Monthly reconciliation and a short report"
+									}
+								],
+								"c3": [
+									{
+										"text": "£220"
+									}
+								]
+							}
+						},
+						{
+							"id": "r2",
+							"cells": {
+								"c1": [
+									{
+										"text": "Payroll"
+									}
+								],
+								"c2": [
+									{
+										"text": "Up to ten staff"
+									}
+								],
+								"c3": [
+									{
+										"text": "£90"
+									}
+								]
+							}
+						}
+					]
+				},
+				"rowHeaders": true
+			}
+		},
+		{
+			"description": "A recruitment agency’s fee schedule",
+			"props": {
+				"table": {
+					"columns": [
+						{
+							"id": "c1",
+							"label": "Salary band"
+						},
+						{
+							"id": "c2",
+							"label": "Fee",
+							"align": "end"
+						}
+					],
+					"rows": [
+						{
+							"id": "r1",
+							"cells": {
+								"c1": [
+									{
+										"text": "Up to £40,000"
+									}
+								],
+								"c2": [
+									{
+										"text": "12%"
+									}
+								]
+							}
+						},
+						{
+							"id": "r2",
+							"cells": {
+								"c1": [
+									{
+										"text": "£40,001 to £70,000"
+									}
+								],
+								"c2": [
+									{
+										"text": "15%"
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			"variants": {
+				"density": "compact"
+			}
+		}
+	]
+}

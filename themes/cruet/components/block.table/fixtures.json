@@ -1,0 +1,226 @@
+{
+	"compact-with-row-headings": {
+		"props": {
+			"caption": "This week's soups",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "c1",
+						"label": "Soup"
+					},
+					{
+						"id": "c2",
+						"label": "Served"
+					},
+					{
+						"id": "c3",
+						"label": "Bowl",
+						"align": "end"
+					},
+					{
+						"id": "c4",
+						"label": "Quart to take home",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c1": [
+								{
+									"text": "Roast tomato and basil"
+								}
+							],
+							"c2": [
+								{
+									"text": "Monday to Friday"
+								}
+							],
+							"c3": [
+								{
+									"text": "$7.50"
+								}
+							],
+							"c4": [
+								{
+									"text": "$14.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c1": [
+								{
+									"text": "Leek, potato and a very long name that wraps onto a second line to show how a row heading holds"
+								}
+							],
+							"c2": [
+								{
+									"text": "Tuesday and Thursday"
+								}
+							],
+							"c3": [
+								{
+									"text": "$8.00"
+								}
+							],
+							"c4": [
+								{
+									"text": "$15.50"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c1": [
+								{
+									"text": "Chickpea and lemon",
+									"strong": true
+								}
+							],
+							"c2": [
+								{
+									"text": "Weekends"
+								}
+							],
+							"c3": [
+								{
+									"text": "$7.50"
+								}
+							],
+							"c4": [
+								{
+									"text": "$14.00"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"caption": {
+		"props": {
+			"caption": "Opening hours"
+		}
+	},
+	"many-columns": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Package"
+					},
+					{
+						"id": "b",
+						"label": "Guests"
+					},
+					{
+						"id": "c",
+						"label": "Courses",
+						"align": "end"
+					},
+					{
+						"id": "d",
+						"label": "Notice"
+					},
+					{
+						"id": "e",
+						"label": "From, per guest",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Working lunch"
+								}
+							],
+							"b": [
+								{
+									"text": "10 to 40"
+								}
+							],
+							"c": [
+								{
+									"text": "2"
+								}
+							],
+							"d": [
+								{
+									"text": "3 days"
+								}
+							],
+							"e": [
+								{
+									"text": "$18.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "Seated dinner"
+								}
+							],
+							"b": [
+								{
+									"text": "20 to 80"
+								}
+							],
+							"c": [
+								{
+									"text": "3"
+								}
+							],
+							"d": [
+								{
+									"text": "2 weeks"
+								}
+							],
+							"e": [
+								{
+									"text": "$46.00"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Item"
+					},
+					{
+						"id": "b",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": []
+			}
+		}
+	}
+}

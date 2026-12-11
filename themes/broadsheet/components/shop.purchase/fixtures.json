@@ -1,0 +1,31 @@
+{
+	"own-labels": {
+		"props": {
+			"quantityLabel": "How many copies",
+			"buttonLabel": "Add to order"
+		}
+	},
+	"no-quantity": {
+		"props": {
+			"showQuantity": false
+		}
+	},
+	"own-quantity-edge": {
+		"overrides": {
+			"quantity": {
+				"base": {
+					"border": "2px solid currentColor"
+				}
+			}
+		}
+	},
+	"own-quantity-corners": {
+		"overrides": {
+			"quantity": {
+				"base": {
+					"radius": "6px"
+				}
+			}
+		}
+	}
+}

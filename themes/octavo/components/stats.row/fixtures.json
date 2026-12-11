@@ -1,0 +1,214 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"note": "A longer note that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250,000",
+					"unit": "words",
+					"label": "A much longer label that runs over two or three lines on a phone",
+					"context": "A longer line of context that runs to two lines in a narrow column."
+				},
+				{
+					"id": "item-2",
+					"value": "14",
+					"unit": "",
+					"label": "Figure number 2",
+					"context": "Context for this figure"
+				},
+				{
+					"id": "item-3",
+					"value": "21",
+					"unit": "",
+					"label": "Figure number 3",
+					"context": "Context for this figure"
+				},
+				{
+					"id": "item-4",
+					"value": "28",
+					"unit": "",
+					"label": "Figure number 4",
+					"context": "Context for this figure"
+				},
+				{
+					"id": "item-5",
+					"value": "35",
+					"unit": "",
+					"label": "Figure number 5",
+					"context": "Context for this figure"
+				},
+				{
+					"id": "item-6",
+					"value": "42",
+					"unit": "",
+					"label": "Figure number 6",
+					"context": "Context for this figure"
+				},
+				{
+					"id": "item-7",
+					"value": "49",
+					"unit": "",
+					"label": "Figure number 7",
+					"context": "Context for this figure"
+				},
+				{
+					"id": "item-8",
+					"value": "56",
+					"unit": "",
+					"label": "Figure number 8",
+					"context": "Context for this figure"
+				}
+			]
+		}
+	},
+	"one-figure": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4",
+					"unit": "",
+					"label": "Issues a year",
+					"context": "Spring, summer, autumn and winter"
+				}
+			]
+		}
+	},
+	"units-and-context-split": {
+		"props": {
+			"lead": "Four facts, set beside their heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4",
+					"unit": "",
+					"label": "Issues a year",
+					"context": "Spring, summer, autumn and winter"
+				},
+				{
+					"id": "item-2",
+					"value": "96",
+					"unit": "pages",
+					"label": "In each printed issue",
+					"context": "Stitched, on uncoated paper"
+				},
+				{
+					"id": "item-3",
+					"value": "1",
+					"unit": "email",
+					"label": "A week, on Fridays",
+					"context": "Sent in the morning"
+				},
+				{
+					"id": "item-4",
+					"value": "0",
+					"unit": "",
+					"label": "Ads inside articles",
+					"context": "Paid for by members"
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"split-wide-heading": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4",
+					"unit": "",
+					"label": "Issues a year",
+					"context": "Spring, summer, autumn and winter"
+				},
+				{
+					"id": "item-2",
+					"value": "96",
+					"unit": "pages",
+					"label": "In each printed issue",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"no-labels-context": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "4",
+					"unit": "",
+					"label": "Issues a year",
+					"context": ""
+				},
+				{
+					"id": "item-2",
+					"value": "96",
+					"unit": "pages",
+					"label": "In each printed issue",
+					"context": ""
+				},
+				{
+					"id": "item-3",
+					"value": "1",
+					"unit": "",
+					"label": "Email a week",
+					"context": ""
+				}
+			],
+			"note": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "المجلة بالأرقام",
+			"heading": "بعض الحقائق عن طريقة عملنا",
+			"note": "هذه أرقام العمل في المجلة، وليست أرقام الجمهور.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "٤",
+					"unit": "",
+					"label": "أعداد في السنة",
+					"context": "الربيع والصيف والخريف والشتاء"
+				},
+				{
+					"id": "item-2",
+					"value": "٩٦",
+					"unit": "صفحة",
+					"label": "في كل عدد مطبوع",
+					"context": "مخيطة، على ورق غير مصقول"
+				},
+				{
+					"id": "item-3",
+					"value": "١",
+					"unit": "بريد",
+					"label": "في الأسبوع، يوم الجمعة",
+					"context": ""
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,84 @@
+{
+	"plain": {
+		"props": {
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The board, the timeline and the review queue."
+		}
+	},
+	"card": {
+		"props": {
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The board, the timeline and the review queue."
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"inverse": {
+		"props": {
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The board, the timeline and the review queue."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-caption": {
+		"props": {
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": ""
+		}
+	},
+	"long-caption": {
+		"props": {
+			"title": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the video",
+			"caption": "A caption that says what the video shows."
+		}
+	}
+}

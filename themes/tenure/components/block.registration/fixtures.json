@@ -1,0 +1,65 @@
+{
+	"with-links": {
+		"props": {
+			"links": [
+				{
+					"id": "a",
+					"label": "Check the public register",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/register"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Our complaints procedure",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/complaints"
+					}
+				}
+			]
+		}
+	},
+	"adviser": {
+		"props": {
+			"label": "Registration",
+			"statement": "Eleanor Harrow is a registered financial adviser with [regulator].",
+			"details": [
+				{
+					"id": "a",
+					"label": "Individual reference",
+					"value": "[number]"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"statement": "A much longer statement that runs over several lines, naming the firm in full, the regulator and the activities it is permitted to carry on, to show how the block holds it.",
+			"details": [
+				{
+					"id": "a",
+					"label": "A much longer label for a detail",
+					"value": "A long value such as an address or a reference number that wraps: ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"label": "",
+			"statement": "",
+			"details": []
+		}
+	}
+}

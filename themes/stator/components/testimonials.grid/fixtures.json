@@ -1,0 +1,320 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A longer quote that runs to three or four sentences, to show how the card holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "A longer name for the person quoted, running onto a second line",
+					"role": "A longer role and company name that wraps onto another line",
+					"source": "A longer source line, such as a customer interview with a date and a place",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A longer quote that runs to three or four sentences, to show how the card holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "A longer name for the person quoted, running onto a second line",
+					"role": "A longer role and company name that wraps onto another line",
+					"source": "A longer source line, such as a customer interview with a date and a place",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Short.",
+					"name": "Name",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"none-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "First client",
+					"role": "Their role, organisation",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Second client",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words.",
+					"name": "Third client",
+					"role": "Their role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"no-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-quote": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"portraits": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"no-attribution": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ماذا يقول العملاء",
+			"lead": "اقتباسات تجريبية: استبدلها بكلمات عملائك.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "اقتباس تجريبي: توقفنا عن السؤال عمن يملك ماذا في الاجتماع الأسبوعي.",
+					"name": "عميل تجريبي",
+					"role": "مدير العمليات، اسم الشركة",
+					"source": "المصدر وتاريخ الاقتباس",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "اقتباس تجريبي: خطوات المراجعة قللت المفاجآت.",
+					"name": "عميل تجريبي",
+					"role": "قائد التصميم",
+					"source": "المصدر وتاريخ الاقتباس",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "اقتباس تجريبي: الجدول الزمني جعل التأخيرات واضحة.",
+					"name": "عميل تجريبي",
+					"role": "مدير مشروع",
+					"source": "المصدر وتاريخ الاقتباس",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	}
+}

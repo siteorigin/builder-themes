@@ -1,0 +1,705 @@
+{
+	"with-links": {
+		"props": {
+			"featured": {
+				"title": "A plan you can read at a glance",
+				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See the plan view",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/features/plans"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stay on top of due dates",
+					"description": "Today, this week and overdue, in one list sorted by date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Due dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/due"
+					}
+				}
+			]
+		}
+	},
+	"featured-end-links": {
+		"props": {
+			"featured": {
+				"title": "A plan you can read at a glance",
+				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See the plan view",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/features/plans"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stay on top of due dates",
+					"description": "Today, this week and overdue, in one list sorted by date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Due dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/due"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end"
+		}
+	},
+	"dark": {
+		"props": {
+			"featured": {
+				"title": "A plan you can read at a glance",
+				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See the plan view",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/features/plans"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stay on top of due dates",
+					"description": "Today, this week and overdue, in one list sorted by date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Due dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/due"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"featured": {
+				"title": "A plan you can read at a glance",
+				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See the plan view",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/features/plans"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stay on top of due dates",
+					"description": "Today, this week and overdue, in one list sorted by date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Due dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/due"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"two-items": {
+		"props": {
+			"featured": {
+				"title": "A plan you can read at a glance",
+				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See the plan view",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/features/plans"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				}
+			]
+		}
+	},
+	"eight-items": {
+		"props": {
+			"featured": {
+				"title": "A plan you can read at a glance",
+				"description": "Tasks, owners and dates on one screen. Switch between board, list and timeline without losing your place.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See the plan view",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/features/plans"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stay on top of due dates",
+					"description": "Today, this week and overdue, in one list sorted by date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Due dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/due"
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Stay on top of due dates",
+					"description": "Today, this week and overdue, in one list sorted by date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Due dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/due"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the panel",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"featured": {
+				"title": "A featured title long enough to run to three lines in the panel on a narrow phone screen",
+				"description": "A longer description that runs to four or five sentences, to show how the panel holds more words than the default gives. It stays inside its measure and the frame still sits at the panel foot.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "See the plan view",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/features/plans"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A small feature title long enough to wrap onto a second and third line in the narrow stack",
+					"description": "A longer description that runs to three or four sentences, to show how a row holds more words than the defaults give.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stay on top of due dates",
+					"description": "Today, this week and overdue, in one list sorted by date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Due dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/due"
+					}
+				}
+			]
+		}
+	},
+	"empty-featured": {
+		"props": {
+			"featured": {
+				"title": "",
+				"description": "",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Hand a task over with a note",
+					"description": "Give a task one owner and a due date. When someone else picks it up, the note goes with it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About handovers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Review in place",
+					"description": "Request a review on the task, and approve or send it back from the inbox.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Export when asked",
+					"description": "Export a plan or its history as a CSV for anyone who needs the record.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Export formats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stay on top of due dates",
+					"description": "Today, this week and overdue, in one list sorted by date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Due dates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/due"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "كل خطة في متناول اليد",
+			"lead": "افتح خطة وانظر إلى لوحتها وقائمتها وجدولها الزمني معا.",
+			"featured": {
+				"title": "خطة تقرأها بنظرة واحدة",
+				"description": "المهام والمسؤولون والتواريخ في شاشة واحدة.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "اقرأ المزيد",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/features/plans"
+				}
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "تسليم مهمة",
+					"description": "وصف قصير لهذه الميزة.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/handover"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "مراجعة داخلية",
+					"description": "وصف قصير لهذه الميزة.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "تصدير",
+					"description": "وصف قصير لهذه الميزة.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/export"
+					}
+				}
+			]
+		}
+	}
+}

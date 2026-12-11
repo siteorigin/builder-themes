@@ -1,0 +1,2108 @@
+{
+	"house": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"no-phone": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"phone-only": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n9",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n10",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "020 7946 0123"
+		}
+	},
+	"current-page": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n11",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n12",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n13",
+					"label": "This page",
+					"link": {
+						"type": "page",
+						"target": "pg_capture3"
+					}
+				},
+				{
+					"id": "n14",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n15",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"current-in-submenu": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n16",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n17",
+					"label": "This page",
+					"link": {
+						"type": "page",
+						"target": "pg_capture3"
+					},
+					"sub": true
+				},
+				{
+					"id": "n18",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n19",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"submenu-without-a-page": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "A link with no page yet",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n20",
+					"label": "First page under it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n21",
+					"label": "Second page under it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n22",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"notice": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"notice": "Our offices are closed on Monday 29 December. Replies resume on Tuesday.",
+			"noticeLabel": "Holiday hours",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/hours"
+			}
+		}
+	},
+	"notice-long": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"notice": "A longer notice that runs to the most the field allows, to show how the header holds two or three lines of it on a phone with its link after.",
+			"noticeLabel": "A longer link label for it",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			}
+		}
+	},
+	"notice-without-a-link": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"notice": "A notice with no link of its own."
+		}
+	},
+	"notice-inverse": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"surface": "inverse",
+			"notice": "Our offices are closed on Monday 29 December.",
+			"noticeLabel": "Holiday hours",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/hours"
+			}
+		}
+	},
+	"search": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"showSearch": true
+		}
+	},
+	"search-no-menu": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"showSearch": true
+		}
+	},
+	"secondary-action": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"ctaStyle": "secondary"
+		}
+	},
+	"action-only": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"one-link": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n23",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"brand-only": {
+		"props": {
+			"siteName": "Northline Advisory"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"siteName": "Hallworth, Pemberton and Strand Chartered Accountants and Business Advisers",
+			"links": [
+				{
+					"id": "n24",
+					"label": "Tax compliance for owner-managed companies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "n25",
+					"label": "Management accounts and monthly reporting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "n26",
+					"label": "Payroll",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				},
+				{
+					"id": "n27",
+					"label": "About the partnership",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/d"
+					}
+				},
+				{
+					"id": "n28",
+					"label": "Careers and training contracts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/e"
+					}
+				},
+				{
+					"id": "n29",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/f"
+					}
+				},
+				{
+					"id": "n30",
+					"label": "Client portal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/g"
+					}
+				},
+				{
+					"id": "n31",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/h"
+					}
+				},
+				{
+					"id": "n32",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/i"
+					}
+				},
+				{
+					"id": "n33",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/j"
+					}
+				}
+			],
+			"phone": "+44 (0)20 7946 0123",
+			"ctaLabel": "Request a no-obligation consultation",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"many-links": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n34",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n35",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n36",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n37",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n38",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n39",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "n40",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "n41",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"surface-white": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"surface": "surface"
+		}
+	},
+	"subtle": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"surface": "subtle"
+		}
+	},
+	"inverse": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"surface": "inverse"
+		}
+	},
+	"inverse-secondary": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"surface": "inverse",
+			"ctaStyle": "secondary"
+		}
+	},
+	"not-sticky": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"sticky": false
+		}
+	},
+	"logo": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"logo": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": "Northline Advisory"
+			},
+			"showSiteName": false
+		}
+	},
+	"logo-lockup": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"logo": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": ""
+			}
+		}
+	},
+	"logo-small": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"logo": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": ""
+			},
+			"logoSize": "small"
+		}
+	},
+	"logo-large": {
+		"props": {
+			"siteName": "Northline Advisory",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Advisory retainers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Annual planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fractional finance",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/finance"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Who we help",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/who-we-help"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "How we work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/how-we-work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "Discuss your needs",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"logo": {
+				"assetId": "@media:p-nadia-okafor",
+				"alt": ""
+			},
+			"logoSize": "large"
+		}
+	},
+	"another-business-law": {
+		"props": {
+			"siteName": "Alder Practice",
+			"links": [
+				{
+					"id": "n42",
+					"label": "Practice areas",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/practice"
+					}
+				},
+				{
+					"id": "n43",
+					"label": "Employment",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/practice/employment"
+					},
+					"sub": true
+				},
+				{
+					"id": "n44",
+					"label": "Commercial contracts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/practice/contracts"
+					},
+					"sub": true
+				},
+				{
+					"id": "n45",
+					"label": "Disputes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/practice/disputes"
+					},
+					"sub": true
+				},
+				{
+					"id": "n46",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "n47",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "n48",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				}
+			],
+			"phone": "+1 555 0192",
+			"ctaLabel": "Contact the firm",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"another-business-engineering": {
+		"props": {
+			"siteName": "Stonebridge Engineering",
+			"links": [
+				{
+					"id": "n49",
+					"label": "Capabilities",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/capabilities"
+					}
+				},
+				{
+					"id": "n50",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					}
+				},
+				{
+					"id": "n51",
+					"label": "Quality",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quality"
+					}
+				},
+				{
+					"id": "n52",
+					"label": "Case studies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cases"
+					}
+				},
+				{
+					"id": "n53",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"phone": "+44 1865 555 0147",
+			"ctaLabel": "Request a quotation",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"surface": "surface"
+		}
+	},
+	"another-business-recruitment": {
+		"props": {
+			"siteName": "Bridgefield Talent",
+			"links": [
+				{
+					"id": "n54",
+					"label": "Employers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/employers"
+					}
+				},
+				{
+					"id": "n55",
+					"label": "Candidates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/candidates"
+					}
+				},
+				{
+					"id": "n56",
+					"label": "Sectors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sectors"
+					}
+				},
+				{
+					"id": "n57",
+					"label": "Vacancies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vacancies"
+					}
+				},
+				{
+					"id": "n58",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Register a vacancy",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/register"
+			},
+			"ctaStyle": "primary"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"siteName": "نورثلاين للاستشارات",
+			"links": [
+				{
+					"id": "n59",
+					"label": "الخدمات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n60",
+					"label": "الاستشارات المستمرة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n61",
+					"label": "التخطيط السنوي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n62",
+					"label": "من نحن",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n63",
+					"label": "تواصل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"phone": "+1 555 0134",
+			"ctaLabel": "ناقش احتياجاتك",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"siteName": "ノースライン・アドバイザリー",
+			"links": [
+				{
+					"id": "n64",
+					"label": "サービス",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n65",
+					"label": "顧問契約",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retainers"
+					},
+					"sub": true
+				},
+				{
+					"id": "n66",
+					"label": "年間計画",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/planning"
+					},
+					"sub": true
+				},
+				{
+					"id": "n67",
+					"label": "私たちについて",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n68",
+					"label": "お問い合わせ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"phone": "+81 3 5550 0134",
+			"ctaLabel": "ご相談はこちら",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"notice-rtl": {
+		"lang": "ar",
+		"props": {
+			"siteName": "نورثلاين",
+			"notice": "مكاتبنا مغلقة يوم الاثنين الموافق 29 ديسمبر.",
+			"noticeLabel": "ساعات العطلة",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/hours"
+			},
+			"links": [
+				{
+					"id": "n69",
+					"label": "الخدمات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n70",
+					"label": "تواصل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	}
+}

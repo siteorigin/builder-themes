@@ -1,0 +1,634 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"monthlyLabel": "Pay monthly",
+			"annualLabel": "Pay for the year",
+			"plans": [
+				{
+					"id": "p1",
+					"name": "A plan with a rather long name that wraps",
+					"description": "A longer description of what this plan covers, running to a few sentences so the start column has to hold more words than a short one would.",
+					"badge": "",
+					"monthlyPrice": "$12,400",
+					"monthlyNote": "per month, billed monthly in advance, plus taxes",
+					"annualPrice": "$124,000",
+					"annualNote": "per year, billed once in advance, plus taxes",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature with a long description that wraps onto a second line to show how the list holds"
+									}
+								],
+								[
+									{
+										"text": "Another feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this plan",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Recommended plan",
+					"description": "A shorter description.",
+					"badge": "Recommended",
+					"monthlyPrice": "$24,000",
+					"monthlyNote": "per month",
+					"annualPrice": "$240,000",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One feature"
+									}
+								],
+								[
+									{
+										"text": "Another feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"one-plan": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Advisory",
+					"description": "Regular planning and a monthly review.",
+					"badge": "Recommended",
+					"monthlyPrice": "$900",
+					"monthlyNote": "per month",
+					"annualPrice": "$9,000",
+					"annualNote": "per year, two months included",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Monthly review of figures"
+									}
+								],
+								[
+									{
+										"text": "Quarterly planning session"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"max-plans": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Starter",
+					"description": "A short description.",
+					"badge": "",
+					"monthlyPrice": "$200",
+					"monthlyNote": "per month",
+					"annualPrice": "$2,000",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Foundation",
+					"description": "A short description.",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "per month",
+					"annualPrice": "$4,500",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p3",
+					"name": "Advisory",
+					"description": "A short description.",
+					"badge": "Recommended",
+					"monthlyPrice": "$900",
+					"monthlyNote": "per month",
+					"annualPrice": "$9,000",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p4",
+					"name": "Partner",
+					"description": "A short description.",
+					"badge": "",
+					"monthlyPrice": "$1,800",
+					"monthlyNote": "per month",
+					"annualPrice": "$18,000",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p5",
+					"name": "Group",
+					"description": "A short description.",
+					"badge": "",
+					"monthlyPrice": "$2,600",
+					"monthlyNote": "per month",
+					"annualPrice": "$26,000",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p6",
+					"name": "Enterprise",
+					"description": "A short description.",
+					"badge": "",
+					"monthlyPrice": "$4,000",
+					"monthlyNote": "per month",
+					"annualPrice": "$40,000",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"no-actions": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Essentials",
+					"description": "A named partner.",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "per month",
+					"annualPrice": "$4,500",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Monthly call"
+									}
+								],
+								[
+									{
+										"text": "Quarterly summary"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Advisory",
+					"description": "Planning and review.",
+					"badge": "Recommended",
+					"monthlyPrice": "$900",
+					"monthlyNote": "per month",
+					"annualPrice": "$9,000",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Monthly review"
+									}
+								],
+								[
+									{
+										"text": "Quarterly planning"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"monthly-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Essentials",
+					"description": "A named partner.",
+					"badge": "",
+					"monthlyPrice": "$450",
+					"monthlyNote": "per month",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Monthly call"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Advisory",
+					"description": "Planning and review.",
+					"badge": "Recommended",
+					"monthlyPrice": "$900",
+					"monthlyNote": "per month",
+					"annualPrice": "",
+					"annualNote": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Monthly review"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"it-services": {
+		"props": {
+			"eyebrow": "Managed IT",
+			"heading": "Support plans",
+			"lead": "Per user, per month. Pay for the year and the last two months are not charged.",
+			"plans": [
+				{
+					"id": "p1",
+					"name": "Essential",
+					"description": "Help desk and monitoring for small teams.",
+					"badge": "",
+					"monthlyPrice": "$24",
+					"monthlyNote": "per user, per month",
+					"annualPrice": "$240",
+					"annualNote": "per user, per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Help desk, weekday hours"
+									}
+								],
+								[
+									{
+										"text": "Device and patch management"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to an engineer",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Complete",
+					"description": "Everything in Essential plus security and backup.",
+					"badge": "Recommended",
+					"monthlyPrice": "$39",
+					"monthlyNote": "per user, per month",
+					"annualPrice": "$390",
+					"annualNote": "per user, per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Essential"
+									}
+								],
+								[
+									{
+										"text": "Backup and recovery testing"
+									}
+								],
+								[
+									{
+										"text": "Quarterly review with an engineer"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to an engineer",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "顧問契約",
+			"heading": "月払いまたは年払い",
+			"lead": "月ごとのお支払い、または年額で2か月分をお得に。",
+			"monthlyLabel": "月払い",
+			"annualLabel": "年払い",
+			"switchLabel": "お支払い期間",
+			"plans": [
+				{
+					"id": "p1",
+					"name": "エッセンシャル",
+					"description": "パートナーとの月次面談。",
+					"badge": "",
+					"monthlyPrice": "¥45,000",
+					"monthlyNote": "月額",
+					"annualPrice": "¥450,000",
+					"annualNote": "年額",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "月1回のパートナー面談"
+									}
+								],
+								[
+									{
+										"text": "四半期ごとの書面報告"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "相談する",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "アドバイザリー",
+					"description": "計画と月次レビュー。",
+					"badge": "おすすめ",
+					"monthlyPrice": "¥90,000",
+					"monthlyNote": "月額",
+					"annualPrice": "¥900,000",
+					"annualNote": "年額",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "月次の数値レビュー"
+									}
+								],
+								[
+									{
+										"text": "四半期ごとの計画セッション"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "相談する",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	}
+}

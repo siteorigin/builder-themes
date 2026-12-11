@@ -1,0 +1,220 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0113 496 0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			}
+		}
+	},
+	"stacked-actions": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0113 496 0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"muted-actions": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0113 496 0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse-actions": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0113 496 0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"inverse-stacked": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0113 496 0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "start"
+		}
+	},
+	"button-only": {
+		"props": {
+			"primaryLabel": "Request a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/consult"
+			},
+			"note": ""
+		}
+	},
+	"line-only": {
+		"props": {
+			"primaryLabel": "",
+			"secondaryLabel": "hello@example.com",
+			"secondaryLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			}
+		}
+	},
+	"copy-only": {
+		"props": {
+			"note": ""
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"primaryLabel": "Get in touch",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Or telephone the office on 0113 496 0142 during working hours",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			},
+			"eyebrow": "Independent advisers to owner-managed businesses across the north of England",
+			"heading": "Tell us what is happening in the business, even if you are not yet sure what you need to ask",
+			"lead": "A first conversation takes about forty-five minutes. We listen, ask what we need to, and tell you plainly whether we can help, whether someone else would be better placed to, or whether the thing you are worried about is smaller than it feels.",
+			"note": "We reply by the end of the next working day from the adviser who would lead your engagement, and we do not pass your details to anyone else, ever."
+		}
+	},
+	"law-firm": {
+		"props": {
+			"eyebrow": "Alder Practice",
+			"heading": "Talk to a solicitor before you decide anything",
+			"lead": "Tell us briefly what has happened. We will say which of us can help, what it is likely to involve and what it will cost.",
+			"primaryLabel": "Contact the firm",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441174960142"
+			},
+			"note": "Sending an enquiry does not create a client relationship. Please do not include confidential detail."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"engineering": {
+		"props": {
+			"eyebrow": "Quotations",
+			"heading": "Send us the drawing and the quantity",
+			"lead": "We quote within three working days and will tell you if a tolerance or material needs a second look.",
+			"primaryLabel": "Request a quotation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"secondaryLabel": "quotes@example.com",
+			"secondaryLink": {
+				"type": "email",
+				"target": "quotes@example.com"
+			},
+			"note": "Drawings are kept confidential."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "ノースライン・アドバイザリー",
+			"heading": "事業の現状を、まずお聞かせください",
+			"lead": "初回のご相談は45分ほどです。お話をうかがい、お力になれるかどうかを率直にお伝えします。",
+			"primaryLabel": "ご相談はこちら",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "お電話：0113-496-0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			},
+			"note": "翌営業日の終わりまでにご返信します。"
+		},
+		"lang": "ja"
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "نورثلاين للاستشارات",
+			"heading": "أخبرنا بما يجري في عملك",
+			"lead": "تستغرق المحادثة الأولى نحو خمس وأربعين دقيقة. نستمع ونسأل ثم نخبرك بصراحة إن كنا قادرين على المساعدة.",
+			"primaryLabel": "ناقش احتياجاتك",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا: 0113 496 0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			},
+			"note": "نرد بنهاية يوم العمل التالي."
+		},
+		"lang": "ar"
+	}
+}

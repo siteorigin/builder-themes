@@ -1,0 +1,465 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Read the Review by the month while you decide, or take a whole year of printed issues and save the price of two",
+			"lead": "Every rate includes the archive online, from the first issue to the one in the post. Prices are in US dollars and include postage inside the United States; we post abroad at cost. A print subscription can be paused for up to two issues, and is refunded for any issue not yet posted.",
+			"monthlyLabel": "Pay monthly",
+			"annualLabel": "Pay yearly, two months free",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Libraries and schools",
+					"description": "Print copies for the reading room, and online access for everyone on your network, with a reading guide for teachers each issue.",
+					"badge": "",
+					"monthlyPrice": "$30",
+					"monthlyNote": "a month, invoiced quarterly",
+					"annualPrice": "$300",
+					"annualNote": "a year, invoiced once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two printed copies of each issue"
+									}
+								],
+								[
+									{
+										"text": "Access by network address"
+									}
+								],
+								[
+									{
+										"text": "A reading guide for teachers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about institutional rates",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"plans": []
+		}
+	},
+	"other-business": {
+		"props": {
+			"heading": "Swim when it suits you",
+			"lead": "Pay month to month, or for the year and get two months free.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Off-peak",
+					"description": "Weekdays before four.",
+					"badge": "",
+					"monthlyPrice": "$35",
+					"monthlyNote": "a month, cancel any time",
+					"annualPrice": "$350",
+					"annualNote": "a year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Lane swimming 6am to 4pm"
+									}
+								],
+								[
+									{
+										"text": "Two classes a week"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join off-peak",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Anytime",
+					"description": "Every hour we are open, every class.",
+					"badge": "Most flexible",
+					"monthlyPrice": "$55",
+					"monthlyNote": "a month, cancel any time",
+					"annualPrice": "$550",
+					"annualNote": "a year, billed once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Lane swimming 6am to 10pm"
+									}
+								],
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join anytime",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Subscribe",
+			"heading": ""
+		}
+	},
+	"boxes-long-copy": {
+		"props": {
+			"heading": "Read the Review by the month while you decide, or take a whole year of printed issues and save the price of two",
+			"lead": "Every rate includes the archive online, from the first issue to the one in the post. Prices are in US dollars and include postage inside the United States; we post abroad at cost. A print subscription can be paused for up to two issues, and is refunded for any issue not yet posted.",
+			"monthlyLabel": "Pay monthly",
+			"annualLabel": "Pay yearly, two months free",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Online",
+					"description": "The new issue on the day it is published, and every essay before it.",
+					"badge": "",
+					"monthlyPrice": "$6",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$60",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "The new issue online on publication day"
+									}
+								],
+								[
+									{
+										"text": "All fourteen issues in the archive"
+									}
+								],
+								[
+									{
+										"text": "Save essays to read later"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe online",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Print and online",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"badge": "Recommended",
+					"monthlyPrice": "$8",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$80",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Four printed issues a year"
+									}
+								],
+								[
+									{
+										"text": "Everything in Online"
+									}
+								],
+								[
+									{
+										"text": "Four evenings with the writers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Subscribe in print",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Supporter",
+					"description": "Print and online, and each issue sent to a public library of your choosing.",
+					"badge": "",
+					"monthlyPrice": "$20",
+					"monthlyNote": "a month, cancel any month",
+					"annualPrice": "$200",
+					"annualNote": "a year, billed once, refunded for any issue not yet posted",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Print and online"
+									}
+								],
+								[
+									{
+										"text": "A library copy of each issue"
+									}
+								],
+								[
+									{
+										"text": "Your name in the spring issue, if you wish"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Become a supporter",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Libraries and schools",
+					"description": "Print copies for the reading room, and online access for everyone on your network, with a reading guide for teachers each issue.",
+					"badge": "",
+					"monthlyPrice": "$30",
+					"monthlyNote": "a month, invoiced quarterly",
+					"annualPrice": "$300",
+					"annualNote": "a year, invoiced once",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two printed copies of each issue"
+									}
+								],
+								[
+									{
+										"text": "Access by network address"
+									}
+								],
+								[
+									{
+										"text": "A reading guide for teachers"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about institutional rates",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "boxes"
+		}
+	},
+	"boxes-dark": {
+		"props": {},
+		"variants": {
+			"layout": "boxes",
+			"tone": "inverse"
+		}
+	}
+}

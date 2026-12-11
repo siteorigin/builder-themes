@@ -1,0 +1,409 @@
+{
+  "portraits": {
+    "props": {
+      "items": [
+        {
+          "quote": "Illustrative quote: we had three agencies pitch the same brief, and this was the only one that started by asking what we would stop doing. That question was worth the fee on its own.",
+          "name": "Sample client A",
+          "role": "Founder, a bakery (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": "@media:fs-person-1",
+            "alt": ""
+          },
+          "featured": true
+        },
+        {
+          "quote": "Illustrative quote: the fee we agreed at the first call was the fee on the final invoice.",
+          "name": "Sample client B",
+          "role": "Owner, a cycle workshop (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": "@media:fs-person-2",
+            "alt": ""
+          }
+        },
+        {
+          "quote": "Illustrative quote: eight weeks from kickoff to launch, which is what we were told at the start.",
+          "name": "Sample client C",
+          "role": "Director, a health co-op (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": "@media:gm-person-1",
+            "alt": ""
+          }
+        },
+        {
+          "quote": "Illustrative quote: they asked how we actually answer the phone before drawing a single page of the site.",
+          "name": "Sample client D",
+          "role": "Manager, a garden centre (sample)",
+          "source": "Sample, not a real client"
+        },
+        {
+          "quote": "Illustrative quote: calm, organised and honest about what our budget could and could not do.",
+          "name": "Sample client E",
+          "role": "Trustee, a community press (sample)",
+          "source": "Sample, not a real client"
+        }
+      ]
+    }
+  },
+  "no-portraits-default": {
+    "props": {
+      "eyebrow": "Client notes",
+      "heading": "What clients say",
+      "lead": "Sample quotes for a fictional studio.",
+      "items": [
+        {
+          "quote": "Illustrative quote: we had three agencies pitch the same brief, and this was the only one that started by asking what we would stop doing. That question was worth the fee on its own.",
+          "name": "Sample client A",
+          "role": "Founder, a bakery (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          },
+          "featured": true
+        },
+        {
+          "quote": "Illustrative quote: the fee we agreed at the first call was the fee on the final invoice.",
+          "name": "Sample client B",
+          "role": "Owner, a cycle workshop (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          }
+        },
+        {
+          "quote": "Illustrative quote: eight weeks from kickoff to launch, which is what we were told at the start.",
+          "name": "Sample client C",
+          "role": "Director, a health co-op (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          }
+        },
+        {
+          "quote": "Illustrative quote: they asked how we actually answer the phone before drawing a single page of the site.",
+          "name": "Sample client D",
+          "role": "Manager, a garden centre (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          }
+        },
+        {
+          "quote": "Illustrative quote: calm, organised and honest about what our budget could and could not do.",
+          "name": "Sample client E",
+          "role": "Trustee, a community press (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "default"
+    }
+  },
+  "six-even": {
+    "props": {
+      "eyebrow": "Notes",
+      "heading": "Six short quotes",
+      "lead": "Sample quotes for a fictional studio.",
+      "items": [
+        {
+          "quote": "Illustrative quote: line 1 about the work, kept short so the pairs stay level.",
+          "name": "Sample client A",
+          "role": "Role 1 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: line 2 about the work, kept short so the pairs stay level.",
+          "name": "Sample client B",
+          "role": "Role 2 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: line 3 about the work, kept short so the pairs stay level.",
+          "name": "Sample client C",
+          "role": "Role 3 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: line 4 about the work, kept short so the pairs stay level.",
+          "name": "Sample client D",
+          "role": "Role 4 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: line 5 about the work, kept short so the pairs stay level.",
+          "name": "Sample client E",
+          "role": "Role 5 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: line 6 about the work, kept short so the pairs stay level.",
+          "name": "Sample client F",
+          "role": "Role 6 (sample)",
+          "source": ""
+        }
+      ]
+    },
+    "variants": {
+      "tone": "default"
+    }
+  },
+  "dark": {
+    "props": {
+      "items": [
+        {
+          "quote": "Illustrative quote: we had three agencies pitch the same brief, and this was the only one that started by asking what we would stop doing. That question was worth the fee on its own.",
+          "name": "Sample client A",
+          "role": "Founder, a bakery (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": "@media:fs-person-1",
+            "alt": ""
+          },
+          "featured": true
+        },
+        {
+          "quote": "Illustrative quote: the fee we agreed at the first call was the fee on the final invoice.",
+          "name": "Sample client B",
+          "role": "Owner, a cycle workshop (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": "@media:fs-person-2",
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "two-items": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Two sample quotes",
+      "lead": "Sample quotes for a fictional studio.",
+      "items": [
+        {
+          "quote": "Illustrative quote: a drawn plan, a fixed quote, and a studio that turned up on the day it said.",
+          "name": "Sample client F",
+          "role": "Owner, a garden service (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: I have used three studios, and this is the first that did all three.",
+          "name": "Sample client G",
+          "role": "Owner, a tea company (sample)",
+          "source": ""
+        }
+      ]
+    },
+    "variants": {
+      "tone": "default"
+    }
+  },
+  "single": {
+    "props": {
+      "eyebrow": "",
+      "heading": "From a client",
+      "lead": "A sample quote for a fictional studio.",
+      "items": [
+        {
+          "quote": "Illustrative quote: we had three agencies pitch the same brief, and this was the only one that started by asking what we would stop doing. That question was worth the fee on its own.",
+          "name": "Sample client A",
+          "role": "Founder, a bakery (sample)",
+          "source": "Sample, not a real client",
+          "portrait": {
+            "assetId": "@media:fs-person-1",
+            "alt": ""
+          },
+          "featured": false
+        }
+      ]
+    }
+  },
+  "long-content": {
+    "props": {
+      "eyebrow": "Client notes from bakeries, clinics, workshops, presses and small offices across the region",
+      "heading": "What a long rebrand looked like from the inside, in the words of the people who lived through it",
+      "items": [
+        {
+          "quote": "Illustrative quote: we kept trading the whole way through, with a shop to run and a very small team, and I expected the rebrand to eat the quarter. It did not. Every Friday we got a one-page note saying what had been done, what was waiting on us, and what would happen next week, and it was always right.",
+          "name": "Sample client H",
+          "role": "Owner, a bakery with two shops and a market stall in the old town (sample)",
+          "source": "Sample, not a real client",
+          "featured": true
+        },
+        {
+          "quote": "Illustrative quote: exactly as described.",
+          "name": "Sample client I",
+          "role": "",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: the new site is simple enough that I edit it myself, which I had not expected to say.",
+          "name": "Sample client J",
+          "role": "Manager (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: they said no to two things we asked for, and were right both times.",
+          "name": "Sample client K",
+          "role": "Trustee (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: a very long unbroken-word-check: Gesamtkostenübersichtsvereinbarung and some other long words so wrapping can be tested properly.",
+          "name": "Sample client L",
+          "role": "Role (sample)",
+          "source": ""
+        }
+      ]
+    }
+  },
+  "max": {
+    "props": {
+      "items": [
+        {
+          "quote": "Illustrative quote: short sample quote number 1.",
+          "name": "Sample client 1",
+          "role": "Role 1 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 2.",
+          "name": "Sample client 2",
+          "role": "Role 2 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 3.",
+          "name": "Sample client 3",
+          "role": "Role 3 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 4.",
+          "name": "Sample client 4",
+          "role": "Role 4 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 5.",
+          "name": "Sample client 5",
+          "role": "Role 5 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 6.",
+          "name": "Sample client 6",
+          "role": "Role 6 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 7.",
+          "name": "Sample client 7",
+          "role": "Role 7 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 8.",
+          "name": "Sample client 8",
+          "role": "Role 8 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 9.",
+          "name": "Sample client 9",
+          "role": "Role 9 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 10.",
+          "name": "Sample client 10",
+          "role": "Role 10 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 11.",
+          "name": "Sample client 11",
+          "role": "Role 11 (sample)",
+          "source": ""
+        },
+        {
+          "quote": "Illustrative quote: short sample quote number 12.",
+          "name": "Sample client 12",
+          "role": "Role 12 (sample)",
+          "source": ""
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "props": {
+      "eyebrow": "آراء العملاء",
+      "heading": "ما يقوله العملاء بعد انتهاء العمل",
+      "lead": "اقتباسات توضيحية لاستوديو افتراضي. استبدلها بكلمات عملائك، واذكر مصدر كل منها.",
+      "items": [
+        {
+          "quote": "اقتباس توضيحي: طلبنا من ثلاث وكالات التقدّم بالموجز نفسه، وكانت هذه الوحيدة التي بدأت بسؤالنا عمّا يمكن أن نتوقف عن فعله.",
+          "name": "عميل افتراضي أ",
+          "role": "مؤسِّسة مخبز (مثال)",
+          "source": null,
+          "featured": true
+        },
+        {
+          "quote": "اقتباس توضيحي: الأتعاب التي اتفقنا عليها في المكالمة الأولى هي نفسها في الفاتورة النهائية.",
+          "name": "عميل افتراضي ب",
+          "role": "صاحب ورشة (مثال)",
+          "source": ""
+        },
+        {
+          "quote": "اقتباس توضيحي: ثمانية أسابيع من البداية إلى الإطلاق، كما قيل لنا.",
+          "name": "عميل افتراضي ج",
+          "role": "مديرة (مثال)",
+          "source": ""
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "props": {
+      "eyebrow": "お客様の声",
+      "heading": "制作が終わったあとに、お客様が語ること",
+      "lead": "架空のスタジオのための見本の声です。実際のお客様の言葉に差し替え、それぞれの出典を添えてください。",
+      "items": [
+        {
+          "quote": "見本の声：3社に同じ依頼をしましたが、最初に「やめることは何ですか」と尋ねてきたのはこの会社だけでした。",
+          "name": "見本のお客様 A",
+          "role": "パン店 経営（見本）",
+          "source": null,
+          "featured": true
+        },
+        {
+          "quote": "見本の声：最初の打ち合わせで決めた料金が、そのまま最後の請求額でした。",
+          "name": "見本のお客様 B",
+          "role": "自転車工房（見本）",
+          "source": ""
+        },
+        {
+          "quote": "見本の声：開始から公開まで8週間、最初に聞いたとおりでした。",
+          "name": "見本のお客様 C",
+          "role": "共同組合 代表（見本）",
+          "source": ""
+        }
+      ]
+    }
+  }
+}

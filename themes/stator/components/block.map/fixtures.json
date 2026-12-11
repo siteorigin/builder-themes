@@ -1,0 +1,57 @@
+{
+	"plain": {
+		"props": {
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"caption": "Weekdays, by appointment.",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		}
+	},
+	"card": {
+		"props": {
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"caption": "Weekdays, by appointment.",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"inverse": {
+		"props": {
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"caption": "Weekdays, by appointment.",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"google-no-caption": {
+		"props": {
+			"provider": "google",
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office"
+		}
+	},
+	"long-caption": {
+		"props": {
+			"address": "1 Example Street, Example Town",
+			"title": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the map",
+			"caption": "A caption that says what the map shows."
+		}
+	}
+}

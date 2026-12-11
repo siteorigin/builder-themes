@@ -1,0 +1,706 @@
+{
+	"componentId": "shell.footer",
+	"contractVersion": 1,
+	"name": "Footer",
+	"description": "The site’s colophon on every page: hung from a strong rule, with the publication’s name and tagline, up to four titled columns of page links and one of contact details, social links, and one small-print row with the copyright and policy links. Its Newsletter sign-up slot takes one Signup form above the small print.",
+	"category": "shell",
+	"tags": [
+		"footer",
+		"links",
+		"columns",
+		"contact",
+		"copyright",
+		"privacy",
+		"legal",
+		"social",
+		"bottom"
+	],
+	"icon": "panel-bottom",
+	"properties": {
+		"siteName": {
+			"type": "string",
+			"label": "Site name",
+			"default": "Field Notes Quarterly",
+			"sampleDefault": true
+		},
+		"showLogo": {
+			"type": "boolean",
+			"label": "Show logo",
+			"default": false,
+			"description": "Shows the shared header’s logo beside the site name, or the logo chosen for the footer below."
+		},
+		"logo": {
+			"type": "image",
+			"label": "Footer logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer."
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+		},
+		"tagline": {
+			"type": "string",
+			"label": "Tagline",
+			"default": "A small quarterly about everyday design and the places we share.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"linksHeading": {
+			"type": "string",
+			"label": "Column 1 heading",
+			"default": "Topics"
+		},
+		"links2Heading": {
+			"type": "string",
+			"label": "Column 2 heading",
+			"default": "The publication"
+		},
+		"links3Heading": {
+			"type": "string",
+			"label": "Column 3 heading",
+			"default": ""
+		},
+		"links4Heading": {
+			"type": "string",
+			"label": "Column 4 heading",
+			"default": ""
+		},
+		"links": {
+			"type": "list",
+			"label": "Links",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Page",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"column": {
+					"type": "enum",
+					"label": "Column",
+					"default": "1",
+					"options": [
+						{
+							"value": "1",
+							"label": "Column 1"
+						},
+						{
+							"value": "2",
+							"label": "Column 2"
+						},
+						{
+							"value": "3",
+							"label": "Column 3"
+						},
+						{
+							"value": "4",
+							"label": "Column 4"
+						}
+					],
+					"description": "Which column of links shows this one, under that column’s heading. Links keep their order within a column."
+				}
+			},
+			"default": [
+				{
+					"id": "link-1",
+					"label": "Objects",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "1"
+				},
+				{
+					"id": "link-2",
+					"label": "Streets",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "1"
+				},
+				{
+					"id": "link-3",
+					"label": "Interiors",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "1"
+				},
+				{
+					"id": "link-4",
+					"label": "Materials",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "1"
+				},
+				{
+					"id": "link-5",
+					"label": "Maps",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "1"
+				},
+				{
+					"id": "link-6",
+					"label": "Essays",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "1"
+				},
+				{
+					"id": "link-7",
+					"label": "About",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "2"
+				},
+				{
+					"id": "link-8",
+					"label": "Contributors",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "2"
+				},
+				{
+					"id": "link-9",
+					"label": "Archive",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "2"
+				},
+				{
+					"id": "link-10",
+					"label": "Subscribe",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"column": "2"
+				}
+			],
+			"max": 32,
+			"titleField": "label",
+			"description": "Up to four columns of page links, each link in the column its Column names, in list order.",
+			"sampleDefault": true
+		},
+		"contactHeading": {
+			"type": "string",
+			"label": "Contact heading",
+			"default": "Contact"
+		},
+		"contact": {
+			"type": "list",
+			"label": "Contact details",
+			"itemLabel": "Contact detail",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Text shown",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "editors@example.com",
+					"link": {
+						"type": "email",
+						"target": "editors@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "We reply within two working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"copyright": {
+			"type": "string",
+			"label": "Copyright",
+			"default": "© {year} Field Notes Quarterly",
+			"description": "{year} after the © shows the year the site is built in.",
+			"sampleDefault": true
+		},
+		"legal": {
+			"type": "list",
+			"label": "Policy links",
+			"itemLabel": "Policy link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Privacy"
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "legal-1",
+					"label": "Privacy",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "legal-2",
+					"label": "Corrections",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "label",
+			"description": "Privacy, corrections, terms and the like, in the small print beside the copyright.",
+			"sampleDefault": true
+		},
+		"social": {
+			"type": "list",
+			"label": "Social links",
+			"itemLabel": "Social link",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Platform",
+					"default": "instagram",
+					"required": true
+				},
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "Instagram",
+					"description": "What screen readers say for the mark, such as “Site name on Instagram”.",
+					"required": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Profile",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 12,
+			"titleField": "label",
+			"description": "Your profiles, as one-colour marks under the tagline."
+		}
+	},
+	"copyFields": [
+		"siteName",
+		"tagline",
+		"copyright",
+		"contactHeading",
+		"links.label",
+		"contact.label",
+		"legal.label"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Footer",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
+		"brand": {
+			"nodeId": "brand",
+			"label": "Site name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"copyright": {
+			"nodeId": "copyright",
+			"label": "Copyright",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Links",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"linkCurrent": {
+			"nodeId": "linkCurrent",
+			"label": "Current page link",
+			"styleControls": [
+				"fontWeight",
+				"color"
+			]
+		}
+	},
+	"slots": {
+		"newsletter": {
+			"label": "Newsletter sign-up",
+			"description": "One Signup form, above the footer's small print.",
+			"componentIds": [
+				"block.signup"
+			],
+			"max": 1
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"light": {
+					"label": "Soft ground"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Columns"
+				},
+				"minimal": {
+					"label": "One row"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A small design quarterly's colophon",
+			"props": {
+				"siteName": "Field Notes Quarterly",
+				"tagline": "A small quarterly about everyday design and the places we share.",
+				"linksHeading": "Topics",
+				"links2Heading": "The publication",
+				"links": [
+					{
+						"id": "link-1",
+						"label": "Objects",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "link-2",
+						"label": "Streets",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "link-3",
+						"label": "Interiors",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "link-4",
+						"label": "Materials",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "link-5",
+						"label": "Maps",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "link-6",
+						"label": "Essays",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "link-7",
+						"label": "About",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "2"
+					},
+					{
+						"id": "link-8",
+						"label": "Contributors",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "2"
+					},
+					{
+						"id": "link-9",
+						"label": "Archive",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "2"
+					},
+					{
+						"id": "link-10",
+						"label": "Subscribe",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "2"
+					}
+				],
+				"contact": [
+					{
+						"id": "item-1",
+						"label": "editors@example.com",
+						"link": {
+							"type": "email",
+							"target": "editors@example.com"
+						}
+					},
+					{
+						"id": "item-2",
+						"label": "We reply within two working days",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"copyright": "© {year} Field Notes Quarterly",
+				"legal": [
+					{
+						"id": "legal-1",
+						"label": "Privacy",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "legal-2",
+						"label": "Corrections",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "An independent newsletter's one-row footer",
+			"props": {
+				"siteName": "Useful on Fridays",
+				"tagline": "One short email, every Friday.",
+				"links": [
+					{
+						"id": "a",
+						"label": "Archive",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "b",
+						"label": "About",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "c",
+						"label": "Subscribe",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					}
+				],
+				"copyright": "© {year} Useful on Fridays",
+				"legal": [
+					{
+						"id": "p",
+						"label": "Privacy",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		},
+		{
+			"description": "A podcast's footer",
+			"props": {
+				"siteName": "The Open Notebook",
+				"tagline": "Interviews with people who make and mend things.",
+				"linksHeading": "Listen",
+				"links2Heading": "The show",
+				"links": [
+					{
+						"id": "a",
+						"label": "Latest episode",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "b",
+						"label": "All episodes",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "1"
+					},
+					{
+						"id": "c",
+						"label": "Guests",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "2"
+					},
+					{
+						"id": "d",
+						"label": "About",
+						"link": {
+							"type": "none",
+							"target": ""
+						},
+						"column": "2"
+					}
+				],
+				"contact": [
+					{
+						"id": "e",
+						"label": "hello@example.com",
+						"link": {
+							"type": "email",
+							"target": "hello@example.com"
+						}
+					}
+				],
+				"copyright": "© {year} The Open Notebook",
+				"legal": []
+			}
+		}
+	]
+}

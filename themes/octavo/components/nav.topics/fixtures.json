@@ -1,0 +1,457 @@
+{
+	"current-topic": {
+		"props": {
+			"links": [
+				{
+					"id": "t0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/0"
+					}
+				},
+				{
+					"id": "t1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/1"
+					}
+				},
+				{
+					"id": "c",
+					"label": "Interiors (this page)",
+					"link": {
+						"type": "page",
+						"target": "pg_capture4"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/3"
+					}
+				}
+			],
+			"allLabel": "All stories",
+			"allLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			}
+		}
+	},
+	"with-all-link": {
+		"props": {
+			"links": [
+				{
+					"id": "t0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/0"
+					}
+				},
+				{
+					"id": "t1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/1"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/2"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/3"
+					}
+				},
+				{
+					"id": "t4",
+					"label": "Maps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/4"
+					}
+				},
+				{
+					"id": "t5",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/5"
+					}
+				}
+			],
+			"allLabel": "All stories",
+			"allLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			}
+		}
+	},
+	"one-topic": {
+		"props": {
+			"links": [
+				{
+					"id": "t0",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/0"
+					}
+				}
+			]
+		}
+	},
+	"twelve-topics": {
+		"props": {
+			"links": [
+				{
+					"id": "t0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/0"
+					}
+				},
+				{
+					"id": "t1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/1"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/2"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/3"
+					}
+				},
+				{
+					"id": "t4",
+					"label": "Maps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/4"
+					}
+				},
+				{
+					"id": "t5",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/5"
+					}
+				},
+				{
+					"id": "t6",
+					"label": "Furniture",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/6"
+					}
+				},
+				{
+					"id": "t7",
+					"label": "Signs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/7"
+					}
+				},
+				{
+					"id": "t8",
+					"label": "Transit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/8"
+					}
+				},
+				{
+					"id": "t9",
+					"label": "Gardens",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/9"
+					}
+				},
+				{
+					"id": "t10",
+					"label": "Lighting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/10"
+					}
+				},
+				{
+					"id": "t11",
+					"label": "Archives",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/11"
+					}
+				}
+			],
+			"allLabel": "All stories",
+			"allLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			}
+		}
+	},
+	"long-labels": {
+		"props": {
+			"label": "Browse every one of the topics we cover by name",
+			"links": [
+				{
+					"id": "t0",
+					"label": "The slow redesign of the neighbourhood bus shelter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/0"
+					}
+				},
+				{
+					"id": "t1",
+					"label": "Kitchens and the things in them",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/1"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "Signage, wayfinding and municipal lettering",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/2"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "Maps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/3"
+					}
+				}
+			],
+			"allLabel": "Every story we have published to date",
+			"allLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			}
+		}
+	},
+	"no-label": {
+		"props": {
+			"label": "",
+			"links": [
+				{
+					"id": "t0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/0"
+					}
+				},
+				{
+					"id": "t1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/1"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/2"
+					}
+				}
+			]
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"label": "تصفح حسب الموضوع",
+			"links": [
+				{
+					"id": "t0",
+					"label": "الأشياء",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/0"
+					}
+				},
+				{
+					"id": "t1",
+					"label": "الشوارع",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/1"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "المساحات الداخلية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/2"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "المواد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/3"
+					}
+				},
+				{
+					"id": "t4",
+					"label": "الخرائط",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/4"
+					}
+				},
+				{
+					"id": "t5",
+					"label": "مقالات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/5"
+					}
+				}
+			],
+			"allLabel": "كل القصص",
+			"allLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			}
+		}
+	},
+	"soft": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"links": [
+				{
+					"id": "t0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/0"
+					}
+				},
+				{
+					"id": "t1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/1"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/2"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/3"
+					}
+				}
+			],
+			"allLabel": "All stories",
+			"allLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			}
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"links": [
+				{
+					"id": "t0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/0"
+					}
+				},
+				{
+					"id": "t1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/1"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/2"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/topics/3"
+					}
+				}
+			],
+			"allLabel": "All stories",
+			"allLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"links": []
+		}
+	}
+}

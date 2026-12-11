@@ -1,0 +1,37 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "Why the winter issue reaches some subscribers a week later than usual this year",
+			"text": "Our printer in Harbor City closed for the holidays two days before the winter issue was due to go to press, so copies posted outside the city will arrive between 15 and 19 December.\n\nThe online edition is published on 4 December as always, and every subscriber can read it there in full, including the 9,400-word lead essay on the harbor's last boatyard.",
+			"actionLabel": "Read the winter issue online while your copy is in the post",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/issues/14"
+			}
+		}
+	},
+	"no-icon": {
+		"props": {
+			"icon": "",
+			"heading": "We read pitches in January and July",
+			"text": "Send a paragraph on the city you want to write about and why now. We answer every pitch within six weeks."
+		}
+	},
+	"empty": {
+		"props": {
+			"text": ""
+		}
+	},
+	"other-business": {
+		"props": {
+			"icon": "calendar",
+			"heading": "The clinic closes from 24 to 27 December",
+			"text": "For an urgent appointment while we are closed, call the Harbor City walk-in service on 555 0142. Prescriptions ordered by 20 December are ready before we close.",
+			"actionLabel": "Book an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	}
+}

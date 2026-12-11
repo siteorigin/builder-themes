@@ -1,0 +1,555 @@
+{
+  "pictures": {
+    "props": {
+      "eyebrow": "Photo essay",
+      "heading": "Mill Road, one winter",
+      "lead": "Six photographs from the stop, taken on Friday mornings between December and February.",
+      "images": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          }
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/4"
+          }
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "pictures-muted": {
+    "variants": {
+      "tone": "muted"
+    },
+    "props": {
+      "eyebrow": "Photo essay",
+      "heading": "Mill Road, one winter",
+      "lead": "Six photographs from the stop, taken on Friday mornings between December and February.",
+      "images": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          }
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/4"
+          }
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "pictures-inverse": {
+    "variants": {
+      "tone": "inverse"
+    },
+    "props": {
+      "eyebrow": "Photo essay",
+      "heading": "Mill Road, one winter",
+      "lead": "Six photographs from the stop, taken on Friday mornings between December and February.",
+      "images": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          }
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/4"
+          }
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Short label",
+      "heading": "A much longer headline that runs over two or three lines on a phone, to show how the section holds a title that will not fit",
+      "lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+      "images": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          }
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/4"
+          }
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-7",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-8",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/7"
+          }
+        }
+      ]
+    }
+  },
+  "settle-in": {
+    "props": {
+      "heading": "A heading for this section",
+      "imageEntrance": "settle",
+      "images": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          }
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop again, a week later.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/4"
+          }
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "The door handles once more, in the morning light.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "one-item": {
+    "props": {
+      "eyebrow": "Photo essay",
+      "heading": "Mill Road, one winter",
+      "lead": "Six photographs from the stop, taken on Friday mornings between December and February.",
+      "images": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "no-intro": {
+    "props": {
+      "images": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "The stop on Mill Road at dusk.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "Handles and keys from the shop beside it.",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          }
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "The market square before the stalls arrive, with a caption long enough to run onto a second line in a narrow column.",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "empty": {
+    "props": {
+      "heading": "A heading for this section",
+      "lead": "A sentence or two that introduces this section.",
+      "images": []
+    }
+  }
+}

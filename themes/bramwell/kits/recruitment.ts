@@ -1,0 +1,790 @@
+/**
+ * The Recruitment kit: Bridgefield Talent, a fictional specialist recruitment firm with two audiences, employers who
+ * are hiring and candidates who are looking, and a different route for each.
+ *
+ * Route plan (a route belongs to a static page or to a collection, never both)
+ *
+ *   /                          page `home`          the two-door opening, then both routes, sectors, process, roles, people
+ *   /employers/                page `employers`      how the firm works with hiring teams; links to the vacancy form
+ *   /candidates/               page `candidates`     how it works with candidates; open roles; links to the details form
+ *   /specialisms/              collection `specialisms` (index)   the four sectors, one ruled row each
+ *   /specialisms/<slug>/       collection `specialisms` (4 entries)
+ *   /opportunities/            collection `opportunities` (index)  the open roles; a plain empty state with a contact path
+ *   /opportunities/<slug>/     collection `opportunities` (5 entries, one closed, one with no application destination)
+ *   /about/                    page `about`          the firm and its two consultants
+ *   /contact/                  page `contact`        two enquiry forms (#employers, #candidates)
+ *   /privacy/                  page `privacy`        a short notice for what the forms collect (footer only)
+ *
+ * Linked from: the header menu (For employers, For candidates, Specialisms, Opportunities, About) and its action
+ * button (Get in touch: the contact page with both forms); the footer (everything above, grouped by audience); Home.
+ *
+ * The decision on the enquiry forms: two distinct forms, not one form with an "I am..." select. An employer's
+ * vacancy and a candidate's details ask for different things, are read by different people and must be told apart
+ * on delivery, so each is its own form with its own name, its own fields and a hidden `enquiry` value, and each
+ * has its own anchor on the contact page. There is no file upload anywhere: a candidate gives a link to an online
+ * profile or a shared document, or emails their CV, and an opportunity names where to apply: an external page, an email
+ * address, or (as the sample roles do, so no demo button goes to a page that is not there) the candidates' form on the
+ * contact page.
+ *
+ * Spelling is British: the business is a UK-flavoured recruitment firm.
+ */
+import type { SiteKit } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+
+const SPECIALISMS = '@collection:specialisms';
+
+const EMAIL = 'talent@example.com';
+const PHONE = '+44 20 7946 0100';
+/** The ways to write or call, beside each form on the contact page. */
+const DIRECT = [
+  { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+  { icon: 'phone', label: 'Telephone', value: PHONE, link: { type: 'tel', target: PHONE } }
+];
+
+/** The two enquiry routes on the contact page. */
+const EMPLOYERS_ROUTE = { ...pageLink('contact'), anchor: 'employers' };
+const CANDIDATES_ROUTE = { ...pageLink('contact'), anchor: 'candidates' };
+
+/** A form field's choices, each with the ID the form wants. */
+const choices = (...labels: string[]) => labels.map((label, i) => ({ id: `choice-${i + 1}`, label, value: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
+
+/**
+ * The open roles, newest first: a services index connected to the Opportunities collection and filtered on its status,
+ * so a role leaves every list the moment it is marked closed, and the section leaves the page while none is open.
+ */
+function openRoles(b: ContentBuilder, intro: Record<string, string>, limit: number): string {
+  // The list's own item, shown only if the connection is ever removed: the way to every open role, not sample services.
+  const fallback = { icon: 'arrow-right', title: 'All open roles', tag: '', description: 'Each role says where it is, how it is worked and how to apply.', linkLabel: '', link: collectionLink('opportunities') };
+  const id = b.place('features.grid', { ...intro, items: [fallback], hideEmpty: true }, { variant: { layout: 'index' } });
+  Object.assign(b.nodes[id], {
+    listSources: {
+      items: {
+        query: { collectionId: 'opportunities', where: [{ field: 'field.status', op: 'eq', value: 'open' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit },
+        fields: { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }
+      }
+    }
+  });
+  return id;
+}
+
+const SECTORS = ['Finance and operations', 'Technology', 'Engineering', 'Healthcare administration'];
+
+export const RECRUITMENT_KIT: SiteKit = siteKit(
+  {
+    id: 'recruitment',
+    name: 'Recruitment',
+    description:
+      'For recruitment agencies with two audiences: leads with separate routes for employers and candidates, with specialisms and job listings as collections (a closed role drops out of every list), an employer process, the consultants and separate vacancy and candidate forms.',
+    siteTypes: ['business'],
+    tags: ['recruitment agency', 'recruiter', 'staffing agency', 'job listings', 'vacancies', 'jobs', 'careers', 'hiring'],
+    siteDescription: '{siteName} is a specialist recruitment firm for finance and operations, technology, engineering and healthcare administration roles.',
+    pages: [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} recruits for finance and operations, technology, engineering and healthcare administration. Employers register a vacancy; candidates send their details.' }, (b) => [
+        b.place('hero.split', {
+          eyebrow: 'Specialist recruitment',
+          heading: 'Recruiters who know the work in your sector',
+          lead: 'Permanent, contract and interim roles in finance, technology, engineering and healthcare. Employers and candidates each have their own page, form and consultant.',
+          // One action for each side of the hire, the employer's filled and the candidate's outlined, so a candidate on a
+          // phone finds their route on the first screen; the ledger under them says what each side gets.
+          primaryLabel: 'Register a vacancy',
+          primaryLink: EMPLOYERS_ROUTE,
+          secondaryLabel: 'Looking for work',
+          secondaryLink: pageLink('candidates'),
+          factsHeading: 'Which side of the hire are you on?',
+          // Routes, not facts: each row is a link to that visitor's own page.
+          facts: [
+            { label: 'I am hiring', value: 'Brief us on the role and we send a shortlist with our notes', link: pageLink('employers') },
+            { label: 'I am looking', value: 'Send your details; we introduce you only with your agreement', link: pageLink('candidates') }
+          ]
+        }),
+        b.place(
+          'blog.posts',
+          {
+            eyebrow: 'Specialisms',
+            heading: 'Four sectors, recruited by people who work in them',
+            lead: 'Each consultant keeps to one or two sectors, so the first conversation starts from the work, not from a job title.',
+            collection: SPECIALISMS,
+            count: 4,
+            showDate: false,
+            showAuthor: false,
+            showCategories: false,
+            showExcerpt: true,
+            showReadMore: true,
+            readMoreLabel: 'See the specialism',
+            columns: '2'
+          },
+          { variant: { layout: 'grid', tone: 'muted' } }
+        ),
+        b.place(
+          'content.steps',
+          {
+            eyebrow: 'For employers',
+            heading: 'How a vacancy becomes a hire',
+            lead: 'Four stages, each with something you can see before we move to the next.',
+            steps: [
+              { title: 'Briefing', description: 'We take the brief by phone or in person: the role, the team it sits in, the pay range and what a good first year looks like.', outcome: 'An agreed brief: the role, the team and the pay range' },
+              { title: 'Search and screening', description: 'We search our own network and approach people who are not looking. Everyone on the shortlist has spoken to a consultant first.', outcome: 'Candidates who have each spoken to a consultant' },
+              { title: 'Shortlist and interviews', description: 'You receive a shortlist with our notes on each person, not a pile of CVs. We arrange the interviews and collect feedback from both sides.', outcome: 'A shortlist with notes on each person' },
+              { title: 'Offer and first weeks', description: 'We help with the offer conversation and check in with you and the new starter through the first weeks.', outcome: 'Check-ins with you and the new starter' }
+            ],
+            actionLabel: 'Register a vacancy',
+            actionLink: EMPLOYERS_ROUTE
+          },
+          { variant: { tone: 'inverse' } }
+        ),
+        openRoles(b, {
+          eyebrow: 'Opportunities',
+          heading: 'Roles we are recruiting for now',
+          lead: 'A few of the roles on our desks. Each says where it is, how it is worked and how to apply.'
+        }, 4),
+        b.place(
+          'team.grid',
+          {
+            eyebrow: 'People',
+            heading: 'The consultants you will talk to',
+            lead: 'You deal with the same named consultant from the first call to the offer.',
+            people: [
+              {
+                portrait: sampleImage('p-anita-sharma', 'Anita Sharma'),
+                name: 'Anita Sharma',
+                role: 'Managing consultant',
+                specialism: 'Finance and operations, healthcare administration',
+                bio: 'Anita leads the finance and operations desk and the healthcare administration work.'
+              },
+              {
+                portrait: sampleImage('p-yusuf-kaya', 'Yusuf Kaya'),
+                name: 'Yusuf Kaya',
+                role: 'Senior consultant',
+                specialism: 'Technology, engineering',
+                bio: 'Yusuf recruits for technology teams and for engineering and operations roles.'
+              }
+            ]
+          },
+          { variant: { tone: 'muted' } }
+        ),
+        b.place(
+          'cta.banner',
+          {
+            note: '',
+            eyebrow: 'Talk to us',
+            heading: 'Hiring, or looking for the next role?',
+            lead: 'Employers register a vacancy; candidates send their details. Either way, a consultant reads it and replies by email.',
+            primaryLabel: 'Register a vacancy',
+            primaryLink: EMPLOYERS_ROUTE,
+            secondaryLabel: 'Send your details',
+            secondaryLink: CANDIDATES_ROUTE
+          },
+          { variant: { tone: 'brand' } }
+        )
+      ]),
+
+      kitPage({ key: 'employers', title: 'For employers', route: '/employers/', description: 'How {siteName} works with hiring teams: the briefing, the search, the shortlist and the offer.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'For employers',
+          heading: 'Recruitment for teams that would rather hire well than hire fast',
+          lead: 'We take a vacancy from the first briefing to an accepted offer, in finance and operations, technology, engineering and healthcare administration.'
+        }),
+        b.place(
+          'content.media',
+          {
+            eyebrow: 'How we work',
+            heading: 'We start with the role, not the CV database',
+            body: [
+              'A good brief decides most of a search. Before we approach anyone we want to understand what the role does, who it works with, what is hard about it and what you would be happy to teach.',
+              'Then we search. Some of the people we introduce are already on our books; many are not looking until someone they respect calls. Every person on a shortlist has spoken to a consultant, so our notes come from a conversation, not from a profile.'
+            ],
+            points: [
+              { text: 'Permanent hires, fixed-term contracts and interim cover' },
+              { text: 'One named consultant who knows your team' },
+              { text: 'The terms of our work are agreed and written down before any search begins' }
+            ],
+            image: sampleImage('meeting-room'),
+            actionLabel: 'Register a vacancy',
+            actionLink: EMPLOYERS_ROUTE
+          },
+          { variant: { layout: 'media-end' } }
+        ),
+        b.place(
+          'features.grid',
+          {
+            eyebrow: 'What we take on',
+            heading: 'Three kinds of engagement',
+            lead: 'Most briefs fit one of these. If yours does not, tell us and we will say so.',
+            items: [
+              { icon: 'briefcase', title: 'A single permanent hire', tag: 'Permanent', description: 'One role, one consultant. We brief, search, shortlist and support the offer.', linkLabel: '', link: { type: 'none', target: '' } },
+              { icon: 'calendar', title: 'Contract and interim cover', tag: 'Contract', description: 'Someone to cover a gap or carry a project, found and introduced on terms you can plan around.', linkLabel: '', link: { type: 'none', target: '' } },
+              { icon: 'layers', title: 'A run of related hires', tag: 'Several roles', description: 'When a team is growing, we agree one brief for the whole run so each hire fits the one before it.', linkLabel: '', link: { type: 'none', target: '' } }
+            ]
+          },
+          { variant: { layout: 'index', tone: 'muted' } }
+        ),
+        b.place('faq.list', {
+          eyebrow: 'Questions',
+          heading: 'What employers ask before they start',
+          lead: 'Straight answers about the first conversation, our terms and what we do and do not recruit.',
+          items: [
+            { question: 'What do you need from us for a briefing?', answer: ['A conversation of about half an hour is enough to begin. It helps to have a draft of the role, the reporting line and the pay range, but we will help you shape those if you do not.'] },
+            { question: 'How do you charge?', answer: ['Our terms depend on the kind of engagement and are agreed in writing before any search begins. Ask for them when you register a vacancy; you will not be asked to commit to anything by the form.'] },
+            { question: 'Can you recruit for contract and interim roles?', answer: ['Yes. We fill fixed-term and interim roles in every sector we cover, and we will say plainly if a contract is hard to fill at the rate you have in mind.'] },
+            { question: 'What if the role is not in your sectors?', answer: ['We will tell you straight away, and where we can we will say who might be a better fit than us.'] }
+          ]
+        }),
+        b.place(
+          'cta.banner',
+          {
+            note: '',
+            eyebrow: 'Start here',
+            heading: 'Register a vacancy',
+            lead: 'Tell us about the role. A consultant reads every vacancy and replies by email.',
+            primaryLabel: 'Register a vacancy',
+            primaryLink: EMPLOYERS_ROUTE,
+            secondaryLabel: 'Our specialisms',
+            secondaryLink: collectionLink('specialisms')
+          },
+          { variant: { tone: 'brand' } }
+        )
+      ]),
+
+      kitPage({ key: 'candidates', title: 'For candidates', route: '/candidates/', description: 'How {siteName} works with candidates, the roles open now and how to send your details.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'For candidates',
+          heading: 'A recruiter who talks before they send anything anywhere',
+          lead: 'We hear what you are looking for first. Your details go to an employer only when you have agreed to the role and the introduction.'
+        }),
+        b.place(
+          'content.steps',
+          {
+            eyebrow: 'How it works',
+            heading: 'From your details to an introduction',
+            lead: 'Three stages, and you decide at each one whether to go on.',
+            steps: [
+              { title: 'Send your details', description: 'Tell us about your last role and what you want next. A link to an online profile helps; so does an email with your CV.', outcome: 'Your details with a consultant, and nowhere else' },
+              { title: 'We talk it through', description: 'A consultant calls or writes to hear what you want, tell you honestly what the market looks like and agree what happens next.', outcome: 'An honest view of the market and an agreed next step' },
+              { title: 'Introductions, with your agreement', description: 'When a role fits, we tell you about it first. Nothing goes to an employer until you say so.', outcome: 'An introduction only when you say so' }
+            ],
+            actionLabel: 'Send your details',
+            actionLink: CANDIDATES_ROUTE
+          },
+          { variant: { tone: 'muted' } }
+        ),
+        openRoles(b, {
+          eyebrow: 'Opportunities',
+          heading: 'Roles open now',
+          lead: 'Each role names where it is, how it is worked and how to apply. A role leaves this list when it closes.'
+        }, 6),
+        b.place('faq.list', {
+          eyebrow: 'Questions',
+          heading: 'What candidates ask before they get in touch',
+          lead: 'What happens to your details, and what it does and does not cost you.',
+          items: [
+            { question: 'Do I need to upload a CV?', answer: ['No. There is no upload on this site. Send a link to an online profile or a shared document in the form, or email your CV to the address on the contact page.'] },
+            { question: 'Will you send my details to employers without asking?', answer: ['No. We introduce you to an employer only for a role we have discussed with you, and only when you have agreed.'] },
+            { question: 'What if there is no role that suits me yet?', answer: ['Send your details anyway. Many roles are filled before they are advertised, and a consultant will write when one fits.'] },
+            { question: 'Does it cost me anything?', answer: ['No. Employers pay for recruitment; candidates are never charged for finding a role.'] }
+          ]
+        }),
+        b.place(
+          'cta.banner',
+          {
+            note: '',
+            eyebrow: 'Not seeing the right role?',
+            heading: 'Send your details',
+            lead: 'Tell us what you are looking for. A consultant reads it and replies by email.',
+            primaryLabel: 'Send your details',
+            primaryLink: CANDIDATES_ROUTE,
+            secondaryLabel: 'All opportunities',
+            secondaryLink: collectionLink('opportunities')
+          },
+          { variant: { tone: 'brand' } }
+        )
+      ]),
+
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: a small specialist recruitment firm, and the two consultants you will talk to.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'About',
+          heading: 'A small recruitment firm that keeps to a few sectors',
+          lead: '{siteName} is built around two consultants who each know their sectors well enough to tell a good brief from a vague one.'
+        }),
+        b.place(
+          'content.media',
+          {
+            eyebrow: 'How we think about the work',
+            heading: 'Recruitment is a conversation before it is a search',
+            body: [
+              'Most hiring goes wrong at the start: a role described in a hurry, or a candidate pushed into one they did not want. We spend the time at the beginning, on both sides, so that the shortlist is short because it is right.',
+              'We stay in a few sectors on purpose. A consultant who has recruited for the same kinds of team for a long time knows what the work is, who does it well and what a believable pay range looks like.'
+            ],
+            points: [{ text: 'A named consultant for every employer and every candidate' }, { text: 'No introductions without the candidate’s agreement' }, { text: 'Plain talk about what the market will bear' }],
+            image: sampleImage('open-office'),
+            actionLabel: 'Get in touch',
+            actionLink: pageLink('contact')
+          },
+          { variant: { layout: 'media-end' } }
+        ),
+        b.place(
+          'team.grid',
+          {
+            eyebrow: 'People',
+            heading: 'Your consultants',
+            lead: 'Each employer and each candidate deals with one named consultant.',
+            people: [
+              {
+                portrait: sampleImage('p-anita-sharma', 'Anita Sharma'),
+                name: 'Anita Sharma',
+                role: 'Managing consultant',
+                specialism: 'Finance and operations, healthcare administration',
+                bio: 'Anita leads the finance and operations desk and the healthcare administration work. She recruits for finance teams, practice and clinic management and the roles that keep both running.'
+              },
+              {
+                portrait: sampleImage('p-yusuf-kaya', 'Yusuf Kaya'),
+                name: 'Yusuf Kaya',
+                role: 'Senior consultant',
+                specialism: 'Technology, engineering',
+                bio: 'Yusuf recruits for software, platform and data teams, and for engineering and operations roles in manufacturing and utilities.'
+              }
+            ]
+          },
+          { variant: { tone: 'muted' } }
+        ),
+        b.place(
+          'cta.banner',
+          {
+            note: '',
+            eyebrow: 'Contact',
+            heading: 'Talk to the person who would take your brief',
+            lead: 'Employers register a vacancy; candidates send their details. A consultant reads it and replies by email.',
+            primaryLabel: 'Register a vacancy',
+            primaryLink: EMPLOYERS_ROUTE,
+            secondaryLabel: 'Send your details',
+            secondaryLink: CANDIDATES_ROUTE
+          },
+          { variant: { tone: 'brand' } }
+        )
+      ]),
+
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Register a vacancy or send your details to {siteName}. Two forms, one for employers and one for candidates.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Contact',
+          heading: 'Hiring, or looking for work?',
+          lead: 'Employers register a vacancy; candidates send their details. A consultant reads every one and replies by email.'
+        }),
+        b.place(
+          'content.pages',
+          {
+            items: [
+              { pageLink: EMPLOYERS_ROUTE, title: 'Employers: register a vacancy', description: 'The form just below.' },
+              { pageLink: CANDIDATES_ROUTE, title: 'Candidates: send your details', description: 'The second form on this page.' }
+            ]
+          },
+          { variant: { layout: 'two-columns' } }
+        ),
+        b.place(
+          'contact.form',
+          {
+            eyebrow: 'For employers',
+            heading: 'Register a vacancy',
+            lead: 'Have the role’s title, its sector and the hiring type to hand. A few lines about the rest is enough.',
+            steps: [
+              { title: 'A consultant reads it', text: 'And replies by email, usually to arrange the briefing.' },
+              { title: 'Briefing', text: 'By phone or in person: the role, the team it sits in, the pay range and what a good first year looks like.' },
+              { title: 'A shortlist with our notes', text: 'Everyone on it has spoken to a consultant first.' }
+            ],
+            contacts: DIRECT,
+            formName: 'employer-vacancy',
+            endpoint: '',
+            accessKey: '',
+            submitLabel: 'Register a vacancy',
+            successMessage: 'Thank you. A consultant will read your vacancy and reply by email.',
+            whatNext: 'We reply by email.',
+            privacyNotice: ['We use these details only to reply to you and to take your enquiry forward. We introduce a candidate to an employer only with the candidate’s agreement. Our privacy page, linked in the footer, says more.'],
+            fields: [
+              { group: 'Your details', label: 'Your name', name: 'name', type: 'text', required: true },
+              { label: 'Work email', name: 'email', type: 'email', required: true },
+              { label: 'Company', name: 'company', type: 'text', required: true },
+              { label: 'Phone', name: 'phone', type: 'tel', required: false, hint: 'Optional, if you would rather talk first.' },
+              { group: 'The role', label: 'Sector', name: 'sector', type: 'select', required: true, placeholder: 'Choose a sector', options: choices(...SECTORS, 'Not sure yet') },
+              { label: 'Hiring type', name: 'hiring_type', type: 'choice', required: true, options: choices('Permanent', 'Contract', 'Interim cover', 'Not decided') },
+              { label: 'About the role', name: 'role', type: 'textarea', required: true, hint: 'What the role does, where it sits and when you need someone. No personal details of staff, please.' },
+              { label: 'Enquiry', name: 'enquiry', type: 'hidden', value: 'Employer: register a vacancy' }
+            ]
+          },
+          { anchor: 'employers' }
+        ),
+        b.place(
+          'contact.form',
+          {
+            eyebrow: 'For candidates',
+            heading: 'Send your details',
+            lead: 'Tell us about your last role and what you want next. There is no file upload here: give us a link to your CV, or email it to us.',
+            steps: [
+              { title: 'A consultant reads it', text: 'And replies by email.' },
+              { title: 'We talk it through', text: 'What you want, and an honest view of what the market looks like.' },
+              { title: 'Introductions, with your agreement', text: 'Nothing goes to an employer until you say so.' }
+            ],
+            contacts: DIRECT,
+            formName: 'candidate-details',
+            endpoint: '',
+            accessKey: '',
+            submitLabel: 'Send your details',
+            successMessage: 'Thank you. A consultant will read your details and reply by email.',
+            whatNext: 'We reply by email.',
+            privacyNotice: ['We use these details only to reply to you and to take your enquiry forward. We introduce a candidate to an employer only with the candidate’s agreement. Our privacy page, linked in the footer, says more.'],
+            fields: [
+              { group: 'Your details', label: 'Your name', name: 'name', type: 'text', required: true },
+              { label: 'Email', name: 'email', type: 'email', required: true },
+              { label: 'Phone', name: 'phone', type: 'tel', required: false, hint: 'Optional.' },
+              { group: 'Your work', label: 'Sector', name: 'sector', type: 'select', required: true, placeholder: 'Choose a sector', options: choices(...SECTORS, 'Another sector') },
+              { label: 'Applying for', name: 'applying_for', type: 'text', required: false, hint: 'The title of an advertised role, if you are applying for one. Optional.' },
+              { label: 'Current or most recent role', name: 'current_role', type: 'text', required: true },
+              { label: 'Link to your profile or CV', name: 'profile', type: 'url', required: false, placeholder: 'https://', hint: 'An online profile or a shared document. Optional.' },
+              { label: 'What are you looking for next?', name: 'looking_for', type: 'textarea', required: true, hint: 'The kind of role, where you would work and when you could start.' },
+              { label: 'Enquiry', name: 'enquiry', type: 'hidden', value: 'Candidate: send your details' }
+            ]
+          },
+          { anchor: 'candidates', variant: { tone: 'muted' } }
+        )
+      ]),
+
+      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its forms.', inMenu: false }, (b) => [
+        b.place('intro.page', { eyebrow: 'Privacy', heading: 'What happens to the details you send', lead: 'A short, plain account of what the two forms on this site collect and why.' }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Details sent through the forms',
+          body: [
+            'The vacancy form collects your name, work email, company and the details of the role. The candidate form collects your name, email, your last role, what you are looking for and, if you give them, a phone number and a link to a profile.',
+            'We use these details to reply to you and to consider you for roles, or to take a vacancy forward. We introduce a candidate to an employer only with the candidate’s agreement.',
+            'To ask what we hold about you, or to have it corrected or removed, email us at the address on the contact page.'
+          ]
+        })
+      ])
+    ],
+    collections: [
+      {
+        key: 'specialisms',
+        settings: {
+          name: 'Specialisms',
+          singularName: 'Specialism',
+          route: '/specialisms/',
+          kind: 'structured',
+          description: 'The four sectors {siteName} recruits in: finance and operations, technology, engineering and healthcare administration.',
+          fields: {
+            roles: { type: 'string', label: 'Typical roles', default: '' },
+            contracts: { type: 'string', label: 'Hiring types', default: '' }
+          },
+          cardFields: ['roles'],
+          termArchives: false,
+          pageSize: 12
+        },
+        entryLayout: 'recruitment-specialism-entry',
+        archiveLayout: 'recruitment-specialism-archive',
+        inMenu: false,
+        entries: [
+          {
+            title: 'Finance and operations',
+            slug: 'finance-and-operations',
+            publishedAt: '2026-11-04',
+            draft: false,
+            excerpt: 'Finance, accounting and operations roles for growing companies, from the ledger to the leadership of a team.',
+            values: {
+              roles: 'Financial controller, finance business partner, management accountant, payroll manager, operations manager, office manager',
+              contracts: 'Permanent, contract and interim cover'
+            },
+            body: [
+              '## What we recruit',
+              'Finance and operations roles in owner-managed and mid-sized companies: the people who keep the books straight, run payroll, report to the board and make the office work. Our placements range from a first management accountant to a financial controller who will own the close for a group of companies.',
+              '## How we search',
+              'We begin with the problem the role is meant to solve. A controller hired to clean up a close needs different strengths from one hired to build a forecast, and the brief says which. We search through our own network and by approaching people in post who are not looking, and every person on a shortlist has talked to a consultant first.',
+              'Interim and contract cover is a regular part of the work: month-end resource, a payroll manager on leave, a project that needs a finance lead for a season.',
+              '## For candidates',
+              'If you work in finance or operations and are thinking about your next move, tell us what you want to change: the size of the company, the amount of reporting or the amount of people to look after. We will say honestly which roles on our desk are worth your time, and which are not.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Technology',
+            slug: 'technology',
+            publishedAt: '2026-11-03',
+            draft: false,
+            excerpt: 'Software, platform and data roles, and the IT roles that keep a company running, found by people who can read the work.',
+            values: {
+              roles: 'Software engineer, platform engineer, data analyst, IT support lead, systems administrator, product owner',
+              contracts: 'Permanent and contract'
+            },
+            body: [
+              '## What we recruit',
+              'Engineers and analysts for product and platform teams, and the support and systems people who keep a business online. We recruit for teams of every size, from a first engineer in a small company to a platform hire in an established one.',
+              '## How we search',
+              'Technology hiring fails when the brief reads like a list of tools. We ask what the team is building, what is slow, what the new person will own in the first three months and what they would be asked to leave alone. Then we look for people whose work answers that, and say so in the notes that go with each introduction.',
+              'We recruit both permanent staff and contractors, and we tell you honestly when a contract role is likely to be hard to fill at the rate offered.',
+              '## For candidates',
+              'We would rather understand what you want to work on than match you to a list of keywords. Send us your details and a link to anything you have built or written, and tell us what you want next. You will talk to a consultant who reads the work.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Engineering',
+            slug: 'engineering',
+            publishedAt: '2026-11-02',
+            draft: false,
+            excerpt: 'Engineering and technical operations roles in manufacturing, utilities and construction support.',
+            values: {
+              roles: 'Maintenance planner, project engineer, quality engineer, production supervisor, design engineer, health and safety advisor',
+              contracts: 'Permanent, contract and fixed-term'
+            },
+            body: [
+              '## What we recruit',
+              'Engineers and technical managers for factories, plant and utilities: the people who plan maintenance, keep production moving, check quality and run projects on site. Many of these roles are hard to fill because the best people are in post and settled.',
+              '## How we search',
+              'We ask what a day in the role looks like: the plant, the shift pattern, who the person reports to and which problems they will inherit. We approach people in post directly, and we are plain with employers about what the local market will bear, and with candidates about what a site is really like.',
+              'Fixed-term and contract roles are common here, for shutdowns, commissioning and project work, and we fill them as carefully as the permanent ones.',
+              '## For candidates',
+              'If you work in engineering or technical operations, tell us about the sites and kit you know, how far you will travel and what you would change about your current role. We will tell you honestly which of our roles suit you.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Healthcare administration',
+            slug: 'healthcare-administration',
+            publishedAt: '2026-11-01',
+            draft: false,
+            excerpt: 'Management and administrative roles in clinics, practices and care organisations: the people who run the place around the care.',
+            values: {
+              roles: 'Practice manager, clinic operations coordinator, patient services supervisor, referrals coordinator, medical secretary, records administrator',
+              contracts: 'Permanent, contract and interim cover'
+            },
+            body: [
+              '## What we recruit',
+              'Non-clinical roles in healthcare settings: practice and clinic managers, patient services teams, referrals and records administrators. These are the people who make appointments, letters, records and rotas work, and a vacancy in one of them is felt by everyone in the building.',
+              '## How we search',
+              'We ask about the setting: its size, its systems, who the person leads and what the busiest hour looks like. We introduce people who have run similar places, and we are straightforward about the pace and the pay that the local market supports.',
+              'Interim cover is common here, for leave and for periods of change, and we can find someone who can step in quickly and leave things in order.',
+              '## For candidates',
+              'We recruit for administrative and management roles only, not clinical ones. If you run or support the work around care, tell us about the settings you know and what you want next, and we will say honestly what is open.'
+            ].join('\n\n')
+          }
+        ]
+      },
+      {
+        key: 'opportunities',
+        settings: {
+          name: 'Opportunities',
+          singularName: 'Opportunity',
+          route: '/opportunities/',
+          kind: 'structured',
+          description: 'Roles {siteName} is recruiting for: where each is, how it is worked and how to apply.',
+          taxonomies: {
+            categories: {
+              label: 'Sector',
+              terms: {
+                'finance-and-operations': { label: 'Finance and operations' },
+                technology: { label: 'Technology' },
+                engineering: { label: 'Engineering' },
+                'healthcare-administration': { label: 'Healthcare administration' }
+              }
+            }
+          },
+          fields: {
+            location: { type: 'string', label: 'Location', default: '' },
+            arrangement: {
+              type: 'enum',
+              label: 'Work arrangement',
+              default: 'on-site',
+              options: [
+                { value: 'on-site', label: 'On-site' },
+                { value: 'hybrid', label: 'Hybrid' },
+                { value: 'remote', label: 'Remote' }
+              ]
+            },
+            contract: {
+              type: 'enum',
+              label: 'Contract type',
+              default: 'permanent',
+              options: [
+                { value: 'permanent', label: 'Permanent' },
+                { value: 'contract', label: 'Contract' },
+                { value: 'fixed-term', label: 'Fixed-term' }
+              ]
+            },
+            summary: { type: 'string', label: 'Role summary', default: '', multiline: true },
+            status: {
+              type: 'enum',
+              label: 'Status',
+              default: 'open',
+              options: [
+                { value: 'open', label: 'Open' },
+                { value: 'closed', label: 'Closed' }
+              ]
+            },
+            apply: { type: 'link', label: 'Application destination', default: { type: 'none', target: '' }, description: 'An external page, an email address or the candidates\' form. Leave it empty and the role asks visitors to get in touch instead.' }
+          },
+          cardFields: ['location', 'arrangement', 'contract'],
+          termArchives: false,
+          pageSize: 12
+        },
+        entryLayout: 'recruitment-opportunity-entry',
+        archiveLayout: 'recruitment-opportunity-archive',
+        inMenu: false,
+        entries: [
+          {
+            title: 'Financial controller',
+            slug: 'financial-controller',
+            terms: { categories: ['finance-and-operations'] },
+            publishedAt: '2026-12-04',
+            draft: false,
+            excerpt: 'Leeds, hybrid, permanent. Own the month-end close for a group of three companies and report to the finance director.',
+            values: {
+              location: 'Leeds',
+              arrangement: 'hybrid',
+              contract: 'permanent',
+              summary: 'A group of three owner-managed companies needs a financial controller to own the month-end close, the management accounts and a small finance team.',
+              status: 'open',
+              apply: { type: 'page', target: '@page:contact', anchor: 'candidates' }
+            },
+            body: [
+              '## The role',
+              'You would own the close across three companies that share a finance function: the ledgers, the intercompany balances, the management accounts and the monthly pack for the directors. You would lead a team of three and report to the finance director.',
+              '## What we are looking for',
+              'A qualified accountant who has run a close, not just contributed to one, and who is comfortable explaining the numbers to people who are not accountants. Experience of a group with more than one entity helps; so does having improved a process rather than only keeping it going.',
+              '## The working pattern',
+              'Hybrid, with two or three days a week in the Leeds office. The pay range and the benefits are shared in the first conversation.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Platform engineer',
+            slug: 'platform-engineer',
+            terms: { categories: ['technology'] },
+            publishedAt: '2026-12-02',
+            draft: false,
+            excerpt: 'Remote within the UK, contract. Build and look after the delivery platform for a team of product engineers.',
+            values: {
+              location: 'Remote within the UK',
+              arrangement: 'remote',
+              contract: 'contract',
+              summary: 'A product company needs a platform engineer on a contract to improve how its engineers build, test and release software.',
+              status: 'open',
+              apply: { type: 'email', target: 'roles@example.com' }
+            },
+            body: [
+              '## The role',
+              'The product team releases often, and the path from a change to a release has grown by accretion. You would simplify it: the build, the tests, the environments and the release process, working alongside the engineers who use it every day.',
+              '## What we are looking for',
+              'Someone who has looked after a delivery platform for a team of engineers and can explain the trade-offs they made. You will be comfortable owning the work without a large team around you and writing down what you did so others can carry it on.',
+              '## The working pattern',
+              'Remote, within the UK, on a contract of several months with the possibility of extension. Days and rate are shared in the first conversation. To apply, email a short summary of your recent work to the address given on this page.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Maintenance planner',
+            slug: 'maintenance-planner',
+            terms: { categories: ['engineering'] },
+            publishedAt: '2026-11-26',
+            draft: false,
+            excerpt: 'Bristol, on-site, permanent. Plan planned maintenance and shutdowns for a food manufacturing site.',
+            values: {
+              location: 'Bristol',
+              arrangement: 'on-site',
+              contract: 'permanent',
+              summary: 'A food manufacturer needs a maintenance planner to schedule planned maintenance, order parts and plan the annual shutdown.',
+              status: 'open',
+              apply: { type: 'page', target: '@page:contact', anchor: 'candidates' }
+            },
+            body: [
+              '## The role',
+              'You would plan the maintenance programme for a food manufacturing site: scheduling the planned work, making sure parts and people are there when needed and planning the annual shutdown with the engineering team and production.',
+              '## What we are looking for',
+              'Experience planning maintenance in a manufacturing or process environment, and a working knowledge of a maintenance management system. You will be comfortable negotiating downtime with production and keeping a clear record of what was done.',
+              '## The working pattern',
+              'On-site at the Bristol factory, on days with occasional shutdown work. The pay range is shared in the first conversation.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Clinic operations coordinator',
+            slug: 'clinic-operations-coordinator',
+            terms: { categories: ['healthcare-administration'] },
+            publishedAt: '2026-11-20',
+            draft: false,
+            excerpt: 'Manchester, on-site, permanent. Run the front of house, rotas and records for a multi-room private clinic.',
+            values: {
+              location: 'Manchester',
+              arrangement: 'on-site',
+              contract: 'permanent',
+              summary: 'A private clinic is looking for an operations coordinator to run reception, rotas and records and to support the practice manager.',
+              status: 'open'
+            },
+            body: [
+              '## The role',
+              'You would run the front of house of a multi-room clinic: the reception team, the appointment book, the rotas and the records, and support the practice manager with the day-to-day running of the building.',
+              '## What we are looking for',
+              'Experience in a clinic, surgery or similar setting, comfort with a patient record system and the kind of calm that keeps a busy front desk friendly. Leading a small team is part of the job.',
+              '## The working pattern',
+              'On-site in Manchester, five days a week on a rota. The clinic has not yet set up an online application, so tell us you are interested through the contact page and a consultant will take your details.'
+            ].join('\n\n')
+          },
+          {
+            title: 'Payroll manager',
+            slug: 'payroll-manager',
+            terms: { categories: ['finance-and-operations'] },
+            publishedAt: '2026-10-21',
+            draft: false,
+            excerpt: 'Birmingham, hybrid, contract. Cover a payroll manager’s leave for a services company. This role is now closed.',
+            values: {
+              location: 'Birmingham',
+              arrangement: 'hybrid',
+              contract: 'contract',
+              summary: 'A services company needed interim cover for its payroll manager. The role has been filled.',
+              status: 'closed',
+              apply: { type: 'page', target: '@page:contact', anchor: 'candidates' }
+            },
+            body: [
+              '## The role',
+              'This was a contract role covering a payroll manager’s leave for a services company in Birmingham: running the monthly payroll, answering queries from staff and keeping the records in order.',
+              '## Why it is still here',
+              'We keep closed roles on their own pages so that a link from an old advert or an email still lands somewhere that says what happened. It takes no more applications. If you do payroll and want to hear when something like it opens, send your details and a consultant will write.'
+            ].join('\n\n')
+          }
+        ]
+      }
+    ]
+  },
+  {
+    header: (b) => [
+      b.place('shell.header', {
+        siteName: '{siteName}',
+        links: [
+          { label: 'For employers', link: pageLink('employers') },
+          { label: 'For candidates', link: pageLink('candidates') },
+          { label: 'Specialisms', link: collectionLink('specialisms') },
+          { label: 'Opportunities', link: collectionLink('opportunities') },
+          { label: 'About', link: pageLink('about') }
+        ],
+        // Both audiences read every page, so the header's one action is the contact page, which holds both forms.
+        ctaLabel: 'Get in touch',
+        ctaLink: pageLink('contact')
+      })
+    ],
+    footer: (b) => [
+      b.place('shell.footer', {
+        siteName: '{siteName}',
+        tagline: 'Specialist recruitment for finance and operations, technology, engineering and healthcare administration.',
+        linksHeading: 'Employers',
+        links2Heading: 'Candidates',
+        links3Heading: 'The firm',
+        links: [
+          { label: 'For employers', link: pageLink('employers'), column: '1' },
+          { label: 'Register a vacancy', link: EMPLOYERS_ROUTE, column: '1' },
+          { label: 'Specialisms', link: collectionLink('specialisms'), column: '1' },
+          { label: 'For candidates', link: pageLink('candidates'), column: '2' },
+          { label: 'Opportunities', link: collectionLink('opportunities'), column: '2' },
+          { label: 'Send your details', link: CANDIDATES_ROUTE, column: '2' },
+          { label: 'About', link: pageLink('about'), column: '3' },
+          { label: 'Contact', link: pageLink('contact'), column: '3' }
+        ],
+        contactHeading: 'Contact',
+        contact: [
+          { term: 'Email', label: EMAIL, link: { type: 'email', target: EMAIL } },
+          { term: 'Phone', label: PHONE, link: { type: 'tel', target: PHONE } }
+        ],
+        legal: [{ label: 'Privacy', link: pageLink('privacy') }],
+        copyright: '© {year} {siteName}.'
+      })
+    ]
+  }
+);

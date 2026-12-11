@@ -1,0 +1,38 @@
+{
+	"relationship": {
+		"props": {
+			"label": "Before you send this form",
+			"text": "Sending this form does not make you a client, and we cannot give advice until we have agreed terms with you. Please do not include account numbers or other confidential details.",
+			"linkLabel": "How we use your details",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/privacy"
+			}
+		}
+	},
+	"sand": {
+		"props": {
+			"label": "General advice warning"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"deep": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"text": "A longer passage that runs to four or five sentences, to show how the notice holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business. A fourth sentence follows. And a fifth, which still reads at the same size."
+		}
+	},
+	"empty": {
+		"props": {
+			"label": "",
+			"text": ""
+		}
+	}
+}

@@ -1,0 +1,48 @@
+{
+	"address": {
+		"props": {
+			"provider": "openstreetmap",
+			"address": "10 Market Place, Oxford",
+			"title": "Our office",
+			"caption": "Ten minutes’ walk from the station; the entrance is on Market Place."
+		}
+	},
+	"google": {
+		"props": {
+			"provider": "google",
+			"address": "10 Market Place, Oxford",
+			"title": "Our office"
+		}
+	},
+	"coordinates": {
+		"props": {
+			"provider": "openstreetmap",
+			"latitude": "51.7520",
+			"longitude": "-1.2577",
+			"title": "Our office",
+			"caption": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"address": "東京都千代田区丸の内1-1",
+			"title": "オフィスの所在地",
+			"caption": "駅から徒歩5分、入口は北側です。"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"address": "10 Market Place, Oxford",
+			"title": "مكتبنا",
+			"caption": "على بعد عشر دقائق سيراً من المحطة."
+		}
+	},
+	"empty": {
+		"props": {
+			"address": "",
+			"caption": "Hidden when there is no place"
+		}
+	}
+}

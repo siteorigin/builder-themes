@@ -1,0 +1,67 @@
+{
+	"long-copy": {
+		"props": {
+			"title": "A much longer title that runs over two or three lines on a phone, to show how the note holds it",
+			"badge": "A longer label",
+			"description": "A longer passage that runs to three or four sentences, to show how the note holds more text than its default gives. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one publication.",
+			"linkLabel": "Read how we edit",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/method"
+			}
+		}
+	},
+	"with-link": {
+		"props": {
+			"linkLabel": "Read how we edit",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/method"
+			}
+		}
+	},
+	"with-icon": {
+		"props": {
+			"icon": "book-open"
+		}
+	},
+	"no-badge": {
+		"props": {
+			"badge": ""
+		}
+	},
+	"one-line": {
+		"props": {
+			"badge": "",
+			"description": ""
+		}
+	},
+	"rtl": {
+		"props": {
+			"title": "مكتوبة بيد بشرية",
+			"badge": "المنهج",
+			"description": "تُقرأ كل مقالة مرتين وتُراجع مصادرها قبل نشرها."
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"badge": "",
+			"description": "",
+			"title": ""
+		}
+	},
+	"with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:market-morning",
+				"alt": ""
+			},
+			"linkLabel": "Read how we edit",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/method"
+			}
+		}
+	}
+}

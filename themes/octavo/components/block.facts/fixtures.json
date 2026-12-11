@@ -1,0 +1,116 @@
+{
+  "long-copy": {
+    "props": {
+      "heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+      "items": [
+        {
+          "id": "item-1",
+          "label": "A longer label that runs onto a second line",
+          "value": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "label": "Linked fact",
+          "value": "A value that links somewhere",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/fact"
+          }
+        },
+        {
+          "id": "item-3",
+          "label": "Empty fact",
+          "value": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "one-item": {
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "label": "Only fact",
+          "value": "Only value",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "empty": {
+    "props": {
+      "heading": "",
+      "items": []
+    }
+  },
+  "linked": {
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "label": "Format",
+          "value": "Paperback",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "label": "Order from",
+          "value": "Salt Lane Books",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/order"
+          }
+        },
+        {
+          "id": "item-3",
+          "label": "Contact",
+          "value": "press@example.com",
+          "link": {
+            "type": "email",
+            "target": "press@example.com"
+          }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "تفاصيل الطبعة",
+      "items": [
+        {
+          "id": "item-1",
+          "label": "الصيغة",
+          "value": "غلاف ورقي، 288 صفحة",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "label": "تاريخ النشر",
+          "value": "أبريل 2027",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  }
+}

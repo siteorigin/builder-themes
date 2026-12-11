@@ -1,0 +1,238 @@
+{
+	"recording": {
+		"props": {
+			"lead": "Ten minutes on how we plan a year with an owner-managed business.",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			}
+		}
+	},
+	"transcript": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome to the briefing. This quarter we look at three things employers have told us: how long roles are taking to fill, what candidates ask about first, and what has changed in notice periods."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text follows the recording, so it can be read, searched or copied."
+						}
+					]
+				}
+			]
+		}
+	},
+	"download": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome to the briefing. This quarter we look at three things employers have told us: how long roles are taking to fill, what candidates ask about first, and what has changed in notice periods."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text follows the recording, so it can be read, searched or copied."
+						}
+					]
+				}
+			],
+			"showDownload": true,
+			"downloadLabel": "Download the recording"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome to the briefing. This quarter we look at three things employers have told us: how long roles are taking to fill, what candidates ask about first, and what has changed in notice periods."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text follows the recording, so it can be read, searched or copied."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome to the briefing. This quarter we look at three things employers have told us: how long roles are taking to fill, what candidates ask about first, and what has changed in notice periods."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text follows the recording, so it can be read, searched or copied."
+						}
+					]
+				}
+			]
+		}
+	},
+	"title-only": {
+		"props": {
+			"artist": "",
+			"audio": {
+				"url": ""
+			}
+		}
+	},
+	"no-recording": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": []
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"title": "A recording with a rather long title that runs over two or three lines on a phone",
+			"artist": "A long subtitle that runs to a second line, with a name and a date",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome to the briefing. This quarter we look at three things employers have told us: how long roles are taking to fill, what candidates ask about first, and what has changed in notice periods."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text follows the recording, so it can be read, searched or copied."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome to the briefing. This quarter we look at three things employers have told us: how long roles are taking to fill, what candidates ask about first, and what has changed in notice periods."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text follows the recording, so it can be read, searched or copied."
+						}
+					]
+				}
+			]
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "音声",
+			"heading": "担当者の話を聞く",
+			"title": "一年の計画を立てる：対談",
+			"artist": "ノースライン・アドバイザリー",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "今回は、経営者と一年の計画を立てるときの進め方についてお話しします。"
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "استمع",
+			"heading": "استمع إلى الفريق",
+			"title": "التخطيط للعام المقبل: محادثة",
+			"artist": "نورثلاين للاستشارات",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نتحدث اليوم عن كيفية التخطيط لعام كامل مع أصحاب الأعمال."
+						}
+					]
+				}
+			]
+		}
+	}
+}
