@@ -284,6 +284,8 @@
 		:where(.team__grid--pair) .team__member {
 			display: grid;
 			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			/* Name and role take their own height; the bio row takes what the portrait leaves, so the text sits together. */
+			grid-template-rows: auto auto 1fr;
 			column-gap: var(--so-space-lg);
 			align-content: start;
 		}
