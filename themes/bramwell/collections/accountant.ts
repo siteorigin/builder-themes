@@ -6,7 +6,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
-import { railAndText } from './consultant';
+import { entryLayout } from './entry';
 
 type Extra = { when?: unknown; listSources?: unknown };
 
@@ -32,32 +32,22 @@ const ENQUIRY = (b: ContentBuilder, heading: string, lead: string) =>
     { variant: { tone: 'brand' } }
   );
 
-export const ACCOUNTANT_SERVICE_ENTRY = collectionLayout(
-  {
-    id: 'accountant-service-entry',
-    name: 'Service',
-    description: 'A service page: its name and summary, the full description beside an at-a-glance panel (who it suits, recurring support, what to bring to the first conversation), the other services and a consultation request.',
-    tags: ['service', 'accounting', 'bookkeeping', 'tax'],
-    target: 'entry',
-    kind: 'structured'
-  },
-  (b) => {
-    const body = b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' } });
-    const facts = put(b, 'block.facts', { heading: 'At a glance', items: { $entry: 'field.facts', fields: { label: 'label', value: 'value' } } }, { name: 'At a glance' }, { when: { $entry: 'field.facts' } });
-    return [
-      put(b, 'intro.page', { eyebrow: 'Service', heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true }, { name: 'Title' }),
-      railAndText(b, 'description', 'Description and facts', facts, [body]),
-      put(
-        b,
-        'features.grid',
-        { eyebrow: 'Also', heading: 'Other services', lead: '' },
-        { variant: { layout: 'index', tone: 'muted' }, name: 'Other services' },
-        { listSources: otherServices(true) }
-      ),
-      ENQUIRY(b, 'Talk through what you need', 'Tell us about the business and which of these you are looking for. We will say what is involved before anything is agreed.')
-    ];
+export const ACCOUNTANT_SERVICE_ENTRY = entryLayout({
+  id: 'accountant-service-entry',
+  name: 'Service',
+  description: 'A service page in the theme\'s record grammar: the title band, the service at a glance (who it suits, recurring support, what to bring to the first conversation) with the consultation action beside the full description, the other services and a consultation request.',
+  tags: ['service', 'accounting', 'bookkeeping', 'tax'],
+  kicker: 'Service',
+  back: { label: 'All services', collection: 'services' },
+  rail: { heading: 'At a glance', factList: 'field.facts', actions: (b) => [b.link('enquire', pageLink('contact'), 'Request a consultation', 'primary', { name: 'Enquiry' })] },
+  related: { eyebrow: 'Also', heading: 'Other services', fields: { title: 'title', tag: 'field.rhythm', description: 'excerpt', link: 'entryLink' } },
+  close: {
+    heading: 'Talk through what you need',
+    lead: 'Tell us about the business and which of these you are looking for. We will say what is involved before anything is agreed.',
+    primaryLabel: 'Request a consultation',
+    primaryLink: pageLink('contact')
   }
-);
+});
 
 export const ACCOUNTANT_SERVICE_ARCHIVE = collectionLayout(
   {

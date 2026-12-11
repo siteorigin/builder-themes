@@ -159,8 +159,8 @@ const PROJECTS = [
       '## Decisions',
       'We read the drawing with the customer\'s designer before cutting. Two decisions came out of that review.',
       'First, the faces that carried the seals stayed exactly as drawn, and we proposed changes only to the faces that did not seal: the way internal passages entered the block, and where the part was held while it was cut. Second, we agreed the inspection plan with the customer before the batch, so the same features were measured on every part and on every repeat order.',
-      '## What changed',
-      'The reworked drawing was accepted by the customer as a new revision. The part is now made with fewer set-ups, so the process is easier to repeat, and every batch ships with the same inspection record. The customer places repeat orders against that revision and the records line up from one order to the next.',
+      '## What the work produced',
+      'A reworked drawing, issued by the customer as a new revision, that the part can be made from in fewer set-ups. An agreed inspection plan, so every batch ships with the same record and the records of one order line up with the next.',
       '## What we took from it',
       'Most of the improvement came from a conversation before quotation, not from the machine. We now ask for the designer on the first call when a drawing carries seals or sliding fits.'
     ].join('\n\n')
@@ -173,7 +173,7 @@ const PROJECTS = [
     sector: 'Food and packaging equipment',
     capabilitiesUsed: 'Sheet-metal fabrication, Assembly',
     scope: 'A line of guards and frames, supplied as kits',
-    excerpt: 'Stainless guards and frames for a packaging line, made as matching kits so the line builder could install them without rework.',
+    excerpt: 'Stainless guards and frames for a packaging line, made as kits labeled by line section, so the line builder can fit them in order.',
     body: [
       '## Context',
       'A line builder was assembling a packaging line and needed guards, covers and frames in stainless steel. Their previous supplier delivered parts one at a time, in different batches, and the site team spent time matching them on installation.',
@@ -182,8 +182,8 @@ const PROJECTS = [
       '## Decisions',
       'We agreed a numbering scheme with the customer so that every part was labeled with the line section it belonged to. Frames were welded in fixtures so that identical frames were interchangeable, and guards were cut and formed from the same flat patterns as the frames they covered.',
       'We also agreed that stainless parts would be handled apart from carbon steel throughout, and that welded areas would be finished smooth on the sides that faced the product.',
-      '## What changed',
-      'Parts now arrive packed by line section, labeled and ready to fit. The installation team stopped sorting parts on site and started working through the sections in order. When the customer changed one guard, we updated the flat pattern and the label together, so the new revision could not be mixed with the old.',
+      '## What the work produced',
+      'Parts packed by line section, labeled and ready to fit, so an installation team can work through the sections in order. Flat patterns and labels kept together, so when one guard changes revision, both change at once and the new part cannot be mixed with the old.',
       '## What we took from it',
       'Kitting by the order of use turned out to matter as much as the fabrication itself. We now offer it on every fabricated assembly.'
     ].join('\n\n')
@@ -205,8 +205,8 @@ const PROJECTS = [
       '## Decisions',
       'We agreed one kit definition for each type of service visit, with a bill of materials and a revision for each. The machined parts were made to the customer\'s drawings. The seals and fasteners were bought to the customer\'s list and held by us against a forecast the customer agreed.',
       'Each kit is packed in the order the engineer will use it, with part numbers and revisions on the labels and a copy of the bill of materials inside the lid.',
-      '## What changed',
-      'Engineers now collect or receive a kit that matches the visit. When a part changes revision the bill of materials changes with it, and old stock is separated from new. The customer stopped keeping loose stock of the parts that only go into kits.',
+      '## What the work produced',
+      'A kit for each kind of visit, built to a bill of materials. When a part changes revision the bill of materials changes with it, and old stock is kept apart from new.',
       '## What we took from it',
       'The kit definition, not the part list, is the thing we maintain. A customer who changes a revision tells us once, and every kit that uses the part follows.'
     ].join('\n\n')
@@ -218,7 +218,7 @@ const RESOURCES = [
     title: 'Drawing and file requirements',
     slug: 'drawing-and-file-requirements',
     date: '2026-05-04',
-    format: 'On request',
+    format: 'PDF',
     specSummary: 'How to supply drawings, models and revisions so a quotation can start without a round of questions: the file types we work from, what the title block needs to say, and how to mark the features that matter most.',
     // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
@@ -238,7 +238,7 @@ const RESOURCES = [
     title: 'Materials and finishes we work with',
     slug: 'materials-and-finishes',
     date: '2026-05-05',
-    format: 'On request',
+    format: 'PDF',
     specSummary: 'The material families we machine and fabricate, the finishes we arrange with partners, and what to put on a drawing when you need one of them.',
     // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
@@ -256,7 +256,7 @@ const RESOURCES = [
     title: 'Inspection report: what it contains',
     slug: 'inspection-report-contents',
     date: '2026-05-06',
-    format: 'On request',
+    format: 'PDF',
     specSummary: 'What an inspection report from us records: the drawing and revision, the features measured, what was found, and who signed it off.',
     // No file: the record shows its "no file attached yet" state and offers the quotation request instead.
     file: NO_LINK,
@@ -558,7 +558,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
                 ]
               },
               { label: 'Material', name: 'material', type: 'text', required: false, placeholder: '', hint: 'For example: aluminum, stainless steel, a plastic. Say if it is supplied by you.' },
-              { label: 'Quantity or volume', name: 'quantity', type: 'text', required: true, placeholder: '', hint: 'For example: a prototype batch, then repeat orders each quarter.' },
+              { label: 'Quantity or volume', name: 'quantity', type: 'text', required: false, placeholder: '', hint: 'For example: a prototype batch, then repeat orders each quarter.' },
               {
                 label: 'Timescale',
                 name: 'timescale',
@@ -579,10 +579,34 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           },
           muted
         ),
+        // A resource with no file attached asks for it here: a short form of its own, so asking for a document never
+        // means describing a part.
+        b.place(
+          'contact.form',
+          {
+            eyebrow: 'Technical resources',
+            heading: 'Request a document',
+            lead: 'Name the document and we send the current revision by email.',
+            formName: 'document-request',
+            endpoint: '',
+            accessKey: '',
+            submitLabel: 'Request the document',
+            successMessage: 'Thank you. We will send the document by email.',
+            fields: [
+              { label: 'Document', name: 'document', type: 'text', required: true, placeholder: '', hint: 'Its title, as on its page.' },
+              { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { label: 'Company', name: 'company', type: 'text', required: false, placeholder: '', hint: 'Optional.' },
+              { label: 'Enquiry', name: 'enquiry', type: 'hidden', value: 'Document request' }
+            ],
+            whatNext: 'We reply by email with the document attached.'
+          },
+          { anchor: 'documents' }
+        ),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Or write to us directly',
-          lead: 'For a drawing you would rather not describe in a form.',
+          lead: 'For a drawing you would rather not describe in a form, or a document you would rather ask for by email.',
           items: [
             { icon: 'mail', label: 'Quotations', value: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } },
             { icon: 'phone', label: 'Phone', value: '+1 555 0100', link: { type: 'tel', target: '+15550100' } }
@@ -630,7 +654,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/projects/',
           kind: 'structured',
-          description: 'Illustrative projects, each told as the situation, the problem, the decisions made and what changed.',
+          description: 'Illustrative projects, each told as the situation, the problem, the decisions made and what the work produced.',
           fields: {
             sector: text('Sector'),
             capabilitiesUsed: text('Capabilities used'),

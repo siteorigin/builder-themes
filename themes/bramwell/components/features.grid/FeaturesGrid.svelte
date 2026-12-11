@@ -4,6 +4,8 @@
 	 * heading group standing in a rail beside them (title, tag, summary, and an arrow when the whole row is a link).
 	 * The other layouts keep the same rules and hairlines: two or three hairline-celled columns, or the heading
 	 * pinned beside a single column of cells. A card's own picture is a thumbnail in the index and a mark in a cell.
+	 * With `hideEmpty` (a list drawn from a collection, such as an entry's related records) the section is left out
+	 * while the list has none, except in the editor's Edit, where it stays to be selected.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -16,9 +18,11 @@
 		headingLevel = 'h2',
 		lead = 'Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.',
 		items = [],
+		hideEmpty = false,
 		variant_tone = 'default',
 		variant_layout = 'index',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -51,6 +55,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if !hideEmpty || has(items) || so_editing}
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -106,6 +111,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/*

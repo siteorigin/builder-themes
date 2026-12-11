@@ -6,13 +6,19 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { articleArchiveLayout, articleEntryLayout, recordArchiveLayout, recordEntryLayout } from './law-firm';
 
+const CLOSE = {
+  heading: 'Talk it through before you decide',
+  lead: 'An introduction is a conversation about where you are and what you want to happen next. We say how we are paid before anything is agreed.',
+  label: 'Arrange an introduction'
+};
+
 const GENERAL_NOTE = 'This page is general information, not personal advice. The value of investments can fall as well as rise, and you may get back less than you put in.';
 
 export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   recordEntryLayout({
     id: 'financial-adviser-service-entry',
     name: 'Financial adviser: service',
-    description: 'A service: header band, the text beside a ruled panel (who it suits, what it covers, first step), then an action to arrange an introduction and a general note.',
+    description: 'A service in the theme\'s record grammar: the title band, who it suits, what it covers and the first step at a glance with the action to arrange an introduction beside the text, a general note, the other services and a closing band.',
     kicker: 'Service',
     panelHeading: 'At a glance',
     facts: [
@@ -22,7 +28,9 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
     ],
     contactLabel: 'Arrange an introduction',
     note: GENERAL_NOTE,
-    back: { label: 'All services', collection: 'services' }
+    back: { label: 'All services', collection: 'services' },
+    related: { eyebrow: 'Also', heading: 'Other ways we help' },
+    close: CLOSE
   }),
   recordArchiveLayout({
     id: 'financial-adviser-service-archive',
@@ -33,8 +41,12 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   articleEntryLayout({
     id: 'financial-adviser-resource-entry',
     name: 'Financial adviser: resource',
-    description: 'A resource: a header band with category, title, lead, date and author, then the text in one reading column and links to the next and previous.',
-    note: GENERAL_NOTE
+    description: 'A resource in the theme\'s record grammar: the title band, its topic, date and author at a glance beside the text, a general note, more resources and a closing band.',
+    note: GENERAL_NOTE,
+    kicker: 'Resource',
+    back: { label: 'All resources', collection: 'resources' },
+    related: { eyebrow: 'Read next', heading: 'More resources' },
+    close: CLOSE
   }),
   articleArchiveLayout({
     id: 'financial-adviser-resource-archive',

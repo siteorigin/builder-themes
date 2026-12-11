@@ -424,6 +424,9 @@ ${ALL_PANELS()}
    shared rules above, which it only adjusts. */
 .so-rich > * + :is(h2, h3, h4) { margin-top: 2em; }
 .so-rich > :is(h2, h3, h4) + * { margin-top: 0.75em; }
+/* An entry's text that opens on a heading starts level with the facts beside it: the Builder's article rules give every
+   heading of an entry's text room above it, the first one included. */
+.so-rich.so-article-body > :first-child { margin-top: 0; }
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
 :lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 

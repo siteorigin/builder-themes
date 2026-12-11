@@ -2,8 +2,8 @@
  * Northpoint Technology's collection layouts: the entry and index layouts of its two collections, Services and Projects
  * (themes/bramwell/kits/it-services.ts).
  *
- * Both are structured records, laid out the Bramwell way: a header band, then a ruled rail on the start side (the facts
- * of the record in a compact panel) beside the text. Every fact is read through `{ $entry: 'field.<name>' }` and hides
+ * The entries are the theme's one record grammar (./entry.ts): a header band, then a ruled rail on the start side (the
+ * facts of the record and its action) beside the text. Every fact is read through `{ $entry: 'field.<name>' }` and hides
  * itself when the entry leaves it empty, so no row ever shows an empty label. A project's lead picture, when it has
  * one, sits above its text at 3:2; without one the page is simply text. The Builder puts the collection's name above an
  * index layout as the page's one h1, so the index layouts open with a plain sentence, not a second title.
@@ -11,21 +11,12 @@
 import type { ResponsiveStyles } from '@shared/types';
 import type { CollectionLayout } from '@catalogue/content';
 import { item, tok } from '@catalogue/dsl';
-import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
-import { EYEBROW_MARK } from './law-firm';
+import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
+import { entryLayout } from './entry';
 
 type B = ContentBuilder;
 
-/** A link that fills a 44px tap target (WCAG 2.5.5), however short its words. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
-
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
-
-/** The rail layout: one stack on a phone and tablet, the facts (a third) beside the text (two thirds) from desktop. */
-const RAIL: ResponsiveStyles = {
-  base: { layout: 'stack', gap: tok('space.xl') },
-  desktop: { layout: 'grid', gridTemplate: '1fr 2fr', columnGap: tok('space.3xl'), align: 'start' }
-};
 
 /** A full-width band whose content hangs in the 1200px column. */
 function band(b: B, id: string, name: string, kids: string[], opts: { background?: string; tag?: 'section' | 'header' } = {}): string {
@@ -43,28 +34,6 @@ function loop(b: B, id: string, list: Record<string, unknown>, children: string[
   return id;
 }
 
-/** One ruled fact of a record: its label and its value, absent when the entry has no value. */
-function fact(b: B, id: string, label: string, field: string): string {
-  return b.el(
-    id,
-    'div',
-    {
-      name: label,
-      when: { $entry: field },
-      styles: { base: { layout: 'row', wrap: true, justify: 'space-between', align: 'baseline', columnGap: tok('space.lg'), rowGap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockStart: tok('border.default') } }
-    },
-    [
-      b.text(`${id}-label`, 'dt', label, { styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-      b.text(`${id}-value`, 'dd', { $entry: field }, { styles: { textStyle: tok('text.body'), marginInlineStart: 0, textAlign: 'start' } })
-    ]
-  );
-}
-
-interface Facts {
-  heading: string;
-  rows: Array<{ id: string; label: string; field: string }>;
-}
-
 /** The closing band of a record page: the one enquiry route. */
 function closing(b: B, heading: string, lead: string): string {
   return b.place(
@@ -72,54 +41,6 @@ function closing(b: B, heading: string, lead: string): string {
     { note: 'We reply by email.', eyebrow: 'Talk to us', heading, lead, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact'), secondaryLabel: '' },
     { variant: { tone: 'brand' } }
   );
-}
-
-interface Entry {
-  id: string;
-  name: string;
-  description: string;
-  tags: string[];
-  /** The small label over the title: what kind of record this is. */
-  kicker: string;
-  crumb: string;
-  crumbTo: string;
-  facts: Facts;
-  /** The field of a one-sentence summary shown above the text, if the collection has one. */
-  lead?: string;
-  /** Whether a featured picture leads the text. */
-  picture?: boolean;
-  closing: { heading: string; lead: string };
-}
-
-function recordEntry(o: Entry): CollectionLayout {
-  return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: o.tags, target: 'entry', kind: 'structured' }, (b) => {
-    const header = band(
-      b,
-      'header',
-      'Header band',
-      [
-        b.link('crumb', collectionLink(o.crumbTo), o.crumb, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: TAP_TARGET } }),
-        b.text('kicker', 'p', o.kicker, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: EYEBROW_MARK } }),
-        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: tok('container.reading') } }),
-        b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
-      ],
-      { background: 'color.surface-alt', tag: 'header' }
-    );
-    const rail = b.el('rail', 'aside', { name: 'Rail', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [
-      b.text('rail-heading', 'h2', o.facts.heading, { styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-      b.el('facts', 'dl', { name: 'Facts', styles: { base: { layout: 'stack', borderBlockEnd: tok('border.default') } } }, o.facts.rows.map((r) => fact(b, r.id, r.label, r.field))),
-      b.el('actions', 'div', { name: 'Actions', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlockStart: tok('space.sm') } } }, [
-        b.link('enquire', pageLink('contact'), 'Discuss your business needs', 'primary')
-      ])
-    ]);
-    const text = b.el('text', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xl'), maxWidth: tok('container.reading') } } }, [
-      ...(o.picture ? [b.image('image', { $entry: 'featuredImage' }, { name: 'Lead picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.lg') } })] : []),
-      ...(o.lead ? [b.text('lead', 'p', { $entry: o.lead }, { name: 'Summary', when: { $entry: o.lead }, styles: { textStyle: tok('text.lead') } })] : []),
-      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
-    ]);
-    const main = band(b, 'main', 'Content', [b.el('layout', 'div', { name: 'Rail and text', styles: RAIL }, [rail, text])]);
-    return [b.el('record', 'article', { name: o.name }, [header, main, closing(b, o.closing.heading, o.closing.lead)])];
-  });
 }
 
 const ROW_STYLES: ResponsiveStyles = {
@@ -171,23 +92,26 @@ function recordArchive(o: { id: string; name: string; description: string; tags:
 
 const ENQUIRY_LEAD = 'Tell us what is happening in the business. We reply by email, usually with a question or two, and suggest a call if it would help.';
 
-export const IT_SERVICE_ENTRY = recordEntry({
+const enquire = (b: B) => [b.link('enquire', pageLink('contact'), 'Discuss your business needs', 'primary', { name: 'Enquiry' })];
+
+export const IT_SERVICE_ENTRY = entryLayout({
   id: 'it-services-service-entry',
   name: 'Service',
-  description: 'A service page: a header band, a ruled rail with how it is delivered and who it suits beside the text, and the enquiry route at the end.',
+  description: 'A service page in the theme\'s record grammar: the title band, how it is delivered and who it suits at a glance with the enquiry action beside the text, the other services and the enquiry route at the end.',
   tags: ['service', 'it', 'managed services'],
   kicker: 'Service',
-  crumb: 'All services',
-  crumbTo: 'services',
-  facts: {
+  back: { label: 'All services', collection: 'services' },
+  rail: {
     heading: 'The service at a glance',
-    rows: [
-      { id: 'fact-delivery', label: 'How it is delivered', field: 'field.delivery' },
-      { id: 'fact-suits', label: 'Suits', field: 'field.suits' },
-      { id: 'fact-covers', label: 'Typically covers', field: 'field.covers' }
-    ]
+    facts: [
+      { label: 'How it is delivered', field: 'field.delivery' },
+      { label: 'Suits', field: 'field.suits' },
+      { label: 'Typically covers', field: 'field.covers' }
+    ],
+    actions: enquire
   },
-  closing: { heading: 'Talk it through with us', lead: ENQUIRY_LEAD }
+  related: { eyebrow: 'Also', heading: 'Other services', fields: { title: 'title', tag: 'field.delivery', description: 'excerpt', link: 'entryLink' } },
+  close: { eyebrow: 'Talk to us', heading: 'Talk it through with us', lead: ENQUIRY_LEAD, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact') }
 });
 
 export const IT_SERVICE_ARCHIVE = recordArchive({
@@ -202,25 +126,26 @@ export const IT_SERVICE_ARCHIVE = recordArchive({
   closing: { heading: 'Not sure which one you need?', lead: ENQUIRY_LEAD }
 });
 
-export const IT_PROJECT_ENTRY = recordEntry({
+export const IT_PROJECT_ENTRY = entryLayout({
   id: 'it-services-project-entry',
   name: 'Project',
-  description: 'A project page: a header band, a ruled rail with who it was for and what we did beside the text, a lead picture at 3:2 when there is one, and the enquiry route at the end.',
+  description: 'A project page in the theme\'s record grammar: the title band, who it was for and what we did at a glance beside the lead picture and the account, other projects and the enquiry route at the end.',
   tags: ['project', 'case study', 'it'],
   kicker: 'Example project',
-  crumb: 'All projects',
-  crumbTo: 'projects',
-  facts: {
+  back: { label: 'All projects', collection: 'projects' },
+  rail: {
     heading: 'The project at a glance',
-    rows: [
-      { id: 'fact-client', label: 'Example client', field: 'field.client' },
-      { id: 'fact-sector', label: 'Sector', field: 'categories' },
-      { id: 'fact-work', label: 'The work', field: 'field.work' },
-      { id: 'fact-engagement', label: 'Engagement', field: 'field.engagement' }
-    ]
+    facts: [
+      { label: 'Example client', field: 'field.client' },
+      { label: 'Sector', field: 'categories' },
+      { label: 'The work', field: 'field.work' },
+      { label: 'Engagement', field: 'field.engagement' }
+    ],
+    actions: enquire
   },
   picture: true,
-  closing: { heading: 'Facing something similar?', lead: ENQUIRY_LEAD }
+  related: { eyebrow: 'More work', heading: 'Other projects', fields: { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }, direction: 'desc' },
+  close: { eyebrow: 'Talk to us', heading: 'Facing something similar?', lead: ENQUIRY_LEAD, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact') }
 });
 
 export const IT_PROJECT_ARCHIVE = recordArchive({
@@ -229,7 +154,7 @@ export const IT_PROJECT_ARCHIVE = recordArchive({
   description: 'A sentence on what the examples are and a ruled row for each project: its picture at 3:2 beside its title, sector and summary.',
   tags: ['project', 'case study', 'it', 'index'],
   heading: 'Three examples of the work, described as it happened',
-  lead: 'Each project says what the situation was, what we did and what changed, without numbers we cannot stand behind.',
+  lead: 'Each project says what the situation was, what we did and what the work produced, without numbers we cannot stand behind.',
   tagField: 'categories',
   picture: true,
   closing: { heading: 'Facing something similar?', lead: ENQUIRY_LEAD }

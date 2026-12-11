@@ -538,8 +538,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## What we did',
               'We surveyed the new premises before the fit-out began, so cabling could go in with the electricians. We designed the network on paper first: a wired connection in every treatment room, Wi-Fi sited by where people actually work, and a separate network for patient visitors so that clinical devices were kept apart. We replaced the firewall, moved the practice’s server into a proper comms cabinet and labelled every cable.',
               'The practice’s clinical software stayed with its own supplier. We worked with them on the day of the move so that the system was reachable from every room when the doors opened.',
-              '## What changed',
-              'Rooms stopped dropping their connection, and the opening routine no longer includes the router. The practice manager has a diagram of the network, a list of what is plugged in where and a note of who to call. The practice now has a small ongoing support agreement with us, and the first review looked at what the staff had asked about since the move.'
+              '## What the work produced',
+              'A wired connection in every treatment room, a visitor network kept apart from clinical devices, and a labelled comms cabinet. The practice manager keeps a diagram of the network, a list of what is plugged in where and a note of who to call. Support continues under a small ongoing agreement, with a first review planned to look at what staff ask about after the move.'
             ].join('\n\n')
           },
           {
@@ -557,8 +557,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## What we did',
               'We started with an inventory: every mailbox, every shared folder, who used them and which clients’ files they held. We agreed an order with the partners and moved the firm in stages over weekends, starting with the folders that mattered least. At each stage we tested access with the people who would use it, and we rebuilt the permissions on the client folders with the partners so that they matched who actually needed to see them.',
               'Staff had short, practical sessions on what was different. The old server stayed available, read-only, for a period after the move.',
-              '## What changed',
-              'Staff now open the same folders from the office and from home. The partners can say who has access to which client files, and change it themselves. The old server has been retired, and the firm has a written record of how everything is set up. The firm chose to look after the new setup with its own staff, with us on call for projects.'
+              '## What the work produced',
+              'One set of shared folders reachable from the office and from home, with access to client files set by group so the partners can see and change who has it. The old server was retired, and the firm was handed a written record of how everything is set up. It chose to look after the new setup with its own staff, with us on call for projects.'
             ].join('\n\n')
           },
           {
@@ -576,8 +576,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
               '## What we did',
               'We set up the devices the same way, from a standard build, so any one could be replaced from the next in a short time. Each person on the floor got an account of their own, with access to what their job needed and nothing else. We designed the backups around the business’s accounting and stock systems, kept copies somewhere other than the building and restored a real copy of the accounting data to show it opened.',
               'We scheduled the work around the shift pattern, with the warehouse PCs done on the quietest afternoon of the week.',
-              '## What changed',
-              'Replacing a failed PC is now a routine job rather than an afternoon of rediscovery. People have their own logins. The owners have seen their own data restored and know where the copies are. The business moved on to a managed support agreement, and the standard build is reviewed as part of the regular review.'
+              '## What the work produced',
+              'A standard build for every PC, so a replacement follows a written routine. Individual logins for everyone. Backups with a restore tested in front of the owners, and a note of where the copies are kept. The standard build is part of the regular review under the managed support agreement that followed.'
             ].join('\n\n')
           }
         ]

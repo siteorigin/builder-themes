@@ -2,8 +2,8 @@
  * Bridgefield Talent's collection layouts: the entry and index layouts of its two collections, Specialisms and
  * Opportunities (themes/bramwell/kits/recruitment.ts).
  *
- * Both are structured records, laid out the Bramwell way: a header band, then a ruled rail on the start side (the
- * facts of the record in a compact panel, with its actions) beside the text. Every fact is read through
+ * The entries are the theme's one record grammar (./entry.ts): a header band, then a ruled rail on the start side (the
+ * facts of the record and its actions) beside the text. Every fact is read through
  * `{ $entry: 'field.<name>' }` and hides itself when the entry leaves it empty, so no row ever shows an empty label.
  *
  * Opportunities: the apply action follows the record. An open role with an application destination shows the
@@ -14,8 +14,8 @@
 import type { ResponsiveStyles } from '@shared/types';
 import type { CollectionLayout } from '@catalogue/content';
 import { eq, item, tok } from '@catalogue/dsl';
-import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
-import { EYEBROW_MARK } from './law-firm';
+import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
+import { closingBand, entryLayout, type EntryClose } from './entry';
 
 type B = ContentBuilder;
 
@@ -23,16 +23,7 @@ type B = ContentBuilder;
 const EMPLOYERS_ROUTE = { ...pageLink('contact'), anchor: 'employers' };
 const CANDIDATES_ROUTE = { ...pageLink('contact'), anchor: 'candidates' };
 
-/** A link that fills a 44px tap target (WCAG 2.5.5), however short its words. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
-
 const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
-
-/** The rail layout: one stack on a phone and tablet, the facts (a third) beside the text (two thirds) from desktop. */
-const RAIL: ResponsiveStyles = {
-  base: { layout: 'stack', gap: tok('space.xl') },
-  desktop: { layout: 'grid', gridTemplate: '1fr 2fr', columnGap: tok('space.3xl'), align: 'start' }
-};
 
 /** A full-width band whose content hangs in the 1200px column. */
 function band(b: B, id: string, name: string, kids: string[], opts: { background?: string; rule?: boolean; tag?: 'section' | 'header'; tight?: boolean } = {}): string {
@@ -62,55 +53,12 @@ function loop(b: B, id: string, list: Record<string, unknown>, children: string[
   return id;
 }
 
-/** One ruled fact of a record: its label and its value, absent when the entry has no value. */
-function fact(b: B, id: string, label: string, field: string): string {
-  return b.el(
-    id,
-    'div',
-    {
-      name: label,
-      when: { $entry: field },
-      styles: { base: { layout: 'row', wrap: true, justify: 'space-between', align: 'baseline', columnGap: tok('space.lg'), rowGap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockStart: tok('border.default') } }
-    },
-    [
-      b.text(`${id}-label`, 'dt', label, { styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-      b.text(`${id}-value`, 'dd', { $entry: field }, { styles: { textStyle: tok('text.body'), marginInlineStart: 0, textAlign: 'start' } })
-    ]
-  );
-}
-
-/** The header band every record page opens with: a way back, the title and the one-line excerpt. */
-function recordHeader(b: B, kicker: string, crumb: string, crumbLink: ReturnType<typeof collectionLink>, showExcerpt = true, after: string[] = []): string {
-  return band(
-    b,
-    'header',
-    'Header band',
-    [
-      b.link('crumb', crumbLink, crumb, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: TAP_TARGET } }),
-      b.text('kicker', 'p', kicker, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: EYEBROW_MARK } }),
-      b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: tok('container.reading') } }),
-      ...(showExcerpt ? [b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })] : []),
-      ...after
-    ],
-    { background: 'color.surface-alt', tag: 'header' }
-  );
-}
-
-/** The text column beside the rail: the lead sentence, if the record has one, and the entry's text. */
-function textColumn(b: B, lead?: string): string {
-  return b.el('text', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xl'), maxWidth: tok('container.reading') } } }, [
-    ...(lead ? [b.text('lead', 'p', { $entry: lead }, { name: 'Summary', when: { $entry: lead }, styles: { textStyle: tok('text.lead') } })] : []),
-    b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
-  ]);
-}
-
 /** The closing band of a record page: both enquiry routes, one each. A role's page is read by candidates, so theirs leads there. */
-function closing(b: B, candidatesFirst = false): string {
+function closeFor(candidatesFirst: boolean): EntryClose {
   const employers = { label: 'Register a vacancy', link: EMPLOYERS_ROUTE };
   const candidates = { label: 'Send your details', link: CANDIDATES_ROUTE };
   const [first, second] = candidatesFirst ? [candidates, employers] : [employers, candidates];
-  return b.place('cta.banner', {
-    note: 'We reply by email.',
+  return {
     eyebrow: 'Talk to us',
     heading: candidatesFirst ? 'Looking for your next role?' : 'Hiring, or looking for the next role?',
     lead: candidatesFirst
@@ -120,8 +68,13 @@ function closing(b: B, candidatesFirst = false): string {
     primaryLink: first.link,
     secondaryLabel: second.label,
     secondaryLink: second.link
-  }, { variant: { tone: 'brand' } });
+  };
 }
+
+const closing = (b: B, candidatesFirst = false): string => closingBand(b, closeFor(candidatesFirst));
+
+const OPEN = eq({ $entry: 'field.status' }, 'open');
+const CLOSED = eq({ $entry: 'field.status' }, 'closed');
 
 const ROW_STYLES: ResponsiveStyles = {
   base: {
@@ -149,32 +102,25 @@ function indexHeader(b: B, lead: string): string {
   ]);
 }
 
-/** Specialism pages: a sector's recruiters' page, its typical roles in the rail. */
-export const RECRUITMENT_SPECIALISM_ENTRY = collectionLayout(
-  {
-    id: 'recruitment-specialism-entry',
-    name: 'Specialism',
-    description: 'A sector page: a header band, a ruled rail of typical roles and contract types beside the text, and both enquiry routes at the end.',
-    tags: ['specialism', 'sector', 'recruitment'],
-    target: 'entry',
-    kind: 'structured'
+/** Specialism pages: a sector's page in the theme's one record grammar, its typical roles in the rail with both routes. */
+export const RECRUITMENT_SPECIALISM_ENTRY = entryLayout({
+  id: 'recruitment-specialism-entry',
+  name: 'Specialism',
+  description: 'A sector page in the theme\'s record grammar: the title band, typical roles and hiring types at a glance with both enquiry routes beside the text, the other specialisms and both routes again at the end.',
+  tags: ['specialism', 'sector', 'recruitment'],
+  kicker: 'Specialism',
+  back: { label: 'All specialisms', collection: 'specialisms' },
+  rail: {
+    heading: 'In this specialism',
+    facts: [
+      { label: 'Typical roles', field: 'field.roles' },
+      { label: 'Hiring types', field: 'field.contracts' }
+    ],
+    actions: (b) => [b.link('employers', EMPLOYERS_ROUTE, 'Register a vacancy', 'primary'), b.link('candidates', CANDIDATES_ROUTE, 'Send your details', 'secondary')]
   },
-  (b) => {
-    const rail = b.el('rail', 'aside', { name: 'Rail', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [
-      b.text('rail-heading', 'h2', 'In this specialism', { styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-      b.el('facts', 'dl', { name: 'Facts', styles: { base: { layout: 'stack', borderBlockEnd: tok('border.default') } } }, [
-        fact(b, 'fact-roles', 'Typical roles', 'field.roles'),
-        fact(b, 'fact-contracts', 'Hiring types', 'field.contracts')
-      ]),
-      b.el('actions', 'div', { name: 'Actions', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlockStart: tok('space.sm') } } }, [
-        b.link('employers', EMPLOYERS_ROUTE, 'Register a vacancy', 'primary'),
-        b.link('candidates', CANDIDATES_ROUTE, 'Send your details', 'secondary')
-      ])
-    ]);
-    const main = band(b, 'main', 'Content', [b.el('layout', 'div', { name: 'Rail and text', styles: RAIL }, [rail, textColumn(b)])]);
-    return [b.el('specialism', 'article', { name: 'Specialism' }, [recordHeader(b, 'Specialism', 'All specialisms', collectionLink('specialisms')), main, closing(b)])];
-  }
-);
+  related: { eyebrow: 'Also', heading: 'Other specialisms', fields: { title: 'title', description: 'excerpt', link: 'entryLink' } },
+  close: closeFor(false)
+});
 
 /** The Specialisms index: one ruled row for each sector, then both enquiry routes. */
 export const RECRUITMENT_SPECIALISM_ARCHIVE = collectionLayout(
@@ -213,52 +159,55 @@ export const RECRUITMENT_SPECIALISM_ARCHIVE = collectionLayout(
 );
 
 /** An opportunity page: the facts in the rail with the apply action that follows the record's state, the role beside them. */
-export const RECRUITMENT_OPPORTUNITY_ENTRY = collectionLayout(
-  {
-    id: 'recruitment-opportunity-entry',
-    name: 'Opportunity',
-    description: 'A role page: a header band, a ruled rail of location, arrangement, contract and status with an apply action that hides when the role is closed or has no destination, and the role beside it.',
-    tags: ['opportunity', 'job', 'role', 'recruitment'],
-    target: 'entry',
-    kind: 'structured'
-  },
-  (b) => {
-    const open = eq({ $entry: 'field.status' }, 'open');
-    const closed = eq({ $entry: 'field.status' }, 'closed');
-    const actions = b.el('actions', 'div', { name: 'Actions', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlockStart: tok('space.sm') } } }, [
+export const RECRUITMENT_OPPORTUNITY_ENTRY = entryLayout({
+  id: 'recruitment-opportunity-entry',
+  name: 'Opportunity',
+  description: 'A role page in the theme\'s record grammar: the title band (with a notice when the role is closed), status, sector, location, arrangement and contract at a glance with an apply action that hides when the role is closed or has no destination, the role beside it, other open roles and the routes at the end.',
+  tags: ['opportunity', 'job', 'role', 'recruitment'],
+  kicker: 'Opportunity',
+  back: { label: 'All opportunities', collection: 'opportunities' },
+  // The role's summary is its opening: what the work is, read before the facts and the apply action.
+  excerpt: 'field.summary',
+  // A closed role says so under its title, before anyone reads the role.
+  headerAfter: (b) => [
+    b.text('closed-flag', 'p', 'Closed: no longer taking applications', {
+      name: 'Closed notice',
+      when: CLOSED,
+      styles: { textStyle: tok('text.eyebrow'), color: tok('color.text'), paddingBlock: tok('space.2xs'), paddingInline: tok('space.sm'), border: tok('border.strong'), alignSelf: 'start' }
+    })
+  ],
+  rail: {
+    heading: 'The role at a glance',
+    facts: [
+      { label: 'Status', field: 'field.status' },
+      { label: 'Sector', field: 'categories' },
+      { label: 'Location', field: 'field.location' },
+      { label: 'Work arrangement', field: 'field.arrangement' },
+      { label: 'Contract type', field: 'field.contract' }
+    ],
+    actions: (b) => [
       // Open, with a destination: the destination's own button (an external page or an email address).
-      b.el('apply', 'div', { name: 'Apply', when: open, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+      b.el('apply', 'div', { name: 'Apply', when: OPEN, styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, [
         b.link('apply-link', { $entry: 'field.apply' }, 'Apply for this role', 'primary', { name: 'Apply', when: { $entry: 'field.apply' } }),
         // Open, with no destination yet: ask the consultants about it.
         b.link('ask-link', CANDIDATES_ROUTE, 'Ask about this role', 'primary', { name: 'Ask about this role', unless: { $entry: 'field.apply' } })
       ]),
       // Closed: no apply action, a plain note and the way to send details for the next one.
-      b.el('closed', 'div', { name: 'Closed', when: closed, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
-        b.text('closed-note', 'p', 'This role is closed and no longer takes applications. Send your details and a consultant will tell you when a similar one opens.', { styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+      b.el('closed', 'div', { name: 'Closed', when: CLOSED, styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, [
+        b.text('closed-note', 'p', 'This role no longer takes applications. Send your details and a consultant will tell you when a similar one opens.', { styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
         b.link('closed-link', CANDIDATES_ROUTE, 'Send your details', 'secondary')
       ])
-    ]);
-    const rail = b.el('rail', 'aside', { name: 'Rail', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [
-      b.text('rail-heading', 'h2', 'The role at a glance', { styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-      b.el('facts', 'dl', { name: 'Facts', styles: { base: { layout: 'stack', borderBlockEnd: tok('border.default') } } }, [
-        fact(b, 'fact-status', 'Status', 'field.status'),
-        fact(b, 'fact-sector', 'Sector', 'categories'),
-        fact(b, 'fact-location', 'Location', 'field.location'),
-        fact(b, 'fact-arrangement', 'Work arrangement', 'field.arrangement'),
-        fact(b, 'fact-contract', 'Contract type', 'field.contract')
-      ]),
-      actions
-    ]);
-    const main = band(b, 'main', 'Content', [b.el('layout', 'div', { name: 'Rail and text', styles: RAIL }, [rail, textColumn(b, 'field.summary')])]);
-    // A closed role says so under its title, before anyone reads the role.
-    const closedFlag = b.text('closed-flag', 'p', 'Closed: no longer taking applications', {
-      name: 'Closed notice',
-      when: closed,
-      styles: { textStyle: tok('text.eyebrow'), color: tok('color.text'), paddingBlock: tok('space.2xs'), paddingInline: tok('space.sm'), border: tok('border.default'), alignSelf: 'start' }
-    });
-    return [b.el('opportunity', 'article', { name: 'Opportunity' }, [recordHeader(b, 'Opportunity', 'All opportunities', collectionLink('opportunities'), false, [closedFlag]), main, closing(b, true)])];
-  }
-);
+    ]
+  },
+  related: {
+    eyebrow: 'Also open',
+    heading: 'Other open roles',
+    fields: { title: 'title', tag: 'field.location', description: 'field.summary', link: 'entryLink' },
+    where: [{ field: 'field.status', op: 'eq', value: 'open' }],
+    direction: 'desc'
+  },
+  close: closeFor(true)
+});
 
 /** The Opportunities index: the open roles as ruled rows; when there are none, a plain message, and always the way to get in touch. */
 export const RECRUITMENT_OPPORTUNITY_ARCHIVE = collectionLayout(

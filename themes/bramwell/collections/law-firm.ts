@@ -1,18 +1,16 @@
 /**
  * Collection layouts for the Alder Practice (law-firm) kit: practice-area entries and index, people entries and index,
- * insight (article) entries and index. The layouts are written for any professional-services kit through the exported
+ * insight (article) entries and index. The entries are the theme's one record grammar (./entry.ts). The layouts are written for any professional-services kit through the exported
  * factories (the financial-adviser kit reuses them with its own words and fields): every element reads the entry
  * through `{ $entry: field }` (an index repeats over `{ $archive: true }`, reading `{ $item: field }`), and a field an
  * entry lacks makes its element disappear, so no empty wrapper or label is left behind.
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, collectionLink, type ContentBuilder } from '@catalogue/content-dsl';
+import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
+import { entryLayout } from './entry';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
 
-/** A link that fills a 44px tap target (WCAG 2.5.5), its words centred in it. */
-/** The theme's gold square before a hand-built eyebrow, drawn as a background so it needs no extra element. */
-export const EYEBROW_MARK = 'padding-inline-start: calc(7px + var(--so-space-xs)); background-image: linear-gradient(var(--so-color-accent), var(--so-color-accent)); background-repeat: no-repeat; background-position: 0 50%; background-size: 7px 7px';
-const TAP_TARGET = 'display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px';
+export { EYEBROW_MARK } from './entry';
 
 /** One fact an entry shows in its "at a glance" panel, read from a custom field. */
 export interface EntryFact {
@@ -29,105 +27,6 @@ const page = (extra: Record<string, unknown> = {}) => ({
   ...extra
 });
 
-/** The reading width: one column of text. */
-const reading = (extra: Record<string, unknown> = {}) => ({
-  layout: 'stack',
-  width: 'fill',
-  maxWidth: tok('container.reading'),
-  marginInline: 'auto',
-  ...extra
-});
-
-/** A header band: a tinted ground with a kicker, the title and a lead, in the page's width. */
-function header(b: ContentBuilder, kicker: string, extra: string[] = [], back?: { label: string; collection: string }): string {
-  return b.el(
-    'header',
-    'header',
-    {
-      name: 'Header band',
-      styles: {
-        base: {
-          paddingBlock: tok('space.3xl'),
-          paddingInline: tok('container.gutter'),
-          background: tok('color.surface-alt'),
-          color: tok('color.text'),
-          borderBlockEnd: tok('border.default')
-        },
-        phone: { paddingBlock: tok('space.2xl') }
-      }
-    },
-    [
-      b.el('header-column', 'div', { name: 'Header column', styles: { base: page({ gap: tok('space.md') }) } }, [
-        // The way back to the index, as every record page in the theme opens.
-        ...(back ? [b.link('back', collectionLink(back.collection), back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: TAP_TARGET } })] : []),
-        ...(kicker
-          ? [b.text('kicker', 'p', kicker, { name: 'Kicker', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: EYEBROW_MARK } })]
-          : []),
-        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: tok('container.reading') } }),
-        b.text('excerpt', 'p', { $entry: 'excerpt' }, {
-          name: 'Excerpt',
-          when: { $entry: 'excerpt' },
-          styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') }
-        }),
-        ...extra
-      ])
-    ]
-  );
-}
-
-/** A ruled panel of labelled facts, each read from a custom field and shown only while the entry has it. */
-function factsPanel(b: ContentBuilder, heading: string, facts: EntryFact[]): string {
-  const rows = facts.map((f, i) =>
-    b.el(
-      `fact-${i}`,
-      'div',
-      { name: f.label, when: { $entry: `field.${f.field}` }, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockStart: tok('border.default') } } },
-      [
-        b.text(`fact-${i}-label`, 'dt', f.label, { name: `${f.label} label`, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-        b.text(`fact-${i}-value`, 'dd', { $entry: `field.${f.field}` }, { name: f.label, styles: { marginInline: '0' } })
-      ]
-    )
-  );
-  const list = b.el('facts-list', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0', marginBlock: '0' } } }, rows);
-  return b.el(
-    'facts',
-    'aside',
-    {
-      name: heading,
-      collapseEmpty: true,
-      styles: {
-        base: {
-          layout: 'stack',
-          gap: tok('space.sm'),
-          paddingBlock: tok('space.lg'),
-          paddingInline: tok('space.lg'),
-          background: tok('color.surface'),
-          border: tok('border.default'),
-          radius: tok('radius.md'),
-          width: '32%',
-          flexShrink: 0
-        },
-        tablet: { width: 'fill' },
-        phone: { width: 'fill' }
-      }
-    },
-    [b.text('facts-heading', 'h2', heading, { name: 'Panel heading', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }), list]
-  );
-}
-
-/** A line of small muted words, shown on the entry's page under its text. */
-const note = (b: ContentBuilder, id: string, words: string): string =>
-  b.text(id, 'p', words, { name: 'Note', styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
-
-/** The contact button an entry ends on. */
-const contactAction = (b: ContentBuilder, label: string): string =>
-  b.link('contact', { type: 'page', target: '@page:contact' }, label, 'primary', { name: 'Contact action' });
-
-const section = (b: ContentBuilder, id: string, name: string, children: string[], tag: 'section' | 'div' = 'section'): string =>
-  b.el(id, tag, { name, styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el(`${id}-column`, 'div', { name: `${name} column`, styles: { base: page({ gap: tok('space.xl') }) } }, children)
-  ]);
-
 /** A heading or line of text whose words are a link (the builder's text helper takes no link of its own). */
 function linkedText(b: ContentBuilder, id: string, tag: 'h2' | 'h3' | 'p' | 'span', text: string | Record<string, unknown>, link: Record<string, unknown>, opts: Record<string, unknown> = {}): string {
   b.text(id, tag, text as never, opts as never);
@@ -142,10 +41,16 @@ function archiveLoop(b: ContentBuilder, name: string, card: string): string {
   return id;
 }
 
-/**
- * An entry of a structured collection of services or practice areas: a header band, the text beside a ruled panel of
- * facts, then a way to get in touch and a general note.
- */
+/** The contact route every professional-services kit closes on. */
+export interface Close {
+  heading: string;
+  lead: string;
+  label: string;
+}
+
+const CONTACT = { type: 'page', target: '@page:contact' } as const;
+
+/** An entry of a structured collection of services or practice areas, in the theme's one record grammar (./entry.ts). */
 export function recordEntryLayout(o: {
   id: string;
   name: string;
@@ -155,35 +60,29 @@ export function recordEntryLayout(o: {
   facts: EntryFact[];
   contactLabel: string;
   note: string;
-  back?: { label: string; collection: string };
+  back: { label: string; collection: string };
+  related: { eyebrow: string; heading: string; tagField?: string };
+  close: Close;
 }): CollectionLayout {
-  return collectionLayout(
-    { id: o.id, name: o.name, description: o.description, tags: ['service', 'practice area', 'detail', 'professional services'], target: 'entry', kind: 'structured' },
-    (b) => {
-      const body = b.el('body-column', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexGrow: 1, minWidth: '0', maxWidth: tok('container.reading') } } }, [
-        b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
-        contactAction(b, o.contactLabel),
-        note(b, 'note', o.note)
-      ]);
-      const row = b.el(
-        'row',
-        'div',
-        {
-          name: 'Text and facts',
-          styles: {
-            base: { layout: 'row', align: 'start', justify: 'space-between', gap: tok('space.2xl') },
-            tablet: { layout: 'stack', gap: tok('space.xl') },
-            phone: { layout: 'stack', gap: tok('space.xl') }
-          }
-        },
-        [body, factsPanel(b, o.panelHeading, o.facts)]
-      );
-      return [b.el('record', 'article', { name: o.name }, [header(b, o.kicker, [], o.back), section(b, 'content', 'Content', [row])])];
-    }
-  );
+  return entryLayout({
+    id: o.id,
+    name: o.name,
+    description: o.description,
+    tags: ['service', 'practice area', 'detail', 'professional services'],
+    kicker: o.kicker,
+    back: o.back,
+    rail: {
+      heading: o.panelHeading,
+      facts: o.facts.map((f) => ({ label: f.label, field: `field.${f.field}` })),
+      actions: (b) => [b.link('contact', CONTACT, o.contactLabel, 'primary', { name: 'Contact action' })]
+    },
+    note: o.note,
+    related: { eyebrow: o.related.eyebrow, heading: o.related.heading, fields: { title: 'title', description: 'excerpt', link: 'entryLink', ...(o.related.tagField ? { tag: `field.${o.related.tagField}` } : {}) } },
+    close: { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT }
+  });
 }
 
-/** An entry of a people collection: name, role and focus beside a portrait, the biography, and a way to get in touch. */
+/** An entry of a people collection: the record grammar with the portrait at the top of the rail, over the role and focus. */
 export function personEntryLayout(o: {
   id: string;
   name: string;
@@ -194,120 +93,65 @@ export function personEntryLayout(o: {
   focusLabel: string;
   contactLabel: string;
   note: string;
+  back: { label: string; collection: string };
+  related: { eyebrow: string; heading: string };
+  close: Close;
 }): CollectionLayout {
-  return collectionLayout(
-    { id: o.id, name: o.name, description: o.description, tags: ['person', 'team', 'profile', 'professional services'], target: 'entry', kind: 'structured' },
-    (b) => {
-      const text = b.el('header-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0' } } }, [
-        b.text('kicker', 'p', o.kicker, { name: 'Kicker', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: EYEBROW_MARK } }),
-        b.text('title', 'h1', { $entry: 'title' }, { name: 'Name', styles: { textStyle: tok('text.h1') } }),
-        b.text('role', 'p', { $entry: `field.${o.roleField}` }, { name: 'Role', when: { $entry: `field.${o.roleField}` }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-        b.el('focus', 'p', { name: 'Focus', collapseEmpty: true, when: { $entry: `field.${o.focusField}` }, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), color: tok('color.muted') } } }, [
-          b.text('focus-label', 'span', o.focusLabel, { name: 'Focus label', styles: { fontWeight: '600', color: tok('color.text') } }),
-          b.text('focus-value', 'span', { $entry: `field.${o.focusField}` }, { name: 'Focus' })
-        ])
-      ]);
-      const portrait = b.image('portrait', { $entry: 'featuredImage' }, {
-        name: 'Portrait',
-        when: { $entry: 'featuredImage' },
-        styles: {
-          base: { width: '28%', flexShrink: 0, aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.md') },
-          tablet: { width: '40%' },
-          phone: { width: 'fill' }
-        }
-      });
-      const band = b.el(
-        'header',
-        'header',
-        {
-          name: 'Header band',
-          styles: {
-            base: {
-              paddingBlock: tok('space.3xl'),
-              paddingInline: tok('container.gutter'),
-              background: tok('color.surface-alt'),
-              borderBlockEnd: tok('border.default')
-            },
-            phone: { paddingBlock: tok('space.2xl') }
-          }
-        },
-        [
-          b.el(
-            'header-row',
-            'div',
-            {
-              name: 'Header row',
-              styles: {
-                base: page({ layout: 'row', align: 'end', justify: 'space-between', gap: tok('space.2xl') }),
-                tablet: { layout: 'stack' },
-                phone: { layout: 'stack', gap: tok('space.lg') }
-              }
-            },
-            [text, portrait]
-          )
-        ]
-      );
-      const column = b.el('content-column', 'div', { name: 'Reading column', styles: { base: reading({ gap: tok('space.lg') }) } }, [
-        b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' } }),
-        contactAction(b, o.contactLabel),
-        note(b, 'note', o.note)
-      ]);
-      return [
-        b.el('person', 'article', { name: o.name }, [
-          band,
-          b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [column])
-        ])
-      ];
-    }
-  );
+  return entryLayout({
+    id: o.id,
+    name: o.name,
+    description: o.description,
+    tags: ['person', 'team', 'profile', 'professional services'],
+    kicker: o.kicker,
+    back: o.back,
+    rail: {
+      heading: 'Profile',
+      portrait: true,
+      facts: [
+        { label: 'Role', field: `field.${o.roleField}` },
+        { label: o.focusLabel, field: `field.${o.focusField}` }
+      ],
+      actions: (b) => [b.link('contact', CONTACT, o.contactLabel, 'primary', { name: 'Contact action' })]
+    },
+    note: o.note,
+    related: { eyebrow: o.related.eyebrow, heading: o.related.heading, fields: { title: 'title', tag: `field.${o.roleField}`, description: 'excerpt', link: 'entryLink' } },
+    close: { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT }
+  });
 }
 
-/** An article: a header band with the category, title, lead and a line of date, author and reading time, then the text. */
-export function articleEntryLayout(o: { id: string; name: string; description: string; note: string }): CollectionLayout {
-  return collectionLayout(
-    { id: o.id, name: o.name, description: o.description, tags: ['article', 'insight', 'resource', 'blog', 'professional services'], target: 'entry', kind: 'editorial' },
-    (b) => {
-      const meta = b.el('meta', 'p', { name: 'Date, author and reading time', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
-        b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } }),
-        b.text('author', 'span', { $entry: 'author' }, { name: 'Author', when: { $entry: 'author' } }),
-        b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })
-      ]);
-      const category = b.text('category', 'p', { $entry: 'categories' }, { name: 'Category', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } });
-      const band = b.el(
-        'header',
-        'header',
-        {
-          name: 'Header band',
-          styles: {
-            base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), borderBlockEnd: tok('border.default') },
-            phone: { paddingBlock: tok('space.2xl') }
-          }
-        },
-        [
-          b.el('header-column', 'div', { name: 'Header column', styles: { base: reading({ gap: tok('space.md') }) } }, [
-            category,
-            b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-            b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-            meta
-          ])
-        ]
-      );
-      const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('column', 'div', { name: 'Reading column', styles: { base: reading({ gap: tok('space.xl') }) } }, [
-          b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.md') } }),
-          b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
-          note(b, 'note', o.note)
-        ])
-      ]);
-      const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: reading({ layout: 'row', wrap: true, justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') }) } }, [
-          b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-          b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
-        ])
-      ]);
-      return [b.el('article', 'article', { name: 'Article' }, [band, content, nav])];
-    }
-  );
+/** An article, in the record grammar: its date, author, reading time and topic in the rail, the text at reading measure. */
+export function articleEntryLayout(o: {
+  id: string;
+  name: string;
+  description: string;
+  note: string;
+  kicker: string;
+  back: { label: string; collection: string };
+  related: { eyebrow: string; heading: string };
+  close: Close;
+}): CollectionLayout {
+  return entryLayout({
+    id: o.id,
+    name: o.name,
+    description: o.description,
+    tags: ['article', 'insight', 'resource', 'blog', 'professional services'],
+    kind: 'editorial',
+    kicker: o.kicker,
+    back: o.back,
+    rail: {
+      heading: 'About this article',
+      facts: [
+        { label: 'Topic', field: 'categories' },
+        { label: 'Published', field: 'publishedAt', date: true },
+        { label: 'Written by', field: 'author' },
+        { label: 'Reading time', field: 'readingTime' }
+      ]
+    },
+    picture: true,
+    note: o.note,
+    related: { eyebrow: o.related.eyebrow, heading: o.related.heading, fields: { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }, direction: 'desc' },
+    close: { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT }
+  });
 }
 
 /** The index of a structured collection of services or practice areas: ruled rows, the title beside its words and facts. */
@@ -434,7 +278,7 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   recordEntryLayout({
     id: 'law-firm-practice-entry',
     name: 'Law firm: practice area',
-    description: 'A practice area: header band, the text beside a ruled panel (who we act for, typical matters, first step), then a contact action and a general note.',
+    description: 'A practice area in the theme\'s record grammar: the title band, who the firm acts for, typical matters and the first step at a glance with the contact action beside the text, a general note, the other practice areas and a closing band.',
     kicker: 'Practice area',
     panelHeading: 'At a glance',
     facts: [
@@ -444,7 +288,9 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
     ],
     contactLabel: 'Contact the firm about this area',
     note: GENERAL_NOTE,
-    back: { label: 'All practice areas', collection: 'practice-areas' }
+    back: { label: 'All practice areas', collection: 'practice-areas' },
+    related: { eyebrow: 'Also', heading: 'Other practice areas' },
+    close: { heading: 'Tell us what has happened', lead: 'Describe the matter in general terms and say which area it concerns. The firm replies by email and says plainly whether it can act.', label: 'Contact the firm' }
   }),
   recordArchiveLayout({
     id: 'law-firm-practice-archive',
@@ -455,13 +301,16 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   personEntryLayout({
     id: 'law-firm-person-entry',
     name: 'Law firm: person',
-    description: 'A person: name, role and practice focus beside a portrait, the biography, and a contact action.',
-    kicker: 'People',
+    description: 'A person in the theme\'s record grammar: the title band, the portrait, role and practice focus with the contact action beside the biography, the other people and a closing band.',
+    kicker: 'Person',
     roleField: 'role',
     focusField: 'focus',
     focusLabel: 'Works on',
     contactLabel: 'Contact the firm',
-    note: 'To reach a particular person, say so in your message and the firm will pass it on.'
+    note: 'To reach a particular person, say so in your message and the firm will pass it on.',
+    back: { label: 'All people', collection: 'people' },
+    related: { eyebrow: 'The firm', heading: 'Other people' },
+    close: { heading: 'Not sure who to ask for?', lead: 'Describe the matter in your message and the firm will pass it to the right person.', label: 'Contact the firm' }
   }),
   peopleArchiveLayout({
     id: 'law-firm-people-archive',
@@ -474,8 +323,12 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   articleEntryLayout({
     id: 'law-firm-insight-entry',
     name: 'Law firm: insight',
-    description: 'An article: a header band with category, title, lead, date and author, then the text in one reading column and links to the next and previous.',
-    note: GENERAL_NOTE
+    description: 'An article in the theme\'s record grammar: the title band, its topic, date and author at a glance beside the text, more insights and a closing band to contact the firm.',
+    note: GENERAL_NOTE,
+    kicker: 'Insight',
+    back: { label: 'All insights', collection: 'insights' },
+    related: { eyebrow: 'Read next', heading: 'More insights' },
+    close: { heading: 'Questions about your own situation?', lead: 'An article can only explain the general position. Tell the firm what has happened and it will say whether it can help.', label: 'Contact the firm' }
   }),
   articleArchiveLayout({
     id: 'law-firm-insight-archive',

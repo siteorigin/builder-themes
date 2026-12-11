@@ -193,6 +193,12 @@
 			"titleField": "title",
 			"sampleDefault": true,
 			"min": 1
+		},
+		"hideEmpty": {
+			"type": "boolean",
+			"label": "Leave out when the list is empty",
+			"default": false,
+			"description": "For a list drawn from a collection: the whole section, heading and all, is left out of the page while the list has no entries. The editor still shows it in Edit, so it can be selected."
 		}
 	},
 	"copyFields": [

@@ -22,8 +22,9 @@
  * vacancy and a candidate's details ask for different things, are read by different people and must be told apart
  * on delivery, so each is its own form with its own name, its own fields and a hidden `enquiry` value, and each
  * has its own anchor on the contact page. There is no file upload anywhere: a candidate gives a link to an online
- * profile or a shared document, or emails their CV, and an opportunity names an external page or an email address
- * to apply through.
+ * profile or a shared document, or emails their CV, and an opportunity names where to apply: an external page, an email
+ * address, or (as the sample roles do, so no demo button goes to a page that is not there) the candidates' form on the
+ * contact page.
  *
  * Spelling is British: the business is a UK-flavoured recruitment firm.
  */
@@ -418,6 +419,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               { label: 'Email', name: 'email', type: 'email', required: true },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, hint: 'Optional.' },
               { label: 'Sector', name: 'sector', type: 'select', required: true, placeholder: 'Choose a sector', options: choices(...SECTORS, 'Another sector') },
+              { label: 'Applying for', name: 'applying_for', type: 'text', required: false, hint: 'The title of an advertised role, if you are applying for one. Optional.' },
               { label: 'Current or most recent role', name: 'current_role', type: 'text', required: true },
               { label: 'Link to your profile or CV', name: 'profile', type: 'url', required: false, placeholder: 'https://', hint: 'An online profile or a shared document. Optional.' },
               { label: 'What are you looking for next?', name: 'looking_for', type: 'textarea', required: true, hint: 'The kind of role, where you would work and when you could start.' },
@@ -604,7 +606,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
                 { value: 'closed', label: 'Closed' }
               ]
             },
-            apply: { type: 'link', label: 'Application destination', default: { type: 'none', target: '' }, description: 'An external page or an email address. Leave it empty and the role asks visitors to get in touch instead.' }
+            apply: { type: 'link', label: 'Application destination', default: { type: 'none', target: '' }, description: 'An external page, an email address or the candidates\' form. Leave it empty and the role asks visitors to get in touch instead.' }
           },
           cardFields: ['location', 'arrangement', 'contract'],
           termArchives: false,
@@ -627,7 +629,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               contract: 'permanent',
               summary: 'A group of three owner-managed companies needs a financial controller to own the month-end close, the management accounts and a small finance team.',
               status: 'open',
-              apply: { type: 'url', target: 'https://example.com/bridgefield/apply/financial-controller' }
+              apply: { type: 'page', target: '@page:contact', anchor: 'candidates' }
             },
             body: [
               '## The role',
@@ -675,7 +677,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               contract: 'permanent',
               summary: 'A food manufacturer needs a maintenance planner to schedule planned maintenance, order parts and plan the annual shutdown.',
               status: 'open',
-              apply: { type: 'url', target: 'https://example.com/bridgefield/apply/maintenance-planner' }
+              apply: { type: 'page', target: '@page:contact', anchor: 'candidates' }
             },
             body: [
               '## The role',
@@ -722,7 +724,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               contract: 'contract',
               summary: 'A services company needed interim cover for its payroll manager. The role has been filled.',
               status: 'closed',
-              apply: { type: 'url', target: 'https://example.com/bridgefield/apply/payroll-manager' }
+              apply: { type: 'page', target: '@page:contact', anchor: 'candidates' }
             },
             body: [
               '## The role',
