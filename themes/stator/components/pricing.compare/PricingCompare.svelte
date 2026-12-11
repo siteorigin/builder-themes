@@ -391,7 +391,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	.compare__sheet-row:last-child { border-block-end: 0; }
+	.compare__sheet-row:where(:last-child) { border-block-end: 0; }
 	.compare__sheet-feature:where(.compare__sheet-row--off *) { color: var(--compare-muted); }
 	.compare__sheet-value { display: inline-flex; align-items: center; gap: var(--so-space-xs); justify-self: end; text-align: end; }
 
