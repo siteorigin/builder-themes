@@ -29,7 +29,7 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
   --so-table-pin-fill: var(--so-color-inverse);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 }
 :where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
@@ -37,7 +37,7 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 }`;
 
 
@@ -278,7 +278,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   text-align: center; text-decoration: none; cursor: pointer;
   background: var(--so-btn-bg, transparent); color: var(--so-btn-fg, currentColor);
   /* Tone changes settle quickly and decelerate; a press (below) is quicker still. */
-  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1), transform 150ms cubic-bezier(0.2, 0, 0, 1), box-shadow 150ms cubic-bezier(0.2, 0, 0, 1);
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 /* A button is as wide as its label and padding. Left to stretch, a button placed straight into a stack, a section or a
    grid fills the whole row. Only the width is set, so a parent's centring or end alignment still places it. Zero
@@ -287,14 +287,13 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :where(.so-btn:not(.so-header__cta)) { width: fit-content; }
 /* Colours come from --so-btn-bg / --so-btn-fg, which the generator sets wherever a button's colours are styled
    (resetting --so-btn-bg-hover), so the hover state follows the colour actually shown. */
-:is(a, button).so-btn:active { transform: scale(0.98); transition-duration: 80ms; }
-/* Pressing still answers with its colour, without the movement. */
-@media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
+/* Cruet's buttons are printed rectangles: a press answers with colour alone (the hover tone, sooner), never movement. */
+:is(a, button).so-btn--primary:active { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
+  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 }
-:is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
+:is(a, button:not(:disabled)).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
    colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
@@ -306,7 +305,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   --so-btn-edge-give: calc(var(--so-space-button-secondary-edge, 1px) - 1px);
   color: var(--so-btn-fg, var(--so-surface-ink-secondary, var(--so-color-button-secondary, currentColor)));
   border-width: var(--so-space-button-secondary-edge, 1px);
-  border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge, color-mix(in srgb, currentColor 52%, transparent)));
+  border-color: var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge, color-mix(in srgb, currentColor 62%, transparent)));
   padding: max(0px, calc(0.7em - var(--so-btn-edge-give))) max(0px, calc(1.35em - var(--so-btn-edge-give)));
 }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */

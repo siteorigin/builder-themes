@@ -20,7 +20,7 @@
 			"addressNote": "By the east gate. Weather permitting; any change is posted here first.",
 			"hoursHeading": "Serving",
 			"hours": [{ "id": "a", "days": "Saturday", "time": "11 am to 3 pm" }, { "id": "b", "days": "Last orders", "time": "2:30 pm" }],
-			"hoursNote": "Sells out most weeks, so come early.",
+			"hoursNote": "Times are local; any change is posted here first.",
 			"contactHeading": "Hire us",
 			"contactText": "Weddings, markets and works lunches.",
 			"primaryLabel": "Ask about an event",

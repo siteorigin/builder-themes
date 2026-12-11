@@ -95,19 +95,11 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The masthead: two rules over the heading, then the heading and its note. */
+	/* The section head: the heading and its note, with no rule over them. */
 	.alternating__intro {
 		display: grid;
 		row-gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
-	}
-	.alternating__intro::before {
-		content: '';
-		display: block;
-		block-size: 5px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.alternating__eyebrow {
 		margin: 0;
@@ -142,9 +134,6 @@
 		:where(.alternating__intro:has(.alternating__lead)) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-grid-gutter);
-		}
-		.alternating__intro::before {
-			grid-column: 1 / -1;
 		}
 		.alternating__lead {
 			grid-column: 2;

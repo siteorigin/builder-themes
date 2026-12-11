@@ -93,7 +93,7 @@
 		--product-details-edge: var(--so-color-border);
 		--product-details-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
 		--product-details-ground: var(--so-color-surface);
-		--product-details-field: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--product-details-field: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 	}
 	:where(.product-details--tone-muted) {
 		--product-details-ground: var(--so-color-surface);

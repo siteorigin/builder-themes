@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Process steps, Cruet's way: the section head under a masthead rule, then numbered steps joined by one dotted line
+	 * Process steps, Cruet's way: the section head, then numbered steps joined by one dotted line
 	 * (across on a wide screen, down the page on a phone), each numeral set in the display face. The move: the dotted line that threads the numerals together.
 	 */
 	import { has } from '../runtime/util.js';
@@ -67,8 +67,9 @@
 						{/each}
 					</ol>
 				{/if}
+				<!-- A follow-on action, outlined: a page's one filled action is its masthead's or its closing band's. -->
 				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -93,19 +94,11 @@
 		padding-block: var(--so-space-section);
 	}
 
-	/* The section head: a masthead rule (heavy over fine), then eyebrow, heading and lead. */
+	/* The section head: eyebrow, heading and lead. */
 	.steps__intro {
 		display: grid;
 		gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
-	}
-	.steps__intro::before {
-		content: '';
-		display: block;
-		block-size: 5px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.steps__eyebrow {
 		margin: 0;

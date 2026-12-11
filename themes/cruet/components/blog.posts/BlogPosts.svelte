@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Posts, as a ruled run of notes (a café's seasonal notes, a truck's news): the masthead rule over the section, then
+	 * Posts, as a ruled run of notes (a café's seasonal notes, a truck's news): the section head, then
 	 * entries that each begin under a dotted rule like a line on a menu. An entry is its picture on a paper mat, the
 	 * category in small capitals, the title as the link in the display face, a date in tabular figures with the author,
 	 * the excerpt and, when chosen, a Read more cue. The layouts are a column, rows with the picture on either side
@@ -153,20 +153,11 @@
 	.posts {
 		padding-block: var(--so-space-section);
 	}
-	/* The masthead rule over the section: a heavy line over a hairline. */
 	.posts__inner {
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
-	}
-	.posts__inner::before {
-		content: '';
-		display: block;
-		block-size: 5px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.posts__eyebrow {
 		margin-block-end: var(--so-space-xs);
@@ -256,6 +247,19 @@
 	:where(.posts--tone-inverse) :global(.posts__image) {
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+
+	/* On a phone a pictured grid entry is a row: a small matted picture at the start, its words beside it, so a run of
+	   four entries is a list to scan, not four screens of pictures. */
+	@media (max-width: 639.98px) {
+		:where(.posts--layout-grid .posts__card--pictured) {
+			grid-template-columns: 7.5rem minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			align-items: start;
+		}
+		:where(.posts--layout-grid .posts__card--pictured) :global(.posts__image) {
+			aspect-ratio: 1;
+		}
 	}
 
 	/* Rows: the picture takes five of twelve columns beside the text (the first entry of Featured first too), on

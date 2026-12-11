@@ -1,6 +1,7 @@
 /**
- * The Juniper Table kit: an independent restaurant. Home runs masthead, menu routes, signature plates, the story, hours
- * and location, private dining, questions and a way to reserve; the menus are text, in categories, and a reservation is
+ * The Juniper Table kit: an independent restaurant. Home runs masthead (its eyebrow names the street and the days, so
+ * where and when are on the first screen), menu routes, signature plates, the story, hours and location, private
+ * dining, questions and a way to reserve; the menus are text, in categories, and a reservation is
  * a request the restaurant answers. Pages: Home `/`, Menus `/menus/`, About `/about/`, Private dining
  * `/private-dining/`, Location and hours `/visit/`, Reservations `/reservations/`. Every address is a kit page.
  */
@@ -24,7 +25,7 @@ const DINNER = [
   { category: 'Mains', name: 'Handmade pappardelle', price: '$22', description: 'Slow-cooked fennel and tomato ragù, parmesan and torn basil.', tags: '' },
   { category: 'Mains', name: 'Pan-roasted hake', price: '$29', description: 'Crisp skin, braised greens and lemon.', tags: '' },
   { category: 'Mains', name: 'Slow-roasted heritage pork shoulder with fennel pollen, pickled quince and burnt-honey jus', price: '$32', description: 'Served for two to share when the kitchen has it, with the cooking juices in a jug.', tags: 'Shareable' },
-  { category: 'Mains', name: 'Catch of the day', price: 'Market price, ask your server', description: 'Whatever came in this morning, grilled with lemon and capers.', tags: '' },
+  { category: 'Mains', name: 'Catch of the day', price: 'Market price', description: 'Whatever came in this morning, grilled with lemon and capers. Ask your server for today’s price.', tags: '' },
   { category: 'Sides', name: 'Charred greens with garlic', price: '$7', description: '', tags: 'Vegetarian' },
   { category: 'Sides', name: 'Crisp potatoes with rosemary', price: '$7', description: '', tags: 'Vegetarian' },
   { category: 'Sweets', name: 'Plum and almond tart', price: '$10', description: 'Softly whipped cream.', tags: 'Seasonal' },
@@ -52,11 +53,12 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: seasonal plates, a long table by the window and a table for you.' }, (b) => [
         // 1. The masthead: what it is, where, when and the way to reserve.
         b.place('hero.split', {
-          eyebrow: 'Dinner Tuesday to Sunday, lunch at weekends',
+          eyebrow: 'Juniper Lane · dinner Tuesday to Sunday',
           heading: 'Seasonal plates from an open kitchen',
           lead: 'A short menu that follows the market, a long table by the window and a kitchen you can see into.',
-          primaryLabel: 'Reserve a table',
+          primaryLabel: 'Request a table',
           primaryLink: pageLink('reservations'),
+          note: 'Dinner from 5 pm, Tuesday to Sunday · lunch at weekends · 14 Juniper Lane',
           secondaryLabel: 'See the menus',
           secondaryLink: pageLink('menus'),
           image: sampleImage('dining-room', 'Wooden tables laid with linen and olive branches beside a tall window')
@@ -67,10 +69,10 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           heading: 'Two ways to eat with us',
           lead: 'Both are written out in full on the menus page, with prices.',
           items: [
-            { icon: 'utensils', title: 'Dinner', description: 'Small plates, mains, sides and sweets, from 5 pm Tuesday to Sunday. Cooked in small batches.', linkLabel: 'Read the dinner menu', link: pageLink('menus') },
-            { icon: 'sun', title: 'Weekend lunch', description: 'A shorter list on Saturday and Sunday from noon: soup, flatbread, a fish sandwich and a small pasta.', linkLabel: 'Read the lunch menu', link: pageLink('menus') }
+            { icon: 'utensils', title: 'Dinner', description: 'Tuesday to Sunday from 5 pm. Small plates from $6, mains from $22: hand-rolled pappardelle, pan-roasted hake, a slow pork shoulder.', linkLabel: 'Read the dinner menu', link: { ...pageLink('menus'), anchor: 'dinner' } },
+            { icon: 'sun', title: 'Weekend lunch', description: 'Saturday and Sunday from noon. Four dishes, $9 to $16: soup with bread, a grilled flatbread, a fish sandwich and a small pasta.', linkLabel: 'Read the lunch menu', link: { ...pageLink('menus'), anchor: 'lunch' } }
           ]
-        }, { variant: { layout: 'two-columns' } }),
+        }, { variant: { layout: 'two-columns', tone: 'muted' } }),
         // 3. Signature plates, one without a picture to show the empty state is designed.
         b.place('features.grid', {
           eyebrow: 'Signature plates',
@@ -90,14 +92,14 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           note: 'Fewer things, cooked properly.',
           body: [
             'We cook what the market has and change the menu when it changes. Most dishes are made from scratch in the room you are sitting in, and the pass is open so you can see it.',
-            'We are a small team and keep the list short on purpose: fewer things, cooked properly.'
+            'We are a small team, and the list is short on purpose.'
           ],
           points: [{ text: 'Pasta rolled by hand each day' }, { text: 'A menu that changes with the market' }, { text: 'Water and bread on the table' }],
           image: sampleImage('kitchen-pass', 'Plated dishes on the kitchen pass under a warm lamp'),
-          actionLabel: 'More about us',
-          actionLink: pageLink('about'),
-          linkLabel: '',
-          link: { type: 'none', target: '' }
+          actionLabel: '',
+          actionLink: { type: 'none', target: '' },
+          linkLabel: 'More about us',
+          link: pageLink('about')
         }, { variant: { layout: 'media-end', tone: 'muted' } }),
         // 5. Hours and location.
         b.place('visit.strip', {
@@ -109,7 +111,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           addressLink: pageLink('visit'),
           hours: WEEK_SHORT,
           hoursNote: HOURS_NOTE,
-          contactHeading: 'Reserve a table',
+          contactHeading: 'Ask for a table',
           contactText: 'Walk-ins are welcome when there is room. We hold a table for 15 minutes.',
           ...PHONE,
           primaryLabel: 'Request a table',
@@ -123,24 +125,24 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           body: ['A long table for up to twelve seated, set with the same plates and cooked by the same kitchen. We plan the menu with you in advance.'],
           points: [{ text: 'Seated dinners and lunches for small groups' }, { text: 'Menu set with you beforehand' }, { text: 'Tell us about any allergies at the start' }],
           image: sampleImage('private-room', 'A long wooden table laid for ten in a small private room'),
-          actionLabel: 'Ask about the room',
-          actionLink: pageLink('private-dining'),
-          linkLabel: '',
-          link: { type: 'none', target: '' }
-        }, { variant: { layout: 'default' } }),
+          actionLabel: '',
+          actionLink: { type: 'none', target: '' },
+          linkLabel: 'Ask about the room',
+          link: pageLink('private-dining')
+        }, { variant: { layout: 'default', tone: 'muted' } }),
         // 7. Questions.
         b.place('faq.list', {
           eyebrow: 'Before you come',
           heading: 'Questions guests ask',
           items: faqs(
-            ['Do I need to reserve?', 'Walk-ins are welcome when there is a table. At weekends it is wise to ask for one ahead of time; a request on the reservations page reaches the kitchen directly.'],
+            ['Do I need to reserve?', 'Walk-ins are welcome when there is a table. At weekends it is wise to ask for one ahead of time; send a request from the reservations page and we reply to confirm.'],
             ['Can you cook for allergies and dietary needs?', 'Tell us when you ask for a table and again when you sit down. The kitchen will tell you honestly what it can and cannot do; we will not guess.'],
             ['Is there step-free access?', 'The entrance on the side street is step-free from the pavement. Tell us if you need anything else.'],
             ['Do you take large groups?', 'Groups of up to twelve can use the private room. For larger parties, send us the date and numbers and we will see what is possible.'],
             ['Can children come?', 'Yes. We have two high chairs, and the kitchen will make a small plate of pasta on request.'],
             ['Do you do takeaway?', 'Not at the moment. Please ask us in the restaurant if that changes.']
           )
-        }, muted),
+        }),
         // 8. The way to book.
         b.place('cta.banner', {
           eyebrow: 'Dinner Tuesday to Sunday',
@@ -154,8 +156,8 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'menus', title: 'Menus', route: '/menus/', description: 'The dinner and weekend lunch menus at {siteName}, with prices.' }, (b) => [
         intro(b, { eyebrow: 'The menus', lead: 'Written out in full, and changed when the market changes. Dishes marked Seasonal come and go.' }),
-        b.place('pricing.menu', { eyebrow: 'Dinner', heading: 'Dinner menu', lead: 'Tuesday to Sunday from 5 pm.', items: DINNER, note: MENU_NOTE }),
-        b.place('pricing.menu', { eyebrow: 'Saturday and Sunday', heading: 'Weekend lunch', lead: 'From 12 noon, until 3 pm on Saturday and 8 pm on Sunday.', items: LUNCH, note: 'Please tell your server about any allergy before you order.' }, muted),
+        b.place('pricing.menu', { eyebrow: 'Dinner', heading: 'Dinner menu', lead: 'Tuesday to Sunday from 5 pm.', items: DINNER, note: MENU_NOTE }, { anchor: 'dinner' }),
+        b.place('pricing.menu', { eyebrow: 'Saturday and Sunday', heading: 'Weekend lunch', lead: 'From 12 noon, until 3 pm on Saturday and 8 pm on Sunday.', items: LUNCH, note: 'Please tell your server about any allergy before you order.' }, { ...muted, anchor: 'lunch' }),
         b.place('cta.banner', { eyebrow: '', heading: 'Hungry already?', lead: 'Ask for a table and we will find you one.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: 'Find us', secondaryLink: pageLink('visit') }, dark)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The kitchen and the room behind {siteName}.' }, (b) => [
@@ -275,7 +277,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Reserve a table', ctaLink: pageLink('reservations') })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Request a table', ctaLink: pageLink('reservations'), ctaStyle: 'secondary' })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',

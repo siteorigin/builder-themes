@@ -150,7 +150,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -198,7 +198,8 @@
 	.footer__column--contact {
 		grid-column: 1 / -1;
 	}
-	.footer__logo {
+	/* The runtime image is its own element, reached from the about column at one class of weight. */
+	:where(.footer__about) :global(.footer__logo) {
 		width: auto;
 		max-width: 10rem;
 		height: auto;

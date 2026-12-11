@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Gallery, a contact sheet: a masthead-ruled introduction, then pictures on one 3:2 ratio, each on a thin paper mat
+	 * Gallery, a contact sheet: a short introduction, then pictures on one 3:2 ratio, each on a thin paper mat
 	 * with its caption set beneath it in the mat's lower margin. Three columns, then two, then one. No hover zoom: a
 	 * picture that does something (opens, links) only darkens its mat's edge.
 	 *
@@ -95,19 +95,11 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The masthead rule: a 2px ink line over a hairline, like the head of a printed menu. */
+	/* The introduction: eyebrow, heading and lead, stacked at the start edge. */
 	.gallery__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
-	}
-	.gallery__intro::before {
-		content: '';
-		display: block;
-		block-size: 5px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.gallery__eyebrow {
 		color: var(--so-surface-ink, var(--so-color-brand));

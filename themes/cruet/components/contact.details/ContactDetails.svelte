@@ -44,8 +44,9 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
+				<!-- A follow-on action, outlined: a page's one filled action is its masthead's or its closing band's. -->
 				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}

@@ -77,7 +77,7 @@
 		--so-surface-ink-text: var(--so-color-brand-strong);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 	}
 	:where(.cta--tone-muted) {
 		--cta-edge: var(--so-color-border);
@@ -96,7 +96,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 	}
 
 	.cta {
@@ -123,8 +123,13 @@
 		background: var(--cta-ground);
 		color: var(--cta-text);
 	}
-	:where(.cta--tone-default, .cta--tone-inverse) .cta__panel {
+	:where(.cta--tone-default) .cta__panel {
 		border-color: transparent;
+	}
+	/* A dark panel keeps a faint lit edge, so on a dark style variation (a brown page, a near-black panel) it still reads
+	   as a ticket laid on the page rather than a hole in it; on a light page the edge is lost in the panel's own dark. */
+	:where(.cta--tone-inverse) .cta__panel {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 18%, var(--so-color-inverse));
 	}
 	.cta__panel::before {
 		content: '';

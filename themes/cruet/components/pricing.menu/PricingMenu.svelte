@@ -6,8 +6,8 @@
 	 * reads the dish, not a column of figures. Two or more named categories also get a row of anchor links to them.
 	 *
 	 * On wide screens the groups are shared between two columns that read down the first and then the second; the split
-	 * is made here (by how tall each group is) so no group is cut across a column. A single long category flows into
-	 * two columns inside itself instead. On phones everything is one column, in the same order.
+	 * is made here (by how tall each group is) so no group is cut across a column. A single category of four or more
+	 * flows into two columns inside itself instead. On phones everything is one column, in the same order.
 	 *
 	 * Items that name the same category are listed together under it, in the order each is first named; items that name
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
@@ -78,6 +78,10 @@
 		return [groups.slice(0, best), groups.slice(best)];
 	});
 	const navGroups = $derived(groups.filter((g) => g.label));
+	/** A lone category named as the section is (a "Weekend lunch" list under "Weekend lunch") would only repeat it. */
+	const echoes = (group) => groups.length === 1 && words(group.label).toLowerCase() === words(heading).toLowerCase();
+	/** The Single layout keeps one list to a reading measure, so a price never sits a page away from its dish. */
+	const short = $derived(groups.length === 1 && variant_layout === 'single');
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
@@ -103,15 +107,15 @@
 			</nav>
 		{/if}
 		{#if groups.length}
-			<div class={['menu__columns', columns.length === 1 && 'menu__columns--one']}>
+			<div class={['menu__columns', columns.length === 1 && 'menu__columns--one', short && 'menu__columns--short']}>
 				{#each columns as column, c (c)}
 					<div class="menu__column">
 						{#each column as group (group.key)}
 							<div class="menu__group">
-								{#if has(group.label)}
+								{#if has(group.label) && !echoes(group)}
 									<svelte:element this={itemHeading} id={group.anchor} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 								{/if}
-								<ul class={['menu__items', variant_layout !== 'single' && groups.length === 1 && group.items.length >= 6 && 'menu__items--flow']} aria-labelledby={has(group.label) ? group.anchor : undefined}>
+								<ul class={['menu__items', variant_layout !== 'single' && groups.length === 1 && group.items.length >= 4 && 'menu__items--flow']} aria-labelledby={has(group.label) && !echoes(group) ? group.anchor : undefined}>
 									{#each group.items as item (item.id)}
 										<li class={['menu__item', so_o?.item]}>
 											<div class="menu__line">
@@ -147,6 +151,8 @@
 	/* The colours the parts read, set at no weight so each tone below can restate them. */
 	:where(.menu) {
 		--menu-rule: color-mix(in srgb, currentColor 38%, transparent);
+		/* The edge of a control (a category link): the secondary button's, clear of 3:1 on every ground. */
+		--menu-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--menu-mark: var(--so-color-olive, var(--so-color-muted));
 		--menu-quiet: var(--so-color-muted);
 		--menu-label: var(--so-color-brand);
@@ -167,9 +173,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The section keeps the page's start edge and its width, the same as the masthead rule over it. */
 	.menu__inner {
 		inline-size: 100%;
-		max-inline-size: calc(var(--so-container-menu, var(--so-container-content)) + 2 * var(--so-container-gutter));
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
@@ -226,7 +233,7 @@
 		align-items: center;
 		min-block-size: 44px;
 		padding-inline: var(--so-space-md);
-		border: 1px solid var(--menu-rule);
+		border: 1px solid var(--menu-edge);
 		border-radius: var(--so-radius-sm);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -251,10 +258,15 @@
 		}
 	}
 
-	/* The groups: one column, or two of whole groups on wide screens. */
+	/* The groups: one column, or two of whole groups on wide screens, across the full width of the masthead rule above
+	   them, so the menu holds one frame. A single list of four or more flows into two columns to do the same; only the
+	   Single layout keeps one reading column. */
 	.menu__columns {
 		display: grid;
 		gap: var(--so-space-2xl);
+	}
+	.menu__columns--short {
+		max-inline-size: var(--so-container-reading);
 	}
 	.menu__column {
 		display: grid;
@@ -398,9 +410,10 @@
 		background-color: var(--menu-mark);
 	}
 
+	/* The note's hairline runs the menu's width; its words keep a reading measure. */
 	.menu__note {
 		margin: var(--so-space-2xl) 0 0;
-		max-inline-size: 38em;
+		padding-inline-end: max(0px, 100% - 38em);
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px dotted var(--menu-rule);
 		font-family: var(--so-text-small-family);

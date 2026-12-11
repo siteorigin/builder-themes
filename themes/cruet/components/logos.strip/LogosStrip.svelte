@@ -132,7 +132,8 @@
 		letter-spacing: var(--so-text-menu-item-tracking, var(--so-text-h3-tracking));
 		text-transform: var(--so-text-menu-item-transform, var(--so-text-h3-transform));
 	}
-	.logos__image {
+	/* The runtime image is its own element, reached from the item at one class of weight. */
+	:where(.logos__item) :global(.logos__image) {
 		display: inline-block;
 		width: auto;
 		height: calc(var(--so-space-xl) + var(--so-space-xs));

@@ -1,10 +1,13 @@
 <script>
 	/**
-	 * Split hero, Cruet's masthead card: the opening of a page as a printed menu's masthead. The copy (eyebrow, heading,
-	 * supporting text and up to two actions) sits on a paper card hung from a double rule, beside a 3:2 picture on a thin
-	 * paper mat (Image first puts the picture at the start). The copy takes the share of twelve site-grid columns its
-	 * split sets, from desktop up; below that the picture comes first and the card overlaps its foot. With no picture the
-	 * picture's side is a quiet paper panel with a printer's ornament, and on a phone it is left out.
+	 * Split hero, Cruet's masthead: the opening of a page as a printed menu's masthead. The copy (eyebrow, heading,
+	 * supporting text and up to two actions) sits straight on the paper, the heading over the double rule (a heavy ink
+	 * line over a hairline, as a page title has it), beside a 3:2 picture on a thin paper mat (Image first puts the
+	 * picture at the start). Only the picture is framed, and no rule runs over the hero: the header's own rule is right
+	 * above it. The copy takes the share of twelve site-grid columns its split sets,
+	 * from desktop up; below that the copy comes first, so the offer and its action are on a phone's first screen, and
+	 * the picture follows. With no picture the picture's side is a quiet paper panel with a printer's ornament, and on a
+	 * phone it is left out.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -20,6 +23,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		note = '',
 		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -58,7 +62,7 @@
 >
 	<div class={['hero__container', so_o?.container]}>
 		{#if variant_layout === 'media-start'}{@render picture()}{/if}
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note)}
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -80,6 +84,7 @@
 						{/if}
 					</div>
 				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
 		{#if variant_layout !== 'media-start'}{@render picture()}{/if}
@@ -122,36 +127,24 @@
 
 	/*
 	 * The Container's split: how many of twelve columns the copy takes beside the picture, from desktop up. Stacked
-	 * below that, with the picture above and the card laid over its foot.
+	 * below that, the copy first.
 	 */
 	.hero__container {
 		--hero-split: 5;
 		display: grid;
-		row-gap: var(--so-space-xl);
+		row-gap: var(--so-space-lg);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The card: paper, a hairline and the masthead rule (a heavy ink line over a hairline) above its first line. */
+	/* The copy, straight on the paper: no card, so the page reads as one masthead, not two boxes. */
 	.hero__content {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		min-width: 0;
-		padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xl);
-		border: 1px solid var(--hero-edge);
-		border-radius: var(--so-radius-md);
-		background: var(--hero-card);
-	}
-	.hero__content::before {
-		content: '';
-		align-self: stretch;
-		block-size: 4px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid var(--hero-ink);
-		border-block-end: 1px solid var(--hero-edge);
 	}
 
 	.hero__eyebrow {
@@ -176,6 +169,34 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform);
+	}
+	/* The masthead rule under the heading: a heavy ink line over a hairline, the heading's width. */
+	.hero__heading::after {
+		content: '';
+		display: block;
+		block-size: 4px;
+		margin-block-start: var(--so-space-md);
+		border-block-start: 2px solid var(--hero-ink);
+		border-block-end: 1px solid var(--hero-edge);
+	}
+
+	/* The service note: one practical line (hours, address) under the actions, on a dotted hairline, in small type. */
+	.hero__note {
+		align-self: stretch;
+		max-width: 34em;
+		margin: var(--so-space-lg) 0 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px dotted color-mix(in srgb, currentColor 38%, transparent);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		font-variant-numeric: tabular-nums lining-nums;
+		text-wrap: pretty;
+	}
+	:where(.hero--tone-inverse) .hero__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	.hero__lead {
@@ -212,7 +233,8 @@
 		border-radius: var(--so-radius-md);
 		background: var(--hero-card);
 	}
-	.hero__media {
+	/* The runtime image is its own element, reached from the figure at one class of weight. */
+	:where(.hero__figure) :global(.hero__media) {
 		flex: 1 1 auto;
 		width: 100%;
 		min-width: 0;
@@ -265,23 +287,9 @@
 		background: var(--so-color-accent);
 	}
 
-	/* Below desktop the picture comes first and the card lies over its foot. */
-	.hero__figure {
-		order: -1;
-	}
-	:where(.hero--picture) .hero__container {
-		row-gap: 0;
-	}
-	:where(.hero--picture) .hero__content {
-		position: relative;
-		margin-block-start: calc(var(--so-space-xl) * -1);
-		margin-inline: var(--so-space-md);
-	}
-
-	@media (min-width: 768px) {
-		.hero__content {
-			padding: var(--so-space-xl) var(--so-space-xl) var(--so-space-xl);
-		}
+	/* Below desktop the copy comes first and the picture follows it, a step further down. */
+	:where(.hero--picture) .hero__figure {
+		margin-block-start: var(--so-space-md);
 	}
 
 	@media (min-width: 1024px) {
@@ -300,11 +308,12 @@
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
 			align-self: center;
-			margin: 0;
-			padding: var(--so-space-xl);
+			padding-inline-end: var(--so-space-lg);
+		}
+		:where(.hero--picture) .hero__figure {
+			margin-block-start: 0;
 		}
 		.hero__figure {
-			order: 0;
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
 		}
@@ -314,6 +323,7 @@
 		}
 		:where(.hero--layout-media-start) .hero__content {
 			grid-column: var(--hero-line) / -1;
+			padding-inline: var(--so-space-lg) 0;
 		}
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);

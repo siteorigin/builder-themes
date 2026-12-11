@@ -39,15 +39,18 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['dark', 'evening', 'dinner', 'moody', 'warm'],
     tokens: {
       'color.background': '#241813',
-      'color.surface': '#2F211A',
-      'color.surface-alt': '#1D130F',
+      'color.surface': '#3A2A21',
+      // The alternate band is a step lighter than the page, never darker: dark bands are the inverse's (CTA, footer).
+      'color.surface-alt': '#30221B',
       'color.text': '#F3E6D3',
       'color.muted': '#C9B29B',
       'color.brand': '#E08A5F',
       'color.brand-strong': '#F0A27B',
       'color.on-brand': '#1F120C',
       'color.accent': '#B8C48E',
-      'color.inverse': '#140C09',
+      // On a dark page the "dark" bands (closing call to action, footer) are a lit warm brown, a step above the page,
+      // so the page's last action sits in a panel rather than a hole.
+      'color.inverse': '#452F24',
       'color.on-inverse': '#F3E6D3',
       'color.border': '#4A362B',
       'color.focus': '#8FB4FF',

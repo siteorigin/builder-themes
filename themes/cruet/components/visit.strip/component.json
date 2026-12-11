@@ -258,7 +258,7 @@
 											"label": {
 												"$prop": "primaryLabel"
 											},
-											"appearance": "primary",
+											"appearance": "secondary",
 											"when": {
 												"$prop": "primaryLink"
 											}

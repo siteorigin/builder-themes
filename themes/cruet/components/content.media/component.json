@@ -91,7 +91,7 @@
 		"note": {
 			"type": "string",
 			"label": "Italic note",
-			"default": "Cooked on the day, sold until it is gone.",
+			"default": "Cooked on the day, in small batches.",
 			"description": "A short note shown in italics below the text, in the voice of a line pencilled on a menu.",
 			"sampleDefault": true
 		},

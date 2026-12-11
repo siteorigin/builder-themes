@@ -1,8 +1,13 @@
 <script>
 	/**
 	 * Signature dishes, products or event types: open columns on dotted vertical rules, no cards. Each entry has an
-	 * optional 4:3 picture on a paper mat (without one it is a numbered typographic entry with a quiet icon), a
-	 * display-face title, a short description and an optional link. The heading sits in a masthead: two rules above.
+	 * optional 4:3 picture on a paper mat, a display-face title, a short description and an optional link. In a set
+	 * with no pictures each entry opens on its quiet olive icon (no numerals: the entries are choices, not steps); in a
+	 * set with some, an entry without one keeps the picture's place with a paper panel set like a table card (its name
+	 * in italic over a printer's ornament), so it reads as a card rather than a picture that failed to load, and every
+	 * title still sits on one line.
+	 * The heading, eyebrow and lead stack at the start, with no rule over them: the masthead rule belongs to the page's
+	 * masthead, its menu and its visiting facts. On a phone a pictured entry is a row, a small picture beside its words.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -28,6 +33,8 @@
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Whether any entry has a picture: then the others keep its place with a panel rather than a numeral. */
+	const pictured = $derived(Array.isArray(items) && items.some((item) => has(item?.image)));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -58,9 +65,12 @@
 							<div class="features__figure">
 								<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							</div>
+						{:else if pictured}
+							<div class="features__figure features__figure--empty" aria-hidden="true">
+								<span class="features__panel"><span class="features__panel-name">{item.title}</span><span class="features__ornament"></span></span>
+							</div>
 						{:else}
 							<div class="features__mark" aria-hidden="true">
-								<span class="features__number"></span>
 								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 							</div>
 						{/if}
@@ -102,19 +112,12 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	/* The masthead: two rules over the heading, then the heading and its note. */
+	/* The section head: eyebrow, heading and its note, stacked at the start edge. */
 	.features__intro {
 		display: grid;
+		justify-items: start;
 		row-gap: var(--so-space-xs);
 		margin-block-end: var(--so-space-2xl);
-	}
-	.features__intro::before {
-		content: '';
-		display: block;
-		block-size: 5px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.features__eyebrow {
 		margin: 0;
@@ -145,21 +148,6 @@
 	:where(.features--tone-default, .features--tone-muted) .features__lead {
 		color: var(--so-color-muted);
 	}
-	@media (min-width: 1024px) {
-		:where(.features:not(.features--layout-sticky-split) .features__intro:has(.features__lead)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			column-gap: var(--so-grid-gutter);
-		}
-		:where(.features:not(.features--layout-sticky-split)) .features__intro::before {
-			grid-column: 1 / -1;
-		}
-		:where(.features:not(.features--layout-sticky-split)) .features__lead {
-			grid-column: 2;
-			grid-row: 2 / span 2;
-			align-self: end;
-			margin-block-start: 0;
-		}
-	}
 
 	/* The entries: open columns, a dotted rule above each and a dotted vertical rule in every gap. */
 	.features__grid {
@@ -167,7 +155,6 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl) var(--features-gap);
-		counter-reset: dish;
 		/* The first column's rule falls outside the list and is clipped; a little room is kept for focus rings. */
 		overflow-x: clip;
 		overflow-clip-margin: 6px;
@@ -202,7 +189,6 @@
 		min-inline-size: 0;
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px dotted var(--features-rule);
-		counter-increment: dish;
 	}
 	.features__card::before {
 		content: '';
@@ -218,33 +204,19 @@
 		}
 	}
 
-	/* Without a picture: a numeral and a quiet icon on one line. */
+	/* Without a picture: the entry opens on its quiet olive icon. */
 	.features__mark {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		inline-size: 100%;
 		margin-block-end: var(--so-space-md);
 		color: var(--so-color-olive, var(--so-color-muted));
 	}
 	:where(.features--tone-inverse) .features__mark {
 		color: var(--so-color-accent);
 	}
-	.features__number {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: 1;
-		font-weight: var(--so-text-h2-weight);
-		font-variant-numeric: lining-nums tabular-nums;
-	}
-	.features__number::before {
-		content: counter(dish, decimal-leading-zero);
-		content: counter(dish, decimal-leading-zero) / '';
-	}
-	.features__icon {
-		inline-size: 1.5rem;
-		block-size: 1.5rem;
-		opacity: 0.8;
+	:where(.features__mark) :global(.features__icon) {
+		inline-size: 1.75rem;
+		block-size: 1.75rem;
 	}
 
 	/* With one: 4:3 on a paper mat. */
@@ -259,6 +231,51 @@
 	:where(.features--tone-inverse) .features__figure {
 		background: color-mix(in srgb, currentColor 6%, transparent);
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+	/* No picture beside pictured entries: a tinted panel on the same mat, two hairlines and an olive diamond. */
+	.features__panel {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-content: center;
+		justify-items: center;
+		gap: var(--so-space-sm);
+		padding: var(--so-space-md);
+		text-align: center;
+		aspect-ratio: 4 / 3;
+		background: var(--so-color-surface-alt);
+	}
+	:where(.features--tone-muted) .features__panel {
+		background: var(--so-color-background);
+	}
+	:where(.features--tone-inverse) .features__panel {
+		background: color-mix(in srgb, currentColor 5%, transparent);
+	}
+	.features__panel-name {
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-style: italic;
+		text-wrap: balance;
+		opacity: 0.85;
+	}
+	.features__ornament {
+		position: relative;
+		inline-size: min(6rem, 50%);
+		block-size: var(--so-space-sm);
+		border-block: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+	}
+	.features__ornament::before {
+		content: '';
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-start: 50%;
+		inline-size: 7px;
+		block-size: 7px;
+		transform: translate(-50%, -50%) rotate(45deg);
+		background: var(--so-color-olive, var(--so-color-muted));
+	}
+	:where(.features--tone-inverse) .features__ornament::before {
+		background: var(--so-color-accent);
 	}
 	:where(.features__figure) :global(.features__image) {
 		display: block;
@@ -291,6 +308,32 @@
 		align-items: center;
 		min-block-size: 2.75rem;
 		padding-inline: 0;
+	}
+
+	/* On a phone a pictured entry is a row: a small picture on its mat at the start, the words beside it. */
+	@media (max-width: 639.98px) {
+		:where(.features__grid:has(.features__figure)) .features__card {
+			display: grid;
+			grid-template-columns: 7.5rem minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			align-content: start;
+			align-items: start;
+		}
+		:where(.features__grid:has(.features__figure) .features__card) > :global(*) {
+			grid-column: 2;
+		}
+		:where(.features__grid:has(.features__figure) .features__card) > .features__figure {
+			grid-column: 1;
+			grid-row: 1 / span 4;
+			margin-block-end: 0;
+		}
+		:where(.features__grid:has(.features__figure)) .features__title {
+			font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		}
+		/* A thumbnail is too small for the card's name: the ornament alone keeps its place. */
+		.features__panel-name {
+			display: none;
+		}
 	}
 
 	/* Heading pinned beside the entries: the Container's split, on the site grid from desktop up. */

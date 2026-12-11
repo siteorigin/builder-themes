@@ -136,7 +136,7 @@
 		--shop-search-edge: var(--so-color-border);
 		--shop-search-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
 		--shop-search-ground: var(--so-color-surface);
-		--shop-search-field: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--shop-search-field: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 	}
 	:where(.shop-search--tone-muted) {
 		--shop-search-ground: var(--so-color-surface);

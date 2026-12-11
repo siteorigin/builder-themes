@@ -3,7 +3,9 @@
 	 * Hours and facts as a printed list: a heading over a short masthead rule, then a description list whose rows sit on
 	 * dotted hairlines, each a small label and its value in tabular figures. A value links somewhere when it has a link and
 	 * shows a dash when it is empty; "Closed" is simply a value. Labels sit beside the values, above them, or the pairs
-	 * run in a grid. A block: nothing around it but its own panel (the Card tone) for the column or slot it is placed in.
+	 * run in a grid. By default it is set straight on the page, as the menu and the visiting facts are; the soft and dark
+	 * tones make it a panel of its own. Given a wide column (a section at the page's width), the heading takes a rail at
+	 * the start and the list runs beside it, so the facts fill the width instead of leaving half of it empty.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -25,36 +27,38 @@
 </script>
 
 <div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
-	{/if}
-	{#if has(items)}
-		<dl class="facts__list">
-			{#each items as item (item.id)}
-				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
-					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
-					     reads as written, while an Arabic date still reads right to left. -->
-					<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
-						{#if !has(item.value)}
-							—
-						{:else if has(item.link)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto" class="facts__link">{item.value}</SoLink>
-						{:else}
-							<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
-						{/if}
-					</dd>
-				</div>
-			{/each}
-		</dl>
-	{/if}
+	<!-- The inner box is what lays out heading and list: a container query styles what is inside the container. -->
+	<div class="facts__inner">
+		{#if has(heading)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(items)}
+			<dl class="facts__list">
+				{#each items as item (item.id)}
+					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+						<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+						<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
+						     reads as written, while an Arabic date still reads right to left. -->
+						<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+							{#if !has(item.value)}
+								—
+							{:else if has(item.link)}
+								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto" class="facts__link">{item.value}</SoLink>
+							{:else}
+								<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
+							{/if}
+						</dd>
+					</div>
+				{/each}
+			</dl>
+		{/if}
+	</div>
 </div>
 
 <style>
 	/* The block sits in a column of any width, so its own width (not the screen's) decides the labels' place. */
 	.facts {
 		container-type: inline-size;
-		padding: var(--so-space-lg);
 	}
 	/* The colours the parts read, set at no weight so each tone below can restate them. */
 	:where(.facts) {
@@ -62,10 +66,11 @@
 		--facts-quiet: var(--so-color-muted);
 	}
 	:where(.facts--tone-default) {
-		border: 1px solid var(--so-color-border);
-		border-radius: var(--so-radius-md);
-		background-color: var(--so-color-surface);
-		color: var(--so-color-text);
+		color: inherit;
+	}
+	/* The panels: a soft or a dark ground of their own, with room inside. */
+	:where(.facts--tone-muted, .facts--tone-inverse) {
+		padding: var(--so-space-lg);
 	}
 	:where(.facts--tone-muted) {
 		border-radius: var(--so-radius-md);
@@ -136,11 +141,27 @@
 	}
 
 	/* Labels beside their values, from tablet up and where the block is wide enough; above them on a phone. */
-	@container (min-width: 22rem) {
+	/* Only where the value keeps a reading measure beside a 9rem label: a phone stacks label over value. */
+	@container (min-width: 32rem) {
 		:where(.facts--layout-default) .facts__row {
 			grid-template-columns: 9rem minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			align-items: baseline;
+		}
+	}
+	/* A wide column: the heading in a rail of a third, the list beside it, both hung from the same top line. */
+	@container (min-width: 48rem) {
+		.facts__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			column-gap: var(--so-grid-gutter, var(--so-space-xl));
+			align-items: start;
+		}
+		:where(.facts__inner) .facts__heading {
+			margin-block-end: 0;
+		}
+		:where(.facts__inner) .facts__row:where(:first-child) {
+			padding-block-start: 0;
 		}
 	}
 	/* A grid of pairs: each fact its own small cell, label over value. */

@@ -481,7 +481,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 	}
 
 	.so-header {
@@ -596,7 +596,8 @@
 		gap: var(--so-space-xs);
 		min-height: 44px;
 		padding-inline: var(--so-space-md);
-		border: 1px solid var(--header-edge);
+		/* A control's edge, not a decorative rule: the secondary button's shade of the ink, clear of 3:1 on every ground. */
+		border: 1px solid color-mix(in srgb, var(--header-ink) 62%, transparent);
 		border-radius: var(--so-radius-button);
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);

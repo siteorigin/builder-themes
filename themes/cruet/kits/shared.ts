@@ -29,6 +29,6 @@ export const requestNote = 'Sending this is a request, not a booking. We reply b
 
 export { pageLink };
 
-/** A block (a list of facts, say) in a section of its own, at reading width, as blocks are placed on a page. */
+/** A block (a list of facts, say) in a section of its own, at the page's width: a wide block sets its heading in a rail beside it. */
 export const inSection = (b: ContentBuilder, block: string, tone: 'default' | 'muted' | 'inverse' = 'default') =>
-  b.place('layout.section', {}, { variant: { tone, width: 'reading' }, slots: { content: [block] } });
+  b.place('layout.section', {}, { variant: { tone }, slots: { content: [block] } });

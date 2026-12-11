@@ -67,7 +67,7 @@
 		--collection-grid-edge: var(--so-color-border);
 		--collection-grid-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
 		--collection-grid-ground: var(--so-color-surface);
-		--collection-grid-field: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--collection-grid-field: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 	}
 	:where(.collection-grid--tone-muted) {
 		--collection-grid-ground: var(--so-color-surface);

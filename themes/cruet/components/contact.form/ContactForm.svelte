@@ -472,6 +472,13 @@
 			{/if}
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
+		     yet or how sending goes, and an error. Empty, they show nothing. They come before the form, so why it cannot
+		     send yet is read before its questions; the stylesheet shows how sending goes under the form, by the button. -->
+		<div class="so-form__messages">
+			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+		</div>
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -571,12 +578,6 @@
 				</button>
 			</div>
 		</form>
-		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
-		     yet or how sending goes, and an error. Empty, they show nothing. -->
-		<div class="so-form__messages">
-			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
-			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
-		</div>
 	</div>
 </section>
 
@@ -587,7 +588,7 @@
 	/* The colours the parts read, set at no weight so each tone below can restate them. */
 	:where(.so-form) {
 		--form-rule: color-mix(in srgb, currentColor 38%, transparent);
-		--form-edge: color-mix(in srgb, currentColor 55%, transparent);
+		--form-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--form-quiet: var(--so-color-muted);
 		--form-label: var(--so-color-brand);
 		--form-mark: var(--so-color-olive, var(--so-color-muted));
@@ -833,6 +834,14 @@
 	.so-form__send {
 		inline-size: 100%;
 	}
+	/* A form that cannot send yet shows a button that plainly cannot be pressed: an outline on the paper, not a fill. */
+	.so-form__send:where(:disabled) {
+		background: transparent;
+		color: var(--form-quiet);
+		border-color: color-mix(in srgb, currentColor 45%, transparent);
+		box-shadow: none;
+		cursor: not-allowed;
+	}
 	@media (min-width: 768px) {
 		.so-form__send {
 			inline-size: auto;
@@ -842,11 +851,29 @@
 		}
 	}
 
-	/* How sending is going: nothing until there is something to say. */
+	/* How sending is going: nothing until there is something to say, and then under the form, by the button. Why the
+	   form cannot send yet (it is not connected, or its questions clash) stays where it is in the page, between the
+	   introduction and the questions, so it is read before anyone fills them in. */
 	.so-form__messages {
+		order: 1;
 		display: grid;
 		gap: var(--so-space-xs);
 		margin-block-start: var(--so-space-md);
+	}
+	:where(.so-form__inner:has(.so-form__status--setup:not(:empty))) > .so-form__messages {
+		order: 0;
+		margin-block-start: var(--so-space-lg);
+	}
+	/* From desktop it closes the rail, under the introduction, beside the first questions. */
+	@media (min-width: 1024px) {
+		:where(.so-form__inner:not(.so-form__inner--bare):has(.so-form__status--setup:not(:empty))) > .so-form__messages {
+			grid-column: 1 / span 5;
+		}
+	}
+	.so-form__status--setup {
+		padding-inline-start: var(--so-space-sm);
+		border-inline-start: 2px solid var(--so-color-olive, currentColor);
+		color: inherit;
 	}
 	.so-form__status {
 		margin: 0;

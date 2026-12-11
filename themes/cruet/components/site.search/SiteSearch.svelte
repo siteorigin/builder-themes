@@ -250,7 +250,7 @@
 		--site-search-edge: var(--so-color-border);
 		--site-search-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
 		--site-search-ground: var(--so-color-surface);
-		--site-search-field: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--site-search-field: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 	}
 	:where(.site-search--tone-muted) {
 		--site-search-ground: var(--so-color-surface);

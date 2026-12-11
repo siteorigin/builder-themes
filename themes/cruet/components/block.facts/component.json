@@ -255,7 +255,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Block",
 			"styleControls": [
 				"background",
 				"color",
@@ -314,7 +314,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Panel"
+					"label": "On the page"
 				},
 				"muted": {
 					"label": "Soft background"

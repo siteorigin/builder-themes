@@ -103,7 +103,7 @@
 		--product-grid-edge: var(--so-color-border);
 		--product-grid-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
 		--product-grid-ground: var(--so-color-surface);
-		--product-grid-field: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--product-grid-field: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 	}
 	:where(.product-grid--tone-muted) {
 		--product-grid-ground: var(--so-color-surface);

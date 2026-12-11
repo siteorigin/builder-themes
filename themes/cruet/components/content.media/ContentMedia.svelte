@@ -1,8 +1,9 @@
 <script>
 	/**
 	 * A story block (where it came from, how it is made, the room it is served in): a 3:2 picture on a paper mat beside a
-	 * ruled column of copy with a short italic note, then a dotted list of points and up to two actions. The copy
-	 * column hangs from a masthead rule; with Image last the picture takes the end side from desktop up.
+	 * column of copy with a short italic note, then a dotted list of points and up to two actions. No masthead rule over
+	 * the copy (that belongs to the page's masthead, its menu and its visiting facts); with Image last the picture takes
+	 * the end side from desktop up.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -161,20 +162,12 @@
 		color: color-mix(in srgb, currentColor 55%, transparent);
 	}
 
-	/* The copy: a masthead rule, then the eyebrow, heading, text, an italic note and the points. */
+	/* The copy: the eyebrow, heading, text, an italic note and the points. */
 	.media__content {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		min-inline-size: 0;
-	}
-	.media__content::before {
-		content: '';
-		align-self: stretch;
-		block-size: 5px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 	}
 	.media__eyebrow {
 		margin: 0 0 var(--so-space-xs);

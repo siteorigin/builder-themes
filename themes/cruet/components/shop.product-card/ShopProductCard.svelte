@@ -69,7 +69,7 @@
 		--product-feature-edge: var(--so-color-border);
 		--product-feature-rule: color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
 		--product-feature-ground: var(--so-color-surface);
-		--product-feature-field: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--product-feature-field: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 	}
 	:where(.product-feature--tone-muted) {
 		--product-feature-ground: var(--so-color-surface);

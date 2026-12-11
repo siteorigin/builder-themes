@@ -223,7 +223,7 @@
 					"label": {
 						"$prop": "actionLabel"
 					},
-					"appearance": "primary",
+					"appearance": "secondary",
 					"when": {
 						"$prop": "actionLabel"
 					}

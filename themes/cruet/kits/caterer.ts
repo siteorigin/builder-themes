@@ -1,5 +1,6 @@
 /**
- * The Gather Catering kit: an event and corporate caterer. Home opens on an event table, then the kinds of event (a
+ * The Gather Catering kit: an event and corporate caterer. Home opens on a split masthead (who it caters for, how many
+ * and how far, and the quote) over a wide picture of an event table, then the kinds of event (a
  * structured collection with a page for each, listed at `/events/`), sample menus, a gallery, the process, the
  * service area, questions and an event brief. Pages: Home `/`, Menus `/menus/`, Gallery `/gallery/`, Process
  * `/process/`, Request a quote `/quote/`; the event types are the collection at `/events/` (its index is the "Event
@@ -28,37 +29,39 @@ export const CATERER_KIT: SiteKit = siteKit(
     variation: 'terracotta-kitchen',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: catering for weddings, office lunches and celebrations.' }, (b) => [
-        // 1. The event table.
-        b.place('hero.split', {
-          eyebrow: 'Catering for events of 20 to 300',
+        // 1. The brief, then the event table: who we cater for, how many and how far, before any picture.
+        b.place('hero.screenshot', {
+          eyebrow: 'Event catering, 8 to 300 guests',
           heading: 'Long tables, good food and a team that stays out of your way',
-          lead: 'Weddings, office lunches and celebrations, cooked fresh in our own kitchen and served by people who care how the day goes.',
+          lead: 'Weddings, office lunches and celebrations within 60 miles of our Harbour Quarter kitchen, cooked fresh and served by people who care how the day goes.',
           primaryLabel: 'Request a quote',
           primaryLink: pageLink('quote'),
           secondaryLabel: 'See sample menus',
           secondaryLink: pageLink('menus'),
-          image: sampleImage('garden-table', 'A long banquet table laid under trees with bread, vegetables and wildflowers')
-        }),
+          image: sampleImage('garden-table', 'A long banquet table laid under trees with bread, vegetables and wildflowers'),
+          frameTitle: 'A long table, laid family-style',
+          caption: 'An example of a seated garden lunch: shared dishes down the middle, bread on boards.'
+        }, { variant: { layout: 'split' } }),
         // 2. Event types, from the collection: each links to its own page.
-        b.place('blog.posts', { collection: EVENTS, eyebrow: 'Events we cater', heading: 'Whatever the occasion', lead: 'Each has its own page with how it is served and how much notice we need.', count: 4, columns: '4', imageShape: '4/3', showAuthor: false, showCategories: false, showDate: false, showExcerpt: true, showReadMore: true, readMoreLabel: 'How it works' }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { collection: EVENTS, eyebrow: 'Events we cater', heading: 'Whatever the occasion', lead: 'Each has its own page with how it is served and how much notice we need.', count: 4, columns: '4', imageShape: '4/3', showAuthor: false, showCategories: false, showDate: false, showExcerpt: true, showReadMore: false, readMoreLabel: 'How it works' }, { variant: { layout: 'grid' } }),
         // 3. Sample menus, in text.
         b.place('content.media', {
           eyebrow: 'Sample menus',
           heading: 'A menu to start the conversation',
           note: 'Every menu is rewritten for your day.',
           body: ['The sample menus show how we put a meal together: what a starter, a main and a sweet might be. We adjust them to the season, the numbers and what your guests eat.'],
-          points: [{ text: 'Three sample menus, in plain text' }, { text: 'Vegetarian and vegan options on every one' }, { text: 'Tell us about allergies in the brief' }],
+          points: [{ text: 'Three sample menus, in plain text' }, { text: 'Vegetarian dishes on every one, vegan on request' }, { text: 'Tell us about allergies in the brief' }],
           image: sampleImage('buffet', 'A long buffet of roasted vegetables, grain salads and flatbreads on wooden platters'),
-          actionLabel: 'Read the sample menus',
-          actionLink: pageLink('menus'),
-          linkLabel: '',
-          link: { type: 'none', target: '' }
+          actionLabel: '',
+          actionLink: { type: 'none', target: '' },
+          linkLabel: 'Read the sample menus',
+          link: pageLink('menus')
         }, { variant: { layout: 'media-end', tone: 'muted' } }),
         // 4. Gallery.
         b.place('media.gallery', {
-          eyebrow: 'Recent tables',
-          heading: 'The food, as it goes out',
-          lead: 'Pictures from events in the last year, with what was served.',
+          eyebrow: 'How it goes out',
+          heading: 'Passed, boxed or laid out',
+          lead: 'Examples of the three ways we serve, with what each might hold.',
           images: [
             { image: sampleImage('canapes', 'A slate tray of small tartlets and skewers being passed at an event'), caption: 'Passed canapés at a reception', action: 'image' },
             { image: sampleImage('lunch-boxes', 'Kraft boxes of grain salad, chicken and fruit on a meeting-room table'), caption: 'Boxed lunches for a team meeting', action: 'image' },
@@ -77,7 +80,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             ['How far ahead should I ask?', 'For weddings and larger events, three months ahead is comfortable; for office lunches, two weeks. Shorter notice is sometimes possible, so ask.'],
             ['How do you handle allergies and dietary needs?', 'Tell us in the brief. We plan the menu around them and label each dish at the table. We cannot promise a kitchen free of any allergen, and we will say so.'],
             ['Do you provide staff, plates and glasses?', 'Yes. Service formats range from drop-off to plated service with staff, and we can bring crockery, glassware and linen for a fee.'],
-            ['Do you cater for fewer than 20 guests?', 'Usually not, but ask: for small groups we can sometimes deliver a lunch box order.'],
+            ['Do you cater for small groups?', 'Yes: private dinners start at eight guests and office lunches at fifteen. For fewer, ask about a boxed lunch order.'],
             ['Can I taste the menu first?', 'For larger events we offer a tasting after a quote is agreed. Ask when you send the brief.'],
             ['What is the deposit and cancellation policy?', 'It is written in every quote before you agree to anything, so you can read it with the prices.']
           )
@@ -140,14 +143,14 @@ export const CATERER_KIT: SiteKit = siteKit(
           ]
         }, muted)
       ]),
-      kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of the food from events by {siteName}.' }, (b) => [
-        intro(b, { eyebrow: 'Gallery', lead: 'Three kinds of table, with what was served on each.' }),
+      kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Examples of the food {siteName} serves, at celebrations and at work.' }, (b) => [
+        intro(b, { eyebrow: 'Gallery', lead: 'Examples of two kinds of table, and what each might hold.' }),
         b.place('media.gallery', {
           eyebrow: 'Celebrations',
           heading: 'Weddings and long tables',
           lead: 'Family-style food at the table and canapés on the lawn.',
           images: [
-            { image: sampleImage('garden-table', 'A long banquet table laid under trees'), caption: 'A garden table for forty', action: 'image' },
+            { image: sampleImage('garden-table', 'A long banquet table laid under trees'), caption: 'A garden table, family-style', action: 'image' },
             { image: sampleImage('canapes', 'A slate tray of small tartlets and skewers'), caption: 'Passed canapés', action: 'image' },
             { image: sampleImage('dessert-table', 'A tiered stand of small cakes, tarts and macarons'), caption: 'A dessert table', action: 'image' }
           ]
@@ -162,16 +165,6 @@ export const CATERER_KIT: SiteKit = siteKit(
             { image: sampleImage('prep-kitchen', 'Starters being plated on a stainless steel counter'), caption: 'Plating in the prep kitchen', action: 'image' }
           ]
         }, muted),
-        b.place('media.gallery', {
-          eyebrow: 'The kitchen',
-          heading: 'Where it is made',
-          lead: 'The prep kitchen before the vans go out.',
-          images: [
-            { image: sampleImage('prep-kitchen', 'Starters being plated in the prep kitchen'), caption: 'Plating canapés', action: 'image' },
-            { image: sampleImage('dessert-table', 'Small tarts and macarons on a tiered stand'), caption: 'Sweets before they go out', action: 'image' },
-            { image: sampleImage('lunch-boxes', 'Boxes packed and labelled'), caption: 'Boxes packed and labelled', action: 'image' }
-          ]
-        }),
         b.place('cta.banner', { eyebrow: '', heading: 'Planning an event?', lead: 'Tell us the date and the numbers.', primaryLabel: 'Request a quote', primaryLink: pageLink('quote'), secondaryLabel: '' }, dark)
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes an event from the first message to the clear-down.' }, (b) => [
@@ -200,7 +193,7 @@ export const CATERER_KIT: SiteKit = siteKit(
           fields: [
             field('Kind of event', 'event-type', 'select', { required: true, options: choices('Wedding or celebration', 'Corporate lunch or meeting', 'Private party', 'Something else'), group: 'The event' }),
             field('Date', 'date', 'date', { required: true }),
-            field('Number of guests', 'guests', 'number', { required: true, minNumber: '10' }),
+            field('Number of guests', 'guests', 'number', { required: true, minNumber: '8' }),
             field('Where is it?', 'location', 'text', { required: true, placeholder: 'A venue name or a town' }),
             field('How would you like it served?', 'service', 'select', { options: choices('Drop-off', 'Buffet or family-style', 'Plated service', 'Not sure yet') }),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
@@ -233,8 +226,8 @@ export const CATERER_KIT: SiteKit = siteKit(
             title: 'Weddings and celebrations',
             publishedAt: '2026-10-04',
             draft: false,
-            excerpt: 'Long tables, family-style food and a team that runs the day so you can be at it.',
-            featuredImage: sampleRef('garden-table'),
+            excerpt: 'Long tables and family-style food. 40 to 200 guests; ask about three months ahead.',
+            featuredImage: sampleRef('dessert-table'),
             values: { guests: '40 to 200 guests', service: 'Family-style, buffet or plated', notice: 'Ideally three months' },
             body: ['We cook in our own kitchen and serve at your venue. A wedding menu is built around the season and your guests, usually a few dishes to share at each table, with something sweet to finish.', 'Tell us about the venue, the numbers and anyone who cannot eat certain foods, and we will write a menu and a quote.'].join('\n\n')
           },
@@ -242,7 +235,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             title: 'Office lunches and meetings',
             publishedAt: '2026-10-03',
             draft: false,
-            excerpt: 'Boxes or platters that arrive on time, with every dish labelled.',
+            excerpt: 'Boxes or platters, every dish labelled. 15 to 150 guests; two weeks’ notice.',
             featuredImage: sampleRef('lunch-boxes'),
             values: { guests: '15 to 150 guests', service: 'Drop-off or buffet', notice: 'Two weeks, or one for repeat orders' },
             body: ['For team days and board lunches we deliver boxes or platters at the time you give us, labelled for dietary needs, with napkins and serving ware.', 'Recurring orders get a standing menu you can adjust week by week.'].join('\n\n')
@@ -251,7 +244,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             title: 'Receptions and cocktail parties',
             publishedAt: '2026-10-02',
             draft: false,
-            excerpt: 'Canapés passed by staff, a table to share and something sweet to end.',
+            excerpt: 'Canapés passed by staff and a table to share. 30 to 300 guests; six weeks’ notice.',
             featuredImage: sampleRef('canapes'),
             values: { guests: '30 to 300 guests', service: 'Passed canapés and stations', notice: 'Six weeks' },
             body: 'Cocktail parties are planned around how long people will stand and how much they will eat. We cook the canapés fresh and pass them with staff, with a grazing table for anyone who wants to linger.'
@@ -260,7 +253,7 @@ export const CATERER_KIT: SiteKit = siteKit(
             title: 'Private dinners at home',
             publishedAt: '2026-10-01',
             draft: false,
-            excerpt: 'A seated meal in your own dining room, cooked and served by us.',
+            excerpt: 'A seated meal in your own dining room. 8 to 24 guests; four weeks’ notice.',
             featuredImage: sampleRef('prep-kitchen'),
             values: { guests: '8 to 24 guests', service: 'Plated, in courses', notice: 'Four weeks' },
             body: 'For a birthday or an anniversary, a chef and a server come to your kitchen, cook the courses and clear up. We ask about your kitchen first, since we cook in it.'
@@ -270,7 +263,7 @@ export const CATERER_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Request a quote', ctaLink: pageLink('quote') })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Request a quote', ctaLink: pageLink('quote'), ctaStyle: 'secondary' })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',

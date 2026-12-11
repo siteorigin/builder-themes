@@ -118,6 +118,13 @@
 			},
 			"group": "Actions"
 		},
+		"note": {
+			"type": "string",
+			"label": "Service note",
+			"default": "",
+			"description": "One short practical line under the actions, such as the hours and the address. Leave it empty to leave it out.",
+			"group": "Text"
+		},
 		"image": {
 			"type": "image",
 			"label": "Picture",
@@ -151,6 +158,7 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
+		"note",
 		"frameTitle",
 		"caption",
 		"image"
@@ -234,6 +242,17 @@
 											}
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
 								}
 							]
 						},
@@ -401,6 +420,15 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Service note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"figure": {

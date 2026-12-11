@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * The visiting facts in one band, set like the foot of a printed menu: where (the address and a directions link),
-	 * when (the hours as a list, closed days written out) and what next (one action). Three columns divided by dotted
+	 * when (the hours as a list, closed days written out) and what next (one action, outlined: the strip sits
+	 * under a hero or a header that already owns the page's one filled action). Three columns divided by dotted
 	 * rules on a wide screen, stacked on a phone with the hours first after the address. The `stop` layout leads with
 	 * the heading as the place and time of a food truck's next stop. It never says whether the place is open now.
 	 */
@@ -76,7 +77,7 @@
 					<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
 				{/if}
 				{#if has(primaryLink) && has(primaryLabel)}
-					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="secondary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
 				{/if}
 			</div>
 		</div>

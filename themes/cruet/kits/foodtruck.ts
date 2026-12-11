@@ -15,7 +15,7 @@ import { choices, dark, faqs, field, inSection, intro, muted } from './shared';
 const STOPS = [
   { day: 'Tuesday', time: '11:30 am to 2 pm', title: 'Dockside lunch', details: 'By the east gate. Lunch for the offices around the harbour.', place: 'Harbour Street, east gate' },
   { day: 'Wednesday', time: '11:30 am to 2 pm', title: 'Hall Square', details: 'On the square beside the market stalls.', place: 'Hall Square' },
-  { day: 'Thursday', time: '5 pm to 9 pm', title: 'Pier Market, evening', details: 'The weekly evening market, beside the fountain. Until we sell out.', place: 'Pier Market, Quay Street car park' },
+  { day: 'Thursday', time: '5 pm to 9 pm', title: 'Pier Market, evening', details: 'The weekly evening market, beside the fountain.', place: 'Pier Market, Quay Street car park' },
   { day: 'Friday', time: '5 pm to 9:30 pm', title: 'Brewery yard', details: 'In the yard behind the brewery taproom.', place: 'Brewery yard, Mill Lane' },
   { day: 'Saturday', time: '11 am to 3 pm', title: 'Saturday market', details: 'At the top of the market. Last orders at 2:30 pm.', place: 'Old Market, north end' }
 ];
@@ -23,7 +23,7 @@ const STOPS = [
 const MENU = [
   { category: 'Wraps', name: 'Charred chicken flatbread', price: '$12', description: 'Pickled onion, herbs and garlic yoghurt.', tags: '' },
   { category: 'Wraps', name: 'Halloumi and roast pepper flatbread', price: '$11', description: 'Harissa and mint.', tags: 'Vegetarian' },
-  { category: 'Wraps', name: 'Slow pork flatbread', price: '$13', description: 'Slaw, hot sauce and pickles. Our best seller.', tags: 'Spicy' },
+  { category: 'Wraps', name: 'Slow pork flatbread', price: '$13', description: 'Slaw, hot sauce and pickles.', tags: 'Spicy' },
   { category: 'Wraps', name: 'Falafel flatbread', price: '$10', description: 'Tahini, pickles and salad.', tags: 'Vegan' },
   { category: 'Sides', name: 'Crisp potatoes with rosemary', price: '$5', description: '', tags: 'Vegan' },
   { category: 'Sides', name: 'Charred corn with lime', price: '$5', description: '', tags: 'Vegetarian' },
@@ -32,7 +32,7 @@ const MENU = [
   { category: 'Drinks and sweets', name: 'Sparkling water', price: '$2.50', description: '', tags: '' },
   { category: 'Drinks and sweets', name: 'Cardamom shortbread', price: '$3', description: 'Baked on Thursdays.', tags: 'Seasonal' }
 ];
-const MENU_NOTE = 'Please tell us about any allergy before you order; the truck is a small kitchen and shares surfaces. The menu is the same at every stop, until something sells out.';
+const MENU_NOTE = 'Please tell us about any allergy before you order; the truck is a small kitchen and shares surfaces. The menu is the same at every stop.';
 
 const EVENT_SERVICES = [
   { icon: 'party-popper', title: 'Private parties', description: 'Birthdays and gatherings: the truck parks at your place and serves your guests from the hatch.', linkLabel: '', link: { type: 'none', target: '' } },
@@ -51,43 +51,46 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
     variation: 'terracotta-kitchen',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: where the truck is next, what is on the menu and how to book it.' }, (b) => [
-        // 1. The next stop, first.
+        // 1. The next stop, first: the page's one headline. A stop of the usual week, named as one.
         b.place('visit.strip', {
-          eyebrow: 'Next stop',
+          eyebrow: 'Flatbreads from the hatch · our usual Tuesday',
           heading: 'Tuesday, Dockside lunch, from 11:30 am',
+          headingLevel: 'h1',
           addressHeading: 'Where',
           address: 'Harbour Street, east gate',
-          addressNote: 'Stops change with the weather and the market: any change is posted on the find-us page first.',
-          addressLabel: 'The whole week',
-          addressLink: pageLink('find-us'),
+          addressNote: 'By the gate, facing the office blocks.',
+          addressLabel: '',
+          addressLink: { type: 'none', target: '' },
           hoursHeading: 'Serving',
           hours: [{ days: 'Tuesday', time: '11:30 am to 2 pm' }, { days: 'Last orders', time: '1:45 pm' }],
-          hoursNote: 'Often sells out before we close, so earlier is safer.',
-          contactHeading: 'Hire the truck',
-          contactText: 'Parties, weddings and works lunches.',
-          primaryLabel: 'Ask about an event',
-          primaryLink: pageLink('event-catering')
+          hoursNote: 'Times are local. Any change is posted on the find-us page first.',
+          contactHeading: 'The rest of the week',
+          contactText: 'Five stops, Tuesday to Saturday, with times and the street to look for.',
+          primaryLabel: 'See all five stops',
+          primaryLink: pageLink('find-us')
         }, { variant: { layout: 'stop' } }),
-        // 2. The proposition.
-        b.place('hero.split', {
+        // 2. The proposition, under the stop: what the hatch serves, beside the truck.
+        b.place('content.media', {
           eyebrow: 'Street food, made to order',
           heading: 'Charred flatbreads from a truck with a hatch',
-          lead: 'A short menu cooked on a hot plate: chicken, pork, halloumi and falafel in flatbread, with crisp potatoes on the side.',
-          primaryLabel: 'See the menu',
-          primaryLink: pageLink('menu'),
-          secondaryLabel: 'Find us this week',
-          secondaryLink: pageLink('find-us'),
-          image: sampleImage('truck-street', 'A rust-red food truck with a cream awning beside two picnic tables at dusk')
-        }, { variant: { tone: 'muted' } }),
+          note: '',
+          body: ['A short menu cooked on a hot plate: chicken, pork, halloumi and falafel in flatbread, with crisp potatoes on the side. The menu is the same at every stop.'],
+          points: [{ text: 'Four flatbreads, two of them vegetarian' }, { text: 'Crisp potatoes and charred corn on the side' }, { text: 'Cooked to order at the hatch' }],
+          image: sampleImage('truck-street', 'A rust-red food truck with a cream awning beside two picnic tables at dusk'),
+          actionLabel: '',
+          actionLink: { type: 'none', target: '' },
+          linkLabel: '',
+          link: { type: 'none', target: '' }
+        }, { variant: { layout: 'media-end', tone: 'muted' } }),
         // 3. The menu, in brief.
         b.place('pricing.menu', { eyebrow: 'The menu', heading: 'Ten things, all cooked to order', lead: 'The same menu at every stop.', items: MENU, note: MENU_NOTE }),
         // 4. The schedule.
         b.place('content.schedule', {
           eyebrow: 'The week',
-          heading: 'Where we are this week',
+          heading: 'Where we stop each week',
           lead: 'The usual week. We post any change here before we post it anywhere else.',
           items: STOPS,
-          actionLabel: 'Find us, with directions',
+          actionLabel: 'Weather and changes',
           actionLink: pageLink('find-us')
         }, muted),
         // 5. Story imagery.
@@ -98,9 +101,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           images: [
             { image: sampleImage('truck-grill', 'Charred vegetables and flatbreads cooking on a flat-top grill'), caption: 'The flat-top, mid-service', action: 'image' },
             { image: sampleImage('street-dish', 'A flatbread wrap with pickled onions and crisp potatoes in a paper tray'), caption: 'Flatbread and crisp potatoes', action: 'image' },
-            { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Through the hatch', action: 'image' },
-            { image: sampleImage('truck-market', 'The truck lit by string lights at an evening market'), caption: 'An evening market', action: 'image' },
-            { image: sampleImage('truck-street', 'The truck parked by two picnic tables at dusk'), caption: 'Parked up', action: 'image' }
+            { image: sampleImage('truck-window', 'A wrapped flatbread being passed through the truck window'), caption: 'Through the hatch', action: 'image' }
           ]
         }),
         // 6. The private-event offer.
@@ -111,28 +112,28 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           body: ['The truck can park at your venue and serve your guests from the hatch. Tell us the date, the place and the numbers, and we reply with what is possible and a price.'],
           points: [{ text: 'We cook to order from the hatch' }, { text: 'Menu adjusted for your guests' }, { text: 'We need level ground and a place to park' }],
           image: sampleImage('truck-market', 'The truck lit by string lights at an evening market'),
-          actionLabel: 'Ask about an event',
-          actionLink: pageLink('event-catering'),
-          linkLabel: '',
-          link: { type: 'none', target: '' }
-        }, { variant: { layout: 'media-end', tone: 'muted' } }),
+          actionLabel: '',
+          actionLink: { type: 'none', target: '' },
+          linkLabel: 'Ask about an event',
+          link: pageLink('event-catering')
+        }, { variant: { layout: 'default', tone: 'muted' } }),
         // 7. Contact and social.
         b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, dark)
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu from the {siteName} truck, with prices.' }, (b) => [
-        intro(b, { eyebrow: 'The menu', lead: 'Ten things, the same at every stop. We cook to order and stop when we sell out.' }),
+        intro(b, { eyebrow: 'The menu', lead: 'Ten things, the same at every stop, each cooked to order.' }),
         b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', items: MENU, note: MENU_NOTE }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Where are we today?', lead: 'The week’s stops are on one page.', primaryLabel: 'Find us this week', primaryLink: pageLink('find-us'), secondaryLabel: '' }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'Where to find us', lead: 'The week’s stops are on one page.', primaryLabel: 'See the week’s stops', primaryLink: pageLink('find-us'), secondaryLabel: '' }, muted)
       ]),
-      kitPage({ key: 'find-us', title: 'Find us', route: '/find-us/', description: 'Where the {siteName} truck is this week.' }, (b) => [
+      kitPage({ key: 'find-us', title: 'Find us', route: '/find-us/', description: 'Where the {siteName} truck stops each week.' }, (b) => [
         intro(b, { eyebrow: 'Find us', lead: 'The usual week, in plain text. Changes are posted here first.' }),
-        b.place('content.schedule', { eyebrow: '', heading: 'This week at the hatch', lead: 'Stops, times and the street to look for.', items: STOPS }),
+        b.place('content.schedule', { eyebrow: '', heading: 'Our week at the hatch', lead: 'Stops, times and the street to look for.', items: STOPS }),
         inSection(b, b.place('block.facts', {
           heading: 'Before you set out',
           items: [
             { label: 'Weather', value: 'We serve in light rain. In strong wind or storms we may cancel a stop, and say so here before we leave the kitchen.' },
             { label: 'Cancellations', value: 'If we cannot make a stop, we post it on this page as early as we can.' },
-            { label: 'Last orders', value: 'The last order is taken 15 minutes before the end time, or earlier if we sell out.' },
+            { label: 'Last orders', value: 'The last order is taken 15 minutes before the end time.' },
             { label: 'No stops listed?', value: 'If the schedule reads "Schedule to be announced", the next stops are not set yet. Ask us on the contact page.' }
           ]
         }), 'muted'),
@@ -211,7 +212,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           items: [
             { icon: 'mail', label: 'Email', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
             { icon: 'phone', label: 'Phone', value: '+1 555 0188', link: { type: 'tel', target: '+15550188' } },
-            { icon: 'calendar', label: 'This week', value: 'Where the truck is: the Find us page', link: { type: 'page', target: '@page:find-us' } }
+            { icon: 'calendar', label: 'Each week', value: 'Where the truck stops: the Find us page', link: { type: 'page', target: '@page:find-us' } }
           ]
         }),
         b.place('contact.form', {
@@ -227,7 +228,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Find us this week', ctaLink: pageLink('find-us') })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'The week’s stops', ctaLink: pageLink('find-us') })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',

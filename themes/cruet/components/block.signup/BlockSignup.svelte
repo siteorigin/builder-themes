@@ -557,7 +557,7 @@
 		color: var(--signup-ink);
 	}
 	:where(.so-form) {
-		--signup-field-edge: color-mix(in srgb, var(--signup-ink) 52%, transparent);
+		--signup-field-edge: color-mix(in srgb, var(--signup-ink) 62%, transparent);
 		--signup-field-ground: var(--so-color-background);
 		--signup-error: var(--so-color-error);
 	}

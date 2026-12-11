@@ -1,5 +1,6 @@
 /**
- * The Morning Crumb kit: a neighbourhood café and bakery. Home opens on the name and what is baked, then the address
+ * The Morning Crumb kit: a neighbourhood café and bakery. Home opens on the name and the day's offer, centred over a
+ * wide picture of the counter (the restaurant's split masthead is not repeated here), then the address
  * and hours, signature products, a short menu, the story, how to visit and the advance-order enquiry. Seasonal notes
  * are an editorial collection with two sample entries. Pages: Home `/`, Menu `/menu/`, Our story `/our-story/`,
  * Locations and hours `/visit/`, Catering and orders `/orders/`, and the notes collection at `/notes/` (an index and
@@ -13,7 +14,7 @@ const NOTES = '@collection:notes';
 const PHONE = { phone: '+1 555 0177', phoneLink: { type: 'tel', target: '+15550177' } };
 
 const WEEK = hours(['Monday', 'Closed'], ['Tuesday to Friday', '7 am to 3 pm'], ['Saturday', '8 am to 3 pm'], ['Sunday', '8 am to 2 pm']);
-const HOURS_NOTE = 'Times are local. The cabinet fills from 7 am and the sourdough is usually gone by noon.';
+const HOURS_NOTE = 'Times are local. The cabinet fills as we open; order a loaf ahead to be sure of one.';
 
 const MENU = [
   { category: 'Coffee and tea', name: 'Flat white', price: '$4.50', description: 'Two shots of our house espresso with steamed milk.', tags: '' },
@@ -43,21 +44,24 @@ export const CAFE_KIT: SiteKit = siteKit(
     variation: 'neighbourhood-bakery',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: bread, buns and coffee from a neighbourhood bakery.' }, (b) => [
-        // 1. The name and what is baked.
-        b.place('hero.split', {
-          eyebrow: 'Bakery and café, open from 7 am',
+        // 1. The name and what is baked, centred over the counter.
+        b.place('hero.screenshot', {
+          eyebrow: 'Bakery and café on Cooper Street',
           heading: 'Bread, buns and coffee, baked here every morning',
           lead: 'Sourdough from a long ferment, butter pastries folded over two days and coffee to go with them.',
           primaryLabel: 'See the menu',
           primaryLink: pageLink('menu'),
-          secondaryLabel: 'Order ahead',
-          secondaryLink: pageLink('orders'),
-          image: sampleImage('bakery-counter', 'A glass counter of croissants, buns and sourdough loaves in morning light')
-        }, { variant: { layout: 'media-start' } }),
+          secondaryLabel: 'Hours and directions',
+          secondaryLink: pageLink('visit'),
+          note: 'Tuesday to Friday from 7 am, weekends from 8 am · 9 Cooper Street',
+          image: sampleImage('bakery-counter', 'A glass counter of croissants, buns and sourdough loaves in morning light'),
+          frameTitle: 'The cabinet, most mornings',
+          caption: 'What the counter usually holds at opening: sourdough, buns and butter pastries.'
+        }),
         // 2. Address and the week's hours.
         b.place('visit.strip', {
           eyebrow: 'Come by',
-          heading: 'On Cooper Street, from 7 am',
+          heading: 'On Cooper Street, six days a week',
           address: '9 Cooper Street\nOld Market',
           addressNote: 'Next to the flower stall. Step-free entrance.',
           addressLabel: 'Hours and directions',
@@ -69,7 +73,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           ...PHONE,
           primaryLabel: 'Order ahead',
           primaryLink: pageLink('orders')
-        }),
+        }, muted),
         // 3. Signature products.
         b.place('features.grid', {
           eyebrow: 'Baked today',
@@ -77,7 +81,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           lead: 'What is in the cabinet changes by the day. These are the ones we bake most mornings.',
           items: [
             { image: sampleImage('sourdough', 'A sourdough loaf cut open to show its crumb'), title: 'Long-ferment sourdough', description: 'A slow, open-crumbed loaf with a dark crust.', linkLabel: '', link: { type: 'none', target: '' } },
-            { image: sampleImage('buns', 'A tray of glazed cardamom buns'), title: 'Cardamom buns', description: 'Glazed, warm and gone by noon at the weekend.', linkLabel: '', link: { type: 'none', target: '' } },
+            { image: sampleImage('buns', 'A tray of glazed cardamom buns'), title: 'Cardamom buns', description: 'Glazed and warm, on Saturdays and Sundays.', linkLabel: '', link: { type: 'none', target: '' } },
             { image: sampleImage('coffee-croissant', 'A flat white and a croissant on a marble table'), title: 'Butter croissants', description: 'Folded over two days, baked from 6 am.', linkLabel: '', link: { type: 'none', target: '' } },
             { image: sampleImage('pastry-case', 'Fruit tarts and almond croissants in the pastry case'), title: 'Tarts and almond croissants', description: 'Seasonal fruit, almond cream and a crisp case.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
@@ -94,14 +98,14 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('content.media', {
           eyebrow: 'Our story',
           heading: 'Baked before the street is awake',
-          note: 'Cooked on the day, sold until it is gone.',
+          note: 'Baked on the day, by hand.',
           body: ['The first bakers are in at four. By seven the cabinet is full and the first coffee is going out. What is left at closing goes to a neighbour’s freezer, not the bin.'],
           points: [{ text: 'Long-fermented sourdough' }, { text: 'Butter pastry, folded by hand' }, { text: 'Small batches, baked through the morning' }],
           image: sampleImage('dough-hands', 'Hands shaping dough on a floured wooden bench'),
-          actionLabel: 'Read our story',
-          actionLink: pageLink('our-story'),
-          linkLabel: '',
-          link: { type: 'none', target: '' }
+          actionLabel: '',
+          actionLink: { type: 'none', target: '' },
+          linkLabel: 'Read our story',
+          link: pageLink('our-story')
         }, { variant: { layout: 'media-end' } }),
         // 6. Seasonal notes, from the collection.
         b.place('blog.posts', { collection: NOTES, eyebrow: 'Seasonal notes', heading: 'This season at the counter', lead: '', count: 2, columns: '2', showAuthor: false, showCategories: false, showReadMore: true, readMoreLabel: 'Read the note' }, { variant: { layout: 'grid' } }),
@@ -112,7 +116,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           lead: 'We are a counter and eight seats. Dogs welcome on the pavement benches.',
           items: [
             { icon: 'map-pin', label: 'Address', value: '9 Cooper Street, Old Market', link: { type: 'page', target: '@page:visit' } },
-            { icon: 'clock', label: 'Hours', value: 'Tuesday to Sunday, from 7 am (Saturday and Sunday from 8 am)', link: { type: 'page', target: '@page:visit' } },
+            { icon: 'clock', label: 'Hours', value: 'Tuesday to Friday from 7 am, Saturday and Sunday from 8 am', link: { type: 'page', target: '@page:visit' } },
             { icon: 'phone', label: 'Phone', value: '+1 555 0177', link: { type: 'tel', target: '+15550177' } }
           ]
         }, muted),
@@ -127,8 +131,8 @@ export const CAFE_KIT: SiteKit = siteKit(
         }, dark)
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu at {siteName}: coffee, bakes, savoury and cold drinks, with prices.' }, (b) => [
-        intro(b, { eyebrow: 'The menu', lead: 'Coffee from 7 am, the cabinet from the oven, and a little lunch until we close.' }),
-        b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', items: MENU, note: 'Please tell us about any allergy before you order. Seasonal items change through the year; the sourdough sells out, so order ahead if you need a loaf.' }),
+        intro(b, { eyebrow: 'The menu', lead: 'Coffee from opening, the cabinet from the oven, and a little lunch until we close.' }),
+        b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', items: MENU, note: 'Please tell us about any allergy before you order. Seasonal items change through the year; order ahead if you need a loaf on a set day.' }),
         b.place('cta.banner', { eyebrow: '', heading: 'Need a loaf or a cake for a day?', lead: 'Order ahead with a day or two of notice.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: '' }, muted)
       ]),
       kitPage({ key: 'our-story', title: 'Our story', route: '/our-story/', description: 'How {siteName} bakes and why.' }, (b) => [
@@ -153,7 +157,7 @@ export const CAFE_KIT: SiteKit = siteKit(
             { image: sampleImage('sourdough', 'A sourdough loaf cut open'), caption: 'Sourdough, cut open', action: 'image' }
           ]
         }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'Come by for breakfast', lead: 'Open Tuesday to Sunday from 7 am.', primaryLabel: 'Hours and directions', primaryLink: pageLink('visit'), secondaryLabel: '' })
+        b.place('cta.banner', { eyebrow: '', heading: 'Come by for breakfast', lead: 'Open Tuesday to Sunday: from 7 am on weekdays, 8 am at the weekend.', primaryLabel: 'Hours and directions', primaryLink: pageLink('visit'), secondaryLabel: '' })
       ]),
       kitPage({ key: 'visit', title: 'Locations and hours', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
         intro(b, { eyebrow: 'Visit', lead: 'One counter, eight seats and a bench outside.' }),
@@ -199,12 +203,12 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Order enquiry',
-          lead: 'Start with the day you would like to collect. This is an enquiry: nothing is ordered until we confirm it with you.',
+          lead: 'Start with the day you need it. Orders are collected from the counter; delivery is by arrangement, so ask. This is an enquiry: nothing is ordered until we confirm it with you.',
           fields: [
-            field('Day you would like to collect', 'date', 'date', { required: true, group: 'Your order' }),
+            field('Day you need it', 'date', 'date', { required: true, group: 'Your order' }),
             field('What you need', 'order', 'textarea', { required: true, placeholder: 'For example: one carrot cake for 10, and four sourdough loaves' }),
             field('Number of people', 'people', 'number', { minNumber: '1' }),
-            field('Collect or deliver', 'fulfilment', 'select', { options: choices('Collect from the bakery', 'Ask about delivery') }),
+            field('Collection or delivery', 'fulfilment', 'select', { options: choices('Collect from the bakery', 'Ask about delivery') }),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
             field('Email', 'email', 'email', { required: true }),
             field('Phone', 'phone', 'tel'),
@@ -248,7 +252,7 @@ export const CAFE_KIT: SiteKit = siteKit(
             authors: [{ credit: 'The bakery' }],
             excerpt: 'From this weekend, glazed cardamom buns on Saturdays and Sundays, until the weather turns.',
             featuredImage: sampleRef('buns'),
-            body: ['Cardamom buns come out of the oven at eight on Saturdays and Sundays through the cold months.', 'They sell out early, so come before noon, or add some to an advance order.'].join('\n\n')
+            body: ['Cardamom buns come out of the oven at eight on Saturdays and Sundays through the cold months.', 'If you want some kept for you, add them to an advance order.'].join('\n\n')
           },
           {
             title: 'A small change to our Sunday hours',
@@ -265,7 +269,7 @@ export const CAFE_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Order ahead', ctaLink: pageLink('orders') })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Order ahead', ctaLink: pageLink('orders'), ctaStyle: 'secondary' })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',

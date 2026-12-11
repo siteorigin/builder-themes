@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Screenshot hero, Cruet's table picture: a masthead (a double rule, then the eyebrow, heading, supporting text and up
-	 * to two actions, centred by default) over one wide picture of the table, the room or the counter. The Window frame
+	 * Screenshot hero, Cruet's table picture: a masthead (the eyebrow, heading, supporting text, up to two actions
+	 * and an optional service note, centred by default; no rule of its own, since the header's is right above) over one wide picture of the table, the room or the counter. The Window frame
 	 * sets the picture on a paper mat with its title on a plate line above it; the Plain frame leaves the picture bare.
 	 * Either way a caption sits under it. With no picture a quiet paper panel keeps its place.
 	 */
@@ -19,6 +19,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		note = '',
 		image = { src: null, alt: '' },
 		frameTitle = 'The long table, Friday at seven',
 		caption = 'The long table by the window, laid for Friday supper.',
@@ -48,7 +49,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note)}
 			<div class={['hero__intro', so_o?.content]}>
 				{#if has(eyebrow) || has(heading)}
 					<div class={['hero__title', so_o?.title]}>
@@ -63,7 +64,7 @@
 						{/if}
 					</div>
 				{/if}
-				{#if has(lead) || has(primaryLabel) || has(secondaryLabel)}
+				{#if has(lead) || has(primaryLabel) || has(secondaryLabel) || has(note)}
 					<div class={['hero__copy', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if has(primaryLabel) || has(secondaryLabel)}
@@ -76,6 +77,7 @@
 								{/if}
 							</div>
 						{/if}
+						{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
 					</div>
 				{/if}
 			</div>
@@ -157,15 +159,6 @@
 		margin-inline: 0;
 		text-align: start;
 	}
-	/* The masthead rule: a heavy ink line over a hairline, across the whole introduction. */
-	.hero__intro::before {
-		content: '';
-		align-self: stretch;
-		block-size: 4px;
-		margin-block-end: var(--so-space-lg);
-		border-block-start: 2px solid var(--hero-ink);
-		border-block-end: 1px solid var(--hero-edge);
-	}
 
 	.hero__title,
 	.hero__copy {
@@ -205,6 +198,28 @@
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
+	}
+
+	/* The service note: one practical line (hours, address) under the actions, on a dotted hairline, in small type. */
+	.hero__note {
+		inline-size: min(100%, 34em);
+		text-align: center;
+		margin: var(--so-space-lg) 0 0;
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px dotted color-mix(in srgb, currentColor 38%, transparent);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		font-variant-numeric: tabular-nums lining-nums;
+		text-wrap: pretty;
+	}
+	:where(.hero--layout-split) .hero__note {
+		text-align: start;
+	}
+	:where(.hero--tone-inverse) .hero__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	.hero__lead {
@@ -262,7 +277,9 @@
 	:where(.hero--tone-inverse) .hero__frame-title {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
-	.hero__media {
+	/* The picture is the runtime image's own element, so it is reached from the frame, at one class of weight. */
+	:where(.hero__frame) :global(.hero__media) {
+		display: block;
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
@@ -329,14 +346,14 @@
 		:where(.hero__actions) :global(.hero__action) {
 			width: 100%;
 		}
-		.hero__media,
+		:where(.hero__frame) :global(.hero__media),
 		.hero__panel {
 			aspect-ratio: 4 / 3;
 		}
 	}
 
 	@media (min-width: 1024px) {
-		.hero__media,
+		:where(.hero__frame) :global(.hero__media),
 		.hero__panel {
 			aspect-ratio: 2 / 1;
 		}
@@ -349,15 +366,12 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: end;
 		}
-		:where(.hero--layout-split) .hero__intro::before {
-			grid-column: 1 / -1;
-		}
 		:where(.hero--layout-split) .hero__title {
-			grid-row: 2;
+			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
 		}
 		:where(.hero--layout-split) .hero__copy {
-			grid-row: 2;
+			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
 		}
 		:where(.hero--layout-split) .hero__lead {

@@ -30,7 +30,8 @@ costume of a rustic restaurant. No chalkboards, wood, script faces, gold-on-blac
 - **Surfaces.** Flat paper. Panels are `color.surface` with a one-pixel tan hairline and a 2 to 6 px corner. No grain,
   no texture, no shadow except on the one floating thing.
 - **Rules.** The signature: a **masthead rule** (a 2 px ink line over a 1 px hairline, like a printed masthead) under
-  the header and over key section heads, and **dotted hairlines** between menu rows and list entries.
+  the header and over the page's key heads only (the hero, a page title, the menu, the visiting facts, the week's
+  stops, the footer; ordinary section heads go without, so the rule keeps its weight), and **dotted hairlines** between menu rows and list entries.
 - **Shape.** Radii 2/4/6 px; buttons are modest rectangles (3 px), never pills. Type sets the personality.
 - **Imagery.** Natural-light food and place, 3:2 atmosphere and 4:3 detail crops, a small paper "mat" (a 1 px inner
   border) rather than a frame. Never text over a busy dish; a solid backing when text must sit on a picture.
@@ -74,13 +75,14 @@ owner has not supplied.
 
 - **shell**: a culinary masthead header: the business name in the display face, menu and visit links, one rust action,
   the masthead rule beneath; a dark footer whose columns hang from the same double rule over small print.
-- **hero**: `hero.split`, a masthead card (eyebrow, display heading, lead, two actions) on paper beside a 3:2 picture on a
-  paper mat; `hero.centered`, the name and the day's offer centred between rules with a note in italic; `hero.screenshot`,
+- **hero**: `hero.split`, an unboxed masthead (one double rule across the composition, then eyebrow, display heading,
+  lead and two actions on the paper) beside a 3:2 picture on a paper mat, copy first on a phone; `hero.centered`, the name and the day's offer centred between rules with a note in italic; `hero.screenshot`,
   re-imagined as a wide table picture under a centred masthead (no window chrome).
 - **visit** (new, `visit.strip`): address, hours and the next action in three columns divided by dotted rules, directly
   under the hero; a `stop` layout makes the date and place the headline for a truck.
 - **intro**: a printed title: eyebrow, display title, double rule beneath, breadcrumb above.
-- **features / content**: dishes and products as open columns on dotted verticals, no cards; alternating rows with 4:3
+- **features / content**: dishes and products as open columns on dotted verticals, no cards (in a pictured set, an
+  entry without a picture keeps its place with a paper panel and an olive diamond); alternating rows with 4:3
   pictures on mats; numbered process steps joined by a dotted line.
 - **pricing**: `pricing.menu` is the menu: anchored category chips, category headings with a rule, item name, badges and
   price on one reading line, description beneath, two columns on wide screens; plans become set menus and packages.

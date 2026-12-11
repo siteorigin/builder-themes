@@ -3,7 +3,8 @@
 	 * Section, Cruet's paper band: an empty band with one content area for an author's own headings, text, pictures and
 	 * components. The tones are paper stocks (the page's cream, the tan alternate, the dark warm brown, rust); the content
 	 * area stacks what is placed in it on the space scale and takes one of four measures: the page's, a reading column,
-	 * the menu's own narrower one, or the full width. Spacing, height and where the content sits in a taller band are
+	 * the menu's own narrower one, or the full width. A reading or menu column starts at the page's own start edge, as
+	 * a printed page's text block does, so it lines up with the title above it rather than floating in the middle. Spacing, height and where the content sits in a taller band are
 	 * options on the section.
 	 */
 	let {
@@ -107,11 +108,11 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	:where(.section--width-reading) .section__container {
-		max-width: calc(var(--so-container-reading) + 2 * var(--so-container-gutter));
+	:where(.section--width-reading .section__container) > :global(*) {
+		max-inline-size: var(--so-container-reading);
 	}
-	:where(.section--width-menu) .section__container {
-		max-width: calc(var(--so-container-menu, var(--so-container-content)) + 2 * var(--so-container-gutter));
+	:where(.section--width-menu .section__container) > :global(*) {
+		max-inline-size: var(--so-container-menu, var(--so-container-content));
 	}
 	:where(.section--width-full) .section__container {
 		max-width: none;
