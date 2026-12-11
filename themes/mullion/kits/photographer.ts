@@ -212,6 +212,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           pageSize: 12
         },
         entryLayout: 'project',
+        archiveLayout: 'work-index',
         inMenu: true,
         entries: [
           {

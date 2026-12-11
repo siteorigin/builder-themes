@@ -163,6 +163,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           pageSize: 12
         },
         entryLayout: 'project',
+        archiveLayout: 'project-index',
         inMenu: true,
         entries: [
           {

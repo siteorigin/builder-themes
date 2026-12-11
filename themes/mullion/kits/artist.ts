@@ -221,6 +221,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           pageSize: 12
         },
         entryLayout: 'artwork',
+        archiveLayout: 'artwork-index',
         inMenu: true,
         entries: [
           {

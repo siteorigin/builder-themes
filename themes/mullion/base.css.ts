@@ -250,6 +250,16 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
 
+/* A collection index's search and filters (drawn by the Builder): their search field, Clear all and Show more take a
+   control's edge, the text at 55% as the contact form's fields do, rather than the hairline every rule on the site is
+   drawn in, so the field can be found at rest. */
+.so-browse, .so-browse__more-band { --so-border-default: 1px solid color-mix(in srgb, var(--so-color-text) 55%, transparent); }
+/* On a phone the index's heading band is drawn tighter (48px around it, 24 between the heading and the filters), so the
+   first work comes up into the first screen. Only the band's own spacing reads these two; its filters use smaller steps. */
+@media (max-width: 767.98px) {
+  .so-archive { --so-space-3xl: calc(var(--so-space-lg) * 2); --so-space-2xl: var(--so-space-lg); }
+}
+
 /* A list's category filter: a row of pills above its items, the one chosen filled in. Disabled until the page's script
    runs, they look the same, so nothing moves when they start working. */
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
