@@ -22,12 +22,13 @@ hooks:
             This hook belongs to the /recursive-design-improvement skill. A run takes one theme subject (a component, a family, a site kit or a whole theme) through scored Codex design-review rounds, and Claude states its goal near the start in a line beginning "Goal:". The goal is met when all of these are in the conversation:
             1. The scored rounds ran: Codex review results in tool output (REVIEW_DONE lines with scores), at least two scored rounds for a component or family unless the first already met the bar, and a final re-score after the last fixes (a regression fix after the final re-score gets its own re-score).
             2. One commit for the subject made by this run: its sha in tool output from git commit. Or, when the run changed nothing (no fix held, or the subject already met the bar, and it needed no fixtures and carried no edits), Claude says so and checkpoint.sh diff against baseline shows no change: no commit is due, and the Final says whether the bar was met.
-            3. Unless the run was given --no-pr or changed nothing (2): a pull request created or updated by this run (its URL in tool output) and its CI watched to a verdict, or "no CI" when the repository runs none.
+            3. Unless the run was given --no-pr or changed nothing (2): a pull request created or updated by this run (its URL in tool output), and the tests the change reaches plus the type check run on its final tree (their result in tool output). GitHub CI is never waited on.
             4. Claude's last message is the Final summary ending with RDI_COMPLETE and containing the round-by-round score table: a markdown table whose header row begins "| Round | Score |", one row per round. At kit or theme scope it also contains the score tree.
+            5. The Builder check ran on the final tree (an `npm run builder:check` result in tool output: its ✓/✗ line per theme), or Claude recorded why it could not run (skipped: no checkout, or the Builder itself failed to build or launch), and nothing landed while it failed on the subject.
 
             Allow the stop ({"ok": true}) when any of these holds:
             - No /recursive-design-improvement run is in progress, or the latest run already ended (RDI_COMPLETE with the evidence above, RDI_PLANNED, RDI_BLOCKED) and the conversation moved on.
-            - The goal is met per 1-4 with the evidence in the conversation. A claim without it does not count.
+            - The goal is met per 1-5 with the evidence in the conversation. A claim without it does not count.
             - The last message ends with "RDI_PLANNED (--dry-run)" and --dry-run was actually passed.
             - The last message ends with RDI_BLOCKED for a physical blocker: the captures cannot be produced by any means tried, Codex cannot run after a retry (auth, quota, a broken CLI), the repository is mid-merge or mid-rebase or on a detached HEAD, or the theme or subject does not exist.
             - The last message ends with RDI_AWAITING_APPROVAL at a gate the caller asked for with --approve (or in words), and the answer has not arrived yet.
@@ -35,7 +36,7 @@ hooks:
             Otherwise keep Claude working and say what is missing:
             - RDI_COMPLETE without the score table (or without the score tree at kit or theme scope): re-emit the whole Final summary, built from the ledger.
             - Stopped after preflight, a brief, captures or one review without --dry-run: that is the start of the run; act on the review and continue the rounds.
-            - Rounds done but no final re-score: run it. No commit: land it. No PR without --no-pr: open it. PR but no CI verdict: watch it.
+            - Rounds done but no final re-score: run it. No Builder check on the final tree: run it. No commit: land it. No PR without --no-pr: open it. PR but its tests not run: run them.
             - Stopped to ask the user something, or to present a plan, a finding or a score for approval nobody asked for: the run is unattended; decide, record the decision and its price in the ledger, and continue.
             - Stopped to wait for Codex or a capture: never end a turn to wait; wait in the foreground with codex-review.sh wait.
             - A failed gate, a wrong reviewer claim, a score drop, or a child left under the bar is normal work, never a reason to stop.
@@ -53,6 +54,11 @@ each finding against the pixels and the code, fix the real ones, recapture, and 
 subject is a tree: you diagnose it top-down, fix theme-level faults first, then descend into the weakest components
 and re-score the parent as they improve.
 
+**Captures are not the Builder.** They render components and pages through the pinned Builder's generator; they never
+make a project in the editor, export a website or open it in a browser. So the run ends with the **Builder check**
+(Step 4g): the subject's theme, built from this tree, loaded by a real SiteOrigin Builder as a development theme,
+made into projects, exported and opened page by page. A subject that scores 9 and fails there does not land.
+
 **The score is the engine.** A number out of 10 forces the reviewer to commit and to rank, makes progress legible
 without reading a diff, and gives the loop a stop condition.
 
@@ -64,7 +70,8 @@ never stops to ask, except at a gate the caller asked for with `--approve`.
 
 **Everything the run needs is in this repository**: `npm run capture` (through `scripts/capture-matrix.sh`), Node and
 the repository's own `sharp`, `ajv` and Playwright's Chromium (`npx playwright install chromium`), and a signed-in Codex
-CLI (`codex login`). A standalone run also needs `git` push access and `gh` signed in, for its pull request; `--no-pr`
+CLI (`codex login`). The Builder check needs a checkout of siteorigin/builder with its dependencies (`SITEORIGIN_BUILDER`,
+or `../builder`; `docs/BUILDER.md`); without one the run records `builder check: skipped (no checkout)` and goes on. A standalone run also needs `git` push access and `gh` signed in, for its pull request; `--no-pr`
 needs neither. Never write a per-run Playwright spec, and never fork `scripts/capture.ts` here: what the captures can't
 do is changed in `scripts/capture.ts` through its own issue.
 
@@ -168,7 +175,8 @@ landed as one commit{ and a pull request into develop | on {branch} (--no-pr)}, 
    derived). Record all three.
 7. **Dependencies.** `node_modules` must exist (`npm run setup` once, otherwise). Playwright's Chromium must be
    installed (`npx playwright install chromium`). `codex --version` must work; if Codex is missing or signed out, that
-   is `RDI_BLOCKED` with `codex login` as the fix.
+   is `RDI_BLOCKED` with `codex login` as the fix. The Builder: `ls "${SITEORIGIN_BUILDER:-../builder}/tests/e2e/theme-check.mjs"`;
+   record its path and commit (`git -C <builder> log --oneline -1`), or `builder check: skipped (no checkout)`.
 8. **The standard**: `bash "${CLAUDE_SKILL_DIR}/scripts/design-standard.sh" .tmp/rdi/<slug>/standard.md`. Record the
    `design_md` blob sha.
 9. **Fixtures.** A component under review needs a filled-in case: its defaults leave pictures unset and actions empty,
@@ -185,6 +193,7 @@ Print:
 🏠 Hosts: native {theme}{, on {host} …}{; foreign {from} (theme scope)} · distinctness {applied | n/a}
 🌿 Branch: {branch} from {base} | current branch (--no-pr) · baseline {sha}
 🔁 Budget: {rounds} rounds + final re-score · bar {bar} · round 1 at max, then {effort}{ · 2 outer passes × 8 descents}
+🧪 Builder check: {builder path @ commit | skipped: no checkout}
 🔀 Ends with: one commit{ + PR into develop | on {branch}} | nothing (--dry-run)
 🗂️ Ledger: {absolute path}
 ```
@@ -228,7 +237,7 @@ A kit or theme stops when every page and every child is at the bar, or after **2
 ## Step 4 — The round loop
 
 ```
-checkpoint → capture → gate → review → verify → fix → (next round | final re-score)
+checkpoint → capture → gate → review → verify → fix → (next round | final re-score → Builder check)
 ```
 
 Every round acts on its review; only `--dry-run` stops after round 1's. Write each substate into the ledger as you
@@ -349,6 +358,29 @@ are verified in the pixels, and any regression it names is fixed (or restored) a
 round from it: a regression gets one fix, one more capture and one more re-score on that capture (at `high`), whose
 score is then the final score, so the score always describes the tree that lands. Nothing more after that.
 
+### 4g — Builder check (`builder-check`)
+
+On the tree the final re-score scored, check the subject's theme in SiteOrigin Builder itself (`docs/BUILDER.md`):
+
+```bash
+npm run builder:check -- <theme> --starters <cases> --variations <mode> > .tmp/rdi/<slug>/builder-check.log 2>&1; echo "builder_check=$?"; tail -n 30 .tmp/rdi/<slug>/builder-check.log
+```
+
+- **Cases by scope**, recorded in the ledger so a resumed run repeats them: a component or family, `--starters
+  showcase --variations none` (the showcase places the theme's components on one page per category; confirm the
+  subject is among them in its screenshots, and when it is not, name the kit that places it as well); a kit,
+  `--starters <kit> --variations all`; a theme, `--variations all` (every kit and the showcase).
+- Read `.tmp/theme-check/<theme>/report.json` and the screenshots of the subject's pages (`/builder-test`, Step 2, says
+  what is and is not a finding). A refused release, an export that failed, a page error or a failed request caused by
+  the subject is fixed like a gate failure: fix, recapture, and if the fix changed what was scored, one more re-score
+  at `high` whose score becomes the final score. A fault that is the Builder's (Foundation from `develop` shows it too)
+  is filed on siteorigin/builder (`/builder-test`, Step 3) and recorded, not fixed here.
+- After every fix it called for, run the same check again on the new tree.
+- Record the result in the ledger (`builder check: passed | failed: … | skipped: <why>`) and in Final. Nothing lands
+  while the check fails on the subject. A check that cannot run at all (no checkout, or the Builder's own build or
+  launch fails for reasons that are not the subject's) is recorded as `skipped: <why>` with the log's lines, and the
+  run goes on: that is the Builder's setup, not the subject's design.
+
 ## Step 5 — Land
 
 One commit per subject (a family, a kit or a theme is one subject; its descents land in it).
@@ -372,16 +404,21 @@ One commit per subject (a family, a kit or a theme is one subject; its descents 
 Skipped with `--no-pr`: the commit stays on the current branch for whoever drives it.
 
 1. `git fetch origin` and `git rebase origin/develop` if it moved; resolve conflicts with the run's context.
-2. With `--approve push`, pause here. Otherwise `git push -u origin <branch>`.
-3. Open the pull request into `develop`: a title in the commit convention under 72 characters, and a body with what
+2. **Tests, before the push** (4 below), on the rebased tree.
+3. With `--approve push`, pause here. Otherwise `git push -u origin <branch>`.
+4. Open the pull request into `develop`: a title in the commit convention under 72 characters, and a body with what
    changed and why, the score table (Final's), the score tree at kit or theme scope, what was declined and what stays
    under the bar, and the path of the kept before-and-after image. **Images**: a PR may embed screenshots only through an
    image host the repository names (it names none yet, so none are embedded). No AI attribution anywhere.
-4. **CI**: `gh pr checks <n>`. With no checks configured, record "no CI". Otherwise
-   `gh pr checks <n> --watch --fail-fast` in the foreground (with a timeout under ten minutes, repeated), and fix what
-   the change broke: a test that pinned the old markup or contract, a type error in a changed file. Rerun only those
-   tests, by path; three fix attempts, then name what is still red. A rebase or CI fix that changes what the review
-   scored (a component's markup or styles, a kit's content) is recaptured, gated and re-scored at `high`; that score
+5. **Tests, not CI** (run at 2, before the push). GitHub CI is never waited on. Run what it would have run, for this
+   change only: the tests the changed files reach (`npx vitest related --run <changed files>`, plus the tests that read
+   theme files from disk rather than importing them: `tests/portability.test.ts`, `tests/content.test.ts`,
+   `tests/themes.test.ts` and `tests/scaffold.test.ts` for any change under `themes/`), through spotexec when
+   `spotexec supported` prints `true`, locally otherwise; `npm run typecheck`; and `npm run build:fast -- --only
+   <theme>`. Never the whole suite. Fix what the change broke (a test that pinned the old markup or contract, a type
+   error in a changed file), amend the subject's commit, and rerun those tests by path; three fix attempts, then name
+   what is still red. A rebase or test fix that changes what the review scored (a component's markup or styles, a
+   kit's content) is recaptured, gated, re-scored at `high` and Builder-checked again before the push; that score
    replaces the final score in the PR.
 
 ## Step 7 — Before and after, then clear
@@ -424,7 +461,8 @@ Emitted once, at the end. **The score table is mandatory**, one row per round, b
 
 📈 Score: {first} → {final} (final re-score) · bar {bar}: {met on every host | not met: {why}}
 🏠 Hosts: {host: first → final, …} · weakest: {host}
-🔀 {Commit {sha} on {branch} (--no-pr) | PR {url} into develop · CI: {verdict | no CI}}
+🔀 {Commit {sha} on {branch} (--no-pr) | PR {url} into develop · tests: {passed | what is red}}
+🧪 Builder check: {passed on {builder commit}: {cases} | failed: {what} | skipped: no checkout}
 
 | Round | Score | Δ | Per host | What the review found | What landed |
 |---|---|---|---|---|---|

@@ -21,8 +21,9 @@ Create it from this skeleton at preflight:
 - bar: {8} · budget: {3 rounds + final re-score | N} · outer passes: {0/2} (kit, theme)
 - standard: {.tmp/rdi/<slug>/standard.md} (DESIGN.md blob {sha})
 - attachment set: {label → path → why}, left out: {…}
-- step: {preflight | round N/{budget} {substate} | final-rescore | land | ship | final} · child: {id or none}
-- commit: {sha} · PR: {url} · CI: {verdict or "no CI"}
+- step: {preflight | round N/{budget} {substate} | final-rescore | builder-check | land | ship | final} · child: {id or none}
+- builder: {checkout path @ commit | none} · builder check cases: {--starters … --variations …} · builder check: {passed | failed: … | skipped: why}
+- commit: {sha} · PR: {url} · tests: {passed | what is red}
 - kept: {KEPT line}
 
 ## Checkpoints
@@ -70,7 +71,10 @@ bash "${CLAUDE_SKILL_DIR}/scripts/checkpoint.sh" list <slug>
   launch it again on the same captures and prompt.
 - `verifying` or `implementing`: `checkpoint.sh diff <slug> round-<N> --stat` shows how far the fixes got. Finish the
   findings not yet marked in the Findings table.
-- `scored`: start the next round, or the final re-score, or land.
+- `scored`: start the next round, or the final re-score; after the final re-score, the Builder check.
+- step `builder-check`: run the check again with the Builder, theme, starters and variations the header records (it
+  starts from a clean build each time); the last report is in `.tmp/theme-check/<theme>/report.json`. Go on to `land`
+  only once the header records its verdict (or `skipped: <why>`) for the tree as it is.
 - a `child:` in the header: resume that child's loop from its own rows, then return to the parent at step 5 of the
   outer pass (references/recursion.md).
 - step `land` with no commit from this run (`git log {baseline}..HEAD`): commit. A commit but checkpoints still listed:
