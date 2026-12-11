@@ -138,24 +138,22 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           eyebrow: 'A country-house hotel in the river valley',
           heading: 'A quiet house beside the river',
           headingLevel: 'h1',
-          lead: 'Fourteen rooms in an old stone house, a walled garden and breakfast at a long oak table. Stay a night, or stay the week.',
+          lead: 'A walled garden, a wood stove and breakfast at a long oak table. Stay a night, or the week.',
           image: sampleImage('alder-hero'),
           primaryLabel: 'Request availability',
           primaryLink: pageLink('book'),
           secondaryLabel: 'See the rooms',
           secondaryLink: pageLink('rooms'),
-          note: 'A request is not a confirmed booking. We reply within a day.'
-        }),
-        b.place('facts.band', {
-          label: 'At a glance',
-          items: [
-            { id: 'a1', label: 'Rooms', value: '14', icon: 'bed' },
-            { id: 'a2', label: 'Check-in', value: 'From 3pm', icon: 'key' },
-            { id: 'a3', label: 'Check-out', value: 'By 11am', icon: 'clock' },
-            { id: 'a4', label: 'Setting', value: 'River valley', icon: 'mountain' }
-          ],
-          note: ''
-        }, { variant: { layout: 'overlap' } }),
+          note: 'A request is not a confirmed booking. We reply within a day.',
+          factsLabel: 'At a glance',
+          facts: [
+            { id: 'a1', label: 'Rooms', value: '14' },
+            { id: 'a2', label: 'Check-in', value: 'From 3pm' },
+            { id: 'a3', label: 'Check-out', value: 'By 11am' },
+            { id: 'a4', label: 'Setting', value: 'River valley' }
+          ]
+        // The long low roofline of the house is the picture's proportion: a 3:1 strip, the panel and facts joined under it.
+        }, { variant: { layout: 'panel-below', shape: 'wide' } }),
         listFrom(
           b,
           b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'Every room has its own page with its facts and pictures. Rates shown are illustrative.', columns: '2', cardCue: 'View the room' }, { variant: { tone: 'muted' } }),

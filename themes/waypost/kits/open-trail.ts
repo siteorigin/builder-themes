@@ -208,23 +208,29 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           eyebrow: 'Walks, paddles and rides in small groups',
           heading: 'Guided days on the coast',
           headingLevel: 'h1',
-          lead: 'Five days out with a local guide: the cliff path, the estuary by kayak, the ridge, the marsh and the valley lanes by bike.',
+          lead: 'A local guide leads every day out.',
           image: sampleImage('ot-hero'),
-          primaryLabel: 'See the tours',
+          primaryLabel: 'See all five tours',
           primaryLink: pageLink('tours'),
+          // The header's own action asks about dates on every page, so the opening does not repeat it.
           secondaryLabel: '',
-          note: 'An enquiry is not a booking. We reply with dates and the price for your group.'
-        }),
-        b.place('facts.band', {
-          label: 'How the tours run',
-          items: [
-            { id: 'a1', label: 'Tours', value: '5', icon: 'route' },
-            { id: 'a2', label: 'Group size', value: '10 or fewer', icon: 'users' },
-            { id: 'a3', label: 'Guides', value: 'Local and qualified', icon: 'compass' },
-            { id: 'a4', label: 'Booking', value: 'By enquiry', icon: 'calendar' }
+          secondaryLink: NONE,
+          note: 'Dates are by enquiry, not booking. We reply with dates and a price.',
+          factsLabel: 'How the tours run',
+          facts: [
+            { id: 'a1', label: 'Group size', value: '10 or fewer' },
+            { id: 'a2', label: 'Length', value: '3 to 7 hours' }
           ],
-          note: ''
-        }, { variant: { layout: 'overlap' } }),
+          routesLabel: 'The five tours',
+          routes: [
+            { id: 'r1', label: 'Headland Walk', text: 'Coast walk · 6 hours · moderate', linkLabel: '', link: NONE },
+            { id: 'r2', label: 'Estuary Paddle', text: 'Sea kayak · 4 hours · easy', linkLabel: '', link: NONE },
+            { id: 'r3', label: 'Ridge Day', text: 'Hill walk · 7 hours · brisk', linkLabel: '', link: NONE },
+            { id: 'r4', label: 'Marsh Birds', text: 'Wildlife walk · 3 hours · gentle', linkLabel: '', link: NONE },
+            { id: 'r5', label: 'Valley Cycle', text: 'Cycle · 5 hours · easy', linkLabel: '', link: NONE }
+          ]
+        // The path is the rail: the five days out run down it beside the picture and the title.
+        }, { variant: { layout: 'index', shape: 'wide' } }),
         listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Five days out', headingLevel: 'h2', lead: 'Each card shows how long it takes, its pace and where it starts. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary' }), 'tours'),
         b.place('trip.itinerary', {
           eyebrow: 'A day out, step by step', heading: 'The Headland Walk', headingLevel: 'h2',

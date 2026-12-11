@@ -50,6 +50,56 @@ export const WAYPOST_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'panorama-cottage-facts',
+    componentId: 'hero.panorama',
+    keywords: ['holiday cottage', 'holiday rental', 'self-catering', 'sleeps', 'bedrooms', 'dogs', 'hero', 'home'],
+    description: 'Opening for one holiday rental: the picture beside a panel with the facts that decide a stay before the enquiry',
+    variants: { layout: 'panel-beside' },
+    props: {
+      eyebrow: 'A holiday cottage above a pebble bay',
+      heading: 'Wake to the sound of the sea',
+      headingLevel: 'h1',
+      lead: 'A whitewashed stone cottage a short walk from the beach.',
+      primaryLabel: 'Ask about dates',
+      primaryLink: '/book/',
+      secondaryLabel: 'See the rooms',
+      secondaryLink: '/rooms/',
+      note: 'An enquiry is not a reservation.',
+      image: NO_IMAGE,
+      caption: '',
+      factsLabel: 'The cottage at a glance',
+      facts: [
+        { id: 'f1', label: 'Sleeps', value: '5' },
+        { id: 'f2', label: 'Bedrooms', value: '3' },
+        { id: 'f3', label: 'Dogs', value: 'Up to two' }
+      ]
+    }
+  },
+  {
+    id: 'panorama-agent-routes',
+    componentId: 'hero.panorama',
+    keywords: ['estate agent', 'property', 'buy', 'sell', 'valuation', 'viewing', 'realtor', 'hero', 'home'],
+    description: 'Opening for a local estate agent: buying and selling as two labelled routes in, each with its own action',
+    variants: { layout: 'panel-overlap', shape: 'wide' },
+    props: {
+      eyebrow: 'Estate agents for the harbour and the village',
+      heading: 'Homes by the harbour',
+      headingLevel: 'h1',
+      lead: 'We sell a small number of homes at a time.',
+      primaryLabel: '',
+      primaryLink: NO_LINK,
+      secondaryLabel: '',
+      secondaryLink: NO_LINK,
+      note: 'Guide prices are illustrative. A viewing request is not an offer.',
+      image: NO_IMAGE,
+      caption: '',
+      routes: [
+        { id: 'r1', label: 'Buying', text: 'Details, guide prices and floorplans where we have them.', linkLabel: 'See the properties', link: '/properties/' },
+        { id: 'r2', label: 'Selling', text: 'A visit and a written guide price, at no cost.', linkLabel: 'Ask for a valuation', link: '/contact/' }
+      ]
+    }
+  },
+  {
     id: 'facts-rental',
     componentId: 'facts.band',
     keywords: ['facts', 'at a glance', 'holiday rental', 'cottage', 'sleeps', 'bedrooms', 'guests', 'summary'],

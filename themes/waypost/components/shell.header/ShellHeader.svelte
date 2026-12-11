@@ -616,7 +616,7 @@
 		display: block;
 		width: 44px;
 		height: 44px;
-		border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: var(--so-radius-sm);
 		color: inherit;
 		list-style: none;

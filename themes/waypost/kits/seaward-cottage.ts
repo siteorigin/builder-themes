@@ -73,24 +73,22 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           eyebrow: 'A holiday cottage above a pebble bay',
           heading: 'Wake to the sound of the sea',
           headingLevel: 'h1',
-          lead: 'A whitewashed stone cottage for up to five, a short walk from the beach, with a wood stove for the evenings.',
+          lead: 'A whitewashed cottage near the beach, with a wood stove for the evenings.',
           image: sampleImage('sw-hero'),
           primaryLabel: 'Ask about dates',
           primaryLink: pageLink('book'),
           secondaryLabel: 'See the rooms',
           secondaryLink: pageLink('accommodation'),
-          note: 'An enquiry is not a reservation. The owner replies with dates and the price.'
-        }),
-        b.place('facts.band', {
-          label: 'The cottage',
-          items: [
-            { id: 'a1', label: 'Sleeps', value: '5', icon: 'users' },
-            { id: 'a2', label: 'Bedrooms', value: '3', icon: 'bed' },
-            { id: 'a3', label: 'Bathrooms', value: '1', icon: 'bath' },
-            { id: 'a4', label: 'Dogs', value: 'Up to two', icon: 'footprints' }
-          ],
-          note: ''
-        }, { variant: { layout: 'overlap' } }),
+          note: 'An enquiry is not a reservation. The owner replies with dates and the price.',
+          factsLabel: 'The cottage at a glance',
+          facts: [
+            { id: 'a1', label: 'Sleeps', value: '5' },
+            { id: 'a2', label: 'Bedrooms', value: '3' },
+            { id: 'a3', label: 'Bathrooms', value: '1' },
+            { id: 'a4', label: 'Dogs', value: 'Up to two' }
+          ]
+        // One cottage, not a catalogue: the picture (the bay's horizon, the teal door) beside the sheet that says whether it fits.
+        }, { variant: { layout: 'panel-beside' } }),
         b.place('content.media', {
           eyebrow: 'The cottage',
           heading: 'Small rooms, big windows, and the sea in all of them',

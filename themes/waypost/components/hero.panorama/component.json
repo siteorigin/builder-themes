@@ -2,7 +2,7 @@
 	"componentId": "hero.panorama",
 	"contractVersion": 1,
 	"name": "Panorama hero",
-	"description": "A location-led opening: one wide panoramic picture of the place with a solid title panel that overlaps its lower corner, so the title never sits on the photograph. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
+	"description": "A location-led opening: a wide picture of the place with a solid title panel, so the title never sits on the photograph. It can carry the facts that decide a visit and a few routes in (buying and selling, or the tours on offer), so the place, the facts and the next step share the first screen. Six layouts: the panel over the picture's corner, joined under it, beside two pictures, beside the picture, with the routes as a rail, or as a drawing sheet with the facts in a column. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -136,6 +136,89 @@
 			"default": "",
 			"description": "A small label fixed to the picture's corner, such as: Illustrative rendering.",
 			"group": "Media"
+		},
+		"factsLabel": {
+			"type": "string",
+			"label": "Facts label",
+			"default": "",
+			"description": "Names the facts for screen readers, such as: The cottage at a glance. Not shown.",
+			"group": "Facts"
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"required": true,
+					"sampleDefault": true,
+					"description": "Plain words, as supplied by the owner. A fact with no label or no value is left out."
+				}
+			},
+			"default": [],
+			"min": 0,
+			"max": 5,
+			"titleField": "label",
+			"group": "Facts",
+			"description": "Two to four facts that decide a visit, such as sleeps, bedrooms, check-in or stage, label over value under the title. With none, nothing is drawn."
+		},
+		"routesLabel": {
+			"type": "string",
+			"label": "Routes heading",
+			"default": "",
+			"description": "A short label over the routes, such as: Five days out. Optional.",
+			"group": "Routes"
+		},
+		"routes": {
+			"type": "list",
+			"label": "Routes",
+			"itemLabel": "Route",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Route",
+					"required": true,
+					"sampleDefault": true,
+					"description": "What the route is, such as Buying, Selling or the name of a tour."
+				},
+				"text": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"multiline": true,
+					"description": "One line, such as what it involves or how long it takes."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"min": 0,
+			"max": 6,
+			"titleField": "label",
+			"group": "Routes",
+			"description": "A few ways in, each with a label, a line of detail and an optional link: buying and selling, or the tours on offer. With none, nothing is drawn."
 		}
 	},
 	"copyFields": [
@@ -147,7 +230,13 @@
 		"note",
 		"caption",
 		"image",
-		"image2"
+		"image2",
+		"facts.label",
+		"facts.value",
+		"routesLabel",
+		"routes.label",
+		"routes.text",
+		"routes.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -180,101 +269,217 @@
 						},
 						{
 							"kind": "element",
-							"id": "panel",
+							"id": "md-body",
 							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "title",
+									"id": "panel",
 									"tag": "div",
 									"children": [
-										{
-											"kind": "text",
-											"id": "eyebrow",
-											"tag": "p",
-											"text": {
-												"$prop": "eyebrow"
-											},
-											"when": {
-												"$prop": "eyebrow"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "heading",
-											"tag": {
-												"$prop": "headingLevel"
-											},
-											"text": {
-												"$prop": "heading"
-											},
-											"when": {
-												"$prop": "heading"
-											}
-										}
-									]
-								},
-								{
-									"kind": "element",
-									"id": "details",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "text",
-											"id": "lead",
-											"tag": "p",
-											"text": {
-												"$prop": "lead"
-											},
-											"when": {
-												"$prop": "lead"
-											}
-										},
 										{
 											"kind": "element",
-											"id": "actions",
+											"id": "title",
 											"tag": "div",
 											"children": [
 												{
-													"kind": "link",
-													"id": "action",
-													"link": {
-														"$prop": "primaryLink"
+													"kind": "text",
+													"id": "eyebrow",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
 													},
-													"label": {
-														"$prop": "primaryLabel"
-													},
-													"appearance": "primary",
 													"when": {
-														"$prop": "primaryLabel"
+														"$prop": "eyebrow"
 													}
 												},
 												{
-													"kind": "link",
-													"id": "secondaryAction",
-													"link": {
-														"$prop": "secondaryLink"
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
 													},
-													"label": {
-														"$prop": "secondaryLabel"
+													"text": {
+														"$prop": "heading"
 													},
-													"appearance": "secondary",
 													"when": {
-														"$prop": "secondaryLabel"
+														"$prop": "heading"
 													}
 												}
 											]
 										},
 										{
+											"kind": "element",
+											"id": "details",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													},
+													"when": {
+														"$prop": "lead"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "note",
+													"tag": "p",
+													"text": {
+														"$prop": "note"
+													},
+													"when": {
+														"$prop": "note"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "facts",
+													"tag": "dl",
+													"children": [
+														{
+															"kind": "repeat",
+															"id": "md-facts",
+															"list": "facts",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "fact",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "factLabel",
+																			"tag": "dt",
+																			"text": {
+																				"$item": "label"
+																			}
+																		},
+																		{
+																			"kind": "text",
+																			"id": "factValue",
+																			"tag": "dd",
+																			"text": {
+																				"$item": "value"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "actions",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$prop": "primaryLink"
+															},
+															"label": {
+																"$prop": "primaryLabel"
+															},
+															"appearance": "primary",
+															"when": {
+																"$prop": "primaryLabel"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "secondaryAction",
+															"link": {
+																"$prop": "secondaryLink"
+															},
+															"label": {
+																"$prop": "secondaryLabel"
+															},
+															"appearance": "secondary",
+															"when": {
+																"$prop": "secondaryLabel"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "routes",
+									"tag": "div",
+									"children": [
+										{
 											"kind": "text",
-											"id": "note",
+											"id": "routesLabel",
 											"tag": "p",
 											"text": {
-												"$prop": "note"
+												"$prop": "routesLabel"
 											},
 											"when": {
-												"$prop": "note"
+												"$prop": "routesLabel"
 											}
+										},
+										{
+											"kind": "element",
+											"id": "md-route-list",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-routes",
+													"list": "routes",
+													"children": [
+														{
+															"kind": "element",
+															"id": "route",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "routeLabel",
+																	"tag": "p",
+																	"text": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "routeText",
+																	"tag": "p",
+																	"text": {
+																		"$item": "text"
+																	},
+																	"when": {
+																		"$item": "text"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "routeLink",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "text",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
 										}
 									]
 								}
@@ -424,6 +629,101 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"background",
+				"color",
+				"border"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"border"
+			],
+			"list": "facts"
+		},
+		"factLabel": {
+			"nodeId": "factLabel",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"factValue": {
+			"nodeId": "factValue",
+			"label": "Fact value",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"color"
+			],
+			"list": "facts"
+		},
+		"routes": {
+			"nodeId": "routes",
+			"label": "Routes",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"routesLabel": {
+			"nodeId": "routesLabel",
+			"label": "Routes heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"route": {
+			"nodeId": "route",
+			"label": "Route",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"border"
+			],
+			"list": "routes"
+		},
+		"routeLabel": {
+			"nodeId": "routeLabel",
+			"label": "Route label",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"color"
+			],
+			"list": "routes"
+		},
+		"routeText": {
+			"nodeId": "routeText",
+			"label": "Route detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "routes"
+		},
+		"routeLink": {
+			"nodeId": "routeLink",
+			"label": "Route link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -440,6 +740,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"sand": {
+					"label": "Sand"
 				}
 			}
 		},
@@ -456,6 +759,28 @@
 				},
 				"sequence": {
 					"label": "Two pictures beside the title"
+				},
+				"panel-beside": {
+					"label": "Panel beside the picture"
+				},
+				"index": {
+					"label": "Routes as a rail beside the picture"
+				},
+				"sheet": {
+					"label": "Title strip over the picture, facts beside it"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "panorama",
+			"options": {
+				"panorama": {
+					"label": "Panorama (2:1)"
+				},
+				"wide": {
+					"label": "Wide strip (3:1)"
 				}
 			}
 		}
@@ -518,134 +843,353 @@
 					{
 						"tag": "div",
 						"classes": [
-							"hero__panel"
+							"hero__body"
 						],
-						"part": "panel",
-						"rules": {
-							"base": {
-								"background": {
-									"token": "color.surface"
-								},
-								"color": {
-									"token": "color.text"
-								}
-							},
-							"tone-muted": {
-								"background": {
-									"token": "color.surface-alt"
-								}
-							},
-							"tone-inverse": {
-								"background": {
-									"token": "color.inverse"
-								},
-								"color": {
-									"token": "color.on-inverse"
-								}
-							}
-						},
 						"children": [
 							{
 								"tag": "div",
 								"classes": [
-									"hero__title"
+									"hero__panel"
 								],
-								"children": [
-									{
-										"tag": "p",
-										"classes": [
-											"hero__eyebrow"
-										],
-										"part": "eyebrow",
-										"rules": {
-											"base": {
-												"textStyle": "text.eyebrow",
-												"color": {
-													"token": "color.brand"
-												}
-											},
-											"tone-inverse": {
-												"color": {
-													"token": "color.accent"
-												}
-											}
+								"part": "panel",
+								"rules": {
+									"base": {
+										"background": {
+											"token": "color.surface"
 										},
-										"text": {
-											"prop": "eyebrow"
+										"color": {
+											"token": "color.text"
 										}
 									},
-									{
-										"tag": "h1",
-										"classes": [
-											"hero__heading"
-										],
-										"part": "heading",
-										"rules": {
-											"base": {
-												"textStyle": "text.display"
-											},
-											"layout-sequence": {
-												"textStyle": "text.h1"
-											}
-										},
-										"text": {
-											"prop": "heading",
-											"tagProp": "headingLevel"
+									"tone-muted": {
+										"background": {
+											"token": "color.surface-alt"
 										}
+									},
+									"tone-inverse": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"tone-sand": {
+										"background": {
+											"token": "color.surface-alt"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"hero__title"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"hero__eyebrow"
+												],
+												"part": "eyebrow",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													},
+													"tone-sand": {
+														"color": {
+															"token": "color.text"
+														}
+													}
+												},
+												"text": {
+													"prop": "eyebrow"
+												}
+											},
+											{
+												"tag": "h1",
+												"classes": [
+													"hero__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.display"
+													},
+													"layout-sequence": {
+														"textStyle": "text.h1"
+													}
+												},
+												"text": {
+													"prop": "heading",
+													"tagProp": "headingLevel"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"hero__details"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"hero__lead"
+												],
+												"part": "lead",
+												"rules": {
+													"base": {
+														"textStyle": "text.lead",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													},
+													"tone-sand": {
+														"color": {
+															"token": "color.text"
+														}
+													}
+												},
+												"text": {
+													"prop": "lead"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"hero__note"
+												],
+												"part": "note",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													},
+													"tone-sand": {
+														"color": {
+															"token": "color.text"
+														}
+													}
+												},
+												"text": {
+													"prop": "note"
+												}
+											},
+											{
+												"tag": "dl",
+												"classes": [
+													"hero__facts"
+												],
+												"part": "facts",
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"hero__fact"
+														],
+														"part": "fact",
+														"each": "facts",
+														"children": [
+															{
+																"tag": "dt",
+																"classes": [
+																	"hero__fact-label"
+																],
+																"part": "factLabel",
+																"rules": {
+																	"base": {
+																		"color": {
+																			"token": "color.muted"
+																		}
+																	},
+																	"tone-sand": {
+																		"color": {
+																			"token": "color.text"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																},
+																"text": {
+																	"field": "label"
+																}
+															},
+															{
+																"tag": "dd",
+																"classes": [
+																	"hero__fact-value"
+																],
+																"part": "factValue",
+																"text": {
+																	"field": "value"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
 									}
 								]
 							},
 							{
 								"tag": "div",
 								"classes": [
-									"hero__details"
+									"hero__routes"
 								],
+								"part": "routes",
+								"rules": {
+									"base": {
+										"background": {
+											"token": "color.surface"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									},
+									"tone-muted": {
+										"background": {
+											"token": "color.surface-alt"
+										}
+									},
+									"tone-sand": {
+										"background": {
+											"token": "color.surface-alt"
+										}
+									},
+									"tone-inverse": {
+										"background": {
+											"token": "color.inverse"
+										},
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"layout-index@desktop": {
+										"background": "transparent",
+										"color": {
+											"token": "color.text"
+										}
+									}
+								},
 								"children": [
 									{
 										"tag": "p",
 										"classes": [
-											"hero__lead"
+											"hero__routes-label"
 										],
-										"part": "lead",
+										"part": "routesLabel",
 										"rules": {
 											"base": {
-												"textStyle": "text.lead",
 												"color": {
 													"token": "color.muted"
+												}
+											},
+											"tone-sand": {
+												"color": {
+													"token": "color.text"
 												}
 											},
 											"tone-inverse": {
 												"color": {
 													"token": "color.on-inverse"
 												}
+											},
+											"layout-index@desktop": {
+												"color": {
+													"token": "color.muted"
+												}
 											}
 										},
 										"text": {
-											"prop": "lead"
+											"prop": "routesLabel"
 										}
 									},
 									{
-										"tag": "p",
+										"tag": "ul",
 										"classes": [
-											"hero__note"
+											"hero__route-list"
 										],
-										"part": "note",
-										"rules": {
-											"base": {
-												"textStyle": "text.small",
-												"color": {
-													"token": "color.muted"
-												}
-											},
-											"tone-inverse": {
-												"color": {
-													"token": "color.on-inverse"
-												}
+										"children": [
+											{
+												"tag": "li",
+												"classes": [
+													"hero__route"
+												],
+												"part": "route",
+												"each": "routes",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"hero__route-label"
+														],
+														"part": "routeLabel",
+														"text": {
+															"field": "label"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"hero__route-text"
+														],
+														"part": "routeText",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-sand": {
+																"color": {
+																	"token": "color.text"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															},
+															"layout-index@desktop": {
+																"color": {
+																	"token": "color.muted"
+																}
+															}
+														},
+														"text": {
+															"field": "text"
+														}
+													}
+												]
 											}
-										},
-										"text": {
-											"prop": "note"
-										}
+										]
 									}
 								]
 							}

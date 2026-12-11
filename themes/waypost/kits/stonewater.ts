@@ -123,29 +123,23 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           eyebrow: 'A waterfront development of four home types',
           heading: 'Limestone homes by the water',
           headingLevel: 'h1',
-          lead: 'Apartments, a townhouse and a penthouse in three limestone and timber blocks above a waterfront promenade.',
+          lead: 'Apartments, a townhouse and a penthouse above a waterfront promenade.',
           image: sampleImage('sr-hero'),
           caption: RENDER,
           primaryLabel: 'See the homes',
           primaryLink: pageLink('homes'),
-          secondaryLabel: 'Enquire',
+          secondaryLabel: 'Request the brochure',
           secondaryLink: pageLink('book'),
-          note: 'Pictures of the building are illustrative renderings.'
-        }),
-        b.place(
-          'facts.band',
-          {
-            label: 'The development',
-            items: [
-              { id: 'a1', label: 'Home types', value: '4', icon: 'building-2' },
-              { id: 'a2', label: 'Sizes', value: '54 to 128 m²', icon: 'ruler' },
-              { id: 'a3', label: 'Stage', value: 'Under construction', icon: 'route' },
-              { id: 'a4', label: 'Prices', value: 'On request', icon: 'ticket' }
-            ],
-            note: 'Details may change as the scheme develops.'
-          },
-          { variant: { layout: 'overlap', tone: 'sand' } }
-        ),
+          note: 'Details may change as the scheme develops.',
+          factsLabel: 'The development',
+          facts: [
+            { id: 'a1', label: 'Stage', value: 'Under construction' },
+            { id: 'a2', label: 'Bedrooms', value: '1 to 3' },
+            { id: 'a3', label: 'Sizes', value: '54 to 128 m²' },
+            { id: 'a4', label: 'Prices', value: 'On request' }
+          ]
+        // A drawing sheet: the title strip on the limestone's sand, the rendering under it, the stage and sizes ruled beside it.
+        }, { variant: { layout: 'sheet', tone: 'sand' } }),
         // The scheme is told by its drawing, at the drawing's own ratio: the plan's thin lines are this kit's place cue.
         b.place('floorplan.sheet', {
           eyebrow: 'The scheme',

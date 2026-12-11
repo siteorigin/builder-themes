@@ -172,30 +172,28 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
     variation: 'city',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place('hero.panorama', {
-          eyebrow: 'Independent estate agents',
-          heading: 'Homes by the harbour and hill',
-          headingLevel: 'h1',
-          lead: 'We sell a small number of properties at a time, and know each of them well.',
-          image: sampleImage('hh-hero'),
-          primaryLabel: 'See the properties',
-          primaryLink: pageLink('properties'),
-          secondaryLabel: 'Book a viewing',
-          secondaryLink: pageLink('book'),
-          note: 'Guide prices are illustrative. A viewing request is not an offer.'
-        }),
+        // Streets stepping down to the quay: a wide strip of the harbour, the panel stepped onto its lower corner, and the
+        // two ways in (buying, selling) joined under it as the next step down.
         b.place(
-          'facts.band',
+          'hero.panorama',
           {
-            label: 'Where we work',
-            items: [
-              { id: 'a1', label: 'Areas', value: 'Harbour, Hill, Village', icon: 'map-pin' },
-              { id: 'a2', label: 'Agents', value: '2', icon: 'users' },
-              { id: 'a3', label: 'Viewings', value: 'By appointment', icon: 'calendar' }
-            ],
-            note: ''
+            eyebrow: 'Estate agents for the harbour, the hill and the village',
+            heading: 'Homes by the harbour and hill',
+            headingLevel: 'h1',
+            lead: 'We sell a few homes at a time.',
+            image: sampleImage('hh-hero'),
+            primaryLabel: '',
+            primaryLink: NONE,
+            secondaryLabel: '',
+            secondaryLink: NONE,
+            note: 'Guide prices are illustrative. A viewing request is not an offer.',
+            // The two ways in are the opening's actions: buyers to the properties, sellers to a valuation.
+            routes: [
+              { id: 'r1', label: 'Buying', text: 'Details, guide prices and floorplans where we have them.', linkLabel: 'See the properties', link: pageLink('properties') },
+              { id: 'r2', label: 'Selling', text: 'A visit and a written guide price, at no cost.', linkLabel: 'Ask for a valuation', link: pageLink('book') }
+            ]
           },
-          { variant: { layout: 'overlap', tone: 'sand' } }
+          { variant: { layout: 'panel-overlap', shape: 'wide' } }
         ),
         listFrom(
           b,
@@ -215,6 +213,30 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 'ar3', icon: 'house', image: sampleImage('hh-area-village'), group: '', title: 'Village', description: 'A green, a church and a stream, ten minutes inland.', linkLabel: '', link: NONE }
           ]
         }, { variant: { tone: 'muted' } }),
+        b.place('team.grid', {
+          eyebrow: 'The agents',
+          heading: 'Two agents, one office on the quay',
+          headingLevel: 'h2',
+          lead: 'You deal with the same person from the first viewing to completion, whether you are buying or selling.',
+          people: [
+            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen has sold homes on the quay and the hill since the office opened.', link: NONE },
+            { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes.', link: NONE }
+          ]
+        }),
+        b.place('content.steps', {
+          eyebrow: 'Selling with us',
+          heading: 'How a sale runs',
+          headingLevel: 'h2',
+          lead: 'Four steps, in order, from the first conversation to the keys.',
+          steps: [
+            { id: 's1', icon: 'phone', title: 'A conversation', description: 'We talk about your home and what you hope to do. There is no cost to ask.' },
+            { id: 's2', icon: 'ruler', title: 'A valuation', description: 'An agent visits, measures and gives you a written guide price with the reasons.' },
+            { id: 's3', icon: 'camera', title: 'Marketing', description: 'We photograph the home, draw the floorplan and agree the wording with you.' },
+            { id: 's4', icon: 'key', title: 'Viewings to completion', description: 'We show the home, pass on offers and stay with the sale until it completes.' }
+          ],
+          actionLabel: 'Ask for a valuation',
+          actionLink: pageLink('book')
+        }, { variant: { layout: 'split', tone: 'muted' } }),
         b.place('booking.panel', {
           eyebrow: 'Viewings',
           heading: 'Book a viewing',
@@ -278,7 +300,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           lead: '',
           people: [
             { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen has sold homes on the quay and the hill since the office opened.', link: NONE },
-            { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and lettings', bio: 'Callum looks after the village and handles valuations for new sellers.', link: NONE }
+            { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes.', link: NONE }
           ]
         })
       ]),

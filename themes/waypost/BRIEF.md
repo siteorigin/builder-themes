@@ -55,8 +55,13 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
 
 - `shell`: an opaque header with a brand cell, a bar under the current page and one full-height action that stays beside
   the menu on phones; a dark footer whose columns hang from one rule.
-- `hero`: `hero.panorama`, a 2:1 panorama with a solid title panel overlapping its lower corner (never text on the
-  photograph), with `panel-overlap`, `panel-below` and `sequence` layouts; `hero.centered` is a start-aligned type-led
+- `hero`: `hero.panorama`, a panorama with a solid title panel (never text on the photograph) that can carry the facts
+  that decide a visit and a few labelled routes in, so each kit's first screen answers where, what, whether it fits and
+  what to do. Six layouts, one per kind of opening: `panel-overlap` (the panel stepped over the picture's lower corner),
+  `panel-below` (a strip under a long low picture), `panel-beside` (the picture beside a one-column panel of facts),
+  `index` (the routes as a rail beside the picture), `sheet` (a title strip over the picture with the facts ruled
+  beside it, as on a drawing sheet) and `sequence` (two pictures); a `wide` shape (3:1 on a desktop) and a `sand`
+  tone. `hero.centered` is a start-aligned type-led
   opening; `hero.split` hangs copy from a rule beside a picture that runs to the page edge; `hero.screenshot` is a
   ruled introduction over a hairline plate.
 - `intro`: a ruled compact title, lead in a side rail from 1024 px.
@@ -197,6 +202,12 @@ Place cues, in one sentence each: Alder House, the long low roofline of the hous
 Cottage, the horizon of the bay, with the teal of the cottage door as the theme's action colour; Open Trail, the path
 is the itinerary's continuous rail; Harbour & Hill, streets stepping down to the quay are the stepped overlap of title
 panel and picture; Stonewater, the limestone façade is the sand surface and the thin drawn lines of the plans.
+
+Each kit's home opens with its own hero layout, so the five first screens (the catalogue covers) are five
+compositions: Alder House `panel-below` + `wide` with rooms and check-in times joined under the title; Seaward Cottage
+`panel-beside` with sleeps, bedrooms, bathrooms and dogs before the enquiry; Open Trail `index` + `wide` with the five
+days out as a rail; Harbour & Hill `panel-overlap` + `wide` whose two routes, buying and selling, are its actions;
+Stonewater `sheet` on sand with the stage, bedrooms, sizes and prices ruled beside the labelled rendering.
 
 ## Plain on purpose
 

@@ -450,5 +450,381 @@
 				}
 			}
 		]
+	},
+	"beside-facts": {
+		"props": {
+			"eyebrow": "A holiday cottage above a pebble bay",
+			"heading": "Wake to the sound of the sea",
+			"lead": "A whitewashed stone cottage for up to five, a short walk from the beach.",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "An enquiry is not a reservation.",
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "A whitewashed cottage with a teal door above a pebble bay"
+			},
+			"factsLabel": "The cottage at a glance",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside"
+		}
+	},
+	"beside-no-image-long-facts": {
+		"props": {
+			"eyebrow": "A holiday cottage",
+			"heading": "A small cottage with a long name above the bay",
+			"lead": "",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "Five, or six with the cot in the attic"
+				},
+				{
+					"id": "f2",
+					"label": "Dogs",
+					"value": "Two, by arrangement with the owner"
+				},
+				{
+					"id": "f3",
+					"label": "Parking",
+					"value": "One car on the lane"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside",
+			"tone": "muted"
+		}
+	},
+	"index-routes": {
+		"props": {
+			"eyebrow": "Walks, paddles and rides in small groups",
+			"heading": "Guided days on the coast",
+			"lead": "A local guide, a small group and a written plan for the day.",
+			"primaryLabel": "See the tours",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"secondaryLabel": "Ask about dates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "An enquiry is not a booking.",
+			"image": {
+				"assetId": "@media:ot-hero",
+				"alt": "Walkers on a cliff path above the sea"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Group size",
+					"value": "10 or fewer"
+				},
+				{
+					"id": "f2",
+					"label": "Length",
+					"value": "3 to 7 hours"
+				}
+			],
+			"routesLabel": "Five days out",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Headland Walk",
+					"text": "Coast walk · 6 hours · moderate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Estuary Paddle",
+					"text": "Sea kayak · 4 hours · easy",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"label": "Ridge Day",
+					"text": "Hill walk · 7 hours · brisk",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"shape": "wide"
+		}
+	},
+	"index-no-routes": {
+		"props": {
+			"eyebrow": "Guided days",
+			"heading": "Guided days on the coast",
+			"lead": "A local guide and a small group.",
+			"primaryLabel": "See the tours",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"image": {
+				"assetId": "@media:ot-hero",
+				"alt": "Walkers on a cliff path above the sea"
+			},
+			"routes": []
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"overlap-routes": {
+		"props": {
+			"eyebrow": "Estate agents for the harbour, the hill and the village",
+			"heading": "Homes by the harbour and hill",
+			"lead": "We sell a small number of homes at a time.",
+			"note": "Guide prices are illustrative. A viewing request is not an offer.",
+			"image": {
+				"assetId": "@media:hh-hero",
+				"alt": "Stone cottages stepping down to a harbour"
+			},
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Buying",
+					"text": "Each home with its guide price, facts and floorplan.",
+					"linkLabel": "See the properties",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/properties"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Selling",
+					"text": "A visit and a written guide price, at no cost.",
+					"linkLabel": "Ask for a valuation",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-overlap",
+			"shape": "wide"
+		}
+	},
+	"below-wide-facts": {
+		"props": {
+			"eyebrow": "A country-house hotel in the river valley",
+			"heading": "A quiet house beside the river",
+			"lead": "A walled garden, a wood stove and breakfast at a long oak table.",
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "A long stone house beside a river at dusk"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Rooms",
+					"value": "14"
+				},
+				{
+					"id": "f2",
+					"label": "Check-in",
+					"value": "From 3pm"
+				},
+				{
+					"id": "f3",
+					"label": "Check-out",
+					"value": "By 11am"
+				},
+				{
+					"id": "f4",
+					"label": "Setting",
+					"value": "River valley"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-below",
+			"shape": "wide"
+		}
+	},
+	"sheet-sand": {
+		"props": {
+			"eyebrow": "A waterfront development of four home types",
+			"heading": "Limestone homes by the water",
+			"lead": "Apartments, a townhouse and a penthouse in three limestone and timber blocks.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"note": "Details may change as the scheme develops.",
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Illustrative rendering of three limestone blocks above a promenade"
+			},
+			"caption": "Illustrative rendering",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Stage",
+					"value": "Under construction"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "1 to 3"
+				},
+				{
+					"id": "f3",
+					"label": "Sizes",
+					"value": "54 to 128 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Prices",
+					"value": "On request"
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "sand"
+		}
+	},
+	"sheet-no-image": {
+		"props": {
+			"eyebrow": "New homes",
+			"heading": "Limestone homes by the water",
+			"lead": "Four types of home above a promenade.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "Illustrative rendering",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Stage",
+					"value": "Under construction"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "1 to 3"
+				},
+				{
+					"id": "f3",
+					"label": "Sizes",
+					"value": "54 to 128 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Prices",
+					"value": "On request"
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "sand"
+		}
+	},
+	"sheet-no-facts": {
+		"props": {
+			"eyebrow": "New homes",
+			"heading": "Limestone homes by the water",
+			"lead": "Four types of home above a promenade.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes"
+			},
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Illustrative rendering of three limestone blocks"
+			},
+			"caption": "Illustrative rendering",
+			"facts": []
+		},
+		"variants": {
+			"layout": "sheet"
+		}
 	}
 }
