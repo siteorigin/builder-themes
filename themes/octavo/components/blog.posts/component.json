@@ -117,6 +117,15 @@
 			"description": "The most entries shown, newest first.",
 			"group": "Entries shown"
 		},
+		"skip": {
+			"type": "number",
+			"label": "Leave out the newest",
+			"default": 0,
+			"min": 0,
+			"max": 6,
+			"description": "How many of the newest entries to leave out, for a list under a section that already features them. They are left out of the number shown, so raise it by the same amount.",
+			"group": "Entries shown"
+		},
 		"columns": {
 			"type": "enum",
 			"label": "Columns",

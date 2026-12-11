@@ -49,8 +49,8 @@ export const OCTAVO_TOKENS: TokenDef[] = [
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.1875rem, 1.12rem + 0.3vw, 1.35rem)', lineHeight: '1.28', weight: 650, tracking: '-0.012em' } },
   // A subheading inside text: a step above the text around it, in the sans family so it restores scanning structure.
   { id: 'text.h4', label: 'Heading 4', group: 'text', value: { family: display, size: '1em', lineHeight: '1.3', weight: 650, tracking: '-0.005em', transform: 'none' } },
-  { id: 'text.lead', label: 'Deck', group: 'text', value: { family: body, size: 'clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem)', lineHeight: '1.5', weight: 400, tracking: '0em' } },
-  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.1875rem', lineHeight: '1.7', weight: 400, tracking: '0em' } },
+  { id: 'text.lead', label: 'Deck', group: 'text', value: { family: body, size: 'clamp(1.1875rem, 1.1rem + 0.4vw, 1.3rem)', lineHeight: '1.5', weight: 400, tracking: '0em' } },
+  { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: 'clamp(1.0625rem, 0.98rem + 0.42vw, 1.1875rem)', lineHeight: '1.7', weight: 400, tracking: '0em' } },
   { id: 'text.small', label: 'Metadata', group: 'text', value: { family: display, size: '0.9rem', lineHeight: '1.5', weight: 400, tracking: '0.002em' } },
   { id: 'text.eyebrow', label: 'Kicker', group: 'text', value: { family: display, size: '0.75rem', lineHeight: '1.35', weight: 650, tracking: '0.09em', transform: 'uppercase' } },
   { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.2rem, 1.7rem + 1.8vw, 3rem)', lineHeight: '1', weight: 700, tracking: '-0.03em' } },

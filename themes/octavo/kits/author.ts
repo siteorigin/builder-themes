@@ -27,7 +27,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('book.feature', {
-          eyebrow: 'New novel',
+          eyebrow: 'A new novel by Mara Linden',
           heading: 'The Salt Ledger',
           subtitle: 'A quiet novel about a family that keeps the tide tables for a small harbour, and the winter one of them stops.',
           cover: sampleImage('cover-salt-ledger', 'Cover of The Salt Ledger: a tidal flat with a small red boat'),
@@ -35,17 +35,16 @@ export const AUTHOR_KIT: SiteKit = siteKit(
             { id: 'f1', label: 'Format', value: 'Novel' },
             { id: 'f2', label: 'Pages', value: '288' },
             { id: 'f3', label: 'Imprint', value: 'Fictional Press (sample)' },
-            { id: 'f4', label: 'Published', value: '12 March 2026' }
+            { id: 'f4', label: 'Published', value: 'March 12, 2026' }
           ],
           body: [
-            'For four generations the Aldous family has written the tide tables for a harbour too small to appear on most maps. Every autumn the new year’s figures are copied out by hand into a ledger bound in salt-stained cloth.',
-            'When the ledger’s keeper, Ines, leaves a single column blank, her brother and daughter must decide whether to fill it in, and what the harbour will do if they do not.'
+            'When the keeper of a harbour’s tide tables leaves a single column blank, her brother and daughter must decide whether to fill it in, and what the harbour will do if they do not.'
           ],
           retailers: [],
-          actionLabel: 'About the book',
+          actionLabel: 'See all the books',
           actionLink: collectionLink('books')
         }),
-        b.place('blog.posts', { collection: '@collection:books', heading: 'The books', eyebrow: '', count: 3, showExcerpt: true, showDate: true }, { variant: { layout: 'ledger', tone: 'muted' } }),
+        b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', count: 3, skip: 1, showExcerpt: true, showDate: true }, { variant: { layout: 'ledger', tone: 'muted' } }),
         b.place('content.text', {
           eyebrow: 'An excerpt',
           heading: 'From The Salt Ledger',
@@ -63,13 +62,13 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           credit: '',
           body: ['Mara Linden writes novels and essays about small places and the people who keep them going. She lives near the sea and writes in the mornings.', 'This is a short sample biography for a fictional author.'],
           points: [],
-          actionLabel: 'More about Mara',
-          actionLink: pageLink('about')
+          linkLabel: 'More about Mara',
+          link: pageLink('about')
         }, { variant: { layout: 'media-end', tone: 'muted' } }),
         b.place('content.schedule', {
           eyebrow: 'Readings and talks',
           heading: 'Appearances',
-          lead: 'Two example entries: replace them with real events.',
+          lead: 'Readings, talks and festivals. The two below are sample events.',
           items: [
             { id: 'e1', day: '', date: '2027-02-18', time: '', title: 'An evening of readings (example event)', details: 'A reading and a conversation.', place: 'The Reading Room, Fictional City', status: 'upcoming', linkLabel: '', link: { type: 'none', target: '' } },
             { id: 'e2', day: '', date: '2026-06-02', time: '', title: 'A morning talk on writing small (example event)', details: 'A past appearance, kept to show how earlier events read.', place: 'Harbour Library, Fictional City', status: 'past', linkLabel: '', link: { type: 'none', target: '' } }
@@ -98,7 +97,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
     collections: AUTHOR_COLLECTIONS
   },
   {
-    header: (b) => masthead(b, { links: [navLink('n1', 'Books', collectionLink('books')), navLink('n2', 'About', pageLink('about')), navLink('n3', 'Events', collectionLink('events')), navLink('n4', 'Journal', collectionLink('journal')), navLink('n5', 'Contact', pageLink('contact'))], ctaLabel: 'View the book', ctaLink: collectionLink('books') }),
+    header: (b) => masthead(b, { links: [navLink('n1', 'Books', collectionLink('books')), navLink('n2', 'About', pageLink('about')), navLink('n3', 'Events', collectionLink('events')), navLink('n4', 'Journal', collectionLink('journal')), navLink('n5', 'Contact', pageLink('contact'))] }),
     footer: (b) => colophon(b, { tagline: 'Novels and essays by Mara Linden. A fictional author for this sample kit.', linksHeading: 'Explore', links2Heading: '', links: [
       { id: 'f1', label: 'Books', link: collectionLink('books'), column: '1' },
       { id: 'f2', label: 'Events', link: collectionLink('events'), column: '1' },

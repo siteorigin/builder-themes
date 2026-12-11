@@ -2,7 +2,7 @@
 	"componentId": "edition.preview",
 	"contractVersion": 1,
 	"name": "Edition preview",
-	"description": "A framed sample edition of a newsletter: a masthead line with the issue and date, the headline, a deck and an excerpt set in the reading serif, fading out into a link to the full edition. Use it on a newsletter's home or subscribe page to show what a subscriber gets before asking for an address.",
+	"description": "A framed sample edition of a newsletter: a masthead line with the issue and date, the headline, a deck and an excerpt set in the reading serif, then a link to the full edition. Use it on a newsletter's home or subscribe page to show what a subscriber gets before asking for an address.",
 	"category": "content",
 	"tags": [
 		"newsletter",
@@ -123,7 +123,7 @@
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true,
-			"description": "The start of the edition. It fades out into the link to the full edition when there is one."
+			"description": "The start of the edition, ending on a whole sentence; the link to the full edition follows it."
 		},
 		"actionLabel": {
 			"type": "string",

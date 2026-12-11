@@ -28,7 +28,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
       {
         title: 'How to read a lease in ten minutes',
         terms: { categories: ['everyday-tools'] },
-        publishedAt: '2026-12-05',
+        publishedAt: '2026-12-04',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'Six clauses to find first, three questions to ask about each, and the one you should never sign unread.',
@@ -50,7 +50,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
       {
         title: 'The one-page budget that survives a bad month',
         terms: { categories: ['small-money'] },
-        publishedAt: '2026-11-28',
+        publishedAt: '2026-11-27',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'Three buckets, one line for surprises and a rule for what to cut first.',
@@ -64,7 +64,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
       {
         title: 'A short list of tools I would buy again',
         terms: { categories: ['everyday-tools'] },
-        publishedAt: '2026-11-21',
+        publishedAt: '2026-11-20',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'Six small things that have earned their drawer space, and one I would not.',
@@ -82,7 +82,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
       {
         title: 'What to ask before you sign anything with a renewal date',
         terms: { categories: ['small-money'] },
-        publishedAt: '2026-11-14',
+        publishedAt: '2026-11-13',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'Subscriptions, warranties, memberships. One question about the date, and one about the exit.',
@@ -95,7 +95,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
       {
         title: 'Labelling things for a future you who has forgotten',
         terms: { categories: ['everyday-tools'] },
-        publishedAt: '2026-11-07',
+        publishedAt: '2026-11-06',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'A label should say what it is, when you made it and what to do next.',
@@ -108,7 +108,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
       {
         title: 'The week I stopped renewing things by default',
         terms: { categories: ['small-money'] },
-        publishedAt: '2026-10-31',
+        publishedAt: '2026-10-30',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
         excerpt: 'A seven-day experiment, five cancellations and one mistake worth reporting.',

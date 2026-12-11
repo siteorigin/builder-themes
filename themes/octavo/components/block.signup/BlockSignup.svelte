@@ -533,21 +533,22 @@
 
 <style>
 	/*
-	 * A ruled panel: a rule across the top, a lighter one under, the page's own ground between them. The soft and dark
-	 * tones fill it and keep the rules, so it never becomes a card. --so-form-edge is the colour of a field's edge, at
-	 * least 3:1 against the ground it sits on.
+	 * A ruled panel: one rule across the top, the page's own ground under it, and nothing closing it off, so the footer's
+	 * own rule is never doubled. The soft and dark tones fill it instead, so it never becomes a card. --so-form-edge is
+	 * the colour of a field's edge, at least 3:1 against the ground it sits on.
 	 */
 	.so-form {
 		--so-form-edge: var(--so-color-muted);
+		container: so-signup / inline-size;
 		padding-block: var(--so-space-lg);
 		padding-inline: 0;
 		border-block-start: 1px solid currentColor;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	.so-form:where(.so-form--tone-muted) {
 		--so-form-edge: var(--so-color-muted);
+		border-block-start: 0;
 		padding-block: var(--so-space-xl);
 		padding-inline: var(--so-space-xl);
 		background-color: var(--so-color-surface-alt);
@@ -555,6 +556,7 @@
 	}
 	.so-form:where(.so-form--tone-inverse) {
 		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 64%, transparent);
+		border-block-start: 0;
 		padding-block: var(--so-space-xl);
 		padding-inline: var(--so-space-xl);
 		background-color: var(--so-color-inverse);
@@ -802,11 +804,16 @@
 			grid-column: 1 / -1;
 			grid-row: 1;
 		}
+		/* The field and the button share one edge: the button's. A field in use or to put right shows its own again. */
 		:where(.so-form__form--row) .so-form__control {
 			grid-column: 1;
 			grid-row: 2;
+			border-inline-end-width: 0;
 			border-start-end-radius: 0;
 			border-end-end-radius: 0;
+		}
+		:where(.so-form__form--row) .so-form__control:where(:focus-visible, [aria-invalid='true']) {
+			border-inline-end-width: 1px;
 		}
 		:where(.so-form__form--row) .so-form__control:where(:focus-visible) {
 			position: relative;
@@ -831,6 +838,55 @@
 		:where(.so-form__form--row) > :global(.so-form__privacy) {
 			grid-column: 1 / -1;
 			margin-block-start: var(--so-space-xs);
+		}
+	}
+
+	/*
+	 * A form that cannot send yet (no service connected) says so before it asks for anything: its notice moves above the
+	 * fields, and the fields take a dashed edge, so nothing looks ready to type into before the reader knows why.
+	 */
+	.so-form__inner:where(:has(.so-form__status--setup:not(:empty))) > .so-form__intro {
+		order: -2;
+	}
+	.so-form__inner:where(:has(.so-form__status--setup:not(:empty))) > .so-form__messages {
+		order: -1;
+	}
+	:where(.so-form__inner:has(.so-form__status--setup:not(:empty))) .so-form__control {
+		border-style: dashed;
+		background-color: transparent;
+	}
+
+	/*
+	 * Wide: the invitation and the form side by side, the form and what it says of itself (the not-connected notice
+	 * among them) together in the second column, sitting on the intro's last line, so neither half is left stranded.
+	 */
+	@container so-signup (min-width: 52rem) {
+		.so-form__inner:where(:has(> .so-form__intro)) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			column-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-sm);
+			align-items: end;
+		}
+		:where(.so-form__inner) > .so-form__intro {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			align-self: start;
+		}
+		:where(.so-form__inner:has(> .so-form__intro)) > .so-form__form {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		:where(.so-form__inner:has(> .so-form__intro)) > .so-form__messages {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		:where(.so-form__inner:has(> .so-form__intro):has(.so-form__status--setup:not(:empty))) > .so-form__messages {
+			grid-row: 1;
+			align-self: end;
+		}
+		:where(.so-form__inner:has(> .so-form__intro):has(.so-form__status--setup:not(:empty))) > .so-form__form {
+			grid-row: 2;
 		}
 	}
 </style>

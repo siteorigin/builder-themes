@@ -34,19 +34,17 @@ export const PODCAST_KIT: SiteKit = siteKit(
     siteDescription: '{siteName}: conversations about how people keep their notes.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place('hero.centered', {
+        // The show's premise heads its newest episode: one opening section, the episode its largest headline.
+        b.place('blog.featured', {
+          collection: '@collection:episodes',
           eyebrow: 'A podcast',
           heading: 'Conversations about how people keep their notes',
-          lead: 'Each episode, one guest opens a notebook, a drawer or a folder and talks us through it. Show notes and a transcript come with every episode.',
-          primaryLabel: 'Browse the episodes',
-          primaryLink: collectionLink('episodes'),
-          secondaryLabel: 'How to listen',
-          secondaryLink: pageLink('listen'),
-          note: ''
-        }, { variant: { layout: 'start' } }),
+          headingLevel: 'h1',
+          lead: 'Each episode, one guest opens a notebook, a drawer or a folder and talks us through it. This is the newest.',
+          readMoreLabel: 'Read the episode notes'
+        }, { variant: { layout: 'image-left' } }),
         b.place('nav.topics', { label: 'Browse by topic', links: topics, allLabel: 'All episodes', allLink: collectionLink('episodes') }),
-        b.place('blog.featured', { collection: '@collection:episodes', eyebrow: '', heading: 'The latest episode' }, { variant: { layout: 'image-left' } }),
-        b.place('blog.posts', { collection: '@collection:episodes', heading: 'Selected episodes', eyebrow: '', count: 4 }, { variant: { layout: 'rows', tone: 'muted' } }),
+        b.place('blog.posts', { collection: '@collection:episodes', heading: 'Earlier episodes', eyebrow: '', count: 5, skip: 1, showAuthor: false }, { variant: { layout: 'rows', tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'Your host',
           heading: 'Ellis Marlow',
@@ -55,13 +53,13 @@ export const PODCAST_KIT: SiteKit = siteKit(
           credit: '',
           body: ['Ellis Marlow hosts The Open Notebook from a corner of a spare room. He asks every guest the same first question: what is the first thing you write in a new notebook?', 'This is a short sample host profile for a fictional show.'],
           points: [],
-          actionLabel: 'About the show',
-          actionLink: pageLink('about')
+          linkLabel: 'About the show',
+          link: pageLink('about')
         }, { variant: { layout: 'media-end' } }),
         b.place('content.text', {
           eyebrow: 'Listen',
-          heading: 'Where to listen',
-          body: ['Every episode has its own page with show notes and, for most, a transcript. Links to listening platforms will appear here when the show’s owner adds them.'],
+          heading: 'Where new episodes appear',
+          body: ['Each new episode goes out on the show’s feed, and the Listen page has its address. Every episode also has a page of its own here, with its notes and a transcript where there is one.', '[Find the feed on the Listen page](/listen/)'],
         }, { variant: { tone: 'muted' } }),
         signupSection(b, { eyebrow: 'Newsletter', heading: 'A note when an episode is out', lead: 'One short email per episode, with its notes. Nothing else.', ...signup })
       ]),
@@ -89,7 +87,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
     collections: PODCAST_COLLECTIONS
   },
   {
-    header: (b) => masthead(b, { links: [navLink('n1', 'Episodes', collectionLink('episodes')), navLink('n2', 'Guests', collectionLink('guests')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Contact', pageLink('contact'))], ctaLabel: 'Listen', ctaLink: pageLink('listen') }),
+    header: (b) => masthead(b, { links: [navLink('n1', 'Episodes', collectionLink('episodes')), navLink('n2', 'Guests', collectionLink('guests')), navLink('n3', 'About', pageLink('about')), navLink('n4', 'Contact', pageLink('contact'))], ctaLabel: 'Follow the show', ctaLink: pageLink('listen') }),
     footer: (b) => colophon(b, { tagline: 'Conversations about how people keep their notes. A fictional show for this sample kit.', linksHeading: 'The show', links2Heading: '', links: [
       { id: 'f1', label: 'Episodes', link: collectionLink('episodes'), column: '1' },
       { id: 'f2', label: 'Guests', link: collectionLink('guests'), column: '1' },

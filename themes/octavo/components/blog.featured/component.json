@@ -104,6 +104,12 @@
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
 			"group": "Entries shown"
 		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Read more wording",
+			"default": "",
+			"description": "A short cue under the byline, such as Show notes and transcript. Left empty, none is shown."
+		},
 		"items": {
 			"type": "list",
 			"label": "Featured entry",

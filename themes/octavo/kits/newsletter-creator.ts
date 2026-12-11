@@ -30,29 +30,42 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('hero.centered', {
-          eyebrow: 'A weekly note',
+          eyebrow: 'Everyday tools and small money',
           heading: 'Three small, useful things, every Friday',
-          lead: 'One short email a week about everyday tools and small money. Read a whole edition below, and decide whether it is for you.',
-          primaryLabel: 'Subscribe',
+          lead: 'One short email a week. The start of a recent edition, on reading a lease, is just below: read it and decide whether it is for you.',
+          primaryLabel: '',
           primaryLink: pageLink('subscribe'),
           secondaryLabel: 'Read the archive',
           secondaryLink: collectionLink('editions'),
-          note: 'Free. Sent on Fridays. Leave whenever you like.'
+          note: 'Written by Iris Vane. Free, and you can leave whenever you like.'
         }, { variant: { layout: 'start' } }),
         b.place('edition.preview', {
           eyebrow: 'A sample edition',
           issue: 'No. 31',
-          date: '5 December 2026',
+          date: 'December 4, 2026',
           heading: 'How to read a lease in ten minutes',
           lead: 'Six clauses to find first, three questions to ask about each, and the one you should never sign unread.',
+          // The edition's own opening, ending on its complete first list.
           body: [
-            'A lease is long because it has to be, not because every line matters equally. Most of what you need is in six places.',
-            'Find the rent and how it can change. Find what counts as damage and what counts as wear. Find the notice each side must give.'
+            { type: 'p', spans: [{ text: 'A lease is long because it has to be, not because every line matters equally. Most of what you need is in six places.' }] },
+            { type: 'h3', spans: [{ text: 'The six clauses to find first' }] },
+            {
+              type: 'ul',
+              items: [
+                [{ text: 'How much, when and by what method the rent is paid.' }],
+                [{ text: 'How and when the rent can change.' }],
+                [{ text: 'What counts as damage and what counts as wear.' }],
+                [{ text: 'How much notice either side must give.' }],
+                [{ text: 'Who fixes what, and how quickly.' }],
+                [{ text: 'What happens to the deposit, and by when.' }]
+              ]
+            }
           ],
-          actionLabel: 'Read the full edition',
+          actionLabel: 'Read it in the archive',
           actionLink: collectionLink('editions')
         }, { variant: { tone: 'muted' } }),
-        b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 3, showExcerpt: true }, { variant: { layout: 'ledger' } }),
+        signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week. It contains three short items and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'inverse'),
+        b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 4, skip: 1, showExcerpt: true, showAuthor: false }, { variant: { layout: 'ledger' } }),
         b.place('content.text', {
           eyebrow: 'Who writes it',
           heading: 'Iris Vane',
@@ -61,7 +74,6 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
             'She replies to every message that has a question in it.'
           ]
         }),
-        signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week. It contains three short items and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'inverse')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is, and who writes it.' }, (b) => [
         b.place('intro.page', { eyebrow: 'About', heading: 'A short weekly note', lead: 'What it is, how it is made and how to leave.' }),

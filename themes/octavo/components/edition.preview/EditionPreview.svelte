@@ -3,8 +3,10 @@
 	 * Edition preview: a newsletter shows itself before it asks for an address. The strong move is the specimen sheet: a
 	 * paper-white page framed by a 1px rule on the section's ground, a masthead line across its top (the kicker at the
 	 * start, the issue and its date in small tabular figures at the end), then the headline, the deck and an excerpt set
-	 * in the reading serif at the reading measure. When the edition has somewhere to go, the excerpt fades out into the
-	 * link to the full edition. Every part is optional, so a short specimen (a headline and a deck) is as complete.
+	 * in the reading serif at the reading measure, then the link to the full edition. The excerpt ends on a whole
+	 * sentence at full contrast rather than fading out: a fade drops its last lines below a readable contrast, and the
+	 * frame and the issue line already say that this is a specimen. Every part is optional, so a short specimen (a
+	 * headline and a deck) is as complete.
 	 *
 	 * The date is shown as written: this is a label for an edition, not a calendar value.
 	 */
@@ -31,8 +33,6 @@
 	} = $props();
 
 	const masthead = $derived(has(eyebrow) || has(issue) || has(date));
-	// The excerpt fades into the link to the full edition, so it fades only where there is one.
-	const fades = $derived(has(body) && has(actionLabel));
 </script>
 
 <section class={['edition', 'so-section', `edition--tone-${variant_tone}`, so_o?.root, className]} id={so_id}>
@@ -54,7 +54,7 @@
 			{/if}
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['edition__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if has(body)}
-				<div class={['edition__excerpt', fades && 'edition__excerpt--fade']}>
+				<div class="edition__excerpt">
 					<SoRichText data-so-text={so_text?.('body')} value={body} class={['edition__body', so_o?.body]} />
 				</div>
 			{/if}
@@ -169,14 +169,10 @@
 		color: var(--so-color-text);
 	}
 
-	/* The excerpt, at the reading measure; faded out at its foot when the link to the full edition follows it. */
+	/* The excerpt, at the reading measure. */
 	.edition__excerpt {
 		width: 100%;
 		max-width: 36em;
-	}
-	.edition__excerpt--fade {
-		-webkit-mask-image: linear-gradient(to bottom, black max(0%, calc(100% - 5rem)), transparent);
-		mask-image: linear-gradient(to bottom, black max(0%, calc(100% - 5rem)), transparent);
 	}
 	/* The text is SoRichText's element, so it is reached through :global() from the excerpt that holds it. */
 	:where(.edition__excerpt) :global(.edition__body) {

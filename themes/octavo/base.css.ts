@@ -167,7 +167,7 @@ ${SURFACES}
 .so-rich h2 { font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); font-weight: var(--so-text-h2-weight); letter-spacing: var(--so-text-h2-tracking); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
-.so-rich blockquote { padding-inline-start: 1.25em; border-inline-start: 1px solid color-mix(in srgb, currentColor 40%, transparent); font-style: italic; }
+.so-rich blockquote { padding-inline-start: 1.25em; border-inline-start: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
 .so-rich blockquote > * + * { margin-top: 0.75em; }
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
@@ -298,6 +298,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
+/* A button that cannot be used yet (a signup with no form service) says so: no fill, a quiet edge, the text colour
+   around it, and no hover or press, because no click lands. */
+button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: inherit; border-color: color-mix(in srgb, currentColor 55%, transparent); }
+button.so-btn:disabled:active { transform: none; }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
    colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
@@ -443,6 +447,24 @@ ${ALL_PANELS()}
 .so-tablist > .so-plain-link[role='tab']:active::after { border-color: color-mix(in srgb, currentColor 40%, transparent); transition-duration: 80ms; }
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true'] { color: inherit; text-decoration: none; }
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true']::after { border-color: var(--so-surface-ink, var(--so-color-brand)); }
+
+/* A collection's archive, in the list layouts: rows that scan like the front page's. The topic, title and byline sit
+   together (the whole row is the title's link, so neither the topic nor the title needs a row of its own to hit), the
+   summary is the compact one the story lists use, and in Image left or Image right the picture is a thumbnail beside
+   the text rather than half the row. The Builder draws these rows with scoped styles, so the selectors carry the
+   archive's own classes for weight. */
+/* One gap each side of the rule between rows, and rows no wider than a summary, a gutter and a thumbnail, so the picture
+   sits by its story rather than at the far edge of the page. */
+.so-archive ul.so-archive__list { gap: var(--so-space-lg); max-inline-size: 52rem; }
+.so-archive .so-archive__list > li + li { padding-block-start: var(--so-space-lg); }
+.so-archive__list .so-archive__card .so-archive__text { gap: var(--so-space-xs); }
+.so-archive__list .so-archive__card .so-archive__category a { min-height: 1.5rem; }
+.so-archive__list .so-archive__card .so-archive__title a { min-height: 0; }
+.so-archive__list .so-archive__card .so-archive__excerpt { max-inline-size: 38em; font-size: calc(var(--so-text-body-size) * 0.9); line-height: 1.5; }
+@media (min-width: 768px) {
+  .so-archive__list .so-archive__card.so-archive__card--side { grid-template-columns: clamp(8.5rem, 22%, 12rem) minmax(0, 1fr); gap: var(--so-space-lg); }
+  .so-archive__list .so-archive__card--side.so-archive__card--flip { grid-template-columns: minmax(0, 1fr) clamp(8.5rem, 22%, 12rem); }
+}
 .so-tablist > .so-plain-link[role='tab'][aria-selected='true']:active::after { border-color: var(--so-surface-ink-hover, var(--so-color-brand-strong)); }
 .so-tablist > .so-plain-link[role='tab']:focus-visible { outline-offset: -4px; }
 /* With forced colours every bar and fill takes the same system colour, so the chosen tab and the choice that is on

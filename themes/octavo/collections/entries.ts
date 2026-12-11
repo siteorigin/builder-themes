@@ -28,8 +28,8 @@ export const ARTICLE_LAYOUT = collectionLayout(
       }),
       figure(b),
       reading(b, 'More by'),
-      related(b, 'More stories'),
-      neighbours(b)
+      neighbours(b),
+      related(b, 'More stories')
     ])
   ]
 );
@@ -38,7 +38,7 @@ export const EPISODE_LAYOUT = collectionLayout(
   {
     id: 'episode',
     name: 'Episode',
-    description: 'A header with the topic, title, summary, date and length, the episode artwork, the show notes and transcript in one reading column, the guests as links, and more episodes.',
+    description: 'A header with the episode artwork as a small square beside the topic, title, summary, date and length, then the show notes and transcript in one reading column, the guests as links, and more episodes.',
     tags: ['podcast', 'episode', 'show notes', 'transcript', 'audio'],
     target: 'entry',
     kind: 'editorial'
@@ -51,12 +51,12 @@ export const EPISODE_LAYOUT = collectionLayout(
           { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
           { id: 'length', field: 'field.length', name: 'Length' },
           { id: 'number', field: 'field.number', name: 'Episode number' }
-        ]
+        ],
+        figure: { field: 'featuredImage', shape: 'square' }
       }),
-      figure(b),
       reading(b, 'With'),
-      related(b, 'More episodes'),
-      neighbours(b)
+      neighbours(b),
+      related(b, 'More episodes', 'rows', 3, false)
     ])
   ]
 );
@@ -75,13 +75,14 @@ export const EDITION_LAYOUT = collectionLayout(
       entryHeader(b, {
         kicker: 'field.issue',
         meta: [
+          { id: 'author', field: 'author', name: 'Writer' },
           { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
           { id: 'reading-time', field: 'readingTime', name: 'Reading time' }
         ]
       }),
       reading(b, 'Topics'),
-      related(b, 'More editions', 'ledger'),
-      neighbours(b)
+      neighbours(b),
+      related(b, 'More editions', 'ledger', 3, false)
     ])
   ]
 );
@@ -90,31 +91,34 @@ export const BOOK_LAYOUT = collectionLayout(
   {
     id: 'book',
     name: 'Book',
-    description: 'A book on its own page: the cover beside the title, subtitle, facts and buy links, then the description in one reading column. The buy link shows only while the book has one.',
+    description: 'A book on its own page: the cover beside one column holding the title, deck, facts, the buy link and the description. The buy link shows only while the book has one.',
     tags: ['book', 'author', 'novel', 'publication'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => [
     b.el('book', 'article', { name: 'Book' }, [
-      b.el('book-band', 'header', { name: 'Header', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('book-grid', 'div', { name: 'Cover and facts', styles: { base: wide({ layout: 'row', wrap: true, gap: tok('space.xl'), paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.strong') }) } }, [
-          b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { width: '280px', aspectRatio: '2 / 3', customCss: 'max-width: 100%; flex: 0 0 auto' } }),
-          b.el('book-text', 'div', { name: 'Title and facts', styles: { base: { layout: 'stack', gap: tok('space.md'), customCss: 'flex: 1 1 20rem; min-width: 0' } } }, [
+      b.el('book-band', 'div', { name: 'Book', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('book-grid', 'div', { name: 'Cover and text', styles: { base: wide({ layout: 'row', wrap: true, gap: tok('space.xl'), align: 'start' }) } }, [
+          b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { width: '300px', aspectRatio: '2 / 3', customCss: 'max-width: 100%; flex: 0 0 auto' } }),
+          // Title, deck, facts, the buy link and the description share one column beside the cover, at the reading
+          // measure, so the page reads straight down without a second axis under it.
+          b.el('book-text', 'div', { name: 'Title and description', styles: { base: { layout: 'stack', gap: tok('space.md'), maxWidth: tok('container.reading'), customCss: 'flex: 1 1 20rem; min-width: 0' } } }, [
             b.text('kicker', 'p', { $entry: 'field.format' }, { name: 'Kicker', when: { $entry: 'field.format' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
             b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-            b.text('subtitle', 'p', { $entry: 'field.subtitle' }, { name: 'Subtitle', when: { $entry: 'field.subtitle' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
+            b.text('subtitle', 'p', { $entry: 'field.subtitle' }, { name: 'Subtitle', when: { $entry: 'field.subtitle' }, styles: { textStyle: tok('text.h4'), color: tok('color.muted') } }),
+            b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
             metaLine(b, 'facts', 'Facts', [
               { id: 'pages', field: 'field.pages', name: 'Pages' },
               { id: 'publisher', field: 'field.imprint', name: 'Imprint' },
               { id: 'published', field: 'publishedAt', name: 'Published', datetime: true }
             ]),
-            b.link('buy', { $entry: 'field.buyLink' }, { $entry: 'field.buyLabel' }, 'primary', { name: 'Where to buy', when: { $entry: 'field.buyLink' }, styles: { customCss: 'align-self: flex-start' } })
+            b.link('buy', { $entry: 'field.buyLink' }, { $entry: 'field.buyLabel' }, 'primary', { name: 'Where to buy', when: { $entry: 'field.buyLink' }, styles: { customCss: 'align-self: flex-start' } }),
+            b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' }, styles: { customCss: 'padding-block-start: var(--so-space-md)' } }),
+            neighbours(b, 'inline')
           ])
         ])
-      ]),
-      reading(b),
-      neighbours(b)
+      ])
     ])
   ]
 );
@@ -160,8 +164,8 @@ export const PERSON_LAYOUT = collectionLayout(
   },
   (b) => [
     b.el('person', 'article', { name: 'Contributor' }, [
-      b.el('person-band', 'header', { name: 'Header', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
-        b.el('person-grid', 'div', { name: 'Portrait and name', styles: { base: column({ layout: 'row', wrap: true, gap: tok('space.lg'), align: 'center', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.strong') }) } }, [
+      b.el('person-band', 'header', { name: 'Header', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
+        b.el('person-grid', 'div', { name: 'Portrait and name', styles: { base: column({ layout: 'row', wrap: true, gap: tok('space.lg'), align: 'center' }) } }, [
           b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { width: '160px', aspectRatio: '1 / 1', customCss: 'max-width: 100%; flex: 0 0 auto' } }),
           b.el('person-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 14rem; min-width: 0' } } }, [
             b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),

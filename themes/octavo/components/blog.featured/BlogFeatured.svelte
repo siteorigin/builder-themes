@@ -22,6 +22,7 @@
 		category = '',
 		tag = '',
 		entry = '',
+		readMoreLabel = '',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'image-left',
@@ -72,6 +73,9 @@
 								{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
 							{/if}
 						</p>
+					{/if}
+					{#if has(readMoreLabel)}
+						<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class="featured-post__more">{readMoreLabel}</SoLink>
 					{/if}
 				</div>
 			</article>
@@ -210,6 +214,14 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
+	/* The optional cue under the byline: the card's link already covers it, so it only says where the click goes. */
+	:where(.featured-post__card) :global(.featured-post__more) {
+		align-self: start;
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+	}
 	.featured-post__meta {
 		display: flex;
 		flex-wrap: wrap;
@@ -240,7 +252,14 @@
 		}
 	}
 
-	/* From tablet up, Image left puts the cover and the text side by side, the text closing with its byline. */
+	/* Narrower than that, Image left puts the story's headline, deck and cue first and its picture after them. */
+	@container featured (max-width: 47.99rem) {
+		:where(.featured-post--layout-image-left .featured-post__card) :global(.featured-post__image) {
+			order: 1;
+		}
+	}
+
+	/* From tablet up, Image left puts the cover and the text side by side; the byline stays under the deck it belongs to. */
 	@container featured (min-width: 48rem) {
 		.featured-post__card:where(.featured-post--layout-image-left .featured-post__card--pictured) {
 			display: flex;
@@ -255,9 +274,6 @@
 		:where(.featured-post--layout-image-left .featured-post__card > .featured-post__body) {
 			flex: 1 1 0;
 			min-width: 0;
-		}
-		.featured-post__meta:where(.featured-post--layout-image-left .featured-post__card--pictured .featured-post__meta) {
-			margin-block-start: auto;
 		}
 		/* A story with no picture: the headline at the start, its deck and byline at the end, under the rule. */
 		.featured-post__body:where(.featured-post__card:not(.featured-post__card--pictured) > .featured-post__body) {

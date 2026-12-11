@@ -279,6 +279,55 @@
 		min-height: 46px;
 	}
 
+	/*
+	 * On a phone the cover sits beside the kicker and title, a third of the width, so the book is named in the first
+	 * screen; the subtitle, description, facts and buying links run the full width under them. Each is placed by name:
+	 * the description is the rich-text runtime's element, reached through :global().
+	 */
+	@media (max-width: 767.98px) {
+		.book__inner {
+			display: grid;
+			grid-template-columns: minmax(6.5rem, 36%) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-md);
+			row-gap: var(--so-space-sm);
+			align-items: start;
+		}
+		.book__figure {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			max-width: none;
+		}
+		.book__content,
+		.book__head {
+			display: contents;
+		}
+		.book__eyebrow {
+			grid-column: 2;
+			grid-row: 1;
+			margin: 0;
+		}
+		.book__heading {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		.book__subtitle,
+		.book__facts,
+		.book__buy,
+		:where(.book__content) > :global(.book__body) {
+			grid-column: 1 / -1;
+			margin-block-start: var(--so-space-md);
+		}
+		.book__facts {
+			width: 100%;
+			max-width: none;
+		}
+		/* With no kicker, the title takes the first row beside the cover. */
+		.book__heading:where(:first-child) {
+			grid-row: 1 / span 2;
+		}
+	}
+
 	/* From a tablet up the cover and the text sit side by side on the site's grid, the cover on its share of it. */
 	@media (min-width: 768px) {
 		.book__inner {

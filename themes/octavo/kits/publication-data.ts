@@ -37,10 +37,18 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         body: md(
           'Nobody planned the bench. The shelter was meant to keep rain off the timetable, and the bench was an afterthought, added to a drawing on a Friday.',
           'Within a month the stop had a regular. Not a person, exactly, but an arrangement: two neighbours who sat at the same hour, a boy who did his homework on the arm, a dog that waited for a bus it never boarded.',
+          'None of that was on the drawing. The drawing showed a roof, two panes of glass, a post for the timetable and a note in the margin: *seat if budget allows*. The budget allowed, just, and the note became a plank of hardwood on two brackets.',
           '## The edges of a stop',
           'A stop is a small room with no walls. What makes it feel like a room is a roof to look up at, a seat to settle into and some light after dark. Take any one away and people stand at the kerb again, half-turned toward the road.',
+          'Walk the length of the road and you can count the difference. Where there is only a post, people wait apart and look at their phones. Where there is a shelter, they wait together and look at the street.',
+          '> A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.',
+          '### Three things the shelter changed',
+          '- Where people stood: back from the kerb, under the roof, instead of at the edge of the road.',
+          '- How long they stayed: long enough to finish a conversation, or a chapter.',
+          '- Who they talked to: whoever else was waiting, which on a quiet road is usually a neighbour.',
           '## What a lamp is for',
           'The lamp was an accident of the electrical supply. It also made the shelter the one place on the road where you could read a page at five in the afternoon in November, and people did.',
+          'A bench is the same argument at a smaller scale: it asks nothing of you, which is why it is rare. [More from Streets](/articles/category/streets/) follows the same road from other stops.',
           'This is not an argument for more furniture. It is an argument for noticing which small additions carry the most weight, and for asking the people who stand there before taking them away.'
         )
       },
@@ -109,7 +117,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         )
       },
       {
-        title: 'A very long headline about the slow, unglamorous and surprisingly stubborn business of repainting every window frame on one terraced street',
+        title: 'Twenty-two window frames, four colours and one street meeting that nearly came to a vote',
         terms: { categories: ['streets'], tags: ['nell-okafor'] },
         publishedAt: '2026-09-11',
         draft: false,

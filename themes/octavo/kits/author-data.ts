@@ -35,7 +35,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'A quiet novel about a family that keeps the tide tables for a small harbour, and the winter one of them stops.',
         featuredImage: sampleRef('cover-salt-ledger'),
-        values: { subtitle: 'A novel', format: 'Novel', pages: '288 pages', imprint: 'Fictional Press (sample)', buyLabel: 'Find a bookseller' },
+        values: { format: 'Novel', pages: '288 pages', imprint: 'Fictional Press (sample)', buyLabel: 'Find a bookseller' },
         body: md(
           'For four generations the Aldous family has written the tide tables for a harbour too small to appear on most maps. Every autumn the new year’s figures are copied out by hand into a ledger bound in salt-stained cloth.',
           'When the ledger’s keeper, Ines, leaves a single column blank, her brother and daughter must decide whether to fill it in, and what the harbour will do if they do not.',
@@ -48,7 +48,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Linked stories about the people who stay up late in one apartment building.',
         featuredImage: sampleRef('cover-night-window'),
-        values: { subtitle: 'Stories', format: 'Stories', pages: '214 pages', imprint: 'Fictional Press (sample)' },
+        values: { format: 'Stories', pages: '214 pages', imprint: 'Fictional Press (sample)' },
         body: md(
           'Eleven stories, one building, one lit window on each floor. A night nurse, a translator, a boy who cannot sleep and a woman who has stopped trying.',
           'This is a sample description for a fictional book.'
@@ -60,7 +60,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Essays on the weather inside ordinary days: patience, boredom, small kindnesses.',
         featuredImage: sampleRef('cover-small-weather'),
-        values: { subtitle: 'Essays', format: 'Essays', pages: '176 pages', imprint: 'Fictional Press (sample)' },
+        values: { format: 'Essays', pages: '176 pages', imprint: 'Fictional Press (sample)' },
         body: md(
           'Fourteen short essays about the weather that does not make the forecast: the patience of waiting rooms, the boredom of long train journeys, the small kindness of a held door.',
           'This is a sample description for a fictional book.'

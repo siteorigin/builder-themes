@@ -58,7 +58,6 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Ellis Marlow' }],
         excerpt: 'Tomas Reyes on why the least interesting filing system tends to survive.',
-        featuredImage: sampleRef('episode-art-cards'),
         values: { length: '38 minutes', number: 'Episode 5' },
         body: md(
           '## In this episode',
@@ -94,7 +93,6 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Ellis Marlow' }],
         excerpt: 'Why the notes from dull days are the ones worth keeping.',
-        featuredImage: sampleRef('episode-art'),
         values: { length: '35 minutes', number: 'Episode 3' },
         body: md('## In this episode', 'A short conversation about noticing and recording dull days.', 'This is a sample show note for a fictional episode.')
       },
@@ -116,7 +114,6 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Ellis Marlow' }],
         excerpt: 'The first episode: what this show is for and who is on it.',
-        featuredImage: sampleRef('episode-art-drawer'),
         values: { length: '28 minutes', number: 'Episode 1' },
         body: md('## In this episode', 'Ellis explains the premise of the show and asks Dara the first question.', 'This is a sample show note for a fictional episode.')
       }

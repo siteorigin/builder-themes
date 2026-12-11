@@ -43,7 +43,7 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', so_o?.grid]}>
+			<ul class={['team__grid', portraits && 'team__grid--portraits', so_o?.grid]}>
 				{#each people as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if portraits}
@@ -137,10 +137,13 @@
 		color: var(--team-muted);
 	}
 
-	/* The cells: as many columns as fit (two to four from tablet to desktop, one on a phone), each hung from its rule. */
+	/*
+	 * The cells: as many columns as there are people, up to what fits (one on a phone), each hung from its rule, so three
+	 * people share the row between them and one person is never a cell with empty ones beside it.
+	 */
 	.team__grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
 		column-gap: var(--so-space-xl);
 		row-gap: var(--so-space-lg);
 	}
@@ -192,11 +195,12 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--team-muted);
 	}
+	/* A short biography is a summary, set as the story lists set theirs: a step below the reading size. */
 	.team__bio {
 		max-width: 30em;
 		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
+		font-size: calc(var(--so-text-body-size) * 0.9);
+		line-height: 1.5;
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
@@ -206,6 +210,37 @@
 			text-decoration: underline;
 			text-decoration-thickness: max(1px, 0.0625em);
 			text-underline-offset: 0.18em;
+		}
+	}
+
+	/*
+	 * From tablet up a portrait sits beside the name and role, and the biography runs the cell's full width under both,
+	 * so the cell is one compact entry under its rule and the biography keeps a readable measure.
+	 */
+	@media (min-width: 768px) {
+		.team__member:where(.team__grid--portraits > .team__member) {
+			grid-template-columns: 7rem minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			row-gap: var(--so-space-xs);
+		}
+		:where(.team__grid--portraits) .team__text {
+			display: contents;
+		}
+		:where(.team__grid--portraits .team__member) :global(.team__portrait) {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			width: 100%;
+		}
+		:where(.team__grid--portraits) :is(.team__name, .team__role) {
+			grid-column: 2;
+			align-self: end;
+		}
+		:where(.team__grid--portraits) .team__role {
+			align-self: start;
+		}
+		:where(.team__grid--portraits) .team__bio {
+			grid-column: 1 / -1;
+			margin-block-start: var(--so-space-xs);
 		}
 	}
 </style>

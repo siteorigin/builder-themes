@@ -183,7 +183,7 @@
 	}
 	@media (min-width: 768px) {
 		.footer__columns {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(var(--footer-columns, 3), minmax(0, 1fr));
 		}
 		.footer__identity {
 			grid-column: 1 / -1;
