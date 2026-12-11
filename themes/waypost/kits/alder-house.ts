@@ -13,6 +13,8 @@ import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl'
 import { listFrom, listing, listingFields } from './shared';
 
 const RATE = 'Illustrative rate';
+const ROOM = 'In the room';
+const HOUSE = 'Where it is';
 
 const ROOMS = [
   listing(
@@ -31,7 +33,15 @@ const ROOMS = [
         'The Valley Room is the quietest on the first floor. The bed faces the window, and the window seat is deep enough to read in with a cup of tea.',
         'The bathroom has a walk-in shower and a deep bath. Breakfast is served in the dining room downstairs from half past seven.'
       ],
-      extra: { details: ['- King bed with linen from a local mill', '- Window seat over the valley', '- Bath and walk-in shower', '- Tea tray and a small kettle', '- Wi-Fi throughout the house'].join('\n') }
+      particulars: [
+        [ROOM, 'King bed', 'With linen from a local mill'],
+        [ROOM, 'Window seat', 'Deep enough to read in, over the valley'],
+        [ROOM, 'Bath and walk-in shower'],
+        [ROOM, 'Tea tray and a small kettle'],
+        [HOUSE, 'First floor, valley side', 'The quietest room on the floor'],
+        [HOUSE, 'Breakfast in the dining room', 'From half past seven'],
+        [HOUSE, 'Wi-Fi', 'Throughout the house']
+      ]
     },
     0
   ),
@@ -45,13 +55,20 @@ const ROOMS = [
       card: ['Sleeps 3', 'King and single', '42 m²'],
       price: 'From £245 a night',
       priceNote: RATE,
-      facts: [['Sleeps', '2 adults and 1 child'], ['Beds', 'King and a single'], ['Size', '42 m²'], ['Outlook', 'Valley and hills']],
+      facts: [['Sleeps', '2 adults and 1 child'], ['Beds', 'King and a single'], ['Size', '42 m²'], ['Access', 'Steep stairs, no lift']],
       gallery: ['alder-loft-1', 'alder-loft-2', 'alder-loft-3'],
       body: [
         'The Loft Suite is the largest room in the house. The bedroom and the sitting area sit under original timber beams, with a roof window above the bed.',
         'The stairs to the top floor are steep, so the suite is not suitable for guests who cannot manage a flight of stairs. Please ask if you need a different room.'
       ],
-      extra: { details: ['- King bed and a single day bed', '- Separate sitting area', '- Roof window above the bed', '- Bath with a shower over', '- Stairs only: no lift to the top floor'].join('\n') }
+      particulars: [
+        [ROOM, 'King bed and a single day bed'],
+        [ROOM, 'Separate sitting area', 'Under the original beams'],
+        [ROOM, 'Roof window above the bed'],
+        [ROOM, 'Bath with a shower over'],
+        [HOUSE, 'Top floor, stairs only', 'The stairs are steep and there is no lift'],
+        [HOUSE, 'Another room if stairs are hard', 'Please ask when you request dates']
+      ]
     },
     1
   ),
@@ -65,13 +82,19 @@ const ROOMS = [
       card: ['Sleeps 2', 'Twin or super-king', '24 m²'],
       price: 'From £145 a night',
       priceNote: RATE,
-      facts: [['Sleeps', '2 adults'], ['Bed', 'Twin or super-king'], ['Size', '24 m²'], ['Access', 'Ground floor, step-free']],
+      facts: [['Sleeps', '2 adults'], ['Bed', 'Twin or super-king'], ['Size', '24 m²'], ['Access', 'Step-free from the car park']],
       gallery: ['alder-garden-room-1', 'alder-garden-room-2', 'alder-garden-room-3'],
       body: [
         'The Garden Room is on the ground floor and opens straight onto the walled garden. The bed is made up as a super-king or as two singles: please say which when you ask.',
         'There is one shallow step at the garden door and none inside the house.'
       ],
-      extra: { details: ['- Twin or super-king bed, as you ask', '- Own door to the garden', '- Walk-in shower', '- Tea tray', '- Step-free from the car park to the room'].join('\n') }
+      particulars: [
+        [ROOM, 'Twin or super-king bed', 'Made up as you ask'],
+        [ROOM, 'Walk-in shower'],
+        [ROOM, 'Tea tray'],
+        [HOUSE, 'Step-free from the car park', 'No steps inside the house'],
+        [HOUSE, 'Own door to the walled garden', 'One shallow step at the door']
+      ]
     },
     2
   ),
@@ -88,7 +111,13 @@ const ROOMS = [
       facts: [['Sleeps', '2 adults'], ['Bed', 'Double'], ['Size', '22 m²'], ['Where', 'Gatehouse, across the courtyard']],
       gallery: ['alder-gatehouse-1', 'alder-gatehouse-2'],
       body: ['The Gatehouse Room is our smallest, and the only room outside the main house. Breakfast and the lounge are a short walk across the courtyard.'],
-      extra: { details: ['- Double bed', '- Shower room', '- Tea tray', '- Breakfast in the main house'].join('\n') }
+      particulars: [
+        [ROOM, 'Double bed'],
+        [ROOM, 'Shower room'],
+        [ROOM, 'Tea tray'],
+        [HOUSE, 'In the old gatehouse', 'Across the courtyard from the main house'],
+        [HOUSE, 'Breakfast and the lounge', 'A short walk away, in the main house']
+      ]
     },
     3
   )
@@ -287,7 +316,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           route: '/rooms/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields({ details: { type: 'richtext', label: 'What is in the room', default: [] } })
+          fields: listingFields()
         },
         entryLayout: 'stay',
         entries: ROOMS

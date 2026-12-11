@@ -2,7 +2,7 @@
 	"componentId": "notice.status",
 	"contractVersion": 1,
 	"name": "Status note",
-	"description": "A slim, honest note between hairlines about availability, prices or a change, with where the information comes from said in words: maintained by the owner, from the booking provider, or illustrative. Never an alert box. The updated line and the link show only when supplied.",
+	"description": "A slim, honest note between hairlines about availability, prices or a change, with where the information comes from said in words: maintained by the owner, from the booking provider, or illustrative. Never an alert box. The updated line and the link show only when supplied. The Decision emphasis is the line a detail page decides on: the status, the price with its basis, and the one action with its honest note.",
 	"category": "content",
 	"tags": [
 		"notice",
@@ -69,13 +69,20 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the action",
+			"default": "",
+			"description": "Decision emphasis only. One honest line under the action, such as: A request is not a confirmed booking."
 		}
 	},
 	"copyFields": [
 		"label",
 		"text",
 		"updated",
-		"linkLabel"
+		"linkLabel",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -141,6 +148,17 @@
 									}
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
 						}
 					]
 				}
@@ -214,6 +232,14 @@
 				"fontWeight",
 				"color"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note under the action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -243,6 +269,9 @@
 				},
 				"figure": {
 					"label": "Figure"
+				},
+				"decision": {
+					"label": "Decision: status, price and the action"
 				}
 			}
 		}

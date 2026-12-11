@@ -120,5 +120,57 @@
 		"variants": {
 			"emphasis": "figure"
 		}
+	},
+	"decision": {
+		"props": {
+			"kind": "owner",
+			"label": "Available",
+			"text": "From £145 a night",
+			"updated": "Illustrative rate",
+			"linkLabel": "Request availability",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "A request is not a confirmed booking."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"decision-no-price": {
+		"props": {
+			"kind": "owner",
+			"label": "Under construction",
+			"text": "",
+			"updated": "",
+			"linkLabel": "Enquire about this home",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"note": "An enquiry is not a reservation."
+		},
+		"variants": {
+			"emphasis": "decision"
+		}
+	},
+	"decision-sold": {
+		"props": {
+			"kind": "owner",
+			"label": "Sold",
+			"text": "",
+			"updated": "",
+			"linkLabel": "Ask about similar homes",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"note": "A request is not an offer. We reply by phone or email."
+		},
+		"variants": {
+			"emphasis": "decision",
+			"tone": "sand"
+		}
 	}
 }

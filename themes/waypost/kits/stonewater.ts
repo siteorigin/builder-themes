@@ -32,6 +32,7 @@ const HOMES = [
       status: 'Under construction',
       facts: [['Type', 'Apartment'], ['Bedrooms', '1'], ['Floor area', '54 m²'], ['Outdoor space', 'Balcony']],
       gallery: [['sr-unit-a', `${RENDER}: the living space and balcony`]],
+      galleryKeepsImage: true,
       body: ['Quay One is the smallest home in the development. The living space and kitchen share one room that opens to the balcony.'],
       extra: { plans: pictures([['sr-plan-a', 'Quay One, one floor', 'The front door opens into a hall. The open-plan living, kitchen and dining room is to one side, with the balcony off it; the bedroom, the bathroom and a store are on the other.']]) }
     },
@@ -50,6 +51,7 @@ const HOMES = [
       status: 'Under construction',
       facts: [['Type', 'Apartment'], ['Bedrooms', '2'], ['Floor area', '76 m²'], ['Outdoor space', 'Balcony']],
       gallery: [['sr-unit-b', `${RENDER}: the living and dining space`]],
+      galleryKeepsImage: true,
       body: ['The front door opens into a hall and the living, kitchen and dining room, which leads out to the balcony. Bedroom 1, with its en-suite and wardrobe, is off the hall; a short passage leads to bedroom 2 and the bathroom.'],
       extra: { plans: pictures([['sr-plan-b', 'Quay Two, one floor', 'The hall opens into the living, kitchen and dining room, with the balcony off it. Bedroom 1, with its en-suite and a walk-in wardrobe, is off the hall; a passage leads to bedroom 2, the bathroom and a store.']]) }
     },
@@ -68,6 +70,7 @@ const HOMES = [
       status: 'Under construction',
       facts: [['Type', 'Townhouse'], ['Bedrooms', '3'], ['Floor area', '104 m²'], ['Floors', '2'], ['Outdoor space', 'Garden terrace']],
       gallery: [['sr-unit-c', `${RENDER}: the kitchen and garden terrace`]],
+      galleryKeepsImage: true,
       body: ['Terrace Three has its own front door, with the kitchen and living space on the ground floor and three bedrooms above.'],
       extra: { plans: pictures([['sr-plan-c', 'Terrace Three, both floors', 'Ground floor: the hall leads to the kitchen and dining room, the living room with the garden terrace beyond, a cloakroom and a utility room. First floor: three bedrooms, the bathroom and a store off the landing.']]) }
     },
@@ -86,6 +89,7 @@ const HOMES = [
       status: 'Under construction',
       facts: [['Type', 'Penthouse'], ['Bedrooms', '3'], ['Floor area', '128 m²'], ['Outdoor space', 'Roof terrace']],
       gallery: [['sr-unit-d', `${RENDER}: the roof terrace`]],
+      galleryKeepsImage: true,
       body: ['Roof Four takes the top floor, with a lift to its own lobby and a roof terrace that faces the water.'],
       extra: { plans: pictures([['sr-plan-d', 'Roof Four, top floor', 'The entrance hall leads into the living, kitchen and dining room, which opens onto the roof terrace. A gallery serves three bedrooms (the first with an en-suite) and the bathroom; a utility room and a store are off the hall.']]) }
     },

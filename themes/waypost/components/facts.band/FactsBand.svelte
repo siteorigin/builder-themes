@@ -170,6 +170,20 @@
 		border-block-start: 0;
 	}
 
+	/* On a phone the facts are read in a scroll, close under the place they describe: the band and its rows tighten so
+	   the price and the action after them arrive sooner, while the type keeps its size. */
+	@media (max-width: 767px) {
+		.facts:where(.facts--layout-ruled) {
+			padding-block: var(--so-space-md) var(--so-space-sm);
+		}
+		.facts__item {
+			padding-block: var(--so-space-sm);
+		}
+		:where(.facts--layout-overlap) .facts__inner {
+			padding: var(--so-space-md) var(--so-space-lg) var(--so-space-sm);
+		}
+	}
+
 	@media (min-width: 768px) {
 		.facts__value {
 			font-size: var(--so-text-h3-size);

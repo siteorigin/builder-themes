@@ -6,6 +6,8 @@
  * collection layout below reads the same names:
  *   kicker, fact1..fact3, price, priceNote, status  one line each, shown on the card
  *   facts                                           the entry page's fact band (label and value rows)
+ *   particulars                                     the entry page's practical sheet: rows (a label and an optional
+ *                                                   detail) under group names, such as In the room or Included
  *   gallery                                         the entry's pictures
  */
 import type { KitCollection } from '@catalogue/content';
@@ -49,6 +51,19 @@ export function listingFields(extra: Fields = {}): NonNullable<Fields> {
       fields: { label: text('Label', { required: true }), value: text('Value', { required: true }) },
       default: [],
       max: 6
+    },
+    particulars: {
+      type: 'list',
+      label: 'Particulars',
+      itemLabel: 'Particular',
+      titleField: 'label',
+      fields: {
+        group: text('Group', { description: 'Rows with the same group are listed together under it, such as In the room, Included or Arriving.' }),
+        label: text('Item', { required: true }),
+        detail: text('Detail', { description: 'Optional. A line more, such as a time, a size or a condition.' })
+      },
+      default: [],
+      max: 24
     },
     gallery: pictureList('Pictures'),
     ...extra
@@ -102,14 +117,18 @@ export interface ListingEntry {
   priceNote?: string;
   status?: string;
   gallery?: Array<string | [string, string] | [string, string, string]>;
+  /** The practical sheet: [group, item, detail?] rows, in order. */
+  particulars?: Array<[string, string] | [string, string, string]>;
   body: string[];
   extra?: Record<string, unknown>;
   slug?: string;
+  /** Keep the featured picture in the gallery too, for an entry whose page does not open on it (a plan-led home). */
+  galleryKeepsImage?: boolean;
 }
 
 /** One sample entry of a listing collection; earlier entries carry later dates, so the newest-first order is the order written. */
 export function listing(entry: ListingEntry, n: number): Entry {
-  const { title, excerpt, image, kicker = '', facts = [], card = ['', '', ''], price = '', priceNote = '', status = '', gallery = [], body, extra = {}, slug } = entry;
+  const { title, excerpt, image, kicker = '', facts = [], card = ['', '', ''], price = '', priceNote = '', status = '', gallery = [], particulars = [], body, extra = {}, slug, galleryKeepsImage = false } = entry;
   return {
     title,
     ...(slug ? { slug } : {}),
@@ -127,8 +146,9 @@ export function listing(entry: ListingEntry, n: number): Entry {
       priceNote,
       status,
       facts: rows(facts.map(([label, value]) => ({ label, value }))),
-      // The entry page opens on the featured picture, so its gallery leaves that one out rather than show it twice.
-      gallery: pictures(gallery.filter((it) => (Array.isArray(it) ? it[0] : it) !== image)),
+      particulars: rows(particulars.map(([group, label, detail = '']) => ({ group, label, detail }))),
+      // An entry page that opens on the featured picture leaves it out of the gallery rather than show it twice.
+      gallery: pictures(galleryKeepsImage ? gallery : gallery.filter((it) => (Array.isArray(it) ? it[0] : it) !== image)),
       ...extra
     }
   };

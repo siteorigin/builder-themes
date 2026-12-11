@@ -21,6 +21,13 @@ const PROPERTIES = [
     {
       title: 'Quay Cottage',
       slug: 'quay-cottage',
+      particulars: [
+        ['', 'Faces the harbour', 'One of a short terrace of fishermen’s houses'],
+        ['', 'Sitting room with a fireplace', 'And beams overhead'],
+        ['', 'Small kitchen'],
+        ['', 'Two bedrooms and a bathroom', 'Upstairs'],
+        ['', 'No parking at the house', 'A public car park is a two-minute walk away']
+      ],
       kicker: 'Harbour, terraced cottage',
       excerpt: 'A stone cottage on the quay with a blue front door, beams in the sitting room and a view of the boats.',
       image: 'hh-p1-1',
@@ -39,6 +46,13 @@ const PROPERTIES = [
     {
       title: 'Hillside Villa',
       slug: 'hillside-villa',
+      particulars: [
+        ['', 'Mature garden', 'At the top of the hill'],
+        ['', 'Gravel drive', 'Space for two cars'],
+        ['', 'Long kitchen and dining room', 'Opening through garden doors'],
+        ['', 'Principal bedroom with a bay window', 'Over the hill gardens'],
+        ['', 'En-suite to the main bedroom']
+      ],
       kicker: 'Hill, detached house',
       excerpt: 'A detached stone villa on a tree-lined hill, with a long kitchen, garden doors and four bedrooms.',
       image: 'hh-p2-1',
@@ -57,6 +71,11 @@ const PROPERTIES = [
     {
       title: 'Harbour Apartment',
       slug: 'harbour-apartment',
+      particulars: [
+        ['', 'Open-plan living room'],
+        ['', 'Balcony over the harbour roofs'],
+        ['', 'Lift and secure entry']
+      ],
       kicker: 'Harbour, apartment',
       excerpt: 'A modern two-bedroom apartment with a balcony over the harbour roofs.',
       image: 'hh-p3-1',
@@ -75,6 +94,11 @@ const PROPERTIES = [
     {
       title: 'Mill House',
       slug: 'mill-house',
+      particulars: [
+        ['', 'Arched windows and beams', 'Kept from the mill'],
+        ['', 'Double-height living space', 'With a stone fireplace'],
+        ['', 'Bedrooms that look onto the stream']
+      ],
       kicker: 'Village, converted mill',
       excerpt: 'A converted stone mill beside a stream, with a double-height living space and a stone fireplace.',
       image: 'hh-p4-1',
@@ -93,6 +117,12 @@ const PROPERTIES = [
     {
       title: 'Orchard House',
       slug: 'orchard-house',
+      particulars: [
+        ['', 'All on one level'],
+        ['', 'Open-plan kitchen and living space', 'Looking to the orchard'],
+        ['', 'Sliding doors to the orchard'],
+        ['', 'Green roof']
+      ],
       kicker: 'Hill, contemporary house',
       excerpt: 'A single-storey house with a green roof, an open-plan kitchen and sliding doors to the orchard.',
       image: 'hh-p6-1',
@@ -111,11 +141,15 @@ const PROPERTIES = [
     {
       title: 'Chapel Row',
       slug: 'chapel-row',
-      kicker: 'Village, terraced house',
+      particulars: [
+        ['', 'Bright kitchen'],
+        ['', 'Small yard behind']
+      ],
+      kicker: 'Sold: village, terraced house',
       excerpt: 'A bright three-bedroom terrace on a sloping street, with a small yard behind.',
       image: 'hh-p5-1',
       card: ['3 bedrooms', '1 bathroom', '110 m²'],
-      price: 'No longer for sale',
+      price: '',
       priceNote: '',
       status: 'Sold',
       facts: [['Type', 'Terraced house'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Floor area', '110 m²']],
@@ -249,7 +283,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Book a viewing or talk to {siteName} about selling.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Book a viewing, or talk about selling', headingLevel: 'h1', lead: 'Send us a note. An agent replies and confirms a time. A viewing request is not an offer.', showBreadcrumbs: false }),
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Book a viewing, or talk about selling', headingLevel: 'h1', lead: 'Send us a note about a viewing, about homes like one that has sold, or about selling. An agent replies by phone or email. A request is not an offer.', showBreadcrumbs: false }),
         b.place('contact.details', {
           eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'Call or call in, or use the form below.',
           items: [
@@ -266,7 +300,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           lead: '',
           fields: [
             { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: '', hint: '', options: [{ id: 'o1', label: 'Book a viewing' }, { id: 'o2', label: 'Hear about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
-            { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you want to see, if any' },
+            { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you are asking about, if any' },
             { id: 'f3', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f4', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
             { id: 'f5', label: 'Telephone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: '' },
@@ -275,7 +309,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send request',
-          successMessage: 'Thank you. An agent will reply to confirm a time.',
+          successMessage: 'Thank you. An agent will reply by phone or email: with a time to view, details of homes like it, or a time to talk about selling.',
           errorMessage: 'Sorry, your request was not sent. Please try again.'
         })
       ])

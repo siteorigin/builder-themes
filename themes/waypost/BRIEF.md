@@ -74,8 +74,9 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   never move, figures hung from their own rule.
 - `faq`, `blog`, `contact`, `cta`: a heading rail beside a ruled list; dated ruled rows; a ruled list of methods and an
   enquiry form that says what happens next; a full-bleed band.
-- `notice`, `booking`: an honest status line (owner, provider or illustrative); a dark closing band with one action, real
-  `tel:` and `mailto:` links and a note that a request is not a booking.
+- `notice`, `booking`: an honest status line (owner, provider or illustrative), and on every detail page a decision line
+  under the facts (status, price with its basis, the one action and its note); a dark closing band with one action,
+  real `tel:` and `mailto:` links and a note that a request is not a booking.
 - `layout`, `block`, `site`, `shop`: token-only and plain on purpose (below).
 
 ## Its own components
@@ -99,6 +100,14 @@ site, for portability):
 
 Each kit file names its route plan; every kit has an explicit one. Collections are structured, with listing pages that
 read them (`docs/CONTENT.md`; `.tmp/handoff/builder-gaps.md`, gaps 1, 2, 5).
+
+Detail pages are composed per kind (`collections/index.ts`), not one template: a room opens on the panorama with its
+facts lifted onto it, then its pictures and particulars; the cottage record opens on its living room beside the title,
+then the sheet a group plans by (who sleeps where, what is provided, arriving); a tour joins its title under the
+panorama, then the day on its time rail and what is and is not included, what to bring and who it suits side by side;
+a property for sale sits beside its address, then photographs, key features and the plan; a home in a development is
+led by its plan, then its labelled renderings. Each entry's practical rows live in one `particulars` list (group, label,
+detail) drawn by `features.grid`, and every section that reads one list is placed only when the entry has rows.
 
 | Kit | Site | Palette | Routes |
 |---|---|---|---|

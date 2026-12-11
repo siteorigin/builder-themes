@@ -6,7 +6,10 @@
 	 * kind, sits beside the label so the source is not told by shape alone. The freshness line and the link show only
 	 * when they are supplied, and a link without a label is not drawn. The figure emphasis is for a price under a
 	 * status: the figure is set as a heading with its basis beside it (in the freshness line's place), the source line
-	 * is left out, and the basis is never drawn without the figure.
+	 * is left out, and the basis is never drawn without the figure. The decision emphasis is the line a detail page
+	 * decides on: the status beside its mark, the price with its basis, and the one action (the link, drawn as the
+	 * primary button) with its honest note under it, in three columns from tablet and stacked on a phone. Each part is
+	 * drawn only when supplied, so a home with no price shows its status and the action alone.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -18,6 +21,7 @@
 		updated = '',
 		linkLabel = '',
 		link = null,
+		note = '',
 		variant_tone = 'default',
 		variant_emphasis = 'statement',
 		so_text,
@@ -31,10 +35,36 @@
 	// A figure (a price) carries its basis beside it and no source line: the basis goes with the figure, and neither is
 	// drawn without the figure. A figure note with neither a label nor a figure is not drawn.
 	const figure = $derived(variant_emphasis === 'figure');
-	const shown = $derived(figure ? has(label) || has(text) : has(label) || has(text) || has(updated) || has(linkLabel));
+	const decision = $derived(variant_emphasis === 'decision');
+	const shown = $derived(
+		figure ? has(label) || has(text) : decision ? has(label) || has(text) || has(linkLabel) : has(label) || has(text) || has(updated) || has(linkLabel)
+	);
 </script>
 
-{#if shown}
+{#if shown && decision}
+	<section class={['notice', 'so-section', `notice--tone-${variant_tone}`, 'notice--emphasis-decision', `notice--kind-${kind}`, so_o?.root, className]} id={so_id} aria-label={has(label) ? label : undefined}>
+		<div class={['notice__inner', so_o?.inner]}>
+			{#if has(label)}
+				<div class="notice__head">
+					<span class={['notice__mark', so_o?.mark]} aria-hidden="true"></span>
+					<p data-so-text={so_text?.('label')} class={['notice__label', so_o?.label]}>{label}</p>
+				</div>
+			{/if}
+			{#if has(text)}
+				<p class="notice__figure">
+					<span data-so-text={so_text?.('text')} class={['notice__text', so_o?.text]}>{text}</span>
+					{#if has(updated)}<span data-so-text={so_text?.('updated')} class={['notice__updated', so_o?.updated]}>{updated}</span>{/if}
+				</p>
+			{/if}
+			{#if has(linkLabel)}
+				<div class="notice__act">
+					<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="primary" class={['notice__action', so_o?.link]}>{linkLabel}</SoLink>
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['notice__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{/if}
+		</div>
+	</section>
+{:else if shown}
 	<section class={['notice', 'so-section', `notice--tone-${variant_tone}`, `notice--emphasis-${variant_emphasis}`, `notice--kind-${kind}`, so_o?.root, className]} id={so_id} aria-label={has(label) ? label : figure ? undefined : source}>
 		<div class={['notice__inner', so_o?.inner]}>
 			{#if !figure || has(label)}
@@ -194,6 +224,51 @@
 		}
 	}
 
+	/*
+	 * Decision: the status, the figure and the action read as one ruled line under the facts it depends on, so it has
+	 * no rule of its own above, only the one that closes it. On a phone the three stack; from tablet the figure takes
+	 * the middle and the action the end edge, its note under it.
+	 */
+	.notice:where(.notice--emphasis-decision) {
+		padding-block: var(--so-space-sm) var(--so-space-lg);
+	}
+	:where(.notice--emphasis-decision) .notice__inner {
+		gap: var(--so-space-sm) var(--so-space-lg);
+		padding-block: var(--so-space-md) var(--so-space-lg);
+		border-block-start: 0;
+	}
+	:where(.notice--emphasis-decision) .notice__head {
+		align-items: center;
+	}
+	:where(.notice--emphasis-decision) .notice__mark {
+		margin-block-start: 0;
+	}
+	:where(.notice--emphasis-decision) .notice__text {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.notice__act {
+		display: grid;
+		gap: var(--so-space-xs);
+		justify-items: start;
+	}
+	:where(.notice__act) :global(.notice__action) {
+		justify-content: center;
+		text-align: center;
+	}
+	.notice__note {
+		max-width: 22rem;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		color: var(--notice-muted);
+	}
+
 	@media (min-width: 768px) {
 		.notice__inner {
 			grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr);
@@ -211,6 +286,26 @@
 		.notice__meta {
 			grid-column: 3;
 			justify-content: flex-end;
+			text-align: end;
+		}
+	}
+
+	/* After the general columns, so a decision line keeps its third column for the action from tablet. */
+	@media (min-width: 768px) {
+		:where(.notice--emphasis-decision) .notice__inner {
+			grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr) auto;
+			align-items: center;
+		}
+		:where(.notice--emphasis-decision) .notice__figure {
+			grid-column: 2;
+		}
+		/* With no status the figure starts at the content edge rather than leave the status column empty. */
+		:where(.notice--emphasis-decision .notice__inner:not(:has(.notice__head))) .notice__figure {
+			grid-column: 1 / span 2;
+		}
+		:where(.notice--emphasis-decision) .notice__act {
+			grid-column: 3;
+			justify-items: end;
 			text-align: end;
 		}
 	}

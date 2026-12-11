@@ -20,18 +20,40 @@ const COTTAGE = listing(
     slug: 'seaward-cottage',
     kicker: 'Holiday cottage by the sea',
     excerpt: 'A whitewashed stone cottage above a pebble bay: three bedrooms, a wood stove and a terrace that faces the water.',
-    image: 'sw-hero',
+    image: 'sw-living',
     card: ['Sleeps 5', '3 bedrooms', '1 bathroom'],
-    price: '',
-    priceNote: '',
+    price: 'Quoted for your dates',
+    priceNote: 'The owner replies with the price',
     status: '',
-    facts: [['Sleeps', '5 guests'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Dogs', 'Up to two welcome']],
-    gallery: ['sw-exterior', 'sw-living', 'sw-kitchen', 'sw-bedroom-main', 'sw-view'],
+    facts: [['Sleeps', '5 guests'], ['Bedrooms', '3'], ['Bathrooms', '1'], ['Dogs', 'Up to two'], ['Parking', 'One car']],
+    gallery: [
+      ['sw-living', 'The living room, with the wood stove'],
+      ['sw-terrace', 'The terrace, facing the sea'],
+      ['sw-kitchen', 'The kitchen'],
+      ['sw-dining', 'The dining table, which seats six'],
+      ['sw-bedroom-main', 'The main bedroom'],
+      ['sw-bedroom-twin', 'The twin bedroom'],
+      ['sw-bedroom-attic', 'The attic bedroom'],
+      ['sw-bathroom', 'The bathroom, with its roll-top bath']
+    ],
+    particulars: [
+      ['Who sleeps where', 'Main bedroom', 'A double bed: sleeps 2'],
+      ['Who sleeps where', 'Twin bedroom', 'Two single beds: sleeps 2'],
+      ['Who sleeps where', 'Attic bedroom', 'A single bed under the eaves: sleeps 1'],
+      ['Who sleeps where', 'Bathroom', 'One, with a roll-top bath'],
+      ['What is provided', 'Beds made, towels', 'A bath towel each; bring beach towels'],
+      ['What is provided', 'Wood stove', 'With a basket of logs'],
+      ['What is provided', 'Kitchen', 'Oven, hob and dishwasher'],
+      ['What is provided', 'Wi-Fi', 'The phone signal is patchy'],
+      ['Arriving', 'Check-in from 4pm', 'Check-out by 10am'],
+      ['Arriving', 'Key safe', 'The owner sends the code before you travel'],
+      ['Arriving', 'Dogs', 'Up to two, not upstairs or on the furniture'],
+      ['Arriving', 'Steps', 'At the front door, and a steep stair to the attic']
+    ],
     body: [
       'Seaward Cottage sits on a grassy headland, a few minutes’ walk from a pebble bay. The front door opens onto a living room with a wood stove, and the kitchen, dining table and terrace all face the sea.',
       'The three bedrooms sleep five: a double, a twin and a single under the eaves. There is one bathroom, with a roll-top bath.'
-    ],
-    extra: { details: ['- Wood stove and a basket of logs', '- Kitchen with oven, hob and dishwasher', '- Dining table that seats six', '- Sheltered terrace facing the sea', '- Wi-Fi'].join('\n') }
+    ]
   },
   0
 );
@@ -223,7 +245,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           route: '/cottage/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields({ details: { type: 'richtext', label: 'What the cottage has', default: [] } })
+          fields: listingFields()
         },
         entryLayout: 'rental',
         entries: [COTTAGE]

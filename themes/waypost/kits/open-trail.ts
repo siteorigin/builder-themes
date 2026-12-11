@@ -18,8 +18,12 @@ const PRICE_NOTE = 'Illustrative price, per person';
 type Step = [time: string, title: string, place: string, text: string];
 const steps = (items: Step[]) => rows(items.map(([time, title, place, text]) => ({ time, title, place, text })));
 
-const SUITS_WALK = ['It suits adults and children of about ten and over who can walk for several hours on uneven ground.', 'It is not suitable for wheelchairs or pushchairs. Please tell us about any health condition that affects walking.'].join('\n\n');
-const BRING = ['- Waterproof jacket', '- Walking boots or sturdy shoes', '- Water and a packed lunch (unless provided)', '- Sun cream and a hat'].join('\n');
+const IN = 'Included';
+const OUT = 'Not included';
+const BRING = 'Bring';
+const SUITS = 'Who it suits';
+type Row = [string, string] | [string, string, string];
+const BRING_WALK: Row[] = [[OUT, 'Lunch', 'Bring a packed lunch'], [BRING, 'Waterproof jacket'], [BRING, 'Walking boots or sturdy shoes'], [BRING, 'Water and a packed lunch'], [BRING, 'Sun cream and a hat']];
 
 const TOURS = [
   listing(
@@ -32,7 +36,7 @@ const TOURS = [
       card: ['6 hours', 'Moderate', 'From the harbour'],
       price: 'From £48 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 6 hours'], ['Meeting point', 'The harbour car park'], ['Pace', 'Moderate, 11 km'], ['Group size', 'Up to 10 guests']],
+      facts: [['Duration', 'About 6 hours'], ['Meeting point', 'The harbour car park'], ['Pace', 'Moderate, 11 km'], ['Group size', 'Up to 10 guests'], ['Suits', 'Ages ten and over']],
       gallery: ['ot-headland-1', 'ot-headland-2', 'ot-hero'],
       body: ['We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit.', 'Your guide will point out the rock layers in the cliffs and the seabirds nesting on them in season.'],
       extra: {
@@ -42,10 +46,15 @@ const TOURS = [
           ['12:30', 'Lunch in the sheltered bay', 'Pebble bay', 'A long stop out of the wind.'],
           ['15:30', 'Back by the inland track', 'Farm track', 'The path returns through fields to the harbour.']
         ]),
-        included: ['- A qualified local guide', '- A hot drink at lunch', '- A printed map to keep'].join('\n'),
-        notIncluded: BRING,
-        suitability: SUITS_WALK
-      }
+      },
+      particulars: [
+        [IN, 'A qualified local guide'],
+        [IN, 'A hot drink at lunch'],
+        [IN, 'A printed map to keep'],
+        ...BRING_WALK,
+        [SUITS, 'Ages ten and over', 'Who can walk for several hours on uneven ground'],
+        [SUITS, 'Not for wheelchairs or pushchairs', 'Tell us about any health condition that affects walking']
+      ]
     },
     0
   ),
@@ -59,7 +68,7 @@ const TOURS = [
       card: ['4 hours', 'Easy', 'From the boatyard'],
       price: 'From £55 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 4 hours'], ['Meeting point', 'The slipway at the boatyard'], ['Pace', 'Easy, about 6 km'], ['Group size', 'Up to 8 guests']],
+      facts: [['Duration', 'About 4 hours'], ['Meeting point', 'The slipway at the boatyard'], ['Pace', 'Easy, about 6 km'], ['Group size', 'Up to 8 guests'], ['Suits', 'Swimmers, ten and over']],
       gallery: ['ot-paddle-1', 'ot-paddle-2'],
       body: ['Two guides lead the group in sea kayaks. The tide does most of the work, and we stop on the sandbanks for a hot drink.', 'No experience is needed. We teach you how to paddle before we set off.'],
       extra: {
@@ -69,10 +78,17 @@ const TOURS = [
           ['12:00', 'A stop on the sandbank', 'Sandbank', 'A hot drink and time to wade.'],
           ['13:30', 'Back to the slipway', 'Boatyard slipway', 'We return with the tide.']
         ]),
-        included: ['- Kayak, paddle and buoyancy aid', '- Two guides', '- A hot drink'].join('\n'),
-        notIncluded: ['- Waterproof bag for your phone', '- Spare clothes in the car', '- Lunch: there is a café near the slipway'].join('\n'),
-        suitability: 'It suits ages ten and up who are confident around water. You should be able to swim. Children under sixteen come with an adult.'
-      }
+      },
+      particulars: [
+        [IN, 'Kayak, paddle and buoyancy aid'],
+        [IN, 'Two guides'],
+        [IN, 'A hot drink'],
+        [OUT, 'Lunch', 'There is a café near the slipway'],
+        [BRING, 'A waterproof bag for your phone'],
+        [BRING, 'Spare clothes in the car'],
+        [SUITS, 'Ages ten and over', 'Confident around water, and able to swim'],
+        [SUITS, 'Under sixteen', 'With an adult']
+      ]
     },
     1
   ),
@@ -86,7 +102,7 @@ const TOURS = [
       card: ['7 hours', 'Brisk', 'From the village hall'],
       price: 'From £58 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 7 hours'], ['Meeting point', 'The village hall car park'], ['Pace', 'Brisk, 15 km with 600 m of climbing'], ['Group size', 'Up to 8 guests']],
+      facts: [['Duration', 'About 7 hours'], ['Meeting point', 'The village hall car park'], ['Pace', 'Brisk, 15 km with 600 m of climbing'], ['Group size', 'Up to 8 guests'], ['Suits', 'Fit hill walkers']],
       gallery: ['ot-ridge-1', 'ot-ridge-2'],
       body: ['A full day on the ridge, with the longest climb in the first hour and the views for the rest. We carry the group’s first-aid kit and a shelter.'],
       extra: {
@@ -97,10 +113,14 @@ const TOURS = [
           ['14:00', 'Along the ridge', 'The ridge', 'A level walk with long views.'],
           ['16:00', 'Down to the village', 'Village', 'An easy descent by the valley track.']
         ]),
-        included: ['- A qualified mountain-leader guide', '- A first-aid kit and a group shelter'].join('\n'),
-        notIncluded: BRING,
-        suitability: 'It suits fit walkers who are used to a full day on hills. It is not suitable for young children or for anyone who cannot climb steadily for an hour.'
-      }
+      },
+      particulars: [
+        [IN, 'A qualified mountain-leader guide'],
+        [IN, 'A first-aid kit and a group shelter'],
+        ...BRING_WALK,
+        [SUITS, 'Fit walkers', 'Used to a full day on hills'],
+        [SUITS, 'Not for young children', 'Or anyone who cannot climb steadily for an hour']
+      ]
     },
     2
   ),
@@ -114,7 +134,7 @@ const TOURS = [
       card: ['3 hours', 'Gentle', 'From the reserve'],
       price: 'From £32 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 3 hours'], ['Meeting point', 'The reserve visitor car park'], ['Pace', 'Gentle, 3 km on level boardwalk'], ['Group size', 'Up to 6 guests']],
+      facts: [['Duration', 'About 3 hours'], ['Meeting point', 'The reserve visitor car park'], ['Pace', 'Gentle, 3 km on level boardwalk'], ['Group size', 'Up to 6 guests'], ['Suits', 'All ages']],
       gallery: ['ot-marsh-1', 'ot-marsh-2'],
       body: ['We start early, while the marsh is quiet. The boardwalk is flat and wide enough for wheelchairs in dry weather. Binoculars are provided.'],
       extra: {
@@ -124,10 +144,16 @@ const TOURS = [
           ['09:30', 'The boardwalk loop', 'Marsh boardwalk', 'A slow loop with a guide pointing out what is about.'],
           ['10:30', 'Back at the car park', 'Reserve car park', 'A hot drink and a checklist of what we saw.']
         ]),
-        included: ['- Binoculars to borrow', '- A guide', '- A hot drink'].join('\n'),
-        notIncluded: ['- Warm clothes: the marsh is cold early on', '- Waterproof shoes'].join('\n'),
-        suitability: 'It suits all ages and most abilities. The boardwalk is level and about 1.2 metres wide. Please ask about wheelchair access before you come.'
-      }
+      },
+      particulars: [
+        [IN, 'Binoculars to borrow'],
+        [IN, 'A guide'],
+        [IN, 'A hot drink'],
+        [BRING, 'Warm clothes', 'The marsh is cold early on'],
+        [BRING, 'Waterproof shoes'],
+        [SUITS, 'All ages and most abilities', 'The boardwalk is level and about 1.2 metres wide'],
+        [SUITS, 'Wheelchair users', 'Please ask about access before you come']
+      ]
     },
     3
   ),
@@ -140,8 +166,8 @@ const TOURS = [
       image: 'ot-cycle-1',
       card: ['5 hours', 'Easy', 'From the old station'],
       price: 'From £44 per person',
-      priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 5 hours'], ['Meeting point', 'The old station'], ['Pace', 'Easy, 25 km, mostly flat'], ['Group size', 'Up to 10 guests'], ['Bike hire', 'Extra; ask when you enquire']],
+      priceNote: 'Illustrative price, per person; bike hire costs extra',
+      facts: [['Duration', 'About 5 hours'], ['Meeting point', 'The old station'], ['Pace', 'Easy, 25 km, mostly flat'], ['Group size', 'Up to 10 guests'], ['Suits', 'Confident riders']],
       gallery: ['ot-cycle-1', 'ot-cycle-2'],
       body: ['The route follows a traffic-free railway path and then quiet lanes. It is mostly flat and we stop often.'],
       extra: {
@@ -151,10 +177,17 @@ const TOURS = [
           ['12:30', 'Lunch in the village', 'Village green', 'A long break. Lunch is at your own cost.'],
           ['14:00', 'Back by the lanes', 'Quiet lanes', 'A little more climbing on small roads.']
         ]),
-        included: ['- A guide', '- A tool kit and a spare inner tube'].join('\n'),
-        notIncluded: ['- Bike hire, if you need it', '- Lunch', '- A helmet, unless you hire one'].join('\n'),
-        suitability: 'It suits anyone who can ride a bike for several hours. Children come with an adult and should be confident on lanes.'
-      }
+      },
+      particulars: [
+        [IN, 'A guide'],
+        [IN, 'A tool kit and a spare inner tube'],
+        [OUT, 'Bike hire', 'Extra; ask when you enquire'],
+        [OUT, 'Lunch', 'At your own cost, in the village'],
+        [BRING, 'Your own bike', 'If you are not hiring one'],
+        [BRING, 'A helmet', 'Unless you hire one'],
+        [SUITS, 'Anyone who can ride for several hours'],
+        [SUITS, 'Children', 'With an adult, and confident on lanes']
+      ]
     },
     4
   )
@@ -313,9 +346,6 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
               default: [],
               max: 16
             },
-            included: { type: 'richtext', label: 'Included', default: [] },
-            notIncluded: { type: 'richtext', label: 'Not included, and what to bring', default: [] },
-            suitability: { type: 'richtext', label: 'Who it suits', default: [] }
           })
         },
         entryLayout: 'tour',
