@@ -25,15 +25,20 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Emptied of every heading and item, the published section is not drawn at all, rather than a blank band; the
+	   editor keeps it to fill. */
+	const unseen = $derived(!hasIntro && !has(items) && !so_editing);
 </script>
 
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+	class={['faq', !unseen && 'so-section', !unseen && `faq--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	hidden={unseen}
 >
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -69,6 +74,10 @@
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
+	.faq:where([hidden]) {
+		display: none;
+	}
+
 	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
 	:where(.faq) {
 		--faq-rule: var(--so-color-border);

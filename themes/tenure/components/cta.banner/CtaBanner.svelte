@@ -209,7 +209,7 @@
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
-		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 		transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	@media (hover: hover) {

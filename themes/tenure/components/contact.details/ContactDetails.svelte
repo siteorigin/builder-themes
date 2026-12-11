@@ -207,7 +207,7 @@
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
-		text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 	}
 	@media (hover: hover) {
 		:where(.contact__detail) :global(a.contact__value:where(:hover)) {

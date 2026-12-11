@@ -355,7 +355,7 @@
 
 	/* One figure keeps a reading width rather than a quarter of the strip or the whole of it. */
 	.stats__grid:where(.stats--one .stats__grid) {
-		grid-template-columns: minmax(0, 28rem);
+		grid-template-columns: minmax(0, 32rem);
 	}
 	/* Beside a heading (the split) the figures keep two columns at every width, an odd last one taking the row. */
 	@media (min-width: 768px) {
@@ -382,7 +382,7 @@
 			column-gap: var(--so-space-xl);
 		}
 		.stats__grid:where(.stats--one .stats__grid) {
-			grid-template-columns: minmax(0, 28rem);
+			grid-template-columns: minmax(0, 32rem);
 		}
 	}
 

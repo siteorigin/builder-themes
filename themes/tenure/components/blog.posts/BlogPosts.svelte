@@ -258,7 +258,7 @@
 		/* A faint rule at rest, as the people's names have, so the title reads as the way in before any hover. */
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
-		text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 		text-underline-offset: 0.18em;
 	}
 	@media (prefers-reduced-motion: no-preference) {

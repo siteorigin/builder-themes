@@ -60,7 +60,8 @@
 	/** What a level leaves out, a short ruled list under what it includes, each with its note when it has one. */
 	const excludedFrom = (plan) => rows.filter((row) => row[plan.key] === 'excluded');
 	/** A level's name on a phone is a heading under the comparison's own (the theme's item heading). */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** One level below the section's heading, or its level when the section shows none, so the outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 </script>
 
 <section
@@ -147,7 +148,7 @@
 						</p>
 					{/if}
 					{#if included.length}
-						<ul class="compare__level-list" role="list">
+						<ul class="compare__level-list" role="list" aria-label={has(includedLabel) ? includedLabel : 'Included'}>
 							{#each included as row (row.id)}
 								{@const valueNote = row[`${plan.key}Note`]}
 								<li class="compare__level-item">
@@ -200,6 +201,7 @@
 		color: var(--so-color-text);
 	}
 	:where(.compare--tone-muted) {
+		--compare-rule: color-mix(in srgb, currentColor 22%, transparent);
 		--compare-lift: var(--so-color-background);
 		--compare-ground: var(--so-color-surface-alt);
 		background-color: var(--so-color-surface-alt);
@@ -505,7 +507,6 @@
 		max-width: 48em;
 		white-space: pre-line;
 		margin-block-start: calc(var(--so-space-sm) - var(--so-space-2xl));
-		color: var(--compare-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);

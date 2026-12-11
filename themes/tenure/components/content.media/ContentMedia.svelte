@@ -247,5 +247,33 @@
 			grid-column: 1 / -1;
 			max-width: var(--so-container-reading);
 		}
+		/* With no picture but a ledger of points, the points take the picture's side: the words on the start edge, the
+		   ledger beside them from the eyebrow's line, so the section spans the band as a pictured one does. */
+		.media__content:where(.media--bare .media__content:has(.media__points)) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			grid-template-rows: auto auto auto 1fr;
+			grid-template-areas: 'eyebrow points' 'heading points' 'body points' 'actions points';
+			column-gap: calc(2 * var(--so-grid-gutter));
+			align-items: start;
+			max-width: none;
+		}
+		:where(.media--bare) .media__eyebrow {
+			grid-area: eyebrow;
+		}
+		:where(.media--bare) .media__heading {
+			grid-area: heading;
+		}
+		:where(.media--bare .media__content) :global(.media__body) {
+			grid-area: body;
+		}
+		:where(.media--bare) .media__points {
+			grid-area: points;
+			max-width: none;
+			margin-block-start: 0;
+		}
+		:where(.media--bare) .media__actions {
+			grid-area: actions;
+		}
 	}
 </style>

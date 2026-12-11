@@ -182,7 +182,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               'We will always tell you how we are paid before you decide.'
             ],
             points: [],
-            image: sampleImage('kitchen-table'),
+            image: sampleImage('meeting-table'),
             actionLabel: '',
             linkLabel: 'Broker or insurer?',
             link: pageLink('broker-or-insurer')

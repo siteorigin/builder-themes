@@ -136,7 +136,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             heading: 'What brings you here?',
             lead: '',
             items: [
-              { pageLink: collectionLink('services'), title: 'I want to plan ahead', description: 'Wills, lasting powers of attorney and trusts, written so the people you leave know what you wanted.', image: sampleImage('family-porch'), group: '' },
+              { pageLink: collectionLink('services'), title: 'I want to plan ahead', description: 'Wills, lasting powers of attorney and trusts, written so the people you leave know what you wanted.', image: sampleImage('valley-oak'), group: '' },
               { pageLink: pageLink('after-a-death'), title: 'Someone has died', description: 'What needs doing in the first days, what can wait, and how we can help the executors.', image: sampleImage('coastal-path'), group: '' }
             ]
           },

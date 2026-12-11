@@ -211,7 +211,8 @@
 		color: var(--footer-quiet);
 	}
 	.footer__disclosure {
-		max-width: 38em;
+		/* A reading measure in the serif (about seventy characters), however long the regulator's wording. */
+		max-width: 32em;
 		font-family: var(--so-font-display);
 		font-size: var(--so-text-lead-size);
 		font-weight: 400;

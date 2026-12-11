@@ -31,12 +31,16 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
 	/** Where a row's Advised by names go: the row's own link, else the section's (the People page), else nowhere. */
 	const advisersTo = (item) => (item?.advisersLink?.href ? item.advisersLink : advisersLink?.href ? advisersLink : null);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Emptied of every heading and item, the published section is not drawn at all, rather than a blank band; the
+	   editor keeps it to fill. */
+	const unseen = $derived(!hasIntro && !has(items) && !so_editing);
 	/** Each title sits one level below the section's heading (Heading 6 at most), or takes its level when the section
 	   shows none, so the outline skips none. */
 	const itemHeading = $derived.by(() => {
@@ -51,8 +55,9 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	class={['features', !unseen && 'so-section', !unseen && `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	hidden={unseen}
 >
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -65,7 +70,7 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['features__grid', so_o?.grid]}>
+			<ul class={['features__grid', items.length === 1 && 'features__grid--one', so_o?.grid]}>
 				{#each items as item (item.id)}
 					<li class={['features__card', (has(item.linkLabel) || has(item.link)) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
 						{#if has(item.image)}
@@ -106,6 +111,10 @@
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
+	.features:where([hidden]) {
+		display: none;
+	}
+
 	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
 	:where(.features) {
 		--features-rule: var(--so-color-border);
@@ -252,14 +261,21 @@
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
-		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 		text-underline-offset: 0.2em;
 	}
-	/* On a touch screen the name's target reaches 44px without moving a line. */
+	/* On a touch screen the name's target reaches 44px without moving a line: an area drawn past the link, so a name
+	   that wraps keeps its own lines clear of the label. */
 	@media (any-pointer: coarse) {
 		:where(.features__advisers) :global(.features__advisers-link) {
-			padding-block: max(0px, calc((2.75rem - 1lh) / 2));
-			margin-block: min(0px, calc((1lh - 2.75rem) / 2));
+			position: relative;
+			display: inline-block;
+		}
+		:where(.features__advisers) :global(.features__advisers-link::after) {
+			content: '';
+			position: absolute;
+			inset-inline: 0;
+			inset-block: min(0px, calc((100% - 2.75rem) / 2));
 		}
 	}
 	:where(.features__card) :global(.features__link) {
@@ -394,6 +410,13 @@
 		}
 		:where(.features--layout-four-columns) .features__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	/* One row keeps the theme's one-item measure, its ink rule with it, rather than a rule across an empty band. */
+	@media (min-width: 768px) {
+		:where(.features:not(.features--layout-sticky-split)) .features__grid:where(.features__grid--one) {
+			grid-template-columns: minmax(0, 1fr);
+			max-width: 32rem;
 		}
 	}
 </style>

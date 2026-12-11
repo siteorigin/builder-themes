@@ -271,6 +271,7 @@
 	}
 	.dir__segment {
 		position: relative;
+		min-width: 2.75rem;
 		min-height: 2.75rem;
 		padding: 0;
 		border: 0;
@@ -507,6 +508,23 @@
 		}
 		.dir__people:where(.dir__people--four.dir__people--plates) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* Portraits side by side: the words fill the row's height and each person's areas sit on its foot, so their
+	   hairlines run level across the row when one name or focus line takes more lines than its neighbours'. */
+	@media (min-width: 560px) {
+		:where(.dir__people:not(.dir__people--plates)) .dir__person {
+			grid-template-rows: auto 1fr;
+		}
+		:where(.dir__people:not(.dir__people--plates)) .dir__words {
+			display: flex;
+			flex-direction: column;
+		}
+		:where(.dir__people:not(.dir__people--plates)) .dir__areas {
+			margin-block-start: auto;
+		}
+		:where(.dir__people:not(.dir__people--plates) .dir__words) > :global(:has(+ .dir__areas)) {
+			padding-block-end: var(--so-space-sm);
 		}
 	}
 	/* On a narrow phone two portraits a row leave each name a few words a line: each person becomes a row instead, a

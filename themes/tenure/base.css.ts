@@ -162,8 +162,9 @@ ${SURFACES}
 .so-skip-link:focus { transform: none; }
 
 .so-rich > * + * { margin-top: 1em; }
-/* Inline links take the surrounding text colour, so they stay readable on every section tone. */
-.so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+/* Inline links take the surrounding text colour, so they stay readable on every section tone; the underline is mixed at
+   80% of it, so the cue alone keeps 3:1 against paper and sand in every variation, muted text included. */
+.so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 80%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
@@ -171,7 +172,7 @@ ${SURFACES}
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
 
-.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 80%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
@@ -482,7 +483,6 @@ body { font-variant-numeric: proportional-nums; }
 :focus-visible { border-radius: var(--so-radius-sm); }
 
 .so-filter__pill { border-radius: var(--so-radius-sm); }
-.so-link { text-decoration-color: color-mix(in srgb, currentColor 50%, transparent); }
 .so-rich blockquote { font-family: var(--so-font-display); font-style: italic; font-size: 1.2em; line-height: 1.45; padding-inline-start: 1em; border-inline-start: 1px solid currentColor; }
 .so-rich hr { border: 0; border-block-start: var(--so-border-default); }
 /* An article's own section headings are subheads inside one reading column, a step under the page's h2 so they never

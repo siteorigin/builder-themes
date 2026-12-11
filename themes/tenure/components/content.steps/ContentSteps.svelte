@@ -34,7 +34,8 @@
 
 	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** One level below the section's heading, or its level when the section shows none, so the outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -43,6 +44,8 @@
 	/** Plain is for a list of things (documents, what to bring) rather than a sequence: the same ruled rows, no numerals. */
 	const numbered = $derived(variant_numbering !== 'plain');
 	const count = $derived(Array.isArray(steps) ? steps.length : 0);
+	/** Whether any stage says when it happens, so stages side by side keep a row for it. */
+	const timed = $derived(Array.isArray(steps) && steps.some((step) => has(step?.timing)));
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -64,7 +67,7 @@
 		{#if has(steps) || has(note) || has(actionLabel)}
 			<div class="steps__body">
 				{#if has(steps)}
-					<svelte:element this={numbered ? 'ol' : 'ul'} role="list" class={['steps__list', `steps__list--n${Math.min(count, 7)}`]}>
+					<svelte:element this={numbered ? 'ol' : 'ul'} role="list" class={['steps__list', `steps__list--n${Math.min(count, 7)}`, timed && 'steps__list--timed']}>
 						{#each steps as step, index (step.id)}
 							<li class="steps__step">
 								{#if numbered}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{numeral(index)}</span>{/if}
@@ -306,6 +309,55 @@
 		}
 		:where(.steps--layout-split) .steps__step {
 			grid-template-columns: 3rem minmax(0, 1fr);
+		}
+	}
+	/* Side by side, the stages of a row share their tracks (numeral, title, when it happens, sentence), so a title that
+	   wraps to a second line moves its whole row's timings and sentences down with it, level across the row. */
+	@media (min-width: 768px) {
+		:where(.steps--layout-default) .steps__step {
+			grid-row: span 4;
+			grid-template-rows: subgrid;
+		}
+		:where(.steps--layout-default) .steps__words {
+			display: contents;
+		}
+		:where(.steps--layout-default) .steps__marker {
+			grid-row: 1;
+		}
+		:where(.steps--layout-default) .steps__title {
+			grid-row: 2;
+		}
+		:where(.steps--layout-default) .steps__timing {
+			grid-row: 3;
+		}
+		:where(.steps--layout-default) .steps__text {
+			grid-row: 4;
+		}
+		/* No stage says when: no row is kept for it. */
+		:where(.steps--layout-default .steps__list:not(.steps__list--timed)) .steps__step {
+			grid-row: span 3;
+		}
+		:where(.steps--layout-default .steps__list:not(.steps__list--timed)) .steps__text {
+			grid-row: 3;
+		}
+		/* Plain: no numeral row either. */
+		:where(.steps--layout-default.steps--numbering-plain) .steps__step {
+			grid-row: span 3;
+		}
+		:where(.steps--layout-default.steps--numbering-plain) .steps__title {
+			grid-row: 1;
+		}
+		:where(.steps--layout-default.steps--numbering-plain) .steps__timing {
+			grid-row: 2;
+		}
+		:where(.steps--layout-default.steps--numbering-plain) .steps__text {
+			grid-row: 3;
+		}
+		:where(.steps--layout-default.steps--numbering-plain .steps__list:not(.steps__list--timed)) .steps__step {
+			grid-row: span 2;
+		}
+		:where(.steps--layout-default.steps--numbering-plain .steps__list:not(.steps__list--timed)) .steps__text {
+			grid-row: 2;
 		}
 	}
 	/* Plain: the rows without their numeral column, at every width and in either layout. */

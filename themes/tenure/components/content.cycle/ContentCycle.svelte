@@ -36,9 +36,12 @@
 	} = $props();
 
 	const list = $derived(Array.isArray(stages) ? stages : []);
+	/** Whether any stage says when it happens, so stages side by side keep a row for it. */
+	const timed = $derived(list.some((stage) => has(stage?.timing)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each stage's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** One level below the section's heading, or its level when the section shows none, so the outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	/** A stage's number as the ledger shows it: two figures. The list itself tells a screen reader the order. */
 	const numeral = (index) => String(index + 1).padStart(2, '0');
 </script>
@@ -61,7 +64,7 @@
 		{/if}
 		{#if list.length}
 			<div class="cycle__loop">
-				<ol role="list" class={['cycle__stages', `cycle__stages--n${Math.min(list.length, 7)}`, so_o?.stages]}>
+				<ol role="list" class={['cycle__stages', `cycle__stages--n${Math.min(list.length, 7)}`, timed && 'cycle__stages--timed', so_o?.stages]}>
 					{#each list as stage, index (stage.id)}
 						<li class={['cycle__stage', so_o?.stage]}>
 							<span class={['cycle__marker', so_o?.marker]} aria-hidden="true">{numeral(index)}</span>
@@ -308,6 +311,40 @@
 	@media (min-width: 1240px) {
 		.cycle__stages:where(.cycle__stages--n5) {
 			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 768px) {
+		/* One stage keeps a stage's width, its rule no longer than what it heads, as the steps' one stage does. */
+		.cycle__stages:where(.cycle__stages--n1) {
+			grid-template-columns: minmax(0, 32rem);
+		}
+		/* Side by side, the stages of a row share their tracks (numeral, title, when it happens, sentence), so a title
+		   that wraps moves its whole row's timings and sentences down with it, level across the row. */
+		.cycle__stage {
+			grid-row: span 4;
+			grid-template-rows: subgrid;
+		}
+		.cycle__words {
+			display: contents;
+		}
+		.cycle__marker {
+			grid-row: 1;
+		}
+		.cycle__title {
+			grid-row: 2;
+		}
+		.cycle__timing {
+			grid-row: 3;
+		}
+		.cycle__text {
+			grid-row: 4;
+		}
+		/* No stage says when: no row is kept for it. */
+		.cycle__stage:where(.cycle__stages:not(.cycle__stages--timed) .cycle__stage) {
+			grid-row: span 3;
+		}
+		.cycle__text:where(.cycle__stages:not(.cycle__stages--timed) .cycle__text) {
+			grid-row: 3;
 		}
 	}
 </style>

@@ -89,7 +89,9 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
 	:where(.intro--tone-muted) {
+		--intro-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -128,10 +130,11 @@
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 	}
+	/* Each link is a fingertip tall; the current page's name keeps its own line height, so a long name that wraps
+	   reads as one name. */
 	.intro__crumb {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
 	}
 	:where(.intro__crumb + .intro__crumb)::before {
 		content: '/';

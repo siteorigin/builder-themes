@@ -265,10 +265,11 @@
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 	}
+	/* Each link is a fingertip tall; the current page's name keeps its own line height, so a long name that wraps
+	   reads as one name rather than two lines a target apart. */
 	.profile__crumb {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
 	}
 	:where(.profile__crumb + .profile__crumb)::before {
 		content: '/';
@@ -454,18 +455,23 @@
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
-	/* A fingertip-sized target around a value of one line, without moving the row; a hairline under it says it acts. */
+	/* A fingertip-sized target around the value, drawn past its lines so the row never moves and a value that wraps (a
+	   long address) keeps its own lines clear of the label above; a hairline under it says it acts. */
 	:where(.profile__value) :global(.profile__value-link) {
-		display: inline-flex;
-		align-items: center;
-		min-height: 2.75rem;
-		margin-block: calc((1lh - 2.75rem) / 2);
+		position: relative;
+		display: inline-block;
 		color: inherit;
 		text-decoration: underline;
 		text-decoration-color: var(--profile-quiet);
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.22em;
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1), text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	:where(.profile__value) :global(.profile__value-link::before) {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block: min(0px, calc((100% - 2.75rem) / 2));
 	}
 	@media (hover: hover) {
 		:where(.profile__value) :global(.profile__value-link:where(:hover)) {
@@ -572,8 +578,11 @@
 			gap: var(--so-space-xl);
 			min-width: 0;
 		}
-
-		/* No portrait: the plate hangs in the margin beside the name, every line of the person's words starts on the
+	}
+	/* No portrait: from a wider page (not a tablet, where the end column would leave how to reach them a few words a
+	   line) the contact and credentials move into a column of their own. */
+	@container (min-width: 56rem) {
+		/* The plate hangs in the margin beside the name, every line of the person's words starts on the
 		   name's edge, and how to reach them and their credentials stack in the end column from the top. */
 		:where(.profile--plate) .profile__grid {
 			grid-template-columns: 7.5rem minmax(0, 3fr) minmax(0, 2fr);

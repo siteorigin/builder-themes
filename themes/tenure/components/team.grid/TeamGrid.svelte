@@ -37,7 +37,8 @@
 	} = $props();
 
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** One level below the section's heading, or its level when the section shows none, so the outline skips none. */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	const list = $derived(Array.isArray(people) ? people : []);
 	const anyPrincipal = $derived(list.some((person) => person?.principal === true));
 	/** The roster layout lists everyone as a row (colleagues under a profile); otherwise the principals come first. */
@@ -622,8 +623,11 @@
 		:where(.team__roster) .team__row:where(:last-child:nth-child(odd)) {
 			grid-column: auto;
 		}
+		/* One colleague sits in the first of the principals' columns, under the roster's full-width rule, as a second
+		   or third would. */
 		.team__roster:where(.team__roster--one) {
-			grid-template-columns: minmax(0, 1fr);
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			max-width: none;
 		}
 	}
 </style>

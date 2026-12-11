@@ -809,8 +809,13 @@
 		.so-header__sub {
 			position: absolute;
 			inset-block-start: calc(100% + var(--so-space-xs));
-			inset-inline-start: calc(-1 * var(--so-space-md));
+			/* Its labels start on the line of the label that opened it (the top-level link is inset by xs). */
+			inset-inline-start: calc(var(--so-space-xs) - var(--so-space-md));
 			min-width: 15rem;
+			/* A long submenu scrolls inside the space under the bar, so a focused link never sits off the screen. */
+			max-height: calc(100dvh - var(--so-header-offset, 4.5rem) - var(--so-space-lg));
+			overflow-y: auto;
+			overscroll-behavior: contain;
 			padding: var(--so-space-xs) 0;
 			background-color: var(--so-color-surface);
 			border: 1px solid var(--so-color-border);
@@ -823,11 +828,15 @@
 		/* The last link's submenu opens towards the start, so it stays on the screen. */
 		:where(.so-header__item:last-child) > .so-header__sub {
 			inset-inline-start: auto;
-			inset-inline-end: calc(-1 * var(--so-space-md));
+			inset-inline-end: calc(var(--so-space-xs) - var(--so-space-md));
 		}
 		/* Before the script starts a submenu lies open; on a wide screen it shows while its link is pointed at or focused. */
 		:where(.so-header__group:where(:not(:hover, :focus-within))) > :where(.so-header__sub-toggle:where([hidden])) + .so-header__sub {
 			display: none;
+		}
+		/* Inside the sheet, which scrolls, a link's focus ring is drawn just inside it, so no side of it is clipped. */
+		:where(.so-header__sub) :global(.so-header__link:where(:focus-visible)) {
+			outline-offset: -3px;
 		}
 		:where(.so-header__sub) :global(.so-header__link) {
 			display: flex;
@@ -851,12 +860,17 @@
 			flex: none;
 			order: 3;
 		}
+		/* Call never breaks inside a word (the flex item's own minimum is its longest word, and its padding keeps it a
+		   fingertip wide), and an owner's longer label wraps by words in a bounded column, so the wordmark and Menu keep
+		   their room at 320px. */
 		.hdr__call {
 			display: inline-flex;
-			flex: none;
+			flex: 0 1 auto;
 			justify-content: center;
-			min-width: 2.75rem;
-			white-space: nowrap;
+			max-width: 7.5rem;
+			text-align: center;
+			text-wrap: balance;
+			line-height: 1.2;
 			overflow-wrap: normal;
 			order: 2;
 			align-items: center;
@@ -1017,7 +1031,7 @@
 			color: var(--so-color-brand);
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
-			text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+			text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 			text-underline-offset: 0.2em;
 		}
 		.hdr__fold-regulatory {
