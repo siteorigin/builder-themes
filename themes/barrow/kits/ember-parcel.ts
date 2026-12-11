@@ -81,7 +81,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('brewing'),
           image: sampleImage('ember-hero', 'A ceramic dripper brewing into a glass server on a wooden counter beside a kraft coffee bag')
         }, { variant: { tone: 'muted', layout: 'media-start' } }),
-        b.place('shop.product-grid', { heading: 'Current coffees', lead: '', pageSize: 4, showBadge: true }),
+        b.place('shop.product-grid', { heading: 'Current coffees', lead: '', pageSize: 3, showBadge: true }, { variant: { layout: 'three-columns' } }),
         b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '', count: 3 }, { variant: { tone: 'muted', layout: 'three-columns' } }),
         b.place('content.media', {
           eyebrow: 'Producers',

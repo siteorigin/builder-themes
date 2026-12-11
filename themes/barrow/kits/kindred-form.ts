@@ -39,7 +39,7 @@ const GUIDES = '@collection:guides';
 
 export const KINDRED_FORM_SHOP = {
   collections: [
-    { handle: 'cleanse-and-tone', title: 'Cleanse and tone', description: 'The first two steps of a simple routine.', image: img('kindred-cleanser', 'A pump bottle of gel cleanser in pale green frosted glass'), products: ['gel-cleanser', 'balancing-toner'] },
+    { handle: 'cleanse-and-tone', title: 'Cleanse and tone', description: 'The first two steps of a simple routine.', image: img('kindred-cleanser', 'A pump bottle of gel cleanser in pale green frosted glass'), products: ['gel-cleanser', 'balancing-toner', 'clay-mask'] },
     { handle: 'treat-and-moisturise', title: 'Treat and moisturise', description: 'Serum, cream and a weekly clay mask.', image: img('kindred-serum', 'An amber glass dropper bottle'), products: ['daily-serum', 'daily-moisturiser', 'clay-mask'] },
     { handle: 'body-and-lips', title: 'Body and lips', description: 'Oil, balm and a lip balm for the rest.', image: img('kindred-oil', 'A body oil in an amber glass bottle with a pump'), products: ['body-oil', 'hand-balm', 'lip-balm'] }
   ],
@@ -78,7 +78,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           image: sampleImage('kindred-hero', 'Amber glass dropper bottle, a pale ceramic jar and a tube on a travertine shelf with a dried sage stem')
         }, { variant: { tone: 'muted' } }),
         b.place('shop.collection-grid', { heading: 'Shop by step', lead: '', count: 3 }, { variant: { layout: 'three-columns' } }),
-        b.place('shop.product-grid', { heading: 'The essentials', lead: '', pageSize: 4, showBadge: true }, { variant: { tone: 'muted' } }),
+        b.place('shop.product-grid', { heading: 'The essentials', lead: '', pageSize: 3, showBadge: true }, { variant: { tone: 'muted', layout: 'three-columns' } }),
         b.place('content.steps', {
           eyebrow: 'A simple routine',
           heading: 'Three steps, morning and evening',
