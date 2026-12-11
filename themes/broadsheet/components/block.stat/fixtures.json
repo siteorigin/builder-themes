@@ -1,0 +1,32 @@
+{
+	"long-copy": {
+		"props": {
+			"value": "9,400",
+			"unit": "words",
+			"label": "The longest essay we have printed, on the harbor’s last boatyard and the three families who kept it open through the winter of 1987",
+			"footnote": "From the winter issue, Issue 14. Word counts are of the essay as printed, without its notes, and the online edition runs the same text with its photographs."
+		}
+	},
+	"range": {
+		"props": {
+			"value": "4,000–9,000",
+			"unit": "words",
+			"label": "Length of an essay we print, and we answer every pitch within six weeks",
+			"footnote": "From our notes for contributors."
+		}
+	},
+	"empty": {
+		"props": {
+			"label": "",
+			"footnote": ""
+		}
+	},
+	"other-business": {
+		"props": {
+			"value": "48",
+			"unit": "hours",
+			"label": "Notice to move a weekday booking at no charge",
+			"footnote": "Applies to visits booked Monday to Friday. Weekend and emergency visits can be moved until noon the day before."
+		}
+	}
+}

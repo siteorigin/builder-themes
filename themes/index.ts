@@ -10,8 +10,12 @@
  */
 import type { AuthoredPack } from '@catalogue/pack';
 import { BUNDLED_THEMES } from './bundled';
-import { FOUNDATION_PACK } from './foundation';
 import { BRAMWELL_PACK } from './bramwell';
+import { BROADSHEET_PACK } from './broadsheet';
+import { CRUET_PACK } from './cruet';
+import { FOUNDATION_PACK } from './foundation';
+import { OCTAVO_PACK } from './octavo';
+import { TENURE_PACK } from './tenure';
 
 export { BUNDLED_THEMES, FOUNDATION_PACK };
 export { FOUNDATION_ALT_PACK } from './foundation-alt';
@@ -23,10 +27,14 @@ export { FOUNDATION_ALT_PACK } from './foundation-alt';
  */
 export const PUBLISHED_THEMES: AuthoredPack[] = [
   FOUNDATION_PACK,
+  BROADSHEET_PACK,
 ];
 
 /** The themes in progress, never published. `npm run new-theme` adds each new one on a line of its own. */
 export const IN_PROGRESS_THEMES: AuthoredPack[] = [
+  OCTAVO_PACK,
+  CRUET_PACK,
+  TENURE_PACK,
   BRAMWELL_PACK,
 ];
 

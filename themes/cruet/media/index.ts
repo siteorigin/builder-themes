@@ -1,0 +1,46 @@
+/**
+ * Cruet's sample pictures: original, fictional, AI-generated photographs in the public domain (see NOTICE.md), shown by
+ * its site kits, layouts and patterns through `sampleImage('<id>')`. The build makes each into `media/<id>.webp`.
+ * Every kit also works without them.
+ */
+import { fileURLToPath } from 'node:url';
+import type { PackMediaSource } from '@catalogue/pack';
+
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
+const LICENSE = 'CC0-1.0';
+
+const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
+
+export const CRUET_MEDIA: PackMediaSource[] = [
+  // Restaurant
+  photo('dining-room', 'Dining room', 'Wooden tables laid with linen and olive branches beside a tall window in warm afternoon light'),
+  photo('dish-squash', 'Roasted squash', 'Roasted honeynut squash with browned butter, seeds and sage on a stoneware plate'),
+  photo('dish-pasta', 'Hand-rolled pasta', 'Ribbons of hand-rolled pasta with a slow tomato and fennel sauce in a shallow bowl'),
+  photo('dish-fish', 'Pan-roasted fish', 'A crisp-skinned white fish fillet on braised greens with a lemon wedge'),
+  photo('dish-tart', 'Plum and almond tart', 'A plum and almond tart with one slice cut, on a stoneware plate with cream'),
+  photo('kitchen-pass', 'Kitchen pass', 'Plated dishes on a kitchen pass under a warm lamp as hands add a herb garnish'),
+  photo('private-room', 'Private room', 'A long wooden table laid for ten in a small private dining room'),
+  photo('table-bread', 'Bread and oil', 'Torn bread, olive oil, olives and a glass of red wine on a worn wooden table'),
+  // Café and bakery
+  photo('bakery-counter', 'Bakery counter', 'A glass counter of croissants, buns and sourdough loaves in morning light'),
+  photo('sourdough', 'Sourdough', 'A sourdough loaf cut open to show its crumb, on a floured cloth'),
+  photo('buns', 'Cardamom buns', 'A tray of glazed cardamom buns fresh from the oven'),
+  photo('coffee-croissant', 'Coffee and croissant', 'A flat white and a croissant on a marble table by a window'),
+  photo('dough-hands', 'Shaping dough', 'Hands shaping dough on a floured wooden bench'),
+  photo('cafe-interior', 'Café interior', 'A small café with window seating, round tables and a long counter'),
+  photo('pastry-case', 'Pastry case', 'Fruit tarts, almond croissants and cookies on a wooden shelf'),
+  photo('pickup-shelf', 'Pick-up shelf', 'A celebration cake in a kraft box and paper-bagged loaves on a pick-up shelf'),
+  // Caterer
+  photo('buffet', 'Buffet table', 'A long buffet of roasted vegetables, grain salads and flatbreads on wooden platters'),
+  photo('canapes', 'Passed canapés', 'A slate tray of small tartlets and skewers being passed at an event'),
+  photo('garden-table', 'Garden table', 'A long banquet table laid under trees with bread, vegetables and wildflowers'),
+  photo('lunch-boxes', 'Boxed lunches', 'Kraft boxes of grain salad, chicken and fruit on a meeting-room table'),
+  photo('prep-kitchen', 'Prep kitchen', 'Starters being plated on a stainless steel counter in a prep kitchen'),
+  photo('dessert-table', 'Dessert table', 'A tiered stand of small cakes, tarts and macarons with fresh flowers'),
+  // Food truck
+  photo('truck-street', 'Truck on the street', 'A rust-red food truck with a cream awning parked beside two picnic tables at dusk'),
+  photo('truck-window', 'Service window', 'A wrapped flatbread sandwich being passed through a food truck window'),
+  photo('truck-grill', 'Flat-top grill', 'Charred vegetables and flatbreads cooking on a flat-top grill'),
+  photo('street-dish', 'Flatbread wrap', 'A charred flatbread wrap with pickled onions, crisp potatoes and a lime wedge in a paper tray'),
+  photo('truck-market', 'Evening market', 'A food truck lit by string lights at an evening market')
+];

@@ -1,0 +1,47 @@
+{
+	"no-thumbnails": {
+		"props": {
+			"showThumbnails": false
+		}
+	},
+	"beside-without-thumbnails": {
+		"props": {
+			"showThumbnails": false
+		},
+		"variants": {
+			"thumbnails": "beside"
+		}
+	},
+	"own-square-plate": {
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"own-wide-plate": {
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "3/2"
+				}
+			},
+			"thumbnail": {
+				"base": {
+					"border": "2px solid currentColor"
+				}
+			}
+		}
+	},
+	"own-thumbnail-corners": {
+		"overrides": {
+			"thumbnail": {
+				"base": {
+					"radius": "6px"
+				}
+			}
+		}
+	}
+}

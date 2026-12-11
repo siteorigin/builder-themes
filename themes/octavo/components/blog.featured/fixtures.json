@@ -1,0 +1,110 @@
+{
+	"newest": {
+		"props": {}
+	},
+	"standard": {
+		"props": {},
+		"variants": {
+			"layout": "standard"
+		}
+	},
+	"with-heading": {
+		"props": {
+			"heading": "From the latest issue",
+			"lead": "One story from this quarter, set large."
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": ""
+		}
+	},
+	"no-picture": {
+		"props": {
+			"entry": "en_kerb"
+		}
+	},
+	"no-picture-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"entry": "en_kerb"
+		}
+	},
+	"long-headline": {
+		"props": {
+			"entry": "en_hall"
+		}
+	},
+	"long-headline-picture": {
+		"props": {
+			"entry": "en_hall"
+		},
+		"variants": {
+			"layout": "standard"
+		}
+	},
+	"no-deck": {
+		"props": {
+			"entry": "en_bench"
+		}
+	},
+	"no-author": {
+		"props": {
+			"entry": "en_walk"
+		}
+	},
+	"no-category": {
+		"props": {
+			"entry": "en_lamp"
+		}
+	},
+	"wide-picture": {
+		"props": {},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"soft": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"dark-no-picture": {
+		"props": {
+			"entry": "en_kerb"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"filtered": {
+		"props": {
+			"collection": "articles",
+			"category": "places"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"with-eyebrow": {
+		"props": {
+			"eyebrow": "Featured story"
+		}
+	}
+}

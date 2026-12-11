@@ -1,0 +1,58 @@
+{
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the video",
+			"caption": "A caption that says what the video shows."
+		}
+	},
+	"youtube": {
+		"props": {
+			"title": "A morning in the bakery",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"caption": "Shaping the first loaves before opening."
+		}
+	},
+	"youtube-no-caption": {
+		"props": {
+			"title": "A morning in the bakery",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			}
+		}
+	},
+	"long-caption": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"caption": "A longer passage that runs to three or four sentences, to show how the caption holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"card-with-caption": {
+		"props": {
+			"title": "A morning in the bakery",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"caption": "Shaping the first loaves before opening."
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"inverse-with-caption": {
+		"props": {
+			"title": "A morning in the bakery",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=abcdefghijk"
+			},
+			"caption": "Shaping the first loaves before opening."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

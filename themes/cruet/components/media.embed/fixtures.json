@@ -1,0 +1,78 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Reservations",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more words than its defaults give. The calendar, the party size and the notes for the kitchen all wrap as they should.",
+			"url": "https://example.com/embed",
+			"title": "A much longer title for the embedded content, with the name of the booking service and the room in it"
+		}
+	},
+	"widescreen": {
+		"props": {
+			"eyebrow": "Reservations",
+			"heading": "Reserve a table",
+			"lead": "Pick a night and a party size.",
+			"url": "https://example.com/embed",
+			"title": "Reserve a table"
+		}
+	},
+	"standard": {
+		"props": {
+			"heading": "Our playlist",
+			"lead": "What is on in the dining room.",
+			"url": "https://example.com/embed",
+			"title": "The dining room playlist",
+			"size": "4:3",
+			"eyebrow": ""
+		}
+	},
+	"fixed-height": {
+		"props": {
+			"heading": "Request a quote",
+			"lead": "Tell us the date, the guests and the kind of event.",
+			"url": "https://example.com/embed",
+			"title": "Request a catering quote",
+			"size": "fixed",
+			"height": 640,
+			"eyebrow": ""
+		}
+	},
+	"short-player": {
+		"props": {
+			"heading": "Listen while you wait",
+			"url": "https://example.com/embed",
+			"title": "Playlist",
+			"size": "fixed",
+			"height": 152,
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"square": {
+		"props": {
+			"heading": "Join the list",
+			"lead": "A note when the menu changes.",
+			"url": "https://example.com/embed",
+			"title": "Newsletter sign-up",
+			"size": "1:1",
+			"eyebrow": ""
+		}
+	},
+	"no-heading": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reserve a table",
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-address": {
+		"props": {
+			"heading": "Reserve a table",
+			"lead": "The booking calendar is not connected yet.",
+			"url": "",
+			"eyebrow": ""
+		}
+	}
+}

@@ -1,0 +1,43 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Visit the restaurant, the bakery or the market stall",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"address": "Unit 4, The Old Brewery Courtyard, 128 Long Orchard Row, Millbrook Upon Severn, Gloucestershire, AB1 2CD",
+			"latitude": "0",
+			"longitude": "0",
+			"title": "A much longer title for the map that runs over two or three lines on a phone"
+		}
+	},
+	"google-maps": {
+		"props": {
+			"provider": "google",
+			"lead": "",
+			"address": "28 Orchard Row, Millbrook"
+		}
+	},
+	"coordinates-only": {
+		"props": {
+			"address": "",
+			"latitude": "51.5",
+			"longitude": "-0.12",
+			"lead": "",
+			"title": "Map showing the food truck's usual spot"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"no-place": {
+		"props": {
+			"address": "",
+			"latitude": "",
+			"longitude": ""
+		}
+	}
+}

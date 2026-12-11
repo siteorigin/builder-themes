@@ -1,0 +1,162 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"actionLabel": "Send a pitch",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/pitch"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "A much longer step title that runs over two or three lines on a phone",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Step 2",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Step 3",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Step 4",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"title": "Step 5",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-6",
+					"icon": "",
+					"title": "Step 6",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				}
+			]
+		}
+	},
+	"one-step": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Pitch",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				}
+			]
+		}
+	},
+	"two-steps-action": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Pitch",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Publish",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				}
+			],
+			"actionLabel": "Send a pitch",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/pitch"
+			}
+		}
+	},
+	"split-with-action": {
+		"props": {
+			"actionLabel": "Send a pitch",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/pitch"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"with-icons": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"title": "Pitch",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-2",
+					"icon": "map-pin",
+					"title": "Go and look",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-3",
+					"icon": "book-open",
+					"title": "Publish",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				}
+			]
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "للمساهمين",
+			"heading": "كيف تصل مقالة إلى المجلة",
+			"lead": "طريق واضح بلا مفاجآت.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "اقتراح",
+					"description": "أرسل فقرة عمّا تريد أن تنظر إليه، وأين."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "اذهب وانظر",
+					"description": "اقضِ وقتاً حقيقياً في المكان."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "النشر",
+					"description": "تُنشر المقالة مطبوعة وعلى الإنترنت في اليوم نفسه."
+				}
+			]
+		}
+	}
+}

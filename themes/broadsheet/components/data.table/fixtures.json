@@ -1,0 +1,895 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "What goes into an issue of the Review, department by department, from the long essays to the readers’ notes",
+			"lead": "Source: the contents pages of issues 12 to 14, counted on 1 December 2026. A piece that runs in two parts is counted once; a letter answered by its writer’s subject is counted as two letters; a portfolio is counted as one piece however many photographs it holds. Notes from the cities are the short dispatches readers send from the season’s city.",
+			"caption": "Pieces in each of the last three issues, by department, with the total for all three",
+			"table": {
+				"columns": [
+					{
+						"id": "col_department",
+						"label": "Department"
+					},
+					{
+						"id": "col_issue_12",
+						"label": "Issue 12",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_13",
+						"label": "Issue 13",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_14",
+						"label": "Issue 14, the winter issue",
+						"align": "end"
+					},
+					{
+						"id": "col_total",
+						"label": "All three issues",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Long form"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Essays"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "6"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "5"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "6"
+								}
+							],
+							"col_total": [
+								{
+									"text": "17"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Reports"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "2"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "3"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "2"
+								}
+							],
+							"col_total": [
+								{
+									"text": "7"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Portfolios"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "1"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "1"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "1"
+								}
+							],
+							"col_total": [
+								{
+									"text": "3"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Short form"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Letters"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "11"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "13"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "16"
+								}
+							],
+							"col_total": [
+								{
+									"text": "40"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_7",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Notes from the cities, written by readers in the city we covered that season"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "4"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "4"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "5"
+								}
+							],
+							"col_total": [
+								{
+									"text": "13"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_8",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Every department",
+									"strong": true
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "24",
+									"strong": true
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "26",
+									"strong": true
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "30",
+									"strong": true
+								}
+							],
+							"col_total": [
+								{
+									"text": "80",
+									"strong": true
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		}
+	},
+	"row-headings": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_department",
+						"label": "Department"
+					},
+					{
+						"id": "col_issue_9",
+						"label": "Issue 9",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_10",
+						"label": "Issue 10",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_11",
+						"label": "Issue 11",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_12",
+						"label": "Issue 12",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_13",
+						"label": "Issue 13",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_14",
+						"label": "Issue 14",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Essays"
+								}
+							],
+							"col_issue_9": [
+								{
+									"text": "118"
+								}
+							],
+							"col_issue_10": [
+								{
+									"text": "124"
+								}
+							],
+							"col_issue_11": [
+								{
+									"text": "120"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "130"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "126"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "136"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Reports"
+								}
+							],
+							"col_issue_9": [
+								{
+									"text": "34"
+								}
+							],
+							"col_issue_10": [
+								{
+									"text": "32"
+								}
+							],
+							"col_issue_11": [
+								{
+									"text": "40"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "30"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "38"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "32"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Portfolios"
+								}
+							],
+							"col_issue_9": [
+								{
+									"text": "16"
+								}
+							],
+							"col_issue_10": [
+								{
+									"text": "16"
+								}
+							],
+							"col_issue_11": [
+								{
+									"text": "16"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "24"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "16"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "24"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Letters"
+								}
+							],
+							"col_issue_9": [
+								{
+									"text": "12"
+								}
+							],
+							"col_issue_10": [
+								{
+									"text": "14"
+								}
+							],
+							"col_issue_11": [
+								{
+									"text": "12"
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "20"
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "16"
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "20"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Every department",
+									"strong": true
+								}
+							],
+							"col_issue_9": [
+								{
+									"text": "180",
+									"strong": true
+								}
+							],
+							"col_issue_10": [
+								{
+									"text": "186",
+									"strong": true
+								}
+							],
+							"col_issue_11": [
+								{
+									"text": "188",
+									"strong": true
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "204",
+									"strong": true
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "196",
+									"strong": true
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "212",
+									"strong": true
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Pages by department and issue",
+			"heading": "How many pages each department filled",
+			"lead": "Source: the contents pages of issues 9 to 14. A page shared by two departments is counted for the one that starts on it."
+		}
+	},
+	"one-row": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_department",
+						"label": "Department"
+					},
+					{
+						"id": "col_issue_12",
+						"label": "Issue 12",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_13",
+						"label": "Issue 13",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_14",
+						"label": "Issue 14",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_department": [
+								{
+									"text": "Every department",
+									"strong": true
+								}
+							],
+							"col_issue_12": [
+								{
+									"text": "24",
+									"strong": true
+								}
+							],
+							"col_issue_13": [
+								{
+									"text": "26",
+									"strong": true
+								}
+							],
+							"col_issue_14": [
+								{
+									"text": "30",
+									"strong": true
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"table-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"no-rows": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_department",
+						"label": "Department"
+					},
+					{
+						"id": "col_issue_12",
+						"label": "Issue 12",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_13",
+						"label": "Issue 13",
+						"align": "end"
+					},
+					{
+						"id": "col_issue_14",
+						"label": "Issue 14",
+						"align": "end"
+					}
+				],
+				"rows": []
+			}
+		}
+	},
+	"ungrouped": {
+		"props": {
+			"caption": "Issues in print",
+			"table": {
+				"columns": [
+					{
+						"id": "col_issue",
+						"label": "Issue"
+					},
+					{
+						"id": "col_season",
+						"label": "Season"
+					},
+					{
+						"id": "col_pages",
+						"label": "Pages",
+						"align": "end"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_issue": [
+								{
+									"text": "Issue 14"
+								}
+							],
+							"col_season": [
+								{
+									"text": "Winter 2026"
+								}
+							],
+							"col_pages": [
+								{
+									"text": "212"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$22"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_issue": [
+								{
+									"text": "Issue 13"
+								}
+							],
+							"col_season": [
+								{
+									"text": "Autumn 2026"
+								}
+							],
+							"col_pages": [
+								{
+									"text": "196"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$18"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_issue": [
+								{
+									"text": "Issue 12"
+								}
+							],
+							"col_season": [
+								{
+									"text": "Summer 2026"
+								}
+							],
+							"col_pages": [
+								{
+									"text": "204"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$18"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_issue": [
+								{
+									"text": "Issue 11"
+								}
+							],
+							"col_season": [
+								{
+									"text": "Spring 2026"
+								}
+							],
+							"col_pages": [
+								{
+									"text": "188"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$18"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": false,
+			"heading": "The Review in print",
+			"lead": "Source: the issue listings on our back issues page, as of 1 December 2026. Issues 2 and 5 are out of print."
+		}
+	},
+	"other-business": {
+		"props": {
+			"heading": "Weekly classes at the Fernhill pool",
+			"lead": "Times may change in school holidays. Check the noticeboard by the front desk.",
+			"caption": "Classes, autumn term",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_class",
+						"label": "Class"
+					},
+					{
+						"id": "col_day",
+						"label": "Day"
+					},
+					{
+						"id": "col_time",
+						"label": "Time"
+					},
+					{
+						"id": "col_price",
+						"label": "Per class",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Adults"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Lane swimming"
+								}
+							],
+							"col_day": [
+								{
+									"text": "Every day"
+								}
+							],
+							"col_time": [
+								{
+									"text": "6 to 9 a.m."
+								}
+							],
+							"col_price": [
+								{
+									"text": "$6"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Aqua fit"
+								}
+							],
+							"col_day": [
+								{
+									"text": "Tuesday"
+								}
+							],
+							"col_time": [
+								{
+									"text": "6:30 p.m."
+								}
+							],
+							"col_price": [
+								{
+									"text": "$9"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Children"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Beginners"
+								}
+							],
+							"col_day": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"col_time": [
+								{
+									"text": "9 a.m."
+								}
+							],
+							"col_price": [
+								{
+									"text": "$8"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_class": [
+								{
+									"text": "Improvers"
+								}
+							],
+							"col_day": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"col_time": [
+								{
+									"text": "10 a.m."
+								}
+							],
+							"col_price": [
+								{
+									"text": "$8"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "By department",
+			"heading": ""
+		}
+	}
+}

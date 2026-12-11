@@ -1,0 +1,34 @@
+{
+	"filled": {
+		"props": {
+			"eyebrow": "Issues",
+			"heading": "The issues, and what is in them",
+			"lead": "Four issues a year since the autumn of 2023, each built around one subject. The latest are below; subscribers read every back issue in full online."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": ""
+		}
+	},
+	"contact": {
+		"props": {
+			"eyebrow": "Contact",
+			"heading": "Write to the Review",
+			"lead": "Agree, disagree or tell us what we missed. Letters, tips and questions about a subscription each go to a desk of their own."
+		}
+	},
+	"blog": {
+		"props": {
+			"eyebrow": "Blog",
+			"heading": "Essays and dispatches",
+			"lead": "Everything the Review publishes, the newest first."
+		}
+	}
+}

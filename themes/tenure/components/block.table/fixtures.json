@@ -1,0 +1,203 @@
+{
+	"with-row-headings": {
+		"props": {
+			"caption": "What each fee covers",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Service"
+					},
+					{
+						"id": "c1",
+						"label": "Plan only"
+					},
+					{
+						"id": "c2",
+						"label": "Ongoing advice"
+					},
+					{
+						"id": "c3",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Financial plan"
+								}
+							],
+							"c1": [
+								{
+									"text": "Yes"
+								}
+							],
+							"c2": [
+								{
+									"text": "Yes"
+								}
+							],
+							"c3": [
+								{
+									"text": "£2,400 once"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Annual review"
+								}
+							],
+							"c1": [
+								{
+									"text": "No"
+								}
+							],
+							"c2": [
+								{
+									"text": "Yes"
+								}
+							],
+							"c3": [
+								{
+									"text": "Included"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Telephone and email"
+								}
+							],
+							"c1": [
+								{
+									"text": "For three months"
+								}
+							],
+							"c2": [
+								{
+									"text": "Whenever you need us"
+								}
+							],
+							"c3": [
+								{
+									"text": "Included"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Pension transfer review"
+								}
+							],
+							"c1": [
+								{
+									"text": "Separate fee"
+								}
+							],
+							"c2": [
+								{
+									"text": "Separate fee"
+								}
+							],
+							"c3": [
+								{
+									"text": "£1,200"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"caption": "A longer caption for the table, running onto a second line on a phone, to show how it wraps",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "A column heading longer than its values"
+					},
+					{
+						"id": "c1",
+						"label": "Another long heading"
+					},
+					{
+						"id": "c2",
+						"label": "Amount",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "A much longer value that runs over two or three lines on a phone, to show how a cell holds it"
+								}
+							],
+							"c1": [
+								{
+									"text": "Short"
+								}
+							],
+							"c2": [
+								{
+									"text": "1,250.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Short"
+								}
+							],
+							"c1": [
+								{
+									"text": "A longer passage in a cell, to show how the row grows"
+								}
+							],
+							"c2": [
+								{
+									"text": "12.50"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"compact": {
+		"props": {
+			"rowHeaders": true
+		},
+		"variants": {
+			"density": "compact"
+		}
+	}
+}

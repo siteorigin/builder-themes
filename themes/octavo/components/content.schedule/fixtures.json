@@ -1,0 +1,371 @@
+{
+	"appearances": {
+		"props": {
+			"eyebrow": "Mara Linden",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"date": "2027-01-23",
+					"time": "7:00 pm",
+					"title": "Reading and conversation: The Salt Ledger",
+					"details": "",
+					"place": "The Reading Room, Port Marlow",
+					"status": "upcoming",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"date": "2027-02-11",
+					"time": "6:30 pm",
+					"title": "Paperback launch evening",
+					"details": "",
+					"place": "Ferrier Books, Stillwater Bay",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"date": "2027-03-20",
+					"time": "10:00 am",
+					"title": "Writers' weekend: the quiet novel",
+					"details": "",
+					"place": "Ashgrove Hall, Corran",
+					"status": "sold-out",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"date": "2026-11-14",
+					"time": "7:30 pm",
+					"title": "Evening reading",
+					"details": "",
+					"place": "Larkmoor Library, Larkmoor",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Invite Mara to speak",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"date": "2027-01-23",
+					"time": "7:00 pm",
+					"title": "Reading and conversation: The Salt Ledger",
+					"details": "",
+					"place": "The Reading Room, Port Marlow",
+					"status": "upcoming",
+					"linkLabel": "Details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"date": "2027-03-20",
+					"time": "",
+					"title": "Writers' weekend: the quiet novel",
+					"details": "",
+					"place": "Ashgrove Hall, Corran",
+					"status": "sold-out",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"date": "2026-11-14",
+					"time": "7:30 pm",
+					"title": "Evening reading",
+					"details": "",
+					"place": "Larkmoor Library, Larkmoor",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"year-groups": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "2027",
+					"date": "2027-01-23",
+					"time": "7:00 pm",
+					"title": "Reading and conversation",
+					"details": "",
+					"place": "Port Marlow",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "2027",
+					"date": "2027-02-11",
+					"time": "6:30 pm",
+					"title": "Paperback launch evening",
+					"details": "",
+					"place": "Stillwater Bay",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "2026",
+					"date": "2026-11-14",
+					"time": "7:30 pm",
+					"title": "Evening reading",
+					"details": "",
+					"place": "Larkmoor",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "2026",
+					"date": "2026-10-02",
+					"time": "",
+					"title": "A conversation about tide tables",
+					"details": "",
+					"place": "Netherby",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"programme": {
+		"props": {
+			"heading": "Programme",
+			"lead": "What happens, and where, on the day.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"date": "",
+					"time": "9:00",
+					"title": "Doors and coffee",
+					"details": "",
+					"place": "Foyer",
+					"status": "none",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday",
+					"date": "",
+					"time": "10:00–11:15",
+					"title": "Setting a long headline",
+					"details": "A workshop on headlines that run to two lines, and what to cut.",
+					"place": "Room 2",
+					"status": "none",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Sunday",
+					"date": "",
+					"time": "Evening",
+					"title": "Closing supper",
+					"details": "",
+					"place": "",
+					"status": "none",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"date": "2027-12-31",
+					"time": "11:30 pm",
+					"title": "A much longer title that runs over two or three lines on a phone, to show how a row holds it beside its date",
+					"details": "A longer line of details that runs to two sentences, to show how the row holds more text than its defaults give. It wraps as it should.",
+					"place": "A venue with a long name, a hall with a longer one, and a town with an even longer name than either",
+					"status": "upcoming",
+					"linkLabel": "Register for this event",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"date": "2027-01-05",
+					"time": "",
+					"title": "Short title",
+					"details": "",
+					"place": "Place",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"date": "2027-02-11",
+					"time": "6:30 pm",
+					"title": "Paperback launch evening",
+					"details": "",
+					"place": "Ferrier Books, Stillwater Bay",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-date": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"date": "",
+					"time": "",
+					"title": "A title with no date or time",
+					"details": "",
+					"place": "Somewhere",
+					"status": "upcoming",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-items": {
+		"props": {
+			"items": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "المواعيد",
+			"lead": "قراءات ومحاضرات وتوقيعات، تُضاف حين تتأكد.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"date": "2027-01-23",
+					"time": "7:00 م",
+					"title": "قراءة ونقاش",
+					"details": "",
+					"place": "قاعة القراءة، بورت مارلو",
+					"status": "upcoming",
+					"linkLabel": "التفاصيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"date": "2026-11-14",
+					"time": "7:30 م",
+					"title": "أمسية قراءة",
+					"details": "",
+					"place": "مكتبة لاركمور",
+					"status": "past",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

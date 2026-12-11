@@ -1,0 +1,84 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "See the lunch menu",
+			"primaryLink": { "type": "url", "target": "https://example.com/menu" },
+			"secondaryLabel": "Find us",
+			"secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+		}
+	},
+	"one-action": {
+		"props": {
+			"eyebrow": "Saturday only",
+			"heading": "Brunch from nine",
+			"lead": "Eggs your way, a short pastry list and coffee that keeps coming.",
+			"note": "",
+			"primaryLabel": "Reserve a table",
+			"primaryLink": { "type": "url", "target": "https://example.com/reserve" }
+		}
+	},
+	"start-with-actions": {
+		"props": {
+			"primaryLabel": "See the lunch menu",
+			"primaryLink": { "type": "url", "target": "https://example.com/menu" },
+			"secondaryLabel": "Find us",
+			"secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+		},
+		"variants": { "layout": "start" }
+	},
+	"brand-with-actions": {
+		"props": {
+			"primaryLabel": "See the lunch menu",
+			"primaryLink": { "type": "url", "target": "https://example.com/menu" },
+			"secondaryLabel": "Find us",
+			"secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+		},
+		"variants": { "tone": "brand" }
+	},
+	"inverse-with-actions": {
+		"props": {
+			"primaryLabel": "See the lunch menu",
+			"primaryLink": { "type": "url", "target": "https://example.com/menu" },
+			"secondaryLabel": "Find us",
+			"secondaryLink": { "type": "url", "target": "https://example.com/visit" }
+		},
+		"variants": { "tone": "inverse" }
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Every Sunday, all through the autumn and well into the winter",
+			"heading": "Slow-braised short rib with horseradish gremolata, charred leeks and the last of the squash",
+			"lead": "We cook one long menu each Sunday from what the farms bring in that week and serve it family style at shared tables, so the dishes change, the plates go round and nobody leaves hungry. Come early for a drink at the bar.",
+			"note": "Dietary needs are easy to meet when you tell us the day before, and the kitchen will talk you through every plate when it reaches the table, so just ask your server when you sit down.",
+			"primaryLabel": "Reserve a place at the Sunday supper table",
+			"primaryLink": { "type": "url", "target": "https://example.com/reserve" },
+			"secondaryLabel": "Read how the supper club works",
+			"secondaryLink": { "type": "url", "target": "https://example.com/supper" }
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Closed Mondays",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "本日のランチ",
+			"heading": "市場の食材で仕立てる日替わりのお昼ごはん",
+			"lead": "スープ二種と市場のサラダ、自家製パンのサンドイッチ。気軽にお立ち寄りください。",
+			"note": "アレルギーがある方は、ご注文のときにお知らせください。",
+			"primaryLabel": "ランチのメニューを見る",
+			"primaryLink": { "type": "url", "target": "https://example.com/menu" }
+		}
+	}
+}

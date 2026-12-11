@@ -1,0 +1,61 @@
+# Runs heavy checks on remote runners with spotexec (`sx`). Runners and accounts live in each developer's
+# ~/.config/spotexec/config.toml.
+#
+#   sx test tests/foo.test.ts    one or more test files (the tests the change reaches, never the whole suite)
+#   sx test-all                  the whole suite, as `npm test` runs it (the stabilization pass after merging only)
+#   sx typecheck                 `npm run typecheck`
+#   sx build-fast                `npm run build:fast`: every theme's release, format and validation, no thumbnails
+#   sx verify                    typecheck and build-fast at once
+#
+# It is what pull request CI ran (`.github/workflows/ci.yml`): the type check, the tests and the fast build. Selecting
+# the tests a change reaches happens here, where the base to diff against is (`vitest list --filesOnly --changed
+# <merge base>`); only the chosen files go to `sx test`, since a slot's .git holds one commit.
+#
+# The `builder` submodule is not synced: [setup] (scripts/sx-setup.sh) fetches the pinned commit onto the runner.
+version = 1
+timeout = "15m"
+queue_timeout = "60m"
+env_allow = ["NODE_OPTIONS", "TZ"]
+
+[sync]
+mode = "auto"
+writeback = "always"
+# builder/ is the submodule: the setup puts it on the runner, and it never comes back.
+exclude = [".env*", "!.env.example", "*.pem", "*.key", "builder/"]
+# Tests ask git about the checkout (tests/reference.test.ts) and the setup reads the submodule's pinned commit.
+git_seed = true
+
+# `npm ci`, then Chromium for the tests that draw (tests/audit.test.ts skips them when it is missing). The image sets
+# PLAYWRIGHT_BROWSERS_PATH=0, so Chromium lands inside node_modules and is cached with it.
+[deps]
+lockfiles = ["package-lock.json"]
+install = "npm ci && npx playwright install chromium"
+cache_dirs = ["node_modules"]
+timeout = "20m"
+
+[setup]
+run = "scripts/sx-setup.sh"
+timeout = "5m"
+
+[container]
+dockerfile = ".spotexec/Dockerfile"
+
+[tasks.test]
+run = "npx vitest run {args}"
+
+[tasks.test-all]
+run = "npm test"
+exclusive = true
+timeout = "30m"
+
+# tsc over this repository and the Builder's modules it imports peaks high; give it room.
+[tasks.typecheck]
+run = "NODE_OPTIONS=--max-old-space-size=8192 npm run typecheck"
+timeout = "15m"
+
+[tasks.build-fast]
+run = "npm run build:fast"
+
+[tasks.verify]
+parallel = ["typecheck", "build-fast"]
+fail_fast = false

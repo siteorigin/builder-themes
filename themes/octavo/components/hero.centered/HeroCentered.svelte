@@ -1,0 +1,199 @@
+<script>
+	/**
+	 * Opening statement (hero.centered keeps its ID for the contract; Octavo's is start-aligned, never centred).
+	 *
+	 * The strong move: a sans headline and a serif deck hung from the masthead's own strong rule, so a page opens like a
+	 * masthead statement rather than a banner, with no second rule of its own stacked under the first. Stacked it is a
+	 * kicker, the headline, the deck, one primary action with an optional text link, and a small note. "Deck beside"
+	 * (layout start) sets the deck and actions in the columns beside the headline, on the site grid, level with it. No
+	 * badge, no gradient, no centred paragraph.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'About the magazine',
+		heading = 'Everyday design, looked at closely',
+		headingLevel = 'h1',
+		headingEntrance = 'none',
+		lead = 'Field Notes Quarterly is a small magazine about the signs, objects and places we use without noticing. Four issues a year, each written by someone who went and looked.',
+		primaryLabel = '',
+		primaryLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
+		note = 'Free to read online. Print copies of each issue go out by post.',
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_px = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
+</script>
+
+<section
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+	<div class={['hero__container', so_o?.container]}>
+		{#if hasContent}
+			<div class={['hero__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element
+						this={headingLevel}
+						data-so-text={so_text?.('heading')}
+						data-appear={headingEntrance === 'words' ? 'words' : undefined}
+						class={['hero__heading', so_o?.heading]}
+					>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if hasActions}
+					<div class={['hero__actions', so_o?.actions]}>
+						{#if has(primaryLabel)}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if has(secondaryLabel)}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+			</div>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
+	:where(.hero--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+		--hero-muted: var(--so-color-muted);
+		--hero-kicker: var(--so-color-brand);
+	}
+	:where(.hero--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+		--hero-muted: var(--so-color-muted);
+		--hero-kicker: var(--so-color-brand);
+	}
+	:where(.hero--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--hero-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
+		--hero-kicker: var(--so-color-accent);
+	}
+	:where(.hero--tone-brand) {
+		background-color: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+		--hero-muted: color-mix(in srgb, var(--so-color-on-brand) 82%, var(--so-color-brand));
+		--hero-kicker: var(--so-color-on-brand);
+	}
+
+	/* Compact: a statement, not a banner. */
+	.hero {
+		padding-block: var(--so-space-2xl);
+	}
+	.hero__container {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* The statement, under the masthead's rule rather than one of its own. */
+	.hero__content {
+		display: grid;
+		justify-items: start;
+		align-content: start;
+	}
+	.hero__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--hero-kicker);
+	}
+	/* A display line of about thirty-five characters, so a longer promise wraps above its deck rather than running past it. */
+	.hero__heading {
+		max-width: 18em;
+		text-wrap: balance;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	.hero__lead {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	/* The button and the text link share a baseline, so the link's words sit level with the button's label. */
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-md) var(--so-space-lg);
+		margin-block-start: var(--so-space-lg);
+	}
+	/* The text link keeps a 44px target. */
+	:where(.hero__actions) :global(.hero__action:where(.so-btn--text)) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+	.hero__note {
+		max-width: 34em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--hero-muted);
+	}
+
+	/*
+	 * Deck beside: the deck, actions and note take the second half of the site grid's columns, the headline the first
+	 * half but one empty column, so the deck stays close to the words it follows and a site of eight or sixteen columns
+	 * keeps the same proportions. The headline and the deck start on the same row, under the kicker when there is one.
+	 * Stacked below desktop.
+	 */
+	@media (min-width: 1024px) {
+		:where(.hero--layout-start) .hero__content {
+			--hero-columns: max(4, var(--so-grid-columns));
+			--hero-deck: calc(round(var(--hero-columns) / 2, 1) + 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.hero--layout-start) .hero__eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.hero--layout-start) .hero__heading {
+			grid-column: 1 / calc(var(--hero-deck) - 1);
+			grid-row: span 3;
+		}
+		:where(.hero--layout-start) :is(.hero__lead, .hero__actions, .hero__note) {
+			grid-column: var(--hero-deck) / -1;
+		}
+		:where(.hero--layout-start) .hero__lead {
+			margin-block-start: 0;
+		}
+	}
+</style>
