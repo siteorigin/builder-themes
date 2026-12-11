@@ -58,9 +58,10 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
   {
     id: 'branding-agency',
     name: 'Form & Signal',
-    description: 'A brand strategy and identity studio: selected projects as case studies, three services, the studio and a brief form. Large type, stepped columns, one violet field.',
+    description:
+      'For a branding or identity design studio: it leads with a large-type statement and selected work, with a case-study page for each project, a services index, a studio page and a project brief form.',
     siteTypes: ['business', 'portfolio'],
-    tags: ['creative', 'agency', 'branding', 'expressive', 'identity', 'strategy', 'design studio', 'case studies'],
+    tags: ['branding', 'brand identity', 'logo design', 'brand strategy', 'design studio', 'creative agency', 'case studies', 'portfolio'],
     siteDescription: '{siteName} is a brand strategy and identity studio. See the work, the thinking behind it, and how to start a project.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: brand strategy and identity for organisations with something to say.' }, (b) => [
@@ -507,12 +508,12 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             bestFor: { type: 'string', label: 'Best for', default: '', multiline: true },
             timescale: { type: 'string', label: 'Timescale', default: '' }
           },
-          archivePreset: { layout: 'text', show: { excerpt: true, date: false, author: false, categories: false, readMore: true } },
           authorArchives: false,
           rss: false,
           pageSize: 12
         },
         entryLayout: 'branding-agency-service',
+        archiveLayout: 'branding-agency-services',
         inMenu: true,
         entries: [
           {

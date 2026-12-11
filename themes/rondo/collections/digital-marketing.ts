@@ -10,7 +10,7 @@ import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-d
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import type { Condition, StyleProps } from '@shared/types';
-import { OPENING_RULE, ROW_LINK, WIDTH, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, WIDTH, archiveLead, archiveList, entryNav, enquiryRow, indexRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
 const entry = (field: string) => ({ $entry: field });
 
@@ -150,7 +150,7 @@ const SERVICE_LAYOUT = collectionLayout(
       picture(b),
       bodyBand(b),
       enquiry(b, 'Thirty minutes, by video or phone.', 'Request a discovery call'),
-      entryNav(b, 'Next service', 'Previous service')
+      entryNav(b, 'Next service', 'Previous service', { label: 'All services', link: collectionLink('services') })
     ])
   ]
 );
@@ -309,7 +309,7 @@ const SECTOR_LAYOUT = collectionLayout(
       ], 'surface-alt', '0'),
       bodyBand(b),
       enquiry(b, 'Thirty minutes, by video or phone.', 'Request a discovery call'),
-      entryNav(b, 'Next sector', 'Previous sector')
+      entryNav(b, 'Next sector', 'Previous sector', { label: 'All industries', link: collectionLink('sectors') })
     ])
   ]
 );
@@ -355,10 +355,52 @@ const CASES_INDEX_LAYOUT = collectionLayout(
       [words, picture]
     );
     return [
-      archiveLead(b, 'Where each case started, what was changed and who did the work.'),
+      archiveLead(b, 'Where each case started, what was changed and who did the work.', { filters: true }),
       archiveList(b, 'Case studies on this page', row)
     ];
   }
 );
 
-export const DIGITAL_MARKETING_COLLECTION_LAYOUTS: CollectionLayout[] = [SERVICE_LAYOUT, CASE_LAYOUT, SECTOR_LAYOUT, CASES_INDEX_LAYOUT];
+/**
+ * The services index: a stepped lead, then ruled rows with no pictures. Each service's name at h2 size at the start,
+ * its summary, channel and who it is for stepped to the right half, and a cue; the whole row one link to the service.
+ */
+const SERVICES_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'digital-marketing-services',
+    name: 'Good Measure: services index',
+    description: 'The index of services: a stepped lead, then ruled rows of each service’s name beside its summary, channel and who it is for, the whole row one link to the service.',
+    tags: ['services', 'index', 'agency', 'marketing'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => [
+    archiveLead(b, 'Four disciplines, planned together and reported in the same plain words.'),
+    archiveList(
+      b,
+      'Services on this page',
+      indexRow(b, 'Service', { facts: [rowFact(b, 'row-fact-channel', 'Channel', 'field.channel'), rowFact(b, 'row-fact-audience', 'Who it is for', 'field.audience')], cue: 'Read about the service' })
+    )
+  ]
+);
+
+/**
+ * The industries index: a stepped lead, then ruled rows with no pictures. Each sector's name at h2 size at the start,
+ * its summary and the problem it usually has stepped to the right half, and a cue; the whole row one link to the sector.
+ */
+const SECTORS_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'digital-marketing-sectors',
+    name: 'Good Measure: industries index',
+    description: 'The index of industries: a stepped lead, then ruled rows of each sector’s name beside its summary and the problem it usually has, the whole row one link to the sector.',
+    tags: ['industries', 'sectors', 'index', 'agency', 'marketing'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => [
+    archiveLead(b, 'The kinds of business we work with most, the problem each usually has, and where we start.'),
+    archiveList(b, 'Industries on this page', indexRow(b, 'Industry', { facts: [rowFact(b, 'row-fact-problem', 'The usual problem', 'field.problem')], cue: 'Read about the sector' }))
+  ]
+);
+
+export const DIGITAL_MARKETING_COLLECTION_LAYOUTS: CollectionLayout[] = [SERVICE_LAYOUT, CASE_LAYOUT, SECTOR_LAYOUT, CASES_INDEX_LAYOUT, SERVICES_INDEX_LAYOUT, SECTORS_INDEX_LAYOUT];

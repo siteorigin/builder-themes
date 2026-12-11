@@ -4,7 +4,9 @@
 	 * caption under each: a mono index, then the words as a sentence. A picture can open full size in the page's image
 	 * viewer (one viewer for the whole gallery, stepping from picture to picture), follow a link, or do nothing. With the Settle in image entrance,
 	 * each picture settles in the first time it scrolls into view, the ones that come into view together one after
-	 * another (a printout, a page without scripts and a visitor who asks for reduced motion simply show it).
+	 * another (a printout, a page without scripts and a visitor who asks for reduced motion simply show it). A slot with no
+	 * picture is left out everywhere but the editor's Edit view, and a gallery with no picture at all leaves the page, so
+	 * a site made without pictures, or a film whose stills are not ready, publishes no empty frames.
 	 */
 	import { has, thumbnail } from '../runtime/util.js';
 	import SoAction from '../runtime/Action.svelte';
@@ -19,6 +21,7 @@
 		imageEntrance = 'none',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,8 +32,11 @@
 
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** The pictures shown: every slot while the owner edits, so an empty one can be filled; only the filled ones otherwise. */
+	const shown = $derived(so_editing === true ? images : images.filter((item) => has(item.image)));
 </script>
 
+{#if has(shown) || so_editing === true}
 <section class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['gallery__inner', so_o?.container]}>
 		{#if hasIntro}
@@ -42,9 +48,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(images)}
+		{#if has(shown)}
 			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each images as item (item.id)}
+				{#each shown as item (item.id)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
@@ -65,6 +71,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.gallery {

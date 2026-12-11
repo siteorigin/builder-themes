@@ -9,7 +9,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import { OPENING_RULE, ROW_LINK, WIDTH, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
 const FACTS = [
@@ -76,7 +76,9 @@ const celebration = collectionLayout(
     // The pictures' rail at the start, beside the text: the portrait, then the square detail under it, each the rail's
     // full width, so the rail is as full as the text beside it and three shapes (the cover's landscape, a portrait, a
     // square) sit on one page. The entry has no captions for them, so they carry none. On a phone the two sit side by
-    // side above the text. Padded above only: the solid enquiry panel owns the gap at the end.
+    // side above the text. Padded above only: the solid enquiry panel owns the gap at the end. The text keeps to the end
+    // of the row, under the excerpt's step, so a celebration with no pictures yet still reads as a stepped column rather
+    // than a left half beside nothing.
     const rail = b.el(
       'pictures',
       'div',
@@ -107,7 +109,7 @@ const celebration = collectionLayout(
         },
         [
           rail,
-          b.el('text-column', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xl'), flexGrow: 1, minWidth: '0', maxWidth: tok('container.reading') } } }, [
+          b.el('text-column', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xl'), flexGrow: 1, minWidth: '0', maxWidth: tok('container.reading'), marginInlineStart: 'auto' }, phone: { marginInlineStart: '0' } } }, [
             b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
             b.el('credits', 'div', { name: 'Supplier credits', collapseEmpty: true, when: { $entry: 'field.credits' }, styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlockStart: tok('space.md'), ...OPENING_RULE } } }, [
               b.text('credits-label', 'p', 'Supplier credits', { name: 'Supplier credits label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
@@ -124,7 +126,7 @@ const celebration = collectionLayout(
     ]);
 
     const enquire = enquiryRow(b, 'Planning something like this?', 'Enquire about your date', pageLink('enquire'), true);
-    const nav = entryNav(b, 'Next celebration', 'Previous celebration');
+    const nav = entryNav(b, 'Next celebration', 'Previous celebration', { label: 'All celebrations', link: collectionLink('celebrations') });
 
     return [b.el('article', 'article', { name: 'Celebration' }, [opening, cover, story, gallery, enquire, nav])];
   }

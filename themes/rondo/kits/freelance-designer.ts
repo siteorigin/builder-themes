@@ -40,9 +40,9 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     id: 'freelance-designer',
     name: 'Alex Rowan',
     description:
-      'An independent designer’s site: a text-first introduction with a portrait, three projects told in depth, plain services, a human biography and a short, specific enquiry form.',
-    siteTypes: ['portfolio', 'personal'],
-    tags: ['creative', 'portfolio', 'freelance', 'designer', 'expressive', 'identity', 'editorial', 'case study'],
+      'For a freelance graphic designer’s portfolio: it leads with a text-first introduction and a portrait, with three projects told as case studies, a services page with questions answered, a biography and a short enquiry form.',
+    siteTypes: ['portfolio', 'personal', 'business'],
+    tags: ['freelance', 'graphic designer', 'designer portfolio', 'portfolio', 'identity', 'editorial design', 'packaging', 'case studies'],
     siteDescription: '{siteName} is an independent designer working on identity, editorial and product design for small publishers, food and drink brands and community projects.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: identity, editorial and product design for small publishers, food and drink brands and community projects.' }, (b) => [
@@ -50,7 +50,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         b.place(
           'hero.split',
           {
-            eyebrow: 'Alex Rowan, independent designer',
+            eyebrow: '{siteName}, independent designer',
             heading: 'Identity, editorial and product design for small teams',
             lead: 'I work with small publishers, food and drink brands and community projects, from the first sketch to the files your printer or developer needs.',
             primaryLabel: 'Discuss a project',
@@ -122,7 +122,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'split' }, overrides: SECONDARY_SECTION }),
         b.place('content.media', {
           eyebrow: 'About',
-          heading: 'Hello, I am Alex',
+          heading: 'One designer, close to the work',
           body: [
             'I design things that get printed, packed or tapped. I started in-house at a regional publisher, spent a few years in a small branding studio, and went independent to stay close to the work.',
             'These days I take on a handful of projects at a time and do the design myself, with an illustrator, developer or printer brought in when a project needs one.'
@@ -262,7 +262,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         }),
         b.place('content.media', {
           eyebrow: 'Biography',
-          heading: 'Hello, I am Alex',
+          heading: 'The designer behind {siteName}',
           body: [
             'I grew up above a newsagent, which probably explains why I like things that are printed, folded and handed across a counter.',
             'I studied graphic design, then spent my first years in-house at a regional publisher, laying out guidebooks, tide tables and a monthly newsletter nobody admitted to proofreading. After that I joined a small branding studio, where I learned how to run a project from first call to final files, and how much of the job is listening.',
@@ -388,7 +388,8 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             detailTwoCaption: { type: 'string', label: 'Detail picture, second: caption', default: '' }
           },
           cardFields: ['role', 'year'],
-          archiveSort: { field: 'publishedAt', direction: 'desc' }
+          archiveSort: { field: 'publishedAt', direction: 'desc' },
+          browse: { filters: ['terms.categories'] }
         },
         entryLayout: 'freelance-designer-case',
         archiveLayout: 'freelance-designer-work',

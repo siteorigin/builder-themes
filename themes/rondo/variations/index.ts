@@ -1,7 +1,7 @@
 /**
  * Rondo's style variations: three coherent treatments of the same graphic system, chosen in Site styles. Each sets
  * only Rondo's own tokens, and every pair in contrast.ts still reads in each of them. Signal is Rondo as it ships;
- * Mono keeps the stepped layouts and scale but sets its solid fields in ink, leaving cobalt for the one action; Warm trades paper and
+ * Mono keeps the stepped layouts and scale but sets its solid fields in charcoal, leaving cobalt for the one action; Warm trades paper and
  * violet for plum and apricot, for weddings and personal creatives, keeping the sans type and graphic structure.
  *
  * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what
@@ -16,14 +16,14 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'signal',
     name: 'Signal',
-    description: 'Warm paper, black ink, a violet action and one lime mark. Rondo as it ships; suits branding and digital agencies.',
+    description: 'Light and warm: cream paper, black ink, violet fields and action and a small lime mark, with Space Grotesk sans-serif headings; Rondo as it ships, for branding and digital agencies.',
     tags: ['violet', 'lime', 'paper', 'agency', 'expressive'],
     tokens: {}
   }),
   styleVariation({
     id: 'mono',
     name: 'Mono',
-    description: 'White paper, black ink fields and one cobalt action with a pale blue mark. Type and stepped layouts carry the design.',
+    description: 'Light and monochrome: white paper, black ink, charcoal fields and one cobalt blue action with a pale blue mark, keeping the Space Grotesk sans-serif headings.',
     tags: ['monochrome', 'cobalt', 'white', 'minimal', 'sharp'],
     tokens: {
       'color.background': '#fbfbf9',
@@ -33,7 +33,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.muted': '#555550',
       'color.brand': '#1f3fe0',
       'color.brand-strong': '#142ca8',
-      'color.field': '#111111',
+      // A charcoal a step off the ink, so a closing field and the ink footer under it read as two blocks.
+      'color.field': '#2e2e2b',
       'color.on-brand': '#ffffff',
       'color.accent': '#c7d2ff',
       'color.inverse': '#111111',
@@ -47,7 +48,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'warm',
     name: 'Warm',
-    description: 'Cream paper, deep plum ink and fields, and a muted apricot mark. Personal and celebratory, still graphic and sans-serif.',
+    description: 'Light and warm: cream paper, deep plum ink and fields and a muted apricot mark, personal and celebratory, keeping the Space Grotesk sans-serif headings.',
     tags: ['warm', 'plum', 'apricot', 'wedding', 'personal'],
     tokens: {
       'color.background': '#f8f0e6',

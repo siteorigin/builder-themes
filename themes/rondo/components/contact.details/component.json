@@ -309,7 +309,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"content": {
@@ -376,7 +376,7 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"rowGap"
 			],
 			"list": "items"
 		},

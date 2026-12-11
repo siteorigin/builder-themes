@@ -435,7 +435,8 @@
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-md);
+			/* A display line's descenders reach the foot of its box, so the copy keeps a full step clear of them. */
+			row-gap: var(--so-space-xl);
 		}
 		.hero__title {
 			grid-column: 1 / -2;

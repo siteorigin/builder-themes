@@ -502,8 +502,9 @@
 			oninput={(event) => edited(i, event)}
 		></textarea>
 	{:else if field.type === 'select'}
-		<!-- A dropdown cannot be read-only, so it is disabled while a message sends: its answer was already taken. -->
-		<span class="so-form__select">
+		<!-- A dropdown cannot be read-only, so it is disabled while a message sends: its answer was already taken. While
+		     the form cannot send at all, it reads as off, as the other fields do. -->
+		<span class={['so-form__select', !ready && 'so-form__select--off']}>
 			<select
 				class={['so-form__control', so_o?.field]}
 				id={uid + '-' + i}
@@ -1136,6 +1137,14 @@
 		background-size: 5px 5px;
 		background-repeat: no-repeat;
 		pointer-events: none;
+	}
+	/* While the form cannot send (nothing connected to deliver it), the dropdown is off with every other field: its words
+	   and chevron muted, so it never looks like the one control that works. */
+	.so-form__control:where(.so-form__select--off > select) {
+		color: var(--so-form-muted);
+	}
+	.so-form__select:where(.so-form__select--off)::after {
+		opacity: 0.5;
 	}
 	/* Forced colours drop the drawn chevron, so the browser draws its own arrow. */
 	@media (forced-colors: active) {

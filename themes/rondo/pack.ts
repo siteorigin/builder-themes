@@ -12,7 +12,7 @@ export const RONDO = createPack({
   name: "Rondo",
   version: '0.1.0',
   license: "MIT-0",
-  description: "Large sans-serif type, stepped asymmetric layouts, solid colour fields and case-study storytelling for branding and digital studios, independent designers, film and video producers and event planners.",
+  description: "Bold and graphic: huge Space Grotesk sans-serif headlines, stepped asymmetric columns, square corners, solid violet or ink colour fields on warm paper and mono-numbered ruled lists. For creative businesses that sell judgement and craft: branding and digital marketing agencies, freelance designers, film and video studios and wedding planners.",
   tokens: RONDO_TOKENS,
   contrastPairs: RONDO_CONTRAST_PAIRS,
   baseCss: RONDO_BASE_CSS,

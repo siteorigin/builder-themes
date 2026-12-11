@@ -70,9 +70,9 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
     id: 'video-production',
     name: 'Frame Current',
     description:
-      'A small film studio’s site: a typographic opening with the reel poster, selected projects with credits and stills, services with delivery formats, the production process gate by gate, the team and a production brief with no uploads.',
+      'For a film or video production company: it leads with the reel poster and selected films, with project pages carrying credits and stills, services with delivery formats, the production process, a team page and a production brief form.',
     siteTypes: ['business', 'portfolio'],
-    tags: ['creative', 'video', 'film', 'production', 'documentary', 'brand film', 'studio', 'expressive'],
+    tags: ['video production', 'film production', 'production company', 'videographer', 'documentary', 'brand film', 'showreel', 'commercials'],
     siteDescription:
       '{siteName} is a small film production studio making commercial, documentary and brand films, and saying plainly what each stage needs from you.',
     pages: [
@@ -85,7 +85,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             {
               eyebrow: 'Film production studio',
               heading: 'Films about real places and the people in them.',
-              lead: 'Frame Current is a small production studio. We take commercial, documentary and brand-film briefs, say what each stage needs from you, and deliver the cut in every shape it will be shown in.',
+              lead: '{siteName} is a small production studio. We take commercial, documentary and brand-film briefs, say what each stage needs from you, and deliver the cut in every shape it will be shown in.',
               primaryLabel: 'Send a production brief',
               primaryLink: pageLink('contact'),
               secondaryLabel: 'About the reel',
@@ -530,11 +530,11 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               credits: credits('**Director:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss', '**Edit and sound mix:** Ines Duarte'),
               stills: [
                 { image: sampleImage('fc-ferry-still'), caption: 'Wet passenger benches and a thermos in the first light.' },
-                { image: sampleImage('fc-set'), caption: 'Setting up on the quay before the first crossing.' }
+                { image: sampleImage('fc-set'), caption: 'Ashore between crossings: the camera and reflector set up in a lane above the harbour.' }
               ]
             },
             body: [
-              'The Last Ferry is a demonstration documentary. The ferry company, the crossing and the people on it are fictional, written to show how a Frame Current project page reads.',
+              'The Last Ferry is a demonstration documentary. The ferry company, the crossing and the people on it are fictional, written to show how a project page on this site reads.',
               '## The brief',
               'Harbourline Ferries wanted one film it could show at the harbour office and a regional museum: honest about the crossing, short enough to play on a loop, and captioned for a room where nobody turns the sound up.',
               '## How we made it',

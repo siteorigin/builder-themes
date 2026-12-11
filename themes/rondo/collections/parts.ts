@@ -6,7 +6,8 @@
  *   the 2px ink rule;
  * - an entry closes with an enquiry row (a sentence and one primary link to the kit's enquiry page), then the previous
  *   and next entries under the ink rule, the next one the large closing move: a mono label over its title at h2 size
- *   with an arrow, the whole block one link, and the previous one a small text link. Each vanishes at the ends.
+ *   with an arrow, the whole block one link, and the previous one a small text link (the large move itself on the last
+ *   entry), then a link back to the whole index. Each entry link vanishes at the ends.
  */
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
@@ -138,41 +139,93 @@ export function enquiryRow(b: ContentBuilder, text: string, label: string, link:
 }
 
 /**
- * The previous and next entries under the 2px ink rule. The next entry is the closing move: its mono label over its
- * title at h2 size with an arrow, the whole block one link; the previous entry is a small text link after it. Each
- * vanishes when there is no entry on its side, and the whole nav when there is neither.
+ * The previous and next entries under the 2px ink rule, then a way back to the whole index. The next entry is the
+ * closing move: its mono label over its title at h2 size with an arrow, the whole block one link; the previous entry is
+ * a small text link after it. On the last entry, where there is no next one, the previous entry takes the closing move
+ * itself (its label, its title at h2 size, an arrow pointing back), so the page ends as strongly as every other. Each
+ * vanishes when there is no entry on its side. The link back to the index (`all`) is always there, a quiet text link,
+ * so a visitor who arrived on an entry from elsewhere has a way to the rest.
  */
-export function entryNav(b: ContentBuilder, nextLabel: string, prevName: string, all?: { label: string; link: LinkValue }): string {
-  const next = b.el(
-    'next',
-    'div',
-    {
-      name: nextLabel,
-      when: { $entry: 'nextEntry' },
-      link: { $entry: 'nextEntry' },
-      // An interaction group, so its title underlines while the pointer is anywhere over the block, as an index row's cue does.
-      interactionGroup: true,
-      styles: { base: { layout: 'stack', gap: tok('space.xs'), minHeight: '44px', paddingBlock: tok('space.md') } }
-    },
-    [
-      b.text('next-label', 'p', nextLabel, { name: `${nextLabel} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-      b.el('next-title-row', 'div', { name: 'Title and arrow', styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } }, [
-        b.text('next-title', 'p', { $entry: 'nextEntry.title' }, {
-          name: 'Next title',
-          styles: {
-            base: { textStyle: tok('text.h2'), minWidth: '0', overflowWrap: 'break-word', customCss: 'text-underline-offset: 0.12em' },
-            'base:groupHover': { textDecorationLine: 'underline' }
-          }
-        }),
-        b.icon('next-arrow', 'arrow-right', { styles: { flexShrink: 0, textStyle: tok('text.h3'), color: tok('color.brand') } })
-      ])
-    ]
-  );
-  const prev = b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: prevName, when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } });
-  // An optional way back to the whole index, a quiet text link after the previous entry: on the last entry, where the
-  // next one has gone, it is the way on.
-  const back = all ? [b.link('all', all.link, all.label, 'link', { name: all.label, styles: { customCss: TAP_TARGET } })] : [];
-  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), paddingBlockStart: tok('space.md'), ...OPENING_RULE, ...WIDTH } } }, [next, prev, ...back])
+export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string, all: { label: string; link: LinkValue }): string {
+  // A display link to the entry on one side: a mono label over its title at h2 size with an arrow. An interaction group,
+  // so its title underlines while the pointer is anywhere over the block, as an index row's cue does. The title never
+  // hyphenates (a long title breaks between words, as the headings do).
+  const large = (side: 'next' | 'prev', label: string) => {
+    const id = side === 'next' ? 'next' : 'prev-large';
+    const arrow = b.icon(`${id}-arrow`, side === 'next' ? 'arrow-right' : 'arrow-left', { styles: { flexShrink: 0, textStyle: tok('text.h3'), color: tok('color.brand') } });
+    const title = b.text(`${id}-title`, 'p', { $entry: `${side}Entry.title` }, {
+      name: side === 'next' ? 'Next title' : 'Previous title',
+      styles: {
+        base: { textStyle: tok('text.h2'), minWidth: '0', overflowWrap: 'break-word', customCss: 'text-underline-offset: 0.12em; hyphens: manual' },
+        'base:groupHover': { textDecorationLine: 'underline' }
+      }
+    });
+    return b.el(
+      id,
+      'div',
+      {
+        name: label,
+        when: { $entry: `${side}Entry` },
+        // The previous entry is drawn large only where there is no next one.
+        ...(side === 'prev' ? { unless: { $entry: 'nextEntry' } } : {}),
+        link: { $entry: `${side}Entry` },
+        interactionGroup: true,
+        styles: { base: { layout: 'stack', gap: tok('space.xs'), minHeight: '44px', paddingBlock: tok('space.md') } }
+      },
+      [
+        b.text(`${id}-label`, 'p', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+        b.el(`${id}-title-row`, 'div', { name: 'Title and arrow', styles: { base: { layout: 'row', align: 'center', gap: tok('space.md') } } }, side === 'next' ? [title, arrow] : [arrow, title])
+      ]
+    );
+  };
+  // Beside a next entry, the previous one is a small text link.
+  const prev = b.el('prev-small', 'div', { name: `${prevLabel} (small)`, when: { $entry: 'nextEntry' }, collapseEmpty: true }, [
+    b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: prevLabel, when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } })
   ]);
+  const back = b.link('all', all.link, all.label, 'link', { name: all.label, styles: { customCss: TAP_TARGET } });
+  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), paddingBlockStart: tok('space.md'), ...OPENING_RULE, ...WIDTH } } }, [
+      large('next', nextLabel),
+      large('prev', prevLabel),
+      prev,
+      back
+    ])
+  ]);
+}
+
+/**
+ * A row of a ruled index with no pictures: the entry's title at h2 size in the first five columns, its words stepped
+ * to the right half (the excerpt, then its facts in a ruled strip, then a cue saying where the row goes), the whole row
+ * one link to the entry (ROW_LINK). On a tablet the words step in under the title; on a phone they stack under it.
+ */
+export function indexRow(b: ContentBuilder, name: string, opts: { facts?: string[]; cue: string }): string {
+  const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0', columnStart: '7', columnSpan: '6' }, tablet: { columnStart: '3', columnSpan: '10' }, phone: { columnStart: '1', columnSpan: '1' } } }, [
+    b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.lead'), maxWidth: tok('container.reading') } }),
+    // Its facts in a ruled strip, as many to a line as fit and one to a line on a phone, where a fact may be a sentence.
+    ...(opts.facts?.length
+      ? [
+          b.el(
+            'row-facts',
+            'dl',
+            { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'grid', gridTemplate: 'repeat(auto-fit, minmax(12rem, 1fr))', columnGap: tok('space.lg'), rowGap: tok('space.sm'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') }, phone: { gridTemplate: '1fr' } } },
+            opts.facts
+          )
+        ]
+      : []),
+    rowCue(b, 'row-link', opts.cue)
+  ]);
+  const title = b.el('row-heading', 'div', { name: 'Title', styles: { base: { minWidth: '0', columnStart: '1', columnSpan: '5' }, tablet: { columnStart: '1', columnSpan: '12' }, phone: { columnStart: '1', columnSpan: '1' } } }, [rowTitle(b, 'row-title', 'h2', 'text.h2')]);
+  return b.el(
+    'row',
+    'article',
+    {
+      name,
+      ...ROW_LINK,
+      styles: {
+        base: { layout: 'grid', columns: 12, columnGap: tok('space.lg'), rowGap: tok('space.md'), paddingBlock: tok('space.xl'), borderBlockEnd: tok('border.default') },
+        phone: { columns: 1 }
+      }
+    },
+    [title, words]
+  );
 }

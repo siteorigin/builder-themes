@@ -9,9 +9,9 @@
  * A service's: scope, deliverables, bestFor, timescale.
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { OPENING_RULE, ROW_LINK, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, archiveLead, archiveList, entryNav, enquiryRow, indexRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
 /** A rule across the page, the heavy one (2px ink) that opens a list of facts or rows. */
 const HEAVY_RULE = OPENING_RULE;
@@ -122,9 +122,9 @@ export const CASE_LAYOUT = collectionLayout(
       { when: { $entry: 'body' }, railed: true, outer: { paddingBlock: tok('space.xl') } }
     );
 
-    // The detail picture, wide, with its caption in small text.
-    const detail = b.el('detail', 'figure', { name: 'Detail', when: { $entry: 'field.detail' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.xl') } } }, [
-      b.el('detail-frame', 'div', { name: 'Detail frame', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', layout: 'stack', gap: tok('space.sm') } } }, [
+    // The detail picture, wide, with its caption in small text: the figure is the frame, so its caption is its own child.
+    const detail = b.el('detail', 'div', { name: 'Detail', when: { $entry: 'field.detail' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.xl') } } }, [
+      b.el('detail-frame', 'figure', { name: 'Detail frame', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', layout: 'stack', gap: tok('space.sm') } } }, [
         b.image('detail-image', { $entry: 'field.detail' }, { name: 'Detail picture', styles: { width: 'fill', aspectRatio: '16 / 9', objectFit: 'cover' } }),
         b.text('detail-caption', 'figcaption', { $entry: 'field.detailCaption' }, { name: 'Detail caption', when: { $entry: 'field.detailCaption' }, styles: { textStyle: tok('text.small'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
       ])
@@ -173,7 +173,7 @@ export const CASE_LAYOUT = collectionLayout(
         outcome,
         gallery,
         enquiryRow(b, 'Have a brief of your own?', 'Start a project', pageLink('start')),
-        entryNav(b, 'Next project', 'Previous project')
+        entryNav(b, 'Next project', 'Previous project', { label: 'All projects', link: collectionLink('projects') })
       ])];
   }
 );
@@ -207,7 +207,8 @@ export const SERVICE_LAYOUT = collectionLayout(
     ]);
 
     // Each row: a mono label on the left, the content to its right, under a rule (the first, which opens the list,
-    // the heavy one). Rows start at different columns.
+    // the heavy one). Every row's content starts on the same column, so the sheet reads down one line; the step is the
+    // page's opening, not inside the list.
     const row = (id: string, label: string, field: string, start: number, span: number, content: 'text' | 'rich', rule: Record<string, unknown> = { borderBlockStart: tok('border.strong') }) =>
       band(
         b,
@@ -224,9 +225,9 @@ export const SERVICE_LAYOUT = collectionLayout(
 
     const rows = [
       row('scope', 'Scope', 'field.scope', 4, 8, 'text', HEAVY_RULE),
-      row('deliverables', 'You receive', 'field.deliverables', 6, 6, 'rich'),
-      row('best-for', 'Best for', 'field.bestFor', 4, 7, 'text'),
-      row('timescale', 'Timescale', 'field.timescale', 6, 6, 'text')
+      row('deliverables', 'You receive', 'field.deliverables', 4, 7, 'rich'),
+      row('best-for', 'Best for', 'field.bestFor', 4, 8, 'text'),
+      row('timescale', 'Timescale', 'field.timescale', 4, 8, 'text')
     ];
 
     const narrative = band(
@@ -234,8 +235,8 @@ export const SERVICE_LAYOUT = collectionLayout(
       'narrative',
       'How it runs',
       [
-        rail(b, 'narrative-label', 'How it runs', { columnStart: '1', columnSpan: '4' }),
-        b.el('narrative-column', 'div', { name: 'Text', styles: { base: at(6, 6, { maxWidth: tok('container.reading') }) } }, [b.rich('body', { $entry: 'body' }, { name: 'Text' })])
+        rail(b, 'narrative-label', 'How it runs', { columnStart: '1', columnSpan: '3' }),
+        b.el('narrative-column', 'div', { name: 'Text', styles: { base: at(4, 7, { maxWidth: tok('container.reading') }) } }, [b.rich('body', { $entry: 'body' }, { name: 'Text' })])
       ],
       { when: { $entry: 'body' }, railed: true, outer: { paddingBlock: tok('space.lg') }, inner: { borderBlockStart: tok('border.strong'), paddingBlockStart: tok('space.lg') } }
     );
@@ -254,7 +255,7 @@ export const SERVICE_LAYOUT = collectionLayout(
       )
     ]);
 
-    return [b.el('service', 'article', { name: 'Service' }, [opening, picture, ...rows, narrative, next, entryNav(b, 'Next service', 'Previous service')])];
+    return [b.el('service', 'article', { name: 'Service' }, [opening, picture, ...rows, narrative, next, entryNav(b, 'Next service', 'Previous service', { label: 'All services', link: collectionLink('services') })])];
   }
 );
 
@@ -304,4 +305,23 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
   }
 );
 
-export const BRANDING_AGENCY_COLLECTION_LAYOUTS = [CASE_LAYOUT, SERVICE_LAYOUT, WORK_INDEX_LAYOUT];
+/**
+ * The services index: a stepped lead, then a ruled index with no pictures. Each service is a row: its name at h2 size
+ * at the start, its summary, timescale and a cue stepped to the right half, the whole row one link to the service.
+ */
+export const SERVICES_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'branding-agency-services',
+    name: 'Services index (Form & Signal)',
+    description: 'The index of services: a stepped lead, then ruled rows of each service’s name beside its summary and timescale, the whole row one link to the service.',
+    tags: ['services', 'index', 'branding', 'agency'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) => [
+    archiveLead(b, 'Three services, each a stage of the same process. Start with whichever stage you are at.'),
+    archiveList(b, 'Services on this page', indexRow(b, 'Service', { facts: [rowFact(b, 'row-fact-timescale', 'Timescale', 'field.timescale')], cue: 'What the service covers' }))
+  ]
+);
+
+export const BRANDING_AGENCY_COLLECTION_LAYOUTS = [CASE_LAYOUT, SERVICE_LAYOUT, WORK_INDEX_LAYOUT, SERVICES_INDEX_LAYOUT];

@@ -13,7 +13,9 @@
 	 * each entry's excerpt, not its text); the component only draws them. Every tile and row is one link, its title
 	 * stretched over it: one tab stop, the keyboard's ring round the whole tile, and the title underlined while a pointer
 	 * is anywhere over it. Entries with no covers at all are drawn as the index whatever the layout, so a site without
-	 * pictures lists its work deliberately.
+	 * pictures lists its work deliberately. A list with no entries at all (a collection emptied before the owner's own
+	 * work is in) leaves the page, heading and all, everywhere but the editor's Edit view: a heading that promises work
+	 * over an empty space reads as a broken page.
 	 */
 	import { has, isDate } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -41,6 +43,7 @@
 		variant_opening = 'stepped',
 		variant_layout = 'grid',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -105,6 +108,7 @@
 	{/if}
 {/snippet}
 
+{#if entries.length > 0 || so_editing === true}
 <section
 	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--opening-${variant_opening}`, `posts--layout-${layout}`, more && 'posts--more', shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
 	id={so_id}
@@ -172,6 +176,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.posts {

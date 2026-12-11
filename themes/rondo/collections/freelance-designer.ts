@@ -7,7 +7,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import { OPENING_RULE, ROW_LINK, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
 export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
@@ -129,7 +129,7 @@ export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
     ]);
 
     const enquiry = enquiryRow(b, 'Making something of your own?', 'Discuss a project', pageLink('contact'), true);
-    const nav = entryNav(b, 'Next project', 'Previous project');
+    const nav = entryNav(b, 'Next project', 'Previous project', { label: 'All work', link: collectionLink('projects') });
 
     return [b.el('case', 'article', { name: 'Project' }, [opening, picture, story, details, enquiry, nav])];
   }
@@ -176,7 +176,7 @@ export const FREELANCE_DESIGNER_WORK_LAYOUT = collectionLayout(
       [picture, words]
     );
     return [
-      archiveLead(b, 'Each project told the way it happened, for a fictional client.'),
+      archiveLead(b, 'Each project told the way it happened, for a fictional client.', { filters: true }),
       archiveList(b, 'Projects on this page', row)
     ];
   }

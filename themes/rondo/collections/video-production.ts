@@ -11,7 +11,7 @@
  * Every element reads the entry through `{ $entry: field }` and vanishes when its field is empty.
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import { OPENING_RULE, ROW_LINK, TAP_TARGET, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
 
@@ -159,7 +159,7 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
     (b.nodes[stills] as { when?: unknown }).when = present('field.stills');
 
     const enquire = enquiryRow(b, 'Planning a film like this?', 'Send a production brief', pageLink('contact'));
-    const more = entryNav(b, 'Next film', 'Previous film');
+    const more = entryNav(b, 'Next film', 'Previous film', { label: 'All projects', link: collectionLink('projects') });
 
     return [b.el('article', 'article', { name: 'Film' }, [opening, poster, story, stills, enquire, more])];
   }

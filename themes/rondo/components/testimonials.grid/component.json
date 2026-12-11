@@ -387,7 +387,7 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -414,7 +414,7 @@
 			"styleControls": [
 				"gridTemplate",
 				"gridAutoFlow",
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"card": {

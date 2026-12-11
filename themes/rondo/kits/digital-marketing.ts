@@ -36,9 +36,10 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
   {
     id: 'digital-marketing',
     name: 'Good Measure',
-    description: 'A digital marketing agency: four channels, case studies that describe the work before any figures, industries, a working process and a discovery call.',
+    description:
+      'For a digital marketing agency (SEO, paid ads, email and analytics): it leads with the services and the process, with case studies that describe the work before any figures, an industries index, an about page and a discovery-call form.',
     siteTypes: ['business'],
-    tags: ['creative', 'agency', 'marketing', 'digital marketing', 'expressive', 'seo', 'paid media', 'email', 'analytics'],
+    tags: ['digital marketing', 'marketing agency', 'seo', 'ppc', 'paid ads', 'email marketing', 'analytics', 'case studies'],
     siteDescription: '{siteName} is a small digital marketing agency: search and content, paid media, email and lifecycle, and the reporting that ties them together.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and reported plainly.' }, (b) => [
@@ -204,7 +205,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               { text: 'We say so when something is not worth doing' },
               { text: 'Reports are written to be read aloud' }
             ],
-            image: sampleImage('fs-process'),
+            image: sampleImage('gm-workshop'),
             actionLabel: 'See the services',
             actionLink: collectionLink('services'),
             linkLabel: ''
@@ -215,13 +216,13 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           'features.grid',
           {
             eyebrow: 'What we will not do',
-            heading: 'Four promises, mostly about restraint',
+            heading: 'Four things we will not do',
             lead: '',
             items: [
-              { icon: 'x', title: 'Promise a result', description: 'Nobody can honestly promise one. We promise a baseline, a plan and honest reporting.', linkLabel: '', link: NO_LINK },
-              { icon: 'x', title: 'Hold your accounts', description: 'Your analytics, ad and email accounts stay in your name from the first day.', linkLabel: '', link: NO_LINK },
-              { icon: 'x', title: 'Mark up your ad spend', description: 'You pay the platforms directly. Our fee is for the work, not a cut of the budget.', linkLabel: '', link: NO_LINK },
-              { icon: 'x', title: 'Report what flatters', description: 'The monthly note includes what did not work, and what we are doing about it.', linkLabel: '', link: NO_LINK }
+              { icon: 'x', title: 'No promised results', description: 'Nobody can honestly promise one. We promise a baseline, a plan and honest reporting.', linkLabel: '', link: NO_LINK },
+              { icon: 'x', title: 'No holding your accounts', description: 'Your analytics, ad and email accounts stay in your name from the first day.', linkLabel: '', link: NO_LINK },
+              { icon: 'x', title: 'No mark-up on ad spend', description: 'You pay the platforms directly. Our fee is for the work, not a cut of the budget.', linkLabel: '', link: NO_LINK },
+              { icon: 'x', title: 'No flattering reports', description: 'The monthly note includes what did not work, and what we are doing about it.', linkLabel: '', link: NO_LINK }
             ]
           },
           { variant: { tone: 'muted' } }
@@ -313,10 +314,10 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             scope: { type: 'string', label: 'What it covers', default: '' },
             nextStep: { type: 'string', label: 'Next step', default: '' }
           },
-          cardFields: ['channel', 'audience'],
-          archivePreset: { layout: 'text', show: { excerpt: true, date: false, author: false, categories: false, readMore: false } }
+          cardFields: ['channel', 'audience']
         },
         entryLayout: 'digital-marketing-service',
+        archiveLayout: 'digital-marketing-services',
         inMenu: true,
         entries: [
           {
@@ -441,7 +442,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             owner: { type: 'string', label: 'Who did what', default: '', multiline: true },
             result: { type: 'string', label: 'Result (only what the client has verified and agreed to publish)', default: '', multiline: true },
             exampleNote: { type: 'string', label: 'Example note (shown beside "Case study"; leave empty for a real case)', default: '' }
-          }
+          },
+          browse: { filters: ['terms.categories'] }
         },
         entryLayout: 'digital-marketing-case',
         archiveLayout: 'digital-marketing-cases',
@@ -546,15 +548,15 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           kind: 'structured',
           description: 'The kinds of business {siteName} works with, the problem each usually has and where we start.',
           fields: {
-            shortName: { type: 'string', label: 'Short name', default: '' },
+            shortName: { type: 'string', label: 'Sector', default: '', description: 'The sector in a word or two, shown beside "Industry" at the top of its page.' },
             problem: { type: 'string', label: 'The usual problem', default: '', multiline: true },
             firstMove: { type: 'string', label: 'Where we start', default: '', multiline: true },
             services: { type: 'string', label: 'Services that usually apply', default: '', multiline: true }
           },
           cardFields: ['shortName'],
-          archivePreset: { layout: 'alternating', imageShape: '3/2', show: { excerpt: true, date: false, author: false, categories: false, readMore: false } }
         },
         entryLayout: 'digital-marketing-sector',
+        archiveLayout: 'digital-marketing-sectors',
         inMenu: true,
         entries: [
           {
@@ -562,7 +564,6 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-18',
             draft: false,
             excerpt: 'Busy seasons, thin shoulders and a customer list scattered between the till and somebody’s inbox.',
-            featuredImage: sampleRef('fs-wall'),
             values: {
               shortName: 'Retail',
               problem: 'Trade arrives in bursts, so marketing happens in bursts too. The customer list is spread between the till, a sign-up sheet and personal email.',
@@ -581,7 +582,6 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             publishedAt: '2026-08-30',
             draft: false,
             excerpt: 'Clients who arrive by recommendation, a website that says who you are and not what you can explain.',
-            featuredImage: sampleRef('fs-process'),
             values: {
               shortName: 'Professional services',
               problem: 'Work arrives by recommendation, so it stops when a partner is away. The website describes the firm and does not answer the questions clients ask first.',
@@ -600,7 +600,6 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             publishedAt: '2026-08-02',
             draft: false,
             excerpt: 'An advertising account that grew by accident, and a promise operations may not be able to keep.',
-            featuredImage: sampleRef('ar-desk'),
             values: {
               shortName: 'Logistics',
               problem: 'Campaigns multiply faster than anyone can explain them, and what the adverts promise is not always what operations can deliver.',

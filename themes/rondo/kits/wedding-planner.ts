@@ -173,9 +173,9 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
     id: 'wedding-planner',
     name: 'Gathered Days',
     description:
-      'A wedding planner’s site: a short statement, example celebrations, three plainly named packages with a pricing approach, the planner, a planning process, and an enquiry that works before the date is known. Best in the Warm style.',
+      'For a wedding or event planner: it leads with a short statement and example celebrations, with three packages and how pricing works, the planning process, an about page and an enquiry form that works before the date is known. Made for the Warm style.',
     siteTypes: ['business', 'personal'],
-    tags: ['creative', 'wedding', 'events', 'planner', 'expressive', 'planning', 'celebrations', 'elopement'],
+    tags: ['wedding', 'wedding planner', 'event planner', 'events', 'elopement', 'celebrations', 'packages', 'wedding packages'],
     variation: 'warm',
     siteDescription:
       '{siteName} plans and designs weddings, suppers and small elopements, with a written fee agreed before anything is booked.',
@@ -273,7 +273,11 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           eyebrow: 'Your date',
           heading: 'Tell us the date and the place. Or that you do not have either yet.',
-          lead: `A date here is a request, not a booking: we do not hold dates until a package is agreed. Or write to ${EMAIL}; the Enquire page has the full form.`,
+          lead: 'A date here is a request, not a booking: we do not hold dates until a package is agreed.',
+          details: [
+            { label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+            { label: 'The full enquiry', value: 'Guest numbers, budget and what matters most', link: pageLink('enquire') }
+          ],
           fields: [
             { label: 'Your names', name: 'names', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -307,8 +311,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           body: [
             'We price every celebration after a first call, and the number we send is a written fee, not a range that drifts. You see the scope, the fee and the payment dates before you decide anything.',
             'The fee pays for our planning, design and presence. It does not include what we book for you: the venue, catering, flowers, hire, music, paper and transport. You pay those suppliers directly, on the terms in their own quotes, and we compare the quotes with you.',
-            'We take nothing from suppliers, so no recommendation of ours is paid for. If we have worked with a supplier before, we say so.',
-            'The “from” amounts above are samples for this demonstration site. Replace them with your own, or remove them: the approach on this page works without a single number.'
+            'We take nothing from suppliers, so no recommendation of ours is paid for. If we have worked with a supplier before, we say so.'
           ]
         }, { variant: { tone: 'muted' } }),
         b.place('data.table', {
@@ -358,7 +361,10 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             { day: 'Before the day', time: '6 months', title: 'Design direction', details: 'Tables, paper and flowers agreed, and the invitations commissioned.', place: '' },
             { day: 'Before the day', time: '3 months', title: 'Invitations and logistics', details: 'Invitations out, accommodation and transport settled, the timeline drafted.', place: '' },
             { day: 'Before the day', time: '1 month', title: 'Final numbers', details: 'Guest numbers, dietary needs and seating confirmed; every supplier confirmed in writing.', place: '' },
-            { day: 'The day', time: 'Morning', title: 'Set-up', details: 'Elodie on site with the run sheet, meeting each supplier as they arrive.', place: '' }
+            { day: 'The day', time: 'Morning', title: 'Set-up', details: 'Elodie on site with the run sheet, meeting each supplier as they arrive.', place: '' },
+            { day: 'The day', time: 'Afternoon', title: 'Ceremony', details: 'Guests seated, readers and musicians cued, and the room turned round for the meal while drinks are served.', place: '' },
+            { day: 'The day', time: 'Evening', title: 'Supper and the evening', details: 'Courses, speeches and music kept to the run sheet, and each supplier signed off as they leave.', place: '' },
+            { day: 'The morning after', time: 'Morning', title: 'Pack-down', details: 'Hired items counted back, the venue handed over, and anything left behind returned to you.', place: '' }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
@@ -393,7 +399,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           eyebrow: 'The planner',
           heading: 'A small practice, on purpose',
           body: [
-            'Gathered Days is one planner and a small circle of assistants she has worked with for years. Elodie takes a limited number of celebrations at a time, so she can brief every supplier herself and be on site for each one.',
+            '{siteName} is one planner and a small circle of assistants she has worked with for years. Elodie takes a limited number of celebrations at a time, so she can brief every supplier herself and be on site for each one.',
             'She trained in event production and moved to weddings because she liked the problem: a day that feels unhurried to the people in it, and takes a great many small decisions to make so.',
             'This is a demonstration profile. The practice, the planner and her history are fictional.'
           ],
@@ -530,7 +536,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               detail: sampleRef('gd-orchard-detail')
             },
             body: [
-              'This is an example celebration, written to show how a Gathered Days page reads. The couple, the day and the orchard are invented.',
+              'This is an example celebration, written to show how a celebration page on this site reads. The couple, the day and the orchard are invented.',
               '## The brief',
               'Two families, forty-eight guests and one long table. The couple wanted a supper that felt like a very good Sunday lunch: no top table, no speeches before the main course and nobody seated out of earshot of the cook.',
               '## What we planned',
@@ -560,7 +566,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               detail: sampleRef('gd-townhall-detail')
             },
             body: [
-              'This is an example celebration, written to show how a Gathered Days page reads. The couple, the hall and the day are invented.',
+              'This is an example celebration, written to show how a celebration page on this site reads. The couple, the hall and the day are invented.',
               '## The brief',
               'A civil ceremony for eighty in a hall the couple loved for its floor and its windows, followed by a meal in the same room. They asked for a day that looked designed and was not fussy, in two colours they could actually find.',
               '## What we planned',
@@ -590,7 +596,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               detail: sampleRef('gd-coast-detail')
             },
             body: [
-              'This is an example celebration, written to show how a Gathered Days page reads. The couple, the headland and the day are invented.',
+              'This is an example celebration, written to show how a celebration page on this site reads. The couple, the headland and the day are invented.',
               '## The brief',
               'Two people who wanted to marry somewhere quiet, with two witnesses and an afternoon to themselves afterwards. They had chosen the headland. They wanted someone to make sure it worked.',
               '## What we planned',
