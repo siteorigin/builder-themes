@@ -455,10 +455,11 @@
 			text-underline-offset: 0.2em;
 		}
 	}
-	/* A press shows on the words, without movement (on any theme: a link that shrank mid-press would pull its
-	   stretched target in from the panel's edges); after the hover rule, so it wins while both apply. */
-	:where(.features__card--linked) :global(.features__link:active) {
-		transform: none;
+	/* A press shows on the words, without movement, on any theme: a transformed link becomes the box its stretched
+	   target is drawn in, so a press that scaled it would pull the target in from the panel's edges and the release
+	   would miss. Important because a host theme's press rule (`:is(a, button).so-btn:active`) outweighs one class. */
+	:where(.features__card--linked) :global(.features__link:where(:active)) {
+		transform: none !important;
 	}
 	/* The pressed underline comes after the hover rule, so it wins while both apply. */
 	:where(.features__card--linked:active) :global(.features__link) {
