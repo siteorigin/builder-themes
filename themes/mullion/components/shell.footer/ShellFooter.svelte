@@ -51,7 +51,19 @@
 	// Route IDs ("/about") do not depend on the base path the site is published under.
 	const current = $derived(page.route.id);
 	/** Whether a link goes to the page being shown. */
-	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
+	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
+	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) === current;
+	/**
+	 * Whether a page link goes to the section the page is in (an index such as /journal/, on an essay under it): only
+	 * while no page link goes to the page itself, and only the deepest such section, so one link is marked at a time.
+	 */
+	const isWithin = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) !== '/' && !!current?.startsWith(`${route(link.href)}/`);
+	const section = $derived.by(() => {
+		const all = (Array.isArray(links) ? links : []).map((item) => item?.link);
+		if (all.some(isCurrent)) return undefined;
+		return all.filter(isWithin).map((link) => route(link.href)).sort((a, b) => b.length - a.length)[0];
+	});
+	const marked = (link) => (isCurrent(link) ? 'page' : section && isWithin(link) && route(link.href) === section ? 'true' : undefined);
 
 	const oneRow = $derived(variant_layout === 'minimal');
 	/**
@@ -123,7 +135,7 @@
 								{/if}
 								<ul class="footer__list">
 									{#each column.items as item (item.id)}
-										<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+										<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={marked(item.link)} class={['footer__link', so_o?.link, marked(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 									{/each}
 								</ul>
 							</nav>
@@ -305,7 +317,7 @@
 		text-decoration: none;
 		overflow-wrap: anywhere;
 	}
-	:where(.footer__list, .footer__legal) :global(.footer__link:where([aria-current='page'])) {
+	:where(.footer__list, .footer__legal) :global(.footer__link:where([aria-current='page'], [aria-current='true'])) {
 		text-decoration: underline;
 		text-decoration-thickness: max(1px, 0.0625em);
 		text-underline-offset: 0.2em;

@@ -198,3 +198,141 @@ export const ARTWORK_INDEX_LAYOUT = collectionLayout(
   },
   (b) => index(b, { columns: 3, caption: ['year', 'availability'] })
 );
+
+/**
+ * One essay in the journal's ruled index: a row under a hairline, read across like a contents page. The date and
+ * category stand in a narrow rail on the start edge, the title, standfirst and byline in the middle, and the picture,
+ * when there is one, closes the row as a small landscape plate, so the words set the pace of the list; an essay without
+ * a picture keeps its words in place and leaves the end of its row to the paper. A tablet and a phone fold the rail
+ * above the words, the plate beside them. The row is one link, named by the title.
+ */
+function essay(b: ContentBuilder): string {
+  const date = b.text('date', 'p', { $item: 'publishedAt' }, {
+    name: 'Date',
+    datetime: { $item: 'publishedAt' },
+    when: { $item: 'publishedAt' },
+    styles: { base: { textStyle: tok('text.small'), customCss: 'font-variant-numeric: tabular-nums' } }
+  });
+  const category = b.text('category', 'p', { $item: 'categories' }, {
+    name: 'Category',
+    when: { $item: 'categories' },
+    styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') } }
+  });
+  const rail = b.el(
+    'rail',
+    'div',
+    {
+      name: 'Date and category',
+      styles: {
+        base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'grid-column: 1 / span 2; grid-row: 1' },
+        tablet: { layout: 'row', wrap: true, columnGap: tok('space.md'), customCss: 'grid-column: 1; grid-row: 1' },
+        phone: { layout: 'row', wrap: true, columnGap: tok('space.md'), customCss: 'grid-column: 1 / -1; grid-row: 1' }
+      }
+    },
+    [date, category]
+  );
+  const title = b.text('title', 'h2', { $item: 'title' }, {
+    name: 'Title',
+    styles: { base: { textStyle: tok('text.h3'), maxWidth: '24ch' }, 'base:groupHover': { textDecorationLine: 'underline' } }
+  });
+  const standfirst = b.text('standfirst', 'p', { $item: 'excerpt' }, {
+    name: 'Standfirst',
+    when: { $item: 'excerpt' },
+    styles: { base: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: '36em' } }
+  });
+  const byline = b.el(
+    'byline',
+    'p',
+    { name: 'Byline', collapseEmpty: true, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted'), overflow: 'hidden' } } },
+    [
+      b.el('byline-line', 'span', { name: 'Byline line', styles: { base: { layout: 'row', wrap: true, columnGap: `${DOT_GAP}em`, customCss: `margin-inline-start: -${DOT + DOT_GAP}em` } } }, [
+        field(b, 'author', 'author'),
+        field(b, 'reading', 'readingTime')
+      ])
+    ]
+  );
+  const words = b.el(
+    'words',
+    'div',
+    {
+      name: 'Title and standfirst',
+      styles: {
+        base: { layout: 'stack', gap: tok('space.xs'), customCss: 'grid-column: 3 / span 6; grid-row: 1' },
+        tablet: { customCss: 'grid-column: 1; grid-row: 2' },
+        phone: { customCss: 'grid-column: 1; grid-row: 2' }
+      }
+    },
+    [title, standfirst, byline]
+  );
+  const picture = b.image('picture', { $item: 'featuredImage' }, {
+    name: 'Picture',
+    when: { $item: 'featuredImage' },
+    styles: {
+      base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', objectPosition: '50% 50%', transition: 'opacity', customCss: 'grid-column: 11 / -1; grid-row: 1' },
+      tablet: { width: '12rem', customCss: 'grid-column: 2; grid-row: 1 / span 2' },
+      phone: { width: '6.5rem', customCss: 'grid-column: 2; grid-row: 2; align-self: start' },
+      'base:groupHover': { opacity: 0.88 }
+    }
+  });
+  return b.el(
+    'entry',
+    'article',
+    {
+      name: 'Entry',
+      link: { $item: 'entryLink' },
+      ariaLabel: { $item: 'title' },
+      interactionGroup: true,
+      styles: {
+        base: {
+          paddingBlock: tok('space.lg'),
+          borderBlockStart: tok('border.default'),
+          customCss: 'display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); row-gap: var(--so-space-xs); align-items: start'
+        },
+        // A tablet and a phone keep the words on most of the line and the picture a small plate at its end, in a track
+        // sized by the picture, so an essay without one gives its words the whole line. On a tablet the plate spans
+        // both rows; the second takes any height it adds, so the date stays tight above the title.
+        tablet: { customCss: 'grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr' },
+        phone: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-md); row-gap: var(--so-space-xs)' }
+      }
+    },
+    [rail, words, picture]
+  );
+}
+
+export const ARTICLE_INDEX_LAYOUT = collectionLayout(
+  {
+    id: 'article-index',
+    name: 'Journal, ruled',
+    description: 'Each essay as a ruled row read across like a contents page: the date and category in a narrow rail, the title, standfirst and byline, and a small landscape picture closing the row.',
+    tags: ['journal', 'blog', 'articles', 'essays', 'news', 'index', 'archive', 'list'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) => {
+    const loop = b.repeat('entries', 'entries', [essay(b)], { name: 'Entries on this page' });
+    (b.nodes[loop] as { list: unknown }).list = { $archive: true };
+    const list = b.el(
+      'list',
+      'div',
+      {
+        name: 'Entries list',
+        styles: { base: { layout: 'stack', gap: '0px', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } }
+      },
+      [loop]
+    );
+    return [
+      b.el(
+        'section',
+        'section',
+        {
+          name: 'Entries',
+          styles: {
+            base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter'), customCss: 'margin-block-start: calc(var(--so-space-lg) * -1)' },
+            phone: { customCss: 'margin-block-start: 0px' }
+          }
+        },
+        [list]
+      )
+    ];
+  }
+);

@@ -4,6 +4,7 @@
  * practice's writing; Contact finishes it. Every project is a concept study and says so: nothing here is built, and no
  * client, award or completed work is claimed.
  */
+import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
@@ -55,7 +56,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         b.place('content.media', {
           points: [],
           eyebrow: 'How we work',
-          heading: 'We draw the plan last',
+          heading: 'Site first, model second, plan last',
           body: [
             'A good plan comes from understanding light, the ground and how a household moves through a day. We start with the site and the brief, build a model, and only then draw rooms.',
             'Every project here began that way, as a study of a real kind of site and a real kind of client.'
@@ -65,7 +66,26 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: 'Our process',
           link: pageLink('process')
-        }, { variant: { layout: 'media-end' } })
+        }, { variant: { layout: 'media-end' } }),
+        b.place('blog.posts', {
+          eyebrow: '',
+          heading: 'From the journal',
+          lead: '',
+          collection: '@collection:journal',
+          count: 1,
+          columns: '3',
+          imageShape: 'auto',
+          showExcerpt: true,
+          showReadMore: false,
+          showCategories: true,
+          showDate: true,
+          showAuthor: false
+        }, {
+          variant: { layout: 'text' },
+          // One essay under its heading: drawn up to the feature above and close to its own heading, so the three read
+          // together as a short note before the enquiry rather than a band of their own.
+          overrides: { root: { base: { paddingBlockStart: '0px' } }, container: { base: { gap: tok('space.lg') } } }
+        })
       ]),
       kitPage({ key: 'practice', title: 'Practice', route: '/practice/', description: 'Who is behind Fieldline Architecture and how the practice works.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Practice', lead: 'A small studio, so the people you meet are the people who draw.' }),
@@ -311,6 +331,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           pageSize: 10
         },
         entryLayout: 'article',
+        archiveLayout: 'article-index',
         inMenu: true,
         entries: [
           {
@@ -321,7 +342,13 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ines Calder' }],
             excerpt: 'A plan is the last thing to settle, not the first.',
             featuredImage: sampleRef('ar-model'),
-            body: ['Most people expect an architect to start with a plan. We start with a model, a section and a walk around the site.', 'A plan shows rooms. A model shows light, mass and the way a building meets the ground. Once those are right the plan nearly draws itself.'].join('\n\n')
+            body: [
+              'Most people expect an architect to start with a plan. We start with a model, a section and a walk around the site.',
+              'A plan shows rooms. A model shows light, mass and the way a building meets the ground: where the morning sun reaches, how far the roof has to reach to keep the rain off a door, what you see from the kitchen sink. Those are the things a household lives with every day, and they are much harder to change once the rooms are drawn.',
+              'So the first weeks of a project are spent on the site and on the table. We walk the boundary at different times of day, note the trees and the neighbours’ windows, and build a rough card model of the ground. Then we try two or three ways of setting a building on it, each as a simple block, and look at them in a low light.',
+              'Only when one of those blocks feels right do we start dividing it into rooms. By then most of the hard decisions are made, and the plan nearly draws itself. It also tends to be shorter: fewer corridors, because the building was shaped around how people move before anyone drew a door.',
+              'It is a slower start, and we say so in the first conversation. The decisions it settles are the ones that are most expensive to change once a builder is on site.'
+            ].join('\n\n')
           },
           {
             title: 'Lime plaster, honestly',
@@ -331,7 +358,13 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Tomas Wren' }],
             excerpt: 'What lime plaster is good at, what it is not, and why we keep specifying it.',
             featuredImage: sampleRef('ar-court-2'),
-            body: ['Lime plaster breathes, ages gracefully and takes light well. It also marks, needs a skilled plasterer and cannot be rushed.', 'We specify it where the wall will be looked at closely and left alone: a courtyard, a stair, a counter.'].join('\n\n')
+            body: [
+              'Lime plaster breathes, ages gracefully and takes light well. It also marks, needs a skilled plasterer and cannot be rushed.',
+              'What it is good at: walls in old buildings that need to let moisture out, and walls that light falls across. A lime finish is never perfectly flat, so a low sun picks out a soft texture that gypsum plaster does not have. It also mends well; a chip can be filled and will blend in within a season.',
+              'What it is not: quick or cheap. Each coat has to cure before the next, so a room takes weeks rather than days, and the work needs a plasterer who has done it before. It scuffs more easily than paint on plasterboard, which matters in a hallway where bicycles live.',
+              'So we specify it where the wall will be looked at closely and left alone: a courtyard, a stair, a counter, the wall behind a bed. Elsewhere a good paint on a sound wall does the job, and the money goes further on windows and insulation.',
+              'If a client asks for lime everywhere, we talk through the time and the upkeep first. Lime throughout is a fair choice for a household that accepts the care it needs; lime on the one wall that catches the light is often the better one.'
+            ].join('\n\n')
           },
           {
             title: 'Small buildings, long tables',
@@ -339,9 +372,14 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
             publishedAt: '2026-07-14',
             draft: false,
             authors: [{ credit: 'Ines Calder' }],
-            excerpt: 'Why a few of our concept studies are pavilions with a table in them.',
+            excerpt: 'How the Orchard Pavilion study began with a table for forty and a roof to keep it dry.',
             featuredImage: sampleRef('ar-orchard-1'),
-            body: 'A table is the smallest building a community needs. Several of the studies on this site began as a table and a roof, and grew only as far as the use demanded.'
+            body: [
+              'A table is the smallest building a community needs. The Orchard Pavilion study began as one: a table long enough for forty people at a harvest supper, and the question of what it would take to keep the rain off it.',
+              'Starting from the table changes the order of the decisions. The size of the roof comes from the number of people and the room to pull a bench out, not from a floor area on a brief. The columns stand where they will not meet a knee. The open sides face the way people arrive, so nobody walks in behind someone eating.',
+              'It also keeps the building honest about what it is for. Every time the study wanted to grow (a kitchen, a store, a wall against the wind) we asked whether the table needed it. Usually the answer was a smaller thing: a dresser at one end, a canvas that rolls down on one side.',
+              'We think the same habit is useful in a house. Start with the table, the bed or the desk where the day actually happens, and let the rooms grow out from there only as far as the use demands.'
+            ].join('\n\n')
           }
         ]
       }

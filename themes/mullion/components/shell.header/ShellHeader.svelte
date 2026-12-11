@@ -11,9 +11,9 @@
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
 	 * it. Each link marked to show under the one above joins the submenu of the nearest top-level link before it; the
 	 * submenu opens from the button beside its link, as the disclosure navigation pattern does, and before the script
-	 * starts it opens under the pointer or focus (so-header--plain). The current page's link is marked, Cmd+K or Ctrl+K
-	 * follows the search link, and a header that stays at the top publishes how far down it reaches
-	 * (--so-header-offset), so links to a section land below it; Stick to top is the so-header--sticky class. The
+	 * starts it opens under the pointer or focus (so-header--plain). The current page's link is marked (and a section's
+	 * link on the pages under it, such as Journal on an essay), Cmd+K or Ctrl+K follows the search link, and a header
+	 * that stays at the top publishes how far down it reaches (--so-header-offset), so links to a section land below it; Stick to top is the so-header--sticky class. The
 	 * so-header classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the
 	 * menu button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
@@ -84,6 +84,16 @@
 	const current = $derived(page.route.id);
 	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) === current;
+	// A link to a section (an index such as /journal/) stays marked on the pages under it (an essay, a project), as the
+	// part of the site the visitor is in rather than the page itself: only while no link goes to the page itself, and
+	// only the deepest such section, so one link is marked at a time.
+	const isWithin = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) !== '/' && !!current?.startsWith(`${route(link.href)}/`);
+	const section = $derived.by(() => {
+		const all = (Array.isArray(links) ? links : []).map((item) => item?.link);
+		if (all.some(isCurrent)) return undefined;
+		return all.filter(isWithin).map((link) => route(link.href)).sort((a, b) => b.length - a.length)[0];
+	});
+	const marked = (link) => (isCurrent(link) ? 'page' : section && isWithin(link) && route(link.href) === section ? 'true' : undefined);
 
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once; a
 	// logo shown alone names the link by its own alternative text.
@@ -390,7 +400,7 @@
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
 								<li
-									class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__item--current']}
+									class={['so-header__item', 'so-header__group', (marked(item.link) || children.some((c) => marked(c.link))) && 'so-header__item--current']}
 									onfocusout={(e) => onGroupFocusout(e, item.id)}
 								>
 									{@render menuLink(item)}
@@ -409,12 +419,12 @@
 									</button>
 									<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
 										{#each children as child (child.id)}
-											<li class={['so-header__item', isCurrent(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
+											<li class={['so-header__item', marked(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
 										{/each}
 									</ul>
 								</li>
 							{:else}
-								<li class={['so-header__item', isCurrent(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
+								<li class={['so-header__item', marked(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
 							{/if}
 						{/each}
 					</ul>
@@ -440,13 +450,13 @@
 		data-so-text={so_text?.('links.label', item.id)}
 		link={item.link}
 		appearance="plain"
-		aria-current={isCurrent(item.link) ? 'page' : undefined}
+		aria-current={marked(item.link)}
 		lang={item.lang}
 		hreflang={item.lang}
 		dir={item.dir}
 		data-siteorigin-event={item.link?.event}
 		onclick={item.link?.href ? chose : undefined}
-		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink
+		class={['so-header__link', so_o?.link, marked(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink
 	>
 {/snippet}
 
@@ -593,7 +603,7 @@
 	/* The current page is marked by more than colour: a hairline underline held off the words. */
 	.so-header__search:where([aria-current='page']),
 	:where(.so-header__item--current) > :global(.so-header__link),
-	:where(.so-header__item) > :global(.so-header__link:where([aria-current='page'])) {
+	:where(.so-header__item) > :global(.so-header__link:where([aria-current='page'], [aria-current='true'])) {
 		color: var(--so-surface-ink, var(--so-color-text));
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
