@@ -43,20 +43,22 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
-	{#if has(logos)}
-		<ul class={['logos__row', so_o?.row]}>
-			{#each logos as logo (logo.id)}
-				<li class="logos__item">
-					{#if has(logo.logo)}
-						<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 100vw" class="logos__image" />
-					{:else}
-						<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-					{/if}
-				</li>
-			{/each}
-		</ul>
-	{/if}
+	<div class={['logos__inner', so_o?.container]}>
+		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+		{#if has(logos)}
+			<ul class={['logos__row', so_o?.row]}>
+				{#each logos as logo (logo.id)}
+					<li class="logos__item">
+						{#if has(logo.logo)}
+							<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 100vw" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+						{:else}
+							<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
 </section>
 
 <style>

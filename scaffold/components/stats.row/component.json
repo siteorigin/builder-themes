@@ -263,7 +263,49 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--stats-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the figures in the split layout, from desktop up; the figures take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest figures"
+						},
+						{
+							"value": 4,
+							"label": "Wide figures"
+						},
+						{
+							"value": 5,
+							"label": "Figures a little wider"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"heading": {
@@ -271,7 +313,24 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Figures and note",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"grid": {
@@ -283,8 +342,16 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap"
+				"columnGap"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Figure",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
 		},
 		"value": {
 			"nodeId": "value",
@@ -303,8 +370,31 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and figures",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

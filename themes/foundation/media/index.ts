@@ -5,7 +5,7 @@
 import { fileURLToPath } from 'node:url';
 import type { PackMediaSource } from '@catalogue/pack';
 
-/** Public domain (NOTICE.md): the only licence the Builder accepts for a bundled theme's sample picture. */
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
 const LICENSE = 'CC0-1.0';
 
 const photo = (id: string, file: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${file}`, import.meta.url)), name, alt, license: LICENSE });

@@ -12,15 +12,15 @@ import { createHash, createPrivateKey, createPublicKey, type KeyObject } from 'n
 import { lstatSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createPack } from '@catalogue/dsl';
-import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
+import { PACK_MANIFEST, type PackManifest, type ThemePack } from '@catalogue/pack';
 import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature, signPackManifest, trustPackKeyForTests } from '@builder/main/packs/signing';
 import { installPackFile } from '@builder/main/packs/install-file';
 import { loadPackDir } from '@builder/main/packs/loader';
 import { zipEntries } from '@builder/main/zip';
+import { placementProblems, stopsSigning, type Attestations } from './static-html';
 
 /** The key ID SiteOrigin's release key signs under, which the Builder trusts (signing.ts TRUSTED_PACK_KEYS). */
-export const RELEASE_KEY_ID = 'siteorigin-2026';
+export const RELEASE_KEY_ID = 'siteorigin-release-2026';
 /** The key ID of this repository's test key, which no Builder trusts. */
 export const TEST_KEY_ID = 'builder-themes-test';
 
@@ -89,10 +89,10 @@ const sha256 = (b: Buffer | string) => createHash('sha256').update(b).digest('he
  * Sign the release in `dir` (a folder named after its theme, as `npm run build` writes one) and pack it, as the Builder's
  * `npm run pack:sopack` does: `pack.sig` is written beside `pack.json`, and the archive holds `<id>/pack.json`,
  * `<id>/pack.sig` and exactly the files the manifest lists, each a plain file, in the Builder's deterministic ZIP (sorted,
- * fixed dates and modes). The same release and key make the same bytes.
+ * fixed dates and modes). The same release and key make the same bytes. `manifest` is the `pack.json` to sign, as the
+ * caller read and checked it; it is written back before it is signed, so the archive holds exactly those bytes.
  */
-export async function packRelease(dir: string, id: string, key: SigningKey): Promise<Packed> {
-  const manifest = readFileSync(join(dir, PACK_MANIFEST));
+export async function packRelease(dir: string, id: string, key: SigningKey, manifest: Buffer = readFileSync(join(dir, PACK_MANIFEST))): Promise<Packed> {
   const sig = signPackManifest(manifest, key.privateKey.export({ type: 'pkcs8', format: 'pem' }).toString(), key.keyId);
   // The release key is checked against the Builder's own trust; the test key is trusted for this check alone.
   const untrust = key.production ? () => undefined : trustPackKeyForTests(key.keyId, key.publicKey);
@@ -102,11 +102,12 @@ export async function packRelease(dir: string, id: string, key: SigningKey): Pro
   } finally {
     untrust();
   }
+  writeFileSync(join(dir, PACK_MANIFEST), manifest);
   writeFileSync(join(dir, PACK_SIGNATURE), sig);
   const listed = [PACK_MANIFEST, PACK_SIGNATURE, ...Object.keys((JSON.parse(manifest.toString('utf8')) as { files: Record<string, unknown> }).files).sort()];
   const entries = listed.map((rel) => {
     if (!lstatSync(join(dir, rel)).isFile()) throw new Error(`${rel} is not a plain file.`);
-    return { name: `${id}/${rel}`, data: readFileSync(join(dir, rel)) };
+    return { name: `${id}/${rel}`, data: rel === PACK_MANIFEST ? manifest : readFileSync(join(dir, rel)) };
   });
   const archive = await zipEntries(entries);
   return { archive, sha256: sha256(archive), manifestDigest: sha256(manifest) };
@@ -115,10 +116,10 @@ export async function packRelease(dir: string, id: string, key: SigningKey): Pro
 /**
  * Install `file` into an empty themes folder through the Builder's installed-theme path, as a person installs a theme
  * from a file, and load it back: it must install, signed, as the theme and version expected, with `manifestDigest`.
- * The test key is trusted only while this runs; the release key needs nothing, the Builder trusts it. Throws with the
- * Builder's reason otherwise.
+ * The test key is trusted only while this runs; the release key needs nothing, the Builder trusts it. Returns the
+ * release as the Builder loaded it; throws with the Builder's reason otherwise.
  */
-export async function installed(file: string, key: SigningKey, want: { id: string; version: string; manifestDigest: string }): Promise<void> {
+export async function installed(file: string, key: Pick<SigningKey, 'keyId' | 'publicKey' | 'production'>, want: { id: string; version: string; manifestDigest: string }): Promise<ThemePack> {
   const userDir = mkdtempSync(join(tmpdir(), 'so-sopack-install-'));
   const untrust = key.production ? () => undefined : trustPackKeyForTests(key.keyId, key.publicKey);
   try {
@@ -130,10 +131,43 @@ export async function installed(file: string, key: SigningKey, want: { id: strin
     const { pack } = await loadPackDir(join(userDir, want.id), { dir: userDir, source: 'user' });
     if (!pack.signed) throw new Error('The installed release does not load as signed.');
     if (pack.digest !== want.manifestDigest) throw new Error(`The installed release's digest is ${pack.digest}, not ${want.manifestDigest}.`);
+    return pack;
   } finally {
     untrust();
     rmSync(userDir, { recursive: true, force: true });
   }
+}
+
+/**
+ * Each built pass's `pack.json` (`dir` is a release folder; `digest` is its manifest's SHA-256 as it was built), read
+ * once and checked before any is signed: a release changed since it was built, or one whose static-HTML attestations
+ * are not the reviewed baseline (stopsSigning), is never signed at all. Returns the bytes to sign, in order.
+ */
+export async function checkedManifests(passes: readonly { dir: string; digest: string }[], attestations: Attestations): Promise<Buffer[]> {
+  const out: Buffer[] = [];
+  for (const [i, { dir, digest }] of passes.entries()) {
+    const manifest = readFileSync(join(dir, PACK_MANIFEST));
+    if (sha256(manifest) !== digest) throw new Error(`pass ${i + 1}'s release changed after it was built: build it again.`);
+    const stop = await stopsSigning(JSON.parse(manifest.toString('utf8')) as PackManifest, attestations);
+    if (stop) throw new Error(`pass ${i + 1}: ${stop}`);
+    out.push(manifest);
+  }
+  return out;
+}
+
+/**
+ * Sign the release in `dir` with the `manifest` checkedManifests passed, pack it into `<dir>.sopack`, install it back
+ * through the Builder (installed), and put what it attests through the Builder's plain-HTML check as a site installs it
+ * (placementProblems). Throws, with every reason, when any of it fails.
+ */
+export async function signedRelease(dir: string, id: string, key: SigningKey, manifest: Buffer, version: string): Promise<Packed> {
+  const packed = await packRelease(dir, id, key, manifest);
+  const file = `${dir}.sopack`;
+  writeFileSync(file, packed.archive);
+  const pack = await installed(file, key, { id, version, manifestDigest: packed.manifestDigest });
+  const problems = await placementProblems(pack);
+  if (problems.length) throw new Error(`the Builder's plain-HTML check does not hold for what it attests:\n    ${problems.join('\n    ')}`);
+  return packed;
 }
 
 /** Why two builds of a release differ, or null when their archives are the same bytes. */
@@ -145,15 +179,4 @@ export function difference(a: { packed: Packed; dir: string }, b: { packed: Pack
   const changed = [...new Set([...Object.keys(fa), ...Object.keys(fb)])].sort().filter((f) => fa[f]?.sha256 !== fb[f]?.sha256);
   if (changed.length) return `${changed.length} ${changed.length === 1 ? 'file differs' : 'files differ'}: ${changed.slice(0, 5).join(', ')}${changed.length > 5 ? ', …' : ''}.`;
   return 'pack.json differs, though every file it lists is the same.';
-}
-
-/**
- * Foundation under another ID, published nowhere: what `npm run sopack -- --smoke` and the tests pack, so the whole
- * path (Svelte code of a theme's own, signed and installed) is exercised while no theme is published. Its components are
- * Foundation's, adopted as the development fixture adopts them.
- */
-export function smokeTheme(foundation: AuthoredPack): AuthoredPack {
-  const { components, ...meta } = foundation;
-  const pack = createPack({ ...meta, id: 'sopack-smoke', name: 'Sopack Smoke Test', description: 'Foundation under another ID, to test the signed release build.', devOnly: false });
-  return pack.define(components.map((d) => pack.adopt(d)));
 }

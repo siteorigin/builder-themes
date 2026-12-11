@@ -171,7 +171,7 @@
 </script>
 
 <section class={['so-search', 'so-section', `so-search--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="so-search__inner">
+	<div class={['so-search__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="so-search__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -264,6 +264,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-search-ink);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	/* Searching needs the page's scripts: where none run (<html> never takes so-js), a form that finds nothing is left
 	   out, and the section says that search needs them instead. The weight of an id no element has outweighs a

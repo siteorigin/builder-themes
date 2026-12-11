@@ -42,21 +42,21 @@
 </script>
 
 <section class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="audio__inner">
+	<div class={['audio__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="audio__intro">
+			<div class={['audio__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="audio__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="audio__heading">{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class="audio__heading">{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="audio__heading">{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="audio__heading">{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="audio__heading">{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class="audio__heading">{heading}</h2>
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h2>
 					{/if}
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="audio__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['audio__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<figure class={['audio__card', so_o?.card]}>
@@ -67,7 +67,7 @@
 				</figcaption>
 			{/if}
 			{#if src}
-				<audio class="audio__player" controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+				<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 			{/if}
 			{#if has(transcript) || download}
 				<div class="audio__extras">
@@ -94,6 +94,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
+		align-content: center;
 	}
 	.audio:where(.audio--tone-muted) {
 		background: var(--so-color-surface-alt);

@@ -23,7 +23,7 @@
 
 <div class={['product-purchase', so_o?.root, className]} id={so_id}>
 	{#if shop}
-		<ShopPurchase {showQuantity} {quantityLabel} {buttonLabel} quantityClass={so_o?.quantity} buttonClass={so_o?.button} stockClass={so_o?.stock} />
+		<ShopPurchase {showQuantity} {quantityLabel} {buttonLabel} rootClass={so_o?.purchase} quantityClass={so_o?.quantity} buttonClass={so_o?.button} stockClass={so_o?.stock} />
 	{:else}
 		<ShopHint needs="Product details" />
 	{/if}

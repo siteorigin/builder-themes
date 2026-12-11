@@ -60,7 +60,7 @@
 </script>
 
 <section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="shop-search__inner">
+	<div class={['shop-search__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
 			<div class="shop-search__intro">
 				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
@@ -96,6 +96,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.shop-search:where(.shop-search--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -167,7 +169,10 @@
 		color: inherit;
 		font: inherit;
 	}
+	/* A column with no gap of its own, so a gap the owner gives the list spaces the suggestions. */
 	.shop-search__suggestions {
+		display: flex;
+		flex-direction: column;
 		max-width: 36rem;
 		margin: 0;
 		padding: 0;

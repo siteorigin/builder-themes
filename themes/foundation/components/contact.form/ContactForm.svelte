@@ -502,7 +502,7 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split']}>
+	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
 		{#if intro}
 			<div class="so-form__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -521,7 +521,7 @@
 		{/if}
 		<div class="so-form__body">
 			<form
-				class="so-form__form"
+				class={['so-form__form', so_o?.form]}
 				method="POST"
 				action={nativeAction}
 				enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -658,6 +658,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-form-ink);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.so-form:where(.so-form--tone-muted) {
 		background: var(--so-color-surface-alt);

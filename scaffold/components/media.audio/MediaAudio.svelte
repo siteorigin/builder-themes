@@ -38,39 +38,46 @@
 	const src = $derived(/^\/(?!\/)/.test(raw) ? resolve(raw) : /^https:\/\//i.test(raw) ? raw : '');
 	// Only a library recording has a file name to save it under; the link downloads it rather than opening it.
 	const download = $derived(showDownload && src && /^\/(?!\/)/.test(raw) && has(audio?.download) ? { href: raw, download: audio.download } : null);
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
 	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="audio__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading)}
-		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="audio__heading">{heading}</svelte:element>
-	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="audio__lead">{lead}</p>{/if}
-	{#if has(title) || has(artist) || src}
-	<figure class="audio__recording">
-		{#if has(title) || has(artist)}
-			<figcaption class="audio__caption">
-				{#if has(title)}<p data-so-text={so_text?.('title')} class="audio__title">{title}</p>{/if}
-				{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio__artist">{artist}</p>{/if}
-			</figcaption>
+	<div class={['audio__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['audio__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="audio__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['audio__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if src}
-			<audio class="audio__player" controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+		{#if has(title) || has(artist) || src || has(transcript) || download}
+			<figure class={['audio__recording', so_o?.card]}>
+				{#if has(title) || has(artist)}
+					<figcaption class="audio__caption">
+						{#if has(title)}<p data-so-text={so_text?.('title')} class="audio__title">{title}</p>{/if}
+						{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio__artist">{artist}</p>{/if}
+					</figcaption>
+				{/if}
+				{#if src}
+					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+				{/if}
+				{#if has(transcript)}
+					<details class="audio__transcript">
+						<summary data-so-text={so_text?.('transcriptLabel')} class="audio__summary">{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+						<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio__transcript-text" />
+					</details>
+				{/if}
+				{#if download}
+					<SoLink link={download} class="audio__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+				{/if}
+			</figure>
 		{/if}
-	</figure>
-	{/if}
-	{#if has(transcript)}
-		<details class="audio__transcript">
-			<summary data-so-text={so_text?.('transcriptLabel')} class="audio__summary">{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
-			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio__transcript-text" />
-		</details>
-	{/if}
-	{#if download}
-		<SoLink link={download} class="audio__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
-	{/if}
+	</div>
 </section>
 
 <style>

@@ -188,14 +188,18 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"gap",
+				"maxWidth"
 			]
 		},
 		"icon": {
 			"nodeId": "icon",
 			"label": "Icon",
 			"styleControls": [
-				"color"
+				"color",
+				"width",
+				"height"
 			]
 		},
 		"image": {
@@ -215,7 +219,8 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"badge": {
@@ -224,7 +229,8 @@
 			"styleControls": [
 				"color",
 				"background",
-				"border"
+				"border",
+				"paddingInline"
 			]
 		},
 		"description": {
@@ -232,7 +238,8 @@
 			"label": "Description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"link": {

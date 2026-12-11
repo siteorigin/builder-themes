@@ -162,7 +162,16 @@
 			"label": "Search section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"eyebrow": {
@@ -178,7 +187,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"lead": {
@@ -186,7 +196,8 @@
 			"label": "Supporting text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"label": {
@@ -206,7 +217,9 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"gap",
+				"minHeight"
 			]
 		},
 		"query": {
@@ -225,7 +238,10 @@
 				"color",
 				"background",
 				"border",
-				"radius"
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

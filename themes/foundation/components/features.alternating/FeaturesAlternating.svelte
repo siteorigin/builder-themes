@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Alternating rows: each feature a framed picture beside its copy, the picture taking seven of twelve columns on
-	 * the side the row chooses, so a page of them zigzags. On a phone the picture always follows the text.
+	 * Alternating rows: each feature a framed picture beside its copy, the copy taking five of twelve columns (or the
+	 * share the owner sets) and the picture the rest, on the side the row chooses, so a page of them zigzags. On a phone the picture always follows the text.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -45,20 +45,20 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="alternating__inner">
+	<div class={['alternating__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="alternating__intro">
+			<div class={['alternating__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="alternating__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<ul class={['alternating__rows', so_o?.rows]}>
 			{#each items as item (item.id)}
-				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start']}>
-					<div class="alternating__copy">
+				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start', so_o?.row, so_oi?.[item.id]?.row]}>
+					<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
 						{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
@@ -86,6 +86,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.alternating:where(.alternating--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -147,7 +149,9 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 
+	/* The Rows part. Its split is how many of twelve columns each row's copy takes beside its picture from desktop up. */
 	.alternating__rows {
+		--alternating-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-3xl);
@@ -232,23 +236,23 @@
 		}
 	}
 
-	/* From desktop the row lies on the site's grid: the copy takes five twelfths of its columns and the picture seven,
-	   on the side the row chose, a grid gutter apart, so both edges fall on the page's grid lines. The first column's
-	   share is rounded to whole columns, never all of them, and the second starts on the line after it, so on any column
-	   count the two fill one row (a one-column site splits in halves). */
+	/* From desktop the row lies on the site's grid: the copy takes its share of twelve of its columns (five by default)
+	   and the picture the rest, on the side the row chose, a grid gutter apart, so both edges fall on the page's grid
+	   lines. The copy's share is rounded once to whole columns, never all of them, and the picture takes the rest
+	   beside it, so on any column count the two fill one row (a one-column site splits in halves). */
 	@media (min-width: 1024px) {
 		.alternating__lead {
 			margin-block-start: var(--so-space-md);
 		}
 		.alternating__row {
-			--alternating-share: 5;
 			--alternating-columns: max(2, var(--so-grid-columns));
-			--alternating-line: calc(max(1, min(var(--alternating-columns) - 1, var(--alternating-columns) * var(--alternating-share) / 12)) + 1);
+			--alternating-span: round(max(1, min(var(--alternating-columns) - 1, var(--alternating-columns) * var(--alternating-split) / 12)), 1);
+			--alternating-line: calc(var(--alternating-span) + 1);
 			grid-template-columns: repeat(var(--alternating-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.alternating__row:where(.alternating__row--frame-start) {
-			--alternating-share: 7;
+			--alternating-line: calc(var(--alternating-columns) - var(--alternating-span) + 1);
 		}
 		.alternating__copy {
 			grid-column: 1 / var(--alternating-line);

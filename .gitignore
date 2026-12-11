@@ -3,3 +3,4 @@ dist/
 .tmp/
 *.tsbuildinfo
 .DS_Store
+.claude/worktrees/

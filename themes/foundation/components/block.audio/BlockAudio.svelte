@@ -44,7 +44,7 @@
 		</figcaption>
 	{/if}
 	{#if src}
-		<audio class="so-audio-block__player" controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
+		<audio class={['so-audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 	{/if}
 	{#if has(transcript) || download}
 		<div class="so-audio-block__extras">

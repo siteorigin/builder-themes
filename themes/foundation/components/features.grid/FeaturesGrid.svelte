@@ -47,14 +47,14 @@
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="features__inner">
+	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="features__intro">
+			<div class={['features__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="features__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
@@ -64,16 +64,16 @@
 						<div class="features__mark">
 							{#if has(item.image)}
 								{#if wide(item.image)}
-									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide']} />
+									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{:else}
-									<SoImage image={item.image} sizes="auto, 4rem" class="features__image" />
+									<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{/if}
 							{:else}
 								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 							{/if}
 						</div>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						<p data-so-text={so_text?.('items.description', item.id)} class="features__text">{@render prose(item.description)}</p>
+						<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
 						{/if}
@@ -90,6 +90,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.features:where(.features--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -99,7 +101,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part. Its split is how many of twelve columns the pinned heading takes beside the cards in the
+	   sticky-split layout. */
 	.features__inner {
+		--features-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -224,13 +229,14 @@
 		}
 
 		/* Pinned: the heading stays in view beside one column of cards while they scroll past. They lie on the site's
-		   grid, the heading taking five twelfths of its columns and the cards the rest, a grid gutter apart, so both
+		   grid, the heading taking its share of twelve of its columns (five by default) and the cards the rest, a grid gutter apart, so both
 		   edges fall on the page's grid lines. The heading's share is rounded to whole columns, never all of them, and
 		   the cards start on the line after it, so on any column count the two fill one row (a one-column site splits in
 		   halves). */
 		:where(.features--layout-sticky-split) .features__inner {
 			--features-columns: max(2, var(--so-grid-columns));
-			--features-line: calc(max(1, min(var(--features-columns) - 1, var(--features-columns) * 5 / 12)) + 1);
+			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
+			--features-line: calc(var(--features-span) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
 			align-items: start;

@@ -7,7 +7,9 @@ import { renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import type { AuthoredPack } from '@catalogue/pack';
 import { writeRelease } from '@builder/main/packs/build';
+import { writeCaptures, writeCovers } from '@builder-scripts/packs/previews';
 import { loadPackDir } from '@builder/main/packs/loader';
+import { attest, type StaticHtmlDeclaration } from './static-html';
 import { releaseFailure, releaseOf } from './release';
 import { releasePreviews } from './previews';
 
@@ -62,21 +64,50 @@ export interface StagedRelease {
   /** How many thumbnails the release carries, and how many of them were drawn rather than found in the cache. */
   previews: number;
   drawn: number;
+  /** How many site kit covers and full-length captures were written beside it (with `previews.pictures`), else 0. */
+  covers: number;
+  captures: number;
 }
 
 /**
  * Write `authored`'s release into `dir`, as the Builder's `npm run build:packs` writes one: the pack, its fonts, its
- * sample pictures and, with `previews`, its thumbnails (cached in `previews.cache`). Nothing checks it here: the caller
- * loads it as the app will.
+ * sample pictures, with `previews` its thumbnails (cached in `previews.cache`), and with `staticHtml` the code of the
+ * components it declares checked to render the same without JavaScript (shared/static-html.ts), recorded in its
+ * `pack.json`. With `previews.pictures`, the covers and full-length captures of its kits' pages are drawn too and
+ * written into that folder, beside the release and never in it (`covers.json` and `covers/`, `captures.json` and
+ * `captures/`: the Builder's writeCovers and writeCaptures), naming the release's manifest digest. Without it none are
+ * drawn: nothing but the catalogue shows them. Nothing checks it here: the caller loads it as the app will.
  */
-export async function stageRelease(authored: AuthoredPack, root: string, dir: string, previews?: { require: boolean; cache: string }): Promise<StagedRelease> {
-  const release = await releaseOf(authored, root);
+export async function stageRelease(
+  authored: AuthoredPack,
+  root: string,
+  dir: string,
+  previews?: { require: boolean; cache: string; pictures?: string },
+  staticHtml?: StaticHtmlDeclaration
+): Promise<StagedRelease> {
+  const built = await releaseOf(authored, root);
+  const record = staticHtml ? await attest(built.pack, staticHtml) : {};
+  const release = Object.keys(record).length ? { ...built, pack: { ...built.pack, staticHtml: { ...record } } } : built;
   const { pack, files, bytes: media } = release;
-  const { previews: records, bytes: thumbs, drawn } = previews
-    ? await releasePreviews(release, previews.cache, { require: previews.require })
-    : { previews: undefined, bytes: new Map<string, Buffer>(), drawn: 0 };
-  const digest = writeRelease(dir, { ...pack, ...(records ? { previews: records } : {}) }, files, new Map([...media, ...thumbs]));
-  return { release, digest, previews: thumbs.size, drawn };
+  // Drawing gives the thumbnails and the site kits as the release lists them (without pictures), which replace the
+  // pack's own, as the Builder's build:packs writes them.
+  const drawnRelease = previews ? await releasePreviews(release, previews.cache, { require: previews.require, pictures: !!previews.pictures }) : undefined;
+  const thumbs = drawnRelease?.bytes ?? new Map<string, Buffer>();
+  const drawn = drawnRelease?.drawn ?? 0;
+  const manifest = drawnRelease ? { ...pack, previews: drawnRelease.previews, siteKits: drawnRelease.siteKits } : pack;
+  const digest = writeRelease(dir, manifest, files, new Map([...media, ...thumbs]));
+  let covers = 0;
+  let captures = 0;
+  if (previews?.pictures) {
+    if (!drawnRelease?.covers) throw new Error('its site kits\' covers were not drawn.');
+    if (!drawnRelease.captures) throw new Error('its full-length captures were not drawn.');
+    const named = { id: pack.id, version: pack.version, digest };
+    writeCovers(previews.pictures, drawnRelease.covers, named);
+    writeCaptures(previews.pictures, drawnRelease.captures, named);
+    covers = drawnRelease.covers.count;
+    captures = drawnRelease.captures.count;
+  }
+  return { release, digest, previews: thumbs.size, drawn, covers, captures };
 }
 
 async function buildTheme(authored: AuthoredPack, { root, out, previews: drawing }: BuildOptions): Promise<string> {

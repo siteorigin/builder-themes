@@ -114,7 +114,58 @@
       "caption": "Pages from a sample pack. The project shown is illustrative."
     },
     "overrides": {
-      "figure": { "base": { "columnSpan": "10", "height": "520px" } }
+      "figure": { "base": { "columnSpan": "10", "aspectRatio": "2/1" } }
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "overrides": {
+      "content": { "base": { "var:headingShare": 4 } }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "overrides": {
+      "content": { "base": { "var:headingShare": 8 } }
+    }
+  },
+  "split-preset-equal": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": { "type": "url", "target": "https://example.com/contact" },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": { "type": "url", "target": "https://example.com/sample" },
+      "image": { "assetId": "@media:studio", "alt": "A floor plan laid out with fabric, timber and stone samples for one room" },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "overrides": {
+      "content": { "base": { "var:headingShare": 6 } }
     }
   }
 }

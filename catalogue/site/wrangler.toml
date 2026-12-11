@@ -1,0 +1,11 @@
+# The page at https://themes.siteorigin.com/ and its readable /themes.json (worker.ts). Routed to those two paths alone,
+# so the catalogue's own files (index.json, releases/, covers/) are always served by the bucket. Deploy: `npx wrangler deploy` from this folder.
+name = "siteorigin-builder-themes-home"
+main = "worker.ts"
+compatibility_date = "2025-06-01"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "themes.siteorigin.com/", zone_name = "siteorigin.com" },
+  { pattern = "themes.siteorigin.com/themes.json", zone_name = "siteorigin.com" }
+]

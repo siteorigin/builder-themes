@@ -138,8 +138,49 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
 			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"galleryShare": {
+					"css": "--product-split",
+					"kind": "number",
+					"label": "Gallery width",
+					"description": "How many of twelve columns the gallery takes beside the details in the split layout, from tablet up; the details take the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide details"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide gallery"
+						}
+					]
+				}
+			}
 		},
 		"gallery": {
 			"nodeId": "gallery",
@@ -162,7 +203,23 @@
 			"label": "Thumbnail",
 			"styleControls": [
 				"border",
-				"radius"
+				"radius",
+				"width",
+				"height"
+			]
+		},
+		"galleryColumn": {
+			"nodeId": "galleryColumn",
+			"label": "Gallery column",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details column",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"title": {
@@ -170,7 +227,8 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"vendor": {
@@ -206,7 +264,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"purchase": {
@@ -226,7 +285,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"description": {
@@ -238,6 +298,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Gallery and details",
+			"part": "columns",
+			"variable": "galleryShare",
+			"between": [
+				"galleryColumn",
+				"details"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"slots": {
 		"gallery": {
 			"label": "Gallery column",

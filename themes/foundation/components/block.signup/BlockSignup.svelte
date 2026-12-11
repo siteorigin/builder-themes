@@ -466,7 +466,7 @@
 <div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.inner]}>
 		{#if intro}
-			<div class="so-form__intro">
+			<div class={['so-form__intro', so_o?.intro]}>
 				{#if eyebrow}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if heading}

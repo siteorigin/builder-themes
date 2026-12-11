@@ -279,7 +279,32 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro text",
+			"styleControls": [
+				"maxWidth",
+				"gap"
 			]
 		},
 		"heading": {
@@ -287,7 +312,26 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"list": {
@@ -308,7 +352,21 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius"
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			],
+			"list": "items"
+		},
+		"icon": {
+			"nodeId": "icon",
+			"label": "Icon",
+			"styleControls": [
+				"width",
+				"minHeight",
+				"color",
+				"background"
 			],
 			"list": "items"
 		}

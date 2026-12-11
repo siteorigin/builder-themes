@@ -1,9 +1,9 @@
 /**
- * Every theme that reaches the Builder (every bundled theme, and every published one in themes/index.ts) meets what
- * SiteOrigin Builder requires of it (shared/builder-requirements.ts) here, before it reaches the Builder: the release
- * checks the Builder's `npm run build:packs` runs, and the components and page layouts the Builder asks a site's theme
- * for by name, which its own engine then uses to make a new site, add pages and link them from the menus. The checks
- * themselves are held to naming what a theme lacks.
+ * Every theme that reaches the Builder (every published theme, and the releases committed to it, in themes/index.ts)
+ * meets what SiteOrigin Builder requires of it (shared/builder-requirements.ts) here, before it reaches the Builder:
+ * the release checks the Builder's `npm run build:packs` runs, and the components and page layouts the Builder asks a
+ * site's theme for by name, which its own engine then uses to make a new site, add pages and link them from the menus.
+ * The checks themselves are held to naming what a theme lacks.
  */
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
@@ -32,12 +32,17 @@ const temp = (prefix: string) => {
 afterAll(() => dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true })));
 
 const ready = READY_THEMES.map((t) => [t.id, t] as const);
-/** The bundled themes the Builder ships as more than a fixture, which its own tests make the showcase from. */
-const shipped = BUNDLED_THEMES.filter((t) => !t.devOnly).map((t) => [t.id, t] as const);
+/** The releases committed to the Builder that are not a fixture, which its own tests make the showcase from. */
+const committed = BUNDLED_THEMES.filter((t) => !t.devOnly).map((t) => [t.id, t] as const);
 
 describe('a theme ready to ship', () => {
-  it('is every bundled theme, then every published one, and never a theme in progress', () => {
-    expect(READY_THEMES).toEqual([...BUNDLED_THEMES, ...PUBLISHED_THEMES]);
+  it('is every release committed to the Builder, then every other published theme, each once, and never a theme in progress', () => {
+    expect(READY_THEMES).toEqual([...BUNDLED_THEMES, ...PUBLISHED_THEMES.filter((t) => !BUNDLED_THEMES.includes(t))]);
+    expect(new Set(READY_THEMES).size).toBe(READY_THEMES.length);
+    // Foundation is published, and committed to the Builder as the same theme; its fixture is committed, never published.
+    expect(PUBLISHED_THEMES).toContain(FOUNDATION_PACK);
+    expect(BUNDLED_THEMES).toContain(FOUNDATION_PACK);
+    expect(PUBLISHED_THEMES.map((t) => t.id)).not.toContain('foundation-alt');
     for (const t of IN_PROGRESS_THEMES) expect(READY_THEMES, t.id).not.toContain(t);
   });
 
@@ -96,9 +101,10 @@ describe("a ready theme through the Builder's engine", () => {
     for (const part of ['header', 'footer'] as const) expect(menu(s, part), part).toHaveLength(2);
   });
 
-  // The Builder's tests make the showcase from every theme it ships (tests/unit/showcase-starter.test.ts), which fails
-  // when its menus can't hold a link to each page. A published theme is installed, never shipped, so it is not offered it.
-  it.each(shipped)('%s makes the showcase, its menus holding a link to every page', (id) => {
+  // The Builder's tests make the showcase from every release committed to it that is not a fixture
+  // (tests/unit/showcase-starter.test.ts), which fails when its menus can't hold a link to each page. No other theme is
+  // offered it.
+  it.each(committed)('%s makes the showcase, its menus holding a link to every page', (id) => {
     const s = createStarterState('showcase', 'Harbor Studio', false, id);
     expect(s.site.themeId).toBe(id);
     for (const part of ['header', 'footer'] as const) {
@@ -255,41 +261,56 @@ describe("the Builder's release checks", () => {
   });
 });
 
-describe('the bundled themes and the pinned Builder', () => {
+describe('the releases committed to the Builder and the pinned Builder', () => {
   const theme = (id: string, more: Partial<Pick<AuthoredPack, 'license' | 'devOnly'>> = {}) => ({ id, license: 'MIT-0', ...more });
   const foundation = [theme('foundation'), theme('foundation-alt', { devOnly: true })];
   const builder = { ids: ['foundation', 'foundation-alt'], locked: [{ id: 'foundation', devOnly: false }, { id: 'foundation-alt', devOnly: true }] };
+  const none = {};
 
-  it('lets a free theme, or a fixture, be bundled before the Builder lists it, anywhere after its default', () => {
-    expect(bundledListProblems([...foundation, theme('harbor')], [theme('studio', { license: 'Proprietary' })], builder)).toEqual([]);
-    expect(bundledListProblems([theme('foundation'), theme('harbor'), theme('fixture-two', { devOnly: true }), foundation[1]], [], builder)).toEqual([]);
+  it('lets a free theme, or a fixture, be listed before the Builder lists it, anywhere after its default', () => {
+    expect(bundledListProblems([...foundation, theme('harbor')], { published: [theme('studio', { license: 'Proprietary' })] }, builder)).toEqual([]);
+    expect(bundledListProblems([theme('foundation'), theme('harbor'), theme('fixture-two', { devOnly: true }), foundation[1]], none, builder)).toEqual([]);
   });
 
-  it('refuses a bundled theme that is not MIT-0, a duplicate ID and a fixture that is not bundled', () => {
-    expect(bundledListProblems([...foundation, theme('harbor', { license: 'Proprietary' })], [], builder)).toEqual(['harbor is bundled under the licence "Proprietary": a bundled theme is MIT-0.']);
-    expect(bundledListProblems([theme('foundation'), theme('foundation-alt', { devOnly: true, license: 'Proprietary' })], [], builder)).toEqual(['foundation-alt is bundled under the licence "Proprietary": a bundled theme is MIT-0.']);
-    expect(bundledListProblems(foundation, [theme('foundation')], builder)).toEqual(['More than one theme has the ID "foundation".']);
-    expect(bundledListProblems(foundation, [theme('studio', { devOnly: true })], builder)).toEqual(['studio is a development fixture, so it is bundled, not published or in progress.']);
+  it('lets a theme committed to the Builder be published as well, as the same theme', () => {
+    expect(bundledListProblems(foundation, { published: [foundation[0], theme('studio')], inProgress: [theme('harbor')] }, builder)).toEqual([]);
   });
 
-  it('refuses to drop a theme the Builder ships, change its standing, or start new sites with another', () => {
-    expect(bundledListProblems([theme('foundation')], [], builder)).toEqual(['The pinned Builder ships foundation-alt, which is not in BUNDLED_THEMES.']);
-    expect(bundledListProblems([theme('foundation'), theme('foundation-alt')], [], builder)).toEqual(['foundation-alt is not a development fixture here, and the pinned Builder locks it as one.']);
-    expect(bundledListProblems([theme('foundation', { devOnly: true }), foundation[1]], [], builder)).toEqual(['foundation is a development fixture here, and the pinned Builder locks it as a shipped theme.']);
-    expect(bundledListProblems([theme('harbor'), ...foundation], [], builder)).toEqual([
-      'The pinned Builder starts new sites with foundation, so it must be the first bundled theme that is not a development fixture (it is harbor).'
+  it('refuses a theme committed to the Builder that is not MIT-0, a duplicate ID and a fixture that is published or in progress', () => {
+    expect(bundledListProblems([...foundation, theme('harbor', { license: 'Proprietary' })], none, builder)).toEqual(['harbor is committed to the Builder under the licence "Proprietary": a release committed to the Builder is MIT-0.']);
+    expect(bundledListProblems([theme('foundation'), theme('foundation-alt', { devOnly: true, license: 'Proprietary' })], none, builder)).toEqual(['foundation-alt is committed to the Builder under the licence "Proprietary": a release committed to the Builder is MIT-0.']);
+    const twice = ['More than one theme has the ID "foundation".'];
+    // Another theme under the same ID, published or in progress, the same theme in progress as well, or listed twice.
+    expect(bundledListProblems(foundation, { published: [theme('foundation')] }, builder)).toEqual(twice);
+    expect(bundledListProblems(foundation, { inProgress: [theme('foundation')] }, builder)).toEqual(twice);
+    expect(bundledListProblems(foundation, { published: [foundation[0]], inProgress: [foundation[0]] }, builder)).toEqual(twice);
+    expect(bundledListProblems(foundation, { inProgress: [foundation[0]] }, builder)).toEqual(twice);
+    expect(bundledListProblems(foundation, { published: [foundation[0], foundation[0]] }, builder)).toEqual(twice);
+    expect(bundledListProblems([...foundation, foundation[0]], none, builder)).toEqual(twice);
+    const fixture = 'is a development fixture, so it is in BUNDLED_THEMES alone, never published or in progress.';
+    expect(bundledListProblems(foundation, { published: [theme('studio', { devOnly: true })] }, builder)).toEqual([`studio ${fixture}`]);
+    expect(bundledListProblems(foundation, { inProgress: [theme('studio', { devOnly: true })] }, builder)).toEqual([`studio ${fixture}`]);
+    expect(bundledListProblems(foundation, { published: [foundation[1]] }, builder)).toEqual([`foundation-alt ${fixture}`]);
+  });
+
+  it('refuses to drop a release the Builder commits, change its standing, or start new sites with another', () => {
+    expect(bundledListProblems([theme('foundation')], none, builder)).toEqual(['The pinned Builder commits a release of foundation-alt, which is not in BUNDLED_THEMES.']);
+    expect(bundledListProblems([theme('foundation'), theme('foundation-alt')], none, builder)).toEqual(['foundation-alt is not a development fixture here, and the pinned Builder locks it as one.']);
+    expect(bundledListProblems([theme('foundation', { devOnly: true }), foundation[1]], none, builder)).toEqual(['foundation is a development fixture here, and the pinned Builder locks it as a theme that is not.']);
+    expect(bundledListProblems([theme('harbor'), ...foundation], none, builder)).toEqual([
+      'The pinned Builder starts new sites with foundation, so it must be the first theme in BUNDLED_THEMES that is not a development fixture (it is harbor).'
     ]);
     // The Builder's default is the first it lists that is not a fixture.
     const fixtureFirst = { ids: ['foundation-alt', 'foundation'], locked: builder.locked };
-    expect(bundledListProblems([foundation[1], theme('foundation')], [], fixtureFirst)).toEqual([]);
-    expect(bundledListProblems([theme('harbor'), ...foundation], [], fixtureFirst)).toHaveLength(1);
+    expect(bundledListProblems([foundation[1], theme('foundation')], none, fixtureFirst)).toEqual([]);
+    expect(bundledListProblems([theme('harbor'), ...foundation], none, fixtureFirst)).toHaveLength(1);
   });
 
   it("refuses a Builder whose bundled list and locked releases don't agree", () => {
-    expect(bundledListProblems([...foundation, theme('harbor')], [], { ids: [...builder.ids, 'harbor'], locked: builder.locked })).toEqual([
+    expect(bundledListProblems([...foundation, theme('harbor')], none, { ids: [...builder.ids, 'harbor'], locked: builder.locked })).toEqual([
       'The pinned Builder lists harbor among its bundled packs (src/catalogue/pack.ts) but locks no release of it (scripts/packs/locked-releases.ts).'
     ]);
-    expect(bundledListProblems([...foundation, theme('harbor')], [], { ids: builder.ids, locked: [...builder.locked, { id: 'harbor', devOnly: false }] })).toEqual([
+    expect(bundledListProblems([...foundation, theme('harbor')], none, { ids: builder.ids, locked: [...builder.locked, { id: 'harbor', devOnly: false }] })).toEqual([
       'The pinned Builder locks a release of harbor (scripts/packs/locked-releases.ts) but does not list it among its bundled packs (src/catalogue/pack.ts).'
     ]);
   });

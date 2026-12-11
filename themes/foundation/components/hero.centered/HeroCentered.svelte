@@ -39,7 +39,7 @@
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 	<div class={['hero__inner', so_o?.container]}>
 		{#if hasContent}
-			<div class="hero__content">
+			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -71,6 +71,8 @@
 	.hero {
 		padding-block: clamp(5rem, 3.5rem + 7vw, 10rem);
 		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -86,20 +88,28 @@
 		color: var(--so-color-on-brand);
 	}
 
+	/* The Container part places the copy: in the middle, or at the start in the start layout, wherever its alignment
+	   is set. */
 	.hero__inner {
 		display: flex;
 		flex-direction: column;
+		align-items: center;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	:where(.hero--layout-start) .hero__inner {
+		align-items: start;
+	}
 
+	/* The Copy part: the whole container's width until a maximum width narrows it. */
 	.hero__content {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: var(--so-space-xs);
+		width: 100%;
 		text-align: center;
 	}
 	:where(.hero--layout-start) .hero__content {

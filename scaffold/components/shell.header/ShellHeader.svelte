@@ -354,7 +354,7 @@
 			{/if}
 		</p>
 	{/if}
-	<div class="so-header__inner">
+	<div class={['so-header__inner', so_o?.container]}>
 		<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 		<a
 			class={['so-header__brand', `so-header__brand--${logoSize}`]}

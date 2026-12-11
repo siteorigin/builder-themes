@@ -1,8 +1,8 @@
 /**
- * Every theme builds into a release that SiteOrigin Builder's own loader accepts, the bundled themes keep in step with
- * the Builder's list and import only what it can import with them, and the development fixture implements Foundation's
- * component contracts exactly, both ways, so theme switching stays exercised. Other themes own their components, and
- * their contracts, outright.
+ * Every theme builds into a release that SiteOrigin Builder's own loader accepts, the releases committed to the Builder
+ * keep in step with its list and import only what it can import with them, and the development fixture implements
+ * Foundation's component contracts exactly, both ways, so theme switching stays exercised. Other themes own their
+ * components, and their contracts, outright.
  */
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { BUNDLED_PACK_IDS } from '@catalogue/pack';
 import { LOCKED_RELEASES } from '@builder-scripts/packs/locked-releases';
-import { ADOPTED_COMPONENTS, BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES, THEMES } from '@themes/index';
+import { ADOPTED_COMPONENTS, BUNDLED_THEMES, FOUNDATION_ALT_PACK, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES, READY_THEMES, THEMES } from '@themes/index';
 import { bundledImportProblems, bundledListProblems, tsconfigAliases } from '../shared/builder-requirements';
 import { componentFolder } from '../shared/fixtures';
 import { readJson } from '../shared/components';
@@ -40,16 +40,17 @@ describe('themes', () => {
     expect(new Set(THEMES.map((t) => t.id)).size).toBe(THEMES.length);
   });
 
-  it('lists every theme once: the bundled ones first, then the published ones, then those in progress', () => {
-    expect(THEMES).toEqual([...BUNDLED_THEMES, ...PUBLISHED_THEMES, ...IN_PROGRESS_THEMES]);
-    // The Builder refuses a bundled theme's sample picture under any other licence: one public-domain notice covers them all.
-    for (const t of BUNDLED_THEMES) for (const m of t.media ?? []) expect(m.license, `${t.id}: ${m.id}`).toBe('CC0-1.0');
+  it('lists every theme once: the releases committed to the Builder first, then the other published themes, then those in progress', () => {
+    expect(THEMES).toEqual([...BUNDLED_THEMES, ...PUBLISHED_THEMES.filter((t) => !BUNDLED_THEMES.includes(t)), ...IN_PROGRESS_THEMES]);
+    // The Builder refuses a first-party theme's sample picture under any other licence (a published theme is signed, so
+    // first-party, and so is a release committed to it): one public-domain notice covers them all.
+    for (const t of READY_THEMES) for (const m of t.media ?? []) expect(m.license, `${t.id}: ${m.id}`).toBe('CC0-1.0');
   });
 
-  it('bundles every theme the pinned Builder ships, as it ships them, and may bundle a free theme before it does', () => {
-    // A theme is bundled here, in a pushed commit, before the Builder's build:packs can build it and list it (AGENTS.md).
+  it('lists every release the pinned Builder commits, as it locks them, and may list a free theme before it does', () => {
+    // A theme is listed here, in a pushed commit, before the Builder's build:packs can build it and list it (AGENTS.md).
     expect(BUNDLED_PACK_IDS).toContain('foundation');
-    expect(bundledListProblems(BUNDLED_THEMES, [...PUBLISHED_THEMES, ...IN_PROGRESS_THEMES], { ids: BUNDLED_PACK_IDS, locked: LOCKED_RELEASES })).toEqual([]);
+    expect(bundledListProblems(BUNDLED_THEMES, { published: PUBLISHED_THEMES, inProgress: IN_PROGRESS_THEMES }, { ids: BUNDLED_PACK_IDS, locked: LOCKED_RELEASES })).toEqual([]);
   });
 
   it('keeps everything a bundled theme imports or reads to what the Builder can take with it: no other theme, no alias of ours', () => {

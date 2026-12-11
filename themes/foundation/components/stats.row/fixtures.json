@@ -281,5 +281,105 @@
       ],
       "note": "目安の数字であり、約束ではありません。工程と料金は着手前に書面で取り決めます。"
     }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Riverside Physiotherapy",
+      "heading": "How quickly you will be seen",
+      "lead": "Waiting times we publish every quarter, so you can plan around them.",
+      "items": [
+        {
+          "value": "2",
+          "unit": "days",
+          "label": "Average wait for a first assessment",
+          "context": "April to June 2026"
+        },
+        {
+          "value": "45",
+          "unit": "min",
+          "label": "Length of a first appointment",
+          "context": "Every first visit"
+        },
+        {
+          "value": "6",
+          "unit": "",
+          "label": "Treatment sessions in a typical plan",
+          "context": "Back and neck pain, 2025"
+        },
+        {
+          "value": "4",
+          "unit": "",
+          "label": "Physiotherapists on the team",
+          "context": "From September 2026"
+        }
+      ],
+      "note": "Sample figures for a fictional clinic, from its booking system."
+    },
+    "variants": {
+      "layout": "split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 3
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Riverside Physiotherapy",
+      "heading": "How quickly you will be seen",
+      "lead": "Waiting times we publish every quarter, so you can plan around them.",
+      "items": [
+        {
+          "value": "2",
+          "unit": "days",
+          "label": "Average wait for a first assessment",
+          "context": "April to June 2026"
+        },
+        {
+          "value": "45",
+          "unit": "min",
+          "label": "Length of a first appointment",
+          "context": "Every first visit"
+        },
+        {
+          "value": "6",
+          "unit": "",
+          "label": "Treatment sessions in a typical plan",
+          "context": "Back and neck pain, 2025"
+        },
+        {
+          "value": "4",
+          "unit": "",
+          "label": "Physiotherapists on the team",
+          "context": "From September 2026"
+        }
+      ],
+      "note": "Sample figures for a fictional clinic, from its booking system."
+    },
+    "variants": {
+      "layout": "split"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 6
+        }
+      }
+    }
+  },
+  "split-heading-note": {
+    "props": {
+      "eyebrow": "Riverside Physiotherapy",
+      "heading": "How quickly you will be seen",
+      "lead": "Waiting times we publish every quarter, so you can plan around them.",
+      "items": [],
+      "note": "Waiting times for the coming quarter are published in the first week of July."
+    },
+    "variants": {
+      "layout": "split"
+    }
   }
 }

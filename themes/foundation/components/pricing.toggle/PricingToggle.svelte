@@ -54,15 +54,15 @@
 {/snippet}
 
 <section class={['billing', 'so-section', `billing--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="billing__inner">
+	<div class={['billing__inner', so_o?.container]}>
 		<div class="billing__top">
 			{#if hasIntro}
-				<div class="billing__intro">
+				<div class={['billing__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="billing__eyebrow">{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class="billing__lead">{lead}</p>{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
 			<div
@@ -74,7 +74,7 @@
 					<SoLink
 						link={null}
 						appearance="secondary"
-						class="billing__option"
+						class={['billing__option', so_o?.option]}
 						so_control
 						onclick={() => (billing = period.id)}
 						aria-pressed={billing === period.id}>{period.label}</SoLink
@@ -101,7 +101,7 @@
 						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
 						{#if has(plan.actionLabel)}
 							<div class="billing__actions">
-								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class="billing__action"
+								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}
 									>{plan.actionLabel}</SoLink
 								>
 							</div>
@@ -119,6 +119,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.billing:where(.billing--tone-muted) {
 		background: var(--so-color-surface-alt);

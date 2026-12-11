@@ -3,7 +3,7 @@
 A short ledger of every theme in this repository: who it is for, how it feels, its faces, how it builds a surface, and
 the structural move it makes in each component family. A new theme is checked against it before its brief is
 approved, so no two themes are the same theme in different colours (`/new-theme`, `.claude/skills/new-theme/`), and the
-skill updates it twice: the brief's intent when the author approves the brief, and what actually shipped when the
+skill updates it twice: the brief's intent when the author approves the brief, and what was actually built when the
 theme is handed over.
 
 Keep each entry short: it is read whole, by a person and by Codex, every time a theme is planned. The detail belongs
@@ -14,7 +14,7 @@ so theme switching stays tested.
 
 ## Foundation (`foundation`)
 
-Bundled, MIT-0. The first theme; its tokens and classes are the theme contract (`shared/core-contract.ts`).
+Published, MIT-0, and one of the two releases committed to the Builder for its tests. The first theme; its tokens and classes are the theme contract (`shared/core-contract.ts`).
 
 - **Audience:** service businesses, studios and personal sites; its kits are a small interior design studio
   (Business, Studio) and a blog-led Journal.

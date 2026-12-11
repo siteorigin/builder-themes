@@ -42,23 +42,23 @@ component gets a folder and an entry there; nothing else registers it. `npm run 
   image properties, and `"list.field"` for a field of a stored list's items, that the markup shows only as words, a
   `SoImage` picture or `SoRichText` text, and otherwise only tests with `has()`. Never a heading level, a link, a
   setting, an attribute, a list's rows, or words that name something else (an element with an ID, a button that
-  acts). The Builder's `tests/unit/shipped-copy.test.ts` reads every bundled release's source and fails on a field the
-  markup uses another way, and on copy the list leaves out, so declare all of it.
+  acts). The Builder's `tests/unit/shipped-copy.test.ts` reads the source of every release committed to it and fails
+  on a field the markup uses another way, and on copy the list leaves out, so declare all of it.
 - `outline`: what the section shows, as the site's Markdown copies read it (`builder/docs/themes.md`, "What a
   section's Markdown copy reads"): a tree of `element`, `text`, `rich`, `link` and `repeat` nodes holding the words
   the markup shows, in its order, inside the elements that make them headings, lists, quotes and links, each with the
   `when`/`unless` that decides whether it shows. Give an element the ID of the part the markup styles on it. Leave out
-  styles, pictures, icons, controls and decoration. The Builder's `tests/unit/shipped-outlines.test.ts` holds every
-  bundled release's outlines to its markup (every `data-so-text` in order, inside the same parts), so a section with
-  words and no outline needs a reason listed there.
+  styles, pictures, icons, controls and decoration. The Builder's `tests/unit/shipped-outlines.test.ts` holds the
+  outlines of every release committed to it to its markup (every `data-so-text` in order, inside the same parts), so a
+  section with words and no outline needs a reason listed there.
 - `paint`: how the section paints its own text, for the Builder's element contrast check (`builder/docs/themes.md`,
   "How a section paints its text"): the elements from the root to each text it shows and each slot it renders, with
   their tag, classes (own first), part hook, the words or slot each shows, the list it repeats over, and the colours,
   text styles, fades and positions the stylesheet sets on each, rule by rule, keyed `base`, `axis-option` (joined by
   `+`) and `@tablet`, `@desktop` or `@phone`, in the stylesheet's order. A section without one gets no contrast findings
-  on its own text. The Builder's `tests/unit/section-paint.test.ts` reads every bundled release's source and fails on
-  anything the markup or the stylesheet doesn't bear out, so write conditions in `:where()` and keep each rule as strong
-  as the element's own class.
+  on its own text. The Builder's `tests/unit/section-paint.test.ts` reads the source of every release committed to it
+  and fails on anything the markup or the stylesheet doesn't bear out, so write conditions in `:where()` and keep each
+  rule as strong as the element's own class.
 - `clippedPictures`: the picture parts (`SoImage` with the part's hook) the markup draws inside an element whose
   stylesheet clips overflow (`hidden` or `clip`) at every size, so the Inspector offers Zoom image on them. The same
   test holds each one to its frame.
@@ -215,6 +215,152 @@ pins row headings while the other columns scroll, and prints every column on the
 - **In a design.** `block.table` is the table a managed design places: an element with no heading, band or padding of
   its own. The design binds its whole table to one of its own properties (`"table": { "$prop": "rates" }`), supplies
   the heading, layout and spacing around it, and styles the table's parts through the placement's overrides.
+
+## What the canvas lets an owner drag
+
+The Builder's canvas puts handles on the selected part: padding and margin edges, gap bars, width and height edges, an
+aspect-ratio corner, column spans. On a code component, a part's `styleControls` decide which it gets:
+
+- **The section's `root`** gets a handle for every control it declares that has one.
+- **Every other part** gets one for each size control it declares (`width`, `maxWidth`, `height`, `minHeight`,
+  `aspectRatio`, `columnStart`, `columnSpan`, `rowSpan`) and each spacing control (`paddingBlock`, `paddingInline`,
+  `marginBlockStart`, `marginBlockEnd`, `gap`, `rowGap`, `columnGap`): `paddingInline` alone gives only the inline
+  padding edges, `rowGap` only the row gap bars, `gap` both. A part that declares none gets none, and the Inspector
+  offers every declared control either way (the Builder's `docs/themes.md`, "Canvas handles on a section's parts").
+
+A declared control makes a handle possible; the canvas still draws it only where the element's box gives it something
+to hold: a gap bar needs two items side by side or stacked, a span a grid around the item.
+
+So declaring a control is offering a handle. Offer what an owner would plausibly reach for, on the element where it
+means something:
+
+- **Section roots:** `paddingBlock` and `minHeight`. A root lays its content out so that a taller minimum height
+  centres it (`align-content: center` on a block root, the matching alignment on a flex or grid one), and does nothing
+  until there is spare room.
+- **Containers and measures:** `maxWidth` on an inner container that has a maximum width, and on headings, leads and
+  body text with a measure. In a centred layout, a narrower one stays centred (`margin-inline: auto`).
+- **Pictures:** `aspectRatio` on the part whose box is the shape, with the picture inside filling it (`object-fit:
+  cover`, or `aspect-ratio: inherit` from a figure, as the split hero does). `SoImage` puts its class on the `<img>`, or
+  on the frame around it, so a ratio there works only where nothing pins its height. `width` or `height` where the size
+  is the point: a portrait, an avatar, a logo.
+- **Spacing:** `paddingBlock` and `paddingInline` on buttons (with `minHeight`), cards, panels, callouts and padded
+  rows; `gap`, `rowGap` or `columnGap` on stacks, button rows, lists and card grids, which are flex or grid at every size
+  the gap matters. Padding goes on the element that is padded (a card's body when its picture runs to the edges). No
+  gap on cards joined by negative-margin hairlines, which a gap pulls apart, and only `columnGap` on a grid whose items
+  lay their rows on it (`grid-template-rows: subgrid`): its row gap opens inside every item, whatever row gap the item
+  sets.
+- **Spans:** `rowSpan` on the items of a grid where a taller item lands sensibly (a bento's cards). Not
+  `columnSpan` on the items of a component's own grid: the owner's span is capped only at the site grid's column
+  count, so a span of three on a grid of two columns at tablet width adds a column of its own and pulls every track
+  out of line. Never a span on flex items or a one-column stack.
+- **The site grid's gutter:** a container whose columns are the site's grid, a `--so-grid-gutter` apart, keeps that
+  column gap so its edges meet the sections around it. Offer `rowGap` there, never `gap` or `columnGap`.
+
+Add a part where an element worth dragging is not one yet (a button row, a card grid, a card, a picture's frame), and
+put it on an existing element rather than a new wrapper. Every control must show when set: the component's own rule
+for that property weighs one class (Styles, above), so the owner's wins; a gap is on a flex or grid element; a span on
+a grid item; a ratio on a box whose height nothing pins. With nothing set, the component renders as it did. Check it
+with a fixture's `overrides` (the placement's own styles by part, `scripts/capture.ts`) and look at the capture.
+`tests/style-controls.test.ts` (`shared/style-controls-check.ts`) holds every theme's gap controls to the layouts
+above.
+
+### Splits: a part's own variable, and the divider bound to it
+
+Two parts side by side whose widths are one value (a hero's copy beside its picture, a split layout's two columns) are
+a **split**, never a variant axis of set proportions and never a column span on each: two spans add up to more than
+the grid once either is dragged, and the second wraps onto a row of its own. The value is a variable of the part that
+lays the two out, named by an ID for its meaning and read through a CSS custom property of the component's own, and a
+top-level `handles` entry draws a divider between them on the canvas:
+
+```json
+"parts": {
+  "container": {
+    "nodeId": "container",
+    "label": "Container",
+    "styleControls": ["maxWidth", "rowGap", "align"],
+    "variables": {
+      "copyShare": {
+        "css": "--hero-split",
+        "kind": "number",
+        "label": "Copy width",
+        "description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+        "min": 4, "max": 8, "step": 1, "default": 5,
+        "presets": [{ "value": 6, "label": "Equal" }, { "value": 7, "label": "Wide copy" }]
+      }
+    }
+  }
+},
+"handles": [
+  { "kind": "split", "label": "Copy and picture", "part": "container", "variable": "copyShare", "between": ["content", "figure"],
+    "of": 12, "sizing": "tracks" }
+]
+```
+
+- **The variable's ID** names what it means in this component (`copyShare`, `headingShare`, `primaryShare`), in lower
+  camel case and once among the component's parts: two components with the same layout but a different meaning (a
+  hero's copy beside its picture, a hero's heading beside its copy) take different IDs. A placement stores it under
+  `var:<id>`, like any style of the part, by size (`{ "container": { "base": { "var:copyShare": 8 } } }`), so its
+  `css`, the custom property it reaches the stylesheet through (`--<block>-<name>`, never `--so-*` or `--_*`), can be
+  renamed without touching a site. It is a whole number of twelfths for a split, its `min` and `max` the range that
+  still lays out well (a heading still fits its column), its presets the proportions worth naming, each labelled by
+  what it looks like, never in an order a mirrored layout reverses ("Wide picture", "Equal"); it reaches the component
+  in the part's class, so it is never a prop.
+- **Its default is set on the part's own class**, outside any media query (`.hero__inner { --hero-split: 5; }`), so the
+  owner's class, one heavier, wins. The stylesheet reads it (`var(--hero-split)`), never through a fallback alone; the
+  Builder refuses a variable it never reads.
+- **`sizing` says how the split sizes its parts**, and the CSS does exactly that, since the canvas draws the divider
+  and reads a drag by the same rule. `tracks`: the part is a grid and `between[0]` covers its first
+  `k = clamp(round(cols * value / of), 1, cols - 1)` tracks from its outer side (CSS `round()`, ties up), `cols` being
+  the grid's track count, the divider on the gutter at track line `k`. `space`: the two share the part's width after
+  the gap between them, `between[0]` taking `value / of` of it exactly, so neither side's padding or content may push
+  it off its share (`min-width: 0` on both, and a fixed basis for a side with padding beside one without).
+  Foundation's splits are all `of: 12`.
+- **The share is `between[0]`'s**, counted from its outer edge, so the divider reads the same in a mirrored layout and
+  right to left. A layout that puts the other part first moves `between[0]`'s columns in CSS, never the declaration.
+- **`between` are two parts the variable's part lays out**: the variable's part is the nearest part above each in the
+  markup, neither is `root` or a part repeated for each item of a list, and neither declares `columnSpan` or
+  `columnStart`. Each fills the box its share gives it, since the canvas places the divider from their edges: neither
+  offers `width`, `minWidth` or `maxWidth`, and a reading measure goes on a part inside it (a heading, the text, an
+  inner column). A variable with no handle (one share for every row of a list, say) is still offered in the
+  Inspector.
+- **On the site grid** (`tracks`), scale the share of twelve to the site's column count and round it once to whole
+  columns, never all of them, so the named part keeps its columns on either side, as every Foundation split on the
+  grid does:
+
+```css
+@media (min-width: 1024px) {
+  .hero__inner {
+    --hero-columns: max(2, var(--so-grid-columns));
+    --hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+    --hero-line: calc(var(--hero-span) + 1);
+    display: grid;
+    grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
+    column-gap: var(--so-grid-gutter);
+  }
+  .hero__content { grid-row: 1; grid-column: 1 / var(--hero-line); }
+  .hero__figure { grid-row: 1; grid-column: var(--hero-line) / -1; }
+  /* The picture first: the copy keeps its columns, at the end. */
+  :where(.hero--layout-media-start) .hero__inner { --hero-line: calc(var(--hero-columns) - var(--hero-span) + 1); }
+  :where(.hero--layout-media-start) .hero__content { grid-column: var(--hero-line) / -1; }
+  :where(.hero--layout-media-start) .hero__figure { grid-column: 1 / var(--hero-line); }
+}
+```
+
+A split that is not on the site grid (a heading rail beside its text, a picture beside a card's text) is `space`: it
+divides what its gap leaves, as a flex row of two, `flex: var(--faq-split) 1 0` and `flex: calc(12 - var(--faq-split)) 1 0`
+with `min-width: 0` on each, which mirrors by reordering, each part keeping its share. Where a side takes padding (a
+card's text), its share is no longer exact that way: give the other side a fixed basis,
+`flex: 0 0 calc((100% - <gap>) * var(--featured-split) / 12)`, and the padded side `flex: 1 1 0`, as blog.featured does.
+Where a grid must keep a column for a missing first part, a first track of
+`calc((100% - <gap>) * var(--text-split) / 12)` beside `minmax(0, 1fr)`. Either way the gap across the split is the
+layout's own: the part offers `rowGap` (the space between the two stacked), never `gap` or `columnGap`, and each side
+drops any reading cap of its own where they sit side by side. A default that is a whole number of twelfths renders
+exactly as the fractions it replaces.
+
+The divider shows only where the two sit side by side; stacked, the value waits for the next width that sets them
+beside each other. Review fixtures set it through `overrides` (`{ "container": { "base": { "var:copyShare": 8 } } }`),
+one case at each end of its range. `tests/style-controls.test.ts` holds each variable's custom property to its default
+on the part's class and its reader, and each split to its parts and to a layout its `sizing` can describe.
 
 ## Portability: the theme contract
 

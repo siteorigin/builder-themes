@@ -175,66 +175,80 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "title",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
-											"label": {
-												"$prop": "secondaryLabel"
+											"text": {
+												"$prop": "heading"
 											},
-											"appearance": "secondary",
 											"when": {
-												"$prop": "secondaryLabel"
+												"$prop": "heading"
 											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "copy",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -267,7 +281,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -275,7 +290,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap",
+				"rowGap",
 				"align"
 			]
 		},
@@ -284,9 +299,53 @@
 			"label": "Introduction",
 			"styleControls": [
 				"maxWidth",
-				"gap",
+				"rowGap",
 				"align",
 				"columnSpan"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--hero-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the copy, from desktop up; the copy takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest copy"
+						},
+						{
+							"value": 5,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Heading group",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Copy and buttons",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"eyebrow": {
@@ -367,7 +426,6 @@
 			"styleControls": [
 				"width",
 				"maxWidth",
-				"height",
 				"aspectRatio",
 				"columnSpan"
 			]
@@ -399,6 +457,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and copy",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"title",
+				"copy"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -439,25 +511,6 @@
 				},
 				"plain": {
 					"label": "Plain"
-				}
-			}
-		},
-		"proportions": {
-			"label": "Introduction proportions",
-			"prop": "variant_proportions",
-			"default": "7-5",
-			"options": {
-				"7-5": {
-					"label": "Heading 7 columns, copy 5"
-				},
-				"6-6": {
-					"label": "Heading 6 columns, copy 6"
-				},
-				"5-7": {
-					"label": "Heading 5 columns, copy 7"
-				},
-				"4-8": {
-					"label": "Heading 4 columns, copy 8"
 				}
 			}
 		}

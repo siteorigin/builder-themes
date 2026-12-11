@@ -3,16 +3,17 @@
  * does and how it is run.
  */
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { PACK_MANIFEST, type AuthoredPack } from '@catalogue/pack';
-import { FOUNDATION_PACK, PUBLISHED_THEMES } from '../themes/index';
+import type { AuthoredPack, PackManifest } from '@catalogue/pack';
+import { PUBLISHED_THEMES } from '../themes/index';
 import { stageRelease } from '../shared/build';
 import { releaseFailure } from '../shared/release';
 import { releaseProblems, siteThemeProblems } from '../shared/builder-requirements';
-import { difference, installed, packRelease, signingKey, smokeTheme, type Packed, type SigningKey } from '../shared/sopack';
-import type { CatalogueScreenshot } from './catalogue-screenshots';
+import { checkedManifests, difference, signedRelease, signingKey, type Packed, type SigningKey } from '../shared/sopack';
+import { themeAttestations } from '../shared/static-html';
+import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
+import { offersProblem, releaseCovers, releaseOffers, releaseRenders } from '../shared/release-offers';
 import { takeReleaseKey } from './sopack-key';
 
 const keyFromEnv = takeReleaseKey();
@@ -35,34 +36,28 @@ const opt = (name: string) => {
 };
 const flag = (name: string) => args.includes(`--${name}`);
 // Anything else is a mistake, not something to ignore.
-const FLAGS = ['smoke', 'build-only', 'sign-only', 'reproducible', 'require-production'];
+const FLAGS = ['build-only', 'sign-only', 'reproducible', 'require-production'];
 const OPTIONS = ['only', 'key-file', 'key-id'];
 for (let i = 0; i < args.length; i++) {
   const name = args[i].replace(/^--/, '');
   if (OPTIONS.includes(name)) i++;
   else if (!FLAGS.includes(name) || !args[i].startsWith('--')) throw new Error(`Unknown argument ${args[i]}: see scripts/sopack.ts.`);
 }
-const smoke = flag('smoke');
 const only = opt('only');
 const buildOnly = flag('build-only');
 const signOnly = flag('sign-only');
 const reproducible = flag('reproducible');
 if (buildOnly && signOnly) throw new Error('Pass --build-only or --sign-only, not both.');
-if (smoke && only) throw new Error('--smoke packs its own theme: leave --only out.');
-const work = join(root, '.tmp', smoke ? 'sopack-smoke-work' : 'sopack');
+const work = join(root, '.tmp', 'sopack');
 // Fixed folders, as `npm run build` writes dist/packs/: each theme's folder in them is replaced whole.
-const out = join(root, 'dist', smoke ? 'sopack-smoke' : 'sopack');
+const out = join(root, 'dist', 'sopack');
 const github = !!process.env.GITHUB_ACTIONS;
 const requireProduction = flag('require-production');
 
-const themes: AuthoredPack[] = smoke ? [smokeTheme(FOUNDATION_PACK)] : PUBLISHED_THEMES.filter((t) => !only || t.id === only);
+const themes: AuthoredPack[] = PUBLISHED_THEMES.filter((t) => !only || t.id === only);
 if (only && !themes.length) throw new Error(`No published theme has the ID "${only}" (PUBLISHED_THEMES, themes/index.ts).`);
-if (!themes.length) {
-  // A run meant to sign releases for publishing that signs nothing is not a success.
-  if (requireProduction) throw new Error('No theme is published yet (PUBLISHED_THEMES in themes/index.ts is empty): there is nothing to sign with the release key.');
-  console.log('No theme is published yet (PUBLISHED_THEMES in themes/index.ts is empty): nothing to pack. `npm run sopack -- --smoke` runs the whole path on a stand-in.');
-  process.exit(0);
-}
+// Foundation is always published, so a run that would pack nothing is a mistake, never a success.
+if (!themes.length) throw new Error('No theme is published (PUBLISHED_THEMES in themes/index.ts is empty): there is nothing to pack.');
 
 // The key is settled before anything is built, so a key that is set up wrong fails at once.
 const key: SigningKey | null = buildOnly
@@ -72,6 +67,9 @@ if (key && !key.production) {
   const say = `Signed with this repository's test key (${key.keyId}), not SiteOrigin's release key: the output is not publishable.`;
   console.warn(github ? `::warning title=Test key::${say}` : `⚠ ${say}`);
 }
+
+/** The components `theme` attests for plain HTML and the reviewed baseline they must match: both committed beside it (shared/static-html.ts). */
+const attestationsOf = (theme: AuthoredPack) => themeAttestations(theme.id, root);
 
 /** What the build step leaves for the signing step, in `.tmp/sopack/<id>/build.json`. */
 interface Built {
@@ -84,7 +82,6 @@ interface Built {
   digests: string[];
   /** What it was built from, which the signing step must still be at. */
   source: Source;
-  screenshots: CatalogueScreenshot[];
 }
 
 interface Source {
@@ -95,6 +92,12 @@ interface Source {
 
 const source = (): Source => ({ commit: git('rev-parse', 'HEAD'), dirty: git('status', '--porcelain') !== '', builder: git('-C', 'builder', 'rev-parse', 'HEAD') });
 const passDir = (dir: string, n: number, id: string) => join(dir, `pass-${n}`, id);
+/**
+ * Where the first pass writes the covers and full-length captures of the theme's kit pages, beside the release and
+ * never in it (`covers.json` and `covers/`, `captures.json` and `captures/`). They are drawn once: the second pass
+ * compares the archive, which holds none of them.
+ */
+const picturesDir = (dir: string) => join(dir, 'pass-1-pictures');
 
 /**
  * Run `fn` with the clock set to noon (UTC) on the day of the commit being built, moving on in real time from there, so
@@ -123,8 +126,8 @@ async function atCommitTime<T>(fn: () => Promise<T>): Promise<T> {
   }
 }
 
-/** Build `theme`'s release (twice, with `--reproducible`) and its screenshots into `.tmp/sopack/<id>/`. */
-async function build(theme: AuthoredPack, browser: import('playwright').Browser): Promise<void> {
+/** Build `theme`'s release (twice, with `--reproducible`) into `.tmp/sopack/<id>/`. */
+async function build(theme: AuthoredPack): Promise<void> {
   // What the Builder's own release build checks, and the components and layouts it asks a site's theme for.
   const dir = join(work, theme.id);
   // An earlier build is gone before anything else, so a build that fails leaves nothing behind to sign.
@@ -133,21 +136,22 @@ async function build(theme: AuthoredPack, browser: import('playwright').Browser)
   if (problems.length) throw new Error(`not ready to publish:\n    ${problems.join('\n    ')}`);
   const from = source();
   const passes = reproducible ? 2 : 1;
-  const { first, digests, screenshots } = await atCommitTime(async () => {
+  const { declared } = attestationsOf(theme);
+  const { first, digests } = await atCommitTime(async () => {
     let first: Awaited<ReturnType<typeof stageRelease>> | undefined;
     const digests: string[] = [];
     for (let n = 1; n <= passes; n++) {
       // Each pass draws every thumbnail afresh: a cached one would hide a renderer that draws differently each time.
-      const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), { require: true, cache: join(dir, `pass-${n}-previews`) });
+      const drawing = { require: true, cache: join(dir, `pass-${n}-previews`), ...(n === 1 ? { pictures: picturesDir(dir) } : {}) };
+      const staged = await stageRelease(theme, root, passDir(dir, n, theme.id), drawing, declared);
       first ??= staged;
       digests.push(staged.digest);
-      console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews, digest ${staged.digest.slice(0, 12)}`);
+      console.log(`  ${theme.id} pass ${n}: ${staged.previews} previews${n === 1 ? `, ${staged.covers} covers, ${staged.captures} full-length captures` : ''}, digest ${staged.digest.slice(0, 12)}`);
     }
-    const { catalogueScreenshots } = await import('./catalogue-screenshots');
-    return { first: first!, digests, screenshots: await catalogueScreenshots(first!.release, dir, browser) };
+    return { first: first!, digests };
   });
   const { pack } = first.release;
-  const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, digests, source: from, screenshots };
+  const built: Built = { id: pack.id, name: pack.name, version: pack.version, passes, digests, source: from };
   writeFileSync(join(dir, 'build.json'), JSON.stringify(built, null, 2) + '\n');
 }
 
@@ -165,50 +169,71 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
     throw new Error(`it was built from ${at(built.source)}, and this is ${at(now)}: build it again here.`);
   if (key.production && (now.dirty || !now.commit)) throw new Error(`the release key signs only a clean commit, and this is ${at(now)}.`);
   if (reproducible && built.passes < 2) throw new Error('it was built once, so there is nothing to compare: build it with --build-only --reproducible.');
-  for (const s of built.screenshots) {
-    const png = readFileSync(join(dir, s.path));
-    if (createHash('sha256').update(png).digest('hex') !== s.sha256) throw new Error(`${s.path} changed after it was taken: build it again.`);
-  }
+  // Every pass is checked before any is signed: a release changed since it was built, or one that attests components
+  // for plain HTML other than the reviewed baseline in this checkout, is never signed at all.
+  const releases = built.digests.map((digest, i) => ({ dir: passDir(dir, i + 1, built.id), digest }));
+  const manifests = await checkedManifests(releases, attestationsOf(theme));
   const packs: { packed: Packed; dir: string }[] = [];
-  for (let n = 1; n <= built.passes; n++) {
-    const release = passDir(dir, n, built.id);
-    // Checked before anything is signed: a release changed since it was built is never signed at all.
-    if (createHash('sha256').update(readFileSync(join(release, PACK_MANIFEST))).digest('hex') !== built.digests[n - 1])
-      throw new Error(`pass ${n}'s release changed after it was built: build it again.`);
-    const packed = await packRelease(release, built.id, key);
-    const file = `${release}.sopack`;
-    writeFileSync(file, packed.archive);
-    await installed(file, key, { id: built.id, version: built.version, manifestDigest: packed.manifestDigest });
-    packs.push({ packed, dir: release });
+  for (const [i, { dir: release }] of releases.entries()) {
+    try {
+      packs.push({ packed: await signedRelease(release, built.id, key, manifests[i], built.version), dir: release });
+    } catch (e) {
+      throw new Error(`pass ${i + 1}: ${(e as Error).message}`);
+    }
   }
   if (packs.length === 2) {
     const differs = difference(packs[0], packs[1]);
     if (differs) throw new Error(`two builds of the same commit are not the same archive: ${differs}`);
   }
-  const [{ packed, dir: release }] = packs;
-  const manifest = JSON.parse(readFileSync(join(release, PACK_MANIFEST), 'utf8')) as { format: number; schemaVersion: number };
+  const [{ packed }] = packs;
+  // The manifest signed, as checkedManifests read it: what the archive holds, whatever is on disk.
+  const manifest = JSON.parse(manifests[0].toString('utf8')) as PackManifest;
   const archive = `${built.id}-${built.version}.sopack`;
   // Written beside the output, and put in place whole only once every file is there.
   const stage = join(out, `.staging-${process.pid}`, built.id);
   rmSync(stage, { recursive: true, force: true });
-  mkdirSync(join(stage, 'screenshots'), { recursive: true });
+  mkdirSync(stage, { recursive: true });
   writeFileSync(join(stage, archive), packed.archive);
   writeFileSync(join(stage, `${archive}.sha256`), `${packed.sha256}  ${archive}\n`);
-  for (const s of built.screenshots) copyFileSync(join(dir, s.path), join(stage, s.path));
-  const record = {
-    id: built.id,
-    name: built.name,
-    version: built.version,
-    format: manifest.format,
-    schemaVersion: manifest.schemaVersion,
-    archive: { path: archive, bytes: packed.archive.length, sha256: packed.sha256 },
-    manifestDigest: packed.manifestDigest,
-    keyId: key.keyId,
-    publishable: key.production,
-    reproducible: packs.length === 2,
-    source: built.source,
-    screenshots: built.screenshots
-  };
+  // A release the catalogue could not list leaves nothing behind in the output folder.
+  const record = await (async () => {
+    // What the signed pack.json offers, and the covers and full-length captures the first pass drew beside the release,
+    // each checked against the Builder's list naming this release and copied out with it.
+    const pictures = picturesDir(dir);
+    const signed = releaseOffers(manifest);
+    const named = { id: built.id, version: built.version, digest: packed.manifestDigest };
+    const covers = releaseCovers(pictures, named, signed);
+    const renders = releaseRenders(pictures, named, signed);
+    // Only the lists and the files they list, as checked: nothing else in the folder goes out with the release.
+    for (const [folder, list, files] of [['covers', COVERS_INDEX, covers], ['captures', CAPTURES_INDEX, renders]] as const) {
+      mkdirSync(join(stage, folder), { recursive: true });
+      for (const f of files) copyFileSync(join(pictures, f.file), join(stage, f.file));
+      copyFileSync(join(pictures, list), join(stage, list));
+    }
+    const offers = { ...signed, covers, renders };
+    const record = {
+      id: built.id,
+      name: built.name,
+      version: built.version,
+      description: manifest.description,
+      license: manifest.license,
+      format: manifest.format,
+      schemaVersion: manifest.schemaVersion,
+      archive: { path: archive, bytes: packed.archive.length, sha256: packed.sha256 },
+      manifestDigest: packed.manifestDigest,
+      keyId: key.keyId,
+      publishable: key.production,
+      reproducible: packs.length === 2,
+      source: built.source,
+      offers
+    };
+    const refused = offersProblem(record);
+    if (refused) throw new Error(`the catalogue could not list it: ${refused}`);
+    return record;
+  })().catch((e: unknown) => {
+    rmSync(join(out, `.staging-${process.pid}`), { recursive: true, force: true });
+    throw e;
+  });
   writeFileSync(join(stage, 'release.json'), JSON.stringify(record, null, 2) + '\n');
   // The previous output is set aside, not removed, until the new one is in place.
   const dest = join(out, built.id);
@@ -227,21 +252,16 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
 
 const failures: string[] = [];
 const started = Date.now();
-const browser = signOnly ? null : await (await import('playwright')).chromium.launch();
-try {
-  for (const theme of themes) {
-    try {
-      if (browser) await build(theme, browser);
-      if (key) console.log(await sign(theme, key));
-      else console.log(`${theme.id}: built into ${join(work, theme.id)}; sign it with --sign-only.`);
-    } catch (e) {
-      const failure = releaseFailure(theme, e);
-      failures.push(failure);
-      console.error(github ? `::error title=${theme.id} sopack::${failure.replace(/\n/g, '%0A')}` : `✗ ${failure}`);
-    }
+for (const theme of themes) {
+  try {
+    if (!signOnly) await build(theme);
+    if (key) console.log(await sign(theme, key));
+    else console.log(`${theme.id}: built into ${join(work, theme.id)}; sign it with --sign-only.`);
+  } catch (e) {
+    const failure = releaseFailure(theme, e);
+    failures.push(failure);
+    console.error(github ? `::error title=${theme.id} sopack::${failure.replace(/\n/g, '%0A')}` : `✗ ${failure}`);
   }
-} finally {
-  await browser?.close();
 }
 console.log(`${themes.length - failures.length} of ${themes.length} theme${themes.length === 1 ? '' : 's'} done in ${((Date.now() - started) / 1000).toFixed(1)}s.`);
 if (failures.length) process.exitCode = 1;

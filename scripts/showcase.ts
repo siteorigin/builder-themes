@@ -16,6 +16,8 @@
  *                                    re-run the showcase in another terminal to regenerate)
  *   npm run showcase -- --starter <id>
  *                                    one of the theme's site kits (or blank) in place of the component pages
+ *   npm run showcase -- --starter <id> --variation <v>
+ *                                    apply one of the theme's style variations to the starter (--no-variation for unvaried)
  *   npm run showcase -- --watch      the dev server, regenerating whenever a file in the theme's folder changes
  *   npm run showcase -- --port <n>   the dev server's port (5173 unless given); a starter is generated in
  *                                    .tmp/preview-<id>/, so several can run at once beside the showcase
@@ -43,10 +45,23 @@ const THEME = args.includes('--theme') ? args[args.indexOf('--theme') + 1] : 'fo
 const theme = THEMES.find((t) => t.id === THEME);
 if (!theme) throw new Error(`No theme has the ID "${THEME}".`);
 const MIX = args.includes('--mix') ? (args[args.indexOf('--mix') + 1] ?? '').split(',').map((id) => id.trim()).filter(Boolean) : undefined;
-const STARTER = args.includes('--starter') ? (args[args.indexOf('--starter') + 1] as StarterId) : undefined;
+const opt = (name: string) => {
+  const i = args.indexOf(`--${name}`);
+  if (i < 0) return undefined;
+  const val = args[i + 1];
+  if (val === undefined || val === '' || val.startsWith('--')) throw new Error(`--${name} requires a value.`);
+  return val;
+};
+const STARTER = opt('starter') as StarterId | undefined;
+const hasVariation = args.includes('--variation');
+const hasNoVariation = args.includes('--no-variation');
+const VARIATION = hasNoVariation ? null : opt('variation');
+if (hasVariation && hasNoVariation) throw new Error('Pass --variation <id> or --no-variation, not both.');
+if ((hasVariation || hasNoVariation) && !STARTER) throw new Error('--variation and --no-variation require --starter <id>.');
 // --sync: regenerate in place for a running dev server, writing only the files that changed (the --watch loop's child).
 const SYNC = args.includes('--sync');
-const out = join(root, '.tmp', STARTER ? `preview-${STARTER}` : 'showcase');
+const varSuffix = VARIATION ? `-${VARIATION}` : VARIATION === null ? '-unvaried' : '';
+const out = join(root, '.tmp', STARTER ? `preview-${STARTER}${varSuffix}` : 'showcase');
 const PORT = args.includes('--port') ? args[args.indexOf('--port') + 1] : '5173';
 
 if (args.includes('--watch')) {
@@ -110,7 +125,7 @@ const registered = releases.map((r) => r.pack);
 registerPacks(registered);
 const { files } = releases.find((r) => r.pack.id === THEME)!;
 const state = STARTER
-  ? createStarterState(STARTER, 'Studio', true, THEME)
+  ? createStarterState(STARTER, 'Studio', true, THEME, VARIATION)
   : showcaseState({ site: THEME, packs: registered, fixture: (pack, id) => firstFixture(root, pack, id), mix: MIX });
 writeProject(state, files, releases);
 // The favicon and home-screen icons, drawn from the site's monogram as every save in the app draws them.

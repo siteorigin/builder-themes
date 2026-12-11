@@ -30,22 +30,22 @@
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="stats__inner">
+	<div class={['stats__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="stats__intro">
+			<div class={['stats__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="stats__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(items) || has(note)}
-			<div class="stats__body">
+			<div class={['stats__body', so_o?.body]}>
 				{#if has(items)}
 					<dl class={['stats__grid', so_o?.grid]}>
 						{#each items as item (item.id)}
-							<div class="stats__figure">
+							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 								<dd class="stats__value-row">
 									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
@@ -56,7 +56,7 @@
 						{/each}
 					</dl>
 				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class="stats__note">{note}</p>{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
 	</div>
@@ -68,6 +68,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
+		align-content: center;
 	}
 	.stats:where(.stats--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -77,7 +79,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part. Its split is how many of twelve columns the heading takes beside the figures in the split
+	   layout; the column gap between them is the layout's own, so the owner's gap is the rows' when they stack. */
 	.stats__inner {
+		--stats-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -234,15 +239,23 @@
 		:where(.stats--layout-three-columns) .stats__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		/* Heading beside the figures: a third for the heading, two figures across in the rest. */
+		/* Heading beside the figures: its share of twelve for the heading (a third by default), two figures across in the
+		   rest. */
 		:where(.stats--layout-split) .stats__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--stats-split) / 12)) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-3xl);
 		}
 		:where(.stats--layout-split) .stats__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* Beside the figures the heading fills its share; with no heading, the figures take the whole row. */
+		:where(.stats--layout-split) .stats__intro {
+			max-width: none;
+		}
+		:where(.stats--layout-split) .stats__body:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

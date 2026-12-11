@@ -106,6 +106,10 @@ missing (an unapproved gate before it, a stage before it not done) says what is 
   `develop`. If they fail there (for example, the pinned Builder submodule behind a field Foundation's pack already
   uses), the repository needs that fixed first, through its own pull request: every stage's checks would fail for
   reasons that are not the theme's. Say so and stop.
+- **A SiteOrigin Builder checkout** for the Builder checks (`docs/BUILDER.md`): `SITEORIGIN_BUILDER`, or `../builder`,
+  with `npm ci` run in it. The theme is checked inside the Builder itself at the scaffold, the content and the handover
+  (`npm run builder:check`, the `/builder-test` skill), and the author tries it there at Gate B (`npm run builder`).
+  Without a checkout, say so at the start and record each Builder check as skipped; the handover needs one.
 - Node with this repository's dependencies (`npm run setup`), Playwright's Chromium (`npx playwright install
   chromium`), and a signed-in Codex CLI (`codex exec`). Codex calls go through `scripts/codex.sh` in this skill
   (`references/codex.md`).
@@ -138,7 +142,12 @@ to say whether a capture keeps it.
    the licence as the scaffold sets it (MIT-0) unless the brief names another open one. The theme starts in progress
    (`IN_PROGRESS_THEMES`): built and tested, never published, until the handover.
 2. Check the scaffold (Prerequisites above), then `npm run build:fast -- --only <id>` and `npx vitest run
-   tests/portability.test.ts`. Record it in Progress and commit.
+   tests/portability.test.ts`.
+3. **It loads in the Builder**: `npm run builder:check -- <id> --starters blank,showcase`. The scaffold has no kits
+   yet, so this makes a blank site and the showcase (the theme's components on one page per category), exports both
+   and opens their pages. The components are plain, so
+   judge only that it loads, exports and opens with no errors; a refused release or an export error is fixed now,
+   before anything is designed on top of it. Record it in Progress and commit.
 
 ## Stage 3: foundations
 
@@ -227,7 +236,10 @@ into `createPack` the way Foundation's is:
   Foundation and its fixture. Add checks of the same kind for what the theme's content promises (a kit's pages, a
   layout's links).
 - `npm run build:fast -- --only <id>`, `npx vitest run tests/content.test.ts tests/portability.test.ts`, and `npm run
-  capture -- --starter <kit> --theme <id>` for every kit. Record and commit.
+  capture -- --starter <kit> --theme <id>` for every kit.
+- **Every kit in the Builder, in every style**: `/builder-test <id> --variations all` (`npm run builder:check -- <id>
+  --variations all`, read and triaged). Every kit, in its own style and in every variation, is made into a project,
+  exported and opened page by page at 1280 and 390; fix what is the theme's until it is clean. Record and commit.
 
 ## Stage 6: review
 
@@ -236,7 +248,10 @@ into `createPack` the way Foundation's is:
 2. `npm run showcase -- --theme <id>` (served at http://localhost:4173: every component under the site header and
    footer) and `npm run capture -- --starter <kit> --theme <id>` for every kit (its pages, without the header and
    footer). Collection entries and archives are not captured by either yet: list the collection layouts as unseen.
-3. **Gate B.** Start every kit as a live preview (`npm run showcase -- --theme <id> --starter <kit> --watch --port
+3. **Gate B.** Start the theme in SiteOrigin Builder for the author (`npm run builder -- <id> --watch`, after they
+   quit any Builder they have open): they make a site from each kit in New project, insert components, switch style
+   variations in Site styles, and see fixes land after App settings → Themes → Reload development themes. Beside it,
+   start every kit as a live preview (`npm run showcase -- --theme <id> --starter <kit> --watch --port
    <n>`, one port each) beside the showcase, so the author clicks through the real sites and sees each fix land. Show
    those addresses, the score tree from the theme run (written into Progress), everything under the bar, sent back or
    unjudged, with reasons. Any change to the brief, the foundations or the usage map since their gates comes first,
@@ -250,20 +265,22 @@ into `createPack` the way Foundation's is:
 
 ## Stage 7: handover
 
-1. Update the theme's entry in `docs/THEMES.md` to what shipped (no longer `Planned`): its moves as built, not as
+1. Update the theme's entry in `docs/THEMES.md` to what was built (no longer `Planned`): its moves as built, not as
    briefed.
 2. Publish it: move its line from `IN_PROGRESS_THEMES` to `PUBLISHED_THEMES` (`themes/index.ts`), so `npm test` holds
    it to everything the Builder requires of a theme it offers (`AGENTS.md`, "What the Builder requires").
 3. `npm run typecheck`, `npm test`, `npm run build -- --only <id>` and `npm run sopack -- --only <id> --reproducible`
-   (its signed `.sopack` and catalogue screenshots, signed here with the test key), all green. Fix what fails; never
-   weaken a test.
+   (its signed `.sopack`, kit covers and release record, signed here with the test key), and `npm run builder:check --
+   <id> --variations all` on the current Builder `develop` (`--build-builder` after pulling it), all green. Fix what
+   fails; never weaken a test.
 4. Commit, and end with the summary:
    - the branch and its commits since `develop`;
    - a table of every family: score, rounds, status;
    - **what is under the bar and why**, and what was sent back;
    - the gates with their dates;
-   - how to try it: the showcase, the release in `dist/packs/<id>/`, and the catalogue screenshots in
-     `dist/sopack/<id>/screenshots/`. The app installs a published theme from the catalogue once CI has signed it
+   - how to try it: in SiteOrigin Builder with `npm run builder -- <id>` (`docs/BUILDER.md`), the Builder check's
+     report (`.tmp/theme-check/<id>/report.json`), the showcase, the release in `dist/packs/<id>/`, and the covers of
+     its kits' pages in `dist/sopack/<id>/covers/`. The app installs a published theme from the catalogue once CI has signed it
      with SiteOrigin's release key and it is in the catalogue's index and uploaded, which are steps of their own
      (`AGENTS.md`, "Publishing a theme");
    - the pull request is the author's to open, into `develop`. Offer to open it.
@@ -272,7 +289,7 @@ into `createPack` the way Foundation's is:
 
 - **The contract holds throughout.** Every component relies only on the core tokens and classes
   (`shared/core-contract.ts`); `tests/portability.test.ts` must pass after every family.
-- **A bundled theme stays self-contained**: no other theme's files, fonts or photos. Captures go to the Codex reviews
+- **A theme stays self-contained**: no other theme's files, fonts or photos. Captures go to the Codex reviews
   (the same reviewer `/recursive-design-improvement` uses), and may go in the theme's pull request.
 - **One theme, one branch.** Never commit theme work to `develop` directly. Stage files by name; never `git add -A`.
   Captures and sheets stay in `.tmp/`.

@@ -156,7 +156,16 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Figure and label",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"value": {
@@ -180,7 +189,8 @@
 			"label": "Label",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"footnote": {
@@ -188,7 +198,8 @@
 			"label": "Footnote",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

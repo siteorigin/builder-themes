@@ -17,5 +17,5 @@
 </script>
 
 <div class={['variant-selector', `variant-selector--presentation-${variant_presentation}`, so_o?.root, className]} id={so_id}>
-	{#if shop}<ShopOptions presentation={variant_presentation} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} swatchClass={so_o?.swatch} />{:else}<ShopHint needs="Product details" />{/if}
+	{#if shop}<ShopOptions presentation={variant_presentation} rootClass={so_o?.options} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} swatchClass={so_o?.swatch} />{:else}<ShopHint needs="Product details" />{/if}
 </div>

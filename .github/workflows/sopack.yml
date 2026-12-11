@@ -1,18 +1,19 @@
 name: Sopack
 
-# Every published theme (PUBLISHED_THEMES, themes/index.ts) built into the signed `.sopack` the catalogue offers, with
-# its catalogue screenshots (`npm run sopack`, scripts/sopack.ts): built twice from empty caches, and failed unless
-# the two archives are the same bytes, each installed back through the pinned Builder's installed-theme path, which
-# takes a release with code of its own only when it is signed. `--smoke` runs the same path on Foundation under
-# another ID, so it is exercised while no theme is published.
+# Every published theme (PUBLISHED_THEMES, themes/index.ts: Foundation, and every finished theme) built into the signed
+# `.sopack` the catalogue offers, with its kits' covers and release record (`npm run sopack`, scripts/sopack.ts): built
+# twice from empty caches, and failed unless the two archives are the same bytes, each installed back under its own ID
+# through the pinned Builder's installed-theme path, which takes a release with code of its own only when it is signed.
 #
 # Pull requests and pushes are signed with this repository's public test key, which no released Builder trusts: their
 # output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
-# which lives only in the `theme-release` environment. That environment, not this file, is what guards the key: it
-# must have a required reviewer and allow `develop` alone before the key is put in it (siteorigin/builder#4978), since
-# any branch's copy of this file could name it. It runs on a manual dispatch of `develop` with `production` ticked,
-# after `release-build` has built the releases and screenshots in a job of its own; the key reaches only its signing
-# step, which runs no browser. With nothing published, or a key the pinned Builder does not trust, it fails.
+# which lives only in the `theme-release` environment, under the ID its SOPACK_RELEASE_KEY_ID variable names. That
+# environment, not this file, is what guards the key: it allows `develop` alone (siteorigin/builder#4978), since any
+# branch's copy of this file could name it. It has no required reviewer, so a release signs as soon as its build passes:
+# what reaches `develop` is what gets signed. It runs on a manual dispatch of
+# `develop` with `production` ticked, after `release-build` has built the releases and their covers in a job of its own;
+# the key reaches only its signing step, which runs no browser. Given a key the pinned Builder does not trust under that
+# ID, it fails.
 on:
   pull_request:
   push:
@@ -57,17 +58,10 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Published themes, built twice and signed with the test key
         run: npm run sopack -- --reproducible
-      - name: The same path on Foundation under another ID
-        run: npm run sopack -- --smoke --reproducible
       - uses: actions/upload-artifact@v7
         with:
           name: sopack-test-key-not-publishable
           path: dist/sopack/
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v7
-        with:
-          name: sopack-smoke-not-publishable
-          path: dist/sopack-smoke/
           if-no-files-found: error
 
   # The release build: the browser work and the theme code run here, in a job that never sees the release key, and
@@ -107,7 +101,7 @@ jobs:
           path: .tmp/sopack/
           include-hidden-files: true
           if-no-files-found: error
-          # As long as the signing job may wait for its reviewer.
+          # As long as a signing job could wait, should the environment ever require a reviewer again.
           retention-days: 30
 
   # The signing job: a fresh checkout of the same commit and a fresh install, no browser, and the release key only in
@@ -142,11 +136,18 @@ jobs:
         with:
           name: sopack-unsigned
           path: .tmp/sopack/
-      # The only step that sees the key. It fails rather than fall back to the test key.
+      # The only step that sees the key. It fails rather than fall back to the test key, or to scripts/sopack.ts's
+      # default key ID when the environment names none.
       - name: Sign with the release key
         env:
           SOPACK_RELEASE_KEY: ${{ secrets.SOPACK_RELEASE_KEY }}
-        run: npm run sopack -- --reproducible --sign-only --require-production
+          SOPACK_RELEASE_KEY_ID: ${{ vars.SOPACK_RELEASE_KEY_ID }}
+        run: |
+          if [ -z "$SOPACK_RELEASE_KEY_ID" ]; then
+            echo "::error::The theme-release environment names no SOPACK_RELEASE_KEY_ID."
+            exit 1
+          fi
+          npm run sopack -- --reproducible --sign-only --require-production --key-id "$SOPACK_RELEASE_KEY_ID"
       - uses: actions/upload-artifact@v7
         with:
           name: sopack-release
