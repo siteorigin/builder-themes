@@ -1,26 +1,107 @@
 {
-	"long-copy": {
+	"actions": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"primaryLabel": "Request an appointment",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/book"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Call 0117 496 0123",
 			"secondaryLink": {
-				"type": "url",
-				"target": "https://example.com/secondary"
+				"type": "tel",
+				"target": "+44 117 496 0123"
 			}
 		}
 	},
-	"empty": {
+	"start-aligned": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "muted"
+		}
+	},
+	"brand": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"inverse": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"heading-only": {
 		"props": {
 			"eyebrow": "",
 			"lead": "",
 			"note": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Appointments for individuals, couples and families",
+			"heading": "Make an appointment, or ask a question first, at Redland Physiotherapy and Sports Injury Clinic",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Tell us a little about what you are hoping for, whether you have a referral and whether you would prefer morning or evening, and we will reply within one working day.",
+			"primaryLabel": "Request an appointment at the Redland clinic",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Telephone reception on 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"note": "The phone is answered Monday to Friday, 8.30am to 5pm, and on the first Saturday of every month from 9am to noon."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "المواعيد",
+			"heading": "احجز موعدك في عيادة العلاج الطبيعي",
+			"lead": "أخبرنا قليلاً عمّا تتطلع إليه وسنجد لك وقتاً مناسباً. لا تحتاج إلى إحالة.",
+			"primaryLabel": "اطلب موعداً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"note": "نرد على الهاتف من الاثنين إلى الجمعة."
 		}
 	}
 }

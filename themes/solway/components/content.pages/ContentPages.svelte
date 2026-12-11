@@ -1,9 +1,9 @@
 <script>
 	/**
-	 * Page list, plain: an eyebrow, a heading and supporting copy, then a card for each page of this site the author
-	 * chose, in their order: its picture, its title as the link and its description. The Builder fills each card from its
-	 * page unless the card has its own. Its options (tone, three or two columns) are modifier classes for the theme to
-	 * design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * A directory of this site's pages: a card for each page the author chose, in their order, with its picture (3:2),
+	 * its title as the link and its description. The Builder fills each card from its page unless the card has its own.
+	 * The whole card is the link (the title's own link stretched over it), and a category filter appears once the cards
+	 * name two categories or more.
 	 *
 	 * A card shows once it links somewhere and has a title. Once the cards name two categories or more, a row of filter
 	 * buttons above them shows one category at a time: the cards of the others stay in the page with `so-state-off`,
@@ -88,12 +88,14 @@
 			<ul class={['page-list__cards', so_o?.grid]}>
 				{#each items as item (item.id)}
 					{#if has(item.pageLink) && has(item.title)}
-						<li class={['page-list__card', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
+						<li class={['page-list__card', 'so-surface', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
 							{#if has(item.image)}
 								<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
-							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+							<div class="page-list__body">
+								<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
+								{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+							</div>
 						</li>
 					{/if}
 				{/each}
@@ -103,22 +105,152 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.page-list--tone-default) {
-		background-color: var(--so-color-background);
+/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
+	.page-list {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		align-content: center;
 	}
-	:where(.page-list--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.page-list:where(.page-list--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.page-list--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.page-list:where(.page-list--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.page-list__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
+	.page-list__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+	}
+	.page-list__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.page-list--tone-inverse) .page-list__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.page-list__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.page-list__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		max-width: 34em;
+		margin-block-start: var(--so-space-xs);
+		color: var(--so-color-muted);
+	}
+	:where(.page-list--tone-inverse) .page-list__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+
+	/* The cards: one column on a phone, two on a tablet, three on a desktop. */
+	.page-list__cards {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+	}
+	@media (min-width: 768px) {
+		.page-list__cards {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.page-list--layout-default) .page-list__cards {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	:where(.page-list__filter) {
+		margin-block-end: calc(var(--so-space-md) * -1);
+	}
+	:where(.page-list__filter) :global(.so-filter__pill) {
+		min-height: 2.75rem;
+	}
+
+	/* A card is a framed surface and, with its title's link stretched over it, a single target. */
+	.page-list__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-md);
+	}
+	:where(.page-list__card) :global(.page-list__image) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		border-start-start-radius: calc(var(--so-radius-md) - 1px);
+		border-start-end-radius: calc(var(--so-radius-md) - 1px);
+	}
+	.page-list__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		padding: var(--so-space-lg);
+	}
+	:where(.page-list__body) :global(.page-list__title) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		display: block;
+		padding-block: var(--so-space-sm);
+		margin-block: calc(var(--so-space-sm) * -1);
+		color: inherit;
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	/* The link covers the whole card; its focus ring is drawn round the card instead of round the words. */
+	:where(.page-list__body) :global(.page-list__title)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: var(--so-radius-md);
+	}
+	:where(.page-list__body) :global(.page-list__title):where(:focus-visible) {
+		outline: none;
+	}
+	:where(.page-list__body) :global(.page-list__title):where(:focus-visible)::after {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
+	}
+	.page-list__text {
+		max-width: 30em;
+		color: var(--so-color-muted);
+	}
+	@media (hover: hover) {
+		:where(.page-list__card:hover) :global(.page-list__title) {
+			color: var(--so-color-brand);
+		}
 	}
 </style>

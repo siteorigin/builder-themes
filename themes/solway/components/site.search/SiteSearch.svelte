@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Site search, plain: an eyebrow, a heading and supporting copy, then a search form (its label, the box, a button
-	 * that clears it while something is typed, and the submit button), a status line that says what the search found,
-	 * and the pages it found, each a link with a passage, the searched words marked. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
+	 * Site search: an eyebrow, a heading and supporting copy, then a search form (its label, the box, a button that
+	 * clears it while something is typed, and the submit button), a status line that says what the search found, and the
+	 * pages it found as a calm list, each a link with a passage and the searched words marked.
 	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),
@@ -173,19 +172,21 @@
 	class={['site-search', 'so-section', `site-search--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['site-search__inner', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
-		{#if has(heading)}
-			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
-			{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
-			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
-			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
-			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
-			{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
+	<div class={['site-search__inner', 'so-container', so_o?.container]}>
+		<div class="site-search__intro">
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
+			{#if has(heading)}
+				{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
+				{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
+				{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
+				{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
+				{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
+				{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
+				{/if}
 			{/if}
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>
 		<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
 		{#if !live}
 			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
@@ -244,12 +245,12 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
+	:where(.site-search) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
+	}
 	:where(.site-search--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -261,5 +262,143 @@
 	:where(.site-search--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	.site-search {
+		padding-block: var(--so-space-section);
+	}
+
+	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.site-search__intro {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.site-search__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.site-search__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.site-search__lead {
+		max-width: 34em;
+		color: var(--sx-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.site-search__intro:where(:empty) {
+		display: none;
+	}
+	.site-search__form {
+		max-width: 40rem;
+	}
+	.site-search__label {
+		display: block;
+		margin-block-end: var(--so-space-xs);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+	}
+	/* The box and its buttons on one line from a tablet; a phone stacks them. */
+	.site-search__field {
+		display: grid;
+		gap: var(--so-space-xs);
+	}
+	.site-search__input {
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 3rem;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+		font: inherit;
+	}
+	.site-search__input:where(:focus-visible) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	.site-search__clear {
+		min-height: 2.75rem;
+		padding-inline: var(--so-space-md);
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+	.site-search__button {
+		min-height: 3rem;
+	}
+	.site-search__status {
+		min-height: 1.5em;
+		margin-block-start: var(--so-space-md);
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.site-search__unavailable {
+		margin-block-end: var(--so-space-md);
+	}
+	/* Results: a hairline list at a reading width, the title a link and the passage beneath. */
+	.site-search__results {
+		max-width: 44rem;
+		margin-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--sx-rule);
+	}
+	.site-search__result {
+		display: grid;
+		gap: var(--so-space-xs);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--sx-rule);
+	}
+	.site-search__link {
+		display: inline-block;
+		min-height: 2.75rem;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		overflow-wrap: anywhere;
+	}
+	.site-search__excerpt {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.site-search__excerpt :where(mark),
+	.site-search__link :where(mark) {
+		padding-inline: 0.1em;
+		border-radius: var(--so-radius-sm);
+		background-color: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 18%, transparent);
+		color: inherit;
+	}
+	@media (min-width: 768px) {
+		.site-search__field {
+			grid-template-columns: minmax(0, 1fr) auto auto;
+			align-items: center;
+		}
+		.site-search__field :where(.site-search__input) {
+			grid-column: 1;
+		}
 	}
 </style>

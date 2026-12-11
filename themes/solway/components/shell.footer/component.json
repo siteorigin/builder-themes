@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s footer on every page: its name, tagline and social links, up to four titled columns of page links and one of contact details, and the small print with the copyright and policy links. Each link’s Column says which column shows it. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
+	"description": "The site's footer on every page: who the practice is (name, tagline, social links), up to four columns of page links, the contact details (address as text, telephone and email as links), the opening hours and a small-print row with the copyright and the policy links. Anything left empty is simply not drawn. Its Newsletter sign-up slot takes one Signup form above the small print.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -13,14 +13,17 @@
 		"privacy",
 		"legal",
 		"social",
-		"bottom"
+		"bottom",
+		"hours",
+		"address",
+		"practice"
 	],
 	"icon": "panel-bottom",
 	"properties": {
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "Willow Counselling",
 			"sampleDefault": true
 		},
 		"showLogo": {
@@ -47,9 +50,10 @@
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "A line about what this site is for.",
+			"default": "Counselling for adults in Redland, Bristol, in person and online.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A short line about the practice, under its name."
 		},
 		"linksHeading": {
 			"type": "string",
@@ -133,7 +137,9 @@
 				"label": {
 					"type": "string",
 					"label": "Text shown",
-					"default": ""
+					"default": "",
+					"multiline": true,
+					"description": "An address is text with no link; a telephone number or email address is a link to call or write. A line break stays a line break."
 				},
 				"link": {
 					"type": "link",
@@ -147,37 +153,76 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "hello@example.com",
+					"label": "14 Redland Green Road\nBristol",
 					"link": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"label": "+1 555 0134",
+					"label": "0117 496 0123",
 					"link": {
 						"type": "tel",
-						"target": "+15550134"
+						"target": "0117 496 0123"
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Street address, Town",
+					"label": "hello@willowcounselling.example",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "hello@willowcounselling.example"
 					}
 				}
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "The practice's address, telephone number and email, as text and links."
+		},
+		"hoursHeading": {
+			"type": "string",
+			"label": "Hours heading",
+			"default": "Opening hours"
+		},
+		"hours": {
+			"type": "list",
+			"label": "Opening hours",
+			"itemLabel": "Hours",
+			"fields": {
+				"days": {
+					"type": "string",
+					"label": "Days",
+					"default": "Monday to Friday"
+				},
+				"times": {
+					"type": "string",
+					"label": "Times",
+					"default": "9am to 5pm"
+				}
+			},
+			"default": [
+				{
+					"id": "row-1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "row-2",
+					"days": "Saturday",
+					"times": "By appointment"
+				}
+			],
+			"max": 8,
+			"titleField": "days",
+			"sampleDefault": true,
+			"description": "Days on the left and times on the right, in the footer. Remove every row to leave hours out."
 		},
 		"copyright": {
 			"type": "string",
 			"label": "Copyright",
-			"default": "© {year} Site name. All rights reserved.",
+			"default": "© {year} Willow Counselling.",
 			"description": "{year} after the © shows the year the site is built in.",
 			"sampleDefault": true
 		},
@@ -203,7 +248,7 @@
 			"default": [],
 			"max": 6,
 			"titleField": "label",
-			"description": "Privacy, terms, cookies and the like, in the small print beside the copyright."
+			"description": "Privacy, terms, cookies and the like, in the small print beside the copyright. A policy shows once its link goes to a page, so the labels can be set up before the pages are written."
 		},
 		"social": {
 			"type": "list",
@@ -245,7 +290,11 @@
 		"contactHeading",
 		"links.label",
 		"contact.label",
-		"legal.label"
+		"legal.label",
+		"hoursHeading",
+		"hours.days",
+		"hours.times",
+		"linksHeading"
 	],
 	"parts": {
 		"root": {
@@ -321,7 +370,9 @@
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},
@@ -332,10 +383,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Dark"
+					"label": "Soft"
 				},
 				"light": {
 					"label": "Light"
+				},
+				"inverse": {
+					"label": "Dark"
 				}
 			}
 		},
@@ -352,5 +406,54 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A dental practice: address, phone, hours and two policies",
+			"props": {
+				"siteName": "Parkside Dental",
+				"tagline": "Family dentistry in Headingley, Leeds.",
+				"contact": [
+					{
+						"id": "c1",
+						"label": "12 Parkside Road\nLeeds",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "c2",
+						"label": "0113 496 0123",
+						"link": {
+							"type": "tel",
+							"target": "0113 496 0123"
+						}
+					}
+				],
+				"hours": [
+					{
+						"id": "h1",
+						"days": "Monday to Friday",
+						"times": "8am to 6pm"
+					},
+					{
+						"id": "h2",
+						"days": "Saturday",
+						"times": "9am to 1pm"
+					}
+				],
+				"copyright": "© {year} Parkside Dental."
+			}
+		},
+		{
+			"description": "A yoga studio: links and social marks, no hours",
+			"props": {
+				"siteName": "Open Form Yoga",
+				"tagline": "Small classes in Totnes, for every body.",
+				"hours": [],
+				"copyright": "© {year} Open Form Yoga."
+			}
+		}
+	]
 }

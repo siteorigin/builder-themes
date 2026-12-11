@@ -1,18 +1,209 @@
 {
-	"long-copy": {
+	"with-pictures": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"heading": "Guides for new clients",
+			"lead": "Short, plain guides to the things people ask us most.",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.com/page-1"
 					},
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Page 4",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"with-filter": {
+		"props": {
+			"heading": "Guides for new clients",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"group": "Treatment"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": "Exercise"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": "Treatment"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Page 4",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"group": "Advice"
+				}
+			]
+		}
+	},
+	"two-columns": {
+		"variants": {
+			"layout": "two-columns"
+		},
+		"props": {
+			"heading": "Guides",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Page 4",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"heading": "Guides",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -23,10 +214,10 @@
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.com/page-2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -37,10 +228,45 @@
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.com/page-3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"mixed": {
+		"props": {
+			"heading": "Guides",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -48,156 +274,310 @@
 					"group": ""
 				},
 				{
-					"id": "item-4",
+					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.com/page-3"
 					},
-					"title": "Fourth page",
+					"title": "Page 3",
 					"description": "",
 					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": ""
-				},
-				{
-					"id": "item-5",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/fifth-page"
-					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"group": ""
-				},
-				{
-					"id": "item-6",
-					"pageLink": {
-						"type": "url",
-						"target": "https://example.com/sixth-page"
-					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
-					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
 					},
 					"group": ""
 				}
 			]
 		}
 	},
-	"categories": {
+	"one-page": {
 		"props": {
-			"heading": "A heading for this section",
+			"heading": "Guides",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.com/page-1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
 					},
-					"group": "First category"
+					"group": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A long heading that introduces the index and says who it is for",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "A comprehensive guide to preparing for your first musculoskeletal assessment appointment",
+					"description": "A longer passage that runs to several sentences, to show how a card holds more text than its defaults give. Long words and figures such as 1,250 all wrap.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"group": ""
 				},
 				{
 					"id": "item-2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/second-page"
+						"target": "https://example.com/page-2"
 					},
-					"title": "Second page",
-					"description": "A sentence or two about the second page.",
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "Second category"
+					"group": ""
 				},
 				{
 					"id": "item-3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/third-page"
+						"target": "https://example.com/page-3"
 					},
-					"title": "Third page",
-					"description": "A sentence or two about the third page.",
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "A third, longer category"
+					"group": ""
 				},
 				{
 					"id": "item-4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fourth-page"
+						"target": "https://example.com/page-4"
 					},
-					"title": "Fourth page",
-					"description": "A sentence or two about the fourth page.",
+					"title": "Page 4",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "First category"
+					"group": ""
 				},
 				{
 					"id": "item-5",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/fifth-page"
+						"target": "https://example.com/page-5"
 					},
-					"title": "Fifth page",
-					"description": "A sentence or two about the fifth page.",
+					"title": "Page 5",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "Second category"
+					"group": ""
 				},
 				{
 					"id": "item-6",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/sixth-page"
+						"target": "https://example.com/page-6"
 					},
-					"title": "Sixth page",
-					"description": "A sentence or two about the sixth page.",
+					"title": "Page 6",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"group": "A third, longer category"
+					"group": ""
+				},
+				{
+					"id": "item-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-7"
+					},
+					"title": "Page 7",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
 				}
 			]
 		}
 	},
-	"one-item": {
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
 		"props": {
-			"heading": "A heading for this section",
+			"heading": "Guides",
 			"items": [
 				{
 					"id": "item-1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/first-page"
+						"target": "https://example.com/page-1"
 					},
-					"title": "First page",
-					"description": "A sentence or two about the first page.",
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Page 4",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Guides",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Page 4",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"group": ""
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أدلة للعملاء الجدد",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "دليل الزيارة الأولى",
+					"description": "ما تحتاج إلى معرفته قبل مجيئك.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "تمارين للمنزل",
+					"description": "مجموعة قصيرة وواقعية.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
 					},
 					"group": ""
 				}
@@ -206,7 +586,7 @@
 	},
 	"empty": {
 		"props": {
-			"heading": "A heading for this section",
+			"heading": "",
 			"items": []
 		}
 	}

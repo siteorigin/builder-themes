@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One card with a picture, or an icon in a tinted circle when there is none, a title with an optional small badge, a short description and an optional text link. White with a hairline by default; soft and dark tones. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,7 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": "accessibility"
 		},
 		"image": {
 			"type": "image",
@@ -33,7 +33,7 @@
 		"title": {
 			"type": "string",
 			"label": "Title",
-			"default": "A short title",
+			"default": "Step-free access",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -71,13 +71,12 @@
 		"badge": {
 			"type": "string",
 			"label": "Badge",
-			"default": "Badge",
-			"sampleDefault": true
+			"default": ""
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence or two about this feature: what it is and who it is for.",
+			"default": "The entrance and treatment rooms are on the ground floor, with a ramp from the street.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -265,5 +264,31 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A salon service",
+			"props": {
+				"icon": "sun",
+				"title": "Colour and gloss",
+				"description": "A consultation first, then colour that suits your hair and the time you want to give it each morning.",
+				"linkLabel": "See prices",
+				"link": {
+					"type": "page",
+					"target": "/prices"
+				}
+			}
+		},
+		{
+			"description": "A physiotherapy clinic with a room picture",
+			"props": {
+				"image": {
+					"assetId": "@media:physio-treatment",
+					"alt": ""
+				},
+				"title": "Treatment rooms",
+				"description": "Two private rooms with a plinth, daylight and space for exercises."
+			}
+		}
+	]
 }

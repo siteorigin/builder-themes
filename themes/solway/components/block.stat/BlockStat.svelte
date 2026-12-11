@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Stat, plain: a description list whose term says what is counted and whose description is the figure with its
-	 * unit, then a footnote on where the figure comes from. Its tone is a modifier class for the theme to design, and it
-	 * has nothing around it for the column, slot or design it is placed in. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
+	 * Stat, Solway's figure: a description list whose term says what is counted and whose description is the figure with
+	 * its unit in the display face, then a footnote on where the figure comes from. It sits on the page with no card
+	 * (the soft and dark tones set it on a ground), so a row of them reads as a plain statement, not a dashboard.
 	 */
 	import { has } from '../runtime/util.js';
 
@@ -43,22 +42,66 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.stat--tone-default) {
-		background-color: var(--so-color-background);
+	.stat {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
 		color: var(--so-color-text);
 	}
-	:where(.stat--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.stat:where(.stat--tone-muted, .stat--tone-inverse) {
+		padding: var(--so-space-lg);
+		border-radius: var(--so-radius-md);
 	}
-	:where(.stat--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.stat:where(.stat--tone-muted) {
+		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+	}
+	.stat:where(.stat--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.stat__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+	}
+	/* The label comes first in the markup (the term) and stays first on the page: small, above its figure. */
+	.stat__label {
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+	}
+	:where(.stat--tone-inverse) .stat__label,
+	:where(.stat--tone-inverse) .stat__footnote {
+		color: color-mix(in srgb, currentColor 82%, transparent);
+	}
+	.stat__reading {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--so-space-xs);
+		color: var(--so-color-brand);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	:where(.stat--tone-inverse) .stat__reading {
+		color: var(--so-color-accent);
+	}
+	.stat__value {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+	}
+	.stat__unit {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.stat__footnote {
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 	}
 </style>

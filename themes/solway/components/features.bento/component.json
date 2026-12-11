@@ -1,33 +1,29 @@
 {
 	"componentId": "features.bento",
 	"contractVersion": 1,
-	"name": "Feature bento",
-	"description": "A featured card with a large picture and smaller cards around it, each with a title, a description and an optional picture and link.",
+	"name": "Service overview",
+	"description": "One featured service with a large picture beside a column of compact, ruled rows: a name, a line about it, a link and an optional small picture. A lighter way to show a main service and the smaller things around it. Use for a practice’s main offer and its extras.",
 	"category": "content",
 	"tags": [
-		"bento",
-		"features",
 		"services",
-		"grid",
-		"mosaic",
-		"highlights",
-		"what we offer",
-		"facilities",
-		"asymmetric"
+		"overview",
+		"featured",
+		"asymmetric",
+		"what we do",
+		"features",
+		"bento"
 	],
 	"icon": "layout-grid",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"group": "Text",
+			"default": "What a visit can include",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,31 +56,29 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "One main service, and the smaller things that sit around it.",
 			"multiline": true,
-			"group": "Text",
 			"sampleDefault": true
 		},
 		"featured": {
 			"type": "object",
-			"label": "Featured card",
+			"label": "Featured service",
 			"fields": {
 				"title": {
 					"type": "string",
-					"label": "Title",
-					"default": "The featured item",
+					"label": "Name",
+					"default": "A first appointment, unhurried",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
-					"label": "Description",
-					"default": "A few sentences about the item that leads the grid.",
+					"label": "What it is",
+					"default": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -94,7 +88,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A large photograph of the room or the session. Without one the panel is text only."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -111,8 +106,8 @@
 				}
 			},
 			"default": {
-				"title": "The featured item",
-				"description": "A few sentences about the item that leads the grid.",
+				"title": "A first appointment, unhurried",
+				"description": "We give you time to explain what is going on, look at how you move, and agree what happens next.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -122,24 +117,23 @@
 					"type": "none",
 					"target": ""
 				}
-			},
-			"description": "The card the section leads with, before the others, with its picture."
+			}
 		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "More services",
+			"itemLabel": "Service",
 			"fields": {
 				"title": {
 					"type": "string",
-					"label": "Title",
-					"default": "Feature",
+					"label": "Name",
+					"default": "Service",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
-					"label": "Description",
-					"default": "Say what this is and who it is for, in a sentence or two.",
+					"label": "What it is",
+					"default": "Say what this is and who it is for, in a sentence.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -149,7 +143,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "An optional small square picture shown at the end of the row."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -168,8 +163,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Hands-on treatment",
+					"description": "Gentle, practical work on the area that is troubling you.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -182,8 +177,8 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Exercises for home",
+					"description": "A short, realistic set, shown in the room and written down.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -196,8 +191,8 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
+					"title": "Advice for daily life",
+					"description": "Ways to sit, lift and rest that take the strain off.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -210,22 +205,8 @@
 				},
 				{
 					"id": "item-4",
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
+					"title": "Online follow-up",
+					"description": "Check in by video between visits, wherever you are.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -238,8 +219,8 @@
 				}
 			],
 			"max": 8,
+			"min": 1,
 			"titleField": "title",
-			"min": 2,
 			"sampleDefault": true
 		}
 	},
@@ -264,6 +245,9 @@
 					"tag": "p",
 					"text": {
 						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
 					}
 				},
 				{
@@ -285,17 +269,20 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
 					}
 				},
 				{
 					"kind": "element",
 					"id": "grid",
-					"tag": "ul",
+					"tag": "div",
 					"children": [
 						{
 							"kind": "element",
 							"id": "featured",
-							"tag": "li",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "text",
@@ -305,13 +292,21 @@
 										"$prop": "featured",
 										"field": "title"
 									},
-									"itemHeading": true
+									"itemHeading": true,
+									"when": {
+										"$prop": "featured",
+										"field": "title"
+									}
 								},
 								{
 									"kind": "text",
 									"id": "md-featured-description",
 									"tag": "p",
 									"text": {
+										"$prop": "featured",
+										"field": "description"
+									},
+									"when": {
 										"$prop": "featured",
 										"field": "description"
 									}
@@ -336,45 +331,58 @@
 							]
 						},
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "md-rows",
+							"tag": "ul",
+							"when": {
+								"$prop": "items"
+							},
 							"children": [
 								{
-									"kind": "element",
-									"id": "card",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
 									"children": [
 										{
-											"kind": "text",
-											"id": "cardTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "md-description",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "cardTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -431,32 +439,24 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Layout",
 			"styleControls": [
-				"columns",
-				"gridAutoFlow",
 				"gap"
 			]
 		},
 		"featured": {
 			"nodeId": "featured",
-			"label": "Featured card",
+			"label": "Featured panel",
 			"styleControls": [
 				"background",
 				"border",
 				"radius",
-				"shadow",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"shadow"
 			]
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
-			"label": "Featured card text",
+			"label": "Featured text",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -467,42 +467,29 @@
 			"label": "Featured picture",
 			"styleControls": [
 				"objectPosition",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"aspectRatio"
 			]
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Row",
 			"styleControls": [
-				"rowSpan",
-				"background",
-				"border",
-				"radius",
-				"shadow",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"paddingBlock",
+				"gap"
 			],
 			"list": "items"
 		},
 		"cardBody": {
 			"nodeId": "cardBody",
-			"label": "Card text",
+			"label": "Row text",
 			"styleControls": [
-				"paddingBlock",
-				"paddingInline"
+				"gap"
 			],
 			"list": "items"
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Row name",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -511,14 +498,11 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Row picture",
 			"styleControls": [
+				"width",
 				"aspectRatio",
-				"objectPosition",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"radius"
 			],
 			"list": "items"
 		}
@@ -546,12 +530,39 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Featured card first"
+					"label": "Featured panel first"
 				},
 				"featured-end": {
-					"label": "Featured card on the end side"
+					"label": "Featured panel last"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A hair salon’s main service and its extras",
+			"props": {
+				"heading": "Colour at Kindred",
+				"featured": {
+					"title": "Consultation and colour",
+					"description": "We start with a conversation about what you want, then agree the plan and the time it will take before we mix anything.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"items": [
+					{
+						"title": "Toner and gloss",
+						"description": "A quick refresh between colours."
+					},
+					{
+						"title": "Patch tests",
+						"description": "Offered before any colour service."
+					}
+				]
+			}
+		}
+	]
 }

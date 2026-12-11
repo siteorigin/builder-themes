@@ -1,24 +1,231 @@
 {
-	"long-copy": {
+	"full": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"primaryLabel": "Request an appointment",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/book"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "See what to expect",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/secondary"
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
 			}
+		}
+	},
+	"tinted": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altLabel": "hello@willow.example",
+			"altLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"brand": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"inverse": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"stacked": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"centred": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "clock",
+					"label": "Calls take about 15 minutes"
+				},
+				{
+					"id": "fact-2",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				}
+			]
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"words-only": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"facts": []
+		}
+	},
+	"one-fact": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "clock",
+					"label": "Calls take about 15 minutes"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Introductory calls for individuals, couples and families",
+			"heading": "Arrange a short introductory call, or ask a question before you decide whether counselling is right for you",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Tell us what you are looking for and whether you would like to meet in person or online, and we will arrange a time.",
+			"primaryLabel": "Request an introductory call with the practice",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Read about how sessions work and what they cost",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"altLabel": "telephone@redlandcounselling.example",
+			"altLink": {
+				"type": "email",
+				"target": "hello@example.com"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "clock",
+					"label": "Calls take about 15 minutes, at a time that suits you"
+				},
+				{
+					"id": "fact-2",
+					"icon": "calendar",
+					"label": "Monday to Friday, 9am to 5pm, and the first Saturday of every month"
+				},
+				{
+					"id": "fact-3",
+					"icon": "map-pin",
+					"label": "Redland Green Road, Redland, Bristol BS6 7HE"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مكالمة تعارف",
+			"heading": "رتّب مكالمة تعارف قصيرة",
+			"lead": "مكالمة سريعة تخبرنا فيها بما تبحث عنه وتسأل عمّا تشاء. لا التزام بحجز جلسات.",
+			"primaryLabel": "اطلب موعداً",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "تفضّل الحديث؟",
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "clock",
+					"label": "المكالمة نحو 15 دقيقة"
+				},
+				{
+					"id": "fact-2",
+					"icon": "calendar",
+					"label": "من الاثنين إلى الجمعة"
+				},
+				{
+					"id": "fact-3",
+					"icon": "map-pin",
+					"label": "ريدلاند، بريستول"
+				}
+			]
 		}
 	},
 	"empty": {
 		"props": {
 			"eyebrow": "",
-			"lead": ""
+			"lead": "",
+			"facts": []
 		}
 	}
 }

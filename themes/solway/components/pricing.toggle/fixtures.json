@@ -1,117 +1,229 @@
 {
-	"long-copy": {
+	"one-marked": {
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"monthlyLabel": "Pay every month",
-			"annualLabel": "Pay once a year",
 			"plans": [
 				{
-					"id": "item-1",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"id": "a",
+					"name": "Weekdays",
 					"badge": "",
-					"monthlyPrice": "$10",
-					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year, paid in one payment at the start of the year",
-					"features": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-								}
-							]
-						},
-						{
-							"type": "h3",
-							"spans": [
-								{
-									"text": "A subheading inside the text"
-								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point in a list"
-									}
-								],
-								[
-									{
-										"text": "A second point, a little longer than the first"
-									}
-								],
-								[
-									{
-										"text": "A third point with "
-									},
-									{
-										"text": "a link",
-										"link": {
-											"type": "url",
-											"target": "https://example.com/"
-										}
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"monthlyPrice": "$20",
-					"monthlyNote": "per month",
-					"annualPrice": "$200",
-					"annualNote": "per year",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Unlimited classes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Book a week ahead"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Join",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "url",
+						"target": "https://example.com/join"
 					}
 				},
 				{
-					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Concession",
 					"badge": "",
-					"monthlyPrice": "By quote",
-					"monthlyNote": "",
-					"annualPrice": "By quote",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"two-plans-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"plans": [
+				{
+					"id": "a",
+					"name": "A membership with a really rather long name that wraps",
+					"badge": "",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+					"monthlyPrice": "$1,250",
+					"monthlyNote": "A longer billing note that explains how this is paid and what happens when you cancel.",
+					"annualPrice": "$12,500",
+					"annualNote": "Another long note.",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited classes"
+									}
+								],
+								[
+									{
+										"text": "Book a week ahead"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Join",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/join"
+					}
+				}
+			]
+		}
+	},
+	"monthly-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Weekdays",
+					"badge": "",
+					"description": "Before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month.",
+					"annualPrice": "",
 					"annualNote": "",
 					"features": [
 						{
@@ -119,180 +231,85 @@
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Unlimited classes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Book a week ahead"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Join",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "url",
+						"target": "https://example.com/join"
 					}
 				},
 				{
-					"id": "item-4",
-					"name": "Fourth plan",
-					"description": "A sentence or two about the fourth plan.",
-					"badge": "",
-					"monthlyPrice": "$40",
-					"monthlyNote": "per month",
-					"annualPrice": "$400",
-					"annualNote": "per year",
+					"id": "b",
+					"name": "Unlimited",
+					"badge": "Most chosen",
+					"description": "Any class.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month.",
+					"annualPrice": "",
+					"annualNote": "",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Unlimited classes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Book a week ahead"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Join",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "url",
+						"target": "https://example.com/join"
 					}
 				},
 				{
-					"id": "item-5",
-					"name": "Fifth plan",
-					"description": "A sentence or two about the fifth plan.",
+					"id": "c",
+					"name": "Concession",
 					"badge": "",
-					"monthlyPrice": "$50",
-					"monthlyNote": "per month",
-					"annualPrice": "$500",
-					"annualNote": "per year",
+					"description": "With a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month.",
+					"annualPrice": "",
+					"annualNote": "",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Unlimited classes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Book a week ahead"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "Join",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-6",
-					"name": "Sixth plan",
-					"description": "A sentence or two about the sixth plan.",
-					"badge": "",
-					"monthlyPrice": "$60",
-					"monthlyNote": "per month",
-					"annualPrice": "$600",
-					"annualNote": "per year",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				}
-			]
-		}
-	},
-	"one-item": {
-		"props": {
-			"plans": [
-				{
-					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
-					"badge": "",
-					"monthlyPrice": "$10",
-					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year",
-					"features": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "Choose this plan",
-					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "url",
+						"target": "https://example.com/join"
 					}
 				}
 			]
@@ -300,8 +317,6 @@
 	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
-			"lead": "",
 			"plans": []
 		}
 	}

@@ -32,77 +32,218 @@
 			}
 		}
 	},
-	"pinned-divider": {
+	"equal": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the wider column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph, to show how the column holds more than one."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the other column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The second column holds its own writing, level with the first."
+				}
+			]
+		}
+	},
+	"divider": {
 		"variants": {
-			"divider": "line",
-			"sticky": "pin-secondary"
+			"divider": "line"
 		},
 		"slots": {
 			"primary": [
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+					"text": "A heading for the wider column"
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page."
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-				},
-				{
-					"kind": "text",
-					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"text": "A second paragraph, to show how the column holds more than one."
 				}
 			],
 			"secondary": [
 				{
-					"component": "block.facts"
+					"kind": "text",
+					"tag": "h2",
+					"text": "Beside a hairline"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A fine line runs down the gap between the columns."
+				}
+			]
+		}
+	},
+	"second-column": {
+		"variants": {
+			"side": "end",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the wider column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph, to show how the column holds more than one."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Second on a wide screen"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "On a phone it still follows the first column."
+				}
+			]
+		}
+	},
+	"pinned": {
+		"variants": {
+			"sticky": "pin-secondary",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the wider column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph, to show how the column holds more than one."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. "
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. More text. "
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.callout"
 				}
 			]
 		},
 		"overrides": {
 			"container": {
 				"base": {
-					"var:primaryShare": 7
+					"var:primaryShare": 8
 				}
 			}
 		}
 	},
-	"long-copy": {
+	"soft": {
+		"variants": {
+			"tone": "muted"
+		},
 		"slots": {
 			"primary": [
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+					"text": "A heading for the wider column"
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph, to show how the column holds more than one."
 				}
 			],
 			"secondary": [
 				{
 					"kind": "text",
+					"tag": "p",
+					"text": "A short paragraph."
+				}
+			]
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
 					"tag": "h2",
-					"text": "A heading for the second column"
+					"text": "A heading for the wider column"
 				},
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph, to show how the column holds more than one."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A short paragraph on the dark ground."
 				}
 			]
 		}
@@ -113,10 +254,69 @@
 				{
 					"kind": "text",
 					"tag": "h2",
-					"text": "Only the first column has content"
+					"text": "A heading for the wider column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A paragraph or two of the main content goes here, written by the author for this page."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph, to show how the column holds more than one."
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A long heading that runs on to show how the wider column wraps a heading onto several lines"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. "
 				}
 			],
-			"secondary": []
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. Long paragraph. "
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "عنوان العمود الرئيسي"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "فقرة من النص الرئيسي للصفحة."
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "فقرة قصيرة في العمود الثاني."
+				}
+			]
 		}
 	}
 }

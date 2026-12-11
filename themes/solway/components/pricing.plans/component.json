@@ -1,16 +1,21 @@
 {
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
-	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan marked. There is no checkout.",
+	"name": "Passes and memberships",
+	"description": "Class passes, memberships or packages as plain, softly framed panels: each with a name, description, price with its qualifier and a note beside it, what it includes and an action. Nothing is marked as most chosen unless the owner gives one a badge.",
 	"category": "conversion",
 	"tags": [
-		"pricing",
-		"plans",
+		"passes",
+		"class pass",
+		"memberships",
 		"packages",
-		"rates",
-		"fees",
-		"cost"
+		"plans",
+		"pricing",
+		"studio",
+		"prices",
+		"sessions",
+		"clinic",
+		"block booking"
 	],
 	"icon": "tag",
 	"properties": {
@@ -22,8 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "Passes and memberships"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,14 +64,14 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Choose how you would like to come. Every option includes the same warm welcome.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"plans": {
 			"type": "list",
 			"label": "Plans",
-			"itemLabel": "Plan",
+			"itemLabel": "Option",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -147,112 +151,108 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "Drop-in",
 					"badge": "",
+					"description": "Try a class, or come when it suits you.",
+					"pricePrefix": "",
+					"price": "$18",
+					"period": "per class",
+					"priceNote": "Pay when you book. Cancel up to 12 hours before the class.",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Any class on the timetable"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "No commitment"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
+					"name": "Ten-class pass",
+					"badge": "",
+					"description": "For regular visits without a membership.",
+					"pricePrefix": "",
+					"price": "$150",
+					"period": "for ten classes",
+					"priceNote": "Use any time in six months. Passes are not refundable.",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Any class on the timetable"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Use any time in six months"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "Book up to a week ahead"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"name": "Monthly membership",
 					"badge": "",
+					"description": "Come as often as you like.",
+					"pricePrefix": "",
+					"price": "$89",
+					"period": "per month",
+					"priceNote": "Pause or cancel with 14 days’ notice.",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Unlimited classes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
+										"text": "Bring a friend once a month"
 									}
 								],
 								[
 									{
-										"text": "Third feature"
+										"text": "Book up to two weeks ahead"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -531,5 +531,80 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A physiotherapy clinic’s session packages, with a note on how appointments are paid for.",
+			"props": {
+				"heading": "Session packages",
+				"lead": "Pay as you go, or save a little by booking a block of appointments.",
+				"plans": [
+					{
+						"id": "a",
+						"name": "Single session",
+						"badge": "",
+						"description": "One 45-minute appointment.",
+						"pricePrefix": "",
+						"price": "$70",
+						"period": "per session",
+						"priceNote": "Paid on the day.",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "45 minutes with your physiotherapist"
+										}
+									],
+									[
+										{
+											"text": "Exercises to take home"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "b",
+						"name": "Block of five",
+						"badge": "Most booked",
+						"description": "Five 45-minute appointments.",
+						"pricePrefix": "",
+						"price": "$325",
+						"period": "for five",
+						"priceNote": "Use within six months.",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Five appointments"
+										}
+									],
+									[
+										{
+											"text": "Use within six months"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

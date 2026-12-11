@@ -1,10 +1,10 @@
 <script>
 	/**
-	 * Split layout, plain: two content areas, Primary then Secondary, for an author's own headings, text, pictures and
-	 * components, Primary taking the share of twelve columns its split sets beside Secondary. Its options (tone, a
-	 * divider between them, a Secondary that stays in view, and which side Primary takes on wider screens while phones
-	 * keep it on top) are modifier classes on the section for the theme to design. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Split layout, Solway's two-column band: Primary and Secondary, for an author's own headings, text, pictures and
+	 * components, on the site's twelve tracks. Primary takes the share its split sets, whichever side it sits on from
+	 * tablet up; a phone always shows Primary above Secondary. Between them, optionally, a hairline; Secondary can stay in
+	 * view beneath the header while a longer Primary scrolls. Each column is a steady stack, and the page's own ground
+	 * shows between them: no cards unless the author asks for one.
 	 */
 	let {
 		variant_tone = 'default',
@@ -45,46 +45,71 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.split--tone-default) {
-		background-color: var(--so-color-background);
+	.split {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.split--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.split:where(.split--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.split--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.split:where(.split--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Columns' split: how many of twelve columns Primary takes beside Secondary, Primary second on the end side.
-	 * Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
+
+	/* The Columns' split: how many of twelve columns Primary takes beside Secondary. */
 	:where(.split__container) {
 		--split-share: 6;
 	}
+	.split__container {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.split__primary,
+	.split__secondary {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+
 	@media (min-width: 768px) {
-		:where(.split__container) {
-			display: grid;
+		.split__container {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
 		}
-		:where(.split__container > .split__primary) {
+		.split__primary:where(.split__container > *) {
 			grid-column: span var(--split-share);
-			min-width: 0;
 		}
-		:where(.split__container > .split__secondary) {
+		.split__secondary:where(.split__container > *) {
 			grid-column: span calc(12 - var(--split-share));
-			min-width: 0;
 		}
-		:where(.split--side-end .split__primary) {
+		.split__primary:where(.split--side-end .split__primary) {
 			order: 1;
+		}
+
+		/* The hairline runs down the gap between the columns, on whichever column is second. */
+		.split__secondary:where(.split--divider-line:not(.split--side-end) .split__secondary),
+		.split__primary:where(.split--divider-line.split--side-end .split__primary) {
+			padding-inline-start: var(--so-space-lg);
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 18%, var(--so-color-border));
+		}
+		:where(.split--tone-inverse) .split__secondary:where(.split--divider-line .split__secondary),
+		:where(.split--tone-inverse) .split__primary:where(.split--divider-line .split__primary) {
+			border-color: color-mix(in srgb, currentColor 24%, transparent);
+		}
+
+		/* A Secondary that stays in view sits just beneath the header as the page scrolls. */
+		.split__secondary:where(.split--sticky-pin-secondary .split__secondary) {
+			position: sticky;
+			top: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 		}
 	}
 </style>

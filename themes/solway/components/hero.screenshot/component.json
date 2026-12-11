@@ -1,35 +1,36 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "An opening for a page that shows the product: a heading, supporting copy and up to two actions with a large framed picture, such as a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"name": "Picture hero",
+	"description": "An opening for a page that shows the thing itself: a heading, supporting copy and up to two actions above a wide framed picture, such as the online booking page, a sample timetable or a photograph of the room, in a titled frame or a plain one.",
 	"category": "hero",
 	"tags": [
 		"hero",
 		"banner",
 		"screenshot",
 		"product",
-		"app",
-		"software",
-		"dashboard",
 		"preview",
 		"demo",
 		"intro",
-		"landing"
+		"landing",
+		"booking",
+		"timetable",
+		"room",
+		"widget"
 	],
 	"icon": "app-window",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Online booking",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"default": "Choose a time that suits you, from any device",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +87,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "See the sessions that are free, pick one, and confirm in a minute or two. You will get an email to confirm it.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -128,13 +129,13 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A wide picture, about 16:10: a screenshot of the booking page or timetable, or a photograph of the room. On a phone a taller part of it shows, around its Image focus. Without one, the section is just its introduction.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",
-			"default": "Window title",
+			"default": "Book a session",
 			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -142,7 +143,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
+			"default": "An example of the booking page. The times shown are samples.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -464,7 +465,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -493,12 +494,38 @@
 			"default": "window",
 			"options": {
 				"window": {
-					"label": "Window"
+					"label": "Titled frame"
 				},
 				"plain": {
-					"label": "Plain"
+					"label": "Picture only"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A salon's online booking page",
+			"props": {
+				"eyebrow": "Book online",
+				"heading": "Book your next appointment in a few taps",
+				"lead": "Choose your stylist, the service and a time. We will send a confirmation to your email.",
+				"frameTitle": "Book at Kindred",
+				"caption": "An example of the booking page. The times shown are samples."
+			}
+		},
+		{
+			"description": "A yoga studio's timetable",
+			"props": {
+				"eyebrow": "This week",
+				"heading": "Classes for every level, morning and evening",
+				"lead": "The timetable shows each class, its teacher and how many places are left. Booking is open until the class begins.",
+				"frameTitle": "Timetable",
+				"caption": "A sample week. The classes shown are examples."
+			},
+			"variants": {
+				"frame": "plain",
+				"tone": "muted"
+			}
+		}
+	]
 }

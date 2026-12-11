@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The site’s header on every page: the site name or logo, the navigation links (a link can hold a submenu), an optional action, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice shown with it (a closure, holiday hours or an announcement) and a menu that opens on a phone.",
+	"description": "The site's header on every page, calm and opaque: the site name or logo, concise navigation links (a link can hold a compact dropdown), one appointment action that stays in the bar on a phone beside the menu button, an optional telephone link, an optional link to the site's search page (also opened with Cmd+K or Ctrl+K), and an optional notice (holiday hours, a closure) as a quiet band above.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -12,14 +12,17 @@
 		"logo",
 		"notice",
 		"announcement",
-		"search"
+		"search",
+		"appointment",
+		"telephone",
+		"phone"
 	],
 	"icon": "panel-top",
 	"properties": {
 		"siteName": {
 			"type": "string",
 			"label": "Site name",
-			"default": "Site name",
+			"default": "Willow Counselling",
 			"sampleDefault": true
 		},
 		"logo": {
@@ -118,6 +121,23 @@
 			],
 			"group": "Action"
 		},
+		"phoneLabel": {
+			"type": "string",
+			"label": "Telephone number",
+			"default": "",
+			"group": "Action",
+			"description": "The practice number as it should read, shown beside the action on a wide screen and as a telephone icon on a phone. It shows only when it also has a link."
+		},
+		"phoneLink": {
+			"type": "link",
+			"label": "Telephone link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action",
+			"description": "Choose Telephone and give the number."
+		},
 		"showSearch": {
 			"type": "boolean",
 			"label": "Show search",
@@ -208,6 +228,15 @@
 				"minHeight"
 			]
 		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		},
 		"brand": {
 			"nodeId": "brand",
 			"label": "Site name",
@@ -246,6 +275,16 @@
 				"background"
 			]
 		},
+		"phone": {
+			"nodeId": "phone",
+			"label": "Telephone link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color"
+			]
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Action button",
@@ -263,5 +302,103 @@
 				"minHeight"
 			]
 		}
-	}
+	},
+	"copyFields": [
+		"siteName",
+		"links.label",
+		"ctaLabel",
+		"notice",
+		"noticeLabel",
+		"phoneLabel"
+	],
+	"examples": [
+		{
+			"description": "A dental practice: four links and a booking action",
+			"props": {
+				"siteName": "Parkside Dental",
+				"links": [
+					{
+						"id": "n1",
+						"label": "Treatments",
+						"link": {
+							"type": "page",
+							"target": "/treatments"
+						}
+					},
+					{
+						"id": "n2",
+						"label": "Fees",
+						"link": {
+							"type": "page",
+							"target": "/fees"
+						}
+					},
+					{
+						"id": "n3",
+						"label": "The practice",
+						"link": {
+							"type": "page",
+							"target": "/practice"
+						}
+					},
+					{
+						"id": "n4",
+						"label": "Contact",
+						"link": {
+							"type": "page",
+							"target": "/contact"
+						}
+					}
+				],
+				"ctaLabel": "Book an appointment",
+				"ctaLink": {
+					"type": "page",
+					"target": "/contact"
+				},
+				"phoneLabel": "0113 496 0123",
+				"phoneLink": {
+					"type": "tel",
+					"target": "0113 496 0123"
+				}
+			}
+		},
+		{
+			"description": "A yoga studio with a notice for the bank holiday",
+			"props": {
+				"siteName": "Open Form Yoga",
+				"links": [
+					{
+						"id": "n1",
+						"label": "Timetable",
+						"link": {
+							"type": "page",
+							"target": "/timetable"
+						}
+					},
+					{
+						"id": "n2",
+						"label": "Prices",
+						"link": {
+							"type": "page",
+							"target": "/prices"
+						}
+					},
+					{
+						"id": "n3",
+						"label": "Teachers",
+						"link": {
+							"type": "page",
+							"target": "/teachers"
+						}
+					}
+				],
+				"ctaLabel": "Book a class",
+				"ctaLink": {
+					"type": "page",
+					"target": "/timetable"
+				},
+				"notice": "Closed on Monday for the bank holiday. Classes resume on Tuesday."
+			}
+		}
+	]
 }

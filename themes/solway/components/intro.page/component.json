@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "A quiet opening for an inner page: a modest title, one orienting sentence and an optional next action as a text link. Breadcrumbs are available but off by default.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -23,7 +23,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A title for this page",
+			"default": "What to expect at your first appointment",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,9 +61,23 @@
 		"lead": {
 			"type": "string",
 			"label": "Description",
-			"default": "A sentence that says what this page covers.",
+			"default": "A short guide to the first visit: how long it lasts, what to bring with you and what happens at the end.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Next action label",
+			"default": "",
+			"description": "An optional link to the page a reader will want next, such as the fees or the booking page. It shows only when it also has a link."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Next action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
@@ -75,7 +89,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -111,6 +126,20 @@
 					"text": {
 						"$prop": "lead"
 					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLabel"
+					}
 				}
 			]
 		}
@@ -137,7 +166,14 @@
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title group",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"eyebrow": {
@@ -157,6 +193,14 @@
 				"maxWidth"
 			]
 		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Sentence and action",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
 		"lead": {
 			"nodeId": "lead",
 			"label": "Description",
@@ -164,6 +208,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Next action",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -184,5 +236,28 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A dental practice's new-patient page",
+			"props": {
+				"eyebrow": "New patients",
+				"heading": "Joining Parkside Dental",
+				"lead": "What we ask you to bring, how the first examination works and what it costs.",
+				"actionLabel": "See our fees",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/fees"
+				}
+			}
+		},
+		{
+			"description": "A yoga studio's pricing page",
+			"props": {
+				"eyebrow": "",
+				"heading": "Class passes and memberships",
+				"lead": "Prices for single classes, ten-class passes and monthly membership, and how to pause or cancel."
+			}
+		}
+	]
 }

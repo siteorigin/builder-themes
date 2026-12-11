@@ -1,22 +1,19 @@
 {
 	"componentId": "block.table",
 	"contractVersion": 1,
-	"name": "Table",
-	"description": "A table with named columns and an optional caption, such as a price list, a timetable or a comparison, with no heading or section of its own. Every cell keeps its column header, and a wide table scrolls sideways on a phone. A block: it goes inside a column, a grid cell or a component’s slot, or into a design that supplies the heading and spacing around it.",
+	"name": "Readable table block",
+	"description": "A table with comfortable cells, hairline rules between rows and a quiet header, with an optional caption, for a column, a sidebar or a design of its own. Compact tightens the cells for a narrow place. A wide table scrolls inside its own region rather than the page.",
 	"category": "content",
 	"tags": [
 		"table",
-		"data table",
-		"rows",
-		"columns",
-		"price list",
+		"block",
 		"timetable",
 		"schedule",
-		"comparison",
-		"specifications",
-		"block"
+		"data",
+		"rows and columns"
 	],
 	"icon": "table",
+	"insertAs": "element",
 	"properties": {
 		"caption": {
 			"type": "string",
@@ -31,36 +28,36 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_0",
+						"label": "Session"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
-					},
-					{
-						"id": "col_price",
-						"label": "Price",
+						"id": "col_1",
+						"label": "Length",
 						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_0": [
 								{
-									"text": "First item"
+									"text": "Initial assessment"
 								}
 							],
-							"col_when": [
+							"col_1": [
 								{
-									"text": "Mondays"
+									"text": "60 minutes"
 								}
 							],
-							"col_price": [
+							"col_2": [
 								{
-									"text": "$10"
+									"text": "In person"
 								}
 							]
 						}
@@ -68,19 +65,19 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_0": [
 								{
-									"text": "Second item"
+									"text": "Follow-up session"
 								}
 							],
-							"col_when": [
+							"col_1": [
 								{
-									"text": "Wednesdays"
+									"text": "45 minutes"
 								}
 							],
-							"col_price": [
+							"col_2": [
 								{
-									"text": "$20"
+									"text": "In person or online"
 								}
 							]
 						}
@@ -88,19 +85,19 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_0": [
 								{
-									"text": "Third item"
+									"text": "Exercise class"
 								}
 							],
-							"col_when": [
+							"col_1": [
 								{
-									"text": "Saturdays"
+									"text": "30 minutes"
 								}
 							],
-							"col_price": [
+							"col_2": [
 								{
-									"text": "$40"
+									"text": "Small group"
 								}
 							]
 						}
@@ -112,7 +109,7 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": true
 		}
 	},
 	"parts": {
@@ -184,7 +181,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Standard"
+					"label": "Comfortable"
 				},
 				"compact": {
 					"label": "Compact"
@@ -192,5 +189,91 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"examples": [
+		{
+			"description": "Opening hours for a salon",
+			"props": {
+				"caption": "Opening hours",
+				"table": {
+					"columns": [
+						{
+							"id": "col_0",
+							"label": "Day"
+						},
+						{
+							"id": "col_1",
+							"label": "Open"
+						},
+						{
+							"id": "col_2",
+							"label": "Closed"
+						}
+					],
+					"rows": [
+						{
+							"id": "row_1",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Monday to Friday"
+									}
+								],
+								"col_1": [
+									{
+										"text": "8:00"
+									}
+								],
+								"col_2": [
+									{
+										"text": "18:00"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_2",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Saturday"
+									}
+								],
+								"col_1": [
+									{
+										"text": "9:00"
+									}
+								],
+								"col_2": [
+									{
+										"text": "13:00"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_3",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Sunday"
+									}
+								],
+								"col_1": [
+									{
+										"text": "Closed"
+									}
+								],
+								"col_2": [
+									{
+										"text": ""
+									}
+								]
+							}
+						}
+					]
+				},
+				"rowHeaders": true
+			}
+		}
+	]
 }

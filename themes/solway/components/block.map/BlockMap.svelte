@@ -38,23 +38,42 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground; the card is a softly framed panel. */
 	:where(.map-block--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
 	}
 	:where(.map-block--tone-card) {
+		padding: var(--so-space-md);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-lg);
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface-alt);
 	}
 	:where(.map-block--tone-inverse) {
+		padding: var(--so-space-md);
+		border-radius: var(--so-radius-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	.map-block {
+		display: grid;
+		gap: var(--so-space-sm);
+		margin: 0;
+	}
+	.map-block__caption {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 	}
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
 	   placement's own layout would otherwise bring the box back. */

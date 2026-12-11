@@ -2,7 +2,7 @@
 	"componentId": "block.stat",
 	"contractVersion": 1,
 	"name": "Stat card",
-	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One large figure in the display face with an optional unit, a short label above it and a footnote for its source or date. On the page with no card; soft and dark tones set it on a ground. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "social-proof",
 	"tags": [
 		"stat",
@@ -20,24 +20,24 @@
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "0",
+			"default": "50",
 			"sampleDefault": true
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": ""
+			"default": "minutes"
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "What this figure measures",
+			"default": "A typical session",
 			"sampleDefault": true
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "Where the figure comes from, or when it was measured.",
+			"default": "Follow-up sessions can be shorter.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -221,5 +221,25 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A clinic: how long an assessment takes",
+			"props": {
+				"value": "45",
+				"unit": "minutes",
+				"label": "First assessment",
+				"footnote": "Includes time to talk through a plan."
+			}
+		},
+		{
+			"description": "A studio: class size",
+			"props": {
+				"value": "10",
+				"unit": "people",
+				"label": "Largest class",
+				"footnote": "Small groups, so everyone is seen."
+			}
+		}
+	]
 }

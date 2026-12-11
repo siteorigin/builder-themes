@@ -2,7 +2,7 @@
 	"componentId": "block.testimonial",
 	"contractVersion": 1,
 	"name": "Testimonial card",
-	"description": "One quote from a client with their name, what they had done and a portrait or their initials, plus an optional link to where the quote first appeared and a disclosure. Set as a card for a grid or as a large featured quote. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "One quote with who said it (a portrait or their initials, their name and what they had done), an optional link to where it first appeared and a disclosure. A white card with a hairline, or a larger featured quote on the page. Only a real quote from a real client, used with their permission, belongs here. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "social-proof",
 	"tags": [
 		"testimonial",
@@ -235,5 +235,17 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A real client quote, used with permission, in a grid",
+			"props": {
+				"quote": "Replace this with the client’s own words.",
+				"name": "Client name",
+				"role": "What they had done",
+				"initials": "CN",
+				"disclosure": ""
+			}
+		}
+	]
 }

@@ -177,5 +177,19 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "A guide to a first visit beside a callout about parking",
+			"variants": {
+				"divider": "line"
+			}
+		},
+		{
+			"description": "A longer article with a contact panel that stays in view",
+			"variants": {
+				"sticky": "pin-secondary"
+			}
+		}
+	]
 }

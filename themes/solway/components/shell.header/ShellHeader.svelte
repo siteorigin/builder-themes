@@ -1,9 +1,14 @@
 <script>
 	/**
-	 * Header, plain: an optional notice with its link, then the brand (the logo, the site name or both) leading home,
-	 * an optional link to the site's search page, the button that opens the phone menu, and the navigation: the site's
-	 * links, each link marked to show under the one above in the submenu of the nearest top-level link, and one
-	 * action. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Header, Solway's calm one: an optional notice with its link as a quiet band, then one row on an opaque ground: the
+	 * brand (the logo, the site name or both) leading home, the navigation (the site's links, each link marked to show
+	 * under the one above in a compact dropdown of the nearest top-level link), an optional link to the site's search
+	 * page, an optional telephone link (the practice's number, an icon alone on a narrow screen) and the one
+	 * appointment action.
+	 *
+	 * The action is not in the phone menu: it stays in the bar beside the menu button, so booking is one touch from
+	 * anywhere (and a long label takes a row of its own under the brand instead of crowding it). The menu holds the
+	 * links alone. Every target is 44px. The ground is solid and the header rests on a hairline, never a shadow.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -21,6 +26,7 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
@@ -34,6 +40,8 @@
 		ctaLabel = '',
 		ctaLink = null,
 		ctaStyle = 'primary',
+		phoneLabel = '',
+		phoneLink = null,
 		showSearch = false,
 		notice = '',
 		noticeLabel = '',
@@ -94,8 +102,12 @@
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
-	// Only a header with links or an action has a menu: a button that opens nothing is left out.
-	const hasMenu = $derived(groups.length > 0 || ctaShown);
+	// The telephone link needs a number to read and somewhere to go; a number with no link would be a dead end.
+	const phoneShown = $derived(has(phoneLabel) && !!phoneLink?.href);
+	// A long label is given a row of its own on a phone, so it never crowds the brand and the menu button.
+	const ctaLong = $derived(ctaShown && ctaLabel.trim().length > 18);
+	// Only a header with links has a menu: a button that opens nothing is left out. The action stays out in the bar.
+	const hasMenu = $derived(groups.length > 0);
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
@@ -345,9 +357,9 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', ctaLong && 'so-header--cta-long', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
-		<p class="so-header__notice">
+		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
 			{#if noticeLinked}
 				<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
@@ -365,15 +377,10 @@
 			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
-		{#if searchRoute}
-			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
-				<span lang={textLang('searchLink')}>{text().searchLink}</span>
-			</a>
-		{/if}
 		{#if hasMenu}
 			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
 			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
-				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span></summary>
+				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span class="so-header__toggle-label" lang={textLang('menu')}>{text().menu}</span></summary>
 			</details>
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
@@ -412,17 +419,28 @@
 						{/each}
 					</ul>
 				{/if}
-				{#if ctaShown}
-					<SoLink
-						data-so-text={so_text?.('ctaLabel')}
-						link={ctaLink}
-						appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
-						data-siteorigin-event={ctaLink.event}
-						onclick={chose}
-						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
-					>
-				{/if}
 			</nav>
+		{/if}
+		{#if searchRoute}
+			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
+				<SoIcon name="search" class="so-header__icon" />
+				<span class="so-header__search-label" lang={textLang('searchLink')}>{text().searchLink}</span>
+			</a>
+		{/if}
+		{#if phoneShown}
+			<SoLink link={phoneLink} appearance="plain" data-siteorigin-event={phoneLink.event} class={['so-header__phone', so_o?.phone]}>
+				<SoIcon name="phone" class="so-header__icon" />
+				<span data-so-text={so_text?.('phoneLabel')} class="so-header__phone-label">{phoneLabel}</span>
+			</SoLink>
+		{/if}
+		{#if ctaShown}
+			<SoLink
+				data-so-text={so_text?.('ctaLabel')}
+				link={ctaLink}
+				appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+				data-siteorigin-event={ctaLink.event}
+				class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
+			>
 		{/if}
 	</div>
 </header>
@@ -442,3 +460,453 @@
 		class={['so-header__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink
 	>
 {/snippet}
+
+<style>
+	/* The ground: opaque and calm, resting on a hairline (never a shadow). The Background setting picks which ground. */
+	.so-header {
+		--header-ink: var(--so-color-text);
+		--header-quiet: var(--so-color-muted);
+		--header-line: color-mix(in srgb, var(--so-color-border) 85%, transparent);
+		position: relative;
+		z-index: 30;
+		background: var(--so-color-background);
+		color: var(--header-ink);
+		border-block-end: 1px solid var(--header-line);
+	}
+	.so-header:where(.so-header--surface-surface) {
+		background: var(--so-color-surface);
+	}
+	.so-header:where(.so-header--surface-subtle) {
+		background: var(--so-color-surface-alt);
+	}
+	.so-header:where(.so-header--surface-inverse) {
+		--header-ink: var(--so-color-on-inverse);
+		--header-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
+		--header-line: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		background: var(--so-color-inverse);
+	}
+	/* Pinned just far enough above the window's top edge that the notice scrolls away and the row stays. */
+	.so-header:where(.so-header--sticky) {
+		position: sticky;
+		top: calc(0px - var(--so-header-notice, 0px));
+	}
+
+	/* The notice: a quiet tinted band, not a coloured alarm. */
+	.so-header__notice {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		column-gap: var(--so-space-sm);
+		padding: 0 var(--so-container-gutter);
+		background: color-mix(in srgb, var(--so-color-brand) 8%, var(--so-color-surface-alt));
+		color: var(--so-color-text);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
+	:where(.so-header--surface-subtle) .so-header__notice {
+		background: color-mix(in srgb, var(--so-color-brand) 12%, var(--so-color-surface-alt));
+	}
+	:where(.so-header--surface-inverse) .so-header__notice {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
+	:where(.so-header__notice) :global(.so-header__notice-link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--so-surface-ink, var(--so-color-brand-strong));
+		font-weight: var(--so-text-button-weight);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	/* The row. On a phone: the brand, then the phone link, the action and the menu button, the menu's links dropping
+	   under them when it is open. From tablet up: the brand, the links, then the search, the phone and the action. */
+	.so-header__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--so-space-sm);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		min-height: 4rem;
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	/* Whatever the Builder adds to the row (the light and dark switch, a cart) sits just after the brand's end. */
+	:where(.so-header__inner) > :where(*) {
+		order: 2;
+	}
+
+	.so-header__brand {
+		order: 1;
+		display: inline-flex;
+		align-items: center;
+		gap: var(--so-space-sm);
+		min-height: 44px;
+		margin-inline-end: auto;
+		/* On a phone the name may wrap to a second line, so the action and the menu button always fit beside it. */
+		flex: 1 1 7rem;
+		min-width: 0;
+		color: inherit;
+		text-decoration: none;
+	}
+	.so-header__name {
+		font-family: var(--so-font-display);
+		font-size: calc(var(--so-text-body-size) * 1.15);
+		line-height: 1.2;
+		font-weight: var(--so-text-button-weight);
+		overflow-wrap: anywhere;
+	}
+	:where(.so-header__brand) :global(.so-header__logo) {
+		display: block;
+		inline-size: auto;
+		max-inline-size: 12rem;
+		block-size: 2.25rem;
+		object-fit: contain;
+		object-position: start;
+	}
+	:where(.so-header__brand--small) :global(.so-header__logo) {
+		block-size: 1.75rem;
+	}
+	:where(.so-header__brand--large) :global(.so-header__logo) {
+		block-size: 3rem;
+	}
+
+	/* The phone link and the search link: quiet, a fingertip square on a phone, their words showing from a wide screen. */
+	.so-header__search,
+	:where(.so-header__inner) :global(.so-header__phone) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--so-space-xs);
+		min-width: 44px;
+		min-height: 44px;
+		color: inherit;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-h3-weight);
+		text-decoration: none;
+	}
+	.so-header__search {
+		order: 2;
+	}
+	:where(.so-header__inner) :global(.so-header__phone) {
+		order: 2;
+		font-variant-numeric: tabular-nums;
+	}
+	.so-header__search-label,
+	.so-header__phone-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	:where(.so-header__inner) :global(.so-header__icon) {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+	@media (hover: hover) {
+		.so-header__search:where(:hover),
+		:where(.so-header__inner) :global(.so-header__phone):where(:hover) {
+			color: var(--so-surface-ink, var(--so-color-brand));
+		}
+	}
+	.so-header__search:where([aria-current='page']) {
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+
+	/* The action: compact, one filled button. */
+	:where(.so-header__inner) :global(.so-header__cta) {
+		order: 3;
+		min-height: 44px;
+		padding: 0.5em 1.05em;
+		font-size: var(--so-text-small-size);
+		white-space: nowrap;
+	}
+	/* A long label takes a row of its own on a phone, just under the brand row. */
+	:where(.so-header--cta-long) :global(.so-header__cta) {
+		order: 4;
+		flex: 1 0 100%;
+		margin-block-end: var(--so-space-sm);
+		white-space: normal;
+	}
+
+	/* The menu button: a fingertip square with three bars, its word (read aloud) not drawn, the browser's marker gone. */
+	.so-header__menu {
+		order: 3;
+		display: block;
+	}
+	.so-header__toggle {
+		display: grid;
+		place-items: center;
+		inline-size: 44px;
+		block-size: 44px;
+		padding: 0;
+		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		border-radius: var(--so-radius-button);
+		color: inherit;
+		list-style: none;
+		cursor: pointer;
+	}
+	.so-header__toggle::-webkit-details-marker {
+		display: none;
+	}
+	.so-header__toggle::before {
+		content: '';
+		inline-size: 1.1rem;
+		block-size: 0.8rem;
+		background:
+			linear-gradient(currentColor, currentColor) 0 0 / 100% 2px no-repeat,
+			linear-gradient(currentColor, currentColor) 0 50% / 100% 2px no-repeat,
+			linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+	}
+	.so-header__toggle:where(.so-header__menu[open] > *) {
+		background: color-mix(in srgb, currentColor 10%, transparent);
+	}
+	.so-header__toggle-label {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	/* A phone's navigation: folded away until the menu is open, then a full row of plain stacked links. */
+	.so-header__nav {
+		order: 9;
+		flex: 1 0 100%;
+		max-height: calc(100dvh - 7rem);
+		overflow-y: auto;
+		padding-block: var(--so-space-xs) var(--so-space-md);
+	}
+	.so-header__list {
+		display: flex;
+		flex-direction: column;
+	}
+	.so-header__item {
+		position: relative;
+	}
+	.so-header__item:where(.so-header__list > .so-header__item + .so-header__item) {
+		border-block-start: 1px solid var(--header-line);
+	}
+	.so-header__group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+	}
+	:where(.so-header__item) :global(.so-header__link) {
+		display: flex;
+		align-items: center;
+		flex: 1 1 auto;
+		min-height: 48px;
+		color: inherit;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-h3-weight);
+		text-decoration: none;
+	}
+	/* The current page: bold and underlined, so it never rests on colour alone. */
+	:where(.so-header__item--current) > :global(.so-header__link) {
+		color: var(--so-surface-ink, var(--so-color-brand-strong));
+		font-weight: var(--so-text-button-weight);
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.35em;
+	}
+	@media (hover: hover) {
+		:where(.so-header__item) :global(.so-header__link):where(:hover) {
+			color: var(--so-surface-ink, var(--so-color-brand));
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.35em;
+		}
+	}
+
+	/* A link's dropdown button: a chevron in a fingertip square, its words (read aloud) not drawn. */
+	.so-header__sub-toggle {
+		position: relative;
+		flex: none;
+		inline-size: 44px;
+		block-size: 44px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font-size: 0;
+		cursor: pointer;
+	}
+	.so-header__sub-toggle::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		margin: auto;
+		inline-size: 1rem;
+		block-size: 1rem;
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	:where(.so-header__sub-toggle[aria-expanded='true'])::after {
+		rotate: 180deg;
+	}
+	/* On a phone the dropdown is the same list, indented beneath its link. */
+	.so-header__sub {
+		flex: 1 0 100%;
+		padding-inline-start: var(--so-space-md);
+		padding-block-end: var(--so-space-xs);
+	}
+	.so-header__sub:where([hidden]) {
+		display: none;
+	}
+	:where(.so-header__sub .so-header__item) :global(.so-header__link) {
+		min-height: 44px;
+		color: var(--header-quiet);
+	}
+
+	@media (max-width: 767.98px) {
+		/* With the menu shut, its links are not in the row at all. */
+		.so-header__nav:where(.so-header__inner:has(> .so-header__menu:not([open])) > *) {
+			display: none;
+		}
+		/* The phone's row is the brand and what stays in it: the phone link, then the action, then the menu button. */
+		.so-header__search {
+			order: 2;
+		}
+		:where(.so-header__inner) :global(.so-header__cta) {
+			order: 3;
+			padding-inline: 0.85em;
+		}
+		.so-header__menu {
+			order: 4;
+		}
+		/* A long label: the menu button comes up beside the brand and the action drops to a row of its own. */
+		.so-header__menu:where(.so-header--cta-long .so-header__menu) {
+			order: 3;
+		}
+	}
+
+	/* The narrowest phones keep the bar to the brand, the action and the menu: the number is in the page and the footer. */
+	@media (max-width: 479.98px) {
+		:where(.so-header__inner) :global(.so-header__phone) {
+			display: none;
+		}
+	}
+
+	/* A tablet's row is full with the links and the action: the number waits for a wider screen. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.so-header__inner) :global(.so-header__phone) {
+			display: none;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.so-header__inner {
+			flex-wrap: nowrap;
+			min-height: 4.5rem;
+			column-gap: var(--so-space-sm);
+		}
+		.so-header__brand {
+			flex: none;
+			margin-inline-end: var(--so-space-md);
+		}
+		/* From tablet up the menu button is gone and the links sit in the row. */
+		.so-header__menu {
+			display: none;
+		}
+		.so-header__nav {
+			display: block;
+			order: 1;
+			flex: 1 1 auto;
+			min-width: 0;
+			max-height: none;
+			overflow: visible;
+			padding-block: 0;
+		}
+		.so-header__list {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			column-gap: var(--so-space-xs);
+		}
+		.so-header__item:where(.so-header__list > .so-header__item + .so-header__item) {
+			border-block-start: 0;
+		}
+		.so-header__group {
+			flex-wrap: nowrap;
+		}
+		:where(.so-header__item) :global(.so-header__link) {
+			flex: none;
+			min-height: 44px;
+			padding-inline: 0.6em;
+			border-radius: var(--so-radius-sm);
+		}
+		.so-header__sub-toggle {
+			inline-size: 28px;
+			margin-inline-start: -0.5rem;
+		}
+		/* The dropdown is a compact surface under its link. It is the one thing in the header that lifts. */
+		.so-header__sub {
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline-start: 0;
+			z-index: 40;
+			min-width: 14rem;
+			padding: var(--so-space-xs);
+			border: 1px solid var(--header-line);
+			border-radius: var(--so-radius-md);
+			background: var(--so-color-surface);
+			color: var(--so-color-text);
+			box-shadow: var(--so-shadow-md);
+		}
+		:where(.so-header--surface-inverse) .so-header__sub {
+			background: var(--so-color-inverse);
+			color: var(--so-color-on-inverse);
+		}
+		:where(.so-header__sub .so-header__item) :global(.so-header__link) {
+			padding-inline: var(--so-space-sm);
+			color: inherit;
+		}
+		@media (hover: hover) {
+			:where(.so-header__sub .so-header__item) :global(.so-header__link):where(:hover) {
+				background: color-mix(in srgb, var(--so-color-brand) 8%, transparent);
+				text-decoration: none;
+			}
+		}
+		/* A long label stays in the row, in two short lines, rather than pushing the links out of it. */
+		:where(.so-header--cta-long) :global(.so-header__cta) {
+			flex: 0 1 auto;
+			max-inline-size: 14rem;
+			margin-block-end: 0;
+			line-height: 1.25;
+			white-space: normal;
+		}
+	}
+
+	/* A wide screen has the room for the words beside the search and phone icons. */
+	@media (min-width: 1100px) {
+		.so-header__phone-label,
+		.so-header__search-label {
+			position: static;
+			width: auto;
+			height: auto;
+			overflow: visible;
+			clip-path: none;
+		}
+		:where(.so-header__inner) :global(.so-header__phone),
+		.so-header__search {
+			padding-inline: var(--so-space-xs);
+		}
+		.so-header__inner {
+			column-gap: var(--so-space-md);
+		}
+	}
+</style>

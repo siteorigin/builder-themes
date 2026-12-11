@@ -1,52 +1,53 @@
 {
 	"componentId": "logos.strip",
 	"contractVersion": 1,
-	"name": "Logo strip",
-	"description": "The names or logos of clients, partners or stockists under a short label, still or moving past as a slow ticker. Logos without an image show the name as a wordmark.",
+	"name": "Memberships and affiliations",
+	"description": "The marks of the professional bodies and associations a practice belongs to, as the owner supplies them: a short label and a still row of logos, or each name as a quiet wordmark where there is no picture. The label sits above the row or, on a wide screen, beside it. With nothing to show the section renders nothing at all. Only for marks the owner is entitled to show.",
 	"category": "social-proof",
 	"tags": [
+		"memberships",
+		"affiliations",
 		"logos",
-		"clients",
-		"partners",
-		"brands",
-		"trusted by",
-		"press",
-		"stockists",
-		"ticker",
-		"marquee"
+		"associations",
+		"professional bodies",
+		"accreditation",
+		"strip",
+		"marks"
 	],
 	"icon": "gallery-horizontal",
 	"properties": {
 		"heading": {
 			"type": "string",
-			"label": "Heading",
-			"default": "Names we work with",
+			"label": "Label",
+			"default": "Memberships and affiliations",
 			"sampleDefault": true
 		},
 		"logos": {
 			"type": "list",
-			"label": "Logos",
-			"itemLabel": "Logo",
+			"label": "Marks",
+			"itemLabel": "Mark",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Company",
-					"sampleDefault": true
+					"default": "Membership name",
+					"sampleDefault": true,
+					"description": "Shown as a wordmark when there is no logo, and read out as the logo’s description."
 				},
 				"logo": {
 					"type": "image",
-					"label": "Logo image",
+					"label": "Logo",
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "The body’s own logo, used only where the owner is entitled to show it."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First logo",
+					"name": "Membership name",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -54,7 +55,7 @@
 				},
 				{
 					"id": "item-2",
-					"name": "Second logo",
+					"name": "Membership name",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -62,23 +63,7 @@
 				},
 				{
 					"id": "item-3",
-					"name": "Third logo",
-					"logo": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"name": "Fourth logo",
-					"logo": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"name": "Fifth logo",
+					"name": "Membership name",
 					"logo": {
 						"assetId": null,
 						"alt": ""
@@ -86,42 +71,14 @@
 				}
 			],
 			"max": 12,
+			"min": 0,
 			"titleField": "name",
 			"sampleDefault": true
-		},
-		"speed": {
-			"type": "enum",
-			"label": "Ticker speed",
-			"default": "standard",
-			"options": [
-				{
-					"value": "slow",
-					"label": "Slow"
-				},
-				{
-					"value": "standard",
-					"label": "Standard"
-				}
-			]
-		},
-		"direction": {
-			"type": "enum",
-			"label": "Ticker direction",
-			"default": "start",
-			"options": [
-				{
-					"value": "start",
-					"label": "Toward the start"
-				},
-				{
-					"value": "end",
-					"label": "Toward the end"
-				}
-			]
 		}
 	},
 	"copyFields": [
 		"heading",
+		"logos.name",
 		"logos.logo"
 	],
 	"outline": {
@@ -136,12 +93,18 @@
 					"tag": "p",
 					"text": {
 						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
 					}
 				},
 				{
 					"kind": "element",
 					"id": "row",
 					"tag": "ul",
+					"when": {
+						"$prop": "logos"
+					},
 					"children": [
 						{
 							"kind": "repeat",
@@ -160,8 +123,8 @@
 											"text": {
 												"$item": "name"
 											},
-											"unless": {
-												"$item": "logo"
+											"when": {
+												"$item": "name"
 											}
 										}
 									]
@@ -193,17 +156,16 @@
 		},
 		"heading": {
 			"nodeId": "heading",
-			"label": "Heading",
+			"label": "Label",
 			"styleControls": [
 				"textStyle",
 				"color",
-				"textAlign",
 				"maxWidth"
 			]
 		},
 		"row": {
 			"nodeId": "row",
-			"label": "Logo row",
+			"label": "Row",
 			"styleControls": [
 				"gap",
 				"justify"
@@ -252,12 +214,28 @@
 			"default": "wrap",
 			"options": {
 				"wrap": {
-					"label": "Wrapping row"
+					"label": "Label above the row"
 				},
-				"ticker": {
-					"label": "Ticker"
+				"inline": {
+					"label": "Label beside the row"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The associations of a dental practice",
+			"props": {
+				"heading": "We belong to",
+				"logos": [
+					{
+						"name": "A national dental association"
+					},
+					{
+						"name": "A local practice network"
+					}
+				]
+			}
+		}
+	]
 }

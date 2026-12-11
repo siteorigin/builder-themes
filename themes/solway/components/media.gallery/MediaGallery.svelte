@@ -1,7 +1,8 @@
 <script>
 	/**
-	 * Gallery, plain: an eyebrow, a heading and supporting copy, then a list of pictures, each with an optional caption.
-	 * It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * A quiet gallery: every picture on one ratio, in a grid of four across from desktop, three on a tablet and two on
+	 * a phone, each with its caption beneath in small text. The tight layout is a square, closely set contact sheet for
+	 * pictures that speak for themselves. Captions are the picture's own description, never decoration.
 	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
@@ -20,6 +21,7 @@
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -35,13 +37,13 @@
 </script>
 
 <section
-	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
+	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['gallery__inner', so_o?.container]}>
+	<div class={['gallery__inner', 'so-container', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['gallery__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['gallery__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -72,12 +74,12 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.gallery) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
+	}
+	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
 	:where(.gallery--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -89,5 +91,100 @@
 	:where(.gallery--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	.gallery {
+		padding-block: var(--so-space-section);
+	}
+
+	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.gallery__intro {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.gallery__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.gallery__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.gallery__lead {
+		max-width: 34em;
+		color: var(--sx-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.gallery__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-md);
+	}
+	.gallery__item {
+		min-width: 0;
+	}
+	.gallery__figure {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xs);
+		align-content: start;
+	}
+	:where(.gallery__figure) :global(.gallery__image) {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+		background-color: var(--sx-panel);
+	}
+	.gallery__caption {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+
+	/* Tight: square, closely set, the corners a little tighter. */
+	:where(.gallery--layout-tight) .gallery__grid {
+		gap: var(--so-space-xs);
+	}
+	:where(.gallery--layout-tight) :global(.gallery__image) {
+		aspect-ratio: 1;
+		border-radius: var(--so-radius-sm);
+	}
+
+	@media (min-width: 768px) {
+		.gallery__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--so-space-lg);
+		}
+		:where(.gallery--layout-tight) .gallery__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: var(--so-space-xs);
+		}
+	}
+	@media (min-width: 1024px) {
+		.gallery__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		:where(.gallery--layout-tight) .gallery__grid {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
 	}
 </style>

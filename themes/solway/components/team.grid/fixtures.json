@@ -1,8 +1,263 @@
 {
-	"long-copy": {
+	"four-people": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"eyebrow": "Our team",
+			"lead": "A small team, so you will usually see the same face.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:dental-2",
+						"alt": "A smiling dentist with a short grey beard"
+					},
+					"name": "Dr Kiran Shah",
+					"role": "Visiting dentist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"three-people": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-people": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"with-credentials": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"with-links": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/alex"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/alex"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/alex"
+					}
+				}
+			]
+		}
+	},
+	"no-portraits": {
+		"props": {
 			"people": [
 				{
 					"id": "item-1",
@@ -10,9 +265,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"role": "Their role",
-					"bio": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -24,9 +280,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -38,9 +295,61 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"some-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -52,9 +361,179 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Fourth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the fourth person.",
+					"name": "Dr Kiran Shah",
+					"role": "Visiting dentist",
+					"bio": "",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"names-only": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "",
+					"bio": "",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "",
+					"bio": "",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "",
+					"bio": "",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A long heading that introduces the whole team and the way they work, to see how it wraps",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Dr Alexandra Wilhelmina Fotheringham-Morgan",
+					"role": "Consultant musculoskeletal physiotherapist and clinic lead",
+					"bio": "A longer biography that runs to several sentences, to show how the card holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should.\nA second paragraph follows it.",
+					"credentials": "A long line of credentials the owner supplies, which runs on to a second line in a narrow column.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/alex"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan 1",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid 2",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
+					},
+					"name": "Jo Hartley 3",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:dental-2",
+						"alt": "A smiling dentist with a short grey beard"
+					},
+					"name": "Dr Kiran Shah 4",
+					"role": "Visiting dentist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -63,12 +542,13 @@
 				{
 					"id": "item-5",
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
 					},
-					"name": "Fifth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the fifth person.",
+					"name": "Alex Morgan 5",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -77,12 +557,13 @@
 				{
 					"id": "item-6",
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
 					},
-					"name": "Sixth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the sixth person.",
+					"name": "Sam Reid 6",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -91,12 +572,13 @@
 				{
 					"id": "item-7",
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
 					},
-					"name": "Seventh person",
-					"role": "Their role",
-					"bio": "A sentence or two about the seventh person.",
+					"name": "Jo Hartley 7",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,12 +587,73 @@
 				{
 					"id": "item-8",
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:dental-2",
+						"alt": "A smiling dentist with a short grey beard"
 					},
-					"name": "Eighth person",
-					"role": "Their role",
-					"bio": "A sentence or two about the eighth person.",
+					"name": "Dr Kiran Shah 8",
+					"role": "Visiting dentist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan 9",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid 10",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"portrait": {
+						"assetId": "@media:physio-3",
+						"alt": "Jo, the practice manager, in a bright corridor"
+					},
+					"name": "Jo Hartley 11",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"portrait": {
+						"assetId": "@media:dental-2",
+						"alt": "A smiling dentist with a short grey beard"
+					},
+					"name": "Dr Kiran Shah 12",
+					"role": "Visiting dentist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -119,55 +662,153 @@
 			]
 		}
 	},
-	"one-item": {
+	"profile": {
+		"variants": {
+			"layout": "profile"
+		},
 		"props": {
+			"heading": "Meet your practitioner",
 			"people": [
 				{
 					"id": "item-1",
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
-		}
-	},
-	"profile-links": {
-		"props": {
-			"people": [
-				{
-					"id": "item-1",
-					"portrait": {
-						"assetId": null,
-						"alt": ""
-					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "Alex has worked with people of all ages for many years, and is happiest when a plan is simple enough to fit into a normal week.\nAppointments are unhurried: the first is an hour, and there is always time to ask questions.",
+					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/first-person"
+						"target": "https://example.com/team/alex"
+					}
+				}
+			]
+		}
+	},
+	"profile-no-portrait": {
+		"variants": {
+			"layout": "profile"
+		},
+		"props": {
+			"heading": "Meet your practitioner",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "Credentials the owner supplies.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"profile-two": {
+		"variants": {
+			"layout": "profile"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
 					"portrait": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
 					},
-					"name": "Second person",
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"profile-name-only": {
+		"variants": {
+			"layout": "profile"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
 					"role": "",
 					"bio": "",
+					"credentials": "",
 					"link": {
-						"type": "url",
-						"target": "https://example.com/second-person"
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -176,9 +817,102 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:physio-2",
+						"alt": "Sam, a physiotherapist, beside a clinic window"
+					},
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "A few sentences about this person and how they work.",
+					"credentials": "Credentials the owner supplies.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "الأشخاص الذين ستقابلهم",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex, a physiotherapist, in a bright treatment room"
+					},
+					"name": "أليكس مورغان",
+					"role": "أخصائي علاج طبيعي",
+					"bio": "يعمل أليكس مع كل شخص على حدة.",
+					"credentials": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "سام ريد",
+					"role": "أخصائي علاج طبيعي",
+					"bio": "يشرح سام الأمور بالرسم.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""

@@ -37,9 +37,13 @@
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

@@ -54,11 +54,15 @@
 	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['product-grid__inner', so_o?.container]}>
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+	<div class={['product-grid__inner', 'so-container', so_o?.container]}>
+		{#if has(heading) || has(lead)}
+			<div class="product-grid__intro">
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
 		{#if slot_filters && grid.canSort}{@render slot_filters()}{/if}
 		<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if grid.products.length}
@@ -97,12 +101,12 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
+	:where(.product-grid) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
+	}
 	:where(.product-grid--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -114,5 +118,78 @@
 	:where(.product-grid--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	.product-grid {
+		padding-block: var(--so-space-section);
+	}
+
+	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.product-grid__intro {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.product-grid__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.product-grid__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.product-grid__lead {
+		max-width: 34em;
+		color: var(--sx-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.product-grid__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-xl) var(--so-space-md);
+	}
+	@media (min-width: 768px) {
+		.product-grid__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--so-space-xl) var(--so-space-lg);
+		}
+		:where(.product-grid--layout-two-columns) .product-grid__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.product-grid--layout-four-columns) .product-grid__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	.product-grid__more {
+		justify-self: center;
+		min-height: 2.75rem;
+		margin-block-start: var(--so-space-xl);
+	}
+	.product-grid__inner {
+		display: grid;
+	}
+	.product-grid__status {
+		margin-block-start: var(--so-space-md);
+		text-align: center;
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
 	}
 </style>

@@ -1,19 +1,19 @@
 <script>
 	/**
-	 * Stats, plain: an eyebrow, a heading and supporting copy, then a list of figures, each a label, a value with an
-	 * optional unit and an optional line of context, and a note on where the figures come from. Its layout (four or
-	 * three across, or the heading beside the figures) is a modifier class for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Practical figures: a few numbers a visitor can use (how long a first appointment lasts, how much notice a change
+	 * needs), each set large in the display face with a unit, what it measures and an optional line of context. For
+	 * figures the owner can stand behind; there is no default count of clients, years or results. A note says where the
+	 * figures come from.
 	 */
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A few figures worth knowing',
+		eyebrow = '',
+		heading = 'The practical details',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'A short note, such as where these figures come from or what they leave out.',
+		note = 'Illustrative figures: replace them with your own.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -47,7 +47,7 @@
 						{#each items as item (item.id)}
 							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-								<dd>
+								<dd class="stats__reading">
 									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
 									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
 								</dd>
@@ -63,42 +63,169 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.stats--tone-default) {
-		background-color: var(--so-color-background);
+/* The section: Solway's section rhythm on a quiet ground; a minimum height set on it leaves room, the content sits in the middle. */
+	.stats {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
+		align-content: center;
 	}
-	:where(.stats--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.stats:where(.stats--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.stats--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.stats:where(.stats--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Container's split, in the split layout: how many of twelve columns the heading takes beside the figures and note.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
-	:where(.stats__inner) {
+	.stats__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+/* The introduction: a sentence-case eyebrow on the heading, a lead a step away. */
+	.stats__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+	}
+	.stats__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.stats--tone-inverse) .stats__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.stats__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.stats__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		max-width: 34em;
+		margin-block-start: var(--so-space-xs);
+		color: var(--so-color-muted);
+	}
+	:where(.stats--tone-inverse) .stats__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
+
+	.stats__inner {
 		--stats-split: 4;
 	}
+	.stats__body {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		min-width: 0;
+	}
+
+	/* The figures: the number on top, set large with its unit on the same baseline, what it measures beneath, each
+	   figure ruled off from the one before it. Two across on a phone, in one row from tablet up. */
+	.stats__grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--so-space-lg);
+		row-gap: var(--so-space-xl);
+	}
+	.stats__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		min-width: 0;
+	}
+	.stats__reading {
+		order: -1;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--so-space-xs);
+		margin: 0;
+	}
+	.stats__value {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+		text-transform: var(--so-text-stat-transform, none);
+		font-variant-numeric: tabular-nums;
+	}
+	.stats__unit {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	.stats__label {
+		margin: 0;
+	}
+	.stats__context {
+		margin: 0;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	.stats__note {
+		max-width: 40rem;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.stats--tone-inverse) :is(.stats__unit, .stats__context, .stats__note) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+	}
 	@media (min-width: 768px) {
-		:where(.stats--layout-split .stats__inner) {
-			display: flex;
+		.stats__grid {
+			grid-auto-flow: column;
+			grid-template-columns: none;
+			grid-auto-columns: minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
 		}
-		:where(.stats--layout-split .stats__inner > .stats__intro) {
-			flex: var(--stats-split) 1 0;
+		:where(.stats--layout-three-columns) .stats__grid {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-auto-columns: auto;
+		}
+	}
+
+	/* The Split layout: from desktop the heading is a rail and the figures sit beside it, two across. */
+	@media (min-width: 1024px) {
+		:where(.stats--layout-split) .stats__inner {
+			flex-direction: row;
+			gap: var(--so-grid-gutter);
+		}
+		:where(.stats--layout-split) .stats__intro {
+			flex: 0 0 calc((100% - var(--so-grid-gutter)) * var(--stats-split) / 12);
 			min-width: 0;
 		}
-		:where(.stats--layout-split .stats__inner > .stats__body) {
-			flex: calc(12 - var(--stats-split)) 1 0;
-			min-width: 0;
+		:where(.stats--layout-split) .stats__body {
+			flex: 1 1 0;
+			padding-inline-start: var(--so-space-xl);
+		}
+		:where(.stats--layout-split) .stats__grid {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-auto-columns: auto;
 		}
 	}
 </style>

@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Callout box, plain: an icon, an optional eyebrow, a heading, a sentence or two and an optional button, set apart
-	 * as one note. Its tone is a modifier class for the theme to design, and it has nothing around it for the column,
-	 * slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Callout box, Solway's note: a small icon in a tinted circle, an optional eyebrow, a heading, a sentence or two and an
+	 * optional button, set apart as one card with a hairline. It has nothing around it for the column, slot or design it
+	 * is placed in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -49,22 +48,77 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.callout--tone-default) {
-		background-color: var(--so-color-background);
+	/* The card: white on the page with a hairline and no shadow (the appointment panel is the one lifted surface), soft as a
+	   tint, dark as the site's dark ground. */
+	.callout {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		padding: var(--so-space-lg);
+		border: 1px solid color-mix(in srgb, var(--so-color-border) 85%, transparent);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.callout--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.callout:where(.callout--tone-muted) {
+		border-color: transparent;
+		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
 	}
-	:where(.callout--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.callout:where(.callout--tone-inverse) {
+		border-color: transparent;
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.callout__icon {
+		flex: none;
+	}
+	:where(.callout) > :global(.callout__icon) {
+		box-sizing: content-box;
+		width: 1.25rem;
+		height: 1.25rem;
+		padding: 0.6rem;
+		border-radius: var(--so-radius-pill);
+		background: color-mix(in srgb, var(--so-color-brand) 11%, transparent);
+		color: var(--so-color-brand);
+	}
+	:where(.callout--tone-inverse) > :global(.callout__icon) {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 14%, transparent);
+		color: var(--so-color-accent);
+	}
+	.callout__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.callout--tone-inverse) .callout__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.callout__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.callout__heading {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.callout__text {
+		color: var(--so-color-muted);
+	}
+	:where(.callout--tone-inverse) .callout__text {
+		color: color-mix(in srgb, currentColor 86%, transparent);
+	}
+	:where(.callout__content) :global(.callout__action) {
+		margin-block-start: var(--so-space-sm);
 	}
 </style>

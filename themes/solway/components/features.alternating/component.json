@@ -1,34 +1,30 @@
 {
 	"componentId": "features.alternating",
 	"contractVersion": 1,
-	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text with a large picture, each row saying which side its picture takes.",
+	"name": "Services with photographs",
+	"description": "A service paired with a human photograph, the sides taking turns down the page. Each row has a name and what it is, practical details (who it suits, how long, what format) and one action. A row without a picture keeps a reading column of its own. Use for the two to four services that deserve a closer look.",
 	"category": "content",
 	"tags": [
-		"features",
-		"alternating",
-		"zigzag",
-		"tour",
 		"services",
-		"image",
-		"photo",
-		"rows",
-		"how it works",
-		"split"
+		"photographs",
+		"alternating",
+		"treatments",
+		"classes",
+		"what we do",
+		"features",
+		"rows"
 	],
 	"icon": "arrow-left-right",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"group": "Text",
+			"default": "What a visit involves",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,21 +57,25 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Two of the ways we work with people, and what each one is like in the room.",
 			"multiline": true,
-			"group": "Text",
 			"sampleDefault": true
+		},
+		"suitsLabel": {
+			"type": "string",
+			"label": "Label for who it suits",
+			"default": "Who it suits",
+			"description": "The small label before each row’s “who it suits” line. Reword it for the site’s own voice, or in another language."
 		},
 		"items": {
 			"type": "list",
-			"label": "Rows",
-			"itemLabel": "Row",
+			"label": "Services",
+			"itemLabel": "Service",
 			"fields": {
 				"eyebrow": {
 					"type": "string",
@@ -84,16 +84,34 @@
 				},
 				"title": {
 					"type": "string",
-					"label": "Title",
-					"default": "Feature",
-					"required": true,
+					"label": "Name",
+					"default": "Service",
 					"sampleDefault": true
 				},
 				"text": {
 					"type": "string",
-					"label": "Text",
-					"default": "Say what this is and why it matters, in two or three sentences.",
+					"label": "What it is",
+					"default": "Say plainly what this involves and what it is like, in two or three sentences.",
 					"multiline": true,
+					"sampleDefault": true
+				},
+				"suits": {
+					"type": "string",
+					"label": "Who it suits",
+					"default": "Who this is for, in a sentence.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"duration": {
+					"type": "string",
+					"label": "Length",
+					"default": "45 minutes",
+					"sampleDefault": true
+				},
+				"format": {
+					"type": "string",
+					"label": "Format",
+					"default": "In person",
 					"sampleDefault": true
 				},
 				"image": {
@@ -102,7 +120,8 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A photograph of the room, the session or the person who leads it. Without one the row keeps to a reading column."
 				},
 				"side": {
 					"type": "enum",
@@ -111,14 +130,13 @@
 					"options": [
 						{
 							"value": "end",
-							"label": "After the text"
+							"label": "Picture after the text"
 						},
 						{
 							"value": "start",
-							"label": "Before the text"
+							"label": "Picture before the text"
 						}
-					],
-					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+					]
 				},
 				"linkLabel": {
 					"type": "string",
@@ -137,9 +155,12 @@
 			"default": [
 				{
 					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "First row",
-					"text": "A sentence or two about the first row.",
+					"eyebrow": "Treatment",
+					"title": "Hands-on treatment",
+					"text": "Gentle, practical work on the area that is troubling you, with a clear explanation of what we are doing and why. You are always welcome to ask us to slow down or stop.",
+					"suits": "Anyone with stiffness, soreness or a strain that has not settled.",
+					"duration": "30 minutes",
+					"format": "In person",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -153,9 +174,12 @@
 				},
 				{
 					"id": "item-2",
-					"eyebrow": "Short label",
-					"title": "Second row",
-					"text": "A sentence or two about the second row.",
+					"eyebrow": "Guidance",
+					"title": "Exercise you can do at home",
+					"text": "A short, realistic set of exercises, shown in the room and written down for you. We adjust it at each visit so it keeps fitting your week.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -166,27 +190,11 @@
 						"type": "none",
 						"target": ""
 					}
-				},
-				{
-					"id": "item-3",
-					"eyebrow": "Short label",
-					"title": "Third row",
-					"text": "A sentence or two about the third row.",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"side": "end",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
 				}
 			],
 			"max": 6,
-			"titleField": "title",
 			"min": 1,
+			"titleField": "title",
 			"sampleDefault": true
 		}
 	},
@@ -197,6 +205,9 @@
 		"items.eyebrow",
 		"items.title",
 		"items.text",
+		"items.suits",
+		"items.duration",
+		"items.format",
 		"items.image",
 		"items.linkLabel"
 	],
@@ -211,6 +222,9 @@
 					"id": "eyebrow",
 					"tag": "p",
 					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
 						"$prop": "eyebrow"
 					}
 				},
@@ -233,12 +247,18 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
 					}
 				},
 				{
 					"kind": "element",
 					"id": "rows",
 					"tag": "ul",
+					"when": {
+						"$prop": "items"
+					},
 					"children": [
 						{
 							"kind": "repeat",
@@ -247,47 +267,108 @@
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-row",
+									"id": "row",
 									"tag": "li",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-eyebrow",
-											"tag": "p",
-											"text": {
-												"$item": "eyebrow"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "rowTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "rowText",
-											"tag": "p",
-											"text": {
-												"$item": "text"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-link",
-											"link": {
-												"$item": "link"
-											},
-											"label": {
-												"$item": "linkLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "linkLabel"
-											}
+											"kind": "element",
+											"id": "rowCopy",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-eyebrow",
+													"tag": "p",
+													"text": {
+														"$item": "eyebrow"
+													},
+													"when": {
+														"$item": "eyebrow"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "rowTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "rowText",
+													"tag": "p",
+													"text": {
+														"$item": "text"
+													},
+													"when": {
+														"$item": "text"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-suits",
+													"tag": "p",
+													"when": {
+														"$item": "suits"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-suits-label",
+															"tag": "span",
+															"text": {
+																"$prop": "suitsLabel"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "md-suits-text",
+															"tag": "span",
+															"text": {
+																"$item": "suits"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "md-duration",
+													"tag": "span",
+													"text": {
+														"$item": "duration"
+													},
+													"when": {
+														"$item": "duration"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-format",
+													"tag": "span",
+													"text": {
+														"$item": "format"
+													},
+													"when": {
+														"$item": "format"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -352,8 +433,8 @@
 				"copyShare": {
 					"css": "--alternating-split",
 					"kind": "number",
-					"label": "Copy width",
-					"description": "How many of twelve columns each row's copy takes beside its picture, from desktop up; the picture takes the rest.",
+					"label": "Text width",
+					"description": "How many of twelve columns each row’s text takes beside its picture, from tablet up; the picture takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -361,19 +442,15 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Widest picture"
+							"label": "Wide pictures"
 						},
 						{
 							"value": 5,
-							"label": "Wide picture"
+							"label": "Balanced"
 						},
 						{
 							"value": 6,
 							"label": "Equal"
-						},
-						{
-							"value": 7,
-							"label": "Wide copy"
 						}
 					]
 				}
@@ -389,7 +466,7 @@
 		},
 		"rowCopy": {
 			"nodeId": "rowCopy",
-			"label": "Row copy",
+			"label": "Text column",
 			"styleControls": [
 				"maxWidth"
 			],
@@ -397,7 +474,7 @@
 		},
 		"rowTitle": {
 			"nodeId": "rowTitle",
-			"label": "Row title",
+			"label": "Service name",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -407,7 +484,7 @@
 		},
 		"rowText": {
 			"nodeId": "rowText",
-			"label": "Row text",
+			"label": "Service description",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -417,10 +494,11 @@
 		},
 		"rowImage": {
 			"nodeId": "rowImage",
-			"label": "Row image",
+			"label": "Picture",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio"
+				"aspectRatio",
+				"radius"
 			],
 			"list": "items"
 		}
@@ -448,7 +526,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Landscape"
+					"label": "Landscape (3:2)"
+				},
+				"portrait": {
+					"label": "Portrait (4:5)"
 				},
 				"square": {
 					"label": "Square"
@@ -458,5 +539,33 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The three lessons offered by a driving instructor",
+			"props": {
+				"heading": "How lessons work",
+				"items": [
+					{
+						"eyebrow": "Lesson one",
+						"title": "Getting to know the car",
+						"text": "We start in a quiet car park, with plenty of time to get comfortable with the controls before any roads.",
+						"suits": "Complete beginners.",
+						"duration": "60 minutes",
+						"format": "In the car",
+						"side": "end"
+					},
+					{
+						"eyebrow": "Lesson two",
+						"title": "Quiet roads",
+						"text": "Steady practice on residential streets, building up to junctions and roundabouts at your pace.",
+						"suits": "Learners who can already move off and stop.",
+						"duration": "90 minutes",
+						"format": "In the car",
+						"side": "start"
+					}
+				]
+			}
+		}
+	]
 }

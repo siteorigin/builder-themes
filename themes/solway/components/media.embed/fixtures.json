@@ -33,5 +33,32 @@
 			"lead": "A sentence or two that introduces this section.",
 			"url": ""
 		}
+	},
+	"inverse": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"url": "https://example.com/embed",
+			"title": "A title for the content",
+			"size": "fixed",
+			"height": 640
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"muted-intro": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "One sentence that says what this is and why it helps.",
+			"url": "https://example.com/embed",
+			"title": "A title for the content",
+			"size": "fixed",
+			"height": 640,
+			"eyebrow": "Visit us"
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

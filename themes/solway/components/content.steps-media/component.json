@@ -1,33 +1,30 @@
 {
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
-	"name": "Steps with pictures",
-	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"name": "First-visit steps with pictures",
+	"description": "The stages of a first visit as a numbered list beside a framed 3:2 picture. Choosing a stage opens its description and preparation note and shows its own picture; the first is open until another is chosen. Use when the place or the people are part of what reassures a new client.",
 	"category": "content",
 	"tags": [
 		"steps",
-		"process",
-		"how it works",
-		"accordion",
-		"tabs",
+		"first visit",
 		"tour",
-		"media",
-		"split",
-		"showcase"
+		"what to expect",
+		"pictures",
+		"walkthrough",
+		"stages",
+		"interactive"
 	],
 	"icon": "list-ordered",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "",
-			"group": "Text"
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"group": "Text",
+			"default": "A walk through your first visit",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,15 +57,13 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Choose a stage to see what happens and what to bring.",
 			"multiline": true,
-			"group": "Text",
 			"sampleDefault": true
 		},
 		"steps": {
@@ -85,24 +80,32 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "Say what happens at this step, in a sentence or two.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Preparation note",
+					"default": "",
+					"description": "Optional. A short line about what to bring or how long to allow."
 				},
 				"image": {
 					"type": "image",
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
-					}
+						"alt": ""
+					},
+					"description": "A photograph of this stage: the door, the room, the person you will meet. Without one the frame stays quietly empty."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"title": "Arrive and settle",
+					"description": "Come in and take a seat. There is no need to arrive early, and nobody will rush you in.",
+					"note": "Allow a few minutes to fill in a short form.",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -110,8 +113,9 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"title": "Talk it through",
+					"description": "We sit down together and you tell us what has been going on, in your own words.",
+					"note": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -119,15 +123,17 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"title": "Start the plan",
+					"description": "We agree what to try first and write it down so you can take it home.",
+					"note": "Allow about an hour in total.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					}
 				}
 			],
-			"max": 8,
+			"max": 6,
+			"min": 2,
 			"titleField": "title",
 			"sampleDefault": true
 		}
@@ -138,6 +144,7 @@
 		"lead",
 		"steps.title",
 		"steps.description",
+		"steps.note",
 		"steps.image"
 	],
 	"outline": {
@@ -151,6 +158,9 @@
 					"id": "eyebrow",
 					"tag": "p",
 					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
 						"$prop": "eyebrow"
 					}
 				},
@@ -173,12 +183,18 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
 					}
 				},
 				{
 					"kind": "element",
 					"id": "md-steps",
 					"tag": "ol",
+					"when": {
+						"$prop": "steps"
+					},
 					"children": [
 						{
 							"kind": "repeat",
@@ -197,8 +213,7 @@
 											"text": {
 												"$item": "title"
 											},
-											"itemHeading": true,
-											"headingInMarkdownOnly": true
+											"itemHeading": true
 										},
 										{
 											"kind": "text",
@@ -206,6 +221,20 @@
 											"tag": "p",
 											"text": {
 												"$item": "description"
+											},
+											"when": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-note",
+											"tag": "p",
+											"text": {
+												"$item": "note"
+											},
+											"when": {
+												"$item": "note"
 											}
 										}
 									]
@@ -305,9 +334,7 @@
 			"nodeId": "step",
 			"label": "Step",
 			"styleControls": [
-				"background",
-				"border",
-				"radius"
+				"gap"
 			],
 			"list": "steps"
 		},
@@ -330,8 +357,14 @@
 		},
 		"stage": {
 			"nodeId": "stage",
-			"label": "Picture column",
-			"styleControls": []
+			"label": "Picture frame",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
 		},
 		"picture": {
 			"nodeId": "picture",
@@ -339,7 +372,7 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"shadow"
+				"objectPosition"
 			]
 		}
 	},
@@ -375,18 +408,43 @@
 			}
 		},
 		"layout": {
-			"label": "Layout",
+			"label": "Picture",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Steps first"
+					"label": "Picture after the steps"
 				},
 				"media-first": {
-					"label": "Picture first"
+					"label": "Picture before the steps"
 				}
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "The first lesson with a driving instructor",
+			"props": {
+				"heading": "Your first lesson",
+				"steps": [
+					{
+						"title": "Meet at your door",
+						"description": "We pick you up from home or work and have a short chat before setting off.",
+						"note": "Bring your provisional licence."
+					},
+					{
+						"title": "A quiet start",
+						"description": "A car park or a quiet road, with time to get used to the controls.",
+						"note": ""
+					},
+					{
+						"title": "Review",
+						"description": "We talk through how it went and book the next one.",
+						"note": ""
+					}
+				]
+			}
+		}
+	],
 	"fullListingOnly": true
 }

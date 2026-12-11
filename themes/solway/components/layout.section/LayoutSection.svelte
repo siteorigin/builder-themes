@@ -1,8 +1,10 @@
 <script>
 	/**
-	 * Section, plain: an empty band with one content area for an author's own headings, text, pictures and components.
-	 * Its options (tone, spacing, width, height and where the content sits) are modifier classes on the section for
-	 * the theme to design. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Section, Solway's blank band: one content area for an author's own headings, text, pictures and components, on
+	 * a calm ground. Its options set the ground (page, soft, dark or brand), the spacing above and below, the width of
+	 * the content (the site's content width, a reading column, or edge to edge), the band's height and where the content
+	 * sits in a band taller than it. Content is stacked with a steady gap and nothing in it is centred unless the author
+	 * says so.
 	 */
 	let {
 		variant_tone = 'default',
@@ -42,26 +44,70 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.section--tone-default) {
-		background-color: var(--so-color-background);
+	.section {
+		display: grid;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.section--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.section:where(.section--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.section--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.section:where(.section--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	:where(.section--tone-brand) {
-		background-color: var(--so-color-brand);
+	.section:where(.section--tone-brand) {
+		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
+	}
+
+	.section:where(.section--spacing-compact) {
+		padding-block: clamp(1.5rem, 1.1rem + 1.6vw, 3rem);
+	}
+	.section:where(.section--spacing-spacious) {
+		padding-block: calc(var(--so-space-section) * 1.4);
+	}
+	.section:where(.section--spacing-none) {
+		padding-block: 0;
+	}
+
+	.section:where(.section--height-medium) {
+		min-height: 28rem;
+	}
+	.section:where(.section--height-tall) {
+		min-height: 40rem;
+	}
+	.section:where(.section--height-screen) {
+		min-height: 100svh;
+	}
+	.section:where(.section--position-center) {
+		align-content: center;
+	}
+	.section:where(.section--position-end) {
+		align-content: end;
+	}
+
+	/* The content: one stack with a steady gap, as wide as the Width option says. */
+	.section__container {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	:where(.section__container) > :global(*) {
+		min-width: 0;
+	}
+	.section__container:where(.section--width-reading .section__container) {
+		max-width: var(--so-container-reading);
+	}
+	.section:where(.section--width-full) {
+		padding-inline: 0;
+	}
+	.section__container:where(.section--width-full .section__container) {
+		max-width: none;
 	}
 </style>

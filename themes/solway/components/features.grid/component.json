@@ -1,17 +1,19 @@
 {
 	"componentId": "features.grid",
 	"contractVersion": 1,
-	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products.",
+	"name": "Service guide",
+	"description": "A heading, then a framed panel for each service: an optional picture, what it is, who it suits, how long it takes and in what format, and a link to read more. Every detail is optional and leaves cleanly. The List layout drops the panels for hairline rows. Use for services, treatments, classes, sessions or programmes.",
 	"category": "content",
 	"tags": [
 		"services",
+		"service guide",
+		"treatments",
+		"classes",
+		"sessions",
+		"what we do",
+		"who it suits",
 		"features",
-		"cards",
-		"grid",
-		"benefits",
-		"offerings",
-		"what we do"
+		"cards"
 	],
 	"icon": "layout-grid",
 	"properties": {
@@ -23,7 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "How we can help",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -61,19 +63,26 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Each service starts with a conversation. Here is what we offer, who it suits and what to expect.",
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"suitsLabel": {
+			"type": "string",
+			"label": "Label for who it suits",
+			"default": "Who it suits",
+			"description": "The small label before each service’s “who it suits” line. Reword it for the site’s own voice, or in another language."
+		},
 		"items": {
 			"type": "list",
-			"label": "Cards",
-			"itemLabel": "Card",
+			"label": "Services",
+			"itemLabel": "Service",
 			"fields": {
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "sparkles"
+					"default": "",
+					"description": "An optional line icon shown above the title when the service has no picture. Leave empty for none."
 				},
 				"image": {
 					"type": "image",
@@ -82,20 +91,42 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "A 3:2 picture of the room, the session or the person who leads it. Without one the panel simply starts at the title."
 				},
 				"title": {
 					"type": "string",
-					"label": "Title",
+					"label": "Name",
 					"default": "Service",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
-					"label": "Description",
-					"default": "Describe what this service includes and who it is for.",
+					"label": "What it is",
+					"default": "Say plainly what this involves, in a sentence or two.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"suits": {
+					"type": "string",
+					"label": "Who it suits",
+					"default": "Who this is for, in a sentence.",
+					"multiline": true,
+					"sampleDefault": true,
+					"description": "Who the service is for, in plain words. Not a promise of an outcome."
+				},
+				"duration": {
+					"type": "string",
+					"label": "Length",
+					"default": "45 minutes",
+					"sampleDefault": true,
+					"description": "How long a session lasts, such as “60 minutes”."
+				},
+				"format": {
+					"type": "string",
+					"label": "Format",
+					"default": "In person",
+					"sampleDefault": true,
+					"description": "Where or how it takes place: “In person”, “Online” or “In person or online”."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -114,13 +145,16 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together before any treatment starts.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -129,13 +163,16 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
+					"title": "Follow-up sessions",
+					"description": "Hands-on treatment and guided exercise, adjusted at each visit to how you are getting on.",
+					"suits": "People who have had an assessment and want regular support.",
+					"duration": "30 minutes",
+					"format": "In person",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -144,58 +181,16 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"icon": "sparkles",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"icon": "sparkles",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"icon": "sparkles",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each one is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -215,6 +210,9 @@
 		"items.image",
 		"items.title",
 		"items.description",
+		"items.suits",
+		"items.duration",
+		"items.format",
 		"items.linkLabel"
 	],
 	"outline": {
@@ -228,6 +226,9 @@
 					"id": "eyebrow",
 					"tag": "p",
 					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
 						"$prop": "eyebrow"
 					}
 				},
@@ -250,12 +251,18 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
 					}
 				},
 				{
 					"kind": "element",
 					"id": "grid",
 					"tag": "ul",
+					"when": {
+						"$prop": "items"
+					},
 					"children": [
 						{
 							"kind": "repeat",
@@ -282,6 +289,57 @@
 											"tag": "p",
 											"text": {
 												"$item": "description"
+											},
+											"when": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-suits",
+											"tag": "p",
+											"when": {
+												"$item": "suits"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-suits-label",
+													"tag": "span",
+													"text": {
+														"$prop": "suitsLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-suits-text",
+													"tag": "span",
+													"text": {
+														"$item": "suits"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "md-duration",
+											"tag": "span",
+											"text": {
+												"$item": "duration"
+											},
+											"when": {
+												"$item": "duration"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-format",
+											"tag": "span",
+											"text": {
+												"$item": "format"
+											},
+											"when": {
+												"$item": "format"
 											}
 										},
 										{
@@ -329,7 +387,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the panels in the sticky-split layout, from tablet up; the panels take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -337,11 +395,11 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Widest cards"
+							"label": "Wide panels"
 						},
 						{
 							"value": 5,
-							"label": "Wide cards"
+							"label": "Balanced"
 						},
 						{
 							"value": 6,
@@ -378,37 +436,32 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Card grid",
+			"label": "Service grid",
 			"styleControls": [
 				"columns",
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns"
+				"gridAutoColumns",
+				"gap"
 			]
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Panel",
 			"styleControls": [
 				"background",
 				"border",
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"paddingInline"
 			],
 			"list": "items"
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
-			"label": "Card title",
+			"label": "Service name",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -417,7 +470,7 @@
 		},
 		"cardText": {
 			"nodeId": "cardText",
-			"label": "Card text",
+			"label": "Service description",
 			"styleControls": [
 				"color",
 				"maxWidth"
@@ -426,27 +479,34 @@
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Service picture",
 			"styleControls": [
-				"height"
+				"aspectRatio",
+				"radius"
 			],
 			"list": "items"
 		},
 		"cardIcon": {
 			"nodeId": "cardIcon",
-			"label": "Card icon",
+			"label": "Service icon",
 			"styleControls": [
 				"color",
-				"background",
 				"width",
 				"height"
+			]
+		},
+		"cardDetails": {
+			"nodeId": "cardDetails",
+			"label": "Practical details",
+			"styleControls": [
+				"gap"
 			]
 		}
 	},
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Heading and cards",
+			"label": "Heading and panels",
 			"part": "container",
 			"variable": "headingShare",
 			"between": [
@@ -480,19 +540,77 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Three columns"
+					"label": "Panels, three across"
 				},
 				"two-columns": {
-					"label": "Two columns"
+					"label": "Panels, two across"
 				},
-				"four-columns": {
-					"label": "Four columns"
+				"list": {
+					"label": "Hairline list"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside cards",
+					"label": "Heading pinned beside panels",
 					"fullListingOnly": true
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Treatments at a family dental practice",
+			"props": {
+				"eyebrow": "Treatments",
+				"heading": "Care for the whole family",
+				"lead": "Routine care, simple repairs and advice on looking after your teeth, all in one practice.",
+				"items": [
+					{
+						"title": "Check-up and clean",
+						"description": "An examination, a scale and polish, and a clear plan for anything that needs attention.",
+						"suits": "Adults and children who are registered with us or new to the practice.",
+						"duration": "30 minutes",
+						"format": "In person"
+					},
+					{
+						"title": "Fillings and repairs",
+						"description": "Repairs to chipped, worn or decayed teeth, explained before we start.",
+						"suits": "Anyone with a sore or broken tooth.",
+						"duration": "45 minutes",
+						"format": "In person"
+					},
+					{
+						"title": "Nervous patients",
+						"description": "A longer, unhurried first visit to talk through what worries you.",
+						"suits": "Anyone who finds the dentist difficult.",
+						"duration": "45 minutes",
+						"format": "In person"
+					}
+				]
+			}
+		},
+		{
+			"description": "Classes at a Pilates studio, as a hairline list",
+			"variants": {
+				"layout": "list"
+			},
+			"props": {
+				"heading": "Classes this term",
+				"items": [
+					{
+						"title": "Mat Pilates, beginners",
+						"description": "Slow, clear teaching of the basics. No experience needed.",
+						"suits": "Anyone new to Pilates.",
+						"duration": "55 minutes",
+						"format": "In the studio"
+					},
+					{
+						"title": "Reformer, all levels",
+						"description": "Small groups on the reformer, with options for every level.",
+						"suits": "Anyone who has tried mat Pilates.",
+						"duration": "55 minutes",
+						"format": "In the studio"
+					}
+				]
+			}
+		}
+	]
 }

@@ -1,3 +1,210 @@
 {
-	"default": {}
+	"stack": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading for the section"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A paragraph of the page's own writing sits here, at a comfortable measure, on the calm page ground."
+				},
+				{
+					"component": "block.callout"
+				}
+			]
+		}
+	},
+	"soft": {
+		"variants": {
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading on the soft ground"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The soft tone is a tinted band that sets a stretch of the page apart without a hard edge."
+				}
+			]
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading on the dark ground"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Light text on the site's dark ground, with the same spacing as the others."
+				}
+			]
+		}
+	},
+	"brand": {
+		"variants": {
+			"tone": "brand"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading on the brand ground"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Text on the brand colour keeps its contrast."
+				}
+			]
+		}
+	},
+	"reading": {
+		"variants": {
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading in a reading column"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer paragraph in a narrower column, so lines stay a comfortable length when the writing runs on. The column is centred on the page and the band keeps its ground edge to edge."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A second paragraph, to show the stack's gap."
+				}
+			]
+		}
+	},
+	"compact": {
+		"variants": {
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A compact band"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Less space above and below, for a short note between larger sections."
+				}
+			]
+		}
+	},
+	"spacious": {
+		"variants": {
+			"spacing": "spacious"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A spacious band"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "More room above and below, for a single quiet statement."
+				}
+			]
+		}
+	},
+	"tall-centred": {
+		"variants": {
+			"height": "tall",
+			"position": "center",
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Content in the middle of a tall band"
+				}
+			]
+		}
+	},
+	"full": {
+		"variants": {
+			"width": "full",
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Full width: the content runs edge to edge with no side padding."
+				}
+			]
+		}
+	},
+	"empty": {},
+	"long-copy": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A heading that runs to a long line to show how the section holds more text than its defaults give and wraps it onto several lines"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. A very long paragraph. "
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. Another paragraph. "
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "عنوان القسم"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "فقرة من نص الصفحة تظهر هنا بمقياس مريح للقراءة."
+				}
+			]
+		}
+	}
 }

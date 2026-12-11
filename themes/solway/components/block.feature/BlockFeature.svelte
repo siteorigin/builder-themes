@@ -1,9 +1,8 @@
 <script>
 	/**
-	 * Feature card, plain: a picture, or an icon when there is none, then a title with an optional badge, a short
-	 * description and an optional link. Its tone is a modifier class for the theme to design, and it has nothing around
-	 * it for the column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the
-	 * theme's own language.
+	 * Feature card, Solway's card: a picture, or an icon in a tinted circle when there is none, then a title with an
+	 * optional badge, a short description and an optional text link. White with a hairline by default. It has nothing
+	 * around it for the column, slot or design it is placed in.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -52,22 +51,84 @@
 </div>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.feature--tone-default) {
-		background-color: var(--so-color-background);
+	/* The card: white on the page with a hairline and no shadow (the appointment panel is the one lifted surface), soft as a
+	   tint, dark as the site's dark ground. */
+	.feature {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		padding: var(--so-space-lg);
+		overflow: hidden;
+		border: 1px solid color-mix(in srgb, var(--so-color-border) 85%, transparent);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.feature--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.feature:where(.feature--tone-muted) {
+		border-color: transparent;
+		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
 	}
-	:where(.feature--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.feature:where(.feature--tone-inverse) {
+		border-color: transparent;
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* A picture runs to the card's edges at its top. */
+	:where(.feature) > :global(.feature__image) {
+		align-self: stretch;
+		inline-size: calc(100% + 2 * var(--so-space-lg));
+		max-inline-size: none;
+		block-size: auto;
+		aspect-ratio: 4 / 3;
+		margin: calc(-1 * var(--so-space-lg)) calc(-1 * var(--so-space-lg)) var(--so-space-xs);
+		object-fit: cover;
+	}
+	:where(.feature) > :global(.feature__icon) {
+		box-sizing: content-box;
+		width: 1.25rem;
+		height: 1.25rem;
+		padding: 0.6rem;
+		border-radius: var(--so-radius-pill);
+		background: color-mix(in srgb, var(--so-color-brand) 11%, transparent);
+		color: var(--so-color-brand);
+	}
+	:where(.feature--tone-inverse) > :global(.feature__icon) {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 14%, transparent);
+		color: var(--so-color-accent);
+	}
+	.feature__title {
+		font-family: var(--so-text-h3-family);
+		font-size: calc(var(--so-text-h3-size) * 0.86);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* The badge is a small quiet label, never a loud pill. */
+	.feature__badge {
+		order: -1;
+		padding: 0.1em 0.65em;
+		border-radius: var(--so-radius-pill);
+		background: color-mix(in srgb, var(--so-color-brand) 11%, transparent);
+		color: var(--so-color-brand-strong);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+	}
+	:where(.feature--tone-inverse) .feature__badge {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 14%, transparent);
+		color: var(--so-color-on-inverse);
+	}
+	.feature__description {
+		color: var(--so-color-muted);
+	}
+	:where(.feature--tone-inverse) .feature__description {
+		color: color-mix(in srgb, currentColor 86%, transparent);
+	}
+	:where(.feature) > :global(.feature__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block-start: var(--so-space-xs);
 	}
 </style>

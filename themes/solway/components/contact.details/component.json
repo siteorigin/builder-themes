@@ -2,16 +2,19 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "How to reach a practice in a hairline list: phone, email and address with line icons and tel and mailto links, opening hours as day and time rows, and an optional directions link. Anything left empty is omitted. There is no form.",
 	"category": "conversion",
 	"tags": [
 		"contact",
-		"email",
 		"phone",
+		"email",
 		"address",
 		"location",
+		"opening hours",
 		"hours",
-		"get in touch"
+		"directions",
+		"get in touch",
+		"practice"
 	],
 	"icon": "contact",
 	"properties": {
@@ -63,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on the best way to reach you and how soon you reply.",
+			"default": "Call, email or call in. We usually reply within one working day.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -71,7 +74,7 @@
 		"items": {
 			"type": "list",
 			"label": "Contact methods",
-			"itemLabel": "Contact method",
+			"itemLabel": "Method",
 			"fields": {
 				"icon": {
 					"type": "icon",
@@ -86,7 +89,8 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"description": "What visitors read, such as a phone number. A method with no value is left out."
 				},
 				"link": {
 					"type": "link",
@@ -100,16 +104,6 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "mail",
-					"label": "Email",
-					"value": "hello@example.com",
-					"link": {
-						"type": "email",
-						"target": "hello@example.com"
-					}
-				},
-				{
-					"id": "item-2",
 					"icon": "phone",
 					"label": "Phone",
 					"value": "+1 555 0134",
@@ -119,20 +113,20 @@
 					}
 				},
 				{
-					"id": "item-3",
-					"icon": "map-pin",
-					"label": "Address",
-					"value": "Street address, Town",
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "email",
+						"target": "hello@example.com"
 					}
 				},
 				{
-					"id": "item-4",
-					"icon": "clock",
-					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "12 Harbour Lane, Solway",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -142,6 +136,70 @@
 			"max": 8,
 			"titleField": "label",
 			"sampleDefault": true
+		},
+		"hoursLabel": {
+			"type": "string",
+			"label": "Hours heading",
+			"default": "Opening hours",
+			"group": "Hours"
+		},
+		"hours": {
+			"type": "list",
+			"label": "Opening hours",
+			"itemLabel": "Day",
+			"group": "Hours",
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day or days",
+					"default": "Monday to Friday",
+					"sampleDefault": true,
+					"required": true
+				},
+				"time": {
+					"type": "string",
+					"label": "Hours",
+					"default": "9:00 am – 5:00 pm",
+					"sampleDefault": true,
+					"description": "As visitors should read it, such as 9:00 am – 5:00 pm or Closed. A row with no hours is left out."
+				}
+			},
+			"default": [
+				{
+					"id": "hours-1",
+					"day": "Monday to Friday",
+					"time": "8:00 am – 6:00 pm"
+				},
+				{
+					"id": "hours-2",
+					"day": "Saturday",
+					"time": "9:00 am – 1:00 pm"
+				},
+				{
+					"id": "hours-3",
+					"day": "Sunday",
+					"time": "Closed"
+				}
+			],
+			"max": 14,
+			"titleField": "day",
+			"sampleDefault": true
+		},
+		"directionsLabel": {
+			"type": "string",
+			"label": "Directions label",
+			"default": "",
+			"group": "Hours",
+			"description": "The words of the directions link, such as Get directions. Shown only with its link."
+		},
+		"directionsLink": {
+			"type": "link",
+			"label": "Directions link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Hours"
 		},
 		"actionLabel": {
 			"type": "string",
@@ -163,9 +221,13 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"actionLabel",
 		"items.label",
-		"items.value"
+		"items.value",
+		"hoursLabel",
+		"hours.day",
+		"hours.time",
+		"directionsLabel",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -269,6 +331,75 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "element",
+					"id": "hours",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "hours-label",
+							"tag": "p",
+							"text": {
+								"$prop": "hoursLabel"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "hours-list",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "hours-rows",
+									"list": "hours",
+									"children": [
+										{
+											"kind": "element",
+											"id": "hours-row",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "hours-day",
+													"tag": "dt",
+													"text": {
+														"$item": "day"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "hours-time",
+													"tag": "dd",
+													"text": {
+														"$item": "time"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					"when": {
+						"$prop": "hours"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "directions",
+					"link": {
+						"$prop": "directionsLink"
+					},
+					"label": {
+						"$prop": "directionsLabel"
+					},
+					"appearance": "link",
+					"when": {
+						"$prop": "directionsLabel"
+					}
 				}
 			]
 		}
@@ -369,6 +500,22 @@
 				"background"
 			],
 			"list": "items"
+		},
+		"hours": {
+			"nodeId": "hours",
+			"label": "Opening hours",
+			"styleControls": [
+				"maxWidth",
+				"marginBlockStart"
+			]
+		},
+		"directions": {
+			"nodeId": "directions",
+			"label": "Directions link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -388,5 +535,53 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A dental practice’s contact details with opening hours and directions.",
+			"props": {
+				"heading": "Find us",
+				"lead": "Parkside Dental is on the corner of Mill Road, opposite the library.",
+				"items": [
+					{
+						"id": "a",
+						"icon": "phone",
+						"label": "Reception",
+						"value": "+1 555 0188",
+						"link": {
+							"type": "tel",
+							"target": "+15550188"
+						}
+					},
+					{
+						"id": "b",
+						"icon": "mail",
+						"label": "Email",
+						"value": "reception@example.com",
+						"link": {
+							"type": "email",
+							"target": "reception@example.com"
+						}
+					}
+				],
+				"hours": [
+					{
+						"id": "h1",
+						"day": "Monday to Thursday",
+						"time": "8:30 am – 5:30 pm"
+					},
+					{
+						"id": "h2",
+						"day": "Friday",
+						"time": "8:30 am – 1:00 pm"
+					}
+				],
+				"directionsLabel": "Get directions",
+				"directionsLink": {
+					"type": "url",
+					"target": "https://example.com/map"
+				}
+			}
+		}
+	]
 }

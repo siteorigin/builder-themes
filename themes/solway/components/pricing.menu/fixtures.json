@@ -1,104 +1,307 @@
 {
-	"long-copy": {
+	"salon-columns": {
+		"variants": {
+			"layout": "columns"
+		},
 		"props": {
-			"eyebrow": "Short label",
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"heading": "Services and prices",
+			"lead": "Prices start at the amount shown and depend on hair length and thickness.",
 			"items": [
 				{
-					"id": "item-1",
-					"category": "",
-					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"price": "$1,250",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"tags": "First badge, Second badge, A longer third badge, 45 min"
+					"id": "s1",
+					"category": "Cutting",
+					"name": "Cut and finish",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$62",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
 				},
 				{
-					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "From $85",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
-				},
-				{
-					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$12–$15",
-					"description": "A sentence or two about the third item.",
-					"tags": ""
-				},
-				{
-					"id": "item-4",
-					"category": "A category with a much longer name than the others",
-					"name": "Fourth item",
-					"price": "By quote",
-					"description": "A sentence or two about the fourth item.",
-					"tags": "45 min"
-				},
-				{
-					"id": "item-5",
-					"category": "A category with a much longer name than the others",
-					"name": "Fifth item",
-					"price": "",
-					"description": "A sentence or two about the fifth item.",
-					"tags": ""
-				},
-				{
-					"id": "item-6",
-					"category": "first group ",
-					"name": "Sixth item",
-					"price": "$60",
+					"id": "s2",
+					"category": "Cutting",
+					"name": "Children’s cut (under 12)",
 					"description": "",
-					"tags": ""
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$28",
+					"tags": "Under 12",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
-					"id": "item-7",
-					"category": "Third group",
-					"name": "Seventh item",
-					"price": "$70",
-					"description": "A sentence or two about the seventh item.",
-					"tags": ""
+					"id": "s3",
+					"category": "Cutting",
+					"name": "Fringe trim",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "$15",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
-					"id": "item-8",
-					"category": "Third group",
-					"name": "Eighth item",
-					"price": "$80",
-					"description": "A sentence or two about the eighth item.",
-					"tags": "Online, 45 min"
+					"id": "s4",
+					"category": "Colour",
+					"name": "Root colour",
+					"description": "Cover or refresh your roots.",
+					"duration": "90 min",
+					"qualifier": "from",
+					"price": "$78",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s5",
+					"category": "Colour",
+					"name": "Full head of highlights, including toner and a blow-dry finish",
+					"description": "Priced by the amount of hair and the time it takes; we confirm the cost at your consultation before we begin.",
+					"duration": "2 hr 30 min",
+					"qualifier": "from",
+					"price": "$185",
+					"tags": "By consultation, Patch test needed",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s6",
+					"category": "Treatments",
+					"name": "Conditioning treatment",
+					"description": "Added to any cut or colour.",
+					"duration": "20 min",
+					"qualifier": "add",
+					"price": "$18",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "A patch test is needed 48 hours before a first colour appointment."
+		}
+	},
+	"salon-tight": {
+		"variants": {
+			"layout": "tight",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Price list",
+			"lead": "",
+			"items": [
+				{
+					"id": "s1",
+					"category": "Cutting",
+					"name": "Cut and finish",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$62",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s2",
+					"category": "Cutting",
+					"name": "Children’s cut (under 12)",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$28",
+					"tags": "Under 12",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"category": "Cutting",
+					"name": "Fringe trim",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "$15",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"category": "Colour",
+					"name": "Root colour",
+					"description": "Cover or refresh your roots.",
+					"duration": "90 min",
+					"qualifier": "from",
+					"price": "$78",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s5",
+					"category": "Colour",
+					"name": "Full head of highlights, including toner and a blow-dry finish",
+					"description": "Priced by the amount of hair and the time it takes; we confirm the cost at your consultation before we begin.",
+					"duration": "2 hr 30 min",
+					"qualifier": "from",
+					"price": "$185",
+					"tags": "By consultation, Patch test needed",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s6",
+					"category": "Treatments",
+					"name": "Conditioning treatment",
+					"description": "Added to any cut or colour.",
+					"duration": "20 min",
+					"qualifier": "add",
+					"price": "$18",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
 	},
-	"without-categories": {
+	"long-names": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"items": [
+				{
+					"id": "l1",
+					"category": "A category with a much longer name than the others",
+					"name": "Extended initial assessment and treatment plan including a written summary of our findings",
+					"description": "A longer sentence about the first service that runs past a single line on a phone so the row has to hold its terms together as it wraps.",
+					"duration": "1 hr 15 min",
+					"qualifier": "from",
+					"price": "$1,250.00",
+					"tags": "In person, Online, Concessions",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "l2",
+					"category": "A category with a much longer name than the others",
+					"name": "Follow-up",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "per session",
+					"price": "$70–$90",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "l3",
+					"category": "Second",
+					"name": "Supercalifragilisticexpialidocious-length-service-name-without-spaces",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$55",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-prices": {
 		"props": {
 			"items": [
 				{
-					"id": "item-1",
-					"category": "",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"id": "n1",
+					"category": "Appointments",
+					"name": "First appointment",
+					"description": "We agree the fee when you enquire.",
+					"duration": "60 min",
+					"qualifier": "",
+					"price": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
-					"id": "item-2",
-					"category": "",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
-					"tags": ""
+					"id": "n2",
+					"category": "Appointments",
+					"name": "Follow-up session",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "from",
+					"price": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
-					"id": "item-3",
-					"category": "",
-					"name": "Third item",
-					"price": "By quote",
-					"description": "A sentence or two about the third item.",
-					"tags": ""
+					"id": "n3",
+					"category": "Appointments",
+					"name": "Group workshop",
+					"description": "Dates are announced on the timetable.",
+					"duration": "",
+					"qualifier": "",
+					"price": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -107,15 +310,132 @@
 		"props": {
 			"items": [
 				{
-					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": ""
+					"id": "o1",
+					"category": "",
+					"name": "Introductory call",
+					"description": "A short, free conversation to see whether we are a good fit.",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "Free",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
+	},
+	"without-categories": {
+		"props": {
+			"items": [
+				{
+					"id": "w1",
+					"category": "",
+					"name": "First appointment",
+					"description": "",
+					"duration": "60 min",
+					"qualifier": "",
+					"price": "$85",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"category": "",
+					"name": "Follow-up",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "",
+					"price": "$70",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"category": "",
+					"name": "Online session",
+					"description": "",
+					"duration": "50 min",
+					"qualifier": "",
+					"price": "$70",
+					"tags": "Online",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "الأسعار",
+			"lead": "ما تكلفة كل موعد ومدته وكيفية الحجز.",
+			"items": [
+				{
+					"id": "a1",
+					"category": "المواعيد",
+					"name": "الموعد الأول",
+					"description": "نتحدث عمّا أتى بك ونتفق على خطة معًا.",
+					"duration": "60 دقيقة",
+					"qualifier": "ابتداءً من",
+					"price": "٨٥ $",
+					"tags": "",
+					"linkLabel": "احجز",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "a2",
+					"category": "المواعيد",
+					"name": "جلسة متابعة",
+					"description": "جلسة منتظمة مع الممارس نفسه.",
+					"duration": "45 دقيقة",
+					"qualifier": "",
+					"price": "٧٠ $",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "a3",
+					"category": "أخرى",
+					"name": "جلسة عبر الإنترنت",
+					"description": "",
+					"duration": "50 دقيقة",
+					"qualifier": "",
+					"price": "٧٠–٩٠ $",
+					"tags": "عبر الإنترنت",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {}
 	},
 	"empty": {
 		"props": {

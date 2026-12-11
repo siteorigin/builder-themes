@@ -10,5 +10,23 @@
 			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
 		}
+	},
+	"card": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"inverse": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

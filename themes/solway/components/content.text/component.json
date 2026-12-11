@@ -1,18 +1,18 @@
 {
 	"componentId": "content.text",
 	"contractVersion": 1,
-	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"name": "Reading text",
+	"description": "An eyebrow and heading with rich text set in a 680px reading column, the headings inside it in the display face. The heading is a rail on the start side from desktop up, or sits above the column. Use for policies, longer explanations and anything meant to be read through.",
 	"category": "content",
 	"tags": [
 		"text",
-		"copy",
+		"reading",
 		"article",
-		"paragraphs",
-		"story",
-		"prose",
 		"policy",
-		"terms"
+		"prose",
+		"rich text",
+		"content",
+		"long form"
 	],
 	"icon": "type",
 	"properties": {
@@ -25,7 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "How we handle your information",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit. Your notes are kept securely and are never shared without your say-so, unless the law requires it."
 						}
 					]
 				},
@@ -76,7 +76,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "You can ask to see your notes, or to have them corrected, at any time. Just tell us at your next visit or send us a message."
 						}
 					]
 				}
@@ -242,12 +242,38 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Heading beside text"
+					"label": "Heading beside the text"
 				},
 				"stacked": {
-					"label": "Heading above text"
+					"label": "Heading above the text"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A cancellation policy for a hair salon",
+			"props": {
+				"heading": "Changing or cancelling an appointment",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Please let us know at least a day ahead if you cannot make it, so that we can offer the time to someone else."
+							}
+						]
+					},
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "If something comes up on the day, call us and we will do our best to rearrange."
+							}
+						]
+					}
+				]
+			}
+		}
+	]
 }

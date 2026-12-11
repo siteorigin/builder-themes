@@ -1,10 +1,12 @@
 <script>
 	/**
-	 * Pricing, plain: an eyebrow, a heading and supporting copy, then a list of plans, each with its name, a badge, a
-	 * description, its price (with the words before and after it), what it includes and an action. The plan with a badge
-	 * is the recommended one: it takes a modifier class and the primary button. It keeps the contract and carries no
-	 * design: redesign it in the theme's own language.
+	 * Class passes, memberships and packages as plain, softly framed panels (never a plan table): each with its name, a
+	 * description, its price with the words before and after it, a note kept beside the price (what it covers, how to
+	 * cancel), what it includes and an action. The plan with a badge is the one the owner marked as most chosen: it takes
+	 * a modifier class, a brand edge and the primary button. Nothing is marked unless the owner does it. Rows of the
+	 * panels share their lines (subgrid), so prices and actions sit level whatever the copy length.
 	 */
+
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -39,7 +41,7 @@
 	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['pricing__inner', so_o?.container]}>
+	<div class={['pricing__inner', 'so-container', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['pricing__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="pricing__eyebrow">{eyebrow}</p>{/if}
@@ -50,19 +52,24 @@
 			</div>
 		{/if}
 		{#if has(plans)}
-			<ul class={['pricing__plans', so_o?.grid]}>
+			<ul class={['pricing__plans', so_o?.grid]} style:--pricing-count={Math.min(plans.length, 4)}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
-					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
-						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+					<li class={['pricing__plan', variant_tone !== 'inverse' && 'so-surface', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+						<div class="pricing__top">
+							<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
+							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+						</div>
 						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
-						<p class="pricing__price-row">
-							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-							<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
-							{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
-							{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
-						</p>
+						<div class="pricing__cost">
+							<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+							<p class="pricing__price-row">
+								{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
+								<bdi data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</bdi>
+								{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+							</p>
+							{#if has(plan.priceNote)}<p data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</p>{/if}
+						</div>
 						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
 						{#if has(plan.actionLabel)}
 							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
@@ -75,12 +82,12 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.pricing) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
+	}
+	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
 	:where(.pricing--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -92,5 +99,176 @@
 	:where(.pricing--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	.pricing {
+		padding-block: var(--so-space-section);
+	}
+
+	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.pricing__intro {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.pricing__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.pricing__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.pricing__lead {
+		max-width: 34em;
+		color: var(--sx-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	/* The panels: softly framed, flat, one to four across; each spans five shared rows so its parts sit level. */
+	.pricing__plans {
+		display: grid;
+		gap: var(--so-space-lg);
+		align-items: stretch;
+	}
+	.pricing__plan {
+		display: grid;
+		grid-template-rows: subgrid;
+		grid-row: span 5;
+		row-gap: var(--so-space-md);
+		padding: var(--so-space-lg);
+		border: 1px solid var(--sx-rule);
+		border-radius: var(--so-radius-lg);
+		background-color: var(--sx-panel);
+		color: inherit;
+	}
+	.pricing__plan--featured {
+		border-color: var(--so-surface-ink, var(--so-color-brand));
+		box-shadow: inset 0 0 0 1px var(--so-surface-ink, var(--so-color-brand));
+	}
+	.pricing__top {
+		grid-row: 1;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-xs);
+	}
+	.pricing__name {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform);
+	}
+	/* Said in words, not colour alone: the owner's own label for the plan they mark. */
+	.pricing__badge {
+		padding: 2px var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
+		background-color: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 14%, transparent);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.pricing__description {
+		grid-row: 2;
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.pricing__cost {
+		grid-row: 3;
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-xs);
+		padding-block: var(--so-space-md);
+		border-block: 1px solid var(--sx-rule);
+		font-variant-numeric: tabular-nums;
+	}
+	.pricing__price-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-xs);
+	}
+	.pricing__price {
+		font-family: var(--so-text-stat-family);
+		font-size: var(--so-text-stat-size);
+		line-height: var(--so-text-stat-line-height);
+		font-weight: var(--so-text-stat-weight);
+		letter-spacing: var(--so-text-stat-tracking);
+	}
+	.pricing__prefix,
+	.pricing__period {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+	}
+	.pricing__price-note {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:global(.pricing__features) {
+		grid-row: 4;
+		align-self: start;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:global(.pricing__action) {
+		grid-row: 5;
+		align-self: end;
+		width: 100%;
+	}
+
+	@media (min-width: 768px) {
+		.pricing__plans {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* An odd one out runs the full width rather than leaving a hole. */
+		.pricing__plan:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.pricing__plans {
+			grid-template-columns: repeat(var(--pricing-count, 3), minmax(0, 1fr));
+		}
+		.pricing__plan:where(:last-child:nth-child(odd)) {
+			grid-column: auto;
+		}
+	}
+	/* A phone: the panels stack, and each keeps its own natural rows. */
+	@media (max-width: 767.98px) {
+		.pricing__plans {
+			grid-auto-rows: auto;
+		}
+		.pricing__plan {
+			grid-template-rows: none;
+			grid-row: auto;
+		}
+		.pricing__top,
+		.pricing__description,
+		.pricing__cost,
+		:global(.pricing__features),
+		:global(.pricing__action) {
+			grid-row: auto;
+		}
 	}
 </style>

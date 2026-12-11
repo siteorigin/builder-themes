@@ -1,32 +1,33 @@
 {
 	"componentId": "cta.banner",
 	"contractVersion": 1,
-	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"name": "Appointment panel",
+	"description": "The closing step of a page as one calm panel: a heading, a lead, one primary action and a quiet link, with the practical details and a call or email alternative beside them. Soft, tinted, brand and dark tones; the soft panel is the only surface that rests on a shadow.",
 	"category": "conversion",
 	"tags": [
 		"cta",
 		"call to action",
-		"banner",
+		"appointment",
+		"booking",
 		"contact",
-		"sign up",
-		"book",
 		"conversion",
-		"closing"
+		"closing",
+		"panel",
+		"enquiry"
 	],
 	"icon": "megaphone",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "Introductory call",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A closing line that asks for the next step",
+			"default": "Arrange a short introductory call",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what happens when someone gets in touch.",
+			"default": "A quick call to say what you are looking for and ask anything you like. There is no obligation to book sessions.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -101,6 +102,71 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"facts": {
+			"type": "list",
+			"label": "Practical details",
+			"itemLabel": "Fact",
+			"group": "Details",
+			"description": "Hours, place or how long a call takes: each a line icon and a few words, beside the words from desktop and below them on a phone. Leave it empty for a panel of words and a button.",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "map-pin"
+				},
+				"label": {
+					"type": "string",
+					"label": "Text",
+					"default": "A practical fact",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "fact-1",
+					"icon": "clock",
+					"label": "Calls take about 15 minutes"
+				},
+				{
+					"id": "fact-2",
+					"icon": "calendar",
+					"label": "Monday to Friday, 9am to 5pm"
+				},
+				{
+					"id": "fact-3",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				}
+			],
+			"max": 4,
+			"min": 0,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"altNote": {
+			"type": "string",
+			"label": "Alternative: lead-in",
+			"default": "Prefer to talk?",
+			"group": "Details",
+			"description": "A few words before the call or email link, such as \"Prefer to talk?\". Shown with the link beneath it."
+		},
+		"altLabel": {
+			"type": "string",
+			"label": "Alternative: link text",
+			"default": "",
+			"group": "Details",
+			"description": "A phone number or email address, as it should read. It shows only when it also has a link."
+		},
+		"altLink": {
+			"type": "link",
+			"label": "Alternative: link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Details"
 		}
 	},
 	"copyFields": [
@@ -108,7 +174,10 @@
 		"heading",
 		"lead",
 		"primaryLabel",
-		"secondaryLabel"
+		"secondaryLabel",
+		"facts.label",
+		"altNote",
+		"altLabel"
 	],
 	"outline": {
 		"root": {
@@ -159,7 +228,7 @@
 							"label": {
 								"$prop": "primaryLabel"
 							},
-							"appearance": "light",
+							"appearance": "primary",
 							"when": {
 								"$prop": "primaryLabel"
 							}
@@ -176,6 +245,63 @@
 							"appearance": "text",
 							"when": {
 								"$prop": "secondaryLabel"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "facts",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "fact",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-fact-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							"when": {
+								"$prop": "facts"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "md-alt-note",
+							"tag": "p",
+							"text": {
+								"$prop": "altNote"
+							},
+							"when": {
+								"$prop": "altLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "alt",
+							"link": {
+								"$prop": "altLink"
+							},
+							"label": {
+								"$prop": "altLabel"
+							},
+							"appearance": "plain",
+							"when": {
+								"$prop": "altLabel"
 							}
 						}
 					]
@@ -217,7 +343,7 @@
 		},
 		"content": {
 			"nodeId": "content",
-			"label": "Copy",
+			"label": "Words and actions",
 			"styleControls": [
 				"maxWidth",
 				"gap"
@@ -278,6 +404,49 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Practical details",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"gap",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock"
+			],
+			"list": "facts"
+		},
+		"factIcon": {
+			"nodeId": "factIcon",
+			"label": "Fact icon",
+			"styleControls": [
+				"color"
+			],
+			"list": "facts"
+		},
+		"alt": {
+			"nodeId": "alt",
+			"label": "Call or email",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -287,10 +456,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Brand panel"
+					"label": "Soft panel (white, lifted)"
 				},
 				"muted": {
-					"label": "Soft panel"
+					"label": "Tinted panel"
+				},
+				"brand": {
+					"label": "Brand panel"
 				},
 				"inverse": {
 					"label": "Dark panel"
@@ -303,12 +475,77 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Words, then details beside them"
 				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "Words, then details beneath"
+				},
+				"centered": {
+					"label": "Centred"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A dental practice asking for an appointment",
+			"props": {
+				"eyebrow": "New patients",
+				"heading": "Request your first appointment",
+				"lead": "Tell us a little about you and what you would like to be seen for, and the practice will contact you to arrange a time.",
+				"facts": [
+					{
+						"id": "fact-1",
+						"icon": "clock",
+						"label": "Open Monday to Friday, 8am to 6pm"
+					},
+					{
+						"id": "fact-2",
+						"icon": "map-pin",
+						"label": "12 Parkside Road, Leeds"
+					},
+					{
+						"id": "fact-3",
+						"icon": "accessibility",
+						"label": "Step-free entrance"
+					}
+				],
+				"altNote": "Prefer to talk?",
+				"altLabel": "0113 496 0123",
+				"altLink": {
+					"type": "tel",
+					"target": "0113 496 0123"
+				}
+			}
+		},
+		{
+			"description": "A yoga studio inviting people to a first class",
+			"props": {
+				"eyebrow": "Your first class",
+				"heading": "Come and try a class",
+				"lead": "Bring a water bottle and wear something comfortable. We have mats, blocks and blankets for you to borrow.",
+				"facts": [
+					{
+						"id": "fact-1",
+						"icon": "clock",
+						"label": "Classes from 45 minutes"
+					},
+					{
+						"id": "fact-2",
+						"icon": "users",
+						"label": "Up to ten people in a class"
+					}
+				],
+				"altNote": "Not sure which class?",
+				"altLabel": "hello@openform.example",
+				"altLink": {
+					"type": "email",
+					"target": "hello@openform.example"
+				}
+			},
+			"variants": {
+				"tone": "muted"
+			}
+		}
+	]
 }

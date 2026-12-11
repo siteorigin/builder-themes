@@ -1,20 +1,17 @@
 {
 	"componentId": "content.pages",
 	"contractVersion": 1,
-	"name": "Page list",
-	"description": "Cards linking to pages of this site in the order you choose. Each card shows its page's title, description and sharing image unless you give it its own. Use for a portfolio, case studies, a project index or a directory of services.",
+	"name": "Page directory",
+	"description": "A directory of this site’s pages: a framed card for each page chosen, in order, with its picture, its title as the link and its description, the whole card a single target. Cards can be grouped under categories, which adds a filter once there are two or more. Use for a services index, a guides section or a set of locations.",
 	"category": "content",
 	"tags": [
-		"portfolio",
-		"projects",
-		"case study",
-		"case studies",
+		"pages",
 		"directory",
 		"index",
-		"page list",
-		"pages",
-		"work",
-		"teasers",
+		"links",
+		"cards",
+		"guides",
+		"navigation",
 		"listing"
 	],
 	"icon": "layout-list",
@@ -348,5 +345,33 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A guides index for a Pilates studio",
+			"props": {
+				"heading": "Guides for new clients",
+				"items": [
+					{
+						"pageLink": {
+							"type": "page",
+							"target": "/classes"
+						},
+						"title": "Which class is right for me?",
+						"description": "A short guide to our class levels.",
+						"group": "Classes"
+					},
+					{
+						"pageLink": {
+							"type": "page",
+							"target": "/first-class"
+						},
+						"title": "Your first class",
+						"description": "What to bring and what to expect.",
+						"group": "Classes"
+					}
+				]
+			}
+		}
+	]
 }

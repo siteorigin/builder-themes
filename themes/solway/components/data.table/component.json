@@ -1,22 +1,18 @@
 {
 	"componentId": "data.table",
 	"contractVersion": 1,
-	"name": "Data table",
-	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"name": "Readable table",
+	"description": "A heading and a table with comfortable cells, hairline rules between rows and a quiet header: a timetable, a list of session lengths or a schedule of fees, with an optional caption and the first column naming each row. A wide table scrolls inside its own region rather than the page.",
 	"category": "content",
 	"tags": [
 		"table",
-		"data table",
 		"timetable",
 		"schedule",
+		"data",
+		"fees",
+		"hours",
 		"comparison",
-		"compare",
-		"side by side",
-		"rows",
-		"columns",
-		"opening hours",
-		"price list",
-		"specifications"
+		"rows and columns"
 	],
 	"icon": "list",
 	"properties": {
@@ -28,7 +24,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A table with named columns",
+			"default": "Session times and lengths",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -72,9 +68,8 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "What the table lists",
-			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
-			"sampleDefault": true
+			"default": "",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area."
 		},
 		"table": {
 			"type": "table",
@@ -83,36 +78,36 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_0",
+						"label": "Session"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
-					},
-					{
-						"id": "col_price",
-						"label": "Price",
+						"id": "col_1",
+						"label": "Length",
 						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_0": [
 								{
-									"text": "First item"
+									"text": "Initial assessment"
 								}
 							],
-							"col_when": [
+							"col_1": [
 								{
-									"text": "Mondays"
+									"text": "60 minutes"
 								}
 							],
-							"col_price": [
+							"col_2": [
 								{
-									"text": "$10"
+									"text": "In person"
 								}
 							]
 						}
@@ -120,19 +115,19 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_0": [
 								{
-									"text": "Second item"
+									"text": "Follow-up session"
 								}
 							],
-							"col_when": [
+							"col_1": [
 								{
-									"text": "Wednesdays"
+									"text": "45 minutes"
 								}
 							],
-							"col_price": [
+							"col_2": [
 								{
-									"text": "$20"
+									"text": "In person or online"
 								}
 							]
 						}
@@ -140,19 +135,19 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_0": [
 								{
-									"text": "Third item"
+									"text": "Exercise class"
 								}
 							],
-							"col_when": [
+							"col_1": [
 								{
-									"text": "Saturdays"
+									"text": "30 minutes"
 								}
 							],
-							"col_price": [
+							"col_2": [
 								{
-									"text": "$40"
+									"text": "Small group"
 								}
 							]
 						}
@@ -164,7 +159,7 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": true
 		}
 	},
 	"parts": {
@@ -255,5 +250,168 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The class timetable of a Pilates studio",
+			"props": {
+				"heading": "This term’s classes",
+				"table": {
+					"columns": [
+						{
+							"id": "col_0",
+							"label": "Class"
+						},
+						{
+							"id": "col_1",
+							"label": "Monday"
+						},
+						{
+							"id": "col_2",
+							"label": "Tuesday"
+						},
+						{
+							"id": "col_3",
+							"label": "Wednesday"
+						},
+						{
+							"id": "col_4",
+							"label": "Thursday"
+						},
+						{
+							"id": "col_5",
+							"label": "Friday"
+						},
+						{
+							"id": "col_6",
+							"label": "Saturday"
+						}
+					],
+					"rows": [
+						{
+							"id": "row_1",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Beginners"
+									}
+								],
+								"col_1": [
+									{
+										"text": "9:30"
+									}
+								],
+								"col_2": [
+									{
+										"text": ""
+									}
+								],
+								"col_3": [
+									{
+										"text": "9:30"
+									}
+								],
+								"col_4": [
+									{
+										"text": ""
+									}
+								],
+								"col_5": [
+									{
+										"text": "9:30"
+									}
+								],
+								"col_6": [
+									{
+										"text": ""
+									}
+								]
+							}
+						},
+						{
+							"id": "row_2",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Mixed level"
+									}
+								],
+								"col_1": [
+									{
+										"text": ""
+									}
+								],
+								"col_2": [
+									{
+										"text": "18:00"
+									}
+								],
+								"col_3": [
+									{
+										"text": ""
+									}
+								],
+								"col_4": [
+									{
+										"text": "18:00"
+									}
+								],
+								"col_5": [
+									{
+										"text": ""
+									}
+								],
+								"col_6": [
+									{
+										"text": "10:00"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_3",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Gentle"
+									}
+								],
+								"col_1": [
+									{
+										"text": "11:00"
+									}
+								],
+								"col_2": [
+									{
+										"text": ""
+									}
+								],
+								"col_3": [
+									{
+										"text": ""
+									}
+								],
+								"col_4": [
+									{
+										"text": "11:00"
+									}
+								],
+								"col_5": [
+									{
+										"text": ""
+									}
+								],
+								"col_6": [
+									{
+										"text": ""
+									}
+								]
+							}
+						}
+					]
+				},
+				"rowHeaders": true
+			}
+		}
+	]
 }

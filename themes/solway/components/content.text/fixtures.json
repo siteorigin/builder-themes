@@ -1,13 +1,13 @@
 {
-	"long-copy": {
+	"long-form": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"eyebrow": "Privacy",
 			"body": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit."
 						}
 					]
 				},
@@ -15,7 +15,15 @@
 					"type": "h3",
 					"spans": [
 						{
-							"text": "A subheading inside the text"
+							"text": "What we collect"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Your name, phone number and email, the date of each appointment, and notes about your care. We do not collect anything we do not use."
 						}
 					]
 				},
@@ -24,26 +32,503 @@
 					"items": [
 						[
 							{
-								"text": "A first point in a list"
+								"text": "Contact details, so we can confirm bookings"
 							}
 						],
 						[
 							{
-								"text": "A second point, a little longer than the first"
+								"text": "Notes from each visit, so your care carries on from where it left off"
 							}
 						],
 						[
 							{
-								"text": "A third point with "
-							},
-							{
-								"text": "a link",
-								"link": {
-									"type": "url",
-									"target": "https://example.com/"
-								}
+								"text": "A payment record, for our accounts"
 							}
 						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "How long we keep it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep notes for as long as the law asks us to, and then we delete them. You can ask us to explain this at any time."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Your notes are yours: we will always show you what we have written."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you have a question, ask us at your next visit or send a message."
+						}
+					]
+				}
+			]
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "stacked"
+		},
+		"props": {
+			"eyebrow": "Privacy",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we collect"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Your name, phone number and email, the date of each appointment, and notes about your care. We do not collect anything we do not use."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Contact details, so we can confirm bookings"
+							}
+						],
+						[
+							{
+								"text": "Notes from each visit, so your care carries on from where it left off"
+							}
+						],
+						[
+							{
+								"text": "A payment record, for our accounts"
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "How long we keep it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep notes for as long as the law asks us to, and then we delete them. You can ask us to explain this at any time."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Your notes are yours: we will always show you what we have written."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you have a question, ask us at your next visit or send a message."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-eyebrow-short": {
+		"props": {
+			"eyebrow": ""
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we collect"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Your name, phone number and email, the date of each appointment, and notes about your care. We do not collect anything we do not use."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Contact details, so we can confirm bookings"
+							}
+						],
+						[
+							{
+								"text": "Notes from each visit, so your care carries on from where it left off"
+							}
+						],
+						[
+							{
+								"text": "A payment record, for our accounts"
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "How long we keep it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep notes for as long as the law asks us to, and then we delete them. You can ask us to explain this at any time."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Your notes are yours: we will always show you what we have written."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you have a question, ask us at your next visit or send a message."
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-heading": {
+		"props": {
+			"heading": "A very long heading that names the policy, the people it applies to and when it takes effect, to see how it wraps",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we collect"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Your name, phone number and email, the date of each appointment, and notes about your care. We do not collect anything we do not use."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Contact details, so we can confirm bookings"
+							}
+						],
+						[
+							{
+								"text": "Notes from each visit, so your care carries on from where it left off"
+							}
+						],
+						[
+							{
+								"text": "A payment record, for our accounts"
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "How long we keep it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep notes for as long as the law asks us to, and then we delete them. You can ask us to explain this at any time."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Your notes are yours: we will always show you what we have written."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you have a question, ask us at your next visit or send a message."
+						}
+					]
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we collect"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Your name, phone number and email, the date of each appointment, and notes about your care. We do not collect anything we do not use."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Contact details, so we can confirm bookings"
+							}
+						],
+						[
+							{
+								"text": "Notes from each visit, so your care carries on from where it left off"
+							}
+						],
+						[
+							{
+								"text": "A payment record, for our accounts"
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "How long we keep it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep notes for as long as the law asks us to, and then we delete them. You can ask us to explain this at any time."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Your notes are yours: we will always show you what we have written."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you have a question, ask us at your next visit or send a message."
+						}
+					]
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What we collect"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Your name, phone number and email, the date of each appointment, and notes about your care. We do not collect anything we do not use."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Contact details, so we can confirm bookings"
+							}
+						],
+						[
+							{
+								"text": "Notes from each visit, so your care carries on from where it left off"
+							}
+						],
+						[
+							{
+								"text": "A payment record, for our accounts"
+							}
+						]
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "How long we keep it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep notes for as long as the law asks us to, and then we delete them. You can ask us to explain this at any time."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "Your notes are yours: we will always show you what we have written."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "If you have a question, ask us at your next visit or send a message."
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "كيف نتعامل مع معلوماتك",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نحتفظ فقط بما نحتاجه للعناية بك: بيانات الاتصال وسبب زيارتك وملاحظاتنا."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "يمكنك طلب الاطلاع على ملاحظاتك في أي وقت."
+						}
 					]
 				}
 			]
@@ -51,8 +536,8 @@
 	},
 	"empty": {
 		"props": {
-			"eyebrow": "",
-			"heading": ""
+			"heading": "",
+			"body": []
 		}
 	}
 }

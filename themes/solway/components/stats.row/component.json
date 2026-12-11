@@ -1,29 +1,30 @@
 {
 	"componentId": "stats.row",
 	"contractVersion": 1,
-	"name": "Statistics",
-	"description": "Large figures, each with what it measures and an optional line saying when or how, under an optional heading, with an optional note on where the figures come from.",
+	"name": "Practical figures",
+	"description": "A few figures a visitor can use (how long a first appointment lasts, how much notice a change needs), each large in the display face with a unit, a label and optional context. For figures the owner can stand behind: there is no default count of clients, years or results.",
 	"category": "social-proof",
 	"tags": [
-		"stats",
-		"numbers",
 		"figures",
-		"metrics",
-		"results",
-		"facts"
+		"numbers",
+		"facts",
+		"details",
+		"at a glance",
+		"practical",
+		"stats",
+		"row"
 	],
 	"icon": "chart-line",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
-			"sampleDefault": true
+			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A few figures worth knowing",
+			"default": "The practical details",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -95,31 +96,24 @@
 			"default": [
 				{
 					"id": "item-1",
-					"value": "1",
-					"unit": "",
-					"label": "First figure",
-					"context": "When or how it was measured"
+					"value": "60",
+					"unit": "minutes",
+					"label": "First appointment",
+					"context": "Time to talk, assess and plan."
 				},
 				{
 					"id": "item-2",
-					"value": "2",
-					"unit": "",
-					"label": "Second figure",
-					"context": "When or how it was measured"
+					"value": "45",
+					"unit": "minutes",
+					"label": "Follow-up sessions",
+					"context": ""
 				},
 				{
 					"id": "item-3",
-					"value": "3",
-					"unit": "",
-					"label": "Third figure",
-					"context": "When or how it was measured"
-				},
-				{
-					"id": "item-4",
-					"value": "4",
-					"unit": "",
-					"label": "Fourth figure",
-					"context": "When or how it was measured"
+					"value": "24",
+					"unit": "hours",
+					"label": "Notice to change a booking",
+					"context": "So someone else can have the time."
 				}
 			],
 			"max": 8,
@@ -129,7 +123,7 @@
 		"note": {
 			"type": "string",
 			"label": "Source note",
-			"default": "A short note, such as where these figures come from or what they leave out.",
+			"default": "Illustrative figures: replace them with your own.",
 			"multiline": true,
 			"sampleDefault": true
 		}
@@ -335,13 +329,8 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "Figures",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"columnGap"
 			]
 		},
@@ -355,7 +344,7 @@
 		},
 		"value": {
 			"nodeId": "value",
-			"label": "Value",
+			"label": "Number",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -418,15 +407,37 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Four across"
+					"label": "One row"
 				},
 				"three-columns": {
-					"label": "Three across"
+					"label": "Three columns"
 				},
 				"split": {
-					"label": "Heading beside figures"
+					"label": "Beside the heading"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The practical details of a salon",
+			"props": {
+				"heading": "Good to know",
+				"items": [
+					{
+						"value": "90",
+						"unit": "minutes",
+						"label": "A colour appointment",
+						"context": "Including the consultation."
+					},
+					{
+						"value": "30",
+						"unit": "minutes",
+						"label": "A cut and finish",
+						"context": ""
+					}
+				]
+			}
+		}
+	]
 }

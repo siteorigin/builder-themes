@@ -1,20 +1,18 @@
 {
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
-	"name": "Pricing comparison",
-	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"name": "Compare passes and memberships",
+	"description": "Two to four passes or memberships side by side in a table: price and period for each, a row for each thing compared (a check, a dash or a short note), actions beneath, and a note after. Only the option the owner marks gets a “most chosen” label.",
 	"category": "conversion",
 	"tags": [
-		"pricing",
-		"plans",
-		"packages",
 		"compare",
 		"comparison",
+		"passes",
+		"memberships",
+		"plans",
+		"pricing",
 		"table",
-		"matrix",
-		"features",
-		"tiers",
-		"membership"
+		"studio"
 	],
 	"icon": "table",
 	"properties": {
@@ -27,9 +25,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"group": "Text",
-			"sampleDefault": true
+			"default": "Compare your options",
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what every plan has in common.",
+			"default": "The same classes and the same teachers; what changes is how you pay and how far ahead you can book.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -109,9 +106,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan one",
-				"price": "$20",
-				"period": "per month",
+				"name": "Drop-in",
+				"price": "$18",
+				"period": "per class",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -157,9 +154,9 @@
 				}
 			},
 			"default": {
-				"name": "Plan two",
-				"price": "$40",
-				"period": "per month",
+				"name": "Ten-class pass",
+				"price": "$150",
+				"period": "for ten classes",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
@@ -205,8 +202,8 @@
 				}
 			},
 			"default": {
-				"name": "Plan three",
-				"price": "Custom",
+				"name": "Monthly membership",
+				"price": "$89",
 				"period": "per month",
 				"actionLabel": "",
 				"actionLink": {
@@ -266,8 +263,8 @@
 		"highlightLabel": {
 			"type": "string",
 			"label": "Recommended label",
-			"default": "Recommended",
-			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
+			"default": "Most chosen",
+			"description": "The label above the option the Highlight setting marks. Nothing is marked unless you choose one.",
 			"group": "Plans"
 		},
 		"features": {
@@ -387,8 +384,8 @@
 			"default": [
 				{
 					"id": "item-1",
-					"feature": "First feature",
-					"detail": "A short line on what this feature covers",
+					"feature": "Any class on the timetable",
+					"detail": "",
 					"one": "included",
 					"oneNote": "",
 					"two": "included",
@@ -400,85 +397,46 @@
 				},
 				{
 					"id": "item-2",
-					"feature": "Second feature",
-					"detail": "",
-					"one": "included",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"feature": "Book ahead",
+					"detail": "How far in advance you can reserve a place.",
+					"one": "text",
+					"oneNote": "Same week",
+					"two": "text",
+					"twoNote": "One week",
+					"three": "text",
+					"threeNote": "Two weeks",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-3",
-					"feature": "Third feature",
+					"feature": "Valid for",
 					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"one": "text",
+					"oneNote": "The day booked",
+					"two": "text",
+					"twoNote": "Six months",
+					"three": "text",
+					"threeNote": "While active",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-4",
-					"feature": "Fourth feature",
+					"feature": "Bring a friend",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
-					"two": "included",
+					"two": "excluded",
 					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
+					"three": "text",
+					"threeNote": "Once a month",
 					"four": "text",
 					"fourNote": ""
 				},
 				{
 					"id": "item-5",
-					"feature": "Fifth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "text",
-					"twoNote": "A note",
-					"three": "text",
-					"threeNote": "A note",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-6",
-					"feature": "Sixth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-7",
-					"feature": "Seventh feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "A note",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-8",
-					"feature": "Eighth feature",
+					"feature": "Pause when you are away",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
@@ -511,7 +469,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "A short note on what the prices leave out.",
+			"default": "Passes are not refundable. Memberships can be paused or cancelled with 14 days’ notice.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
@@ -768,25 +726,95 @@
 		"highlight": {
 			"label": "Recommended plan",
 			"prop": "variant_highlight",
-			"default": "two",
+			"default": "none",
 			"options": {
 				"none": {
-					"label": "None"
+					"label": "None marked"
 				},
 				"one": {
-					"label": "First plan"
+					"label": "First option"
 				},
 				"two": {
-					"label": "Second plan"
+					"label": "Second option"
 				},
 				"three": {
-					"label": "Third plan"
+					"label": "Third option"
 				},
 				"four": {
-					"label": "Fourth plan"
+					"label": "Fourth option"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "Two physiotherapy session packages compared.",
+			"props": {
+				"heading": "Session packages",
+				"planOne": {
+					"name": "Single session",
+					"price": "$70",
+					"period": "per session",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"planTwo": {
+					"name": "Block of five",
+					"price": "$325",
+					"period": "for five",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"planThree": {
+					"name": "",
+					"price": "",
+					"period": "",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"features": [
+					{
+						"id": "a",
+						"feature": "Appointment length",
+						"detail": "",
+						"one": "text",
+						"oneNote": "45 min",
+						"two": "text",
+						"twoNote": "45 min",
+						"three": "text",
+						"threeNote": "",
+						"four": "text",
+						"fourNote": ""
+					},
+					{
+						"id": "b",
+						"feature": "Use within",
+						"detail": "",
+						"one": "text",
+						"oneNote": "n/a",
+						"two": "text",
+						"twoNote": "Six months",
+						"three": "text",
+						"threeNote": "",
+						"four": "text",
+						"fourNote": ""
+					}
+				],
+				"note": "Packages are not refundable."
+			},
+			"variants": {
+				"highlight": "none"
+			}
+		}
+	]
 }

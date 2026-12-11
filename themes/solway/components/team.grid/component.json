@@ -1,16 +1,19 @@
 {
 	"componentId": "team.grid",
 	"contractVersion": 1,
-	"name": "Team",
-	"description": "People with portraits, names, roles and a short bio.",
+	"name": "Practitioners",
+	"description": "The people a client will meet: a portrait in a rounded 4:5 frame with the name and role below, a short bio and, when the owner supplies them, credentials. A grid up to four to a row (then three, two and one), or a profile with the portrait beside the full biography for a solo practice or a lead practitioner. A person with a link has their name as the link. Use for the team page or a single practitioner’s introduction.",
 	"category": "social-proof",
 	"tags": [
 		"team",
+		"practitioners",
 		"people",
 		"staff",
+		"portraits",
 		"about",
-		"founders",
-		"employees"
+		"profile",
+		"clinicians",
+		"meet the team"
 	],
 	"icon": "users",
 	"properties": {
@@ -22,7 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "The people you will see",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,9 +63,8 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
-			"multiline": true,
-			"sampleDefault": true
+			"default": "",
+			"multiline": true
 		},
 		"people": {
 			"type": "list",
@@ -75,34 +77,43 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "A head-and-shoulders photograph, in portrait. Without one the person keeps a quiet tinted frame of the same shape."
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
 					"default": "Name",
-					"required": true,
 					"sampleDefault": true
 				},
 				"role": {
 					"type": "string",
 					"label": "Role",
-					"default": ""
+					"default": "Role",
+					"sampleDefault": true
 				},
 				"bio": {
 					"type": "string",
 					"label": "Bio",
+					"default": "A few sentences: how this person works with clients, and what they like about it.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"credentials": {
+					"type": "string",
+					"label": "Credentials",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"description": "Optional. Training, registrations or memberships the person actually holds, in the owner’s own words. Left empty it is not shown."
 				},
 				"link": {
 					"type": "link",
-					"label": "Profile link",
+					"label": "Link",
 					"default": {
 						"type": "none",
 						"target": ""
 					},
-					"description": "Where the name goes when it is clicked: a profile page, a mailto: address or a professional profile. Leave it empty for a name that is not a link."
+					"description": "Optional. Makes the person’s name a link, for example to a longer profile or their booking page."
 				}
 			},
 			"default": [
@@ -112,9 +123,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "First person",
-					"role": "Their role",
-					"bio": "A sentence or two about the first person.",
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "Alex works one to one, and is happiest when a plan is simple enough to fit into a normal week.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,9 +138,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Second person",
-					"role": "Their role",
-					"bio": "A sentence or two about the second person.",
+					"name": "Sam Reid",
+					"role": "Physiotherapist",
+					"bio": "Sam works with people returning to activity, and likes to explain things with a drawing.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -140,9 +153,10 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Third person",
-					"role": "Their role",
-					"bio": "A sentence or two about the third person.",
+					"name": "Jo Hartley",
+					"role": "Practice manager",
+					"bio": "Jo looks after bookings and answers the phone, and is the first person you will speak to.",
+					"credentials": "",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -150,6 +164,7 @@
 				}
 			],
 			"max": 16,
+			"min": 1,
 			"titleField": "name",
 			"sampleDefault": true
 		}
@@ -175,6 +190,9 @@
 					"tag": "p",
 					"text": {
 						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
 					}
 				},
 				{
@@ -196,12 +214,18 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
 					}
 				},
 				{
 					"kind": "element",
 					"id": "grid",
 					"tag": "ul",
+					"when": {
+						"$prop": "people"
+					},
 					"children": [
 						{
 							"kind": "repeat",
@@ -214,53 +238,48 @@
 									"tag": "li",
 									"children": [
 										{
-											"kind": "element",
+											"kind": "text",
 											"id": "name",
-											"tag": "div",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-name",
-													"tag": "h3",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "link"
-													},
-													"itemHeading": true
-												},
-												{
-													"kind": "link",
-													"id": "md-name-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "name"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													},
-													"itemHeading": true
-												}
-											]
+											"tag": "h3",
+											"text": {
+												"$item": "name"
+											},
+											"itemHeading": true,
+											"when": {
+												"$item": "name"
+											}
 										},
 										{
 											"kind": "text",
-											"id": "md-role",
+											"id": "role",
 											"tag": "p",
 											"text": {
+												"$item": "role"
+											},
+											"when": {
 												"$item": "role"
 											}
 										},
 										{
 											"kind": "text",
-											"id": "md-bio",
+											"id": "bio",
 											"tag": "p",
 											"text": {
 												"$item": "bio"
+											},
+											"when": {
+												"$item": "bio"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "credentials",
+											"tag": "p",
+											"text": {
+												"$item": "credentials"
+											},
+											"when": {
+												"$item": "credentials"
 											}
 										}
 									]
@@ -318,33 +337,16 @@
 		},
 		"grid": {
 			"nodeId": "grid",
-			"label": "Grid",
+			"label": "People",
 			"styleControls": [
-				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"gap"
 			]
 		},
 		"card": {
 			"nodeId": "card",
-			"label": "Card",
+			"label": "Person",
 			"styleControls": [
-				"background",
-				"border",
-				"radius",
-				"shadow",
-				"paddingBlock",
-				"paddingInline",
-				"gap",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"gap"
 			],
 			"list": "people"
 		},
@@ -353,12 +355,8 @@
 			"label": "Portrait",
 			"styleControls": [
 				"aspectRatio",
-				"width",
 				"radius",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing"
+				"objectPosition"
 			],
 			"list": "people"
 		},
@@ -368,6 +366,35 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Bio",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "people"
+		},
+		"credentials": {
+			"nodeId": "credentials",
+			"label": "Credentials",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			],
 			"list": "people"
 		}
@@ -388,6 +415,55 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Grid"
+				},
+				"profile": {
+					"label": "Profile: portrait beside the biography"
+				}
+			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "The dentists at a family practice",
+			"props": {
+				"heading": "Meet your dentists",
+				"people": [
+					{
+						"name": "Dr Priya Nair",
+						"role": "Dentist",
+						"bio": "Priya enjoys looking after families and is patient with nervous children."
+					},
+					{
+						"name": "Tom Ellery",
+						"role": "Dental hygienist",
+						"bio": "Tom helps people keep their teeth healthy between check-ups."
+					}
+				]
+			}
+		},
+		{
+			"description": "A solo hairdresser introducing herself",
+			"props": {
+				"heading": "Hello, I’m Lena",
+				"people": [
+					{
+						"name": "Lena Vos",
+						"role": "Owner and stylist",
+						"bio": "I have run this small salon for years. Appointments are unhurried, and I only book one client at a time."
+					}
+				]
+			},
+			"variants": {
+				"layout": "profile"
+			}
+		}
+	]
 }

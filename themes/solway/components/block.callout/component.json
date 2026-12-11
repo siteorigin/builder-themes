@@ -2,7 +2,7 @@
 	"componentId": "block.callout",
 	"contractVersion": 1,
 	"name": "Callout box",
-	"description": "A box with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A calm card with a small icon, a short heading, a sentence or two and an optional button, for a note, an offer or the next step. White with a hairline by default; soft and dark tones. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -30,7 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short heading",
+			"default": "Before your first visit",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "A sentence or two about the note, offer or next step.",
+			"default": "Arrive five minutes early and bring any letters or notes you would like us to see.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -226,5 +226,31 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A dental practice: how to reach a first appointment",
+			"props": {
+				"icon": "calendar-check",
+				"heading": "New patients are welcome",
+				"text": "Call or request an appointment online and we will find a time for your first examination.",
+				"actionLabel": "Request an appointment",
+				"actionLink": {
+					"type": "page",
+					"target": "/contact"
+				}
+			}
+		},
+		{
+			"description": "A yoga studio: what to bring",
+			"props": {
+				"icon": "leaf",
+				"heading": "Your first class",
+				"text": "Wear something comfortable. Mats, blocks and blankets are here for you to borrow."
+			},
+			"variants": {
+				"tone": "muted"
+			}
+		}
+	]
 }

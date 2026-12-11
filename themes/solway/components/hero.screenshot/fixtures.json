@@ -1,27 +1,155 @@
 {
-	"long-copy": {
+	"booking": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"frameTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"primaryLabel": "An action",
+			"primaryLabel": "Book a session",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/primary"
+				"target": "https://example.com/book"
 			},
-			"secondaryLabel": "A secondary action",
+			"secondaryLabel": "Call 0117 496 0123",
 			"secondaryLink": {
-				"type": "url",
-				"target": "https://example.com/secondary"
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
 			}
 		}
 	},
-	"empty": {
+	"plain-frame": {
 		"props": {
-			"eyebrow": "",
-			"lead": "",
-			"caption": ""
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": "@media:studio-space",
+				"alt": "An empty sunlit studio with rolled mats"
+			}
+		},
+		"variants": {
+			"frame": "plain",
+			"tone": "muted"
+		}
+	},
+	"centred": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": "@media:salon-interior",
+				"alt": "Two styling chairs in front of mirrors in a warm salon"
+			}
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"inverse": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-image": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"no-caption": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": "@media:dental-hero",
+				"alt": "A bright dental practice reception"
+			},
+			"caption": "",
+			"frameTitle": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Online booking for new and returning clients",
+			"heading": "Choose an appointment time that suits you, from any device, at any hour of the day or night",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. See the sessions that are free, pick one, and confirm in a minute or two, and change it later from the email we send you.",
+			"primaryLabel": "Book an appointment online",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "Telephone reception on 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"frameTitle": "Book an appointment at the Redland Physiotherapy and Sports Injury Clinic",
+			"caption": "An example of the booking page. The times, prices and practitioners shown are samples and not an offer.",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الحجز عبر الإنترنت",
+			"heading": "اختر الوقت المناسب لك من أي جهاز",
+			"lead": "شاهد الجلسات المتاحة واختر واحدة وأكّد حجزك في دقيقة أو دقيقتين.",
+			"primaryLabel": "احجز جلسة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"frameTitle": "احجز جلسة",
+			"caption": "مثال على صفحة الحجز. الأوقات المعروضة أمثلة فقط.",
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			}
+		}
+	},
+	"handles": {
+		"props": {
+			"primaryLabel": "Book a session",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
 		}
 	}
 }

@@ -1,61 +1,376 @@
 {
-	"long-copy": {
+	"four-steps": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-			"actionLabel": "An action",
+			"actionLabel": "Book a first appointment",
 			"actionLink": {
 				"type": "url",
-				"target": "https://example.com/action"
+				"target": "https://example.com/book"
 			},
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"icon": "",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"icon": "",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"icon": "",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
-				},
-				{
-					"id": "item-5",
-					"icon": "circle-check",
-					"title": "Fifth step",
-					"description": "A sentence or two about the fifth step."
-				},
-				{
-					"id": "item-6",
-					"icon": "circle-check",
-					"title": "Sixth step",
-					"description": "A sentence or two about the sixth step."
+					"icon": "",
+					"title": "Stage 4",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": ""
 				}
 			]
 		}
 	},
-	"one-item": {
+	"three-steps": {
+		"props": {
+			"eyebrow": "Your first visit",
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				}
+			]
+		}
+	},
+	"no-notes": {
 		"props": {
 			"steps": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"icon": "",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": ""
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": ""
+				}
+			]
+		}
+	},
+	"icons": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-2",
+					"icon": "users",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				}
+			]
+		}
+	},
+	"beside-heading": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Stage 4",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				}
+			]
+		}
+	},
+	"six-long": {
+		"props": {
+			"actionLabel": "Book a first appointment, and we will send you everything you need to know in advance",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A comprehensive first assessment with a full history, movement testing and a written plan",
+					"description": "A longer passage that runs to several sentences, to show how a stage holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should, and nothing is clipped on a phone.",
+					"note": "Bring any referral letters, scan results or reports, and wear loose clothing you can move in comfortably."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "A comprehensive first assessment with a full history, movement testing and a written plan",
+					"description": "A longer passage that runs to several sentences, to show how a stage holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should, and nothing is clipped on a phone.",
+					"note": "Bring any referral letters, scan results or reports, and wear loose clothing you can move in comfortably."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Stage 4",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"title": "Stage 5",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-6",
+					"icon": "",
+					"title": "Stage 6",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				}
+			]
+		}
+	},
+	"two-steps": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				}
+			]
+		}
+	},
+	"beside-heading-dark": {
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		},
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Bring a list of any medicines you take."
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ما تتوقعه في زيارتك الأولى",
+			"lead": "معرفة ما سيحدث تجعل الزيارة الأولى أسهل.",
+			"actionLabel": "احجز موعدًا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "أخبرنا بما حدث",
+					"description": "نبدأ بحديث عما أتى بك.",
+					"note": "أحضر أي تقارير لديك."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "نظرة لطيفة على حركتك",
+					"description": "نراقب كيف تقف وتمشي.",
+					"note": "ارتدِ ملابس مريحة."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "نتفق على خطة",
+					"description": "نشرح ما وجدناه بكلمات بسيطة.",
+					"note": "خصص نحو ساعة."
 				}
 			]
 		}
@@ -63,7 +378,8 @@
 	"empty": {
 		"props": {
 			"lead": "",
-			"steps": []
+			"steps": [],
+			"actionLabel": ""
 		}
 	}
 }

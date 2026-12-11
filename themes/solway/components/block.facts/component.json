@@ -1,32 +1,34 @@
 {
 	"componentId": "block.facts",
 	"contractVersion": 1,
-	"name": "Key facts",
-	"description": "Labels and their values as a list, such as opening hours, a course’s details or what a service includes, each value optionally a link. Set with the labels beside the values, above them, or as a grid of pairs. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Practical facts",
+	"description": "Where, how long, in what form and how to reach us: each fact a line icon, a visible label and a value, a telephone number or an email address a real link. A quiet framed panel, the same in two columns, or an open hairline list. A fact with no value is left out. A block that fits a column, a sidebar or beside a booking button.",
 	"category": "content",
 	"tags": [
 		"facts",
+		"practical",
 		"details",
+		"location",
+		"contact",
 		"hours",
-		"opening hours",
-		"specification",
-		"key value",
-		"at a glance",
-		"summary",
-		"list",
-		"block"
+		"session",
+		"duration",
+		"address",
+		"at a glance"
 	],
 	"icon": "list",
+	"insertAs": "element",
 	"properties": {
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Key facts"
+			"default": "The practical details",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
 			"label": "Heading level",
-			"default": "h3",
+			"default": "h2",
 			"options": [
 				{
 					"value": "h1",
@@ -60,11 +62,16 @@
 			"label": "Facts",
 			"itemLabel": "Fact",
 			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "",
+					"description": "A line icon shown before the fact. The label always stays visible beside it."
+				},
 				"label": {
 					"type": "string",
 					"label": "Label",
 					"default": "Label",
-					"required": true,
 					"sampleDefault": true
 				},
 				"value": {
@@ -72,7 +79,8 @@
 					"label": "Value",
 					"default": "Value",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "A fact with no value is left out of the panel."
 				},
 				"link": {
 					"type": "link",
@@ -81,14 +89,15 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Makes the value a link, such as a telephone number or a map."
+					"description": "Optional. A telephone number, an email address or a page."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First fact",
-					"value": "First value",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "The address of the practice, with a note on parking",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -96,8 +105,9 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second fact",
-					"value": "Second value",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -105,8 +115,9 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third fact",
-					"value": "A longer value, a sentence that runs over a line",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,17 +125,18 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Fourth fact",
-					"value": "Fourth value",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "The number to call",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
 			],
-			"max": 16,
-			"titleField": "label",
+			"max": 12,
 			"min": 1,
+			"titleField": "label",
 			"sampleDefault": true
 		}
 	},
@@ -156,6 +168,9 @@
 					"kind": "element",
 					"id": "md-facts",
 					"tag": "dl",
+					"when": {
+						"$prop": "items"
+					},
 					"children": [
 						{
 							"kind": "repeat",
@@ -168,68 +183,45 @@
 									"tag": "div",
 									"children": [
 										{
-											"kind": "element",
+											"kind": "text",
 											"id": "label",
 											"tag": "dt",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													}
-												}
-											]
+											"text": {
+												"$item": "label"
+											},
+											"when": {
+												"$item": "label"
+											}
 										},
 										{
 											"kind": "element",
-											"id": "md-value",
+											"id": "value",
 											"tag": "dd",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-none",
-													"tag": "span",
-													"text": "—",
-													"unless": {
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
 														"$item": "value"
+													},
+													"appearance": "link",
+													"when": {
+														"$item": "link"
 													}
 												},
 												{
-													"kind": "element",
-													"id": "md-shown",
+													"kind": "text",
+													"id": "md-text",
 													"tag": "span",
-													"when": {
+													"text": {
 														"$item": "value"
 													},
-													"children": [
-														{
-															"kind": "link",
-															"id": "md-link",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
-																"$item": "value"
-															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "value",
-															"tag": "span",
-															"text": {
-																"$item": "value"
-															},
-															"unless": {
-																"$item": "link"
-															}
-														}
-													]
+													"when": {
+														"$item": "value"
+													}
 												}
 											]
 										}
@@ -245,7 +237,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Panel",
 			"styleControls": [
 				"background",
 				"color",
@@ -271,10 +263,17 @@
 			"nodeId": "row",
 			"label": "Fact",
 			"styleControls": [
-				"gridTemplate",
 				"paddingBlock",
 				"border",
 				"gap"
+			],
+			"list": "items"
+		},
+		"icon": {
+			"nodeId": "icon",
+			"label": "Icon",
+			"styleControls": [
+				"color"
 			],
 			"list": "items"
 		},
@@ -304,7 +303,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Default"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -320,16 +319,44 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Labels beside values"
+					"label": "Panel"
 				},
-				"stacked": {
-					"label": "Labels above values"
+				"list": {
+					"label": "Open list"
 				},
 				"grid": {
-					"label": "Grid of pairs"
+					"label": "Panel in two columns"
 				}
 			}
 		}
 	},
-	"insertAs": "element"
+	"examples": [
+		{
+			"description": "The details of a dental practice",
+			"props": {
+				"heading": "Visiting us",
+				"items": [
+					{
+						"icon": "map-pin",
+						"label": "Where",
+						"value": "14 Mill Lane, with parking at the back"
+					},
+					{
+						"icon": "clock",
+						"label": "Check-ups",
+						"value": "30 minutes"
+					},
+					{
+						"icon": "phone",
+						"label": "Phone",
+						"value": "020 7946 0000",
+						"link": {
+							"type": "tel",
+							"target": "+442079460000"
+						}
+					}
+				]
+			}
+		}
+	]
 }

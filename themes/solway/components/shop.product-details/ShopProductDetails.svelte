@@ -58,7 +58,7 @@
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['product-details__inner', so_o?.container]}>
+	<div class={['product-details__inner', 'so-container', so_o?.container]}>
 		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if shop.product}
 			<div class={['product-details__columns', so_o?.columns]}>
@@ -86,12 +86,12 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
+	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
+	:where(.product-details) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
+	}
 	:where(.product-details--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -103,17 +103,73 @@
 	:where(.product-details--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
-	/*
-	 * The Columns' split, in the split layout: how many of twelve columns the gallery takes beside the details.
-	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
-	 */
+	.product-details {
+		padding-block: var(--so-space-section);
+	}
+
+	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.product-details__intro {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.product-details__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.product-details__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.product-details__lead {
+		max-width: 34em;
+		color: var(--sx-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
 	:where(.product-details__columns) {
+		display: grid;
+		gap: var(--so-space-xl);
 		--product-split: 6;
+	}
+	.product-details__details {
+		display: grid;
+		gap: var(--so-space-md);
+		align-content: start;
+		min-width: 0;
+	}
+	.product-details__vendor {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+	}
+	.product-details__title {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
 	}
 	@media (min-width: 768px) {
 		:where(.product-details--layout-split .product-details__columns) {
 			display: flex;
+			gap: var(--so-space-xl);
 		}
 		:where(.product-details--layout-split .product-details__columns > .product-details__gallery-column) {
 			flex: var(--product-split) 1 0;

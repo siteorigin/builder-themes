@@ -1,10 +1,9 @@
 <script>
 	/**
-	 * Testimonial, plain: a figure holding the quote, then a caption with who said it (a portrait, or their initials when
-	 * there is none, their name and what they had done), an optional link to where the quote first appeared and a
-	 * disclosure. Its size and tone are modifier classes for the theme to design, and it has nothing around it for the
-	 * column, slot or design it is placed in. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * Testimonial, Solway's quote: the quote in the display face, then who said it (a portrait, or their initials when
+	 * there is none, their name and what they had done), an optional link to where it first appeared and the
+	 * disclosure. The card is white with a hairline; the featured size sets one larger quote on the page with no card. The
+	 * quote is whatever the author puts in: the template's sample text is marked as a sample in its disclosure.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -58,22 +57,123 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
-	:where(.testimonial--tone-default) {
-		background-color: var(--so-color-background);
+	/* The card: white on the page with a hairline and no shadow (the appointment panel is the one lifted surface), soft as a
+	   tint, dark as the site's dark ground. */
+	.testimonial {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-md);
+		padding: var(--so-space-lg);
+		border: 1px solid color-mix(in srgb, var(--so-color-border) 85%, transparent);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	:where(.testimonial--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.testimonial:where(.testimonial--tone-muted) {
+		border-color: transparent;
+		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
 	}
-	:where(.testimonial--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.testimonial:where(.testimonial--tone-inverse) {
+		border-color: transparent;
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.testimonial__body {
+		margin: 0;
+		min-width: 0;
+	}
+	.testimonial__quote {
+		font-family: var(--so-font-display);
+		font-size: calc(var(--so-text-h3-size) * 0.9);
+		line-height: 1.45;
+		font-weight: var(--so-text-body-weight);
+		text-wrap: pretty;
+	}
+	/* Who said it: the portrait or initials in a circle, the name and role beside them. */
+	.testimonial__attribution {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		align-items: center;
+		margin-block-start: auto;
+	}
+	:where(.testimonial__attribution) > :global(*:not(.testimonial__portrait, .testimonial__initials, .testimonial__name, .testimonial__role)) {
+		grid-column: 1 / -1;
+	}
+	:where(.testimonial__attribution) > :global(.testimonial__portrait) {
+		grid-row: span 2;
+		inline-size: 3rem;
+		block-size: 3rem;
+		border-radius: var(--so-radius-pill);
+		object-fit: cover;
+	}
+	.testimonial__initials {
+		display: grid;
+		grid-row: span 2;
+		place-items: center;
+		inline-size: 3rem;
+		block-size: 3rem;
+		border-radius: var(--so-radius-pill);
+		background: color-mix(in srgb, var(--so-color-brand) 12%, transparent);
+		color: var(--so-color-brand-strong);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-button-weight);
+	}
+	:where(.testimonial--tone-inverse) .testimonial__initials {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 14%, transparent);
+		color: var(--so-color-on-inverse);
+	}
+	.testimonial__name {
+		font-weight: var(--so-text-button-weight);
+		line-height: 1.3;
+	}
+	.testimonial__role {
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: 1.3;
+	}
+	:where(.testimonial--tone-inverse) .testimonial__role,
+	:where(.testimonial--tone-inverse) .testimonial__disclosure {
+		color: color-mix(in srgb, currentColor 82%, transparent);
+	}
+	:where(.testimonial__attribution) > :global(.testimonial__source) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		justify-self: start;
+	}
+	.testimonial__disclosure {
+		margin-block-start: var(--so-space-xs);
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/* Featured: one larger quote on the page with no card, a hairline above it. */
+	.testimonial:where(.testimonial--size-featured) {
+		padding: var(--so-space-lg) 0 0;
+		border: 0;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+		border-radius: 0;
+		background: none;
+		gap: var(--so-space-lg);
+	}
+	.testimonial__quote:where(.testimonial--size-featured .testimonial__quote) {
+		max-width: 26em;
+		font-size: var(--so-text-h2-size);
+		line-height: 1.3;
+	}
+	.testimonial:where(.testimonial--size-featured.testimonial--tone-muted) {
+		padding: var(--so-space-xl);
+		border: 0;
+		border-radius: var(--so-radius-lg);
+		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
+	}
+	.testimonial:where(.testimonial--size-featured.testimonial--tone-inverse) {
+		padding: var(--so-space-xl);
+		border: 0;
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-inverse);
 	}
 </style>

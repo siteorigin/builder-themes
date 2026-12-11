@@ -147,5 +147,21 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A reading-width section for the practice story",
+			"variants": {
+				"width": "reading",
+				"spacing": "spacious"
+			}
+		},
+		{
+			"description": "A soft band that holds a short list of what to bring",
+			"variants": {
+				"tone": "muted",
+				"spacing": "compact"
+			}
+		}
+	]
 }

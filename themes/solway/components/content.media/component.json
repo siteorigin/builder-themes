@@ -1,19 +1,18 @@
 {
 	"componentId": "content.media",
 	"contractVersion": 1,
-	"name": "Content with image",
-	"description": "A large image with a heading, text, an optional list of check-marked points and up to two actions, the image placed first or last.",
+	"name": "Text and picture",
+	"description": "A heading, a few paragraphs, an optional list of checked points and up to two actions beside a framed 3:2 picture, before or after the text. Without a picture the text keeps its own reading column. Use for the story of the practice, how a service is delivered or an introduction to the person who leads it.",
 	"category": "content",
 	"tags": [
-		"image",
-		"text",
+		"text and picture",
 		"about",
 		"story",
-		"media",
+		"photograph",
 		"split",
-		"feature",
-		"spotlight",
-		"checklist"
+		"media",
+		"introduction",
+		"content"
 	],
 	"icon": "panel-left",
 	"properties": {
@@ -26,7 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "A practice that takes its time",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -71,7 +70,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A paragraph or two on the subject of this section. Say what matters most first, then the detail."
+							"text": "We are a small practice, and we keep appointments unhurried so that there is room to listen. You will see the same person each time."
 						}
 					]
 				},
@@ -79,7 +78,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "A second paragraph, with a link or a short list where it helps."
+							"text": "We explain what we find in plain words, and you decide with us what comes next."
 						}
 					]
 				}
@@ -103,15 +102,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"text": "First point worth checking off"
+					"text": "Appointments are one-to-one, never rushed"
 				},
 				{
 					"id": "item-2",
-					"text": "Second point worth checking off"
+					"text": "Step-free access and a quiet waiting area"
 				},
 				{
 					"id": "item-3",
-					"text": "Third point worth checking off"
+					"text": "Plain-spoken explanations, in writing if you like"
 				}
 			],
 			"max": 6,
@@ -367,22 +366,22 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Image frame",
+			"label": "Picture frame",
 			"styleControls": [
 				"background",
 				"border",
 				"radius",
-				"shadow",
 				"paddingBlock",
 				"paddingInline"
 			]
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Image",
+			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition"
 			]
 		},
 		"action": {
@@ -454,12 +453,38 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Image first"
+					"label": "Picture before the text"
 				},
 				"media-end": {
-					"label": "Image last"
+					"label": "Picture after the text"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "An introduction to a personal trainer",
+			"props": {
+				"heading": "Training that fits your week",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "I coach small groups and individuals at a quiet studio. Sessions start from where you are, not from where a programme says you should be."
+							}
+						]
+					}
+				],
+				"points": [
+					{
+						"text": "Sessions of 30 or 60 minutes"
+					},
+					{
+						"text": "A written plan after every session"
+					}
+				]
+			}
+		}
+	]
 }

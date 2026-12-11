@@ -1,27 +1,29 @@
 <script>
 	/**
-	 * Screenshot hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in a
-	 * frame with a caption under it. The window frame shows the frame's title above the picture; the plain frame leaves
-	 * it out. Its layout and frame options are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * Screenshot hero, Solway's opening for a page that shows the thing itself (the online booking page, a sample
+	 * timetable, a photograph of the room): an eyebrow, a heading, supporting copy and up to two actions, then a wide
+	 * picture in a frame with a caption under it. The window frame shows its title in a quiet strip above the picture
+	 * (the page's name, not a row of browser dots); the plain frame is the picture alone. The frame is a hairline and a
+	 * soft corner, never a shadow, so the page's one lifted surface stays the appointment panel. Introduction and picture
+	 * follow the same type and rhythm as the split hero, in one calm column.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what the product does',
+		eyebrow = 'Online booking',
+		heading = 'Choose a time that suits you, from any device',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what they can do with it.',
+		lead = 'See the sessions that are free, pick one, and confirm in a minute or two. You will get an email to confirm it.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		frameTitle = 'Window title',
-		caption = 'A caption that says what the picture shows.',
+		frameTitle = 'Book a session',
+		caption = 'An example of the booking page. The times shown are samples.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -31,6 +33,7 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing,
 		class: className = ''
 	} = $props();
 </script>
@@ -42,6 +45,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		!so_editing && 'hero--rise',
 		so_o?.root,
 		className
 	]}
@@ -80,6 +84,7 @@
 				{/if}
 			</div>
 		{/if}
+		{#if has(image)}
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
@@ -89,47 +94,197 @@
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
+		{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. Besides the split the contract
-	 * declares (below), the only styles a plain template has: everything else is the theme's to design.
-	 */
-	:where(.hero--tone-default) {
-		background-color: var(--so-color-background);
+	.hero {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
-	:where(.hero--tone-muted) {
-		background-color: var(--so-color-surface-alt);
-		color: var(--so-color-text);
+	.hero:where(.hero--tone-muted) {
+		background: var(--so-color-surface-alt);
 	}
-	:where(.hero--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	.hero:where(.hero--tone-inverse) {
+		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/*
-	 * The Introduction's split, outside the centred layout: how many of twelve columns the heading takes beside the
-	 * copy. Plainly: side by side from tablet up on twelve tracks, each across its share; stacked below.
-	 */
+	.hero__container {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The introduction. Split from tablet up: the title across its share of the twelve, the lead and actions across the
+	   rest, level with the title's last line; a phone stacks them. */
 	:where(.hero__intro) {
 		--hero-split: 7;
 	}
+	.hero__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+	}
+	.hero__title,
+	.hero__copy {
+		min-width: 0;
+	}
+	.hero__eyebrow {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-brand);
+	}
+	:where(.hero--tone-inverse) .hero__eyebrow {
+		color: var(--so-color-accent);
+	}
+	.hero__heading {
+		max-width: 18em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.hero__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-lg);
+	}
+	.hero__lead {
+		max-width: 32em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+	:where(.hero--tone-inverse) .hero__lead {
+		color: color-mix(in srgb, currentColor 88%, transparent);
+	}
+	.hero__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-sm);
+		width: 100%;
+	}
+	:where(.hero__actions) :global(.hero__action) {
+		width: 100%;
+	}
+	@media (min-width: 640px) {
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		:where(.hero__actions) :global(.hero__action) {
+			width: fit-content;
+		}
+	}
+
 	@media (min-width: 768px) {
-		:where(.hero:not(.hero--layout-centered) .hero__intro) {
+		.hero__intro:where(.hero:not(.hero--layout-centered) .hero__intro) {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
 		}
-		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__title) {
+		.hero__title:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__title) {
 			grid-column: span var(--hero-split);
-			min-width: 0;
 		}
-		:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__copy) {
+		.hero__copy:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__copy) {
 			grid-column: span calc(12 - var(--hero-split));
-			min-width: 0;
+		}
+	}
+	/* Centred: one narrow column, its lines centred. */
+	:where(.hero--layout-centered) .hero__intro,
+	:where(.hero--layout-centered) .hero__copy {
+		align-items: center;
+		max-width: 44rem;
+		margin-inline: auto;
+		text-align: center;
+	}
+	:where(.hero--layout-centered) .hero__actions {
+		justify-content: center;
+	}
+
+	/* The picture. */
+	.hero__figure {
+		min-width: 0;
+	}
+	.hero__frame {
+		overflow: hidden;
+		border: 1px solid color-mix(in srgb, var(--so-color-border) 90%, transparent);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	:where(.hero--tone-inverse) .hero__frame {
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
+	}
+	/* The plain frame is the picture alone, with no edge of its own. */
+	.hero__frame:where(.hero--frame-plain .hero__frame) {
+		border: 0;
+		background: none;
+	}
+	.hero__frame-title {
+		padding: var(--so-space-sm) var(--so-space-md);
+		border-block-end: 1px solid color-mix(in srgb, var(--so-color-border) 90%, transparent);
+		background: color-mix(in srgb, var(--so-color-brand) 5%, var(--so-color-surface));
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-h3-weight);
+	}
+	:where(.hero__frame) :global(.hero__media) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+	@media (min-width: 768px) {
+		:where(.hero__frame) :global(.hero__media) {
+			aspect-ratio: 16 / 10;
+		}
+	}
+	.hero__caption {
+		margin-block-start: var(--so-space-sm);
+		color: var(--so-color-muted);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.hero--tone-inverse) .hero__caption {
+		color: color-mix(in srgb, currentColor 82%, transparent);
+	}
+	:where(.hero--layout-centered) .hero__caption {
+		text-align: center;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.hero__intro:where(.hero--rise .hero__intro) {
+			animation: hero-rise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+		}
+		@keyframes hero-rise {
+			from {
+				opacity: 0;
+				translate: 0 6px;
+			}
 		}
 	}
 </style>

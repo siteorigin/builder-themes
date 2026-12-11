@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Files to download, such as a form, a price list or a guide, each a row with the format in a small tile, the name, the size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -97,10 +97,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First file",
+					"title": "New client form",
 					"format": "PDF",
 					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"description": "Fill this in before your first visit if you would like to save time on the day.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -108,20 +108,9 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second file",
-					"format": "DOCX",
-					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-3",
-					"title": "Third file",
+					"title": "Fees and cancellations",
 					"format": "PDF",
-					"size": "2.4 MB",
+					"size": "96 KB",
 					"description": "",
 					"file": {
 						"type": "none",
@@ -317,5 +306,26 @@
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A dental practice: forms",
+			"props": {
+				"heading": "Forms to fill in",
+				"files": [
+					{
+						"id": "f1",
+						"title": "Medical history",
+						"format": "PDF",
+						"size": "120 KB",
+						"description": "Please complete before your first appointment.",
+						"file": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

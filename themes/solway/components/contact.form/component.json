@@ -1,14 +1,16 @@
 {
 	"componentId": "contact.form",
 	"contractVersion": 1,
-	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"name": "Enquiry form",
+	"description": "An enquiry form that sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and honest sending, sent and error messages. It cannot send until it is connected to a service, and never says it has sent when it has not. One column, labels above fields, errors read with their field, answers kept after an error. An optional note sits above the fields (such as a request not to send medical details), and a privacy notice with links above the button. Its fields can be text, numbers, web addresses, dates and times, choices, dropdowns, checkboxes, file uploads and hidden values; once sent it can take visitors to a thank-you page.",
 	"category": "conversion",
 	"tags": [
 		"contact",
 		"form",
 		"enquiry",
 		"inquiry",
+		"appointment",
+		"booking request",
 		"message",
 		"email",
 		"get in touch",
@@ -27,7 +29,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Send us a message",
+			"default": "Ask about an appointment",
 			"group": "Text"
 		},
 		"headingLevel": {
@@ -66,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what to include in a message and how soon you reply.",
+			"default": "Tell us what you would like help with and the best way to reach you. We reply within one working day.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -218,7 +220,8 @@
 					"name": "name",
 					"type": "text",
 					"required": true,
-					"placeholder": ""
+					"placeholder": "",
+					"hint": ""
 				},
 				{
 					"id": "item-2",
@@ -226,7 +229,8 @@
 					"name": "email",
 					"type": "email",
 					"required": true,
-					"placeholder": ""
+					"placeholder": "",
+					"hint": ""
 				},
 				{
 					"id": "item-3",
@@ -234,15 +238,41 @@
 					"name": "phone",
 					"type": "tel",
 					"required": false,
-					"placeholder": ""
+					"placeholder": "",
+					"hint": "Optional. Add it if you would rather we called."
 				},
 				{
 					"id": "item-4",
-					"label": "Message",
+					"label": "How would you like to meet?",
+					"name": "format",
+					"type": "choice",
+					"required": false,
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "In person",
+							"value": "in-person"
+						},
+						{
+							"id": "choice-2",
+							"label": "Online",
+							"value": "online"
+						},
+						{
+							"id": "choice-3",
+							"label": "No preference",
+							"value": "no-preference"
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"label": "Anything we should know?",
 					"name": "message",
 					"type": "textarea",
-					"required": true,
-					"placeholder": ""
+					"required": false,
+					"placeholder": "",
+					"hint": ""
 				}
 			],
 			"max": 12,
@@ -320,6 +350,15 @@
 			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
 		},
+		"note": {
+			"type": "string",
+			"label": "Note above the fields",
+			"default": "Please do not include medical history or other sensitive details here. We will ask for what we need when we meet.",
+			"multiline": true,
+			"group": "Messages",
+			"sampleDefault": true,
+			"description": "A short note read before the fields, such as what not to send, or that the form is not for urgent matters. Empty: none shown."
+		},
 		"privacyNotice": {
 			"type": "richtext",
 			"label": "Privacy notice",
@@ -342,7 +381,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"note"
 	],
 	"parts": {
 		"root": {
@@ -430,6 +470,14 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note above the fields",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -449,5 +497,16 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A physiotherapy clinic’s appointment enquiry, with a request not to send clinical details.",
+			"props": {
+				"heading": "Request an appointment",
+				"lead": "We will reply to book a time that suits you.",
+				"note": "Please do not send your medical history here. Your physiotherapist will go through it with you at your first visit.",
+				"submitLabel": "Send request"
+			}
+		}
+	]
 }

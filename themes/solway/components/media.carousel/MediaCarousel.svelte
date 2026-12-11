@@ -36,7 +36,7 @@
 	class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['carousel__inner', so_o?.container]}>
+	<div class={['carousel__inner', 'so-container', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['carousel__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
@@ -64,12 +64,12 @@
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.carousel) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
+	}
+	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
 	:where(.carousel--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -81,5 +81,101 @@
 	:where(.carousel--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	.carousel {
+		padding-block: var(--so-space-section);
+	}
+
+	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.carousel__intro {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.carousel__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.carousel__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.carousel__lead {
+		max-width: 34em;
+		color: var(--sx-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	/* The row: slides a gap apart, each stopping where it starts. A slide is a picture with its caption beneath. */
+	:global(.carousel__track) {
+		gap: var(--so-space-md);
+		padding-block-end: var(--so-space-xs);
+	}
+	.carousel__slide {
+		flex: none;
+		width: 85%;
+	}
+	:global(.carousel__card) {
+		display: block;
+	}
+	.carousel__figure {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xs);
+		align-content: start;
+	}
+	:where(.carousel__figure) :global(.carousel__image) {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--so-radius-md);
+		background-color: var(--sx-panel);
+	}
+	.carousel__caption {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		overflow-wrap: anywhere;
+	}
+	:where(.carousel--layout-one-column) .carousel__slide {
+		width: 100%;
+	}
+	@media (min-width: 768px) {
+		:global(.carousel__track) {
+			gap: var(--so-space-lg);
+		}
+		.carousel__slide {
+			width: calc((100% - var(--so-space-lg)) / 2);
+		}
+		:where(.carousel--layout-one-column) .carousel__slide {
+			width: 100%;
+		}
+	}
+	@media (min-width: 1024px) {
+		.carousel__slide {
+			width: calc((100% - 2 * var(--so-space-lg)) / 3);
+		}
+		:where(.carousel--layout-two-columns) .carousel__slide {
+			width: calc((100% - var(--so-space-lg)) / 2);
+		}
+		:where(.carousel--layout-one-column) .carousel__slide {
+			width: 100%;
+		}
 	}
 </style>

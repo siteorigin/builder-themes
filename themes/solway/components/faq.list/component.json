@@ -1,20 +1,18 @@
 {
 	"componentId": "faq.list",
 	"contractVersion": 1,
-	"name": "FAQ",
-	"description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+	"name": "Questions and answers",
+	"description": "A heading rail beside a hairline list of questions from tablet up, stacked below. Each question is a native disclosure that opens with the keyboard, the whole row the target, with a chevron that turns; answers are set at a comfortable measure and are formatted text, so they can carry links and lists. Use for the questions a new client asks before they book.",
 	"category": "conversion",
 	"tags": [
 		"faq",
 		"questions",
 		"answers",
 		"accordion",
+		"disclosure",
 		"help",
-		"support",
-		"syllabus",
-		"curriculum",
-		"itinerary",
-		"specifications"
+		"before you book",
+		"support"
 	],
 	"icon": "circle-question-mark",
 	"properties": {
@@ -26,7 +24,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Questions people ask before they book",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -64,9 +62,8 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
-			"multiline": true,
-			"sampleDefault": true
+			"default": "",
+			"multiline": true
 		},
 		"items": {
 			"type": "list",
@@ -101,13 +98,13 @@
 			"default": [
 				{
 					"id": "item-1",
-					"question": "First question?",
+					"question": "What should I bring to my first appointment?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the first question."
+									"text": "Anything that helps us understand what has been happening, such as referral letters, scan results and a list of any medicines you take."
 								}
 							]
 						}
@@ -115,13 +112,13 @@
 				},
 				{
 					"id": "item-2",
-					"question": "Second question?",
+					"question": "How long is a first appointment?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the second question."
+									"text": "A first appointment is longer than the ones that follow, so there is time to talk. We will confirm the length when you book."
 								}
 							]
 						}
@@ -129,13 +126,13 @@
 				},
 				{
 					"id": "item-3",
-					"question": "Third question?",
+					"question": "Can I bring someone with me?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the third question."
+									"text": "Yes. Many people find it easier to bring a friend or family member, and they are welcome in the room."
 								}
 							]
 						}
@@ -143,27 +140,13 @@
 				},
 				{
 					"id": "item-4",
-					"question": "Fourth question?",
+					"question": "What if I need to change my appointment?",
 					"answer": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two that answers the fourth question."
-								}
-							]
-						}
-					]
-				},
-				{
-					"id": "item-5",
-					"question": "Fifth question?",
-					"answer": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two that answers the fifth question."
+									"text": "Let us know as early as you can and we will find another time that suits you."
 								}
 							]
 						}
@@ -416,5 +399,41 @@
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "Questions for a dental practice",
+			"props": {
+				"heading": "Before your visit",
+				"items": [
+					{
+						"question": "Do you see children?",
+						"answer": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Yes, children are welcome at any age, and we are happy for a first visit to be only a look around."
+									}
+								]
+							}
+						]
+					},
+					{
+						"question": "Is there step-free access?",
+						"answer": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Yes, the practice is on the ground floor with a level entrance."
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	]
 }

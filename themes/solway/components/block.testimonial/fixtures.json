@@ -1,25 +1,111 @@
 {
+	"initials": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"initials": "JT",
+			"name": "Jo T.",
+			"role": "Individual counselling"
+		}
+	},
+	"portrait": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"portrait": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"initials": "",
+			"name": "Name",
+			"role": "Role"
+		}
+	},
+	"featured": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"initials": "JT",
+			"name": "Jo T.",
+			"role": "Individual counselling"
+		},
+		"variants": {
+			"size": "featured"
+		}
+	},
+	"featured-soft": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"initials": "JT",
+			"name": "Jo T.",
+			"role": "Individual counselling"
+		},
+		"variants": {
+			"size": "featured",
+			"tone": "muted"
+		}
+	},
+	"soft": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"initials": "JT"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"initials": "JT"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"with-source": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"initials": "JT",
+			"sourceLabel": "Where it first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			}
+		}
+	},
+	"no-disclosure": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"initials": "JT",
+			"disclosure": ""
+		}
+	},
 	"long-copy": {
 		"props": {
-			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"quote": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
 			"name": "A longer name for the person quoted",
 			"role": "A longer line on what they had done, running onto a second line on a phone",
 			"sourceLabel": "Where the quote first appeared",
 			"sourceLink": {
 				"type": "url",
 				"target": "https://example.com/source"
-			},
-			"disclosure": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			}
 		}
 	},
-	"no-initials": {
+	"rtl": {
+		"lang": "ar",
 		"props": {
-			"initials": ""
+			"quote": "استبدل هذا بكلمات العميل نفسه.",
+			"name": "اسم العميل",
+			"role": "ما قام به",
+			"initials": "ع",
+			"disclosure": ""
 		}
 	},
 	"empty": {
 		"props": {
+			"quote": "",
+			"name": "",
 			"role": "",
+			"initials": "",
 			"disclosure": ""
 		}
 	}

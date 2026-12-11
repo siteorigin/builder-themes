@@ -27,5 +27,30 @@
 			"latitude": "",
 			"longitude": ""
 		}
+	},
+	"inverse": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"provider": "google",
+			"address": "1 Example Street, Example Town",
+			"title": "A title for the map"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"muted-intro": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "One sentence that says what this is and why it helps.",
+			"provider": "google",
+			"address": "1 Example Street, Example Town",
+			"title": "A title for the map",
+			"eyebrow": "Visit us"
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

@@ -1,8 +1,10 @@
 <script>
 	/**
-	 * Contact details, plain: an eyebrow, a heading, supporting copy and an optional action, then the ways to get in
-	 * touch, each with its icon, a label and its value, the value a link where it has one (an email address, a phone
-	 * number, a map). It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * Contact details: how to reach a practice, in a hairline list. Each method (phone, email, address) has a line icon,
+	 * a small label and its value, which is a tel:, mailto: or map link where it has one. Opening hours are rows of day
+	 * and time kept together under their own label, and an optional directions link follows. Anything absent is left out
+	 * rather than shown empty. An intro (eyebrow, heading, supporting copy and an optional action) hangs in a rail
+	 * beside them from desktop.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -12,8 +14,12 @@
 		eyebrow = '',
 		heading = 'Contact details',
 		headingLevel = 'h2',
-		lead = 'A sentence on the best way to reach you and how soon you reply.',
+		lead = 'Call, email or call in. We usually reply within one working day.',
 		items,
+		hoursLabel = 'Opening hours',
+		hours = [],
+		directionsLabel = '',
+		directionsLink = null,
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -25,14 +31,21 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
+	const methods = $derived((Array.isArray(items) ? items : []).filter((item) => has(words(item?.value))));
+	const rows = $derived((Array.isArray(hours) ? hours : []).filter((row) => has(words(row?.day)) && has(words(row?.time))));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
+	const directions = $derived(has(words(directionsLabel)) && has(directionsLink));
+	const uid = $props.id();
 </script>
 
 <section
 	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['contact__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
+	<div class={['contact__inner', 'so-container', so_o?.container]}>
+		{#if hasIntro}
 			<div class={['contact__content', so_o?.content]}>
 				{#if has(eyebrow) || has(heading) || has(lead)}
 					<div class={['contact__intro', so_o?.intro]}>
@@ -48,27 +61,47 @@
 				{/if}
 			</div>
 		{/if}
-		{#if has(items)}
-			<ul class={['contact__list', so_o?.list]}>
-				{#each items as item (item.id)}
-					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
-						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
-					</li>
-				{/each}
-			</ul>
+		{#if methods.length || rows.length || directions}
+			<div class="contact__details">
+				{#if methods.length}
+					<ul class={['contact__list', so_o?.list]}>
+						{#each methods as item (item.id)}
+							<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
+								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+								{#if has(words(item.label))}<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>{/if}
+								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+				{#if rows.length}
+					<div class={['contact__hours', so_o?.hours]}>
+						{#if has(hoursLabel)}<p data-so-text={so_text?.('hoursLabel')} class="contact__hours-label" id={uid + '-hours'}>{hoursLabel}</p>{/if}
+						<dl class="contact__rows" aria-labelledby={has(hoursLabel) ? uid + '-hours' : undefined}>
+							{#each rows as row (row.id)}
+								<div class="contact__row">
+									<dt data-so-text={so_text?.('hours.day', row.id)} class="contact__day">{row.day}</dt>
+									<dd data-so-text={so_text?.('hours.time', row.id)} class="contact__time"><bdi>{row.time}</bdi></dd>
+								</div>
+							{/each}
+						</dl>
+					</div>
+				{/if}
+				{#if directions}
+					<SoLink data-so-text={so_text?.('directionsLabel')} link={directionsLink} appearance="link" class={['contact__directions', so_o?.directions]}>{directionsLabel}</SoLink>
+				{/if}
+			</div>
 		{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.contact) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
+	}
+	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
 	:where(.contact--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -80,5 +113,150 @@
 	:where(.contact--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	.contact {
+		padding-block: var(--so-space-section);
+	}
+
+	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.contact__intro {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.contact__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.contact__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.contact__lead {
+		max-width: 34em;
+		color: var(--sx-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.contact__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+	}
+	.contact__content {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: var(--so-space-lg);
+	}
+	.contact__intro {
+		margin-block-end: 0;
+	}
+	.contact__details {
+		display: grid;
+		align-content: start;
+		justify-items: start;
+		gap: var(--so-space-xl);
+		min-width: 0;
+	}
+
+	/* The methods: a closed hairline list, icon at the start, label over value. */
+	.contact__list {
+		display: grid;
+		width: 100%;
+		border-block-start: 1px solid var(--sx-rule);
+	}
+	.contact__method {
+		display: grid;
+		grid-template-columns: 1.5rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: start;
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--sx-rule);
+	}
+	.contact__icon {
+		grid-row: span 2;
+		display: grid;
+		place-items: center;
+		height: 1.5rem;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-size: var(--so-text-lead-size);
+	}
+	.contact__label {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:global(.contact__value) {
+		display: block;
+		padding-block: var(--so-space-xs);
+		font-weight: var(--so-text-button-weight);
+		overflow-wrap: anywhere;
+	}
+	:global(a.contact__value) {
+		min-height: 2.75rem;
+		box-sizing: border-box;
+		margin-block-end: calc(var(--so-space-xs) * -1);
+	}
+
+	/* The hours: day and time kept together on each row, times set in tabular figures. */
+	.contact__hours {
+		width: 100%;
+	}
+	.contact__hours-label {
+		margin-block-end: var(--so-space-xs);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.contact__rows {
+		border-block-start: 1px solid var(--sx-rule);
+	}
+	.contact__row {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: var(--so-space-xs) var(--so-space-md);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--sx-rule);
+		font-variant-numeric: tabular-nums;
+	}
+	.contact__day {
+		font-weight: var(--so-text-button-weight);
+	}
+	.contact__time {
+		color: var(--sx-quiet);
+		text-align: end;
+	}
+	:global(.contact__directions) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-weight: var(--so-text-button-weight);
+	}
+
+	@media (min-width: 1024px) {
+		.contact__inner {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-xl);
+			align-items: start;
+		}
 	}
 </style>

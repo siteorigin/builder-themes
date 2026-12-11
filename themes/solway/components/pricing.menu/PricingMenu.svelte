@@ -1,21 +1,22 @@
 <script>
 	/**
-	 * Menu / price list, plain: an eyebrow, a heading and supporting copy, then the items grouped under their course or
-	 * category, each with its name, its price, a short description and badges, and a note after them. Its options (tone,
-	 * and the categories beside their items or in columns) are modifier classes for the theme to design. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * The fees and service menu: an eyebrow, a heading and supporting copy, then the services grouped under their
+	 * category. Each row keeps its terms together: the name and a dotted leader, then the duration, a qualifier ("from",
+	 * "per session") and the price, which on a phone stack beside the name rather than drift away from it. A row may
+	 * carry a one-line description, badges and its own booking link, and a row with no price simply shows none.
 	 *
-	 * Items that name the same category are listed together under it, in the order each is first named; items that name
-	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
-	 * Badges field.
+	 * Services that name the same category are listed together under it, in the order each is first named; services
+	 * that name none come first, under the section's own heading. A service's badges are the words between the commas of
+	 * its Badges field.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'Prices',
+		heading = 'Fees',
 		headingLevel = 'h2',
-		lead = 'A sentence on how prices are set and what they include.',
+		lead = 'What each appointment costs, how long it lasts and how to book it.',
 		items,
 		note = '',
 		variant_tone = 'default',
@@ -32,17 +33,17 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
-	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
+	/** A service's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
 	const badges = (tags) => words(tags).split(/[,،，、]/).map(words).filter(Boolean);
 	/**
-	 * The items by category, each category once, in the order the items first name it and spelt as it is there ("Mains"
-	 * and " mains" are one). Items that name none come first. An item with no words of its own shows nothing.
+	 * The services by category, each category once, in the order the items first name it and spelt as it is there
+	 * ("Mains" and " mains" are one). Items that name none come first. An item with no words of its own shows nothing.
 	 */
 	const groups = $derived.by(() => {
 		const named = [];
 		const plain = { key: '', label: '', items: [] };
 		for (const item of Array.isArray(items) ? items : []) {
-			if (!has(item?.name) && !has(item?.price) && !has(item?.description) && !has(badges(item?.tags))) continue;
+			if (!has(words(item?.name)) && !has(words(item?.price)) && !has(words(item?.description)) && !has(words(item?.duration)) && !has(badges(item?.tags))) continue;
 			const label = words(item.category);
 			const key = label.toLowerCase();
 			let group = key ? named.find((g) => g.key === key) : plain;
@@ -52,13 +53,15 @@
 		return [plain, ...named].filter((g) => g.items.length);
 	});
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** A booking link shows only with both its words and somewhere to go. */
+	const books = (item) => has(words(item.linkLabel)) && has(item.link);
 </script>
 
 <section
 	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['menu__inner', so_o?.container]}>
+	<div class={['menu__inner', 'so-container', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['menu__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
@@ -68,39 +71,60 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#each groups as group (group.key)}
-			<div class="menu__group">
-				{#if has(group.label)}
-					<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
-				{/if}
-				<ul class="menu__items">
-					{#each group.items as item (item.id)}
-						<li class={['menu__item', so_o?.item]}>
-							{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-							<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-							{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
-							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
-							{#if has(badges(item.tags))}
-								<ul class="menu__badges">
-									{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
-								</ul>
-							{/if}
-						</li>
-					{/each}
-				</ul>
+		{#if groups.length}
+			<div class="menu__groups">
+				{#each groups as group (group.key)}
+					<div class="menu__group">
+						{#if has(group.label)}
+							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+						{/if}
+						<ul class="menu__items">
+							{#each group.items as item (item.id)}
+								<li class={['menu__item', so_o?.item]}>
+									<div class="menu__head">
+										<div class="menu__title">
+											{#if has(words(item.name))}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
+											{#if has(words(item.duration)) || has(words(item.price))}<span class="menu__leader" aria-hidden="true"></span>{/if}
+										</div>
+										{#if has(words(item.duration)) || has(words(item.price))}
+											<p class="menu__terms">
+												{#if has(words(item.duration))}<span data-so-text={so_text?.('items.duration', item.id)} class={['menu__duration', so_o?.duration]}>{item.duration}</span>{/if}
+												{#if has(words(item.price))}
+													<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+													<span class="menu__cost">
+														{#if has(words(item.qualifier))}<span data-so-text={so_text?.('items.qualifier', item.id)} class="menu__qualifier">{item.qualifier}</span>{/if}
+														<bdi data-so-text={so_text?.('items.price', item.id)} class={['menu__price', so_o?.price]}>{item.price}</bdi>
+													</span>
+												{/if}
+											</p>
+										{/if}
+									</div>
+									{#if has(words(item.description))}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
+									{#if has(badges(item.tags)) || books(item)}
+										<div class="menu__extras">
+											{#if has(badges(item.tags))}
+												<ul class="menu__badges">
+													{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
+												</ul>
+											{/if}
+											{#if books(item)}
+												<SoLink link={item.link} appearance="link" class={['menu__book', so_o?.book]}><span data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</span><span class="so-visually-hidden">: {item.name}</span></SoLink>
+											{/if}
+										</div>
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					</div>
+				{/each}
 			</div>
-		{/each}
+		{/if}
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground; the quiet text, hairline and dotted leader follow it. */
 	:where(.menu--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -112,5 +136,225 @@
 	:where(.menu--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--menu-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--menu-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+	}
+
+	.menu {
+		--menu-quiet: var(--so-color-muted);
+		--menu-rule: var(--so-color-border);
+		padding-block: var(--so-space-section);
+	}
+
+	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.menu__intro {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.menu__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.menu__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.menu__lead {
+		max-width: 34em;
+		color: var(--menu-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* The groups: stacked, each category's heading in a start rail beside its list from desktop. */
+	.menu__groups {
+		display: grid;
+		gap: var(--so-space-2xl);
+	}
+	.menu__group {
+		display: grid;
+		gap: var(--so-space-md);
+		align-content: start;
+	}
+	.menu__category {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform);
+	}
+	@media (min-width: 1024px) {
+		:where(.menu--layout-default) .menu__group:where(:has(.menu__category)) {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			column-gap: var(--so-space-xl);
+		}
+		:where(.menu--layout-default) .menu__category {
+			padding-block-start: var(--so-space-md);
+		}
+		:where(.menu--layout-columns) .menu__groups {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+	}
+
+	/* The list: a closed hairline, each row a name with its terms. */
+	.menu__items {
+		border-block-start: 1px solid var(--menu-rule);
+	}
+	.menu__item {
+		display: grid;
+		gap: var(--so-space-xs);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--menu-rule);
+	}
+	:where(.menu--layout-tight) .menu__item {
+		gap: 0;
+		padding-block: var(--so-space-xs);
+	}
+	.menu__head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+	}
+	/* The name, then a dotted leader that runs out to the terms (it stops short of them, and hides on a phone). */
+	.menu__title {
+		display: flex;
+		flex: 1 1 auto;
+		align-items: baseline;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.menu__name {
+		font-weight: var(--so-text-button-weight);
+		min-width: 0;
+	}
+	.menu__leader {
+		flex: 1 1 var(--so-space-lg);
+		align-self: end;
+		min-width: var(--so-space-lg);
+		position: relative;
+		inset-block-end: 0.35em;
+		border-block-end: 2px dotted color-mix(in srgb, currentColor 34%, transparent);
+	}
+	.menu__terms {
+		display: flex;
+		flex: none;
+		align-items: baseline;
+		gap: var(--so-space-md);
+		font-variant-numeric: tabular-nums;
+	}
+	.menu__duration {
+		min-width: 5rem;
+		color: var(--menu-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: end;
+	}
+	.menu__cost {
+		min-width: 7rem;
+		text-align: end;
+	}
+	.menu__qualifier {
+		margin-inline-end: var(--so-space-xs);
+		color: var(--menu-quiet);
+		font-size: var(--so-text-small-size);
+	}
+	.menu__price {
+		font-family: var(--so-text-h3-family);
+		font-weight: var(--so-text-h3-weight);
+		white-space: nowrap;
+	}
+	.menu__description {
+		max-width: 34em;
+		color: var(--menu-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.menu--layout-tight) .menu__description {
+		display: none;
+	}
+
+	.menu__extras {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-xs) var(--so-space-md);
+	}
+	.menu__badges {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-xs);
+	}
+	.menu__badge {
+		padding: 2px var(--so-space-xs);
+		border: 1px solid var(--menu-rule);
+		border-radius: var(--so-radius-sm);
+		color: var(--menu-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:global(.menu__book) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		margin-inline-start: auto;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-button-weight);
+	}
+	.menu__note {
+		max-width: 40rem;
+		margin-block-start: var(--so-space-lg);
+		color: var(--menu-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/*
+	 * A phone: the price sits beside the name, with its qualifier and the duration stacked under it, so nothing that
+	 * belongs to a service drifts from it. The leader would only crowd the name, so it goes.
+	 */
+	@media (max-width: 767.98px) {
+		.menu__leader {
+			display: none;
+		}
+		.menu__terms {
+			flex-direction: column;
+			align-items: flex-end;
+			gap: 0;
+			text-align: end;
+		}
+		.menu__cost {
+			order: -1;
+			min-width: 0;
+		}
+		.menu__duration {
+			min-width: 0;
+		}
+		.menu__extras {
+			justify-content: flex-start;
+		}
+		:global(.menu__book) {
+			margin-inline-start: 0;
+		}
 	}
 </style>

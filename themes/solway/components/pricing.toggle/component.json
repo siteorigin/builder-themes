@@ -1,20 +1,19 @@
 {
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
-	"name": "Pricing with billing switch",
-	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan marked. There is no checkout.",
+	"name": "Memberships with a billing switch",
+	"description": "Memberships as plain, softly framed panels with a switch between two ways of paying (monthly and annual by default): each plan shows the price for the period chosen with its billing note beside it. Nothing is marked as most chosen unless the owner gives one a badge.",
 	"category": "conversion",
 	"tags": [
-		"pricing",
-		"plans",
-		"subscription",
+		"memberships",
+		"billing",
 		"monthly",
 		"annual",
-		"yearly",
-		"billing",
-		"toggle",
 		"switch",
-		"membership"
+		"plans",
+		"pricing",
+		"studio",
+		"subscription"
 	],
 	"icon": "toggle-right",
 	"properties": {
@@ -27,9 +26,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"group": "Text",
-			"sampleDefault": true
+			"default": "Memberships",
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Pay monthly, or once a year. Either way you can come as often as the plan allows.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -94,7 +92,7 @@
 		"plans": {
 			"type": "list",
 			"label": "Plans",
-			"itemLabel": "Plan",
+			"itemLabel": "Membership",
 			"fields": {
 				"name": {
 					"type": "string",
@@ -170,118 +168,93 @@
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"description": "A sentence or two about the first plan.",
+					"name": "Weekdays",
 					"badge": "",
-					"monthlyPrice": "$10",
-					"monthlyNote": "per month",
-					"annualPrice": "$100",
-					"annualNote": "per year",
+					"description": "Classes Monday to Friday, before 4 pm.",
+					"monthlyPrice": "$79",
+					"monthlyNote": "Per month. Pause or cancel with 14 days’ notice.",
+					"annualPrice": "$790",
+					"annualNote": "Per year, billed once. Not refundable after the first month.",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Up to five classes a week"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Book up to a week ahead"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
-					"monthlyPrice": "$20",
-					"monthlyNote": "per month",
-					"annualPrice": "$200",
-					"annualNote": "per year",
+					"name": "Unlimited",
+					"badge": "",
+					"description": "Any class, any day of the week.",
+					"monthlyPrice": "$99",
+					"monthlyNote": "Per month. Pause or cancel with 14 days’ notice.",
+					"annualPrice": "$990",
+					"annualNote": "Per year, billed once. Not refundable after the first month.",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Unlimited classes"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "Book up to two weeks ahead"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"description": "A sentence or two about the third plan.",
+					"name": "Concession",
 					"badge": "",
-					"monthlyPrice": "$40",
-					"monthlyNote": "per month",
-					"annualPrice": "$400",
-					"annualNote": "per year",
+					"description": "For students and people over 65, with a valid card.",
+					"monthlyPrice": "$59",
+					"monthlyNote": "Per month. Show your card at your first class.",
+					"annualPrice": "$590",
+					"annualNote": "Per year, billed once. Show your card at your first class.",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
-									}
-								],
-								[
-									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Unlimited weekday classes"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -575,5 +548,44 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "A salon’s “book and save” packages billed per visit or paid up front.",
+			"props": {
+				"heading": "Treatment packages",
+				"monthlyLabel": "Pay per visit",
+				"annualLabel": "Pay up front",
+				"plans": [
+					{
+						"id": "a",
+						"name": "Colour care",
+						"badge": "",
+						"description": "A colour appointment every ten weeks.",
+						"monthlyPrice": "$95 per visit",
+						"monthlyNote": "Paid at each appointment.",
+						"annualPrice": "$370 for four",
+						"annualNote": "Paid once. Use within a year.",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Four colour appointments"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
 }

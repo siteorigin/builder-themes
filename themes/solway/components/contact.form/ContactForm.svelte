@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Contact form, plain: an eyebrow, a heading and supporting copy, then the form's fields, an optional privacy notice
-	 * and the send button, with the form's own messages under it. It keeps the contract and carries no design: redesign
-	 * it in the theme's own language.
+	 * The enquiry form, set for a practice or studio: a heading and one orienting sentence, then a single column of
+	 * fields with their labels above, a quiet note (such as "please do not send medical details"), the privacy line
+	 * directly above the send button, and the form's own messages under it. From desktop the introduction hangs in a
+	 * rail beside the form.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -26,9 +27,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Send us a message',
+		heading = 'Ask about an appointment',
 		headingLevel = 'h2',
-		lead = 'A sentence on what to include in a message and how soon you reply.',
+		lead = 'Tell us what you would like help with and the best way to reach you. We reply within one working day.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -38,6 +39,7 @@
 		submitLabel = '',
 		successMessage = '',
 		errorMessage = '',
+		note = '',
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
@@ -445,19 +447,24 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
-		{#if has(heading)}
-			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-			{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-			{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-			{/if}
+	<div class={['so-form__inner', 'so-container', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class="so-form__intro">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
+				{#if has(heading)}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+					{/if}
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+		<div class="so-form__body">
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -477,6 +484,7 @@
 			{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
 			{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 			{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
+			{#if has(note)}<p data-so-text={so_text?.('note')} class={['so-form__note', so_o?.note]}>{note}</p>{/if}
 			{#each fields as field, i (field.id)}
 				{#if field.type === 'choice' || field.type === 'checkboxes'}
 					<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
@@ -562,16 +570,17 @@
 			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
+		</div>
 	</div>
 </section>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	:where(.so-form) {
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
+	}
+	/* Each tone paints its ground; the quiet text, hairline and panel ground follow it. */
 	:where(.so-form--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -583,5 +592,217 @@
 	:where(.so-form--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	.so-form {
+		padding-block: var(--so-space-section);
+	}
+
+	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
+	.so-form__intro {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 40rem;
+		margin-block-end: var(--so-space-2xl);
+	}
+	.so-form__eyebrow {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.so-form__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform);
+	}
+	.so-form__lead {
+		max-width: 34em;
+		color: var(--sx-quiet);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+	.so-form__inner {
+		display: grid;
+		gap: var(--so-space-xl);
+	}
+	.so-form__intro {
+		margin-block-end: 0;
+	}
+	.so-form__body {
+		display: grid;
+		gap: var(--so-space-md);
+		max-width: 40rem;
+		min-width: 0;
+	}
+	.so-form__form {
+		display: grid;
+		gap: var(--so-space-lg);
+	}
+
+	/* A field: its label above, a rounded control a fingertip tall, a visible ring on focus. The component draws all of
+	   it itself, so it looks the same on any theme's site. */
+	.so-form__field {
+		display: grid;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.so-form__label {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+	}
+	.so-form__required {
+		margin-inline-start: var(--so-space-xs);
+		color: var(--so-color-error);
+	}
+	.so-form__control {
+		display: block;
+		box-sizing: border-box;
+		width: 100%;
+		min-height: 3rem;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border: 1px solid color-mix(in srgb, var(--so-color-text) 52%, transparent);
+		border-radius: var(--so-radius-md);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+		font: inherit;
+		line-height: 1.4;
+	}
+	.so-form__control:where(textarea) {
+		min-height: 8rem;
+		resize: vertical;
+	}
+	.so-form__control:where([aria-invalid='true']) {
+		border-color: var(--so-color-error);
+	}
+	.so-form__control:where(:focus-visible) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	.so-form__hint {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.so-form__error {
+		display: flex;
+		gap: var(--so-space-xs);
+		color: var(--so-color-error);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+	}
+	:where(.so-form--tone-inverse) .so-form__error {
+		color: var(--so-color-error-on-inverse);
+	}
+	/* Choices: each answer a whole row to press, so a thumb finds it. */
+	.so-form__choices {
+		display: grid;
+		gap: var(--so-space-xs);
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+	}
+	.so-form__option {
+		display: flex;
+		align-items: center;
+		gap: var(--so-space-xs);
+		min-height: 2.75rem;
+		cursor: pointer;
+	}
+	.so-form__toggle {
+		flex: none;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin: 0;
+		accent-color: var(--so-color-brand);
+	}
+	.so-form__label:where(legend) {
+		padding: 0;
+		margin-block-end: var(--so-space-xs);
+	}
+
+	/* The note, set apart by a rule rather than a box: it is information, not an alert. */
+	.so-form__note {
+		padding-inline-start: var(--so-space-md);
+		border-inline-start: 2px solid var(--so-surface-ink, var(--so-color-brand));
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	/* The privacy line sits directly above the send button, as small, plain text. */
+	:global(.so-form__privacy) {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.so-form__send {
+		justify-self: start;
+		min-height: 3rem;
+	}
+	.so-form__send:where([aria-disabled='true']) {
+		cursor: progress;
+		opacity: 0.75;
+	}
+	.so-form__send:where(:disabled) {
+		cursor: not-allowed;
+	}
+
+	/* What the form says of itself: only a message that has words gets a frame. */
+	.so-form__messages {
+		display: grid;
+		gap: var(--so-space-xs);
+	}
+	.so-form__status {
+		min-height: 1.5em;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.so-form__status--error {
+		color: var(--so-color-error);
+		font-weight: var(--so-text-button-weight);
+	}
+	:where(.so-form--tone-inverse) .so-form__status--error {
+		color: var(--so-color-error-on-inverse);
+	}
+	.so-form__status:where(:not(:empty)) {
+		padding: var(--so-space-md);
+		border: 1px solid var(--sx-rule);
+		border-radius: var(--so-radius-md);
+		background-color: var(--sx-panel);
+	}
+	.so-form__status--sent:where(:not(:empty)) {
+		border-color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.so-form__status--error:where(:not(:empty)) {
+		border-color: var(--so-color-error);
+	}
+	:where(.so-form--tone-inverse) .so-form__status--error:where(:not(:empty)) {
+		border-color: var(--so-color-error-on-inverse);
+	}
+
+	@media (min-width: 1024px) {
+		.so-form__inner {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+			column-gap: var(--so-space-xl);
+			align-items: start;
+		}
+		.so-form__intro {
+			position: sticky;
+			inset-block-start: var(--so-space-xl);
+		}
 	}
 </style>

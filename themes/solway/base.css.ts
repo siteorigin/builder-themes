@@ -1,4 +1,4 @@
-/* Started from Foundation's base.css.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
+/* Solway's base stylesheet: the reset, document defaults and the primitives every component shares, within the theme contract (shared/core-contract.ts). */
 /** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
 const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat'];
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
@@ -153,7 +153,7 @@ address, cite { font-style: normal; }
 :where(:focus:not(.so-header *, dialog *)) { scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 1rem); }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
-:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
@@ -166,7 +166,7 @@ ${SURFACES}
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
-.so-rich blockquote { padding-inline-start: 1em; border-inline-start: 3px solid color-mix(in srgb, currentColor 28%, transparent); }
+.so-rich blockquote { padding-inline-start: 1.1em; border-inline-start: 2px solid color-mix(in srgb, currentColor 22%, transparent); font-family: var(--so-font-display); font-size: 1.12em; line-height: 1.5; }
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
 
@@ -175,7 +175,7 @@ ${SURFACES}
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
-.so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
 :where(button.so-plain-link) { color: inherit; }
@@ -293,7 +293,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
+  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
@@ -312,7 +312,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
-.so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
+.so-btn--text { min-height: 0; padding: 0.2em 0; border: 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
@@ -334,11 +334,11 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   display: grid; place-items: center; width: 100%; min-height: 160px; aspect-ratio: 4 / 3;
   /* A quiet frame with its own ground and ink: muted on the soft ground (a checked pair), or on a dark or brand section
      that section's ink on its own ground, lightly tinted, so it neither vanishes nor outshines the section. */
-  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-  background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-surface-alt)) 8%, var(--so-surface-ink-text, var(--so-color-surface-alt)));
-  color: var(--so-surface-ink, var(--so-color-muted));
+  border: 0; border-radius: var(--so-radius-md);
+  background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 8%, var(--so-surface-ink-text, var(--so-color-surface-alt)));
+  color: color-mix(in srgb, var(--so-surface-ink, var(--so-color-muted)) 70%, transparent);
 }
-.so-img--placeholder svg { width: 36px; height: 36px; }
+.so-img--placeholder svg { width: 32px; height: 32px; stroke-width: 1.25; }
 
 .so-icon { width: 1.25em; height: 1.25em; flex: none; }
 .so-divider { border: 0; border-top: 1px solid var(--so-color-border); margin: 0; width: 100%; }
@@ -366,6 +366,7 @@ details[open] > summary .so-icon { transform: rotate(45deg); }
 .so-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 .so-container { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
+
 
 /* Where scripts never run, a component's tabs would do nothing. The generator then shows every tab's panel (its rules
    hide them only under <html class="so-js">, which a script of the page's own sets), laid out as printed, and the tabs
@@ -464,6 +465,6 @@ ${ALL_PANELS()}
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
-/** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
-export const SOLWAY_BASE_CSS = `/* Foundation theme base styles */
+/** Solway's base stylesheet: reset, document defaults and the shared primitives. */
+export const SOLWAY_BASE_CSS = `/* Solway theme base styles */
 ${SHARED_BASE_CSS}`;

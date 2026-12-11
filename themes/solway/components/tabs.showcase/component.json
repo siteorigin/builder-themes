@@ -1,19 +1,17 @@
 {
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
-	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"name": "Tabbed panels",
+	"description": "A short row of tabs over a framed panel, each panel a heading, rich text, an optional action and a 3:2 picture. Holds the same kind of information in parallel (kinds of session, who each service is for) without a long page. The first tab is open; the others print and show without scripts.",
 	"category": "content",
 	"tags": [
 		"tabs",
 		"tabbed",
+		"panels",
 		"showcase",
-		"services",
-		"features",
-		"process",
-		"steps",
-		"switcher",
-		"product tour"
+		"switch",
+		"options",
+		"interactive"
 	],
 	"icon": "layout-panel-top",
 	"properties": {
@@ -26,7 +24,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Ways to work with us",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Choose a tab to see what each way of working involves.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -74,7 +72,7 @@
 		"tabIcons": {
 			"type": "boolean",
 			"label": "Show tab icons",
-			"default": true,
+			"default": false,
 			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
 		},
 		"tabs": {
@@ -93,7 +91,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Tab icon",
-					"default": "sparkles",
+					"default": "",
 					"description": "Shown before the tab's label when Show tab icons is on."
 				},
 				"heading": {
@@ -143,15 +141,15 @@
 			"default": [
 				{
 					"id": "item-1",
-					"label": "First tab",
-					"icon": "pen-tool",
-					"heading": "What the first tab covers",
+					"label": "In person",
+					"icon": "",
+					"heading": "In the room",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Sessions at the practice, one to one, in a quiet room with step-free access."
 								}
 							]
 						}
@@ -168,15 +166,15 @@
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
-					"icon": "hammer",
-					"heading": "What the second tab covers",
+					"label": "By video",
+					"icon": "",
+					"heading": "From your own home",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Follow-up sessions by video, with exercises shown on screen and sent to you afterwards."
 								}
 							]
 						}
@@ -193,15 +191,15 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
-					"icon": "shield-check",
-					"heading": "What the third tab covers",
+					"label": "Groups",
+					"icon": "",
+					"heading": "In a small group",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "Small groups of up to six, led by one of us, for people who prefer to work alongside others."
 								}
 							]
 						}
@@ -393,7 +391,7 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "Tab list",
+			"label": "Tabs",
 			"styleControls": [
 				"gap",
 				"justify"
@@ -403,10 +401,7 @@
 			"nodeId": "panels",
 			"label": "Panels",
 			"styleControls": [
-				"background",
-				"radius",
-				"paddingBlock",
-				"paddingInline"
+				"paddingBlock"
 			],
 			"variables": {
 				"copyShare": {
@@ -441,22 +436,18 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Image frame",
+			"label": "Picture frame",
 			"styleControls": [
-				"background",
-				"border",
-				"radius",
-				"shadow",
-				"paddingBlock",
-				"paddingInline"
+				"radius"
 			]
 		},
 		"image": {
 			"nodeId": "image",
-			"label": "Image",
+			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition"
 			]
 		}
 	},
@@ -478,5 +469,43 @@
 			}
 		}
 	},
+	"examples": [
+		{
+			"description": "The membership options at a gym",
+			"props": {
+				"heading": "Pick how you train",
+				"tabs": [
+					{
+						"label": "Open gym",
+						"heading": "Come when you like",
+						"copy": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Use the gym floor during staffed hours."
+									}
+								]
+							}
+						]
+					},
+					{
+						"label": "Classes",
+						"heading": "Train with a group",
+						"copy": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Small classes, run by a coach who knows your name."
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		}
+	],
 	"fullListingOnly": true
 }

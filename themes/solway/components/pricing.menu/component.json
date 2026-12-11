@@ -1,24 +1,26 @@
 {
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
-	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"name": "Fees and service menu",
+	"description": "A fees or service menu grouped by category: each service with its duration, a qualifier such as from or per session, its price, a one-line description, badges and an optional booking link. Rows with no price show none.",
 	"category": "conversion",
 	"tags": [
-		"menu",
+		"fees",
+		"service menu",
 		"price list",
-		"dishes",
+		"prices",
 		"services",
-		"food",
-		"drinks",
-		"restaurant",
-		"cafe",
-		"bakery",
-		"salon",
-		"spa",
-		"clinic",
+		"rates",
 		"treatments",
-		"rates"
+		"sessions",
+		"salon",
+		"clinic",
+		"therapy",
+		"physio",
+		"dental",
+		"studio",
+		"duration",
+		"menu"
 	],
 	"icon": "list",
 	"properties": {
@@ -30,7 +32,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Prices"
+			"default": "Fees"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on how prices are set and what they include.",
+			"default": "What each appointment costs, how long it lasts and how to book it.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -78,84 +80,154 @@
 			"fields": {
 				"category": {
 					"type": "string",
-					"label": "Course or category",
+					"label": "Category",
 					"default": "",
-					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+					"description": "Services with the same category are listed together under it as a heading, in the order each is first used. Services without one come first."
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Item name",
+					"default": "Service name",
 					"required": true,
 					"sampleDefault": true
-				},
-				"price": {
-					"type": "string",
-					"label": "Price",
-					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"description": "One line on what the service is or who it suits."
+				},
+				"duration": {
+					"type": "string",
+					"label": "Duration",
+					"default": "",
+					"description": "How long it lasts, as visitors should read it, such as 50 min. Leave it empty to show none."
+				},
+				"qualifier": {
+					"type": "string",
+					"label": "Qualifier",
+					"default": "",
+					"description": "Words before the price, such as from, per session or each. Shown only with a price."
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "As visitors should read it, such as $85 or $70–$90. Leave it empty to show no price; a currency sign alone is never shown."
 				},
 				"tags": {
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Short labels such as Online, In person or Concessions, separated by commas."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "The words of the booking link, such as Book. Shown only with its link."
+				},
+				"link": {
+					"type": "link",
+					"label": "Booking link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where this service is booked. The link shows only with its label."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"category": "First group",
-					"name": "First item",
-					"price": "$10",
-					"description": "A sentence or two about the first item.",
-					"tags": "45 min"
+					"category": "Appointments",
+					"name": "First appointment",
+					"description": "We talk through what brings you in and agree a plan together.",
+					"duration": "60 min",
+					"qualifier": "",
+					"price": "$85",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
-					"category": "First group",
-					"name": "Second item",
-					"price": "$20",
-					"description": "A sentence or two about the second item.",
-					"tags": "Online"
+					"category": "Appointments",
+					"name": "Follow-up session",
+					"description": "A regular session with the same practitioner.",
+					"duration": "45 min",
+					"qualifier": "",
+					"price": "$70",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
-					"category": "First group",
-					"name": "Third item",
-					"price": "$30",
-					"description": "A sentence or two about the third item.",
-					"tags": ""
+					"category": "Appointments",
+					"name": "Short check-in",
+					"description": "Between longer sessions, to review how things are going.",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$55",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
-					"category": "Second group",
-					"name": "Fourth item",
-					"price": "$40",
-					"description": "A sentence or two about the fourth item.",
-					"tags": ""
+					"category": "Other",
+					"name": "Online session",
+					"description": "By video call, from wherever you are.",
+					"duration": "50 min",
+					"qualifier": "",
+					"price": "$70",
+					"tags": "Online",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-5",
-					"category": "Second group",
-					"name": "Fifth item",
-					"price": "$50",
-					"description": "A sentence or two about the fifth item.",
-					"tags": ""
+					"category": "Other",
+					"name": "Home visit",
+					"description": "Within 10 km of the practice. Travel is included.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$120",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-6",
-					"category": "Second group",
-					"name": "Sixth item",
-					"price": "By quote",
-					"description": "A sentence or two about the sixth item.",
-					"tags": ""
+					"category": "Other",
+					"name": "Joint session",
+					"description": "For two people attending together. We agree the fee when you enquire.",
+					"duration": "",
+					"qualifier": "",
+					"price": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 100,
@@ -165,9 +237,10 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "",
+			"default": "Fees are per session and due on the day. Please give 24 hours’ notice to change or cancel an appointment.",
 			"multiline": true,
-			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+			"description": "A short line under the services, such as cancellation notice, what a qualifier means or how to ask about costs.",
+			"sampleDefault": true
 		}
 	},
 	"copyFields": [
@@ -177,7 +250,10 @@
 		"note",
 		"items.name",
 		"items.price",
-		"items.description"
+		"items.description",
+		"items.duration",
+		"items.qualifier",
+		"items.linkLabel"
 	],
 	"parts": {
 		"root": {
@@ -270,6 +346,22 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"duration": {
+			"nodeId": "duration",
+			"label": "Durations",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"book": {
+			"nodeId": "book",
+			"label": "Booking links",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -295,12 +387,72 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "One column, categories beside"
+					"label": "Categories beside the lists"
 				},
 				"columns": {
 					"label": "Two columns"
+				},
+				"tight": {
+					"label": "Compact list"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "A hair salon’s price list, grouped by service type, with “from” prices and a booking link on one row.",
+			"props": {
+				"heading": "Services and prices",
+				"lead": "Prices start at the amount shown and depend on hair length and thickness. We confirm yours at your consultation.",
+				"items": [
+					{
+						"id": "a",
+						"category": "Cutting",
+						"name": "Cut and finish",
+						"description": "Wash, cut and blow-dry.",
+						"duration": "60 min",
+						"qualifier": "from",
+						"price": "$62",
+						"tags": "",
+						"linkLabel": "Book",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/book"
+						}
+					},
+					{
+						"id": "b",
+						"category": "Cutting",
+						"name": "Fringe trim",
+						"description": "",
+						"duration": "15 min",
+						"qualifier": "",
+						"price": "$15",
+						"tags": "",
+						"linkLabel": "",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "c",
+						"category": "Colour",
+						"name": "Root colour",
+						"description": "Cover or refresh your roots.",
+						"duration": "90 min",
+						"qualifier": "from",
+						"price": "$78",
+						"tags": "",
+						"linkLabel": "",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"note": "A patch test is needed 48 hours before a first colour appointment."
+			}
+		}
+	]
 }

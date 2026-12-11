@@ -96,6 +96,24 @@ Rejected:
 - Review scores, before/after galleries and "transformation" proof: nothing is fabricated; proof areas are optional and
   empty states are designed.
 
+## Design-trends package (supplied December 2026) — classification
+
+Input to decisions; the spec and the one-way overlap contract win where they conflict.
+
+| Recommendation | Class | What it became |
+|---|---|---|
+| Clinical competence plus human warmth (3.1) | Adopt | Clear Clinic variation puts practical facts first on very clear surfaces; Warm Studio carries warmer accents and livelier photography; same booking and service hierarchy in both. No pale text, no medical symbols, no cross/lozenge marks |
+| One authored human detail, e.g. illustration (3.2) | Experiment, deferred | Not built: no illustration assets can be produced and kept replaceable inside this pass. Recorded so a reviewer can try one restrained illustration in a non-clinical kit later; every kit is complete without it |
+| Organise by the visitor's service journey (3.3) | Adopt | Homes follow what is offered, then who, then how to start; detail pages carry scope, format, practitioner, practical arrangements, owner-supplied fees and one next step. Solo practices get no mega-menu (header stays 4-5 links) |
+| Make the first visit less ambiguous (3.4) | Adopt | `content.steps` first-visit pattern in every kit, with facts beside it; all details are the fictional business's own, no advice copied |
+| Service standards through useful detail (3.5) | Adopt | Consistent practical-facts module and service descriptions; promotions are optional and absent from the seeds; no hygiene, certification or efficacy claims |
+| Honest appointment handoff (3.6) | Adopt | Action labels match the real destination ("Book an appointment" only where a provider destination exists, else "Request an appointment"/"Send an enquiry"); contact route stays on the page if a provider fails; timetables are informational, no capacity indicators; forms never claim success when unconnected |
+| Reassurance through readability and control (3.7) | Adopt | Moderate headings, 18px body, visible focus, no scroll reveals or autoplay, timetables and menus become readable lists on phones, price/location/hours are in the page, never behind chat |
+| Cross-theme: specificity, staged information, meaning-led colour roles, detail pages (3.1, 3.3, 3.4, 3.6) | Adopt | Collection detail layouts (service, practitioner) get the same attention as Home |
+| Cross-theme: expressive type, bold motion | Reject for this theme | Solway keeps modest Lora headings and stable content; giant type belongs to Studio |
+
+Overlap check (trend brief section 6), applied in review captures: first screen (practical strip, quiet scale, soft rectangles, not Foundation's editorial marketing hero), a service detail, and a menu/timetable. Solway must stay identifiable with photos removed and colours neutralised.
+
 ## Differentiation (Solway owns these)
 
 | Against | Solway's move | Rejected if |

@@ -1,42 +1,104 @@
 {
-	"long-copy": {
+	"rows": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"heading": "Forms to fill in",
 			"files": [
 				{
 					"id": "item-1",
-					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"title": "New client form",
 					"format": "PDF",
 					"size": "180 KB",
-					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"description": "Fill this in before your first visit.",
 					"file": {
 						"type": "url",
-						"target": "https://example.com/first-file.pdf"
+						"target": "https://example.com/f.pdf"
 					}
 				},
 				{
 					"id": "item-2",
-					"title": "Second file",
-					"format": "DOCX",
-					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
+					"title": "Fees and cancellations",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "",
 					"file": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/f.pdf"
 					}
 				},
 				{
 					"id": "item-3",
-					"title": "Third file",
-					"format": "ZIP",
+					"title": "Exercise sheet",
+					"format": "PDF",
 					"size": "2.4 MB",
-					"description": "",
+					"description": "A simple routine for the week after your appointment.",
 					"file": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/f.pdf"
 					}
 				}
 			]
+		}
+	},
+	"soft": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "New client form",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Fill this in before your first visit.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Fees and cancellations",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "New client form",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Fill this in before your first visit.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Fees and cancellations",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	},
 	"one-file": {
@@ -44,22 +106,103 @@
 			"files": [
 				{
 					"id": "item-1",
-					"title": "The only file",
-					"format": "",
-					"size": "",
+					"title": "New client form",
+					"format": "PDF",
+					"size": "180 KB",
 					"description": "",
 					"file": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/f.pdf"
 					}
 				}
 			]
 		}
 	},
-	"empty": {
+	"no-size": {
 		"props": {
-			"heading": "",
-			"files": []
+			"files": [
+				{
+					"id": "item-1",
+					"title": "New client form",
+					"format": "PDF",
+					"size": "",
+					"description": "Fill this in before your first visit.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Fees",
+					"format": "DOCX",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the list holds it",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "A much longer file name that runs over two or three lines on a phone, to show how the row holds it",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Second file",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Third file",
+					"format": "XLSX",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "نماذج للتعبئة",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "نموذج العميل الجديد",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "املأه قبل زيارتك الأولى.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/f.pdf"
+					}
+				}
+			]
 		}
 	}
 }

@@ -1,18 +1,19 @@
 {
 	"componentId": "content.steps",
 	"contractVersion": 1,
-	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"name": "First-visit steps",
+	"description": "Three or four numbered stages of a first visit, joined by a hairline: a title, a short description and, when a stage needs one, a preparation note such as “Bring a list of medicines” or “Allow an hour”. A row from tablet up, a vertical timeline on a phone, with a closing action. Use to tell a new client what happens before they come.",
 	"category": "content",
 	"tags": [
 		"steps",
+		"first visit",
+		"what to expect",
 		"process",
 		"how it works",
 		"timeline",
-		"sequence",
-		"onboarding",
-		"what happens next",
-		"stages"
+		"preparation",
+		"stages",
+		"appointment"
 	],
 	"icon": "list-ordered",
 	"properties": {
@@ -25,9 +26,9 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"group": "Text",
-			"sampleDefault": true
+			"default": "What to expect at your first appointment",
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -59,16 +60,15 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-			"group": "Text"
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Knowing what happens can make the first visit easier. Here is how it goes.",
 			"multiline": true,
-			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"steps": {
 			"type": "list",
@@ -78,7 +78,8 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "circle-check"
+					"default": "",
+					"description": "Optional. Without one the step shows its number."
 				},
 				"title": {
 					"type": "string",
@@ -89,40 +90,50 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the client gets from it.",
+					"default": "Say what happens at this step, in a sentence or two.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Preparation note",
+					"default": "",
+					"description": "Optional. A short line about what to bring or how long to allow, shown in a tinted note under the step."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"icon": "",
+					"title": "Tell us what has been going on",
+					"description": "We start with a conversation: what brought you in, what you have tried, and what you would like to be able to do again.",
+					"note": "Bring any referral letters or scan results you have."
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"icon": "",
+					"title": "A gentle look at how you move",
+					"description": "We watch how you stand, bend and walk, and test the area that is troubling you. Nothing is done without explaining it first.",
+					"note": "Wear loose clothing you can move in."
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"icon": "",
+					"title": "Agree a plan together",
+					"description": "We explain what we found in plain words and suggest what to do next. You decide what feels right.",
+					"note": "Allow about an hour in total."
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"icon": "",
+					"title": "Go home with something to try",
+					"description": "You leave with a short written plan, so you know what to do before we meet again.",
+					"note": ""
 				}
 			],
 			"max": 6,
-			"titleField": "title",
 			"min": 2,
+			"titleField": "title",
 			"sampleDefault": true
 		},
 		"actionLabel": {
@@ -147,6 +158,7 @@
 		"lead",
 		"steps.title",
 		"steps.description",
+		"steps.note",
 		"actionLabel"
 	],
 	"outline": {
@@ -160,6 +172,9 @@
 					"id": "eyebrow",
 					"tag": "p",
 					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
 						"$prop": "eyebrow"
 					}
 				},
@@ -182,59 +197,86 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
 					}
 				},
 				{
 					"kind": "element",
-					"id": "md-steps",
-					"tag": "ol",
+					"id": "body",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-step",
-							"list": "steps",
+							"kind": "element",
+							"id": "md-steps",
+							"tag": "ol",
+							"when": {
+								"$prop": "steps"
+							},
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-step-item",
-									"tag": "li",
+									"kind": "repeat",
+									"id": "md-step",
+									"list": "steps",
 									"children": [
 										{
-											"kind": "text",
-											"id": "stepTitle",
-											"tag": "h3",
-											"text": {
-												"$item": "title"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "text",
-											"id": "stepText",
-											"tag": "p",
-											"text": {
-												"$item": "description"
-											}
+											"kind": "element",
+											"id": "md-step-item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "stepTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "stepText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													},
+													"when": {
+														"$item": "description"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "stepNote",
+													"tag": "p",
+													"text": {
+														"$item": "note"
+													},
+													"when": {
+														"$item": "note"
+													}
+												}
+											]
 										}
 									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "actionLink"
-					},
-					"label": {
-						"$prop": "actionLabel"
-					},
-					"appearance": "primary",
-					"when": {
-						"$prop": "actionLabel"
-					}
 				}
 			]
 		}
@@ -253,8 +295,35 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"gap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the steps in the Beside the heading layout, from desktop up; the steps take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide steps"
+						},
+						{
+							"value": 4,
+							"label": "Balanced"
+						},
+						{
+							"value": 5,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -282,9 +351,16 @@
 				"maxWidth"
 			]
 		},
+		"body": {
+			"nodeId": "body",
+			"label": "Steps and action",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"marker": {
 			"nodeId": "marker",
-			"label": "Marker",
+			"label": "Number",
 			"styleControls": [
 				"color",
 				"background",
@@ -310,6 +386,17 @@
 			],
 			"list": "steps"
 		},
+		"stepNote": {
+			"nodeId": "stepNote",
+			"label": "Preparation note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius"
+			],
+			"list": "steps"
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Action",
@@ -330,6 +417,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -353,12 +454,37 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Steps in a row"
+					"label": "Row"
 				},
 				"split": {
-					"label": "Heading beside steps"
+					"label": "Beside the heading"
 				}
 			}
 		}
-	}
+	},
+	"examples": [
+		{
+			"description": "What to expect at a first dental check-up",
+			"props": {
+				"heading": "Your first check-up",
+				"steps": [
+					{
+						"title": "A chat about your teeth",
+						"description": "We ask about any worries and about your last visit, then answer your questions.",
+						"note": "Bring a list of any medicines you take."
+					},
+					{
+						"title": "A careful examination",
+						"description": "We look at your teeth and gums and explain what we see as we go.",
+						"note": "Allow 30 minutes."
+					},
+					{
+						"title": "Your plan",
+						"description": "We talk through what, if anything, needs doing and write it down for you.",
+						"note": ""
+					}
+				]
+			}
+		}
+	]
 }

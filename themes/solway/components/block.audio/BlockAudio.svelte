@@ -59,22 +59,72 @@
 </figure>
 
 <style>
-	/*
-	 * Each tone option paints its ground, from the core tokens and at no specificity. The base stylesheet gives every
-	 * tone class the link and button colours of its own ground (the default's is the page's), even inside a darker
-	 * section, so the block paints that ground under them. The only styles a plain template has: everything else is
-	 * the theme's to design.
-	 */
+	/* Each tone paints its ground; the card is a softly framed panel. */
 	:where(.audio-block--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface);
 	}
 	:where(.audio-block--tone-card) {
+		padding: var(--so-space-md);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-lg);
 		background-color: var(--so-color-surface);
 		color: var(--so-color-text);
+		--sx-quiet: var(--so-color-muted);
+		--sx-rule: var(--so-color-border);
+		--sx-panel: var(--so-color-surface-alt);
 	}
 	:where(.audio-block--tone-inverse) {
+		padding: var(--so-space-md);
+		border-radius: var(--so-radius-lg);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		--sx-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+		--sx-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
+	}
+	.audio-block {
+		display: grid;
+		gap: var(--so-space-sm);
+		margin: 0;
+	}
+	.audio-block__caption {
+		display: grid;
+		gap: var(--so-space-xs);
+	}
+	.audio-block__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+	}
+	.audio-block__artist {
+		color: var(--sx-quiet);
+		font-size: var(--so-text-small-size);
+	}
+	.audio-block__player {
+		width: 100%;
+		min-height: 3rem;
+	}
+	.audio-block__summary {
+		display: flex;
+		align-items: center;
+		min-height: 2.75rem;
+		cursor: pointer;
+		font-weight: var(--so-text-button-weight);
+	}
+	:global(.audio-block__transcript-text) {
+		padding-block-end: var(--so-space-sm);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:global(.audio-block__download) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		font-weight: var(--so-text-button-weight);
 	}
 </style>
