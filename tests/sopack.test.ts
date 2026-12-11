@@ -296,8 +296,8 @@ describe('the release record', () => {
     const covers = releaseCovers(pictures, release, offers);
     expect(offers.siteKits.map((k) => [k.id, k.siteTypes, k.home, k.pages.map((p) => p.key)])).toEqual([
       ['business', ['business'], 'home', ['home', 'about', 'contact']],
-      ['studio', ['portfolio'], 'home', ['home', 'work', 'process', 'about', 'contact']],
-      ['journal', ['publication'], 'home', ['home', 'about', 'contact']]
+      ['studio', ['portfolio', 'business'], 'home', ['home', 'work', 'process', 'about', 'contact']],
+      ['journal', ['publication', 'personal'], 'home', ['home', 'about', 'contact']]
     ]);
     const business = manifest.siteKits!.find((k) => k.id === 'business')!;
     expect(offers.siteKits.map(({ id, name, description, tags, pages, samplePictures }) => ({ id, name, description, tags, pages, samplePictures }))).toEqual(

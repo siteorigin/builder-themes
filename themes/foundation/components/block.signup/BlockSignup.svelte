@@ -687,6 +687,15 @@
 		line-height: var(--so-text-h3-line-height);
 		text-transform: var(--so-text-h3-transform, none);
 	}
+	/* A signup that is a section of its own (its heading an h1 or h2) is titled as a section at every width. */
+	.so-form__heading:where(h1, h2) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		line-height: var(--so-text-h2-line-height);
+		text-transform: var(--so-text-h2-transform, none);
+	}
 	.so-form__lead {
 		max-width: 30em;
 		color: var(--so-form-muted);

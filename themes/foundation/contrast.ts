@@ -38,10 +38,17 @@ export const FOUNDATION_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `muted-${bg.slice(6)}`, use: `Muted text on ${label}`, fg: 'color.muted', bg, state: 'rest', group: 'muted' })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
+  // A field's edge is its text at 55% (the contact form's and the shop search's), its only boundary at rest: 3:1.
+  ...grounds.map(([bg, label]): ContrastPair => ({ id: `field-edge-${bg.slice(6)}`, use: `Edges of fields on ${label}`, fg: 'color.text', bg, opacity: 0.55, state: 'rest', group: 'field-edge', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
+  // Leads, captions and notes in dark sections are their text at 78% (components' --tone-inverse rules).
+  { id: 'dark-muted', use: 'Secondary text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.78, state: 'rest', group: 'dark-text' },
+  // A secondary button's edge on brand and dark grounds is their text mixed into the ground (base.css.ts SURFACES).
+  { id: 'brand-secondary-edge', use: 'Secondary button edges on the brand color', fg: 'color.on-brand', bg: 'color.brand', opacity: 0.56, state: 'rest', group: 'secondary-button-edge', fixable: false, min: 3 },
+  { id: 'dark-secondary-edge', use: 'Secondary button edges in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', opacity: 0.52, state: 'rest', group: 'secondary-button-edge', fixable: false, min: 3 },
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },

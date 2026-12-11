@@ -1,8 +1,8 @@
 {
 	"hero.centered": {
 		"check": "static",
-		"shipped": "f5b3c64ab70f7f718ecb7e8330cd65aa3aef572e8f0504479d06b1408b0a0573",
-		"unmarked": "2b9ed74b1d8240a770ace6f66a9944e9e34b5ea595aa03d8b0e9436a55ac88fb"
+		"shipped": "d5ad284aff59c4aefc0ba231de8d75e1421d6251ca97f32704bb8f7bc908b105",
+		"unmarked": "f541fead19bdb923b4cf07652ef0aa02cb0442a08ac2c02599d803558f3ec155"
 	},
 	"hero.split": {
 		"check": "static",
@@ -31,8 +31,8 @@
 	},
 	"content.steps": {
 		"check": "static",
-		"shipped": "b6f50d46e8a341a67c1051196a7199fd663406001238fea9d41bb098b8c6a21e",
-		"unmarked": "fe242498a03484308c78a96c39d8cf4c2e0a3b9503218a734211dc8526b9518b"
+		"shipped": "37f8a621d705f6299e50da98cc56a0517a3a0450a48184a28cd24b407e5dcc70",
+		"unmarked": "706a5ca3ec99dc4f129969b3a40c6fa67df06388bb1c21d57c6f411850ea49e3"
 	},
 	"content.schedule": {
 		"check": "static",
@@ -41,8 +41,8 @@
 	},
 	"features.grid": {
 		"check": "static",
-		"shipped": "7247eee4e5b5227462af47b883e9653d90d5814d09d50f6ac14a11630c95c431",
-		"unmarked": "2361c1bfd64669a1f28d7b506581a6d7890269bb3186fec38e8fd8edbaaaecfd"
+		"shipped": "b67620f99444e689501bb7cd057a127bdeace79e8baedf943731567bbdddefed",
+		"unmarked": "d2f94d64f95242ad9e290a0e4f49114ad7baf5ce3a1303a0a6e84a1c88108c5a"
 	},
 	"features.bento": {
 		"check": "static",
@@ -51,8 +51,8 @@
 	},
 	"features.alternating": {
 		"check": "static",
-		"shipped": "c65d6607e2595fd2f86a4c663c23484e31308ae8db580208dd6fa612714101cf",
-		"unmarked": "48ccb21611faed5c7ebed17ade4a22ccf6b71580d42dcc7148a1a0ce7df72155"
+		"shipped": "cec4de5c58796588d2340a38c21927f85f2ae01a3cec5920343518ff32da60db",
+		"unmarked": "8f2e4235d09ed48a107478efdffc1fffb406ffd9a22885f28e6b28590ed69a3f"
 	},
 	"stats.row": {
 		"check": "static",
@@ -66,13 +66,13 @@
 	},
 	"team.grid": {
 		"check": "static",
-		"shipped": "33ff72e1a7e909f0c0bc5576a7c672d20cb9806cc95d482b5dcacb09c09bdd96",
-		"unmarked": "f2818ff3656e054a808b6e7f17342abdbce65a46357facdfeaeb1fb1d69e43bc"
+		"shipped": "2732a2ee047d3b7558cdb3a042760534dc7017ca9845d6554c3058bce9888f53",
+		"unmarked": "9a9144144b065d866ce667f7b7934871804ccd5098ef1a315423c74da2f7cd26"
 	},
 	"cta.banner": {
 		"check": "static",
-		"shipped": "05e5e39b5e376f3958d218de683eaf43955d2b6da0b06dd7f596f0d000483912",
-		"unmarked": "93bebc248b4ef62d99815d3a14103d719ed27689061cf7d9bdcc589596c08b6a"
+		"shipped": "0cca3a5f71de13f35decce1d89b7b15c9e3fffebc9e950d150c4578adbcfc58b",
+		"unmarked": "5eb57c7de33a713705b1db8f3c8280a549fd5bf5f189e65ebd79185a66cfcbae"
 	},
 	"contact.details": {
 		"check": "static",
@@ -111,8 +111,8 @@
 	},
 	"blog.posts": {
 		"check": "static",
-		"shipped": "0540f91480095ac915b61b8e7f76deca152a35cb07dcc4fe74333cbd26272621",
-		"unmarked": "a1ebe4e030d04651e26e17aa1aea713e3ef85152a67c478b219b3a0c434e9faf"
+		"shipped": "b1ba6dc2739981a7177aea0040d7449bf503a521f8d21b662e09316791d2eb6d",
+		"unmarked": "0a0b4444cd39ecebad4007f82f5181bf25a54d50c3f544de92cec3971efae3a3"
 	},
 	"layout.section": {
 		"check": "static",
@@ -141,8 +141,8 @@
 	},
 	"block.callout": {
 		"check": "static",
-		"shipped": "4970a0b04a3b8a85cdca3bce5f17d570a34e0e1f88ec5423d9f5b183b08af803",
-		"unmarked": "8a7189743ad60e4306c8b07a43d0c525bc17a998b9b5e81458bc65ef30e7501a"
+		"shipped": "19e8a2d9b4a06a8fe60852be9952245a76ab3fbc609e6220273bf833c8321926",
+		"unmarked": "a1da8b9821542b8082aed86d8d1f4e9bfbf85e425dce52ae5e1fbc617090f365"
 	},
 	"block.download": {
 		"check": "static",
@@ -171,13 +171,13 @@
 	},
 	"shell.footer": {
 		"check": "static",
-		"shipped": "b325038955d7e5c78d6f56cf27652b8e3d0538564b3460d8e7335aa79e1e9b38",
-		"unmarked": "5c02ed37911108be4a52f69fea29a0aad24384abd519735df98443575e58f64e"
+		"shipped": "22e3b37ea31bad6c0c66977f7336a3484f550b981f01e0ef27141e90e079a4a0",
+		"unmarked": "8cef3088bb17a3a333a7e9d2ec628c2ec9bd6486828a9a1dc6b3274b54ce84db"
 	},
 	"shell.header": {
 		"check": "header",
-		"shipped": "1ffab711647f47e0a02580d3628b7fbb1dc50b812afc73f9709bb3659af11a78",
-		"unmarked": "55efb8a2c69e945c35ab67140357da3e06fd1b7112f73d108b94ef159198181e"
+		"shipped": "a16e7b33e8ac1efa2cef620748660b30b5875179f961f943db68faf053543789",
+		"unmarked": "0567453c07cd9d42e1f2b020a556f7473622839ca9eae6cfdc8f787e72c58230"
 	},
 	"logos.strip": {
 		"check": "ticker",

@@ -277,6 +277,15 @@
 		:where(.features--layout-sticky-split) .features__grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
+		:where(.features--layout-two-columns) .features__card:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+	/* In two columns an odd last card takes the whole row, so the panel never shows an empty cell beside it. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.features__card:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
 	}
 
 	/* Printed, the pinned heading takes its place above the cards. */

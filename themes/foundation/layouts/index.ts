@@ -43,14 +43,25 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     b.place('content.text', {}, muted)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and the team.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => [
-    intro(b),
+    intro(b, { lead: 'Who we are, how we work and the people you will meet.' }),
     // Its button and link would have nowhere to go from the About page itself. A kit with its own story says it in its
     // own About page (the Studio kit does).
-    b.place('content.media', { eyebrow: 'Our story', image: sampleImage('studio'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
-    b.place('team.grid', { people: teamWithPortraits() }, muted)
+    b.place('content.media', {
+      eyebrow: 'Our story',
+      heading: 'A small studio, one designer per project',
+      body: ['We started as a two-person practice working on family homes. Today three of us share one studio, and one designer leads each project from the first visit to the final handover.'],
+      // The approach's checklist belongs to Home; the story stands on its own.
+      points: [],
+      image: sampleImage('dining'),
+      actionLabel: '',
+      linkLabel: ''
+    }, { variant: { layout: 'media-end' } }),
+    b.place('team.grid', { people: teamWithPortraits() }, muted),
+    // An invitation any kind of site can close its About page on, a journal's as much as a studio's.
+    b.place('cta.banner', { eyebrow: '', heading: 'Questions, or a project in mind?', lead: 'Write to us and we will reply within two working days.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' })
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
-    intro(b),
+    intro(b, { lead: 'Ask a question or tell us about a project.' }),
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.
     b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
@@ -106,7 +117,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', { primaryLabel: 'See the plans', primaryLink: { type: 'anchor', target: 'plans' }, secondaryLabel: '' }, dark)
   ]),
   pageLayout({ id: 'process', name: 'How we work', description: 'An introduction, the steps of the work with a picture for each, the questions people ask and a call to action.', category: 'services', tags: ['process', 'how it works', 'method', 'steps'] }, (b) => [
-    intro(b),
+    intro(b, { lead: 'From the first call to the day we hand the rooms back.' }),
     b.place('content.steps', { actionLabel: 'Book a home visit', actionLink: pageLink('contact') }),
     // What the client sees at each stage, each with its picture, so it says something the four steps above do not.
     b.place('content.steps-media', {
@@ -117,7 +128,8 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
       steps: defaultItems('content.steps-media', 'steps', (_step, i) => (i < STEP_PICTURES.length ? { image: sampleImage(...STEP_PICTURES[i]) } : {}))
     }, muted),
     b.place('faq.list'),
-    b.place('cta.banner', ctaLinks, dark)
+    // On the brand colour: a dark panel here would sit straight on the dark footer.
+    b.place('cta.banner', ctaLinks)
   ]),
   pageLayout({ id: 'team', name: 'Team', description: 'An introduction, the people, a passage about how they work together and a call to action.', category: 'team', tags: ['team', 'people', 'staff', 'who we are'] }, (b) => [
     intro(b),
@@ -126,7 +138,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', ctaLinks)
   ]),
   pageLayout({ id: 'portfolio', name: 'Portfolio', description: 'An introduction, a gallery of work, projects in alternating rows and a call to action.', category: 'portfolio', tags: ['portfolio', 'work', 'projects', 'gallery', 'case studies'] }, (b) => [
-    intro(b),
+    intro(b, { lead: 'Rooms we have planned, drawn and seen through to handover.' }),
     b.place('media.gallery', {
       images: [
         { image: sampleImage('kitchen'), caption: 'Kitchen', action: 'image' },
@@ -135,11 +147,18 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
         { image: sampleImage('dining'), caption: 'Dining room', action: 'image' }
       ]
     }),
-    // Two of the stages, each beside a picture the gallery above does not already show.
+    // Notes on the work itself, each beside a picture the gallery above does not already show: what the rooms show and
+    // why, rather than the process, which has its own page.
     b.place('features.alternating', {
+      eyebrow: 'Project notes',
+      heading: 'A closer look at the choices',
+      lead: 'Two of the decisions behind rooms like these, and the reasons for them.',
       items: defaultItems('features.alternating', 'items', (_item, i) => ({
         image: sampleImage(['hero', 'studio'][i] ?? 'hero', ['A bright living room with oak furniture and linen curtains', 'Drawings and material samples spread across a studio table'][i] ?? ''),
-        ...(i === 0 ? { linkLabel: 'What the visit covers', link: pageLink('services') } : {})
+        ...[
+          { eyebrow: 'Living room', title: 'Arranged around the window', text: 'The sofa faces the light rather than the wall, and linen curtains soften the sun without shutting it out. Oak and wool keep the room warm once it has gone.' },
+          { eyebrow: 'Materials', title: 'Every finish chosen side by side', text: 'Fabric, tile and timber samples are laid out together before anything is ordered, so the floor, the joinery and the curtains are judged as one room rather than three decisions.' }
+        ][i]
       })).slice(0, 2)
     }, muted),
     b.place('cta.banner', ctaLinks)

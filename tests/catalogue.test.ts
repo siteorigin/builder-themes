@@ -338,7 +338,7 @@ describe('the index', () => {
     expect(next.added).toEqual([s]);
     expect(read.index.themes).toHaveLength(1);
     expect(read.index.themes[0]).toMatchObject({ id: 'foundation', author: 'SiteOrigin', license: 'MIT-0' });
-    expect(read.index.themes[0].tags).toEqual(expect.arrayContaining(['business', 'studio']));
+    expect(read.index.themes[0].tags).toEqual(expect.arrayContaining(['small business', 'portfolio', 'blog']));
     expect(read.index.themes[0].releases.map((r) => r.digest)).toEqual([s.release.digest]);
     // Every cover as the app reads it back, its style with it: the kit's own (none) and each other style variation.
     const covers = read.index.themes[0].releases[0].offers.covers;

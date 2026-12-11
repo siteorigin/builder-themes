@@ -42,7 +42,7 @@ export const FOUNDATION_TOKENS: TokenDef[] = [
   { id: 'font.display', label: 'Display font', group: 'font', value: "'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif" },
 
   // Text styles
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.6rem, 1.4rem + 4.4vw, 4.5rem)', lineHeight: '1.03', weight: 480, tracking: '-0.025em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.6rem, 1.4rem + 4.4vw, 4.5rem)', lineHeight: '1.05', weight: 480, tracking: '-0.025em' } },
   { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.5rem + 2.8vw, 3.6rem)', lineHeight: '1.08', weight: 480, tracking: '-0.02em' } },
   { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.85rem, 1.35rem + 1.7vw, 2.7rem)', lineHeight: '1.12', weight: 480, tracking: '-0.015em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: body, size: '1.2rem', lineHeight: '1.35', weight: 600, tracking: '-0.01em' } },

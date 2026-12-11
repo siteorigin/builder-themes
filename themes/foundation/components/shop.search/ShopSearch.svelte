@@ -163,7 +163,8 @@
 		width: 100%;
 		min-height: 48px;
 		padding: var(--so-space-sm) var(--so-space-md);
-		border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+		/* The field's only boundary, so 3:1 against the ground (WCAG 1.4.11), as the contact form's fields have it. */
+		border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
 		border-radius: var(--so-radius-md);
 		background: transparent;
 		color: inherit;

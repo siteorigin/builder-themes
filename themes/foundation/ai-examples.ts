@@ -245,7 +245,7 @@ export const FOUNDATION_EXAMPLES: AiExample[] = [
     props: {
       eyebrow: 'Pricing',
       heading: 'Simple packages, fixed fees',
-      lead: 'Every package starts with a free consultation.',
+      lead: 'Every package starts with a free first call.',
       plans: [
         { name: 'Essential', price: '$490', period: 'per project', description: 'For a single room.', features: 'One design concept\nShopping list', actionLabel: 'Choose Essential', actionLink: '/contact/' },
         { name: 'Complete', price: '$1,450', period: 'per project', description: 'For a whole floor.', badge: 'Most popular', features: 'Three design concepts\nSourcing and orders\nTwo site visits', actionLabel: 'Choose Complete', actionLink: '/contact/' },

@@ -90,7 +90,8 @@
 		--so-surface-ink-text: var(--so-color-brand-strong);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		/* A step stronger than on dark, as the theme's brand ground has it: a light brand colour leaves less room for 3:1. */
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;

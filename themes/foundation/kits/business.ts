@@ -1,7 +1,6 @@
 /**
  * The Business kit: Home, About and Contact for a small interior design studio, with the shared header and footer. It
- * is the Builder's original Business starter, page for page and word for word, so a new project made from it is the
- * site that starter made. The header and footer menus list the kit's pages.
+ * began as the Builder's original Business starter, page for page. The header and footer menus list the kit's pages.
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
@@ -13,9 +12,10 @@ export const BUSINESS_KIT: SiteKit = siteKit(
   {
     id: 'business',
     name: 'Business',
-    description: 'Home, About and Contact pages with shared navigation, ready to make your own.',
+    description:
+      'For a small service business, written as an interior design studio: Home leads with a split hero, services and a gallery of recent projects, About introduces the team, and Contact gives contact details and an FAQ.',
     siteTypes: ['business'],
-    tags: ['business', 'studio', 'services', 'small business'],
+    tags: ['small business', 'services', 'interior design', 'architect', 'home renovation', 'decorator', 'consultancy', 'local business', 'agency', 'team'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
@@ -29,7 +29,8 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('about'),
           image: sampleImage('hero')
         }),
-        b.place('logos.strip', { heading: 'Trusted by homeowners and local businesses' }),
+        // Sample names the author replaces with their own clients, so they are introduced as work, not as an endorsement.
+        b.place('logos.strip', { heading: 'Cafés, clinics and homes we have designed for' }),
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'Everything your project needs, in one place',
@@ -39,7 +40,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
             { icon: 'palette', title: 'Materials & color', description: 'Finishes, colors and lighting chosen to work together and to last for years.', linkLabel: '', link: NO_LINK },
             { icon: 'hammer', title: 'Project delivery', description: 'We coordinate trusted trades and keep you informed until the final handover.', linkLabel: '', link: NO_LINK }
           ]
-        }),
+        }, { variant: { tone: 'muted' } }),
         b.place(
           'content.media',
           {
@@ -82,8 +83,10 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           heading: 'Fifteen years of homes, studios and cafés',
           body: [
             'We started as a two-person practice working on family homes. Today we are a team of three, still working from the same small studio on Harbor Lane.',
-            'We take on a limited number of projects each year so that every client gets our full attention.'
+            'One designer leads each project from the first visit to the final handover, so you always know who to call.'
           ],
+          // The story's own section: the approach's checklist is on Home already.
+          points: [],
           image: sampleImage('dining'),
           actionLabel: '',
           actionLink: NO_LINK,

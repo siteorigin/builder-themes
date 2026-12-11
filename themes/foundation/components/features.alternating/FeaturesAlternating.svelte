@@ -126,13 +126,14 @@
 	:where(.alternating--tone-inverse) .alternating__row-eyebrow {
 		color: var(--so-color-accent);
 	}
+	/* A section's title, set as every other section's is: the page title's size belongs to the page's introduction. */
 	.alternating__heading {
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform, none);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
 	}
 	.alternating__lead {
 		margin-block-start: var(--so-space-xs);
