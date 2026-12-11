@@ -43,8 +43,9 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a small digital marketing agency: search and content, paid media, email and lifecycle, and the reporting that ties them together.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and reported plainly.' }, (b) => [
-        // 1. The outcome proposition: the graphic statement.
-        b.place('hero.split', {
+        // 1. The outcome proposition: the graphic statement, in type alone on the page's one solid field (the other kits
+        // open on a picture; this one's first picture is the workshop, two sections down, where it shows the work).
+        b.place('hero.centered', {
           eyebrow: 'Digital marketing agency',
           heading: 'Marketing you can explain to your finance director',
           lead: '{siteName} plans and runs search, paid media and email for businesses that would like to know what is working. We write down where you start, say what we would change and why, and report on it in plain words.',
@@ -52,8 +53,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the four services',
           secondaryLink: collectionLink('services'),
-          image: sampleImage('gm-workshop')
-        }),
+          note: ''
+        }, { variant: { tone: 'brand' } }),
         // 2. Service disciplines: the ruled, numbered index, read from the collection.
         b.place(
           'blog.posts',
@@ -90,7 +91,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             actionLink: collectionLink('cases'),
             linkLabel: ''
           },
-          // The picture at the start, so the hero's picture-at-the-end is not repeated one section later.
+          // The page's first picture, at the start of its row, after the hero's type.
           { variant: { tone: 'muted', layout: 'default' } }
         ),
         // 4. Contextual evidence: the cases, then the panel of how evidence is kept.
@@ -125,7 +126,9 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             ],
             note: ''
           },
-          { variant: { layout: 'three-columns', tone: 'muted', opening: 'inset' }, overrides: SECONDARY_SECTION }
+          // Its values are words (principles, not figures), so they are set at section-heading size rather than the stat
+          // scale the component keeps for real numbers, and the process below keeps the page's large numerals.
+          { variant: { layout: 'three-columns', tone: 'muted', opening: 'inset' }, overrides: { ...SECONDARY_SECTION, value: { base: { textStyle: tok('text.h2') } } } }
         ),
         // 5. Industries.
         b.place(
@@ -160,7 +163,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: NO_LINK
           },
-          { variant: { tone: 'muted', layout: 'split' }, overrides: SECONDARY_SECTION }
+          // The steps in a row, so the home does not run the industries' ruled list straight into another.
+          { variant: { tone: 'muted' }, overrides: SECONDARY_SECTION }
         ),
         // 7. Team.
         b.place('team.grid', {
@@ -173,7 +177,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             { portrait: sampleImage('gm-person-3'), name: 'Sasha Brenner', role: 'Analyst', bio: 'Sets up tracking and writes the monthly note. Distrusts any chart that cannot be read aloud.', link: NO_LINK }
           ]
         }, { overrides: SECONDARY_SECTION }),
-        // 8. The discovery call: the page's one violet field.
+        // 8. The discovery call, on the soft panel: the opening is this page's one violet field.
         b.place('cta.banner', {
           eyebrow: 'Discovery call',
           heading: 'Thirty minutes on what is and is not working',
@@ -182,7 +186,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Email us instead',
           secondaryLink: EMAIL
-        })
+        }, { variant: { tone: 'muted' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works, and the three people who do it.' }, (b) => [

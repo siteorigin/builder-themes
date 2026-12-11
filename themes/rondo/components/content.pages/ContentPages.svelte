@@ -3,7 +3,8 @@
 	 * Page list: ruled index rows linking to pages of this site, in the order the author chose. A heavy rule opens the list; each row
 	 * is its mono count, its title in display type, its description, a small picture from tablet up and an arrow, and the whole row
 	 * follows the title's link. The Builder fills each row's title, description and picture from its page unless the row has its own.
-	 * Rows that name a category get a row of pills above them that shows one category at a time.
+	 * Rows that name a category get a row of pills above them that shows one category at a time. A list with no rows leaves
+	 * the published page (its heading would introduce nothing) and stays in the editor's Edit view to be filled.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
 	import { rememberSearch } from '../runtime/search-history.js';
@@ -62,7 +63,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<section class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, cards.length === 0 && 'page-list--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['page-list__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['page-list__intro', so_o?.intro]}>
@@ -371,5 +372,10 @@
 		position: absolute;
 		inset: 0;
 		z-index: 1;
+	}
+	/* No rows: nothing at all outside Edit, where the heading stays for the author. Important, since a placement's own
+	   layout would otherwise bring the section back. */
+	:global(:where(html:not([data-so-editing]))) .page-list--empty {
+		display: none !important;
 	}
 </style>

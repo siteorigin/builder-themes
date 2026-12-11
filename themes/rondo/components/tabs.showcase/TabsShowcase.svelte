@@ -29,8 +29,11 @@
 
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each tab's heading sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * Each tab's heading sits one level below the section's heading (Heading 6 at most); with no heading shown, they
+	 * take the level it would have had, so the page's outline skips none.
+	 */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 
 	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
 	let chosen = $state(null);

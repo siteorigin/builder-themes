@@ -26,8 +26,11 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each day's heading sits one level below the section's (Heading 6 at most), so the page's outline skips none. */
-	const dayHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * Each day's heading sits one level below the section's (Heading 6 at most); with no heading shown, they take the
+	 * level it would have had, so the page's outline skips none.
+	 */
+	const dayHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/**

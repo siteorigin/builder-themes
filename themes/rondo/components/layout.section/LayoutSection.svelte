@@ -56,8 +56,9 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* A solid field: the theme's field colour where it has one (violet, ink or plum), else the brand's. */
 	.section:where(.section--tone-brand) {
-		background: var(--so-color-brand);
+		background: var(--so-color-field, var(--so-color-brand));
 		color: var(--so-color-on-brand);
 	}
 

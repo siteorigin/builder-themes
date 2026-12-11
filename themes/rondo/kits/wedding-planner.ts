@@ -304,7 +304,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           heading: 'Choose how much of the day we hold',
           lead: 'Every package includes the same promise: a written fee, one planner, and no commercial arrangements with suppliers.',
           plans: PLANS
-        }, { anchor: 'packages', variant: { opening: 'inset' } }),
+        }, { anchor: 'packages' }),
         b.place('content.text', {
           eyebrow: 'How pricing works',
           heading: 'A fee for our work, and nothing hidden behind it',

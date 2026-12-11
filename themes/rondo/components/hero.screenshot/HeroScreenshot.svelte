@@ -7,7 +7,7 @@
 	 * face; the plain frame leaves it out. A caption strip under a heavy rule, a sentence in the small text style,
 	 * closes the picture. The stacked layout runs the copy flush under the heading instead of stepping it in.
 	 * With no picture published, the field, its bar and its caption go with it (the editor still shows the empty slot in
-	 * Edit), and a low solid bar under the copy, on the copy's columns and running out to the page's edge, keeps the
+	 * Edit), and a solid bar under the copy, on the copy's columns and ending with them, keeps the
 	 * field's colour as the statement's counterweight.
 	 */
 	import { has } from '../runtime/util.js';
@@ -206,6 +206,12 @@
 		text-wrap: pretty;
 		overflow-wrap: anywhere;
 	}
+	/* On a phone the lines are a few words each, so they are balanced, as hero.split's are. */
+	@media (max-width: 767.98px) {
+		.hero__heading {
+			text-wrap: balance;
+		}
+	}
 
 	.hero__lead {
 		max-width: 34em;
@@ -284,8 +290,8 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		white-space: nowrap;
-		text-overflow: ellipsis;
+		/* A long title wraps inside the bar rather than being cut off; the hairline follows it down. */
+		overflow-wrap: anywhere;
 	}
 
 	:where(.hero__frame) :global(.hero__media) {
@@ -325,23 +331,26 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 	}
 
-	/* The bare field, with no picture published: a low solid bar under the copy in the field's colour, running out to the
-	   page's end edge (the start edge where the copy runs flush), with one small square in the accent stepped down off
-	   its inner end. Its reach past the column is drawn by the border image, so it never widens the page. */
+	/* The bare field, with no picture published: a solid bar under the copy in the field's colour, on the copy's own
+	   columns and ending where the content does (never off the page, so it leads the eye back to the words), with one
+	   small square in the accent stepped down off its start (its end where the copy runs flush). On a phone it is a
+	   thin rule under the buttons, as hero.split's is. Decoration only. */
 	.hero__board {
 		--hero-field: var(--so-color-field, var(--so-color-brand));
 		position: relative;
-		block-size: var(--so-space-xl);
+		block-size: var(--so-space-xs);
 		margin-block-start: var(--so-space-sm);
-		border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / 0 100vw 0 0;
+		/* The square hangs below the bar; this keeps it inside the section rather than in the gap after it. */
+		margin-block-end: var(--so-space-sm);
+		background: var(--hero-field);
 	}
 	.hero__board::after {
 		content: '';
 		position: absolute;
 		inset-block-start: 100%;
 		inset-inline-start: 0;
-		inline-size: var(--so-space-lg);
-		block-size: var(--so-space-lg);
+		inline-size: var(--so-space-sm);
+		block-size: var(--so-space-sm);
 		background: var(--so-color-accent);
 	}
 	:where(.hero--tone-inverse) .hero__board {
@@ -350,18 +359,16 @@
 	:where(.hero--tone-inverse) .hero__board::after {
 		background: var(--so-color-on-inverse);
 	}
-	/* The outset is physical: right to left, the bar reaches the other way. */
-	.hero__board:where(:dir(rtl)) {
-		border-image-outset: 0 0 0 100vw;
-	}
 
 	/* From tablet up the introduction and the picture sit on the site's grid, each across all of it and on a row of
 	   its own until desktop, so a span chosen for either lands on the same columns as the sections around it and they
 	   still stack. The copy steps in under the title to the far eight columns; the stacked layout runs it flush. */
 	@media (min-width: 768px) {
 		.hero__inner {
+			/* The copy's line: a third of the way across the site's own grid (the fifth of twelve). */
+			--hero-step: calc(round(down, max(2, var(--so-grid-columns)) / 3, 1) + 1);
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(max(2, var(--so-grid-columns)), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.hero__intro {
@@ -392,11 +399,11 @@
 			aspect-ratio: 16 / 9;
 		}
 		.hero__intro {
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(max(2, var(--so-grid-columns)), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.hero__copy {
-			grid-column: 5 / -1;
+			grid-column: var(--hero-step) / -1;
 		}
 		.hero__title,
 		.hero__copy:where(:first-child),
@@ -404,8 +411,13 @@
 			grid-column: 1 / -1;
 		}
 		.hero__board {
-			grid-column: 5 / -1;
+			grid-column: var(--hero-step) / -1;
 			block-size: var(--so-space-2xl);
+			margin-block-end: var(--so-space-lg);
+		}
+		.hero__board::after {
+			inline-size: var(--so-space-lg);
+			block-size: var(--so-space-lg);
 		}
 		:where(.hero--layout-centered) .hero__board {
 			grid-column: 1 / -1;
@@ -453,15 +465,9 @@
 		:where(.hero--layout-centered) .hero__board {
 			grid-column: 1 / calc(var(--hero-columns) - var(--hero-span) + 1);
 		}
-		/* Under copy that runs flush, the bar runs out at the start edge and its square steps off its end. */
-		:where(.hero--layout-centered) .hero__board {
-			border-image-outset: 0 0 0 100vw;
-		}
+		/* Under copy that runs flush, the square steps off the bar's end. */
 		:where(.hero--layout-centered) .hero__board::after {
 			inset-inline: auto 0;
-		}
-		.hero__board:where(.hero--layout-centered *:dir(rtl)) {
-			border-image-outset: 0 100vw 0 0;
 		}
 	}
 </style>

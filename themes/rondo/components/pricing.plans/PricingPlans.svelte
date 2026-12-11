@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * Pricing: ruled columns, one per plan, each opened by a heavy rule: a mono index, the name in display type, the
-	 * price large with its period and qualifiers set small in the marker face, a ruled check list and a button. The plan
+	 * price large with its prefix and period small in the marker face and any note on what moves it on its own line in
+	 * small sentence-case text, a ruled check list and a button. The plan
 	 * with a badge is the recommended one: it alone stands on a solid ink field with a lime badge. No cards, no
 	 * shadows. From desktop the columns share their rows, so prices, lists and buttons line up across them.
 	 */
@@ -27,8 +28,11 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * Each plan's name sits one level below the section's heading (Heading 6 at most); with no heading shown, they
+	 * take the level it would have had, so the page's outline skips none.
+	 */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -291,9 +295,22 @@
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: break-word;
 	}
-	.pricing__prefix,
-	.pricing__period,
+	/* A note on the price (what moves it, what it includes) is a sentence: on its own line under the amount, in the
+	   small text style rather than the tracked marker face, so it reads while plans are compared. */
 	.pricing__price-note {
+		flex-basis: 100%;
+		min-width: 0;
+		margin-block-start: var(--so-space-2xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-color-muted);
+		text-wrap: pretty;
+	}
+	.pricing__prefix,
+	.pricing__period {
 		min-width: 0;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);

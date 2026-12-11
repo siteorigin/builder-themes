@@ -68,8 +68,9 @@
 	};
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	// The entries' titles sit a level under the section's heading, or are the h2s themselves when it has none.
-	const titleLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : 'h2');
+	// The entries' titles sit a level under the section's heading; with no heading shown, they take the level it would
+	// have had, so the page's outline skips none.
+	const titleLevel = $derived(has(heading) ? `h${Math.min(6, Number(String(headingLevel).slice(1)) + 1 || 3)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	/**
 	 * The layout drawn: the one chosen, except that a pictured layout whose entries have no covers at all (a site made
@@ -215,7 +216,7 @@
 	.posts__eyebrow {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--so-space-sm);
+		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -512,8 +513,9 @@
 	/*
 	 * Text only: a numbered, ruled project index. A heavy rule opens it, a hairline closes each row, and each row is one
 	 * link (its title, stretched over the row, below) reading number, title, excerpt, meta, arrow. The numbers are the
-	 * list's own and count whatever the feed brings. On phones the number and the arrow share the row's first line and
-	 * the title, excerpt and meta run the full width beneath, in that order, so a row with no meta leaves no gap.
+	 * list's own and count whatever the feed brings. On phones the number, the title and the arrow share the row's first
+	 * line and the excerpt and meta run the full width beneath, in that order, so a row with no meta leaves no gap and a
+	 * long index reads title first (the same row features.grid draws).
 	 */
 	:where(.posts--layout-text) .posts__list {
 		gap: 0;
@@ -584,8 +586,43 @@
 		order: 2;
 		flex: 0 1 auto;
 	}
+	/* In an index row the arrow at the row's end is the resting cue, so Read more is words alone, underlined only while
+	   the row is pointed at or focused, as its title is: one cue for one destination. */
 	:where(.posts--layout-text) .posts__more {
 		order: 3;
+		text-decoration: none;
+	}
+	:where(.posts--layout-text .posts__card:has(a:focus-visible)) .posts__more {
+		text-decoration: underline;
+	}
+	@media (hover: hover) {
+		:where(.posts--layout-text .posts__card:hover) .posts__more {
+			text-decoration: underline;
+		}
+	}
+	@container posts (max-width: 639.98px) {
+		:where(.posts--layout-text) .posts__card {
+			grid-template-columns: auto minmax(0, 1fr) auto;
+			align-items: start;
+		}
+		/* A fingertip tall, the title's own minimum, so the number and the arrow sit on its first line. */
+		:where(.posts--layout-text) .posts__card::before {
+			line-height: 44px;
+		}
+		.posts__cue {
+			grid-column: 3;
+			line-height: 44px;
+		}
+		:where(.posts--layout-text) .posts__body {
+			display: contents;
+		}
+		:where(.posts--layout-text) .posts__title-heading {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		:where(.posts--layout-text) :is(.posts__text, .posts__category, .posts__meta, .posts__more) {
+			grid-column: 1 / -1;
+		}
 	}
 
 	/* Where there is no pointer to hover with and the cue is an arrow alone, the title carries a quiet underline at rest,
@@ -778,7 +815,8 @@
 		 * body's one column; from the widest step the labels move to a rail of their own beside the title (below).
 		 */
 		:where(.posts--layout-text) .posts__card {
-			grid-template-columns: 4rem minmax(0, 1fr) 2.5rem;
+			/* The number's track is features.grid's, so the titles of a ruled list of either kind start on one line. */
+			grid-template-columns: 3.5rem minmax(0, 1fr) 2.5rem;
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 		}
@@ -855,16 +893,39 @@
 			grid-column: 2;
 			text-align: end;
 		}
+		/* The rail's first label sits level with the number and the arrow, on the title's first line. */
 		:where(.posts--layout-text .posts__card--meta) .posts__category {
 			grid-row: 1;
+			padding-block-start: var(--so-space-xs);
 		}
 		:where(.posts--layout-text .posts__card--meta) .posts__meta {
 			grid-row: 2;
 			justify-content: end;
 		}
+		:where(.posts--layout-text .posts__card--meta .posts__body:not(:has(.posts__category))) .posts__meta {
+			padding-block-start: var(--so-space-xs);
+		}
 		:where(.posts--layout-text .posts__card--meta) .posts__text,
 		:where(.posts--layout-text .posts__card--meta) .posts__more {
 			grid-column: 1;
+		}
+		/* With no labels, the title and its excerpt share the row as features.grid's statement and description do: the
+		   title across the first half, the excerpt (and any Read more) beside it, so a ruled index of either kind uses
+		   the width the same way rather than leaving the row's far half empty. */
+		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) .posts__body {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) .posts__title-heading {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) :is(.posts__text, .posts__more) {
+			grid-column: 2;
+		}
+		/* The excerpt's first line sits level with the title's, as features.grid's description does. */
+		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) .posts__text {
+			margin-block-start: 0.4em;
 		}
 		:where(.posts--layout-masonry) .posts__list:where(:not(.posts__list--columns-2)) {
 			column-count: 3;

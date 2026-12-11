@@ -84,9 +84,10 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* The one solid field: the whole band in the brand colour, with a lime marker the only second colour on it. */
+	/* The one solid field: the whole band in the theme's field colour where it has one (violet, ink or plum), else the
+	   brand's, with a lime marker the only second colour on it. */
 	.hero:where(.hero--tone-brand) {
-		background: var(--so-color-brand);
+		background: var(--so-color-field, var(--so-color-brand));
 		color: var(--so-color-on-brand);
 	}
 
@@ -146,6 +147,12 @@
 		overflow-wrap: anywhere;
 		max-width: 100%;
 	}
+	/* On a phone the lines are a few words each, so they are balanced, as the other heroes' are. */
+	@media (max-width: 767.98px) {
+		.hero__heading {
+			text-wrap: balance;
+		}
+	}
 
 	.hero__lead {
 		margin-block-start: var(--so-space-xs);
@@ -200,8 +207,12 @@
 	   far seven columns. */
 	@media (min-width: 768px) {
 		.hero__content {
+			/* The copy's lines from the site's own grid: the half-way column on a tablet, one further from desktop (the
+			   sixth and seventh of twelve). */
+			--hero-tracks: max(2, var(--so-grid-columns));
+			--hero-half: round(down, var(--hero-tracks) / 2, 1);
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--hero-tracks), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-sm);
@@ -213,7 +224,7 @@
 		.hero__lead,
 		.hero__actions,
 		.hero__note {
-			grid-column: 6 / -1;
+			grid-column: var(--hero-half) / -1;
 		}
 		.hero__lead {
 			margin-block-start: var(--so-space-lg);
@@ -231,13 +242,13 @@
 		:where(.hero--layout-start) .hero__lead,
 		:where(.hero--layout-start) .hero__actions,
 		:where(.hero--layout-start) .hero__note {
-			grid-column: 1 / 8;
+			grid-column: 1 / calc(var(--hero-half) + 2);
 		}
 	}
 
 	@media (min-width: 1024px) {
 		.hero__heading {
-			grid-column: 1 / calc(var(--so-grid-columns) - 1);
+			grid-column: 1 / max(2, calc(var(--hero-tracks) - 1));
 		}
 		:where(.hero--layout-start) .hero__heading {
 			grid-column: 1 / -1;
@@ -245,12 +256,12 @@
 		.hero__lead,
 		.hero__actions,
 		.hero__note {
-			grid-column: 7 / -1;
+			grid-column: calc(var(--hero-half) + 1) / -1;
 		}
 		:where(.hero--layout-start) .hero__lead,
 		:where(.hero--layout-start) .hero__actions,
 		:where(.hero--layout-start) .hero__note {
-			grid-column: 1 / 7;
+			grid-column: 1 / calc(var(--hero-half) + 1);
 		}
 	}
 </style>

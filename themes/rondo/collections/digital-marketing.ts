@@ -10,7 +10,7 @@ import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-d
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import type { Condition, StyleProps } from '@shared/types';
-import { OPENING_RULE, ROW_LINK, WIDTH, archiveLead, archiveList, entryNav, enquiryRow, indexRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, indexRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
 const entry = (field: string) => ({ $entry: field });
 
@@ -356,7 +356,8 @@ const CASES_INDEX_LAYOUT = collectionLayout(
     );
     return [
       archiveLead(b, 'Where each case started, what was changed and who did the work.', { filters: true }),
-      archiveList(b, 'Case studies on this page', row)
+      archiveList(b, 'Case studies on this page', row),
+      archiveClose(b, 'Thirty minutes on a problem like yours.', 'Request a discovery call', pageLink('contact'))
     ];
   }
 );
@@ -380,7 +381,8 @@ const SERVICES_INDEX_LAYOUT = collectionLayout(
       b,
       'Services on this page',
       indexRow(b, 'Service', { facts: [rowFact(b, 'row-fact-channel', 'Channel', 'field.channel'), rowFact(b, 'row-fact-audience', 'Who it is for', 'field.audience')], cue: 'Read about the service' })
-    )
+    ),
+    archiveClose(b, 'Not sure which discipline comes first?', 'Request a discovery call', pageLink('contact'))
   ]
 );
 
@@ -399,7 +401,8 @@ const SECTORS_INDEX_LAYOUT = collectionLayout(
   },
   (b) => [
     archiveLead(b, 'The kinds of business we work with most, the problem each usually has, and where we start.'),
-    archiveList(b, 'Industries on this page', indexRow(b, 'Industry', { facts: [rowFact(b, 'row-fact-problem', 'The usual problem', 'field.problem')], cue: 'Read about the sector' }))
+    archiveList(b, 'Industries on this page', indexRow(b, 'Industry', { facts: [rowFact(b, 'row-fact-problem', 'The usual problem', 'field.problem')], cue: 'Read about the sector' })),
+    archiveClose(b, 'Is your business not on the list?', 'Request a discovery call', pageLink('contact'))
   ]
 );
 

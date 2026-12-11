@@ -8,7 +8,7 @@
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
-import { OPENING_RULE, ROW_LINK, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
 export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
   {
@@ -47,8 +47,8 @@ export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
       },
       [
         b.el('opening-column', 'div', { name: 'Opening column', styles: { base: wide({ gap: tok('space.xl') }) } }, [
-          // The disciplines are a list of values, so they read in sentence case rather than the marker face.
-          b.text('category', 'p', { $entry: 'categories' }, { name: 'Disciplines', when: { $entry: 'categories' }, styles: { textStyle: tok('text.small'), color: tok('color.brand') } }),
+          // The disciplines in the marker face, as every Rondo index and entry sets an entry's categories.
+          b.text('category', 'p', { $entry: 'categories' }, { name: 'Disciplines', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
           // The title spans most of the page; the standfirst steps in beneath it from the sixth column.
           b.el('title-row', 'div', { name: 'Title', styles: { base: { layout: 'grid', columns: 12 }, phone: { columns: 1 } } }, [
             b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), columnSpan: '11' } })
@@ -151,10 +151,10 @@ export const FREELANCE_DESIGNER_WORK_LAYOUT = collectionLayout(
   },
   (b) => {
     const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0' } } }, [
-      b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { textStyle: tok('text.small'), color: tok('color.brand') } }),
-      // This kit's titles carry a subtitle ("Common Ground: an app for ..."), so they are set a step smaller than the
-      // other kits' archive titles, to stay within their picture's height.
-      rowTitle(b, 'row-title', 'h2', 'text.h3'),
+      b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+      // The title leads its row at the size every Rondo index uses; a title with a subtitle ("Common Ground: an app
+      // for ...") takes two lines, which the cover's height beside it holds.
+      rowTitle(b, 'row-title', 'h2', 'text.h2'),
       b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
       rowFacts(b, 'row-facts', [rowFact(b, 'row-fact-role', 'Role', 'field.role'), rowFact(b, 'row-fact-year', 'Year', 'field.year'), rowFact(b, 'row-fact-client', 'Client', 'field.client')]),
       rowCue(b, 'row-link', 'View the project')
@@ -177,7 +177,8 @@ export const FREELANCE_DESIGNER_WORK_LAYOUT = collectionLayout(
     );
     return [
       archiveLead(b, 'Each project told the way it happened, for a fictional client.', { filters: true }),
-      archiveList(b, 'Projects on this page', row)
+      archiveList(b, 'Projects on this page', row),
+      archiveClose(b, 'Making something of your own?', 'Discuss a project', pageLink('contact'))
     ];
   }
 );

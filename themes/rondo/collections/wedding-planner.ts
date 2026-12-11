@@ -10,7 +10,7 @@
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
-import { OPENING_RULE, ROW_LINK, WIDTH, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
 const FACTS = [
   ['setting', 'Setting'],
@@ -175,7 +175,8 @@ const celebrations = collectionLayout(
     );
     return [
       archiveLead(b, 'Weddings, elopements and gatherings: where each was held, when, and how much of it was planned.'),
-      archiveList(b, 'Celebrations on this page', row)
+      archiveList(b, 'Celebrations on this page', row),
+      archiveClose(b, 'Planning something like these?', 'Enquire about your date', pageLink('enquire'))
     ];
   }
 );

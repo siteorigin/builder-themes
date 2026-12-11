@@ -6,7 +6,8 @@
 	 * stepped down, so a pair never outweighs the work around it;
 	 * on a phone each person is a ruled row, a square portrait at the start and their name, role and line beside it. A
 	 * person with no portrait gets a monogram tile (their initials in display type on a solid field), never an empty
-	 * frame; the tiles take violet, ink and lime in turn.
+	 * frame; every tile is the same quiet one (the initials in the text colour on a light tint of the ground, with the
+	 * theme's small square marker), so a team still waiting for portraits never becomes the loudest thing on the page.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -32,8 +33,13 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Two people get a wider pair of their own rather than two thirds of a row of three. */
 	const pair = $derived(people?.length === 2);
-	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** No portrait at all yet: the initials shrink to a small square over each name instead of portrait-sized tiles. */
+	const unpictured = $derived(has(people) && people.every((person) => !has(person.portrait)));
+	/**
+	 * Each person's name sits one level below the section's heading (Heading 6 at most); with no heading shown, they
+	 * take the level it would have had, so the page's outline skips none.
+	 */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 	/** The monogram: the first letter of the first and last words of a name (one letter of one word), in whatever script it is written. */
 	const initials = (name) => {
 		const words = String(name ?? '').match(/[\p{L}\p{N}]+/gu) ?? [];
@@ -54,7 +60,7 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', pair && 'team__grid--pair', so_o?.grid]}>
+			<ul class={['team__grid', pair && 'team__grid--pair', unpictured && 'team__grid--bare', so_o?.grid]}>
 				{#each people as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
@@ -116,7 +122,7 @@
 	.team__eyebrow {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--so-space-sm);
+		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -197,15 +203,17 @@
 		background: var(--so-color-surface-alt);
 	}
 
-	/* The monogram tile: initials in display type on a solid field, violet, ink and lime in turn (paper on ink grounds). */
+	/* The monogram tile: initials in display type on a light tint of whatever ground the section has, the marker square
+	   in the corner. One treatment for everyone: a row of tiles reads as a roster waiting for portraits, not as fields. */
 	.team__monogram {
+		position: relative;
 		display: flex;
 		align-items: end;
 		justify-content: start;
 		padding: var(--so-space-md);
 		overflow: hidden;
-		background: var(--so-color-brand);
-		color: var(--so-color-on-brand);
+		background: color-mix(in srgb, currentColor 7%, transparent);
+		color: inherit;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: 0.8;
@@ -214,17 +222,17 @@
 		text-transform: none;
 		user-select: none;
 	}
-	.team__monogram:where(.team__member:nth-child(3n + 2) > *) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+	.team__monogram::before {
+		content: '';
+		position: absolute;
+		inset-block-start: var(--so-space-md);
+		inset-inline-start: var(--so-space-md);
+		inline-size: var(--so-space-sm);
+		block-size: var(--so-space-sm);
+		background: var(--so-color-brand);
 	}
-	.team__monogram:where(.team__member:nth-child(3n) > *) {
+	.team__monogram:where(.team--tone-inverse *)::before {
 		background: var(--so-color-accent);
-		color: var(--so-color-inverse);
-	}
-	.team__monogram:where(.team--tone-inverse .team__member:nth-child(3n + 2) > *) {
-		background: var(--so-color-on-inverse);
-		color: var(--so-color-inverse);
 	}
 
 	.team__name {
@@ -292,7 +300,8 @@
 		.team__member {
 			display: grid;
 			grid-column: auto;
-			grid-template-columns: 7rem minmax(0, 1fr);
+			/* The portrait's track gives way to the words when the text is enlarged or the screen is very narrow. */
+			grid-template-columns: min(7rem, 30%) minmax(0, 1fr);
 			grid-template-rows: auto auto auto 1fr;
 			align-content: start;
 			column-gap: var(--so-space-md);
@@ -307,6 +316,10 @@
 			aspect-ratio: 1;
 			margin-block-end: 0;
 		}
+		/* A portrait is taller than the square, so the crop keeps the upper part, where the face is. */
+		:where(.team__member) :global(.team__portrait) {
+			object-position: 50% 20%;
+		}
 		.team__monogram {
 			padding: var(--so-space-sm);
 			font-size: var(--so-text-h2-size);
@@ -318,8 +331,9 @@
 		}
 	}
 
-	/* At phone width a linked name is a fingertip wide and tall however short it is (WCAG 2.5.5's 44 px). */
-	@media (max-width: 767.98px) {
+	/* At phone width, and on any touch screen, a linked name is a fingertip wide and tall however short it is (WCAG
+	   2.5.5's 44 px). */
+	@media (max-width: 767.98px), (any-pointer: coarse) {
 		:where(.team__name) :global(a.team__link) {
 			display: inline-block;
 			min-width: 44px;
@@ -434,6 +448,26 @@
 		}
 		.team__heading:where(.team--opening-inset .team__intro > *) {
 			grid-column: var(--team-step) / -1;
+		}
+	}
+
+	/* A team of three or more with no portraits at all, from a tablet up: a small square of initials over each name,
+	   so the names lead the roster rather than a row of empty portrait frames. A team with only some portraits keeps
+	   the full tile, in step with them; a phone row already sets a small square beside the name. */
+	@media (min-width: 768px) {
+		.team__monogram:where(.team__grid--bare:not(.team__grid--pair) *) {
+			width: 5.5rem;
+			aspect-ratio: 1;
+			padding: var(--so-space-xs);
+			/* Two capitals on one line inside the square, under the marker, at any heading scale. */
+			font-size: calc(var(--so-text-h3-size) * 1.25);
+			white-space: nowrap;
+		}
+		.team__monogram:where(.team__grid--bare:not(.team__grid--pair) *)::before {
+			inset-block-start: var(--so-space-xs);
+			inset-inline-start: var(--so-space-xs);
+			inline-size: var(--so-space-xs);
+			block-size: var(--so-space-xs);
 		}
 	}
 </style>

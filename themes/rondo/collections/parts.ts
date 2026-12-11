@@ -82,20 +82,17 @@ export const rowCue = (b: ContentBuilder, id: string, label: string) =>
  * archive heading ends in a space.3xl padding of its own; the lead rises into it, so it sits a small step under the
  * heading (space.md) and reads with it as one opening rather than an island, then space.xl down to the list's rule.
  * An archive whose collection shows filters (`filters: true`) has the Builder's filter row between the heading and the
- * lead, so the lead is not stepped: it hangs from the start edge at the reading width, under the filters, so the
- * title, the filters and the lead read as one column that the list's rule closes. It rises one spacing step (space.xl)
- * into the Builder's space.3xl padding under the filters, so it sits close to them rather than across a gap. The
- * "Clear all" in the filter row is hidden until a filter is set (base.css), and the rise is less than that padding, so
- * nothing it shows reaches the lead.
+ * lead; the lead is stepped the same way under it, so every index opens on the same two lines whether or not it
+ * filters. It rises one spacing step (space.xl) into the Builder's space.3xl padding under the filters, so it sits
+ * close to them rather than across a gap. The "Clear all" in the filter row is hidden until a filter is set
+ * (base.css), and the rise is less than that padding, so nothing it shows reaches the lead.
  * Keep the lead to one sentence: at most two lines in the right half.
  */
 export function archiveLead(b: ContentBuilder, lead: string, opts: { note?: string; filters?: boolean } = {}): string {
   const rise = opts.filters
     ? { customCss: 'margin-block-start: calc(-1 * var(--so-space-xl))' }
     : { customCss: 'margin-block-start: calc(var(--so-space-md) - var(--so-space-3xl))' };
-  const step: ResponsiveStyles = opts.filters
-    ? { base: { layout: 'stack', gap: tok('space.sm'), width: 'fill', maxWidth: tok('container.reading') } }
-    : { base: { layout: 'stack', gap: tok('space.sm'), width: '50%', marginInlineStart: 'auto' }, tablet: { width: '75%' }, phone: { width: 'fill' } };
+  const step: ResponsiveStyles = { base: { layout: 'stack', gap: tok('space.sm'), width: '50%', marginInlineStart: 'auto' }, tablet: { width: '75%' }, phone: { width: 'fill' } };
   return b.el('lead', 'div', { name: 'Lead', styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter'), ...rise } } }, [
     b.el('lead-frame', 'div', { name: 'Lead frame', styles: { base: { ...WIDTH } } }, [
       b.el('lead-step', 'div', { name: 'Lead step', styles: step }, [
@@ -115,6 +112,20 @@ export function archiveList(b: ContentBuilder, name: string, row: string, listSt
   const base = (listStyles.base ?? {}) as Record<string, unknown>;
   const list = b.el('rows-list', 'div', { name: `${name}: list`, styles: { ...listStyles, base: { ...base, ...WIDTH, ...OPENING_RULE } } }, ['rows']);
   return b.el('rows-section', 'section', { name, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [list]);
+}
+
+/**
+ * The close every index ends on: the kit's enquiry as the page's one solid field, after the list. It is also what an
+ * index shows when its collection has no published entries (the Builder's archive loop has no empty message), so an
+ * owner who clears the samples still publishes a page that leads somewhere rather than a heading over the footer.
+ */
+export function archiveClose(b: ContentBuilder, text: string, label: string, link: LinkValue): string {
+  return b.el('close', 'div', { name: 'Close', styles: { base: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('close-panel', 'div', { name: 'Enquire panel', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-brand'), ...WIDTH }, phone: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
+      b.text('close-text', 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h2'), maxWidth: '16ch' } }),
+      b.link('close-link', link, label, 'light', { name: label, icon: 'arrow-right', iconPosition: 'end' })
+    ])
+  ]);
 }
 
 /** The enquiry row every entry closes on: a sentence and one primary link to the kit's enquiry page. */
@@ -184,7 +195,7 @@ export function entryNav(b: ContentBuilder, nextLabel: string, prevLabel: string
     b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: prevLabel, when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } })
   ]);
   const back = all ? [b.link('all', all.link, all.label, 'link', { name: all.label, styles: { customCss: TAP_TARGET } })] : [];
-  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'start', gap: tok('space.sm'), paddingBlockStart: tok('space.md'), ...OPENING_RULE, ...WIDTH } } }, [
       large('next', nextLabel),
       large('prev', prevLabel),

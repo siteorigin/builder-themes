@@ -30,8 +30,11 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * Each card's title sits one level below the section's heading (Heading 6 at most); with no heading shown, they
+	 * take the level it would have had, so the page's outline skips none.
+	 */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : /^h[1-6]$/.test(headingLevel) ? headingLevel : 'h2');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -173,19 +176,20 @@
 		counter-reset: features;
 		border-block-start: 2px solid currentColor;
 	}
-	/* On a phone the index and the mark share the row's first line, the index at the start and the mark at the end, and
-	   the title and description run the full width beneath; a wide picture leads the row above the index. */
+	/* On a phone the index, the title and the mark share the row's first line (the index and the mark centred on the
+	   title's first line of type), and the description runs the full width beneath, so a long index reads title first;
+	   a wide picture leads the row above them. */
 	.features__card {
 		position: relative;
 		isolation: isolate;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: auto minmax(0, 1fr) auto;
 		grid-template-areas:
-			'idx mark'
-			'title title'
-			'text text';
+			'idx title mark'
+			'text text text';
 		align-content: start;
-		align-items: center;
+		align-items: start;
+		column-gap: var(--so-space-sm);
 		row-gap: var(--so-space-xs);
 		padding-block: var(--so-space-lg);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);
@@ -194,10 +198,9 @@
 	}
 	.features__card:where(:has(:global(.features__image--wide))) {
 		grid-template-areas:
-			'mark mark'
-			'idx idx'
-			'title title'
-			'text text';
+			'mark mark mark'
+			'idx title title'
+			'text text text';
 	}
 	.features__card::before {
 		grid-area: idx;
@@ -207,6 +210,8 @@
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		/* One line of the title's type tall, so the index sits centred on the title's first line. */
+		line-height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height));
 		color: var(--so-color-muted);
 		font-variant-numeric: tabular-nums;
 	}
@@ -218,6 +223,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: end;
+		min-height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height));
 		font-size: var(--so-text-h3-size);
 		color: var(--so-color-brand);
 	}
@@ -281,11 +287,6 @@
 		outline-color: var(--so-color-on-inverse);
 	}
 
-	@media (max-width: 767.98px) {
-		.features__title {
-			margin-block-start: var(--so-space-xs);
-		}
-	}
 
 	@media (min-width: 768px) {
 		/* Index, statement, description and mark on one line, the link under the description. */
@@ -305,6 +306,7 @@
 			grid-template-columns: 3.5rem minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr);
 		}
 		.features__card::before {
+			line-height: inherit;
 			padding-block-start: 0.6em;
 		}
 		.features__title {

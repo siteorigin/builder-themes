@@ -203,7 +203,7 @@ ${SURFACES}
 /* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. */
 .so-action--image { position: relative; cursor: zoom-in; }
 .so-action--image::after {
-  content: ''; position: absolute; inset-block-start: 0.6rem; inset-inline-end: 0.6rem; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  content: ''; position: absolute; inset-block-start: 0.6rem; inset-inline-end: 0.6rem; width: 2.25rem; height: 2.25rem; border-radius: var(--so-radius-sm);
   background: rgb(15 15 18 / 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
   pointer-events: none; transition: background-color 160ms ease;
 }
@@ -233,7 +233,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; }
 .so-viewer::backdrop { background: rgb(0 0 0 / 0.5); }
 .so-viewer__close, .so-viewer__step {
-  display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border: 0; border-radius: var(--so-radius-sm);
   background: rgb(255 255 255 / 0.12); color: inherit; cursor: pointer;
 }
 .so-viewer__close { justify-self: end; }
@@ -271,6 +271,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    Builder's own scoped styles. */
 .so-browse__label:not(#so-print) { font-family: var(--so-text-eyebrow-family); font-size: var(--so-text-eyebrow-size); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform, none); }
 .so-browse__option:not(#so-print) { gap: var(--so-space-sm); cursor: pointer; }
+/* A fingertip tall on a phone or any touch screen (44 px), like the other controls. */
+@media (max-width: 767.98px), (any-pointer: coarse) { .so-browse__option:not(#so-print) { display: inline-flex; align-items: center; min-height: 44px; } }
 .so-browse__option input[type='checkbox']:not(#so-print) {
   appearance: none; flex: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 1px solid var(--so-color-text);
   border-radius: 0; background: var(--so-color-background); cursor: pointer;
@@ -285,13 +287,13 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
   display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-sm);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit; font: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent); background: none; color: inherit; font: inherit;
   font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 .so-filter__pill:disabled { cursor: default; }
-/* At phone width each pill is a fingertip tall (WCAG 2.5.5's 44 px). */
-@media (max-width: 767.98px) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
+/* At phone width, and wherever there is a touch screen, each pill is a fingertip tall (WCAG 2.5.5's 44 px). */
+@media (max-width: 767.98px), (any-pointer: coarse) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
 .so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; }
 .so-filter__pill[aria-pressed='true'] {
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));
@@ -345,9 +347,15 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
+/* On a touch screen the hit area grows to a fingertip (44 px) around the label without moving anything around it. */
+@media (any-pointer: coarse) {
+  .so-btn--text { position: relative; }
+  .so-btn--text::before { content: ''; position: absolute; inset-inline: min(0px, calc(50% - 22px)); inset-block: min(0px, calc(50% - 22px)); }
+}
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
-:is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; }
+/* The nudge is movement, so it stays still for a visitor who asks for reduced motion; the colour change still shows. */
+@media (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }

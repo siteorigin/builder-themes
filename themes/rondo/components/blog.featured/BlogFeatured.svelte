@@ -106,7 +106,7 @@
 	.featured-post__eyebrow {
 		display: inline-flex;
 		align-items: center;
-		gap: var(--so-space-sm);
+		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);

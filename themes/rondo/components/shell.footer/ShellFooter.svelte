@@ -456,14 +456,17 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 
-	/* Below desktop each link is a full touch target, and the rows of links start at the left. */
-	@media (max-width: 1023.98px) {
+	/* Below desktop, and on a touch screen of any width, each link is a full touch target. */
+	@media (max-width: 1023.98px), (any-pointer: coarse) {
 		:where(.footer__top, .footer__bottom) :global(.footer__link) {
 			display: flex;
 			align-items: center;
 			min-width: 44px;
 			min-height: 44px;
 		}
+	}
+	/* Below desktop the rows of links start at the left. */
+	@media (max-width: 1023.98px) {
 		:where(.footer__legal, .footer--layout-minimal .footer__list) :global(.footer__link) {
 			justify-content: center;
 		}

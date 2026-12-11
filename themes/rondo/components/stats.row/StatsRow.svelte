@@ -243,6 +243,12 @@
 		text-wrap: pretty;
 		color: var(--so-color-muted);
 	}
+	/* On a phone the figures stack in one column, so a context line takes the column like the copy around it. */
+	@media (max-width: 767.98px) {
+		.stats__context {
+			max-width: none;
+		}
+	}
 	:where(.stats--tone-inverse) .stats__context {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;

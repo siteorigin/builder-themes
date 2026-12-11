@@ -335,6 +335,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shapes",
+			"prop": "variant_shape",
+			"default": "mixed",
+			"options": {
+				"mixed": {
+					"label": "Mixed shapes"
+				},
+				"natural": {
+					"label": "As shot"
+				}
+			}
 		}
 	}
 }

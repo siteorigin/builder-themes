@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Site header: an opaque paper bar under a hairline of ink, with the brand as a display-type wordmark, the site's
-	 * links in Inter 600 (a lime square under the current page; a link can hold a submenu) and one square violet
+	 * links in Inter 600 (a small square under the current page, violet on paper and lime on ink; a link can hold a submenu) and one square violet
 	 * action, an optional notice above and an optional link to the site's search page. On a phone, or wherever the
 	 * row cannot hold everything on one line, it folds into a full-screen paper menu of large numbered links with the
 	 * action kept at its foot. Sticky by default.
@@ -214,7 +214,10 @@
 		if (!el) return;
 		void sticky;
 		const win = el.ownerDocument.defaultView;
-		const update = () => publishOffset(el);
+		const update = () => {
+			publishOffset(el);
+			measureFoot();
+		};
 		// Chromium can resolve window units against the old size for a frame after the resize event.
 		let frame = 0;
 		const resized = () => {
@@ -518,8 +521,20 @@
 	// on the control it reached. Moving between the button and the links keeps it open.
 	// Opening or closing the menu folds any open submenu away, unless focus is in the open menu; a menu opened afresh
 	// has no focus to hand on (see dropped).
+	/**
+	 * The open menu runs from its own top edge (the header's visible foot) to the window's: with a notice still on
+	 * screen, at the top of the page, that edge is lower than the brand row's, so it is measured rather than assumed,
+	 * as the menu opens and whenever the header is measured again while it is open (a resize, a turn of the phone).
+	 */
+	function measureFoot() {
+		if (!header) return;
+		if (menu?.open && nav) header.style.setProperty('--so-header-foot', Math.max(0, nav.getBoundingClientRect().top) + 'px');
+		else header.style.removeProperty('--so-header-foot');
+	}
+
 	function onMenuToggle() {
 		if (menu?.open) dropped = null;
+		measureFoot();
 		if (!menu?.open || !nav?.contains(nav.ownerDocument.activeElement)) openSub = null;
 	}
 
@@ -1275,9 +1290,11 @@
 			justify-content: flex-start;
 			align-items: stretch;
 			gap: var(--so-space-lg);
-			height: calc(100vh - 100% + var(--so-header-notice, 0px));
-			height: calc(100dvh - 100% + var(--so-header-notice, 0px));
+			height: calc(100vh - var(--so-header-foot, calc(100% - var(--so-header-notice, 0px))));
+			height: calc(100dvh - var(--so-header-foot, calc(100% - var(--so-header-notice, 0px))));
 			overflow-y: auto;
+			/* Scrolling the menu never scrolls the page behind it. */
+			overscroll-behavior: contain;
 			padding-block: var(--so-space-lg);
 			padding-inline: var(--so-container-gutter);
 			border: 0;
@@ -1402,11 +1419,15 @@
 		justify-content: flex-start;
 		align-items: stretch;
 		gap: var(--so-space-lg);
-		height: calc(100vh - 100% + var(--so-header-notice, 0px));
-		height: calc(100dvh - 100% + var(--so-header-notice, 0px));
+		height: calc(100vh - var(--so-header-foot, calc(100% - var(--so-header-notice, 0px))));
+		height: calc(100dvh - var(--so-header-foot, calc(100% - var(--so-header-notice, 0px))));
 		overflow-y: auto;
+		/* Scrolling the menu never scrolls the page behind it. */
+		overscroll-behavior: contain;
 		padding-block: var(--so-space-lg);
-		padding-inline: var(--so-container-gutter);
+		/* The menu's rows keep to the header's own content width, so on a wide screen they line up under the brand and
+		   the menu button rather than running to the page's edges. */
+		padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
 		border: 0;
 		box-shadow: none;
 	}
@@ -1514,6 +1535,14 @@
 		margin-block-start: auto;
 		margin-inline: 0;
 		font-size: var(--so-text-button-size);
+	}
+	/* Wider than a phone (a long site name folds the header into the menu at any width), the action is a button of its
+	   own width at the menu's foot, not a bar across the screen. */
+	@media (min-width: 768px) {
+		:where(.so-header--compact) .so-header__cta {
+			align-self: start;
+			min-width: 16rem;
+		}
 	}
 	/* Before the script, every submenu lies open in the menu. */
 	@media (max-width: 767.98px) {

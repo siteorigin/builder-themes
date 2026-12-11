@@ -11,7 +11,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { OPENING_RULE, ROW_LINK, archiveLead, archiveList, entryNav, enquiryRow, indexRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, indexRow, rowCue, rowFact, rowFacts, rowTitle } from './parts';
 
 /** A rule across the page, the heavy one (2px ink) that opens a list of facts or rows. */
 const HEAVY_RULE = OPENING_RULE;
@@ -155,7 +155,7 @@ export const CASE_LAYOUT = collectionLayout(
       b.el(
         'outcome-panel',
         'div',
-        { name: 'Outcome panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, phone: ONE_COLUMN } },
+        { name: 'Outcome panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, phone: RAILED_COLUMN } },
         [
           b.text('outcome-label', 'p', 'Where it landed', { name: 'Outcome label', styles: { base: at(1, 3, { textStyle: tok('text.eyebrow') }) } }),
           b.text('outcome-text', 'p', { $entry: 'field.outcome' }, { name: 'Outcome', styles: { base: at(4, 8, { textStyle: tok('text.h2') }) } })
@@ -276,8 +276,8 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
   },
   (b) => {
     const words = b.el('row-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.md'), flexGrow: 1, minWidth: '0' } } }, [
-      // The disciplines are a list of values, so they read in sentence case rather than the marker face.
-      b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { textStyle: tok('text.small'), color: tok('color.brand') } }),
+      // The disciplines in the marker face, as every Rondo index and entry sets an entry's categories.
+      b.text('row-disciplines', 'p', { $item: 'categories' }, { name: 'Disciplines', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
       rowTitle(b, 'row-title', 'h2', 'text.h2'),
       b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
       rowFacts(b, 'row-facts', [rowFact(b, 'row-fact-client', 'Client', 'field.clientLabel'), rowFact(b, 'row-fact-sector', 'Sector', 'field.sector'), rowFact(b, 'row-fact-year', 'Year', 'field.year')]),
@@ -301,7 +301,8 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
     );
     return [
       archiveLead(b, 'Selected projects, each a demonstration for a fictional client.', { filters: true }),
-      archiveList(b, 'Projects on this page', row)
+      archiveList(b, 'Projects on this page', row),
+      archiveClose(b, 'Have a brief of your own?', 'Start a project', pageLink('start'))
     ];
   }
 );
@@ -321,7 +322,8 @@ export const SERVICES_INDEX_LAYOUT = collectionLayout(
   },
   (b) => [
     archiveLead(b, 'The services are stages of the same process. Start with whichever stage you are at.'),
-    archiveList(b, 'Services on this page', indexRow(b, 'Service', { facts: [rowFact(b, 'row-fact-timescale', 'Timescale', 'field.timescale')], cue: 'What the service covers' }))
+    archiveList(b, 'Services on this page', indexRow(b, 'Service', { facts: [rowFact(b, 'row-fact-timescale', 'Timescale', 'field.timescale')], cue: 'What the service covers' })),
+    archiveClose(b, 'Not sure which stage you are at?', 'Start a project', pageLink('start'))
   ]
 );
 

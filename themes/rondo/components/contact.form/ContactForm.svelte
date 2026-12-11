@@ -153,9 +153,9 @@
 	const rail = $derived(intro || direct);
 	const linked = (item) => typeof item?.link?.href === 'string' && item.link.href.trim() !== '';
 	const fallback = $derived(routes.find((item) => linked(item) && has(item.value)));
-	// The direct route's heading: one level under the form's own, or the same level while the form cannot send, when
-	// the field comes before the form's heading.
-	const directLevel = $derived(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'][Math.min(5, Math.max(1, (Number(String(headingLevel).slice(1)) || 2) - (setup && intro ? 1 : 0)))]);
+	// The direct route's heading: one level under the form's own, or the same level while the form cannot send (when
+	// the field comes before the form's heading) or has no heading of its own, so the page's outline skips none.
+	const directLevel = $derived(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'][Math.min(5, Math.max(1, (Number(String(headingLevel).slice(1)) || 2) - ((setup && intro) || !has(heading) ? 1 : 0)))]);
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -579,7 +579,7 @@
 	</button>
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, !ready && 'so-form--off', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', rail && 'so-form__inner--split', so_o?.container]}>
 		{#if rail}
 			<div class={['so-form__rail', setup && direct && 'so-form__rail--setup', so_o?.rail]}>
@@ -777,6 +777,18 @@
 	   on the half-way column, the line Rondo's section openings and rails share, and the heading keeps clear of it. */
 	.so-form__inner:where(.so-form__inner--split) {
 		max-width: var(--so-container-content);
+	}
+	/* Until the rail and the form sit side by side, each keeps about the reading measure, so a stacked form's fields
+	   and the direct route are never stretched across a wide tablet (a little over it, so on a narrow one they still
+	   reach the rule above them). When the direct route leads the stacked rail, the form's heading
+	   takes a step more space above it, so it opens the form below rather than captioning the panel above. */
+	@media (max-width: 1023.98px) {
+		:where(.so-form__inner--split) > * {
+			max-width: max(var(--so-container-reading), 45rem);
+		}
+		:where(.so-form__rail--setup) > .so-form__intro {
+			margin-block-start: var(--so-space-xl);
+		}
 	}
 	/* From desktop the rail takes the site's first five columns of twelve, the sixth is left clear, and the form starts
 	   on the half-way column one step lower, so the page descends from the rail into the form. The rail stays beside
@@ -1095,9 +1107,10 @@
 		color: var(--so-form-ink);
 		font: inherit;
 	}
+	/* The muted tone at full strength, the pair the theme's contrast checks hold to (the browser would fade it). */
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
-		opacity: 0.85;
+		opacity: 1;
 	}
 	/* Opens five lines tall and is never dragged shorter than that (the lines, the padding and the edge); longer text
 	   scrolls under a scrollbar in the muted tone rather than the browser's grey. */
@@ -1174,6 +1187,13 @@
 	:where(.so-form__field, .so-form__upload, .so-form__hinted, .so-form__select) > .so-form__control:where([readonly], :disabled) {
 		background-color: var(--so-form-raised);
 		opacity: 1;
+	}
+	/* Not connected: every control is off, so its edge drops to a hairline and the form reads as a preview of what it
+	   will ask, while the direct route beside it (the one that works now) keeps the strong edges and the ink. Labels
+	   and hints stay at full strength, so a visitor still learns what to put in an email. */
+	:where(.so-form--off) :where(.so-form__field, .so-form__upload, .so-form__hinted, .so-form__select) > .so-form__control {
+		border-color: color-mix(in srgb, var(--so-form-ink) 24%, transparent);
+		cursor: not-allowed;
 	}
 	/* Wrong: a two-pixel edge in the error colour (the second pixel inset, so nothing moves), with the words and a mark
 	   below, so it never rests on colour alone. */

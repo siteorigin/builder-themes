@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Gallery: pictures on mixed shapes in a repeating run of wide and tall, each second one stepped down the page, with a
+	 * Gallery: pictures on mixed shapes (or each as shot, whole) in a repeating run of wide and tall, each second one stepped down the page, with a
 	 * caption under each: a mono index, then the words as a sentence. A picture can open full size in the page's image
 	 * viewer (one viewer for the whole gallery, stepping from picture to picture), follow a link, or do nothing. With the Settle in image entrance,
 	 * each picture settles in the first time it scrolls into view, the ones that come into view together one after
@@ -20,6 +20,7 @@
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
+		variant_shape = 'mixed',
 		so_text,
 		so_editing,
 		so_oi,
@@ -37,7 +38,7 @@
 </script>
 
 {#if has(shown) || so_editing === true}
-<section class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${variant_shape}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['gallery__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['gallery__intro', so_o?.intro]}>
@@ -188,6 +189,12 @@
 	}
 	:where(.gallery__item:nth-child(4n + 2), .gallery__item:nth-child(4n + 3)) :global(.gallery__image) {
 		aspect-ratio: 4 / 5;
+	}
+	/* As shot: every picture keeps its own shape, whole, for work whose framing is the point (a film's stills, a
+	   poster); the run of wide and narrow columns and the stepped second picture still give it the gallery's rhythm. */
+	:where(.gallery--shape-natural .gallery__figure) :global(.gallery__image) {
+		aspect-ratio: auto;
+		height: auto;
 	}
 	/* Its place in the run as a mono index, then the caption as a sentence in the small text style, held to a readable
 	   measure under a hairline that spans the picture. The numbers are the gallery's own and count whatever is added or

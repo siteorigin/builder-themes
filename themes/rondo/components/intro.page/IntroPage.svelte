@@ -194,8 +194,9 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 	}
 
-	/* At phone width a step's link is a fingertip wide and tall however short its name (WCAG 2.5.5's 44 px). */
-	@media (max-width: 767.98px) {
+	/* At phone width, and on any touch screen, a step's link is a fingertip wide and tall however short its name (WCAG
+	   2.5.5's 44 px). */
+	@media (max-width: 767.98px), (any-pointer: coarse) {
 		.intro__crumb-link {
 			min-width: 44px;
 			min-height: 44px;

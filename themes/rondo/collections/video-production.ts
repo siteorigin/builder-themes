@@ -13,7 +13,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { OPENING_RULE, ROW_LINK, TAP_TARGET, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, TAP_TARGET, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
 
 /** Where a child of the page's 12-column grid starts and how far it reaches; on a phone every child takes the full width. */
 const step = (start: number, span: number, extra: Record<string, unknown> = {}) => ({
@@ -103,9 +103,9 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
           {
             name: 'Synopsis',
             when: present('field.synopsis'),
-            // The page's one solid field, oversize type on it, stretched to the height of the facts beside it: its label at
-            // the top and the synopsis at the foot, so the field's height is the space between them rather than an empty tail.
-            styles: step(6, 7, { layout: 'stack', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.field'), color: tok('color.on-brand'), alignSelf: 'stretch' })
+            // The page's one solid field, oversize type on it, as tall as its own words: the label close over the synopsis,
+            // so a long list of facts beside it never pulls the two apart.
+            styles: step(6, 7, { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.field'), color: tok('color.on-brand'), alignSelf: 'start' })
           },
           [
             b.text('logline-label', 'p', 'Synopsis', { styles: { textStyle: tok('text.eyebrow') } }),
@@ -150,11 +150,11 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
       ])
     ]);
 
-    // The stills: the entry's gallery, nothing at all for a film without any.
+    // The stills: the entry's gallery, each still whole as it was framed, nothing at all for a film without any.
     const stills = b.place(
       'media.gallery',
       { eyebrow: 'Stills', heading: 'Frames from the film', images: { $entry: 'field.stills' } },
-      { id: 'stills', name: 'Stills', variant: { tone: 'muted' } }
+      { id: 'stills', name: 'Stills', variant: { tone: 'muted', shape: 'natural' } }
     );
     (b.nodes[stills] as { when?: unknown }).when = present('field.stills');
 
@@ -175,7 +175,7 @@ export const VIDEO_PRODUCTION_PROJECTS_LAYOUT: CollectionLayout = collectionLayo
   {
     id: 'video-production-projects',
     name: 'Projects index: films',
-    description: 'The index of films: a stepped lead, then the films two to a line under an ink rule, each a 16:9 still with its format, title, runtime and year, excerpt and a cue; the whole tile is one link to the film. An odd last film takes the whole line.',
+    description: 'The index of films: a stepped lead, then the films two to a line under an ink rule, each a 16:9 still with its format, title, runtime and year, excerpt and a cue; the whole tile is one link to the film. A lone or odd last film keeps the same size, so a filter that leaves one film never turns it into a feature.',
     tags: ['projects', 'index', 'film', 'video', 'production'],
     target: 'archive',
     kind: 'structured'
@@ -193,8 +193,8 @@ export const VIDEO_PRODUCTION_PROJECTS_LAYOUT: CollectionLayout = collectionLayo
         name: 'Film',
         ...ROW_LINK,
         styles: {
-          base: { layout: 'stack', gap: tok('space.sm'), flexGrow: 1, minWidth: '0', customCss: 'flex-basis: 40%' },
-          phone: { customCss: 'flex-basis: 100%' }
+          base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', customCss: 'flex: 0 0 calc(50% - var(--so-space-xl) / 2)' },
+          phone: { customCss: 'flex: 0 0 100%' }
         }
       },
       [
@@ -202,7 +202,8 @@ export const VIDEO_PRODUCTION_PROJECTS_LAYOUT: CollectionLayout = collectionLayo
           b.image('film-image', { $item: 'cardImage' }, { name: 'Still', styles: { width: 'fill', aspectRatio: '16 / 9', objectFit: 'cover' } })
         ]),
         b.text('film-format', 'p', { $item: 'categories' }, { name: 'Format', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-        rowTitle(b, 'film-title', 'h2', 'text.h3'),
+        // The film's name at the size every Rondo index sets its titles; a half-width tile takes two lines of it.
+        rowTitle(b, 'film-title', 'h2', 'text.h2'),
         b.el('film-facts', 'dl', { name: 'Runtime and year', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.2xs') } } }, [fact('runtime', 'Runtime'), fact('year', 'Year')]),
         b.text('film-excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: tok('container.reading') } }),
         rowCue(b, 'film-link', 'About the film')
@@ -213,7 +214,8 @@ export const VIDEO_PRODUCTION_PROJECTS_LAYOUT: CollectionLayout = collectionLayo
       archiveList(b, 'Films on this page', film, {
         base: { layout: 'row', wrap: true, align: 'start', columnGap: tok('space.xl'), rowGap: tok('space.2xl'), paddingBlockStart: tok('space.xl') },
         phone: { rowGap: tok('space.xl') }
-      })
+      }),
+      archiveClose(b, 'Planning a film?', 'Send a production brief', pageLink('contact'))
     ];
   }
 );

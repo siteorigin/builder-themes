@@ -59,8 +59,9 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
             secondaryLink: collectionLink('projects'),
             image: sampleImage('ar-portrait')
           },
-          // The portrait is cropped to its face: the picture's focus sits in its upper fifth.
-          { variant: { layout: 'media-start' }, overrides: { media: { base: { objectPosition: '50% 15%' } } } }
+          // The portrait is cropped to its face: the picture's focus sits in its upper fifth. It follows the words (the
+          // studio kit leads with its picture), so a person's site opens on what they do, then who they are.
+          { overrides: { media: { base: { objectPosition: '50% 15%' } } } }
         ),
         b.place('blog.posts', {
           eyebrow: 'Selected work',

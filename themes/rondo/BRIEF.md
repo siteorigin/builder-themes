@@ -33,7 +33,7 @@ Confident, graphic, a little playful, never loud for its own sake. Quiet paper, 
 
 | Family | Move |
 | --- | --- |
-| `shell` | Opaque paper header: wordmark in display type, links in Inter 600 with a lime square under the current page, one square violet action; the phone menu is a full-screen paper panel of large numbered links with the action kept at its foot. Footer: contact and links hung from a 2px ink rule, and the site name set huge across the foot. |
+| `shell` | Opaque paper header: wordmark in display type, links in Inter 600 with a small square under the current page (violet on the paper bar, lime on an ink one, since lime never sits on paper), one square violet action; the phone menu is a full-screen paper panel of large numbered links with the action kept at its foot. Footer: contact and links hung from a 2px ink rule, and the site name set huge across the foot. |
 | `hero` | `hero.split`: the graphic statement: heading across the top, the picture left (on an offset solid field) and the copy right, one step lower; no picture: the copy steps in under the heading. `hero.centered`: a type-only statement (despite the ID, start-aligned) with an optional violet field. `hero.screenshot`: the work-first hero: heading over one wide selected-project picture with a caption strip (title, role, link). |
 | `intro` | h1 at the left, the lead stepped to columns 7-12, a heavy rule beneath, mono breadcrumbs. |
 | `features` | `features.grid`: the services statement: ruled rows (index, display title, description, arrow). `features.bento`: solid colour fields of different sizes, the featured one violet. `features.alternating`: pictures that step left and right with an index tile overlapping. |
