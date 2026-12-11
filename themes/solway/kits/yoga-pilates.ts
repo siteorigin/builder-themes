@@ -540,7 +540,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
         })
       ]),
 
-      kitPage({ key: 'book', title: 'Book', route: '/book/', description: 'Enquire about a class at {siteName}, or call or visit.' }, (b) => [
+      kitPage({ key: 'book', title: 'Enquire', route: '/book/', description: 'Enquire about a class at {siteName}, or call or visit.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Enquire',
           heading: 'Enquire about classes',

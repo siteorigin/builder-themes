@@ -378,7 +378,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
     id: 'solway-dental',
     name: 'Parkside Dental',
     description:
-      'For an independent dental practice: leads with new-patient check-ups and a treatment list grouped by category, with a page for each treatment and dentist, a new-patients page with fees, and location, hours and an appointment request form.',
+      'For an independent dental practice: leads with new-patient check-ups and a treatment guide, with a page for each treatment and dentist, a new-patients page with fees, and location, hours and an appointment request form.',
     siteTypes: ['business'],
     variation: 'clear-clinic',
     tags: ['dentist', 'dental', 'dental practice', 'dental clinic', 'new patients', 'check-ups', 'hygienist', 'family dentist', 'fees'],

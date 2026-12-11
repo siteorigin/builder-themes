@@ -114,10 +114,11 @@
 	const noticeKind = $derived(!ready ? 'setup' : status);
 	// The ways to ask instead, while the form cannot send: a number to call (its digits, and a leading +) and an address.
 	const phone = $derived(String(offlinePhone ?? '').trim());
-	const phoneDigits = $derived(phone.replace(/[^\d+]/g, ''));
+	// An extension is not dialled, and an international number written with its trunk prefix ("+44 (0)20") drops it.
+	const phoneDigits = $derived(phone.split(/\s*(?:ext\.?|extension|x|#)\s*\d/i)[0].replace(/\(0\)/g, '').replace(/[^\d+]/g, ''));
 	const email = $derived(String(offlineEmail ?? '').trim());
 	const phoneLink = $derived(/\d/.test(phoneDigits) ? { href: 'tel:' + phoneDigits } : null);
-	const emailLink = $derived(/^[^\s@]+@[^\s@]+$/.test(email) ? { href: 'mailto:' + email } : null);
+	const emailLink = $derived(/^[^\s@]+@[^\s@]+$/.test(email) ? { href: 'mailto:' + email.replace(/[#?%]/g, encodeURIComponent) } : null);
 	// What the disabled send button is explained by: the notice above the fields, or the setup line under the form.
 	const sendDescribedBy = $derived(!connected ? uid + '-offline' : !ready ? uid + '-status' : undefined);
 

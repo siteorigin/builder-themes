@@ -98,7 +98,9 @@
 	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
 	/** The route a link to one of the site's own pages leads to, or null for an anchor, another site or nowhere. */
 	const routeOf = (link) => (link?.href?.startsWith('/') && !link.href.startsWith('//') && !link.href.includes('#') ? route(link.href.split('?')[0]) : null);
-	const isCurrent = (link) => routeOf(link) === current;
+	// A page with no route (an unmatched address) has no current link: an anchor or another site's link, which have no
+	// route either, must not match it.
+	const isCurrent = (link) => typeof current === 'string' && routeOf(link) === current;
 	// On a page the links do not name (an entry of a collection, under its archive), the link to the nearest page above
 	// it stands for its place in the site: the longest link whose route the page's sits under. Home is above every
 	// page, so it is never taken for one.
@@ -338,6 +340,8 @@
 		const row = el.querySelector(':scope > .so-header__inner');
 		const win = el.ownerDocument.defaultView;
 		if (!row || win.matchMedia('(max-width: 1023.98px)').matches) return;
+		// An open submenu hangs below the row and can spill past it; it says nothing about whether the row fits.
+		if (openSub !== null) return;
 		const had = ['so-header--compact', 'so-header--phone-icon'].filter((name) => el.classList.contains(name));
 		el.classList.remove(...had);
 		let next = rowFits(row) ? 'row' : null;
@@ -359,10 +363,10 @@
 	 * narrows to a phone's width; focus on its button, which the row hides, moves to the brand.
 	 */
 	function closeForRow() {
-		if (!menu?.open) return;
+		// The button may have focus while the menu is shut, too (tabbed to, then the window widened).
 		const doc = header?.ownerDocument;
 		if (doc?.activeElement === toggle && doc.hasFocus()) header.querySelector('.so-header__brand')?.focus({ preventScroll: true });
-		closeMenu();
+		if (menu?.open) closeMenu();
 	}
 
 	// Measured as the script starts, then (a frame later, once) whenever the row changes width, the brand changes size
@@ -932,6 +936,16 @@
 	.so-header__nav:where(.so-header__inner:has(> .so-header__menu:not([open])) > *) {
 		display: none;
 	}
+	/* A tablet's folded bar keeps the full label beside the phone and the menu button: a long one takes two short lines
+	   there rather than pushing the bar onto a second row. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.so-header--cta-long .so-header__inner) > :global(.so-header__cta) {
+			flex: 0 1 auto;
+			max-inline-size: 14rem;
+			line-height: 1.25;
+			white-space: normal;
+		}
+	}
 	@media (max-width: 767.98px) {
 		:where(.so-header__inner) :global(.so-header__cta) {
 			padding-inline: 0.85em;
@@ -1051,7 +1065,7 @@
 
 	/* A wide screen has the room for the words beside the search and phone icons, while the row holds them. */
 	@media (min-width: 1100px) {
-		.so-header__search-label:where(.so-header:not(.so-header--compact, .so-header--phone-icon) *),
+		.so-header__search-label:where(.so-header:not(.so-header--compact) *),
 		.so-header__phone-label:where(.so-header:not(.so-header--compact, .so-header--phone-icon) *) {
 			position: static;
 			width: auto;

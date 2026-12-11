@@ -307,9 +307,11 @@
 		color: var(--menu-quiet);
 		font-size: var(--so-text-small-size);
 	}
+	/* Kept whole beside the price, yet a long unit ("per 60-minute appointment") wraps within the width it has
+	   rather than spilling past it. */
 	.menu__unit {
 		display: inline-block;
-		white-space: nowrap;
+		max-inline-size: 100%;
 	}
 	.menu__price {
 		font-family: var(--so-text-h3-family);
