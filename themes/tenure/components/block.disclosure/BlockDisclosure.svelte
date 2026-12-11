@@ -39,13 +39,12 @@
 
 <style>
 	.disclosure {
-		--disclosure-quiet: var(--so-color-muted);
 		display: grid;
 		justify-items: start;
 		gap: var(--so-space-xs);
 		max-width: var(--so-container-reading);
 		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid var(--so-color-border);
+		border-block-start: 1px solid currentColor;
 		color: var(--so-color-text);
 	}
 	.disclosure--tone-muted {
@@ -55,7 +54,6 @@
 		background-color: var(--so-color-surface-alt);
 	}
 	.disclosure--tone-inverse {
-		--disclosure-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, transparent);
 		padding: var(--so-space-md) var(--so-space-lg) var(--so-space-lg);
 		border-block-start: 0;
 		border-radius: var(--so-radius-sm);
@@ -70,10 +68,11 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
+	/* The notice itself is in the ink, never the quiet tone: it has to be as easy to read as what it qualifies. */
 	.disclosure__text {
-		color: var(--disclosure-quiet);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
+		color: inherit;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 	}
 	:where(.disclosure) :global(.disclosure__link) {
 		margin-block-start: var(--so-space-xs);

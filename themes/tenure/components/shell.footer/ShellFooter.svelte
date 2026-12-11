@@ -320,6 +320,16 @@
 		gap: 0 var(--so-space-lg);
 	}
 
+	/* Stacked, the disclosure follows the name directly and the tagline comes after it: the disclosure leads the footer. */
+	@media (max-width: 899.98px) {
+		.footer__brand {
+			display: contents;
+		}
+		.footer__tagline {
+			order: 1;
+		}
+	}
+
 	@media (min-width: 900px) {
 		.footer__lead {
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);

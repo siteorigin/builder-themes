@@ -45,12 +45,13 @@ export const feeTable = () =>
 /** Portfolios by level of risk, with no figures: what each is for, how it is built and how much it can move. */
 export const investmentTable = () =>
   table(
-    [{ label: 'Portfolio' }, { label: 'Who it is for' }, { label: 'Mostly held in' }, { label: 'Level of risk' }],
+    // The level of risk stands next to the name, so a phone shows it before the table scrolls.
+    [{ label: 'Portfolio' }, { label: 'Level of risk' }, { label: 'Who it is for' }, { label: 'Mostly held in' }],
     [
-      ['Preserve', 'Money needed within a few years', 'Cash and high-quality bonds', 'Lower'],
-      ['Steady', 'Income in retirement, with some growth', 'Bonds, with a share of shares', 'Lower'],
-      ['Balanced', 'Long-term saving with room for ups and downs', 'Shares and bonds in balance', 'Medium'],
-      ['Growth', 'Ten years or more, and a steady head', 'Mostly shares, worldwide', 'Higher'],
-      ['Long horizon', 'Money for the next generation', 'Shares, worldwide', 'Higher']
+      ['Preserve', 'Lower', 'Money needed within a few years', 'Cash and high-quality bonds'],
+      ['Steady', 'Lower', 'Income in retirement, with some growth', 'Bonds, with a share of shares'],
+      ['Balanced', 'Medium', 'Long-term saving with room for ups and downs', 'Shares and bonds in balance'],
+      ['Growth', 'Higher', 'Ten years or more, and a steady head', 'Mostly shares, worldwide'],
+      ['Long horizon', 'Higher', 'Money for the next generation', 'Shares, worldwide']
     ]
   );

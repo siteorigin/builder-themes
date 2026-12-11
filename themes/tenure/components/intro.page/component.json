@@ -66,6 +66,22 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"description": "An optional button under the supporting text, for a page whose first step is one action (Call us, Book a time). Leave it empty for none.",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
@@ -76,7 +92,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -127,6 +144,20 @@
 									},
 									"when": {
 										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
 									}
 								}
 							]
@@ -185,6 +216,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"margin"
 			]
 		}
 	},

@@ -383,6 +383,19 @@
 					"label": "Heading beside steps"
 				}
 			}
+		},
+		"numbering": {
+			"label": "Numbering",
+			"prop": "variant_numbering",
+			"default": "numbered",
+			"options": {
+				"numbered": {
+					"label": "Numbered, for a sequence"
+				},
+				"plain": {
+					"label": "Plain, for a list of things"
+				}
+			}
 		}
 	}
 }

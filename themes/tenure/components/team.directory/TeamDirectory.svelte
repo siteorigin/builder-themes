@@ -26,7 +26,7 @@
 		people = [
 			{ id: 'item-1', name: 'Eleanor Harrow', role: 'Founding principal', focus: 'Retirement income and later-life planning', areas: 'Retirement, Later life', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } },
 			{ id: 'item-2', name: 'Samuel Lane', role: 'Principal', focus: 'Business owners, succession and exit', areas: 'Business owners, Retirement', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } },
-			{ id: 'item-3', name: 'Mira Desai', role: 'Chartered planner', focus: 'Families, education and protection', areas: 'Families, Protection', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } },
+			{ id: 'item-3', name: 'Mira Desai', role: 'Senior planner', focus: 'Families, education and protection', areas: 'Families, Protection', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } },
 			{ id: 'item-4', name: 'Owen Price', role: 'Planner', focus: 'First plans and pensions for people in their thirties and forties', areas: 'Families, Retirement', portrait: { src: null, alt: '' }, link: { type: 'none', target: '' } }
 		],
 		variant_tone = 'default',
@@ -43,6 +43,11 @@
 	const uid = $props.id();
 
 	const list = $derived(Array.isArray(people) ? people : []);
+	/** Names sit one level below the section's heading, or take its level when the section shows none, so the outline skips none. */
+	const itemHeading = $derived.by(() => {
+		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
+		return `h${Math.min(has(heading) ? level + 1 : level, 6)}`;
+	});
 	const keyOf = (label) => label.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
 	const areasOf = (person) =>
 		(typeof person?.areas === 'string' ? person.areas : '')
@@ -60,6 +65,7 @@
 	let chosen = $state('');
 	const active = $derived(live && areas.some((a) => a.key === chosen) ? chosen : '');
 	const shown = $derived(active ? list.filter((p) => areasOf(p).some((a) => keyOf(a) === active)) : list);
+	const activeLabel = $derived(areas.find((area) => area.key === active)?.label ?? allLabel);
 	const count = $derived(
 		(typeof countLabel === 'string' ? countLabel : '').replaceAll('{count}', String(shown.length)).replaceAll('{total}', String(list.length))
 	);
@@ -127,7 +133,8 @@
 						{#each areas as area (area.key)}<option value={area.key}>{area.label}</option>{/each}
 					</select>
 				</label>
-				{#if has(countLabel)}<p class="dir__count" aria-live="polite">{live ? count : ''}</p>{/if}
+				<!-- Always present, so a change is announced; it names the area too, since two areas can show the same count. -->
+				<p class={['dir__count', !has(countLabel) && 'so-visually-hidden']} role="status">{#if live}<span class="so-visually-hidden">{activeLabel}: </span>{has(countLabel) ? count : shown.length}{/if}</p>
 			</div>
 		{/if}
 
@@ -144,11 +151,11 @@
 						</div>
 						<div class="dir__words">
 							{#if has(person.name)}
-								<h3 class={['dir__name', so_o?.name]}>
+								<svelte:element this={itemHeading} class={['dir__name', so_o?.name]}>
 									{#if person.link?.href}
 										<SoLink link={person.link} appearance="plain" card="span" class="dir__link" data-so-text={so_text?.('people.name', person.id)}>{person.name}</SoLink>
 									{:else}<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>{/if}
-								</h3>
+								</svelte:element>
 							{/if}
 							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['dir__role', so_o?.role]}>{person.role}</p>{/if}
 							{#if has(person.focus)}<p data-so-text={so_text?.('people.focus', person.id)} class={['dir__focus', so_o?.focus]}>{person.focus}</p>{/if}
@@ -259,9 +266,8 @@
 	}
 	.dir__segment:where([aria-pressed='true']) {
 		color: var(--dir-mark);
-		font-weight: 600;
 		text-decoration: underline;
-		text-decoration-thickness: 1px;
+		text-decoration-thickness: 2px;
 		text-underline-offset: 6px;
 	}
 	@media (hover: hover) {
@@ -276,7 +282,7 @@
 		width: 100%;
 		min-height: 2.75rem;
 		padding-inline: var(--so-space-sm);
-		border: 1px solid var(--dir-rule);
+		border: 1px solid var(--dir-quiet);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--dir-ground);
 		color: inherit;
@@ -286,9 +292,6 @@
 		color: var(--dir-quiet);
 		font-size: var(--so-text-small-size);
 		font-variant-numeric: tabular-nums;
-	}
-	.dir__count:where(:empty) {
-		display: none;
 	}
 	@media (min-width: 768px) {
 		.dir__segments {
@@ -305,7 +308,8 @@
 	/* The people: portraits on a sand mat, names in the serif under each. */
 	.dir__people {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+		/* Two across from the phone up (a filtered list stays on screen), three from desktop, like the principals. */
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--so-space-2xl) var(--so-grid-gutter);
 		margin: 0;
 		padding: 0;
@@ -347,9 +351,19 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 	}
+	/* A linked name carries a faint underline at rest, so a phone visitor sees it leads to the person's page. */
 	:where(.dir__name) :global(.dir__link) {
 		color: inherit;
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+		text-underline-offset: 0.18em;
+	}
+	/* The name's link covers the whole entry, portrait included, as the card's hover promises. */
+	:where(.dir__name) :global(.dir__link::before) {
+		content: '';
+		position: absolute;
+		inset: 0;
 	}
 	@media (hover: hover) {
 		:where(.dir__person:hover) :global(.dir__link) {
@@ -363,11 +377,9 @@
 		margin-block-start: var(--so-space-xs);
 		color: var(--dir-mark);
 		font-size: var(--so-text-small-size);
-		font-weight: 600;
 	}
 	.dir__focus {
 		margin-block-start: var(--so-space-xs);
-		color: var(--dir-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
@@ -376,7 +388,12 @@
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid var(--dir-rule);
 		color: var(--dir-quiet);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: 1.45;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	@media (min-width: 1024px) {
+		.dir__people {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 </style>

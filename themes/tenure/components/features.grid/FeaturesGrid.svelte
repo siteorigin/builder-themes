@@ -75,7 +75,11 @@
 						{#if has(item.advisers)}
 							<p class="features__advisers">
 								{#if has(advisedByLabel)}<span data-so-text={so_text?.('advisedByLabel')} class="features__advisers-label">{advisedByLabel}</span>{/if}
-								<span data-so-text={so_text?.('items.advisers', item.id)} class="features__advisers-names">{item.advisers}</span>
+								{#if has(item.advisersLink)}
+									<SoLink data-so-text={so_text?.('items.advisers', item.id)} link={item.advisersLink} appearance="plain" class="features__advisers-names features__advisers-link">{item.advisers}</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('items.advisers', item.id)} class="features__advisers-names">{item.advisers}</span>
+								{/if}
 							</p>
 						{/if}
 						{#if has(item.linkLabel)}
@@ -223,8 +227,18 @@
 	.features__advisers-label {
 		color: var(--features-mark);
 	}
-	.features__advisers-names {
+	:where(.features__advisers) :global(.features__advisers-names) {
 		font-weight: var(--so-text-eyebrow-weight);
+	}
+	/* Linked names are their own target, above the row's: underlined at rest, so a visitor sees they lead to the person. */
+	:where(.features__advisers) :global(.features__advisers-link) {
+		position: relative;
+		z-index: 1;
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+		text-underline-offset: 0.2em;
 	}
 	:where(.features__card) :global(.features__link) {
 		margin-block-start: var(--so-space-md);

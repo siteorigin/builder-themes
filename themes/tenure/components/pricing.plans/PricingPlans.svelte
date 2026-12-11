@@ -201,7 +201,6 @@
 	.pricing__description {
 		max-width: 28em;
 		margin-block-start: var(--so-space-xs);
-		color: var(--pricing-quiet);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		font-weight: var(--so-text-body-weight);
@@ -209,14 +208,13 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
-	/* The fee: tabular figures, the words around it small and quiet. */
+	/* The fee in the serif, like every figure in the theme; the terms around it small but in the ink, since they are the fee. */
 	.pricing__price-row {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
 		align-content: flex-start;
 		gap: 0 var(--so-space-xs);
-		color: var(--pricing-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
@@ -226,9 +224,10 @@
 	}
 	.pricing__price {
 		color: var(--pricing-ink);
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-body-weight);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		font-variant-numeric: lining-nums proportional-nums;
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}

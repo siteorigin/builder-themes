@@ -9,9 +9,14 @@
 	 * word stays, so the bars are never the only signal; a cell with another word shows only its word. The runtime Table
 	 * draws the table (scopes, a scrolling region named by the caption or heading, print); the level is marked on the
 	 * cell's own words (one step emphasised, two strong, three both), which this component sets back to plain type.
+	 *
+	 * On phones a table scrolls sideways, or, with "Rows", each row becomes a ruled entry: its first cell as the title,
+	 * then each other column's name above its value (the level with its bars), the caption and note kept. Only one of the
+	 * two is shown at a time, so a screen reader meets the table once.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoTable from '../runtime/Table.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
@@ -25,6 +30,7 @@
 		levelWords = 'Lower, Medium, Higher',
 		note = 'The value of investments can fall as well as rise, and you may get back less than you put in. The ranges are a guide, not a promise.',
 		variant_tone = 'default',
+		variant_narrow = 'scroll',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -34,6 +40,7 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const asRows = $derived(variant_narrow === 'rows');
 
 	const fold = (value) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
 	const steps = $derived(
@@ -47,6 +54,12 @@
 	/** The level column's place, counted from one; levels are drawn in the first eight columns. */
 	const levelAt = $derived(has(levelColumn) && steps.length ? columns.findIndex((column) => fold(column?.label) === fold(levelColumn)) + 1 : 0);
 	const words = (cell) => (Array.isArray(cell) ? cell.map((span) => (typeof span?.text === 'string' ? span.text : '')).join('') : typeof cell === 'string' ? cell : '');
+	/** A cell's spans, for the phone's rows: a plain string or number reads as its words. */
+	const spansOf = (cell) => (Array.isArray(cell) ? cell : typeof cell === 'string' || typeof cell === 'number' ? [{ text: String(cell) }] : []);
+	const labelOf = (column) => (typeof column?.label === 'string' ? column.label : words(column?.label));
+	/** A level cell's step, counted from one, or 0 when the cell holds another word. */
+	const stepOf = (cell, at) => (at === levelAt ? steps.indexOf(fold(words(cell).trim())) + 1 : 0);
+	const rowList = $derived(Array.isArray(table?.rows) ? table.rows : []);
 	/** The table as given, with each level cell's word marked by its step. */
 	const shown = $derived.by(() => {
 		if (levelAt < 1 || levelAt > 8 || !Array.isArray(table?.rows)) return table;
@@ -61,13 +74,28 @@
 			})
 		};
 	});
+	// A cell's spans in runs, as the table draws them: the words of one link stay one link, however they are marked.
+	const sameLink = (a, b) => !!a && !!b && JSON.stringify(a) === JSON.stringify(b);
+	const linkRuns = (list) => {
+		const out = [];
+		list.forEach((span, i) => {
+			const last = out.at(-1);
+			if (last?.link && (sameLink(last.link, span?.link) || (!span?.link && !String(span?.text ?? '').trim() && sameLink(last.link, list[i + 1]?.link)))) last.spans.push(span);
+			else out.push({ link: span?.link, spans: [span] });
+		});
+		return out;
+	};
 </script>
+
+{#snippet marked(span)}{#if span?.strong && span?.em}<strong><em>{span.text}</em></strong>{:else if span?.strong}<strong>{span.text}</strong>{:else if span?.em}<em>{span.text}</em>{:else}{span?.text ?? ''}{/if}{/snippet}
+{#snippet spans(cell)}{#each linkRuns(spansOf(cell)) as run, k (k)}{#if run.link}<SoLink link={run.link} appearance="link">{#each run.spans as span, j (j)}{@render marked(span)}{/each}</SoLink>{:else}{#each run.spans as span, j (j)}{@render marked(span)}{/each}{/if}{/each}{/snippet}
 
 <section
 	class={[
 		'data-table',
 		'so-section',
 		`data-table--tone-${variant_tone}`,
+		`data-table--narrow-${variant_narrow}`,
 		levelAt > 0 && levelAt <= 8 && `data-table--level-${levelAt}`,
 		so_o?.root,
 		className
@@ -87,16 +115,47 @@
 			</div>
 		{/if}
 		<div class="data-table__body">
-			<SoTable
-				table={shown}
-				{caption}
-				label={has(heading) ? heading.trim() : ''}
-				{rowHeaders}
-				class="data-table__scroll"
-				columnHeadClass={so_o?.columnHead}
-				rowHeadClass={so_o?.rowHead}
-				cellClass={so_o?.cell}
-			/>
+			<div class="data-table__table">
+				<SoTable
+					table={shown}
+					{caption}
+					label={has(heading) ? heading.trim() : ''}
+					{rowHeaders}
+					class="data-table__scroll"
+					columnHeadClass={so_o?.columnHead}
+					rowHeadClass={so_o?.rowHead}
+					cellClass={so_o?.cell}
+				/>
+			</div>
+			{#if asRows && columns.length && rowList.length}
+				<div class="data-table__rows">
+					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
+					<ul class="data-table__entries">
+						{#each rowList as row (row.id)}
+							{#if row?.groupColumnId}
+								<li class="data-table__group">{words(row.cells?.[row.groupColumnId])}</li>
+							{:else}
+								<li class="data-table__entry">
+									<p class="data-table__entry-title">{@render spans(row.cells?.[columns[0].id])}</p>
+									<dl class="data-table__pairs">
+										{#each columns.slice(1) as column, c (column.id)}
+											{@const cell = row.cells?.[column.id]}
+											{@const step = stepOf(cell, c + 2)}
+											{#if words(cell).trim()}
+												<div class="data-table__pair">
+													<dt class="data-table__key">{labelOf(column)}</dt>
+													{#if step > 0}<dd class={['data-table__value', 'data-table__level', `data-table__level--${step}`]}>{words(cell).trim()}</dd>
+													{:else}<dd class="data-table__value">{@render spans(cell)}</dd>{/if}
+												</div>
+											{/if}
+										{/each}
+									</dl>
+								</li>
+							{/if}
+						{/each}
+					</ul>
+				</div>
+			{/if}
 			{#if has(note)}<p data-so-text={so_text?.('note')} class={['data-table__note', so_o?.note]}>{note}</p>{/if}
 		</div>
 	</div>
@@ -221,6 +280,15 @@
 		vertical-align: bottom;
 	}
 
+	/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+	:where(.data-table__body) :global(.so-table__scroll th.so-table__row-head) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+
 	/*
 	 * The level column: the word marked by its step, set back to plain type, with that many filled bars before it (one
 	 * class per column the level can be in, since a selector cannot count from a value).
@@ -270,13 +338,105 @@
 		vertical-align: -0.05em;
 	}
 
+	/* The note is the table's disclaimer: in the ink, right under the table's last rule, which it qualifies. */
 	.data-table__note {
 		max-width: 48em;
-		color: var(--data-table-quiet);
+		margin-block-start: calc(var(--so-space-sm) - var(--so-space-lg));
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	/* The table's own box, so the whole of it (the runtime's scrolling region included) can step aside on phones. */
+	.data-table__table {
+		min-width: 0;
+	}
+	/* Rows, on phones: one ruled entry per row, the table hidden; from 640px the table, the entries hidden. */
+	.data-table__rows {
+		display: none;
+	}
+	@media (max-width: 639.98px) {
+		:where(.data-table--narrow-rows) .data-table__rows {
+			display: grid;
+			gap: var(--so-space-sm);
+		}
+		:where(.data-table--narrow-rows) .data-table__table {
+			display: none;
+		}
+	}
+	.data-table__rows-caption {
+		color: var(--data-table-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.data-table__entries {
+		border-block-start: 1px solid var(--data-table-edge);
+	}
+	.data-table__group {
+		padding-block: var(--so-space-md) var(--so-space-xs);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.data-table__entry {
+		display: grid;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-md);
+		border-block-end: 1px solid var(--data-table-rule);
+	}
+	.data-table__entry-title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.data-table__pairs {
+		display: grid;
+		gap: var(--so-space-sm);
+		margin: 0;
+	}
+	.data-table__pair {
+		display: grid;
+		gap: 2px;
+	}
+	.data-table__key {
+		color: var(--data-table-quiet);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	.data-table__value {
+		margin: 0;
+	}
+	/* The level, as in the table: the word after that many filled bars. */
+	.data-table__level {
+		--data-table-bar-2: color-mix(in srgb, currentColor 18%, transparent);
+		--data-table-bar-3: color-mix(in srgb, currentColor 18%, transparent);
+	}
+	.data-table__level:where(.data-table__level--2, .data-table__level--3) {
+		--data-table-bar-2: var(--data-table-mark);
+	}
+	.data-table__level:where(.data-table__level--3) {
+		--data-table-bar-3: var(--data-table-mark);
+	}
+	.data-table__level::before {
+		content: '';
+		display: inline-block;
+		inline-size: 1.25rem;
+		block-size: 0.75rem;
+		margin-inline-end: var(--so-space-xs);
+		background: linear-gradient(
+			to var(--data-table-towards),
+			var(--data-table-mark) 0 28%,
+			transparent 28% 36%,
+			var(--data-table-bar-2) 36% 64%,
+			transparent 64% 72%,
+			var(--data-table-bar-3) 72% 100%
+		);
+		vertical-align: -0.05em;
 	}
 </style>

@@ -7,8 +7,8 @@
 	 *
 	 * Up to two more photographs can crossfade slowly behind the panel (one every ten seconds, over two). They wait
 	 * until the first has loaded, stand still in the editor, for visitors who ask for less motion and without scripts,
-	 * and a visible button pauses them (WCAG 2.2.2). Keyboard focus moving onto the panel's links stops them too; only
-	 * the button starts them again.
+	 * and a visible button pauses them (WCAG 2.2.2). Keyboard focus moving into the panel, the button included, stops
+	 * them too; only the button starts them again, and its name says what it will do (Pause or Play).
 	 *
 	 * The tone is the plaque's own ground: deep (the theme's dark ground), sand or paper. The panel takes that ground's
 	 * colours for its links and buttons from the theme (it carries the tone class itself), so the section's root carries
@@ -47,6 +47,8 @@
 	} = $props();
 
 	const INTERVAL = 10000;
+	/** How long a photograph takes to fade in (the transition below). */
+	const FADE = 2000;
 	const tone = $derived(['inverse', 'muted', 'default'].includes(variant_tone) ? variant_tone : 'inverse');
 	const hasPhoto = $derived(has(image));
 	/** The photographs that take turns: the first, then the others that have a picture. */
@@ -59,7 +61,8 @@
 	let previous = $state(0);
 
 	const rotates = $derived(slides.length > 1 && !reduced && !so_editing);
-	const moving = $derived(rotates && started && playing);
+	// The clock starts with the page, so the first change comes after one interval; the other photographs load at 3s.
+	const moving = $derived(rotates && playing);
 
 	onMount(() => {
 		const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -79,11 +82,19 @@
 
 	$effect(() => {
 		if (!moving) return;
+		let release;
 		const timer = window.setInterval(() => {
 			previous = current;
 			current = (current + 1) % slides.length;
+			// Once the fade is over the outgoing photograph lets go, so whichever comes in next starts from nothing and
+			// fades too, the way back to the first included.
+			window.clearTimeout(release);
+			release = window.setTimeout(() => (previous = current), FADE + 100);
 		}, INTERVAL);
-		return () => window.clearInterval(timer);
+		return () => {
+			window.clearInterval(timer);
+			window.clearTimeout(release);
+		};
 	});
 
 	$effect(() => {
@@ -92,7 +103,7 @@
 
 	function onFocusIn(event) {
 		const target = event.target;
-		if (!(target instanceof HTMLElement) || target.dataset.heroControl !== undefined) return;
+		if (!(target instanceof HTMLElement)) return;
 		if (playing && target.matches(':focus-visible')) playing = false;
 	}
 </script>
@@ -142,7 +153,6 @@
 							type="button"
 							class="hero__control"
 							data-hero-control
-							aria-pressed={!playing}
 							aria-label={playing ? pauseLabel : playLabel}
 							onclick={() => (playing = !playing)}
 						>
@@ -263,14 +273,15 @@
 		--hero-mark: var(--so-color-brand);
 	}
 
+	/* The eyebrow sits on the row's foot, close over the heading as everywhere else; the control rises above it. */
 	.hero__top {
 		display: flex;
-		align-items: center;
+		align-items: flex-end;
 		justify-content: space-between;
 		gap: var(--so-space-md);
 		align-self: stretch;
 		min-height: 2rem;
-		margin-block-end: var(--so-space-md);
+		margin-block-end: var(--so-space-sm);
 	}
 	.hero__eyebrow {
 		color: var(--hero-mark);
@@ -297,10 +308,11 @@
 		color: inherit;
 		cursor: pointer;
 	}
+	/* The hit area reaches 44px around the 32px box. */
 	.hero__control::before {
 		content: '';
 		position: absolute;
-		inset: calc(-1 * var(--so-space-xs));
+		inset: -0.375rem;
 	}
 	.hero__control svg {
 		fill: currentColor;
@@ -317,6 +329,7 @@
 
 	.hero__heading {
 		max-width: 16em;
+		text-wrap: balance;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		font-weight: var(--so-text-display-weight);
@@ -393,7 +406,8 @@
 	@media (min-width: 1024px) {
 		.hero__panel {
 			grid-column: 1 / calc(var(--hero-split) + 1);
-			padding: var(--so-space-3xl) var(--so-space-3xl) var(--so-space-3xl);
+			/* Room enough to feel set, not so much that a long heading runs to five lines and the action leaves the laptop's first screen. */
+			padding: var(--so-space-2xl);
 		}
 		:where(.hero--layout-plaque-end) .hero__panel {
 			grid-column: calc(13 - var(--hero-split)) / -1;

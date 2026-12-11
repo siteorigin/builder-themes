@@ -127,16 +127,17 @@ export const PLANNER_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'media-end' } }
         );
+        // The people come straight after the figures: who the visitor would sit with is the first answer.
         const people = connect(
           b,
-          b.place('team.grid', { eyebrow: 'Our people', heading: 'The people you will sit with', lead: 'A small team, so you will meet everyone who works on your plan.' }, muted),
+          b.place('team.grid', { eyebrow: 'Our people', heading: 'The people you will sit with', lead: 'A small team, so you will meet everyone who works on your plan. Your planner leads the first meeting and every review after it.' }),
           'people',
           'people',
           PEOPLE_GRID_FIELDS
         );
         const services = connect(
           b,
-          b.place('features.grid', { eyebrow: 'How we help', heading: 'Three things we do, and do thoroughly', lead: '' }),
+          b.place('features.grid', { eyebrow: 'How we help', heading: 'Three things we do, and do thoroughly', lead: '' }, { variant: { tone: 'muted', layout: 'default' } }),
           'items',
           'services',
           SERVICE_FIELDS,
@@ -145,7 +146,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         const cycle = b.place('content.cycle', { actionLabel: 'How we work', actionLink: pageLink('approach') }, muted);
         const insights = b.place(
           'blog.posts',
-          { eyebrow: 'Insights', heading: 'Plain answers to the questions people ask first', lead: '', collection: '@collection:insights', count: 3, showExcerpt: false, showReadMore: false },
+          { eyebrow: 'Insights', heading: 'Plain answers to the questions people ask first', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false },
           { variant: { layout: 'text' } }
         );
         const begin = b.place(
@@ -161,7 +162,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           },
           muted
         );
-        return [hero, figures, independent, people, services, cycle, insights, begin];
+        return [hero, figures, people, services, independent, cycle, insights, begin];
       }),
 
       kitPage({ key: 'approach', title: 'How we work', route: '/approach/', description: 'How {siteName} works: two meetings before any recommendation, a written plan, and a review at least once a year.' }, (b) => [
@@ -209,7 +210,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             },
             { variant: { layout: 'media-end' } }
           ),
-          b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', lead: 'Each is a mix of the same building blocks in different proportions. Your planner will help you choose.', caption: 'Our portfolios, by what they are for and how much they can move', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher', note: RISK }, muted),
+          b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', lead: 'Each is a mix of the same building blocks in different proportions. Your planner will help you choose.', caption: 'Our portfolios, by what they are for and how much they can move', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher', note: RISK }, { variant: { tone: 'muted', narrow: 'rows' } }),
           b.place('content.cycle', {
             eyebrow: 'Reviews',
             heading: 'How your portfolio is looked after',
@@ -247,7 +248,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             { name: 'Ongoing advice', pricePrefix: '', price: '[amount]', period: 'a year', priceNote: 'Shown in every review', description: 'A full review at least once a year, and your planner when you need them.', badge: '', features: ['Yearly review meeting', 'Six-monthly reports', 'Client login'], actionLabel: '', actionLink: null }
           ]
         }),
-        b.place('data.table', { eyebrow: 'Worked examples', heading: 'What that means in practice', lead: 'Every fee is confirmed in writing before you commit. Replace these examples with your own.', caption: 'Examples of our fees', table: feeTable(), levelColumn: '', note: 'Amounts in brackets are for the firm to replace with its own.' }, muted),
+        b.place('data.table', { eyebrow: 'Worked examples', heading: 'What that means in practice', lead: 'Every fee is confirmed in writing before you commit. [Replace these examples with your own.]', caption: 'Examples of our fees', table: feeTable(), levelColumn: '', note: 'Amounts in brackets are for the firm to replace with its own.' }, { variant: { tone: 'muted', narrow: 'rows' } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',
@@ -356,7 +357,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         entries: [
           person({ name: 'Eleanor Harrow', slug: 'eleanor-harrow', date: '2026-08-06', role: 'Founding principal', principal: true, focus: 'Retirement income and later-life planning', motto: 'A plan you understand is a plan you will keep.', areas: 'Retirement, Later life', email: 'eleanor@harrowlane.example', photo: 'p-eleanor-harrow', bio: ['Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down.', 'She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave.'] }),
           person({ name: 'Samuel Lane', slug: 'samuel-lane', date: '2026-08-05', role: 'Principal', principal: true, focus: 'Business owners, succession and exit', motto: 'Your business should fund your life, not the other way round.', areas: 'Business owners, Retirement', email: 'samuel@harrowlane.example', photo: 'p-samuel-lane', bio: ['Samuel advises owners and directors on the point where the company and the family finances meet.', 'He works closely with clients’ accountants and solicitors, and is happiest planning the long road to a sale or a handover.'] }),
-          person({ name: 'Mira Desai', slug: 'mira-desai', date: '2026-08-04', role: 'Senior planner', principal: true, focus: 'Families, education costs and protection', motto: 'Start with what would worry you most.', areas: 'Families, Protection', email: 'mira@harrowlane.example', photo: 'p-mira-desai', bio: ['Mira works with families at every stage, from a first child to children leaving home.', 'She is known for reviewing the cover people already have before suggesting anything new.'] }),
+          person({ name: 'Mira Desai', slug: 'mira-desai', date: '2026-08-04', role: 'Senior planner', principal: true, focus: 'Families, education costs and protection', motto: 'Start with what would worry you most.', areas: 'Families, Protection', email: 'mira@harrowlane.example', photo: 'p-mira-desai', bio: ['Mira works with families at every stage, from a first child to children leaving home.', 'She reviews the cover people already have before suggesting anything new.'] }),
           person({ name: 'Owen Price', slug: 'owen-price', date: '2026-08-03', role: 'Planner', focus: 'First plans and pensions for people in their thirties and forties', motto: '', areas: 'Retirement, Families', email: 'owen@harrowlane.example', photo: 'p-owen-price', bio: ['Owen helps people make their first proper plan, often when a new job, a home or a child has made the future feel closer.'] }),
           person({ name: 'Grace Adeyemi', slug: 'grace-adeyemi', date: '2026-08-02', role: 'Planner', focus: 'Protection for young families and the self-employed', motto: '', areas: 'Protection, Families', email: 'grace@harrowlane.example', photo: 'p-grace-adeyemi', bio: ['Grace looks after clients’ protection: life, illness and income cover, and making sure it is written in the right way.'] }),
           person({ name: 'Tomasz Nowak', slug: 'tomasz-nowak', date: '2026-08-01', role: 'Paraplanner', focus: 'The research and reports behind every recommendation', motto: '', areas: 'Retirement, Business owners', email: 'tomasz@harrowlane.example', photo: 'p-tomasz-nowak', bio: ['Tomasz prepares the research, cash-flow models and written reports that sit behind each plan, and checks every recommendation before it reaches a client.'] })

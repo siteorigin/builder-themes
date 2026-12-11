@@ -31,6 +31,8 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const empty = $derived(!hasIntro && !has(items) && !has(note));
+	// An odd number of figures stands one to a row on phones, so no cell is left empty.
+	const odd = $derived((items?.length ?? 0) % 2 === 1);
 </script>
 
 <section
@@ -40,6 +42,8 @@
 		`stats--tone-${variant_tone}`,
 		`stats--layout-${variant_layout}`,
 		empty && 'stats--empty',
+		!hasIntro && 'stats--strip',
+		odd && 'stats--odd',
 		so_o?.root,
 		className
 	]}
@@ -102,6 +106,8 @@
 		color: var(--so-color-text);
 	}
 	:where(.stats--tone-muted) {
+		/* The paper hairline all but vanishes on sand: the rule here is mixed from the ink. */
+		--stats-rule: color-mix(in srgb, currentColor 22%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -112,8 +118,17 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* Figures alone, with no heading: a strip under the section above, not a full section of its own. */
+	.stats:where(.stats--strip) {
+		padding-block: var(--so-space-2xl);
+	}
+	@media (min-width: 768px) {
+		.stats:where(.stats--strip) {
+			padding-block: var(--so-space-3xl);
+		}
+	}
 	/* Nothing to show: the strip takes no room on the page. */
-	:where(.stats--empty) {
+	.stats:where(.stats--empty) {
 		padding-block: 0;
 	}
 
@@ -173,7 +188,7 @@
 	.stats__grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--so-space-xl) var(--so-space-md);
+		gap: var(--so-space-xl) var(--so-space-lg);
 		margin: 0;
 	}
 	.stats__figure {
@@ -272,6 +287,28 @@
 		font-weight: var(--so-text-small-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	/* An odd count on a phone: one figure to a row, the figure at the start and its caption beside it. */
+	@media (max-width: 639.98px) {
+		:where(.stats--odd) .stats__grid {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-md);
+		}
+		:where(.stats--odd) .stats__figure {
+			display: grid;
+			grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			align-items: start;
+		}
+		/* The caption's first line level with the figure's cap height, not its foot. */
+		:where(.stats--odd) .stats__label {
+			padding-block-start: 0.35em;
+		}
+		:where(.stats--odd) .stats__amount {
+			grid-row: 1 / span 2;
+			margin: 0;
+		}
 	}
 
 	@media (min-width: 1024px) {

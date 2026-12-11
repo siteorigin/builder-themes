@@ -226,7 +226,7 @@
 	 */
 	function publishOffset(el) {
 		// The bar and the notice above the row both scroll away: the last of them is the edge the row is pinned at.
-		const notice = [...el.querySelectorAll('.hdr__bar, .so-header__notice')].pop();
+		const notice = [...el.querySelectorAll('.hdr__bar, .so-header__notice')].filter((part) => part.getClientRects().length).pop();
 		const noticeHeight = notice ? notice.getBoundingClientRect().bottom - el.getBoundingClientRect().top + 'px' : '';
 		if (el.style.getPropertyValue('--so-header-notice') !== noticeHeight) {
 			if (noticeHeight) el.style.setProperty('--so-header-notice', noticeHeight);
@@ -522,19 +522,20 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		border-block-end-color: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 	}
-	:where(.so-header--sticky) {
+	/* A class of specificity, after the header's own position, so Stick to top wins over it. */
+	.so-header:where(.so-header--sticky) {
 		position: sticky;
 		inset-block-start: calc(-1 * var(--so-header-notice, 0px));
 	}
 
-	/* The regulatory bar: the deep ground, small, one line on wide screens. */
+	/* The regulatory bar: the deep ground, small, one line, desktop only (phones carry it in the menu's fold). */
 	.hdr__bar {
 		display: none;
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		font-family: var(--so-font-body);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: 1.45;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
 	}
 	.hdr__bar-inner,
 	.so-header__inner {
@@ -551,7 +552,7 @@
 		min-height: 2.75rem;
 	}
 	.hdr__regulatory {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, transparent);
+		color: var(--so-color-on-inverse);
 	}
 	.hdr__reach {
 		display: flex;
@@ -815,7 +816,7 @@
 			gap: var(--so-space-sm);
 			min-height: 2.75rem;
 			padding-inline: var(--so-space-md);
-			border: 1px solid var(--so-color-border);
+			border: 1px solid var(--so-surface-ink-secondary-edge, var(--so-color-button-secondary-edge));
 			border-radius: var(--so-radius-sm);
 			color: var(--hdr-ink);
 			font-size: var(--so-text-small-size);
@@ -844,6 +845,8 @@
 			flex-direction: column;
 			align-items: stretch;
 			gap: 0;
+			/* The open menu fills the window below the bar, so nothing of the page reads as part of it. */
+			min-height: calc(100svh - 4.5rem);
 			max-height: calc(100svh - 4.5rem);
 			overflow-y: auto;
 			padding: var(--so-space-sm) var(--so-container-gutter) var(--so-space-xl);
@@ -924,11 +927,14 @@
 			font-variant-numeric: tabular-nums;
 		}
 		.hdr__fold-reach a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
 			color: var(--so-color-brand);
 		}
 		.hdr__fold-regulatory {
 			margin-block-start: var(--so-space-md);
-			color: var(--so-color-muted);
+			color: var(--so-color-text);
 		}
 	}
 	@media (max-width: 479.98px) {

@@ -117,6 +117,15 @@
 					"default": "",
 					"description": "The people who advise on this, by name, such as \"Eleanor Harrow and Samuel Lane\". Leave it empty to leave the line out."
 				},
+				"advisersLink": {
+					"type": "link",
+					"label": "Advised by link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the names lead: the adviser's profile, or the people page filtered to this area. Leave it empty for plain names."
+				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",

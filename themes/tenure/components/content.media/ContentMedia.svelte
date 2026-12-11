@@ -30,8 +30,12 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing = false,
 		class: className = ''
 	} = $props();
+
+	/** With no picture the published section is the words alone, on the start edge; the editor keeps the frame to fill. */
+	const pictured = $derived(has(image) || so_editing);
 </script>
 
 {#snippet picture()}
@@ -41,11 +45,11 @@
 {/snippet}
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !pictured && 'media--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
+		{#if pictured && variant_layout !== 'media-end'}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
@@ -73,7 +77,7 @@
 				</div>
 			{/if}
 		</div>
-		{#if variant_layout === 'media-end'}{@render picture()}{/if}
+		{#if pictured && variant_layout === 'media-end'}{@render picture()}{/if}
 	</div>
 </section>
 
@@ -120,11 +124,11 @@
 	}
 
 	/* The mount: a sand mat inside a hairline, the picture square-cornered within it. */
+	/* The picture on a sand mat, like a print in a mount: a ground, never a ruled box. */
 	.media__frame {
 		min-width: 0;
 		margin: 0;
 		padding: var(--so-space-md);
-		border: 1px solid var(--media-rule);
 		border-radius: var(--so-radius-sm);
 		background-color: var(--media-mat);
 	}
@@ -237,6 +241,10 @@
 		}
 		:where(.media--layout-media-end) .media__content {
 			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
+		}
+		.media__content:where(.media--bare .media__content) {
+			grid-column: 1 / -1;
+			max-width: var(--so-container-reading);
 		}
 	}
 </style>

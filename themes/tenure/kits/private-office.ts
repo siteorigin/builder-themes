@@ -100,7 +100,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         const hero = b.place('hero.split', {
           eyebrow: 'A private office',
           heading: 'A small office for families whose affairs have outgrown a single adviser',
-          lead: 'We look after investments, planning and the paperwork in between for a limited number of households, so that one person knows the whole picture and answers when you call.',
+          lead: 'For families after the sale of a business, and for wealth passing between generations: investments, planning and the paperwork in between, with one principal who knows the whole picture.',
           image: sampleImage('harbour-dawn'),
           moreImages: [{ image: sampleImage('reading-corner') }],
           primaryLabel: ACTION,
@@ -131,7 +131,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             heading: 'We keep the office small on purpose',
             body: [
               'Every household we look after has a principal who knows its affairs end to end: the portfolio, the pensions, the trusts and the people involved.',
-              'We take on new families only when we have the time to do the work properly.'
+              'Before a new family joins, we make sure its principal has the time to do the work properly.'
             ],
             points: [{ text: 'One principal, and a colleague who knows your affairs as well' }, { text: 'Decisions explained in writing before they are made' }, { text: 'A fee you can see, never a commission' }],
             image: sampleImage('reading-corner'),
@@ -143,7 +143,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         );
         const services = connect(
           b,
-          b.place('features.grid', { eyebrow: 'What we do', heading: 'Three services, each done in depth', lead: 'Most families use all three. You may begin with whichever matters most now.' }, muted),
+          b.place('features.grid', { eyebrow: 'What we do', heading: 'Three services, each done in depth', lead: 'Most families use all three. You may begin with whichever matters most now.' }, { variant: { tone: 'muted', layout: 'default' } }),
           'items',
           'services',
           SERVICE_FIELDS,
@@ -176,7 +176,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         );
         const insights = b.place(
           'blog.posts',
-          { eyebrow: 'Insights', heading: 'Notes from the office', lead: '', collection: '@collection:insights', count: 3, showExcerpt: false, showReadMore: false },
+          { eyebrow: 'Insights', heading: 'Notes from the office', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false },
           { variant: { layout: 'text' } }
         );
         const begin = b.place(
@@ -193,7 +193,8 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           },
           muted
         );
-        return [hero, figures, philosophy, services, people, cycle, insights, begin];
+        // The people come straight after the figures: who looks after a family is the office's first answer.
+        return [hero, figures, people, services, philosophy, cycle, insights, begin];
       }),
 
       kitPage({ key: 'philosophy', title: 'Philosophy', route: '/philosophy/', description: 'What {siteName} believes about looking after a family’s money: patience, plain words and a fee you can see.' }, (b) => [
@@ -249,10 +250,10 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             lead: '',
             advisedByLabel: 'Usually with',
             items: [
-              { title: 'After the sale of a business', description: 'A lifetime’s work turned into money in a single day, and the decisions that follow it.', advisers: 'Fiona Calder', linkLabel: '', link: null },
-              { title: 'Wealth across generations', description: 'Parents who want to help children and grandchildren without taking away their own security.', advisers: 'Inès Moreau', linkLabel: '', link: null },
-              { title: 'Professionals near retirement', description: 'Several pensions, a portfolio and property to be turned into an income that lasts.', advisers: 'Hugo Ferreira', linkLabel: '', link: null },
-              { title: 'Trustees', description: 'Family trusts that need their investments looked after and their decisions recorded.', advisers: 'Inès Moreau and David Chen', linkLabel: '', link: null }
+              { title: 'After the sale of a business', description: 'A lifetime’s work turned into money in a single day, and the decisions that follow it.', advisers: 'Fiona Calder', advisersLink: collectionLink('people'), linkLabel: '', link: null },
+              { title: 'Wealth across generations', description: 'Parents who want to help children and grandchildren without taking away their own security.', advisers: 'Inès Moreau', advisersLink: collectionLink('people'), linkLabel: '', link: null },
+              { title: 'Professionals near retirement', description: 'Several pensions, a portfolio and property to be turned into an income that lasts.', advisers: 'Hugo Ferreira', advisersLink: collectionLink('people'), linkLabel: '', link: null },
+              { title: 'Trustees', description: 'Family trusts that need their investments looked after and their decisions recorded.', advisers: 'Inès Moreau and David Chen', advisersLink: collectionLink('people'), linkLabel: '', link: null }
             ]
           }),
           b.place('layout.split', {}, { variant: { tone: 'muted' }, slots: { primary: [minimums], secondary: [fit] }, name: 'Minimums' }),
@@ -306,7 +307,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               ]
             ),
             note: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns. [Replace with the wording your regulator requires.]'
-          }),
+          }, { variant: { narrow: 'rows' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'About investing with us',
@@ -358,7 +359,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             ]
           ),
           note: ''
-        }),
+        }, { variant: { narrow: 'rows' } }),
         b.place('cta.banner', { ...introduction('See a sample report', 'Ask at your introductory meeting and we will walk you through one, with the names taken out.') }, muted)
       ]),
 
@@ -379,7 +380,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Worked examples',
             heading: 'What that means in pounds',
-            lead: 'Replace these examples with your own schedule. Every fee is confirmed in writing before you commit.',
+            lead: 'Every fee is confirmed in writing before you commit. [Replace these examples with your own schedule.]',
             caption: 'Examples of our yearly fee',
             levelColumn: '',
             table: table(
@@ -392,7 +393,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             ),
             note: 'Fund and dealing costs are separate and shown in every report. [Say whether VAT is added.]'
           },
-          muted
+          { variant: { tone: 'muted', narrow: 'rows' } }
         ),
         b.place('faq.list', {
           eyebrow: '',
@@ -504,7 +505,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         entries: [
           person({ name: 'Fiona Calder', slug: 'fiona-calder', date: '2026-08-04', principal: true, role: 'Founding principal', focus: 'Families after the sale of a business, and the whole picture', motto: 'The money should serve the family, not the other way round.', areas: 'Wealth planning, Business sale', email: 'fiona@calderprivate.example', photo: 'p-fiona-calder', bio: ['Fiona founded the office to give a small number of families the attention she felt they rarely got elsewhere.', 'She leads the work with families who have sold a business, and chairs every spring review she is responsible for.'] }),
           person({ name: 'Hugo Ferreira', slug: 'hugo-ferreira', date: '2026-08-03', principal: true, role: 'Principal, investments', focus: 'The office’s mandates and the portfolios within them', motto: 'Most of investing is deciding what not to do.', areas: 'Investments, Retirement income', email: 'hugo@calderprivate.example', photo: 'p-hugo-ferreira', bio: ['Hugo is responsible for the office’s investment approach and manages the portfolios within each family’s mandate.', 'He writes the quarterly letters, and believes a decision you cannot explain in a paragraph is one you should not make.'] }),
-          person({ name: 'Inès Moreau', slug: 'ines-moreau', date: '2026-08-02', principal: true, role: 'Principal, family and succession', focus: 'Gifts, trusts and the next generation', motto: '', areas: 'Family and succession, Trusts', email: 'ines@calderprivate.example', photo: 'p-ines-moreau', bio: ['Inès works with parents and grandparents on what to pass on and when, and with trustees on looking after family trusts.', 'She often meets the children of the families she advises, so the next generation knows the office before they need it.'] }),
+          person({ name: 'Inès Moreau', slug: 'ines-moreau', date: '2026-08-02', principal: true, role: 'Principal, family and succession', focus: 'Gifts, trusts and the next generation', motto: 'The best gift is one the whole family understands.', areas: 'Family and succession, Trusts', email: 'ines@calderprivate.example', photo: 'p-ines-moreau', bio: ['Inès works with parents and grandparents on what to pass on and when, and with trustees on looking after family trusts.', 'She often meets the children of the families she advises, so the next generation knows the office before they need it.'] }),
           person({ name: 'David Chen', slug: 'david-chen', date: '2026-08-01', principal: false, role: 'Investment analyst', focus: 'Research, reporting and the detail behind every report', motto: '', areas: 'Investments, Trusts', email: 'david@calderprivate.example', photo: 'p-david-chen', bio: ['David researches the funds and securities the office holds and prepares the quarterly reports, checking every figure before it reaches a family.'] })
         ]
       },

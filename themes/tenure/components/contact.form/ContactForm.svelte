@@ -358,6 +358,12 @@
 	}
 </script>
 
+{#snippet messages()}
+	<div class={['so-form__messages', !ready && 'so-form__messages--setup']}>
+		<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+		<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+	</div>
+{/snippet}
 {#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
 
 <!-- Read with its control. The browser's words claim no language; a group of checkboxes says what is missing in the
@@ -459,6 +465,8 @@
 			{/if}
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+		<!-- A form that cannot send yet says so before its fields, in the reading order too, not after they are filled in. -->
+		{#if !ready}{@render messages()}{/if}
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -564,17 +572,15 @@
 		</form>
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 		     yet or how sending goes, and an error. Empty, they show nothing. -->
-		<div class="so-form__messages">
-			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
-			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
-		</div>
+		{#if ready}{@render messages()}{/if}
 	</div>
 </section>
 
 <style>
 	:where(.so-form) {
 		--form-quiet: var(--so-color-muted);
-		--form-edge: color-mix(in srgb, var(--so-color-text) 50%, transparent);
+		/* 62% of the ink keeps a field's edge at 3:1 or more on paper and on sand, in every palette (WCAG 1.4.11). */
+		--form-edge: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 		--form-field: var(--so-color-surface);
 		--form-ink: var(--so-color-text);
 		--form-mark: var(--so-color-brand);
@@ -785,6 +791,10 @@
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--form-error);
 	}
+	/* A form that cannot send yet says so before its fields. */
+	.so-form__messages:where(.so-form__messages--setup) {
+		margin-block-end: var(--so-space-lg);
+	}
 
 	@media (max-width: 767.98px) {
 		.so-form__send {
@@ -809,6 +819,12 @@
 		}
 		.so-form__messages {
 			grid-column: 2;
+		}
+		.so-form__messages:where(.so-form__messages--setup) {
+			grid-row: 1;
+		}
+		:where(.so-form__inner:has(.so-form__messages--setup)) .so-form__form {
+			grid-row: 2 / 6;
 		}
 	}
 </style>

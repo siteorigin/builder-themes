@@ -132,6 +132,13 @@
 			"description": "What the track says as it returns to the first stage. Leave empty for a line with no return.",
 			"group": "Text"
 		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"description": "A qualification that belongs to the whole cycle (who decides, what is not promised), set in the ink right under the track. Leave empty for none.",
+			"group": "Text"
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
@@ -262,6 +269,15 @@
 				"color",
 				"background"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -291,6 +307,7 @@
 		"stages.timing",
 		"stages.description",
 		"returnLabel",
+		"note",
 		"actionLabel"
 	],
 	"outline": {
@@ -387,6 +404,17 @@
 					"tag": "p",
 					"text": {
 						"$prop": "returnLabel"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
 					}
 				},
 				{

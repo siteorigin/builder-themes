@@ -6,6 +6,7 @@
 	 * A person with no portrait shows their initials on a quiet mat, so the section reads finished with no pictures.
 	 *
 	 * Who is a principal is each person's own switch. With nobody marked, everyone is shown large, as a plain team.
+	 * The roster layout shows everyone as a row, for a short list of colleagues beside a page that is about one person.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -18,6 +19,7 @@
 		lead = 'Every household works with one partner from the first conversation onwards. Our planners and paraplanners prepare the detail, and you will meet them too.',
 		people,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -31,9 +33,11 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	const list = $derived(Array.isArray(people) ? people : []);
 	const anyPrincipal = $derived(list.some((person) => person?.principal === true));
-	const large = (person) => !anyPrincipal || person?.principal === true;
+	/** The roster layout lists everyone as a row (colleagues under a profile); otherwise the principals stand large. */
+	const large = (person) => variant_layout !== 'roster' && (!anyPrincipal || person?.principal === true);
 	const hasLarge = $derived(list.some(large));
-	const hasRoster = $derived(list.some((person) => !large(person)));
+	const rosterCount = $derived(list.filter((person) => !large(person)).length);
+	const hasRoster = $derived(rosterCount > 0);
 
 	/** The first letters of a name's first and last words, for a person with no portrait. */
 	function initials(name) {
@@ -56,7 +60,7 @@
 	{/if}
 {/snippet}
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['team__intro', so_o?.intro]}>
@@ -91,7 +95,7 @@
 			</ul>
 		{/if}
 		{#if hasRoster}
-			<ul class={['team__roster', so_o?.roster]}>
+			<ul class={['team__roster', rosterCount === 1 && 'team__roster--one', rosterCount === 3 && 'team__roster--three', so_o?.roster]}>
 				{#each people as person (person.id)}
 					{#if !large(person)}
 						<li class={['team__row', so_o?.card, so_oi?.[person.id]?.card]}>
@@ -328,9 +332,13 @@
 
 	/* A name that links makes the whole person one target: its link stretches over the portrait and the words, and
 	   under the pointer the name turns to the brand colour and underlines. Nothing else moves. */
+	/* A linked name carries a faint underline at rest, so a phone visitor sees it leads to the person's page. */
 	:where(.team__name, .team__row-name) :global(.team__link) {
 		color: inherit;
-		text-decoration: none;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+		text-underline-offset: 0.18em;
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 	}
 	:where(.team__name, .team__row-name) :global(.team__link::before) {
@@ -354,9 +362,17 @@
 		.team__roster {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* One colleague keeps a column's width, so the row does not stretch to an empty line. */
+		.team__roster:where(.team__roster--one) {
+			grid-template-columns: minmax(0, 28rem);
+		}
 	}
 	@media (min-width: 1024px) {
 		.team__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		/* Three colleagues stand three across, under the three principals, so no half row is left empty. */
+		.team__roster:where(.team__roster--three) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}

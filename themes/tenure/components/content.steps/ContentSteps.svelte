@@ -3,7 +3,8 @@
 	 * A numbered ledger of stages: an ink rule at its head, each stage a serif numeral in the brand colour, a serif
 	 * title and a sentence. No icons: the numbers carry the order. In a row, the stages stand side by side under the
 	 * rule, the numeral above each title; beside the heading (and on phones), they are ruled rows with the numeral in a
-	 * column of its own. One button may follow.
+	 * column of its own. One button may follow. Plain numbering keeps the ruled rows and drops the numerals, for a list
+	 * of things that is not a sequence.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -18,6 +19,7 @@
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_numbering = 'numbered',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -35,12 +37,14 @@
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 	/** A stage's number as the ledger shows it: two figures. The list itself tells a screen reader the order. */
 	const numeral = (index) => String(index + 1).padStart(2, '0');
+	/** Plain is for a list of things (documents, what to bring) rather than a sequence: the same ruled rows, no numerals. */
+	const numbered = $derived(variant_numbering !== 'plain');
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
+	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, `steps--numbering-${variant_numbering}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['steps__inner', so_o?.container]}>
@@ -56,10 +60,10 @@
 		{#if has(steps) || has(actionLabel)}
 			<div class="steps__body">
 				{#if has(steps)}
-					<ol class="steps__list">
+					<svelte:element this={numbered ? 'ol' : 'ul'} class="steps__list">
 						{#each steps as step, index (step.id)}
 							<li class="steps__step">
-								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{numeral(index)}</span>
+								{#if numbered}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{numeral(index)}</span>{/if}
 								<div class="steps__words">
 									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 									{#if has(step.description)}
@@ -68,7 +72,7 @@
 								</div>
 							</li>
 						{/each}
-					</ol>
+					</svelte:element>
 				{/if}
 				{#if has(actionLabel)}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
@@ -198,6 +202,7 @@
 	@media (max-width: 767.98px) {
 		:where(.steps__body) :global(.steps__action) {
 			justify-self: stretch;
+			width: 100%;
 		}
 	}
 
@@ -239,5 +244,9 @@
 		:where(.steps--layout-split) .steps__step {
 			grid-template-columns: 4.5rem minmax(0, 1fr);
 		}
+	}
+	/* Plain: the rows without their numeral column, at every width and in either layout. */
+	.steps__step:where(.steps--numbering-plain .steps__step) {
+		grid-template-columns: minmax(0, 1fr);
 	}
 </style>

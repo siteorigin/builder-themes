@@ -47,6 +47,11 @@
 	/** Rows of the ledger: every entry of Text only, and every entry after the first of Featured first. */
 	const ruled = (index) => variant_layout === 'text' || (variant_layout === 'featured' && index > 0);
 	const pictured = (item, index) => !ruled(index) && has(item.image);
+	/** Titles sit one level below the section's heading, or take its level when the section shows none. */
+	const itemHeading = $derived.by(() => {
+		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
+		return `h${Math.min(has(heading) ? level + 1 : level, 6)}`;
+	});
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 	/** Whether a row has anything for its start column: a topic, a date or an author. */
@@ -80,7 +85,7 @@
 							{#if pictured(item, index)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', ruled(index) && aside(item) && 'posts__body--aside', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+								<svelte:element this={itemHeading} class="posts__title-heading"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
 								{#if dated(item) || authored(item)}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if dated(item)}
@@ -238,6 +243,10 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
+	/* The title's heading adds the outline level and no box: the link inside is what the row lays out. */
+	.posts__title-heading {
+		display: contents;
+	}
 	:where(.posts__body) :global(.posts__title) {
 		max-width: 26em;
 		color: inherit;
@@ -246,7 +255,10 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
+		/* A faint rule at rest, as the people's names have, so the title reads as the way in before any hover. */
+		text-decoration: underline;
 		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
 		text-underline-offset: 0.18em;
 	}
 	@media (prefers-reduced-motion: no-preference) {
@@ -262,7 +274,7 @@
 	@media (hover: hover) {
 		:where(.posts__card:hover) :global(.posts__title) {
 			color: var(--posts-hover);
-			text-decoration: underline;
+			text-decoration-color: currentColor;
 		}
 	}
 	.posts__meta {

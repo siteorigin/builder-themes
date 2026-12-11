@@ -51,14 +51,14 @@ export const TENURE_TOKENS: TokenDef[] = [
   // Text styles. Every serif role is regular weight (400): the bookish, unhurried voice is the theme's. Tracking
   // tightens a little as size grows; the serif needs less than a grotesque would.
   { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.45rem + 2.9vw, 3.5rem)', lineHeight: '1.05', weight: 400, tracking: '-0.015em' } },
-  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.4rem + 3vw, 3.75rem)', lineHeight: '1.05', weight: 400, tracking: '-0.015em' } },
-  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.95rem, 1.5rem + 1.6vw, 2.85rem)', lineHeight: '1.1', weight: 400, tracking: '-0.012em' } },
+  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.1rem, 1.5rem + 2.2vw, 3.25rem)', lineHeight: '1.08', weight: 400, tracking: '-0.015em' } },
+  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(1.7rem, 1.25rem + 1.9vw, 2.85rem)', lineHeight: '1.1', weight: 400, tracking: '-0.012em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.3rem, 1.18rem + 0.4vw, 1.5rem)', lineHeight: '1.25', weight: 400, tracking: '-0.005em' } },
   {
     id: 'text.h4',
     label: 'Heading 4',
     group: 'text',
-    value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 600, tracking: 'inherit', transform: 'inherit' }
+    value: { family: display, size: '1.25rem', lineHeight: '1.3', weight: 400, tracking: '0em', transform: 'none' }
   },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.125rem, 1.06rem + 0.25vw, 1.25rem)', lineHeight: '1.55', weight: 400, tracking: '-0.006em' } },
   // 17px reading text: the audience is mostly 40 to 70.
@@ -67,7 +67,7 @@ export const TENURE_TOKENS: TokenDef[] = [
   { id: 'text.small', label: 'Small', group: 'text', value: { family: body, size: '0.9375rem', lineHeight: '1.5', weight: 400, tracking: '0em' } },
   { id: 'text.eyebrow', label: 'Eyebrow', group: 'text', value: { family: body, size: '0.8125rem', lineHeight: '1.35', weight: 600, tracking: '0.1em', transform: 'uppercase' } },
   // The figure: a serif number over its caption, in the figures strip and the ledgers.
-  { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.25rem, 1.75rem + 1.7vw, 3rem)', lineHeight: '1.05', weight: 400, tracking: '-0.012em' } },
+  { id: 'text.stat', label: 'Statistic', group: 'text', value: { family: display, size: 'clamp(2.75rem, 2rem + 2.6vw, 4rem)', lineHeight: '1', weight: 400, tracking: '-0.02em' } },
   {
     id: 'text.button',
     label: 'Button label',

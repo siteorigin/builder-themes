@@ -21,6 +21,7 @@
 			{ id: 'item-4', title: 'Review', timing: 'At least once a year', description: 'We meet to check the plan still fits, and sooner when something in your life changes.' }
 		],
 		returnLabel = 'Then we begin again, with whatever has changed',
+		note = '',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -74,6 +75,7 @@
 				{/if}
 			</div>
 		{/if}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['cycle__note', so_o?.note]}>{note}</p>{/if}
 		{#if has(actionLabel)}
 			<div class="cycle__actions">
 				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['cycle__action', so_o?.action]}>{actionLabel}</SoLink>
@@ -134,7 +136,6 @@
 	}
 	.cycle__lead {
 		margin-block-start: var(--so-space-md);
-		color: var(--cycle-quiet);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
@@ -191,7 +192,7 @@
 	.cycle__text {
 		margin-block-start: var(--so-space-xs);
 		max-width: 34em;
-		color: var(--cycle-quiet);
+		color: inherit;
 	}
 	.cycle__return {
 		position: relative;
@@ -216,6 +217,15 @@
 	}
 	.cycle__arrow:where(:dir(rtl)) {
 		transform: scaleX(-1);
+	}
+	/* The cycle's qualification: in the ink under a hairline, close under the track, at the reading measure. */
+	.cycle__note {
+		max-width: var(--so-container-reading);
+		margin-block-start: var(--so-space-xl);
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 	}
 	.cycle__actions {
 		margin-block-start: var(--so-space-2xl);

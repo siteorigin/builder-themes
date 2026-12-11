@@ -127,7 +127,7 @@
 						"alt": ""
 					},
 					"name": "Eleanor Harrow",
-					"role": "Founding partner, chartered financial planner",
+					"role": "Founding partner, financial planner",
 					"principal": true,
 					"motto": "I would rather you understood your plan than admired it.",
 					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
@@ -611,6 +611,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Principals and roster"
+				},
+				"roster": {
+					"label": "Roster only"
 				}
 			}
 		}

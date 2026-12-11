@@ -325,6 +325,19 @@
 					"label": "Deep"
 				}
 			}
+		},
+		"narrow": {
+			"label": "On phones",
+			"prop": "variant_narrow",
+			"default": "scroll",
+			"options": {
+				"scroll": {
+					"label": "The table, scrolling sideways"
+				},
+				"rows": {
+					"label": "One ruled entry per row"
+				}
+			}
 		}
 	}
 }

@@ -64,7 +64,6 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
       styles: { fontFamily: tok('font.display'), fontStyle: 'italic', fontSize: '1.375rem', lineHeight: '1.4', color: tok('color.brand') }
     });
     const body = b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' } });
-    const story = b.el('story', 'div', { name: 'Story', styles: { base: { layout: 'stack', gap: tok('space.lg') } } }, [motto, body]);
     const details = put(
       b,
       'block.facts',
@@ -79,7 +78,10 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
       { name: 'Registration' },
       { when: { $entry: 'field.registration' } }
     );
-    const side = b.el('side', 'div', { name: 'Portrait and details', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [portrait, details, registration]);
+    // The person first: the portrait beside their words, with the contact details and registration under the words, so
+    // the column ends level with the picture and a phone reads the person before the paperwork.
+    const story = b.el('story', 'div', { name: 'Story and details', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [motto, body, details, registration]);
+    const side = b.el('side', 'div', { name: 'Portrait', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [portrait]);
     return [
       put(b, 'intro.page', { eyebrow: { $entry: 'field.role' }, heading: { $entry: 'title' }, lead: { $entry: 'field.focus' }, showBreadcrumbs: true }, { name: 'Name' }),
       b.place('layout.split', {}, { slots: { primary: [side], secondary: [story] }, name: 'Portrait and story' }),
@@ -87,7 +89,7 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
         b,
         'team.grid',
         { eyebrow: 'Colleagues', heading: 'Who they work with', lead: '' },
-        { variant: { tone: 'muted' }, name: 'Colleagues' },
+        { variant: { tone: 'muted', layout: 'roster' }, name: 'Colleagues' },
         { listSources: fromCollection('people', { name: 'title', role: 'field.role', bio: 'field.focus', portrait: 'featuredImage', link: 'entryLink' }, { excludeCurrent: true }) }
       ),
       conversation(b, 'Start with a conversation', 'The first meeting is about you, not about products. It carries no charge and no obligation, and we will say plainly whether we can help.')
@@ -218,7 +220,7 @@ export const TENURE_INSIGHTS_INDEX = collectionLayout(
   {
     id: 'tenure-insights-index',
     name: 'Insights index',
-    description: 'The newest article large, then the rest as a ruled list with topic, date and author.',
+    description: 'Every article as a ruled list with topic, date and author, then a way to arrange a first conversation.',
     tags: ['articles', 'insights', 'blog', 'index'],
     target: 'archive',
     kind: 'editorial'
@@ -229,8 +231,9 @@ export const TENURE_INSIGHTS_INDEX = collectionLayout(
       'blog.posts',
       { eyebrow: '', heading: '', lead: '', showExcerpt: true, showDate: true, showAuthor: true, showCategories: true, showReadMore: false },
       { variant: { layout: 'text' }, name: 'Articles' },
-      { listSources: fromCollection('items', { pageLink: 'entryLink', title: 'title', date: 'publishedAt', excerpt: 'excerpt', image: 'cardImage', byline: 'author', category: 'categories' }) }
-    )
+      { listSources: fromCollection('items', { pageLink: 'entryLink', title: 'title', date: 'publishedAt', dateLabel: 'publishedAt', excerpt: 'excerpt', image: 'cardImage', byline: 'author', category: 'categories' }) }
+    ),
+    conversation(b, 'Questions of your own?', 'If something here touches on your situation, tell us and we will talk it through with you before anything is agreed.')
   ]
 );
 

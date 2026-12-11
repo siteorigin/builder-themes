@@ -272,9 +272,30 @@
 		}
 	}
 
+	/* Two pages side by side are two doors, on phones too: each picture a band across its column, the title under it. */
+	:where(.page-list--layout-two-columns) .page-list__card:where(.page-list__card--pictured) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: 'image image' 'title arrow' 'text text';
+		row-gap: var(--so-space-sm);
+	}
+	:where(.page-list--layout-two-columns .page-list__card--pictured) :global(.page-list__image) {
+		aspect-ratio: 3 / 2;
+		margin-block-end: var(--so-space-sm);
+	}
+	:where(.page-list--layout-two-columns) .page-list__text {
+		color: inherit;
+	}
 	@media (min-width: 768px) {
 		:where(.page-list--layout-two-columns) .page-list__cards {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.page-list--layout-two-columns .page-list__card) :global(.page-list__title) {
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
+		:where(.page-list--layout-two-columns) .page-list__arrow {
+			align-self: center;
 		}
 	}
 	/* The index from desktop up: title, description and arrow on one line of the row. */

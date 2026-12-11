@@ -43,10 +43,11 @@ const SURFACES = `:where(
 
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
- * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground.
+ * own styles (which could give it another ground). A Call to action's brand or dark tone colours an inset panel, not
+ * its band, so it is never taken for a neighbour on the same ground; on the soft tone it has no panel, and joins a soft
+ * neighbour like any section.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta:not(.cta--tone-muted))`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -345,13 +346,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-rich--check, .so-rich--bullet { display: grid; gap: 0.65em; }
 .so-rich--check > * + *, .so-rich--bullet > * + * { margin-top: 0; }
 .so-rich--check li { position: relative; padding-inline-start: 1.75em; }
-.so-rich--check li::before {
-  content: ''; position: absolute; inset-inline-start: 0; top: 0.32em; width: 1.05em; height: 1.05em; border-radius: 50%;
-  background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 14%, transparent);
-  -webkit-mask: none;
-}
+/* A bare tick in the mark colour, no disc behind it: Tenure draws no badges. */
+.so-rich--check li::before { content: none; }
 .so-rich--check li::after {
-  content: ''; position: absolute; inset-inline-start: 0.33em; top: 0.52em; width: 0.38em; height: 0.6em;
+  content: ''; position: absolute; inset-inline-start: 0.3em; top: 0.42em; width: 0.38em; height: 0.66em;
   border: solid var(--so-surface-ink, var(--so-color-brand)); border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 .so-rich--bullet li { position: relative; padding-inline-start: 1.25em; }
@@ -461,6 +459,9 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* An archive's title (the Builder's own header, which keeps its own padding below) and the list under it are one block:
+   the list adds no room of its own above. */
+.so-archive + section.so-section:not(${EXPLICIT_SPACING}) { padding-block-start: 0; }
 `;
 
 /**
@@ -473,6 +474,8 @@ const TENURE_CSS = `
 body { font-variant-numeric: proportional-nums; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 14%, var(--so-color-background)); color: var(--so-color-text); }
 .so-btn:where(:not(.so-btn--text)) { min-height: 48px; }
+/* A standalone arrow link is a whole action on a phone: its touch target reaches 44px without changing how it reads. */
+@media (pointer: coarse) { .so-btn--text { padding-block: max(0.2em, calc((2.75rem - 1lh) / 2)); } }
 .so-btn--primary { box-shadow: none; }
 
 .so-filter__pill { border-radius: var(--so-radius-sm); }

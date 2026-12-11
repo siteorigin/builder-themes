@@ -199,8 +199,8 @@
 	.menu__price {
 		grid-column: 2;
 		grid-row: 1;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
+		font-family: var(--so-text-h4-family);
+		font-size: var(--so-text-h4-size);
 		font-weight: var(--so-text-body-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-body-tracking);

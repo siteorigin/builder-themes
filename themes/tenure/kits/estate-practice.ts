@@ -117,15 +117,15 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             heading: 'What brings you here?',
             lead: '',
             items: [
-              { pageLink: collectionLink('services'), title: 'I want to plan ahead', description: 'Wills, lasting powers of attorney and trusts, written so the people you leave know what you wanted.', image: sampleImage('records-room'), group: '' },
-              { pageLink: pageLink('after-a-death'), title: 'Someone has died', description: 'What needs doing in the first days, what can wait, and how we can help the executors.', image: sampleImage('garden-bench'), group: '' }
+              { pageLink: collectionLink('services'), title: 'I want to plan ahead', description: 'Wills, lasting powers of attorney and trusts, written so the people you leave know what you wanted.', image: sampleImage('family-porch'), group: '' },
+              { pageLink: pageLink('after-a-death'), title: 'Someone has died', description: 'What needs doing in the first days, what can wait, and how we can help the executors.', image: sampleImage('coastal-path'), group: '' }
             ]
           },
           { variant: { layout: 'two-columns' } }
         );
         const services = connect(
           b,
-          b.place('features.grid', { eyebrow: 'What we do', heading: 'Four kinds of work, each at a fixed fee', lead: '' }, muted),
+          b.place('features.grid', { eyebrow: 'What we do', heading: 'Four kinds of work, each at a fixed fee', lead: '' }),
           'items',
           'services',
           SERVICE_FIELDS,
@@ -143,7 +143,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'What to bring',
           actionLink: pageLink('documents')
-        });
+        }, muted);
         const people = connect(
           b,
           b.place('team.grid', { eyebrow: 'The practice', heading: 'The people who will help you', lead: 'You will deal with one of us throughout, and meet the others if you need them.' }, muted),
@@ -181,7 +181,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           },
           muted
         );
-        return [hero, figures, doors, services, will, people, fees, begin];
+        // After the two doors, the people: who will help is the practice's next answer.
+        return [hero, figures, doors, people, services, will, fees, begin];
       }),
 
       kitPage({ key: 'after-a-death', title: 'When someone has died', route: '/after-a-death/', description: 'What to do in the first days after a death, what can wait, and how {siteName} helps families settle an estate.' }, (b) => [
@@ -201,7 +202,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: null
           },
-          muted
+          { variant: { tone: 'muted', numbering: 'plain' } }
         ),
         b.place('content.text', {
           eyebrow: 'What can wait',
@@ -265,9 +266,9 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           lead: 'Each at a fixed fee, agreed in writing once we understand the estate.',
           advisedByLabel: 'Led by',
           items: [
-            { title: 'Guidance', description: 'You do the work; we meet when you need us and answer your questions as they come.', advisers: 'Hannah Lowe', linkLabel: '', link: null },
-            { title: 'The grant only', description: 'We value the estate, prepare any tax account and apply for the grant. You do the rest.', advisers: 'Hannah Lowe', linkLabel: '', link: null },
-            { title: 'Full administration', description: 'We do everything from the first letters to the final accounts, and keep you told at every stage.', advisers: 'Catherine Ashby and Hannah Lowe', linkLabel: 'See the fees', link: pageLink('fees') }
+            { title: 'Guidance', description: 'You do the work; we meet when you need us and answer your questions as they come.', advisers: 'Hannah Lowe', advisersLink: collectionLink('people'), linkLabel: '', link: null },
+            { title: 'The grant only', description: 'We value the estate, prepare any tax account and apply for the grant. You do the rest.', advisers: 'Hannah Lowe', advisersLink: collectionLink('people'), linkLabel: '', link: null },
+            { title: 'Full administration', description: 'We do everything from the first letters to the final accounts, and keep you told at every stage.', advisers: 'Catherine Ashby and Hannah Lowe', advisersLink: collectionLink('people'), linkLabel: 'See the fees', link: pageLink('fees') }
           ]
         }),
         b.place(
@@ -312,7 +313,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: null
           },
-          muted
+          { variant: { tone: 'muted', numbering: 'plain' } }
         ),
         b.place('content.steps', {
           eyebrow: 'After a death',
@@ -326,7 +327,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: null
-        }),
+        }, { variant: { numbering: 'plain' } }),
         b.place(
           'block.download',
           {
@@ -515,7 +516,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         entries: [
           person({ name: 'Catherine Ashby', principal: true, slug: 'catherine-ashby', date: '2026-08-03', role: 'Founding principal', focus: 'Wills for families with more than one household, and complex estates', motto: 'A good will is one your family never has to argue about.', areas: 'Wills, Estate administration', email: 'catherine@ashbyestates.example', photo: 'p-catherine-ashby', bio: ['Catherine founded the practice to give people time: time to think about their wishes, and time for families after a death.', 'She writes wills for families where a second marriage, a business or property abroad needs careful thought.'] }),
           person({ name: 'Benedict Oyelaran', principal: true, slug: 'benedict-oyelaran', date: '2026-08-02', role: 'Principal, trusts', focus: 'Trusts for children, grandchildren and vulnerable relatives', motto: 'Every trust should be easy to explain to the person it is for.', areas: 'Trusts, Wills', email: 'benedict@ashbyestates.example', photo: 'p-benedict-oyelaran', bio: ['Benedict sets up and looks after trusts, working closely with clients’ accountants and financial advisers.', 'He is often a trustee himself, alongside family members, for trusts the practice has written.'] }),
-          person({ name: 'Hannah Lowe', principal: true, slug: 'hannah-lowe', date: '2026-08-01', role: 'Principal, estate administration', focus: 'Helping executors settle estates, at whatever level of help they need', motto: '', areas: 'Estate administration, Lasting powers of attorney', email: 'hannah@ashbyestates.example', photo: 'p-hannah-lowe', bio: ['Hannah works with executors from the first weeks after a death to the final accounts.', 'Families say she is good at telling them what is happening, and what does not need to worry them yet.'] })
+          person({ name: 'Hannah Lowe', principal: true, slug: 'hannah-lowe', date: '2026-08-01', role: 'Principal, estate administration', focus: 'Helping executors settle estates, at whatever level of help they need', motto: 'Nobody has to know how to do this before they start.', areas: 'Estate administration, Lasting powers of attorney', email: 'hannah@ashbyestates.example', photo: 'p-hannah-lowe', bio: ['Hannah works with executors from the first weeks after a death to the final accounts.', 'She writes to the family at each stage to say what has happened, what comes next, and what does not need to worry them yet.'] })
         ]
       }
     ]

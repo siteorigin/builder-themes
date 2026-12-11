@@ -114,10 +114,10 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           lead: 'Most people buy cover once and forget it. The right cover changes as life does.',
           advisedByLabel: 'Talk to',
           items: [
-            { title: 'Starting a family', description: 'If one income stopped, would the household manage? Life cover and income protection, sized to the years the children depend on you.', advisers: 'Joanna Wright', linkLabel: '', link: null },
-            { title: 'Buying a home', description: 'Cover that would clear or keep paying the mortgage, written so the money goes where it is needed quickly.', advisers: 'Joanna Wright', linkLabel: '', link: null },
-            { title: 'Running a business', description: 'What happens to the business if a key person or an owner dies or is seriously ill.', advisers: 'Luis Ortega', linkLabel: 'Business protection', link: pageLink('business-protection') },
-            { title: 'Later life', description: 'Looking again at old policies: what is still needed, what can stop, and how cover fits your will.', advisers: 'Kwame Mensah', linkLabel: '', link: null }
+            { title: 'Starting a family', description: 'If one income stopped, would the household manage? Life cover and income protection, sized to the years the children depend on you.', advisers: 'Joanna Wright', advisersLink: collectionLink('people'), linkLabel: '', link: null },
+            { title: 'Buying a home', description: 'Cover that would clear or keep paying the mortgage, written so the money goes where it is needed quickly.', advisers: 'Joanna Wright', advisersLink: collectionLink('people'), linkLabel: '', link: null },
+            { title: 'Running a business', description: 'What happens to the business if a key person or an owner dies or is seriously ill.', advisers: 'Luis Ortega', advisersLink: collectionLink('people'), linkLabel: 'Business protection', link: pageLink('business-protection') },
+            { title: 'Later life', description: 'Looking again at old policies: what is still needed, what can stop, and how cover fits your will.', advisers: 'Kwame Mensah', advisersLink: collectionLink('people'), linkLabel: '', link: null }
           ]
         });
         const claims = b.place(
@@ -140,7 +140,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         );
         const cover = connect(
           b,
-          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '' }),
+          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '' }, { variant: { layout: 'default' } }),
           'items',
           'cover',
           SERVICE_FIELDS,
@@ -184,7 +184,8 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           },
           muted
         );
-        return [hero, figures, stages, claims, cover, people, broker, begin];
+        // The brokers named in the life stages come next, so the visitor meets them before the detail.
+        return [hero, figures, stages, people, cover, claims, broker, begin];
       }),
 
       kitPage({ key: 'business-protection', title: 'Business protection', route: '/business-protection/', description: 'Key person cover and shareholder protection, explained separately: what each protects, who owns it and who it pays.' }, (b) => [
@@ -242,7 +243,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             ),
             note: 'General information, not advice. The right arrangement depends on your business, its ownership and its tax position.'
           },
-          muted
+          { variant: { tone: 'muted', narrow: 'rows' } }
         ),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -258,14 +259,8 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'claims', title: 'When you claim', route: '/claims/', description: 'What happens when you claim through {siteName}: who does what, the documents usually needed, and reviewing your cover afterwards.' }, (b) => {
-        const notice = b.place('block.disclosure', {
-          label: 'Who decides a claim',
-          text: 'The insurer decides every claim under the terms of the policy. We help you make the claim and follow it up, but we cannot promise the outcome.',
-          linkLabel: '',
-          link: null
-        });
         return [
-          b.place('intro.page', { eyebrow: 'When you claim', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.' }),
+          b.place('intro.page', { eyebrow: 'When you claim', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.', actionLabel: `Call ${PHONE}`, actionLink: tel }),
           b.place(
             'content.cycle',
             {
@@ -280,6 +275,8 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
                 { title: 'Review', timing: 'After it is settled', description: 'We look at the cover you still have, which may need to change.' }
               ],
               returnLabel: 'Then we review your cover, so it fits the life after the claim',
+              // Who decides belongs to the whole process, so it sits under the track rather than in a band of its own.
+              note: 'The insurer decides every claim under the terms of the policy. We help you make the claim and follow it up, but we cannot promise the outcome.',
               actionLabel: '',
               actionLink: null
             },
@@ -297,7 +294,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             ],
             actionLabel: '',
             actionLink: null
-          }),
+          }, { variant: { numbering: 'plain' } }),
           b.place(
             'faq.list',
             {
@@ -312,7 +309,6 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             },
             muted
           ),
-          b.place('layout.section', {}, { variant: { spacing: 'compact', width: 'reading' }, slots: { content: [notice] }, name: 'Notice' }),
           b.place('cta.banner', { ...review('Need to make a claim?', 'Call your broker, or the office if you are not sure who that is. You do not need any papers to hand to begin.'), primaryLabel: `Call ${PHONE}`, primaryLink: tel }, muted)
         ];
       }),
@@ -357,7 +353,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               ]
             ),
             note: ''
-          }),
+          }, { variant: { narrow: 'rows' } }),
           b.place(
             'faq.list',
             {
@@ -472,8 +468,8 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         inMenu: true,
         entries: [
           person({ name: 'Kwame Mensah', principal: true, slug: 'kwame-mensah', date: '2026-08-03', role: 'Principal broker', focus: 'Family protection and reviews of cover in later life', motto: 'The best time to read a policy is before you need it.', areas: 'Life cover, Critical illness, Later life', email: 'kwame@fairwater.example', photo: 'p-kwame-mensah', bio: ['Kwame founded the brokerage to give families someone to call when they need their cover most, not only when they buy it.', 'He reviews old policies with people approaching retirement, and leads the firm’s claims support.'] }),
-          person({ name: 'Joanna Wright', principal: true, slug: 'joanna-wright', date: '2026-08-02', role: 'Principal, family protection', focus: 'Young families, new homes and the self-employed', motto: 'Start with what would happen if your income stopped.', areas: 'Life cover, Income protection, Families', email: 'joanna@fairwater.example', photo: 'p-joanna-wright', bio: ['Joanna works with couples and young families, often when a new home or a first child has made the question of cover feel real.', 'She is known for reading employers’ benefits first, so clients pay only for the cover they lack.'] }),
-          person({ name: 'Luis Ortega', principal: true, slug: 'luis-ortega', date: '2026-08-01', role: 'Principal, business protection', focus: 'Key person and shareholder protection for owner-managed businesses', motto: '', areas: 'Business protection, Claims', email: 'luis@fairwater.example', photo: 'p-luis-ortega', bio: ['Luis advises owners and directors on protecting the business from the loss of a key person or an owner.', 'He works alongside clients’ accountants and solicitors, so the policies and the agreements behind them fit together.'] })
+          person({ name: 'Joanna Wright', principal: true, slug: 'joanna-wright', date: '2026-08-02', role: 'Principal, family protection', focus: 'Young families, new homes and the self-employed', motto: 'Start with what would happen if your income stopped.', areas: 'Life cover, Income protection, Families', email: 'joanna@fairwater.example', photo: 'p-joanna-wright', bio: ['Joanna works with couples and young families, often when a new home or a first child has made the question of cover feel real.', 'She reads what an employer already provides first, so clients pay only for the cover they lack.'] }),
+          person({ name: 'Luis Ortega', principal: true, slug: 'luis-ortega', date: '2026-08-01', role: 'Principal, business protection', focus: 'Key person and shareholder protection for owner-managed businesses', motto: 'Plan for the day the business has to carry on without you.', areas: 'Business protection, Claims', email: 'luis@fairwater.example', photo: 'p-luis-ortega', bio: ['Luis advises owners and directors on protecting the business from the loss of a key person or an owner.', 'He works alongside clients’ accountants and solicitors, so the policies and the agreements behind them fit together.'] })
         ]
       }
     ]

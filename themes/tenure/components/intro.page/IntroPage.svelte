@@ -7,6 +7,7 @@
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
@@ -15,6 +16,8 @@
 		headingLevel = 'h1',
 		lead = 'What we do in the first months, what it costs, and how we stay in touch for the years after.',
 		showBreadcrumbs = true,
+		actionLabel = '',
+		actionLink = null,
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -28,7 +31,7 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead));
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -62,6 +65,7 @@
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(actionLabel)}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
 			</div>
 		{/if}
 	</div>
@@ -72,7 +76,8 @@
 	.intro {
 		display: grid;
 		align-content: center;
-		padding-block: var(--so-space-3xl);
+		/* A page's title needs less air on a phone, where 72px above it is a fifth of the first screen. */
+		padding-block: clamp(var(--so-space-2xl), 1.5rem + 3vw, var(--so-space-3xl));
 	}
 	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
 	:where(.intro) {
@@ -173,6 +178,14 @@
 		font-weight: var(--so-text-h1-weight);
 		line-height: var(--so-text-h1-line-height);
 		letter-spacing: var(--so-text-h1-tracking);
+	}
+	:where(.intro__inner) :global(.intro__action) {
+		margin-block-start: var(--so-space-xl);
+	}
+	@media (max-width: 767.98px) {
+		:where(.intro__inner) :global(.intro__action) {
+			width: 100%;
+		}
 	}
 	.intro__lead {
 		max-width: 34em;
