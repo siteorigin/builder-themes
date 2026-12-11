@@ -82,7 +82,11 @@
 					"id": "item-6",
 					"text": "Sixth point worth checking off"
 				}
-			]
+			],
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A community hall with folding tables, chairs and a tea urn, set up for a session"
+			}
 		}
 	},
 	"one-item": {
@@ -137,6 +141,10 @@
 			"link": {
 				"type": "url",
 				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": "@media:charity-hall",
+				"alt": "A community hall with folding tables, chairs and a tea urn, set up for a session"
 			}
 		}
 	},
@@ -171,6 +179,10 @@
 			"actionLink": {
 				"type": "url",
 				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "A raised bed of young lettuces and kale with a watering can and a trowel"
 			}
 		},
 		"variants": {
@@ -215,6 +227,10 @@
 			"link": {
 				"type": "url",
 				"target": "https://example.com/link"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "A long table in a community hall set with soup, bread and jugs of water"
 			}
 		},
 		"variants": {
@@ -223,7 +239,7 @@
 	},
 	"widest-picture": {
 		"props": {
-			"heading": "Copy and points only",
+			"heading": "Copy and points beside the widest picture",
 			"body": [
 				{
 					"type": "p",
@@ -234,7 +250,11 @@
 					]
 				}
 			],
-			"points": []
+			"points": [],
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a wooden crate of vegetables across a folding table"
+			}
 		},
 		"overrides": {
 			"container": {

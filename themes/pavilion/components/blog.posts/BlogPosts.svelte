@@ -78,10 +78,18 @@
 		} catch {
 			// An unknown language tag: the month's number stands in for its letters.
 		}
-		return { month: letters, day: String(day), past: item.date.slice(0, 10) < today };
+		return { month: letters, day: String(day), past: today !== '' && item.date.slice(0, 10) < today };
 	};
-	/** Today, as the page is built: a date before it is past, and its chip loses the lime (the date stays written out). */
-	const today = new Date().toISOString().slice(0, 10);
+	/**
+	 * The visitor's own date, once the page runs: a date before it is past, and its chip loses the lime (the date stays
+	 * written out). Unknown ('') while the page is built and as its scripts take it over, so both draw the same chips.
+	 */
+	let today = $state('');
+	$effect(() => {
+		const now = new Date();
+		const pad = (n) => String(n).padStart(2, '0');
+		today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+	});
 	const initialOf = (item) => [...String(item.title ?? '').trim()][0] ?? '';
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));

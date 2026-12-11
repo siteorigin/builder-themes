@@ -345,7 +345,10 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "List"
+			"label": "List",
+			"styleControls": [
+				"marginBlockStart"
+			]
 		},
 		"card": {
 			"nodeId": "card",

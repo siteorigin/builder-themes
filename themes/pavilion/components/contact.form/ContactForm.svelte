@@ -467,7 +467,7 @@
 		</div>
 		<div class="so-form__panel so-surface">
 			<!-- Why the form cannot send yet, said first, so nobody fills it in before reading it. -->
-			{#if !ready}<p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p>{/if}
+			{#if !ready}<div class="so-form__messages"><p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p></div>{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"

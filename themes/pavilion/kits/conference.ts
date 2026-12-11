@@ -622,7 +622,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             excerpt: 'How to build partnerships with local organisations that help fund and fill a shared space.',
             body: [
               'Elena explains how a cooperative builds partnerships that bring in both funding and regular users, and what both sides expect from each other.',
-              'It is the last session of the programme; the forum’s hours run to 16:30 that day.'
+              'It is the last session of the programme; the forum closes when it ends, at 15:30.'
             ]
           })
         ]

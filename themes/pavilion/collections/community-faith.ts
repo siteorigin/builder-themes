@@ -193,10 +193,12 @@ export const EVENTS_LAYOUT = collectionLayout(
   (b) => {
     const upcoming = eventRow(b, '', 'h2');
     const past = eventRow(b, 'past-', 'h3');
-    const PAST = { collectionId: 'events', where: [{ field: 'field.past', op: 'eq', value: true }] };
+    // Past by its date, so an event nobody has marked over still reaches this list once its day has gone.
+    const PAST = { collectionId: 'events', where: [{ field: 'field.starts', op: 'lt', value: 'today' }] };
     const recentInner = b.el('past', 'section', { name: 'Past events', styles: { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
       b.el('past-width', 'div', { name: 'Past events width', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', layout: 'stack', gap: tok('space.md') } } }, [
-        b.text('past-heading', 'h2', 'Recent events', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+        // Every kind: a category's archive draws this layout too, and a list cannot ask which category it is on.
+        b.text('past-heading', 'h2', 'Recent events of every kind', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
         agendaPanel(b, {
           prefix: 'past-',
           name: 'Recent events',

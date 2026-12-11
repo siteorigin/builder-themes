@@ -374,7 +374,8 @@
 		}
 	}
 	@container team (min-width: 944px) {
-		.team__grid--directory {
+		/* Four rows of a directory stay two by two, not three and one. */
+		.team__grid--directory:where(:not(.team__grid--four)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}

@@ -123,7 +123,7 @@ const PROGRAMMES: KitCollection = {
         audience: 'Neighbours of every age and experience',
         location: 'The community garden behind Millbrook Community Hall',
         participation: 'drop-in',
-        participationLabel: 'Ask before you come',
+        participationLabel: 'Ask us a question',
         participationLink: pageLink('contact'),
         activities: texts('Sowing and planting', 'Weeding and watering', 'Composting', 'Sharing out the harvest'),
         practical: rows(

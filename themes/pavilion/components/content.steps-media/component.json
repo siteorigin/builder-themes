@@ -306,7 +306,12 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "Steps"
+			"label": "Steps",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			]
 		},
 		"step": {
 			"nodeId": "step",

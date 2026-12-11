@@ -210,7 +210,10 @@
 		},
 		"galleryColumn": {
 			"nodeId": "galleryColumn",
-			"label": "Gallery column"
+			"label": "Gallery column",
+			"styleControls": [
+				"marginBlockStart"
+			]
 		},
 		"details": {
 			"nodeId": "details",
