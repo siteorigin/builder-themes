@@ -241,7 +241,7 @@
 		:where(.product-details--layout-split .product-details__columns) > .product-details__head,
 		:where(.product-details--layout-split .product-details__columns) > .product-details__column--details {
 			grid-column: calc(var(--product-split) + 1) / -1;
-			padding-inline-start: var(--so-space-2xl);
+			padding-inline-start: var(--so-space-lg);
 		}
 		:where(.product-details--layout-split .product-details__columns) > .product-details__head {
 			grid-row: 1;
@@ -255,6 +255,14 @@
 		}
 		:where(.product-details--layout-split .product-details__columns) > .product-details__column--details {
 			grid-row: 2;
+		}
+	}
+	/* On a tablet the details keep a large gap from the gallery, so the quantity and the button share a row; wide,
+	   the gap grows with the page. */
+	@media (min-width: 1024px) {
+		:where(.product-details--layout-split .product-details__columns) > .product-details__head,
+		:where(.product-details--layout-split .product-details__columns) > .product-details__column--details {
+			padding-inline-start: var(--so-space-2xl);
 		}
 	}
 

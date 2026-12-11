@@ -223,7 +223,9 @@
 		flex-direction: column;
 		align-items: start;
 	}
+	/* As wide as its copy at most: the copy's 30em, in the body text's size. */
 	.tabs__title {
+		max-width: calc(30 * var(--so-text-body-size));
 		margin-block-end: var(--so-space-md);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);

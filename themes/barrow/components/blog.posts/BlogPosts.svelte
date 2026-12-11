@@ -127,7 +127,10 @@
 </section>
 
 <style>
+	/* Every layout's hairlines are one rule: the theme's border on a light ground, a faint line of the text colour on a
+	   dark one. */
 	.posts {
+		--posts-rule: var(--so-color-border);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -139,6 +142,7 @@
 		background: var(--so-color-surface-alt);
 	}
 	.posts:where(.posts--tone-inverse) {
+		--posts-rule: color-mix(in srgb, currentColor 24%, transparent);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -203,7 +207,7 @@
 	}
 	:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating, .posts--layout-text) .posts__item:where(:not(:first-child)) {
 		padding-block-start: var(--so-space-xl);
-		border-block-start: var(--so-border-default);
+		border-block-start: 1px solid var(--posts-rule);
 	}
 
 	.posts__card {
@@ -266,7 +270,7 @@
 	:where(.posts--layout-masonry) .posts__card {
 		height: 100%;
 		padding: var(--so-space-md);
-		border: var(--so-border-default);
+		border: 1px solid var(--posts-rule);
 		border-radius: var(--so-radius-lg);
 	}
 	/* Featured first: the newest entry large across every column, its picture beside its text where there is room. */
@@ -415,13 +419,9 @@
 	 */
 	@container posts (max-width: 943.98px) {
 		:where(.posts--layout-grid) .posts__list {
-			--posts-rule: var(--so-color-border);
 			grid-template-columns: minmax(0, 1fr);
 			gap: 0;
 			border-block: 1px solid var(--posts-rule);
-		}
-		:where(.posts--tone-inverse.posts--layout-grid) .posts__list {
-			--posts-rule: color-mix(in srgb, currentColor 24%, transparent);
 		}
 		:where(.posts--layout-grid) .posts__item:where(:not(:first-child)) {
 			border-block-start: 1px solid var(--posts-rule);

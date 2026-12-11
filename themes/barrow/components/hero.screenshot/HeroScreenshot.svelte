@@ -46,6 +46,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		!has(image) && 'hero--no-picture',
 		so_o?.root,
 		className
 	]}
@@ -398,5 +399,15 @@
 		.hero__copy:where(:only-child) {
 			grid-column: 1 / -1;
 		}
+	}
+
+	/* No picture yet: in the editor the window stays, to be filled; on the published site the band is the introduction
+	   alone, its heading and copy at their own measures, and no empty window. */
+	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__figure {
+		display: none;
+	}
+	/* With neither an introduction nor a picture there is nothing to show, so the published page has no empty band. */
+	:global(:where(html:not([data-so-editing]))) .hero:where(.hero--no-picture:not(:has(.hero__intro))) {
+		display: none;
 	}
 </style>

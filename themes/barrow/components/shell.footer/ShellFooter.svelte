@@ -472,6 +472,24 @@
 			min-width: 16rem;
 		}
 	}
+	/* Under a finger on a desktop-wide screen (a tablet held across) each link is a full touch target too, the targets
+	   touching as they do below desktop; under a mouse the desktop rows stay as they are. */
+	@media (min-width: 1024px) and (pointer: coarse) {
+		:where(.footer__top, .footer__bottom) :global(.footer__link) {
+			display: flex;
+			align-items: center;
+			min-width: 44px;
+			min-height: 44px;
+		}
+		:where(.footer__legal, .footer--layout-minimal .footer__list) :global(.footer__link) {
+			justify-content: center;
+		}
+		:where(.footer--layout-default) .footer__list,
+		.footer__legal,
+		:where(.footer--layout-minimal) .footer__list {
+			row-gap: 0;
+		}
+	}
 
 	@media (hover: hover) {
 		:where(.footer__social-item) :global(.footer__social-link:where(:hover)) {

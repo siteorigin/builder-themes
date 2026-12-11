@@ -28,6 +28,7 @@
 
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasPictures = $derived(steps.some((step) => has(step.image)));
 
 	/** The step the visitor chose; until then (or once it is removed) the first is open. */
 	let chosen = $state(null);
@@ -64,7 +65,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, so_o?.root, className]}
+	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, !hasPictures && 'tour--no-picture', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['tour__inner', so_o?.container]}>
@@ -337,5 +338,15 @@
 		.tour__layout {
 			grid-template-columns: minmax(0, 1fr);
 		}
+	}
+
+	/* On the published site steps with no pictures at all are their words alone, in a reading column at the start edge,
+	   rather than an empty stage; in the editor the stage stays, to take them. */
+	:global(:where(html:not([data-so-editing]))) :where(.tour--no-picture) .tour__stage,
+	:global(:where(html:not([data-so-editing]))) :where(.tour--no-picture) .tour__inline {
+		display: none;
+	}
+	:global(:where(html:not([data-so-editing]))) :where(.tour--no-picture) .tour__steps {
+		max-width: var(--so-container-reading);
 	}
 </style>

@@ -58,7 +58,7 @@
 			</div>
 		{/if}
 		<ul class={['bento__grid', so_o?.grid]}>
-			<li class={['bento__featured', so_o?.featured]}>
+			<li class={['bento__featured', !has(featured?.image) && 'bento__featured--no-picture', so_o?.featured]}>
 				<div class={['bento__body', so_o?.featuredBody]}>
 					<svelte:element this={itemHeading} class="bento__title">{featured?.title}</svelte:element>
 					{#if has(featured?.description)}<p class="bento__text bento__text--featured">{@render prose(featured.description)}</p>{/if}
@@ -265,6 +265,20 @@
 			flex: 1 1 0;
 			min-height: 280px;
 			aspect-ratio: auto;
+		}
+	}
+
+	/* On the published site a featured card with no picture is its words alone, one row tall from desktop, rather than
+	   an empty picture; in the editor the picture stays, to take one. A smaller card has a picture only when given one. */
+	:global(:where(html:not([data-so-editing]))) :where(.bento__featured--no-picture) :global(.bento__featured-image) {
+		display: none;
+	}
+	@media (min-width: 1024px) {
+		:global(:where(html:not([data-so-editing]))) .bento__featured:where(.bento__featured--no-picture) {
+			grid-row: auto;
+		}
+		:global(:where(html:not([data-so-editing]))) :where(.bento--layout-featured-end) .bento__featured:where(.bento__featured--no-picture) {
+			grid-row: 1;
 		}
 	}
 </style>

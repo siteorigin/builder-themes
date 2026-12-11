@@ -59,6 +59,23 @@
 	const narrowed = $derived(filtered && grid.view.filters.length > 0);
 	const settled = $derived(filtered && grid.status === 'ready' && !grid.unreached);
 	const count = $derived(grid.products.length);
+	// A small collection: two or three products in all take the columns of three from 1100 px, so the last of four is
+	// not left empty. The size is the whole collection's, from its availability counts (in stock and out of stock
+	// together, which filtering and loading leave as they are), else what it shows unfiltered, so filtering never
+	// changes the columns, even on a page opened with a filter already set, and the cards in view keep their size.
+	const whole = $derived.by(() => {
+		const availability = grid.filters?.find((f) => f?.id === 'filter.v.availability');
+		const counted = availability?.values?.reduce((n, v) => n + (v.count ?? 0), 0) ?? 0;
+		if (counted) return counted;
+		if (narrowed || grid.status !== 'ready') return 0;
+		return grid.hasMore ? Infinity : count;
+	});
+	const few = $derived(!preview && (whole === 2 || whole === 3));
+	// A settled list with nothing more to load: a product left alone on its last row (the third of three in two
+	// columns, the fifth of five in four) lies across the row instead, as a single product always does. Which one is
+	// alone depends on the columns at that width, so each count of columns marks its own, and the styles pick one.
+	const complete = $derived(!preview && grid.status === 'ready' && !grid.hasMore && count > 1);
+	const alone = (i, across) => complete && i === count - 1 && count % across === 1;
 	const summary = $derived(!settled ? '' : count === 0 ? (narrowed ? emptyMessage || text().browseNone : '') : count === 1 && !grid.hasMore ? text().browseOne : fill(text().browseMany, { count: grid.hasMore ? `${count}+` : count }));
 	let body;
 	/** Clear all through the filters' own button, which also forgets a price range it refused. */
@@ -100,9 +117,9 @@
 				{/if}
 				<ShopNote status={grid.status} empty={!grid.products.length && !narrowed} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if grid.products.length}
-					<ul class={['product-grid__grid', preview && 'product-grid__grid--full-rows', so_o?.grid]} aria-busy={grid.status === 'loading'}>
-						{#each grid.products as product (product.id)}
-							<li class="product-grid__item"><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>
+					<ul class={['product-grid__grid', preview && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+						{#each grid.products as product, i (product.id)}
+							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4']}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>
 						{/each}
 					</ul>
 				{/if}
@@ -124,6 +141,11 @@
 		color: var(--so-color-text);
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
+	}
+	/* A listing with no heading of its own follows the band that titles it: the toolbar starts close under that band's
+	   edge, so the first row of products is not a section's padding further down. */
+	.product-grid:where(:not(:has(.product-grid__head)):has(.product-grid__body--filtered)) {
+		padding-block-start: var(--so-space-xl);
 	}
 	.product-grid:where(.product-grid--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -237,6 +259,40 @@
 		}
 		:where(.product-grid--layout-two-columns) .product-grid__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* Two or three products in all: the columns of three, as a preview of three takes. */
+		:where(.product-grid--layout-default) .product-grid__grid:where(.product-grid__grid--few) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+	/* A product alone on its row lies across it, on the grid's own columns: its picture keeps a card's width in the
+	   first, its name and price take the rest (the shop skin draws the card), rather than one card beside empty ones.
+	   A single product does at every width; the last of a list where the columns at that width leave it alone. The
+	   shop skin in base.css.ts repeats these conditions for the card itself. */
+	.product-grid__item:where(:only-child) {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: subgrid;
+	}
+	@media (max-width: 767.98px) {
+		.product-grid__item:where(.product-grid__item--alone-2) {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: subgrid;
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1099.98px) {
+		.product-grid__item:where(:is(.product-grid--layout-default, .product-grid--layout-three-columns) .product-grid__item--alone-3, .product-grid--layout-two-columns .product-grid__item--alone-2) {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: subgrid;
+		}
+	}
+	@media (min-width: 1100px) {
+		.product-grid__item:where(.product-grid--layout-default .product-grid__grid:not(.product-grid__grid--few) > .product-grid__item--alone-4, .product-grid--layout-default .product-grid__grid--few > .product-grid__item--alone-3, .product-grid--layout-three-columns .product-grid__item--alone-3, .product-grid--layout-two-columns .product-grid__item--alone-2) {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: subgrid;
 		}
 	}
 	.product-grid__main {

@@ -355,7 +355,7 @@
 		   third alone under them. */
 		.collection-grid__grid:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child)) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			column-gap: var(--so-space-md);
+			column-gap: var(--so-space-lg);
 		}
 		/* In those narrower columns the arrow follows the name, as it does from 1100 px, rather than keeping a slot. */
 		.collection-grid__title:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child) *) {
@@ -369,6 +369,16 @@
 		}
 		.collection-grid__card:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child) > :nth-child(3)) {
 			border-block-start: 0;
+		}
+	}
+	/* Those three columns are narrow on a tablet: each picture sits above its name, so the name and description keep
+	   the column's whole width instead of wrapping a word at a time beside the picture. */
+	@media (min-width: 768px) and (max-width: 1099.98px) {
+		.collection-grid__card:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child) > *) {
+			flex-direction: column;
+		}
+		.collection-grid__text:where(.collection-grid__grid--columns-3:has(> :nth-child(3):last-child) *) {
+			min-height: 0;
 		}
 	}
 	@media (min-width: 1100px) {
@@ -410,6 +420,7 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
+		min-width: 44px;
 		color: var(--so-color-muted);
 		font-size: var(--so-text-body-size);
 		font-weight: 500;

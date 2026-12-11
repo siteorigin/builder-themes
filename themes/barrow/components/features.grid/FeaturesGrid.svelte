@@ -281,10 +281,14 @@
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
-	/* A single card is the whole panel, at any column count, rather than one cell beside empty ones. */
+	/* A single card is the whole panel, at any column count, rather than one cell beside empty ones; boxed, the panel
+	   keeps the reading width, so its words are not a short line at the start of a wide empty box. */
 	@media (min-width: 768px) {
 		.features__grid:where(:has(> :only-child)) {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.features__grid:where(:has(> :only-child)):where(:not(.features--layout-routes *)) {
+			max-width: var(--so-container-reading);
 		}
 	}
 
@@ -292,6 +296,10 @@
 	   gutter between columns: one column on a phone, two from 768 px (the last of an odd number across both), and up to
 	   three from desktop. A card with a link is one target, its link stretched over the card, answering hover and press
 	   on its title and a keyboard focus on the whole card. */
+	/* The routes are an index like the category directory: the heading sits close over its rule. */
+	.features__inner:where(.features--layout-routes *) {
+		gap: var(--so-space-lg);
+	}
 	.features__grid:where(.features--layout-routes *) {
 		--features-rule: var(--so-color-border);
 		overflow: visible;

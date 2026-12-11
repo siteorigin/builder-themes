@@ -138,6 +138,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
 	}
 	:where(.pricing--tone-inverse) .pricing__lead {
@@ -290,6 +291,10 @@
 		}
 		.pricing__grid {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		}
+		/* A single plan is a card's width at the start edge, not the whole container's. */
+		.pricing__grid:where(:has(> :only-child)) {
+			grid-template-columns: minmax(0, 26rem);
 		}
 		.pricing__plan {
 			grid-row: span 4;

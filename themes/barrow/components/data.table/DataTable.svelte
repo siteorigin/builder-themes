@@ -101,7 +101,7 @@
 	.so-table__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-md);
+		gap: var(--so-space-xs);
 		max-width: 760px;
 	}
 	.so-table__eyebrow {
@@ -125,9 +125,20 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.so-table__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 620px;
+		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
+	}
+	@media (min-width: 1024px) {
+		.so-table__lead {
+			margin-block-start: var(--so-space-md);
+		}
 	}
 	:where(.so-table--tone-inverse) .so-table__lead {
 		color: var(--so-color-on-inverse);

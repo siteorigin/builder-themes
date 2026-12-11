@@ -502,6 +502,26 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card.shop-card.shop-card:where(ul:not(:has(img.shop-card__image)) *) { padding-block-start: var(--so-space-sm); border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
 .shop-card__badge.shop-card__badge.shop-card__badge.shop-card__badge:where(ul:not(:has(img.shop-card__image)) *) { inset-block: var(--so-space-sm) auto; inset-inline: 0 auto; }
 .shop-card:has(.shop-card__link:focus-visible):where(ul:not(:has(img.shop-card__image)) *) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+/* A product alone on its row (one result, or the last of a list whose columns at that width leave it alone; the
+   product grid marks which, and these conditions repeat its own): the list item spans the row on the grid's columns,
+   and the card follows them (column-gap normal takes the grid's gap), its picture one column wide and its name and
+   price across the rest, so it reads as found rather than as the start of an empty grid. Without a picture the card
+   spans the row as a ruled row. */
+.shop-card.shop-card.shop-card:where(:is(li.product-grid__item, .shop-search__grid > li):only-child > *) { grid-column: 1 / -1; }
+.shop-card.shop-card.shop-card:where(:is(li.product-grid__item, .shop-search__grid > li):only-child > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
+@media (max-width: 767.98px) {
+  .shop-card.shop-card.shop-card:where(.product-grid__item--alone-2 > *) { grid-column: 1 / -1; }
+  .shop-card.shop-card.shop-card:where(.product-grid__item--alone-2 > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
+}
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  .shop-card.shop-card.shop-card:where(:is(.product-grid--layout-default, .product-grid--layout-three-columns) .product-grid__item--alone-3 > *, .product-grid--layout-two-columns .product-grid__item--alone-2 > *) { grid-column: 1 / -1; }
+  .shop-card.shop-card.shop-card:where(:is(.product-grid--layout-default, .product-grid--layout-three-columns) .product-grid__item--alone-3 > *, .product-grid--layout-two-columns .product-grid__item--alone-2 > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
+}
+@media (min-width: 1100px) {
+  .shop-card.shop-card.shop-card:where(.product-grid--layout-default .product-grid__grid:not(.product-grid__grid--few) > .product-grid__item--alone-4 > *, .product-grid--layout-default .product-grid__grid--few > .product-grid__item--alone-3 > *, .product-grid--layout-three-columns .product-grid__item--alone-3 > *, .product-grid--layout-two-columns .product-grid__item--alone-2 > *) { grid-column: 1 / -1; }
+  .shop-card.shop-card.shop-card:where(.product-grid--layout-default .product-grid__grid:not(.product-grid__grid--few) > .product-grid__item--alone-4 > *, .product-grid--layout-default .product-grid__grid--few > .product-grid__item--alone-3 > *, .product-grid--layout-three-columns .product-grid__item--alone-3 > *, .product-grid--layout-two-columns .product-grid__item--alone-2 > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
+}
+.shop-card__body.shop-card__body.shop-card__body:where(li > .shop-card > *) { grid-column: 2 / -1; }
 .shop-card__vendor.shop-card__vendor.shop-card__vendor { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
 .shop-card__status.shop-card__status.shop-card__status { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-size: var(--so-text-small-size); }
 /* A card's price a step above its name, in the theme's price style. */
@@ -534,7 +554,9 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 
 /* The purchase row: the quantity beside one full-width action. The stock line is stated in the text's own ink, since it
    is part of the decision. */
-.shop-buy__button.shop-buy__button.shop-buy__button { min-height: 48px; }
+/* The button grows from 9rem, so beside the quantity it shares a row in any column a phone's width or wider, and
+   still drops under it where the column is narrower or its label long. */
+.shop-buy__button.shop-buy__button.shop-buy__button { min-height: 48px; flex-basis: 9rem; }
 .shop-buy__quantity.shop-buy__quantity.shop-buy__quantity { border-radius: var(--so-radius-sm); border-color: var(--so-surface-ink-secondary-edge, var(--so-color-muted)); }
 .shop-buy__quantity.shop-buy__quantity.shop-buy__quantity button { font-size: 1.125rem; }
 .shop-buy__quantity.shop-buy__quantity.shop-buy__quantity button:disabled { opacity: 0.55; color: inherit; }
@@ -561,6 +583,12 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 @media (min-width: 768px) { .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails { contain-intrinsic-size: 64px 0; } }
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 48px; height: 60px; border-color: var(--so-color-border); border-radius: var(--so-radius-sm); }
 @media (min-width: 768px) { .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail { width: 64px; height: 80px; } }
+/* On a tablet the gallery has half the page: a rail beside it would leave the picture smaller than a phone's, so the
+   picture takes the column's whole width and the thumbnails run in a row under it. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside { flex-direction: column; align-items: stretch; }
+  .shop-gallery--beside.shop-gallery--beside.shop-gallery--beside .shop-gallery__thumbnails { flex-direction: row; flex-wrap: wrap; align-self: auto; contain: none; overflow: visible; }
+}
 /* The chosen thumbnail is edged in ink inside its frame, over the picture; keyboard focus is a ring outside it, so a
    chosen thumbnail that has focus shows both. */
 .shop-gallery__thumbnail.shop-gallery__thumbnail.shop-gallery__thumbnail[aria-pressed='true'] { outline: 2px solid var(--so-surface-ink, var(--so-color-text)); outline-offset: 2px; }
@@ -588,15 +616,16 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 @media (max-width: 767.98px) { .shop-filters__sort.shop-filters__sort.shop-filters__sort { flex-direction: row; align-items: center; gap: var(--so-space-xs); } .shop-filters__sort.shop-filters__sort.shop-filters__sort select { flex: 0 1 12rem; width: auto; min-width: 0; } }
 .shop-filters__sort.shop-filters__sort.shop-filters__sort label { font-size: var(--so-text-small-size); font-weight: 600; }
 .shop-filters__option.shop-filters__option.shop-filters__option {
-  gap: var(--so-space-xs); min-height: 44px; padding-inline: var(--so-space-sm); border: 1px solid var(--so-surface-ink-secondary-edge, var(--so-color-border)); border-radius: var(--so-radius-sm);
+  gap: var(--so-space-xs); min-height: 44px; padding-inline: var(--so-space-sm); border: 1px solid var(--so-surface-ink-secondary-edge, var(--so-color-muted)); border-radius: var(--so-radius-sm);
   background: transparent; color: inherit; font-size: var(--so-text-small-size); cursor: pointer; transition: border-color 150ms ease;
 }
 @media (hover: hover) { .shop-filters__option.shop-filters__option.shop-filters__option:hover { border-color: currentColor; } }
 .shop-filters__option.shop-filters__option.shop-filters__option:has(input:checked) { border-color: currentColor; font-weight: 600; }
 .shop-filters__option.shop-filters__option.shop-filters__option:has(input:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
 .shop-filters__option input:focus-visible { outline: none; }
-/* A value no product has is greyed by the runtime; its pill stands down with it. */
-.shop-filters__option.shop-filters__option.shop-filters__option:has(input:disabled) { border-style: dashed; color: var(--so-surface-ink-secondary, var(--so-color-muted)); cursor: default; }
+/* A value no product has is greyed by the runtime; its pill stands down with it, dashed and on the hairline. An
+   available value is edged like the sort beside it, so the whole pill reads as the control. */
+.shop-filters__option.shop-filters__option.shop-filters__option:has(input:disabled) { border-style: dashed; border-color: var(--so-surface-ink-secondary-edge, var(--so-color-border)); color: var(--so-surface-ink-secondary, var(--so-color-muted)); cursor: default; }
 /* A long value's name wraps inside its pill rather than pushing the row past the screen. */
 .shop-filters__option.shop-filters__option.shop-filters__option { max-width: 100%; overflow-wrap: anywhere; }
 .shop-filters__option input { flex: none; margin: 0; accent-color: var(--so-color-brand); width: 1rem; height: 1rem; }

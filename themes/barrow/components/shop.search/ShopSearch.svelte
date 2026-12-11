@@ -166,6 +166,13 @@
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
+	/* One result lies across the row on the grid's own columns, its picture a card's width and its name and price
+	   beside it, as in the product grid. */
+	.shop-search__grid > :where(li:only-child) {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: subgrid;
+	}
 	.shop-search__grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));

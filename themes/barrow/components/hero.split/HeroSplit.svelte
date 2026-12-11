@@ -80,11 +80,11 @@
 			</div>
 		{/if}
 		<figure class={['hero__figure', so_o?.figure]}>
-			<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
-			     up (the default split), capped by the 1200px container, and the whole width below. Written out as it
-			     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
-			     another split and a picture with no copy beside it show within a column or two of it. -->
-			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 690px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			<!-- How wide the picture shows, for the browser to pick its size: the picture runs to the page's edge, so from
+			     desktop up it is its share of the whole width (seven of twelve columns by default; a wider share is
+			     within a column of it), and the whole width below. Written out as it is, so the page's head can ask for
+			     the same picture first (the Builder preloads it only from plain sizes). -->
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
 	</div>
 </section>
@@ -329,7 +329,7 @@
 			align-items: stretch;
 		}
 		.hero__figure {
-			aspect-ratio: 16 / 7;
+			aspect-ratio: 2 / 1;
 		}
 	}
 	@media (min-width: 1024px) {

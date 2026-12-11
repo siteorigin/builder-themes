@@ -77,7 +77,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           image: sampleImage('kindred-hero', 'The gel cleanser in a pale green pump bottle, the serum in an amber dropper bottle and the moisturiser in a cream jar, on a travertine shelf')
-        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '62% 55%' } } } }),
+        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '62% 55%' }, tablet: { objectPosition: '62% 22%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by step', lead: '' }),
         b.place('shop.product-grid', { heading: 'In the shop now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 4, fullRows: true, showBadge: true }),
         // The routine is the way through the shop: each step leads to what it uses, and the serum's page shows the full

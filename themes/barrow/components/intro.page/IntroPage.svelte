@@ -182,12 +182,14 @@
 	}
 
 	/* At phone width, and on any touch screen, a step's link is a fingertip wide and tall however short its name
-	   (WCAG 2.5.5's 44 px). */
+	   (WCAG 2.5.5's 44 px). As on the product page's trail, the padding reaches past the words and the margin takes it
+	   back, so the trail keeps the spacing of a line of small text. */
 	@media (max-width: 767.98px), (pointer: coarse) {
 		.intro__crumb-link {
 			min-width: 44px;
 			min-height: 44px;
-			align-content: center;
+			padding-inline: var(--so-space-xs);
+			margin: -10px calc(-1 * var(--so-space-xs));
 		}
 	}
 
